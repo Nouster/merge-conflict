@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 2,
+  "title": "Statistiques utiles",
+  "branch": "docs/stats",
+  "seed": 12,
+  "mystery": {
+    "answer": "DISTRIBUTION",
+    "clue": "La forme que prennent les valeurs d'une variable : où elles se tassent ou s'étirent.",
+    "fact": "Les revenus en sont l'exemple classique : quelques très riches tirent la moyenne au-dessus de la médiane."
+  },
+  "words": [
+    {
+      "answer": "CLEAN",
+      "clue": "Qualifie un jeu de données débarrassé de ses erreurs et incohérences : l'inverse de dirty.",
+      "alt": [
+        "`df_raw` entre avec ses coquilles, `df_` + ce mot en sort prêt à être analysé."
+      ],
+      "fact": "Le format « tidy » de Hadley Wickham vise une structure régulière : une variable par colonne, une observation par ligne."
+    },
+    {
+      "answer": "MISSING",
+      "clue": "`___ values` : des cases sans aucune mesure, à ne pas confondre avec un vrai zéro.",
+      "alt": [
+        "État d'une donnée jamais renseignée, que pandas montre souvent comme `NaN`."
+      ],
+      "fact": "`NaN == NaN` vaut `False` : pour repérer les trous, utilisez `isna()`, pas une égalité."
+    },
+    {
+      "answer": "CAST",
+      "clue": "Convertir explicitement une valeur d'un type vers un autre, comme un texte en entier.",
+      "alt": [
+        "En Java on écrit `(int) prix` ; pandas le fait avec `astype`. Comment dit-on ce geste ?"
+      ],
+      "fact": "Piège : convertir en booléen une colonne contenant le texte \"False\" donne `True`, car ce texte n'est pas vide."
+    },
+    {
+      "answer": "DTYPE",
+      "clue": "Attribut NumPy/pandas qui dit comment sont stockés les éléments : `int64`, `float64`…",
+      "alt": [
+        "`a.___` répond `float32` : la nature des éléments, pas la forme donnée par `shape`."
+      ],
+      "fact": "Avec les types NumPy par défaut, un seul trou transforme une colonne d'entiers pandas en `float64`."
+    },
+    {
+      "answer": "CATEGORY",
+      "clue": "Type pandas pour un petit jeu de libellés répétés, stockés sous forme de codes entiers.",
+      "alt": [
+        "`df['taille'].astype('___')` : S, M, L deviennent des codes, avec un ordre possible."
+      ],
+      "fact": "Affecter à une telle colonne un libellé absent de sa liste lève une erreur : il faut d'abord l'ajouter."
+    },
+    {
+      "answer": "KMEANS",
+      "clue": "Regroupe en k paquets, chaque centre étant la moyenne des points qui lui sont affectés.",
+      "alt": [
+        "`___(n_clusters=3).fit(X)` : affecter au centre le plus proche, recentrer, recommencer."
+      ],
+      "fact": "Stuart Lloyd a conçu l'algorithme classique aux Bell Labs en 1957, publié seulement en 1982."
+    },
+    {
+      "answer": "HEAT",
+      "clue": "`sns.___map` : un tableau de nombres rendu en cases colorées selon leur valeur.",
+      "alt": [
+        "`plt.imshow(m, cmap='viridis')` produit une carte dite « de chaleur » : `___map`."
+      ],
+      "fact": "En 1873, Toussaint Loua résumait déjà les arrondissements de Paris par un tableau de cases ombrées."
+    },
+    {
+      "answer": "MSE",
+      "clue": "Sigle : moyenne des carrés des erreurs, qui punit fort les grands écarts.",
+      "alt": [
+        "Perte de régression, en sigle : la MAE garde l'erreur absolue, elle la met au carré."
+      ],
+      "fact": "Son unité est celle de la cible au carré : on prend souvent la racine, la RMSE, pour l'interpréter."
+    },
+    {
+      "answer": "DEDUP",
+      "clue": "Abrégé : ne garder qu'un exemplaire de chaque enregistrement répété.",
+      "alt": [
+        "Étape `___` d'un pipeline : la commande passée deux fois ne compte plus qu'une."
+      ],
+      "fact": "Une comparaison exacte laisse passer « Paris » et « paris  » : harmonisez les textes avant."
+    },
+    {
+      "answer": "PVALUE",
+      "clue": "Si H0 est vraie, probabilité d'obtenir un résultat au moins aussi extrême que l'observé.",
+      "alt": [
+        "`res.___ < 0.05` : le seuil habituel pour rejeter l'hypothèse nulle."
+      ],
+      "fact": "En 2016, l'association américaine de statistique a rappelé qu'elle ne donne pas la probabilité que H0 soit vraie."
+    },
+    {
+      "answer": "UNIQUENESS",
+      "clue": "Dimension de qualité : chaque entité n'est enregistrée qu'une seule fois.",
+      "alt": [
+        "Critère mesuré par la part de valeurs distinctes attendue à 100 % sur un identifiant."
+      ],
+      "fact": "Dans PostgreSQL, une contrainte `UNIQUE` accepte par défaut plusieurs `NULL` dans la même colonne."
+    },
+    {
+      "answer": "ROLLING",
+      "clue": "`df.___(7).mean()` : moyenne sur une fenêtre glissante de 7 lignes.",
+      "alt": [
+        "Fenêtre de taille fixe qui avance, à l'inverse de `expanding` qui ne fait que grandir."
+      ],
+      "fact": "Par défaut, les premières lignes d'une fenêtre pandas de taille n valent `NaN` : il manque des valeurs."
+    },
+    {
+      "answer": "EXTRACTION",
+      "clue": "`feature ___` : créer des variables à partir de données brutes, textes ou images.",
+      "alt": [
+        "Contrairement à la sélection, elle fabrique de nouvelles variables au lieu d'en garder."
+      ],
+      "fact": "Les composantes d'une PCA mélangent les variables d'origine : compactes, mais plus dures à expliquer."
+    },
+    {
+      "answer": "SWARM",
+      "clue": "`sns.___plot` : nuage par catégorie où les points s'écartent pour ne pas se recouvrir.",
+      "alt": [
+        "Comme un `stripplot`, mais les points s'alignent sans chevauchement, façon essaim."
+      ],
+      "fact": "Avec trop de données, seaborn avertit qu'il ne peut pas placer tous les points."
+    },
+    {
+      "answer": "IQR",
+      "clue": "Sigle : Q3 − Q1, la largeur occupée par la moitié centrale des données.",
+      "alt": [
+        "Dispersion robuste, en sigle : contrairement à l'étendue, elle ignore les extrêmes."
+      ],
+      "fact": "Pour une loi normale, il vaut environ 1,35 écart-type : un repère utile quand des valeurs folles traînent."
+    },
+    {
+      "answer": "BAYESIAN",
+      "clue": "`___ inference` : on met à jour une croyance a priori avec les données observées.",
+      "alt": [
+        "`___Ridge` en scikit-learn : les coefficients reçoivent des lois, pas une seule valeur."
+      ],
+      "fact": "Cette approche a aidé à choisir où fouiller l'Atlantique pour retrouver l'épave du vol AF447, en 2011."
+    },
+    {
+      "answer": "COSINE",
+      "clue": "Similarité fondée sur l'angle entre deux vecteurs, sans égard à leur longueur.",
+      "alt": [
+        "`____similarity(a, b)` vaut 1 quand `b` est un multiple positif de `a`."
+      ],
+      "fact": "Un texte et sa copie répétée deux fois ont des comptes de mots de même direction : similarité 1."
+    },
+    {
+      "answer": "NGRAM",
+      "clue": "Suite de n mots ou caractères consécutifs, extraite pour garder un peu de contexte.",
+      "alt": [
+        "`____range=(1, 2)` : on compte les mots seuls et les paires de mots voisins."
+      ],
+      "fact": "Dès 1948, Claude Shannon générait du pseudo-anglais à partir des fréquences de telles suites."
+    },
+    {
+      "answer": "STUDENT",
+      "clue": "Loi en t : une cloche aux queues épaisses, faite pour les petits échantillons.",
+      "alt": [
+        "Test `t` de ___ : il compare des moyennes quand l'écart-type est inconnu."
+      ],
+      "fact": "« Student » est le pseudonyme de William Gosset, employé de la brasserie Guinness, qui a publié en 1908."
+    },
+    {
+      "answer": "CLT",
+      "clue": "Sigle du théorème : la moyenne de nombreux tirages indépendants tend vers la cloche.",
+      "alt": [
+        "Sigle anglais : il rend les moyennes quasi normales, même sur des données asymétriques."
+      ],
+      "fact": "La planche de Galton, avec ses billes rebondissant sur des clous, en donne une image physique."
+    },
+    {
+      "answer": "CYCLICAL",
+      "clue": "`___ encoding` : avec sinus et cosinus, 23 h redevient voisine de 0 h.",
+      "alt": [
+        "`___ feature` : le mois, où 12 touche 1, contrairement à un simple rang."
+      ],
+      "fact": "Le sinus seul ne suffit pas : deux heures différentes partagent la même valeur, d'où le cosinus."
+    },
+    {
+      "answer": "EFFECT",
+      "clue": "`___ size` : mesure l'ampleur d'un écart, ce que la p-value ne dit pas.",
+      "alt": [
+        "Dans `___ size`, c'est ce dont le d de Cohen chiffre la force."
+      ],
+      "fact": "Avec un échantillon énorme, une différence minuscule peut devenir « significative » sans intérêt pratique."
+    },
+    {
+      "answer": "KBINS",
+      "clue": "Préfixe de la classe scikit-learn qui découpe une variable continue en k tranches.",
+      "alt": [
+        "`___Discretizer(n_bins=4)` range les âges en quatre intervalles."
+      ],
+      "fact": "Sa sortie par défaut n'est pas le numéro de tranche mais un encodage one-hot."
+    },
+    {
+      "answer": "WATERFALL",
+      "clue": "Graphique en barres flottantes : chaque hausse ou baisse mène du total initial au final.",
+      "alt": [
+        "`go.___` dans Plotly : un pont de marge, contribution après contribution."
+      ],
+      "fact": "La bibliothèque SHAP s'en sert pour montrer comment chaque variable pousse une prédiction vers le haut ou le bas."
+    },
+    {
+      "answer": "CLUSTERMAP",
+      "clue": "Fonction seaborn : carte colorée aux lignes et colonnes triées par dendrogrammes.",
+      "alt": [
+        "`sns.___` réordonne la matrice par classification hiérarchique et affiche les arbres."
+      ],
+      "fact": "En 1998, Eisen et ses collègues ont popularisé ces cartes réordonnées pour lire l'expression des gènes."
+    },
+    {
+      "answer": "GBM",
+      "clue": "Sigle : arbres ajoutés un à un, chacun corrigeant l'erreur en suivant un gradient.",
+      "alt": [
+        "Machine à boosting de gradient, en trois lettres : des arbres en série, non en parallèle."
+      ],
+      "fact": "Chaque nouvel arbre ne compte que pour une fraction, souvent 10 % : avancer à petits pas généralise mieux."
+    },
+    {
+      "answer": "ICE",
+      "clue": "Sigle : une courbe par individu montre comment sa prédiction varie avec une variable.",
+      "alt": [
+        "Sigle des courbes non moyennées, à l'inverse du graphe de dépendance partielle (PDP)."
+      ],
+      "fact": "Une PDP plate peut cacher des individus qui montent et d'autres qui descendent : la moyenne les annule."
+    },
+    {
+      "answer": "SOM",
+      "clue": "Sigle : carte de Kohonen, des neurones en grille où les profils proches se côtoient.",
+      "alt": [
+        "Réseau non supervisé, en sigle, qui projette sur une grille en gardant le voisinage."
+      ],
+      "fact": "Teuvo Kohonen, chercheur finlandais, a proposé ces cartes au début des années 1980."
+    },
+    {
+      "answer": "QDA",
+      "clue": "Sigle : classifieur gaussien à une covariance par classe, d'où une frontière courbe.",
+      "alt": [
+        "Cousin quadratique de la LDA, en sigle : chaque classe garde sa propre dispersion."
+      ],
+      "fact": "Sa souplesse a un prix : une matrice de covariance par classe à estimer, donc plus de données."
+    },
+    {
+      "answer": "TUKEY",
+      "clue": "Test HSD de ___ : après une ANOVA, compare toutes les paires de moyennes.",
+      "alt": [
+        "Statisticien du boxplot, dont le test post-hoc repère quels groupes diffèrent."
+      ],
+      "fact": "John Tukey est aussi celui à qui Claude Shannon attribue le mot « bit »."
+    },
+    {
+      "answer": "ARI",
+      "clue": "Sigle : accord entre deux partitions, compté par paires et corrigé du hasard.",
+      "alt": [
+        "Indice de Rand ajusté, en sigle : proche de 0 pour un regroupement tiré au hasard."
+      ],
+      "fact": "Il peut devenir négatif : le regroupement s'accorde alors moins bien que ce que donnerait le hasard."
+    },
+    {
+      "answer": "ANCOVA",
+      "clue": "Moyennes de groupes comparées après avoir neutralisé un facteur continu, comme l'âge.",
+      "alt": [
+        "Comparer des groupes à âge égal, l'âge étant numérique : quel modèle en sigle ?"
+      ],
+      "fact": "Sa version classique suppose des pentes parallèles entre groupes : une interaction le met en défaut."
+    }
+  ],
+  "layout": [
+    "13 0 across DTYPE",
+    "15 2 across WATERFALL",
+    "11 0 down DEDUP",
+    "11 2 across KBINS",
+    "7 5 down CLEAN",
+    "2 3 down CAST",
+    "0 10 down ROLLING",
+    "11 4 down ICE",
+    "11 9 across ARI",
+    "11 6 down SOM",
+    "13 8 down SWARM",
+    "4 10 across IQR",
+    "2 8 down COSINE",
+    "0 1 down UNIQUENESS",
+    "9 1 across STUDENT",
+    "3 1 across QDA",
+    "0 4 across CATEGORY",
+    "9 2 down TUKEY",
+    "13 3 down PVALUE",
+    "0 5 down ANCOVA",
+    "2 12 down NGRAM",
+    "17 1 across CLUSTERMAP",
+    "14 5 down HEAT",
+    "6 10 across GBM",
+    "6 11 down BAYESIAN",
+    "5 1 across EXTRACTION",
+    "13 6 across MISSING",
+    "7 1 across EFFECT",
+    "8 9 down KMEANS",
+    "5 6 down CLT",
+    "2 3 across CYCLICAL",
+    "9 9 across MSE"
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "id": "data-2-4",
+  "theme": "data",
+  "level": 2,
+  "grid": 4,
+  "title": "Préparer ses variables",
+  "branch": "feat/colonnes",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "ENCODING",
+    "clue": "Traduire des catégories en nombres qu'un modèle sait lire.",
+    "fact": "Remplacer chaque ville par la moyenne de sa cible est tentant, mais mal calculé, cela souffle la réponse au modèle.",
+    "cells": [
+      [
+        11,
+        1
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        11,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "SELECTION",
+      "clue": "Garder une partie des variables d'origine, sans les combiner comme le fait une PCA.",
+      "alt": [
+        "Feature ___ : écarter les colonnes inutiles et conserver les autres telles quelles."
+      ],
+      "fact": "La faire sur toutes les données avant la validation croisée laisse fuiter le test et gonfle les scores."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "INERTIA",
+      "clue": "Somme des carrés des distances au centre du groupe (k-means), sans juger la séparation.",
+      "alt": [
+        "Valeur lue sur un `KMeans` entraîné pour tracer la courbe du coude."
+      ],
+      "fact": "Quand k-means est relancé plusieurs fois (`n_init`), scikit-learn garde l'essai où elle est la plus basse."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "PRUNE",
+      "clue": "Retirer après coup les branches d'un arbre qui n'apportent presque rien.",
+      "alt": [
+        "Élaguer en anglais : ce que fait `ccp_alpha` sur un arbre trop touffu."
+      ],
+      "fact": "Les auteurs de CART laissaient pousser l'arbre avant de le tailler : s'arrêter trop tôt peut rater une bonne coupe."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "SHAPIRO",
+      "clue": "Test de Wilk et ___ : l'échantillon peut-il venir d'une loi normale ?",
+      "alt": [
+        "`scipy.stats.___(x)` teste la normalité d'un seul échantillon."
+      ],
+      "fact": "Samuel Shapiro et Martin Wilk ont publié ce test en 1965, d'abord pour de petits échantillons, jusqu'à 50 valeurs."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "PARETO",
+      "clue": "Front des compromis : aucun choix n'y gagne sur un critère sans perdre sur un autre.",
+      "alt": [
+        "Nom du principe des 80/20, où une minorité de causes produit la majorité des effets."
+      ],
+      "fact": "C'est Joseph Juran, expert de la qualité, qui a popularisé les 80/20 sous le nom de cet économiste italien."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "RUG",
+      "clue": "Petits traits le long d'un axe : un par observation, sans aucun regroupement en classes.",
+      "alt": [
+        "Frange sous une courbe de densité qui montre où sont vraiment les données : ___ plot."
+      ],
+      "fact": "Son nom anglais veut dire « tapis » : les traits serrés évoquent les franges au bord."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "BOOSTING",
+      "clue": "Ensemble où chaque modèle corrige les erreurs du précédent, au lieu d'être indépendant.",
+      "alt": [
+        "Contraire du bagging : des apprenants faibles ajoutés en série, et non en parallèle."
+      ],
+      "fact": "Yoav Freund et Robert Schapire ont reçu le prix Gödel en 2003 pour AdaBoost, l'un des pionniers du genre."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "SEM",
+      "clue": "Sigle : incertitude sur la moyenne, et non dispersion des individus comme l'écart-type.",
+      "alt": [
+        "Écart-type divisé par √n (sigle anglais de l'erreur type)."
+      ],
+      "fact": "Pour la diviser par deux, il faut quatre fois plus de données : la précision se paie cher."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "SOLVER",
+      "clue": "Paramètre qui choisit l'algorithme d'optimisation, sans changer le modèle visé.",
+      "alt": [
+        "Dans `LogisticRegression`, `___=\"saga\"` dit comment chercher les coefficients."
+      ],
+      "fact": "Scikit-learn a changé sa valeur par défaut en 2019, au profit de `lbfgs`."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "PLOT",
+      "clue": "`plt.___(x, y)` relie les points ; `scatter` les laisse isolés.",
+      "alt": [
+        "Commande de tracé qui joint les valeurs par une ligne, à la différence de `bar`."
+      ],
+      "fact": "Appelée avec une seule liste, la fonction de Matplotlib prend les positions 0, 1, 2… comme abscisses."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "PALETTE",
+      "clue": "Jeu de couleurs choisi pour les modalités d'un graphique, et non pour une valeur continue.",
+      "alt": [
+        "`sns.scatterplot(hue=\"ville\", ___=\"Set2\")` : une teinte par ville."
+      ],
+      "fact": "Des teintes rouge et vert seules piègent une partie du public daltonien, surtout chez les hommes."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "ORDINAL",
+      "clue": "Type de variable à modalités classées (petit, moyen, grand), sans écart mesurable.",
+      "alt": [
+        "Encodage ___ : un entier par rang, là où le one-hot crée une colonne par modalité."
+      ],
+      "fact": "Par défaut, `OrdinalEncoder` classe par ordre alphabétique : « grand » passe avant « petit »."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "FACET",
+      "clue": "Case d'une grille seaborn : un seul sous-groupe, mêmes axes que les voisines.",
+      "alt": [
+        "`sns.___Grid(df, col=\"ville\")` : un panneau par ville, au lieu de tout superposer."
+      ],
+      "fact": "L'idée est ancienne : Edward Tufte a popularisé ces « small multiples », faciles à comparer d'un coup d'œil."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 6,
+      "answer": "MCNEMAR",
+      "clue": "Test comparant deux classifieurs sur les mêmes exemples, via leurs seuls désaccords.",
+      "alt": [
+        "Test apparié sur un tableau 2×2 : A juste et B faux, contre l'inverse."
+      ],
+      "fact": "Son auteur, Quinn McNemar, était psychologue : le test date de 1947, bien avant le ML moderne."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "IID",
+      "clue": "Hypothèse : tirages de même loi et sans influence les uns sur les autres (sigle).",
+      "alt": [
+        "Sigle que brise une série temporelle : hier renseigne sur aujourd'hui."
+      ],
+      "fact": "Tirer des cartes sans les remettre viole déjà l'hypothèse : chaque carte sortie change les chances de la suivante."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "RESHAPE",
+      "clue": "Changer les dimensions d'un tableau sans changer ses valeurs ni leur nombre.",
+      "alt": [
+        "`X.___(-1, 1)` transforme un vecteur en une colonne, comme l'attend scikit-learn."
+      ],
+      "fact": "Le `-1` demande à NumPy de calculer lui-même la dimension manquante."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "SWEEP",
+      "clue": "Balayage d'une série de valeurs d'un réglage, un entraînement par essai.",
+      "alt": [
+        "Parameter ___ : lancer le même script avec `lr` à 0.1, 0.01 puis 0.001."
+      ],
+      "fact": "Bergstra et Bengio ont montré en 2012 que des essais au hasard battent souvent une grille à budget égal."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "CMAP",
+      "clue": "Argument qui associe des couleurs à des valeurs numériques, là où `color` en fixe une.",
+      "alt": [
+        "`plt.imshow(m, ___=\"viridis\")`"
+      ],
+      "fact": "« viridis », le choix par défaut de Matplotlib depuis 2017, reste lisible imprimé en noir et blanc."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "IMPUTE",
+      "clue": "Remplacer les valeurs manquantes par des estimations, au lieu de supprimer les lignes.",
+      "alt": [
+        "To ___ missing values : combler les trous par la médiane ou le mode."
+      ],
+      "fact": "Une absence est parfois un signal : un client sans date de dernier achat n'a peut-être jamais rien acheté."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "LIGHTGBM",
+      "clue": "Gradient boosting de Microsoft qui fait croître ses arbres par feuille, non par niveau.",
+      "alt": [
+        "Rivale de XGBoost : histogrammes et `num_leaves` comme réglage central."
+      ],
+      "fact": "Sa croissance par la meilleure feuille est rapide, mais surapprend volontiers sur les petits jeux."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "TNR",
+      "clue": "Spécificité : part des négatifs réels reconnus, le pendant du rappel côté négatif.",
+      "alt": [
+        "Vaut 1 − FPR : parmi les cas sains, la proportion laissée tranquille."
+      ],
+      "fact": "Sur un million de cas sains, un score de 99 % laisse encore passer dix mille fausses alertes."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "OPTICS",
+      "clue": "Cousin de DBSCAN qui gère des densités variables en classant les points par accessibilité.",
+      "alt": [
+        "Clustering qui produit un diagramme d'accessibilité au lieu d'exiger un seul rayon."
+      ],
+      "fact": "Publié en 1999 par une équipe de Munich qui comptait deux des auteurs de DBSCAN."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "REGPLOT",
+      "clue": "Fonction seaborn : nuage de points avec une droite ajustée et son intervalle de confiance.",
+      "alt": [
+        "`sns.___(x=\"age\", y=\"prix\")` dessine la tendance, contrairement à `scatterplot`."
+      ],
+      "fact": "Un seul point très éloigné peut faire pivoter toute la droite ; l'option `robust=True` limite son influence."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "RSS",
+      "clue": "Sigle, R pour « résidus » : somme de leurs carrés, sans diviser par n comme la MSE.",
+      "alt": [
+        "Ce que minimisent les moindres carrés ; divisée par n, elle devient la MSE (sigle en R)."
+      ],
+      "fact": "En moindres carrés, ajouter une variable tirée au hasard ne peut jamais l'augmenter à l'entraînement."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "JOINTPLOT",
+      "clue": "Nuage de deux variables avec, en marge, la répartition de chacune séparément.",
+      "alt": [
+        "`sns.___` : une figure centrale pour le couple x, y, bordée de deux histogrammes."
+      ],
+      "fact": "Deux nuages très différents peuvent avoir les mêmes marges : le centre montre le lien, pas les bords."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 1,
+      "answer": "EXPECTATION",
+      "clue": "Espérance, en anglais : moyenne théorique d'une loi, non celle d'un échantillon.",
+      "alt": [
+        "Valeur visée à long terme par la moyenne observée : 3,5 pour un dé (mot anglais)."
+      ],
+      "fact": "Huygens en a fait la notion centrale d'un traité sur les jeux de hasard dès 1657."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "REGULARIZE",
+      "clue": "Pénaliser les grands coefficients pour freiner le surapprentissage (verbe anglais).",
+      "alt": [
+        "Ce que fait Ridge à une régression ordinaire : ajouter un coût à la complexité."
+      ],
+      "fact": "Sans variables mises à la même échelle, la pénalité frappe les unes bien plus fort que les autres."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 6,
+      "answer": "LAD",
+      "clue": "Sigle : ajustement qui minimise les écarts absolus, moins sensible aux extrêmes que OLS.",
+      "alt": [
+        "Sigle de la droite « médiane » : somme des |erreurs| minimale, pas des carrés."
+      ],
+      "fact": "Boscovich proposait déjà cette idée en 1757, avant la publication des moindres carrés."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "TUNING",
+      "clue": "Chercher les meilleurs réglages fixés avant l'entraînement, pas les poids appris.",
+      "alt": [
+        "Essayer plusieurs `max_depth` en validation croisée, c'est faire du ___."
+      ],
+      "fact": "Un écart minuscule entre deux réglages est souvent du bruit : changez la graine, le gagnant peut changer aussi."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 10,
+      "answer": "LIME",
+      "clue": "Explique une prédiction en ajustant un modèle simple autour d'elle seule.",
+      "alt": [
+        "Méthode locale par perturbations, sans les valeurs de Shapley de sa rivale SHAP."
+      ],
+      "fact": "Son sigle contient « model-agnostic » : elle interroge le modèle de l'extérieur, sans regarder ses rouages."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "ECDF",
+      "clue": "Courbe en escalier : part des observations inférieures ou égales à x, sans classes.",
+      "alt": [
+        "Monte de 0 à 1 et se lit en quantiles, sans le choix de largeur qu'exige un histogramme."
+      ],
+      "fact": "Deux histogrammes des mêmes données peuvent se contredire ; cette courbe, elle, n'a aucun réglage."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 6,
+      "answer": "MNAR",
+      "clue": "Manque dont la cause est la valeur absente elle-même : les hauts revenus se taisent.",
+      "alt": [
+        "Sigle du cas le plus gênant, contraire de MCAR : l'absence n'a rien d'aléatoire."
+      ],
+      "fact": "Les données observées seules ne permettent pas de prouver qu'on est dans ce cas : il faut connaître le terrain."
+    }
+  ]
+}

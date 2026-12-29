@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 2,
+  "title": "Visualiser",
+  "branch": "feat/graphes",
+  "seed": 13,
+  "mystery": {
+    "answer": "SCATTERPLOT",
+    "clue": "Chaque observation y devient un point, placé selon la valeur de deux variables.",
+    "fact": "Une corrélation nulle peut cacher une parabole parfaite : seul le dessin la révèle."
+  },
+  "words": [
+    {
+      "answer": "BOXPLOT",
+      "clue": "Résume une distribution par ses quartiles et points isolés, sans en montrer la forme",
+      "alt": [
+        "`sns.___(data=df, x=\"ville\", y=\"prix\")` : médiane, quartiles et moustaches"
+      ],
+      "fact": "Deux distributions très différentes, l'une à deux bosses, l'autre plate, peuvent donner la même boîte."
+    },
+    {
+      "answer": "SKLEARN",
+      "clue": "Nom d'import de la bibliothèque aux `fit` et `predict`, différent de son nom pip",
+      "alt": [
+        "`from ___.model_selection import train_test_split`"
+      ],
+      "fact": "La bibliothèque est née en 2007 d'un projet du Google Summer of Code, porté par David Cournapeau."
+    },
+    {
+      "answer": "ASSERT",
+      "clue": "Instruction Python qui arrête tout si une hypothèse sur les données est fausse",
+      "alt": [
+        "`___ df[\"age\"].min() >= 0` : erreur immédiate si la condition est fausse"
+      ],
+      "fact": "Lancé avec l'option `-O`, Python saute ces contrôles : ils ne protègent pas une application en production."
+    },
+    {
+      "answer": "MELT",
+      "clue": "Passe un tableau du format large au format long : des colonnes deviennent des lignes",
+      "alt": [
+        "`df.___(id_vars=\"pays\", var_name=\"annee\")`"
+      ],
+      "fact": "Beaucoup de graphiques attendent le format long : une colonne par année complique inutilement le tracé."
+    },
+    {
+      "answer": "OHE",
+      "clue": "Sigle : une colonne 0/1 par modalité, sans inventer d'ordre entre elles",
+      "alt": [
+        "Sigle de l'encodage qui change « couleur » en colonnes rouge, vert et bleu"
+      ],
+      "fact": "En régression linéaire avec constante, on retire souvent une colonne : elle se déduit de toutes les autres."
+    },
+    {
+      "answer": "RAW",
+      "clue": "Adjectif anglais des données telles que reçues, avant tout nettoyage",
+      "alt": [
+        "Couche « ___ data » : la copie d'origine qu'on lit mais qu'on ne modifie jamais"
+      ],
+      "fact": "Garder l'original permet de rejouer tout le nettoyage le jour où l'on y découvre un bug."
+    },
+    {
+      "answer": "ACC",
+      "clue": "Abréviation de la part de prédictions justes, toutes classes confondues",
+      "alt": [
+        "(VP + VN) / total, en trois lettres : flatteuse quand une classe domine"
+      ],
+      "fact": "Sa version équilibrée fait la moyenne des rappels de chaque classe : la majorité ne peut plus tout masquer."
+    },
+    {
+      "answer": "LEAK",
+      "clue": "Information du test ou du futur qui se glisse dans l'entraînement",
+      "alt": [
+        "Score superbe en labo, chute en production : le symptôme classique de cette fuite"
+      ],
+      "fact": "Un même patient présent des deux côtés de la découpe suffit : le modèle reconnaît la personne, pas la maladie."
+    },
+    {
+      "answer": "VAR",
+      "clue": "Méthode pandas de la dispersion au carré, là où `std` en donne la racine",
+      "alt": [
+        "`df[\"prix\"].___()` : carrés des écarts à la moyenne, somme divisée par n − 1"
+      ],
+      "fact": "NumPy divise par n et pandas par n − 1 par défaut : le même tableau donne deux résultats."
+    },
+    {
+      "answer": "ETL",
+      "clue": "Pipeline qui transforme les données avant de les charger, à l'inverse de l'ELT",
+      "alt": [
+        "Sigle : extraire des sources, nettoyer en route, puis déposer dans l'entrepôt"
+      ],
+      "fact": "Les entrepôts cloud, au stockage bon marché, ont popularisé l'ordre inverse : charger, puis transformer."
+    },
+    {
+      "answer": "BAGGING",
+      "clue": "Modèles entraînés en parallèle sur des tirages avec remise, puis moyennés",
+      "alt": [
+        "Fait voter des arbres nourris chacun d'un bootstrap différent, pour calmer la variance"
+      ],
+      "fact": "Le nom contracte « bootstrap aggregating » : tirer au sort avec remise, puis agréger."
+    },
+    {
+      "answer": "REGRESSOR",
+      "clue": "Modèle qui renvoie un nombre continu et non une étiquette, face au classifieur",
+      "alt": [
+        "`RandomForest___` : la variante de la forêt qui estime une quantité"
+      ],
+      "fact": "Un arbre de régression ne prédit jamais au-delà des valeurs vues : il fait des moyennes."
+    },
+    {
+      "answer": "WHISKER",
+      "clue": "Trait qui prolonge la boîte à chaque bout, jusqu'à la dernière donnée non extrême",
+      "alt": [
+        "Par défaut, il ne dépasse pas 1,5 écart interquartile au-delà de la boîte"
+      ],
+      "fact": "Un point au-delà du trait n'est pas forcément une erreur : une distribution asymétrique en produit beaucoup."
+    },
+    {
+      "answer": "BAND",
+      "clue": "Zone ombrée autour d'une courbe, qui montre l'incertitude en continu",
+      "alt": [
+        "`sns.lineplot(..., err_style=\"___\")` : un ruban plutôt que des barres d'erreur"
+      ],
+      "fact": "Un ruban à 95 % autour d'une moyenne n'est pas la zone où tombent 95 % des points."
+    },
+    {
+      "answer": "VALIDATION",
+      "clue": "Jeu qui sert à choisir les réglages ; le test, lui, ne sert qu'à la toute fin",
+      "alt": [
+        "`____curve` : les scores selon les valeurs d'un hyperparamètre"
+      ],
+      "fact": "Sur Kaggle, trop s'ajuster au classement public se paie souvent par une chute au classement final."
+    },
+    {
+      "answer": "CENSORED",
+      "clue": "Se dit d'une durée connue en partie, car l'événement n'a pas encore eu lieu",
+      "alt": [
+        "En survie, « ___ data » : on sait juste que la durée réelle dépasse une borne"
+      ],
+      "fact": "Jeter les clients encore abonnés fait sous-estimer la fidélité : il ne reste que les départs."
+    },
+    {
+      "answer": "HEXBIN",
+      "clue": "Nuage trop dense remplacé par des cases à six côtés, colorées selon leur effectif",
+      "alt": [
+        "`plt.___(x, y, gridsize=30)` : une densité en nid d'abeilles"
+      ],
+      "fact": "Les cases à six côtés pavent le plan sans trou et sont plus proches du cercle que des carrés."
+    },
+    {
+      "answer": "POLICY",
+      "clue": "En renforcement, la règle qui choisit une action selon l'état observé",
+      "alt": [
+        "Ce que l'agent apprend : dans telle situation, faire ceci ; la récompense la juge"
+      ],
+      "fact": "Avec le Q-learning, l'agent en apprend une tout en en suivant une autre, plus aventureuse."
+    },
+    {
+      "answer": "SHAP",
+      "clue": "Répartit une prédiction entre les variables avec la théorie des jeux coopératifs",
+      "alt": [
+        "Explications locales qui s'additionnent jusqu'à la sortie, à partir d'une valeur de base"
+      ],
+      "fact": "Le calcul exact examine tous les sous-ensembles de variables : son coût double à chaque ajout."
+    },
+    {
+      "answer": "OPTUNA",
+      "clue": "Bibliothèque de réglage qui apprend des essais passés au lieu de tout tester",
+      "alt": [
+        "`study = ___.create_study(direction=\"maximize\")`"
+      ],
+      "fact": "Cet outil open source a été créé par l'entreprise japonaise Preferred Networks."
+    },
+    {
+      "answer": "BACKTEST",
+      "clue": "Rejouer une prévision ou une stratégie sur le passé, dans l'ordre du temps",
+      "alt": [
+        "Se replacer à d'anciennes dates et prédire la suite sans jamais lire le futur"
+      ],
+      "fact": "En essayant assez de stratégies sur le même historique, l'une d'elles brille par pur hasard."
+    },
+    {
+      "answer": "OOB",
+      "clue": "Score d'une forêt sur les lignes que chaque arbre n'a pas tirées",
+      "alt": [
+        "Sigle : évaluation gratuite du tirage avec remise, sans jeu mis à part"
+      ],
+      "fact": "Sur des mesures liées dans le temps, il flatte : des lignes presque identiques ont pu servir à l'entraînement."
+    },
+    {
+      "answer": "NPV",
+      "clue": "Parmi les réponses négatives du modèle, la part qui est juste",
+      "alt": [
+        "Sigle anglais : VN / (VN + FN), la confiance à accorder à un « non »"
+      ],
+      "fact": "Un même test donne un « non » plus ou moins fiable selon la fréquence de la maladie."
+    },
+    {
+      "answer": "SENSITIVITY",
+      "clue": "Part des malades détectés ; la spécificité, elle, regarde les bien-portants",
+      "alt": [
+        "Autre nom du rappel, cher aux médecins : haute, elle laisse peu de faux négatifs"
+      ],
+      "fact": "Les médecins anglophones retiennent « SnNout » : test très sensible et négatif, maladie sans doute écartée."
+    },
+    {
+      "answer": "LPO",
+      "clue": "Validation qui met de côté tour à tour toutes les combinaisons de p lignes",
+      "alt": [
+        "Généralise le « une seule ligne de côté » à p observations"
+      ],
+      "fact": "Avec 100 lignes et p = 2, il faut déjà 4 950 entraînements."
+    },
+    {
+      "answer": "WCSS",
+      "clue": "Somme des carrés des distances de chaque point au centre de son groupe",
+      "alt": [
+        "Sigle porté en ordonnée par la courbe du coude : il baisse quand k monte"
+      ],
+      "fact": "Passer une colonne de kilomètres en mètres multiplie sa part par un million : le carré amplifie l'échelle."
+    },
+    {
+      "answer": "SFS",
+      "clue": "Sigle : ajoute ou retire une variable à la fois selon le score, sans coefficients",
+      "alt": [
+        "Sigle d'une sélection gloutonne de variables, en avant ou en arrière"
+      ],
+      "fact": "Gloutonne, la méthode peut rater deux variables inutiles seules mais décisives ensemble."
+    },
+    {
+      "answer": "NMI",
+      "clue": "Accord entre deux partitions tiré de l'information mutuelle, sans corriger le hasard",
+      "alt": [
+        "`normalized_mutual_info_score` en sigle : 0 sans lien, 1 pour les mêmes groupes"
+      ],
+      "fact": "Elle peut se normaliser par la moyenne, le minimum ou le maximum des entropies : le score change avec ce choix."
+    },
+    {
+      "answer": "VIF",
+      "clue": "Mesure à quel point la colinéarité gonfle la variance d'un coefficient",
+      "alt": [
+        "Sigle : 1 / (1 − R²), où R² vient d'expliquer une variable par les autres"
+      ],
+      "fact": "Sa racine carrée dit de combien s'élargit l'intervalle de confiance : à 9, il est trois fois plus large."
+    },
+    {
+      "answer": "REDUNDANCY",
+      "clue": "Deux variables portent la même information : utiles seules, superflues à deux",
+      "alt": [
+        "Ce que la sélection mRMR minimise, tout en maximisant la pertinence"
+      ],
+      "fact": "Une température en Celsius et la même en Fahrenheit : deux colonnes, une seule information."
+    },
+    {
+      "answer": "CLIQUE",
+      "clue": "Dans un graphe, des sommets tous voisins ; aussi un clustering par cases denses",
+      "alt": [
+        "Algorithme à grille qui cherche des zones denses dans des sous-ensembles de variables"
+      ],
+      "fact": "L'algorithme de clustering de ce nom est né chez IBM, dans les années 1990."
+    },
+    {
+      "answer": "YEOJOHNSON",
+      "clue": "Transformation de puissance qui, contrairement à Box-Cox, accepte zéros et négatifs",
+      "alt": [
+        "Méthode par défaut de `PowerTransformer` pour rendre une variable plus symétrique"
+      ],
+      "fact": "Elle a été publiée en 2000 par In-Kwon Yeo et Richard Johnson."
+    }
+  ],
+  "layout": [
+    "13 5 across SFS",
+    "1 2 across ASSERT",
+    "0 7 down ETL",
+    "7 0 across OPTUNA",
+    "3 8 across RAW",
+    "5 6 across BAGGING",
+    "3 8 down REGRESSOR",
+    "18 0 across SENSITIVITY",
+    "11 6 across VAR",
+    "0 2 down BACKTEST",
+    "12 0 across NMI",
+    "3 10 down WHISKER",
+    "7 5 down ACC",
+    "1 4 down SKLEARN",
+    "3 6 down OOB",
+    "3 4 across LPO",
+    "7 7 across LEAK",
+    "7 12 down REDUNDANCY",
+    "16 7 across POLICY",
+    "12 9 down BOXPLOT",
+    "12 9 across BAND",
+    "9 2 down VALIDATION",
+    "9 0 across NPV",
+    "3 0 down YEOJOHNSON",
+    "16 0 across CLIQUE",
+    "15 0 down WCSS",
+    "11 6 down VIF",
+    "13 7 down SHAP",
+    "9 5 across CENSORED",
+    "14 7 across HEXBIN",
+    "15 5 down MELT",
+    "5 0 across OHE"
+  ]
+}
