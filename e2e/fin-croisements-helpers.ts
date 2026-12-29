@@ -16,11 +16,11 @@ async function solveAllBut(page: Page, g: Grid, last: string[]) {
 }
 
 export function closeOutTests() {
-  test("merge final déjà trouvé : FOR, rempli par ses croisements, se valide seul et la grille se termine", async ({ page }) => {
-    const g = loadGrid("poo", 1);
+  test("merge final déjà trouvé : GET, rempli par ses croisements, se valide seul et la grille se termine", async ({ page }) => {
+    const g = loadGridK("poo", 1, 4);
     await open(page, g);
     await guessMystery(page, g.mystery.answer);
-    await solveAllBut(page, g, ["FOR"]);
+    await solveAllBut(page, g, ["GET"]);
     await expect(done(page)).toHaveCount(g.words.length);
     await expectEnd(page);
   });
@@ -38,9 +38,9 @@ export function closeOutTests() {
   });
 
   test("partie gardée dans cet état : la reprise termine la grille", async ({ page }) => {
-    const g = loadGrid("poo", 1);
+    const g = loadGridK("poo", 1, 4);
     await open(page, g);
-    await solveAllBut(page, g, ["FOR"]);
+    await solveAllBut(page, g, ["GET"]);
     await page.goto("./#/");
     await expect(page.locator(".gitgraph")).toBeVisible();
     await page.evaluate(([key, id]) => {
