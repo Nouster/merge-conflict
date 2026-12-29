@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 1,
+  "title": "Vocabulaire du ML",
+  "branch": "feat/vocabulaire",
+  "seed": 1,
+  "mystery": {
+    "answer": "DATASET",
+    "clue": "Collection d'exemples rassemblés pour entraîner puis évaluer un modèle.",
+    "fact": "Celui des iris, publié par Fisher en 1936, compte 150 fleurs et sert encore aux débutants."
+  },
+  "words": [
+    {
+      "answer": "VOTE",
+      "clue": "Avis donné par chaque arbre d'une forêt avant que la majorité l'emporte.",
+      "alt": [
+        "Bulletin qu'un modèle dépose pour sa classe préférée, au milieu de tous les autres."
+      ],
+      "fact": "Condorcet montrait dès 1785 qu'une majorité de juges indépendants, un peu fiables, se trompe peu."
+    },
+    {
+      "answer": "GOAL",
+      "clue": "But visé par le projet, à fixer avant de choisir un modèle ; au foot, un point marqué.",
+      "alt": [
+        "Ce que l'équipe veut atteindre, par exemple « réduire les fraudes »."
+      ],
+      "fact": "Loi de Goodhart : quand une mesure devient un objectif, elle cesse d'être une bonne mesure."
+    },
+    {
+      "answer": "ALGORITHM",
+      "clue": "Suite d'étapes précises qui résout un problème, ou qui apprend un modèle.",
+      "alt": [
+        "Recette que la machine suit pas à pas, à ne pas confondre avec le résultat obtenu."
+      ],
+      "fact": "Le mot vient du nom d'al-Khwârizmî, savant persan du IXe siècle."
+    },
+    {
+      "answer": "OVERFIT",
+      "clue": "Apprendre par cœur le jeu d'entraînement et échouer sur les cas nouveaux (verbe).",
+      "alt": [
+        "Briller en révision, puis rater l'examen : ce que fait un modèle trop collé au bruit."
+      ],
+      "fact": "Dans une expérience de 2016, un modèle loup ou husky, biaisé exprès, regardait surtout la neige."
+    },
+    {
+      "answer": "MATRIX",
+      "clue": "Tableau de nombres à deux dimensions, en lignes et en colonnes.",
+      "alt": [
+        "La forme classique de `X` : une ligne par exemple, une colonne par caractéristique."
+      ],
+      "fact": "Le mot, choisi par Sylvester en 1850, vient d'un terme latin désignant l'utérus."
+    },
+    {
+      "answer": "TASK",
+      "clue": "Type de travail confié au modèle : classer, estimer un nombre, regrouper…",
+      "alt": [
+        "« classification ___ », « regression ___ » : ce que le modèle doit accomplir."
+      ],
+      "fact": "Définition de Tom Mitchell (1997) : apprendre, c'est s'améliorer sur une tâche grâce à l'expérience."
+    },
+    {
+      "answer": "VECTOR",
+      "clue": "Liste ordonnée de nombres, comme les caractéristiques d'un seul exemple.",
+      "alt": [
+        "Flèche en géométrie, tableau à une dimension dans NumPy."
+      ],
+      "fact": "En 2013, word2vec a popularisé le calcul « roi - homme + femme ≈ reine » sur des mots."
+    },
+    {
+      "answer": "BASELINE",
+      "clue": "Modèle ou règle très simple qui sert de point de comparaison.",
+      "alt": [
+        "Score plancher à battre avant de crier victoire avec un modèle compliqué."
+      ],
+      "fact": "Si 99 % des cas sont négatifs, répondre toujours « non » donne déjà 99 % d'exactitude."
+    },
+    {
+      "answer": "METRIC",
+      "clue": "Mesure chiffrée qui note la qualité des prédictions d'un modèle.",
+      "alt": [
+        "Le thermomètre du projet : exactitude, rappel ou erreur moyenne en sont des exemples."
+      ],
+      "fact": "Elle peut différer de la fonction de coût : on optimise l'une, on juge souvent avec l'autre."
+    },
+    {
+      "answer": "KNN",
+      "clue": "Méthode qui décide selon les quelques exemples les plus proches (sigle).",
+      "alt": [
+        "« Dis-moi qui sont tes voisins, je te dirai ta classe », en trois lettres."
+      ],
+      "fact": "Il n'apprend presque rien à l'avance : tout le travail est fait au moment de prédire."
+    },
+    {
+      "answer": "VARIANCE",
+      "clue": "Sensibilité d'un modèle aux aléas de l'échantillon d'apprentissage ; rivale du biais.",
+      "alt": [
+        "En statistiques, moyenne des carrés des écarts à la moyenne."
+      ],
+      "fact": "Les forêts aléatoires moyennent beaucoup d'arbres surtout pour réduire ce défaut."
+    },
+    {
+      "answer": "UNDERFIT",
+      "clue": "Rater la tendance avec un modèle trop simple, même à l'entraînement (verbe).",
+      "alt": [
+        "Tracer une droite sur une courbe en U : mauvais partout."
+      ],
+      "fact": "Ajouter des exemples n'aide guère ici : c'est la capacité ou les variables qu'il faut revoir."
+    },
+    {
+      "answer": "TUNE",
+      "clue": "Régler les hyperparamètres pour améliorer un modèle (verbe).",
+      "alt": [
+        "Ce qu'on fait à un instrument, et aux réglages d'un modèle avec une grille d'essais."
+      ],
+      "fact": "Régler sur le jeu de test, c'est tricher sans le vouloir : le score devient trop optimiste."
+    },
+    {
+      "answer": "EUCLIDEAN",
+      "clue": "Qualifie la distance « à vol d'oiseau », en ligne droite (adjectif anglais).",
+      "alt": [
+        "La distance donnée par le théorème de Pythagore."
+      ],
+      "fact": "En très grande dimension, des points tirés au hasard deviennent presque tous aussi éloignés les uns des autres."
+    },
+    {
+      "answer": "FITTING",
+      "clue": "Ajustement d'un modèle aux exemples pendant l'apprentissage (forme en -ing).",
+      "alt": [
+        "L’entraînement proprement dit, quand les poids se règlent sur les données."
+      ],
+      "fact": "Ajuster le prétraitement sur toutes les données laisse fuiter le test : un piège très courant."
+    },
+    {
+      "answer": "TENSOR",
+      "clue": "Tableau de nombres à un nombre quelconque de dimensions, roi du deep learning.",
+      "alt": [
+        "Généralise le scalaire, la liste et le tableau 2D ; une image couleur en est un à 3 axes."
+      ],
+      "fact": "En physique, le terme a un sens plus exigeant qu'un simple tableau à plusieurs dimensions."
+    },
+    {
+      "answer": "SILHOUETTE",
+      "clue": "Score entre -1 et 1 : un point est-il mieux dans son groupe que dans le voisin ?",
+      "alt": [
+        "Note de clustering qui compare cohésion et séparation, sans aucune étiquette."
+      ],
+      "fact": "Peter Rousseeuw l'a proposé en 1987, avec un graphique dont les barres dessinent des profils."
+    },
+    {
+      "answer": "GINI",
+      "clue": "Indice d'impureté qu'un arbre de décision cherche à réduire à chaque coupe.",
+      "alt": [
+        "Vaut 0 quand une feuille ne contient qu'une seule classe."
+      ],
+      "fact": "Corrado Gini, statisticien italien, est surtout connu pour son indice d'inégalité des revenus."
+    },
+    {
+      "answer": "MIXTURE",
+      "clue": "Modèle qui voit les données comme issues de plusieurs lois superposées (nom anglais).",
+      "alt": [
+        "Gaussian ___ Model : plusieurs cloches additionnées, chacune avec son poids."
+      ],
+      "fact": "En 1894, Karl Pearson séparait déjà des mesures de crabes en deux courbes en cloche."
+    },
+    {
+      "answer": "BETA",
+      "clue": "Lettre grecque qui note les coefficients d'une régression linéaire.",
+      "alt": [
+        "Deuxième lettre grecque ; en test logiciel, version ouverte avant la sortie."
+      ],
+      "fact": "Comparer deux de ces coefficients n'a de sens que si leurs variables sont à la même échelle."
+    },
+    {
+      "answer": "ELASTIC",
+      "clue": "___ Net : régression qui mélange les pénalités L1 et L2.",
+      "alt": [
+        "`from sklearn.linear_model import ___Net`"
+      ],
+      "fact": "Zou et Hastie l'ont proposé en 2005, notamment pour gérer des groupes de variables corrélées."
+    },
+    {
+      "answer": "IOU",
+      "clue": "Aire commune de deux boîtes divisée par leur aire réunie (sigle).",
+      "alt": [
+        "Score de détection d'objets : 1 si le cadre prédit colle parfaitement au vrai."
+      ],
+      "fact": "C'est l'indice de Jaccard, un botaniste qui comparait des flores alpines au début du XXe siècle."
+    },
+    {
+      "answer": "FBETA",
+      "clue": "Moyenne harmonique pondérée de la précision et du rappel (nom collé, avec F).",
+      "alt": [
+        "Généralise le F1 : un réglage décide qui compte le plus."
+      ],
+      "fact": "Cette famille de scores dérive des travaux de van Rijsbergen sur la recherche d'information."
+    },
+    {
+      "answer": "SHRINKAGE",
+      "clue": "Fait de rétrécir les coefficients vers zéro pour stabiliser un modèle (nom anglais).",
+      "alt": [
+        "L'effet d'une pénalité qui tasse les estimations trop enthousiastes."
+      ],
+      "fact": "Stein et James ont montré qu'à partir de trois moyennes, les tasser ensemble peut réduire l'erreur."
+    },
+    {
+      "answer": "MICRO",
+      "clue": "Moyenne qui additionne les comptes de toutes les classes avant de calculer (préfixe).",
+      "alt": [
+        "`f1_score(y, p, average=\"___\")` : chaque exemple pèse autant."
+      ],
+      "fact": "En multiclasse à étiquette unique, ce F1 global est exactement égal à l'exactitude."
+    },
+    {
+      "answer": "SVD",
+      "clue": "Factorisation de toute matrice en trois, avec des valeurs singulières (sigle).",
+      "alt": [
+        "`U, S, Vh = np.linalg.___(A)` : trois morceaux pour une matrice."
+      ],
+      "fact": "Pendant le Netflix Prize, une variante popularisée par Simon Funk a fait sensation."
+    },
+    {
+      "answer": "IFOREST",
+      "clue": "Arbres aléatoires qui repèrent les anomalies, vite isolées (« Isolation … », abrégé).",
+      "alt": [
+        "Détecteur d'intrus : moins il faut de coupes pour isoler un point, plus il est louche."
+      ],
+      "fact": "Liu, Ting et Zhou l'ont présenté en 2008 : isoler les anomalies plutôt que décrire la normale."
+    },
+    {
+      "answer": "CAH",
+      "clue": "Sigle français du clustering qui fusionne pas à pas les groupes les plus proches.",
+      "alt": [
+        "Elle produit un arbre qu'on coupe à la hauteur voulue ; « ascendante », en sigle."
+      ],
+      "fact": "La méthode de Ward, publiée en 1963, reste l'un des critères de fusion les plus utilisés."
+    },
+    {
+      "answer": "TSS",
+      "clue": "Sigle « Total … » : somme des carrés des écarts à la moyenne.",
+      "alt": [
+        "`R2 = 1 - RSS / ___` : la dispersion à expliquer (sigle)."
+      ],
+      "fact": "Le R² peut être négatif sur des données de test : le modèle fait alors pire que la moyenne."
+    },
+    {
+      "answer": "MRR",
+      "clue": "Moyenne de l'inverse du rang de la première bonne réponse (sigle).",
+      "alt": [
+        "Note d'un moteur de recherche : 1 si le bon résultat est toujours premier (sigle)."
+      ],
+      "fact": "Elle a servi à noter les systèmes de questions-réponses de la campagne TREC en 1999."
+    },
+    {
+      "answer": "LBFGS",
+      "clue": "Optimiseur quasi-Newton à mémoire limitée (sigle, sans tiret).",
+      "alt": [
+        "Solveur par défaut de la régression logistique dans scikit-learn."
+      ],
+      "fact": "Les quatre dernières lettres viennent de Broyden, Fletcher, Goldfarb et Shanno."
+    },
+    {
+      "answer": "LLE",
+      "clue": "Réduction de dimension : chaque point reste le même mélange de ses voisins (sigle).",
+      "alt": [
+        "« Locally Linear Embedding », en trois lettres."
+      ],
+      "fact": "Roweis et Saul l'ont publiée dans Science en 2000, dans le même numéro qu'Isomap."
+    }
+  ],
+  "layout": [
+    "1 3 across BASELINE",
+    "0 8 down MICRO",
+    "11 1 across GINI",
+    "5 0 across ELASTIC",
+    "2 2 down BETA",
+    "9 5 across VARIANCE",
+    "5 10 across IOU",
+    "3 10 across CAH",
+    "7 6 down GOAL",
+    "7 0 across FITTING",
+    "14 7 down VOTE",
+    "7 2 down TSS",
+    "3 4 across MRR",
+    "12 10 across LLE",
+    "11 4 down IFOREST",
+    "0 12 down SILHOUETTE",
+    "15 1 across TUNE",
+    "12 10 down LBFGS",
+    "16 7 across TENSOR",
+    "14 6 across OVERFIT",
+    "6 8 down SHRINKAGE",
+    "0 6 down METRIC",
+    "17 1 across MIXTURE",
+    "12 4 across FBETA",
+    "1 10 down EUCLIDEAN",
+    "6 8 across SVD",
+    "11 12 down VECTOR",
+    "2 0 down UNDERFIT",
+    "3 4 down MATRIX",
+    "9 0 across TASK",
+    "9 1 down ALGORITHM",
+    "9 3 down KNN"
+  ]
+}

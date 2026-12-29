@@ -1,0 +1,451 @@
+{
+  "id": "data-1-3",
+  "theme": "data",
+  "level": 1,
+  "grid": 3,
+  "title": "Classification",
+  "branch": "feat/classes",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "CLASSIFIER",
+    "clue": "Modèle qui range chaque exemple dans une catégorie connue d'avance.",
+    "fact": "Répondre toujours « pas de fraude » peut donner 99 % de réussite sans jamais attraper un seul fraudeur.",
+    "cells": [
+      [
+        6,
+        4
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        12,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "DENSITY",
+      "clue": "En anglais, la concentration de points dans une région de l'espace",
+      "alt": [
+        "DBSCAN forme ses groupes là où cette grandeur est élevée (en anglais)"
+      ],
+      "fact": "Une densité peut dépasser 1 : ce n'est pas une probabilité, seule son aire en est une."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 0,
+      "col": 8,
+      "answer": "TRUTH",
+      "clue": "La « ground ___ » : la réponse réelle à laquelle on compare la prédiction",
+      "alt": [
+        "En anglais, la « vérité » que les étiquettes sont censées dire"
+      ],
+      "fact": "L'expression évoque la vérification sur le terrain de ce qu'une image vue du ciel semblait montrer."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "RESIDUALS",
+      "clue": "Écarts entre les valeurs observées et les valeurs prédites (pluriel anglais)",
+      "alt": [
+        "On les trace pour voir ce que la régression n'a pas su expliquer"
+      ],
+      "fact": "Le quartet d'Anscombe montre quatre jeux aux statistiques quasi identiques mais très différents à l'œil : tracez-les."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "DISTANCE",
+      "clue": "Nombre qui dit à quel point deux points sont éloignés",
+      "alt": [
+        "KNN et K-Means en calculent pour savoir qui ressemble à qui"
+      ],
+      "fact": "Sans mise à l'échelle, un salaire en euros écrase l'âge : le voisin le plus proche devient celui qui gagne pareil."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 4,
+      "col": 10,
+      "answer": "EER",
+      "clue": "Sigle « Equal… » : point où fausses acceptations et faux rejets se valent",
+      "alt": [
+        "En biométrie, on compare deux systèmes avec ce taux d'erreur unique (sigle)"
+      ],
+      "fact": "Plus il est bas, mieux c'est, mais une banque réglera rarement son seuil à cet endroit : une intrusion coûte trop cher."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "FOREST",
+      "clue": "Random ___ : des arbres entraînés avec du hasard, qui répondent ensemble",
+      "alt": [
+        "En anglais, là où poussent beaucoup d'arbres, même en machine learning"
+      ],
+      "fact": "Leo Breiman a formalisé la version aléatoire en 2001 : des arbres imparfaits mais variés se corrigent entre eux."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "MSLE",
+      "clue": "Moyenne des carrés des écarts entre logarithmes du réel et du prédit (sigle)",
+      "alt": [
+        "Sigle : erreur quadratique calculée à l'échelle log, sans racine carrée"
+      ],
+      "fact": "Elle juge les rapports plus que les écarts, et punit davantage la sous-estimation que la surestimation."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "COVERAGE",
+      "clue": "Part des vraies valeurs qui tombent bien dans les intervalles annoncés",
+      "alt": [
+        "En anglais, « test ___ » : la part du code exécutée par les tests"
+      ],
+      "fact": "Un intervalle allant de moins l'infini à plus l'infini a un score parfait, et ne sert strictement à rien."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "SSB",
+      "clue": "Sigle en SS… (« between ») : somme des carrés entre les groupes",
+      "alt": [
+        "Sigle en SS… : à quel point les centres des groupes s'écartent du centre global"
+      ],
+      "fact": "L'analyse de variance de Fisher la compare à la dispersion interne : des groupes vraiment distincts la font dominer."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "DATASET",
+      "clue": "Jeu de données, en anglais : des exemples tous décrits de la même façon",
+      "alt": [
+        "`load_iris()` en renvoie un tout prêt, avec ses 150 fleurs"
+      ],
+      "fact": "Gros ne veut pas dire fiable : en 1936, le Literary Digest a sondé 2,3 millions de personnes et s'est trompé de président."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "EVS",
+      "clue": "Part de la variance de la cible que la régression reproduit, biais ignoré (sigle)",
+      "alt": [
+        "`explained_variance_score` : son sigle"
+      ],
+      "fact": "Un modèle qui se trompe toujours de 1000 dans le même sens peut obtenir la note parfaite de 1."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "SAGA",
+      "clue": "Solveur à gradient stochastique de `LogisticRegression` acceptant la pénalité L1",
+      "alt": [
+        "En français, une histoire à épisodes ; en scikit-learn, un `solver`"
+      ],
+      "fact": "Il converge vite quand les variables ont des échelles comparables ; sinon, il peut traîner longtemps."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 13,
+      "col": 9,
+      "answer": "MDS",
+      "clue": "Sigle : placer des points en 2D en respectant au mieux leurs distances deux à deux",
+      "alt": [
+        "On lui donne un tableau de distances entre villes, il redessine la carte (sigle)"
+      ],
+      "fact": "La carte retrouvée à partir de distances peut sortir tournée ou en miroir : rien ne lui indique où est le nord."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "STUMP",
+      "clue": "Arbre de décision à une seule coupure : une racine et deux feuilles",
+      "alt": [
+        "`DecisionTreeClassifier(max_depth=1)` : le surnom anglais de cet arbre"
+      ],
+      "fact": "Une étude de Holte, en 1993, montrait que des règles à un seul critère font souvent presque aussi bien que des arbres élaborés."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 3,
+      "answer": "MINKOWSKI",
+      "clue": "Distance à paramètre p : Manhattan si p vaut 1, euclidienne si p vaut 2",
+      "alt": [
+        "`KNeighborsClassifier(metric='___')` : le réglage par défaut"
+      ],
+      "fact": "Hermann Minkowski, qui lui a donné son nom, fut l'un des professeurs d'Einstein à Zurich."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "STUMPS",
+      "clue": "Arbres réduits à une seule question (pluriel anglais)",
+      "alt": [
+        "En forêt, les souches ; en boosting, des arbres de profondeur 1"
+      ],
+      "fact": "Il suffit que chacun fasse un peu mieux que le hasard pour qu'un boosting en tire un bon modèle."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "NORMS",
+      "clue": "L1 et L2 : des façons de mesurer la taille d'un vecteur (pluriel anglais)",
+      "alt": [
+        "Longueurs généralisées, ajoutées en pénalité pour calmer les gros coefficients"
+      ],
+      "fact": "La fameuse « L0 », qui compte les valeurs non nulles, usurpe son titre : mathématiquement, elle n'en est pas une."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "INSTANCE",
+      "clue": "Un exemple du jeu de données, soit une ligne du tableau",
+      "alt": [
+        "En anglais, ce que crée `new` en POO, et ce qu'un modèle doit classer"
+      ],
+      "fact": "La méthode des plus proches voisins est dite « à base » de ces exemples : elle les garde au lieu d'apprendre une formule."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "UNSEEN",
+      "clue": "Le vrai juge d'un modèle : les « ___ data », jamais montrées avant",
+      "alt": [
+        "En anglais, se dit d'une catégorie absente à l'entraînement, qu'un encodeur découvre"
+      ],
+      "fact": "Un modèle qui apprend par cœur peut faire un sans-faute sur ses révisions et s'effondrer à l'examen."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "HYPERPLANE",
+      "clue": "Frontière plate qui coupe l'espace en deux, quel que soit le nombre de dimensions",
+      "alt": [
+        "Droite en 2D, plan en 3D : son nom général en dimension n"
+      ],
+      "fact": "Le perceptron de Rosenblatt n'apprend qu'une frontière de ce genre : le simple « OU exclusif » le met en échec."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "CURE",
+      "clue": "Clustering hiérarchique à plusieurs points représentatifs par groupe (sigle)",
+      "alt": [
+        "Son sigle signifie aussi « remède » ; il suit des groupes aux formes allongées"
+      ],
+      "fact": "Publié en 1998, il rapproche ses représentants du centre pour que les points isolés pèsent moins."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "CENTROID",
+      "clue": "Point moyen d'un groupe, placé au milieu de ses membres",
+      "alt": [
+        "Le repère que K-Means déplace à chaque tour, jusqu'à ce qu'il se stabilise"
+      ],
+      "fact": "Il ne correspond souvent à aucun individu réel : la famille moyenne a des enfants à virgule."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "LOGLOSS",
+      "clue": "Perte qui punit très fort une probabilité sûre d'elle mais fausse",
+      "alt": [
+        "En classification, l'autre nom de l'entropie croisée, en un seul mot"
+      ],
+      "fact": "Annoncer 0 % pour ce qui arrive vraiment coûte l'infini : les bibliothèques rognent les probabilités pour l'éviter."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "AGENT",
+      "clue": "En apprentissage par renforcement, celui qui observe, agit et reçoit des récompenses",
+      "alt": [
+        "`action = ___.act(observation)` : qui décide ?"
+      ],
+      "fact": "En 2017, AlphaGo Zero a appris le go en ne jouant que contre lui-même, sans aucune partie humaine."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "SMAPE",
+      "clue": "Erreur en % qui divise l'écart par la moyenne du réel et du prédit (sigle)",
+      "alt": [
+        "La version « symétrique » d'une erreur relative en pourcentage (sigle)"
+      ],
+      "fact": "Malgré son nom, elle n'est pas vraiment symétrique : à écart égal, sous-estimer coûte plus que surestimer."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "MARS",
+      "clue": "Sigle : régression en segments brisés qui choisit seule ses points de rupture",
+      "alt": [
+        "La méthode de Friedman au nom de planète, bâtie sur des fonctions charnières"
+      ],
+      "fact": "Son nom est une marque déposée : des bibliothèques libres ont dû la rebaptiser « Earth »."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "ADABOOST",
+      "clue": "Ensemble qui redonne plus de poids aux exemples ratés à chaque tour",
+      "alt": [
+        "Algorithme de boosting de Freund et Schapire, récompensé par le prix Gödel"
+      ],
+      "fact": "Il est sensible aux étiquettes fausses : il s'acharne sur des exemples impossibles à réussir."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "ARM",
+      "clue": "En anglais, on « pull an ___ » pour essayer une option d'un problème de bandit",
+      "alt": [
+        "En bandit, chaque option à tester : le levier de la machine à sous (en anglais)"
+      ],
+      "fact": "Le nom vient des machines à sous, surnommées « bandits manchots » à cause de leur unique levier."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 12,
+      "col": 1,
+      "answer": "VOTING",
+      "clue": "Combiner des modèles différents en suivant l'avis de la majorité (en -ing)",
+      "alt": [
+        "`___Regressor` fait la moyenne des prédictions de modèles différents"
+      ],
+      "fact": "En version « soft », on moyenne les probabilités : un modèle très sûr de lui peut renverser deux hésitants."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "SPLINE",
+      "clue": "Courbe lisse faite de morceaux de polynômes raccordés entre eux",
+      "alt": [
+        "Au départ une latte souple de dessinateur, aujourd'hui une courbe par morceaux"
+      ],
+      "fact": "Un seul polynôme de haut degré ondule follement aux bords ; plusieurs petits morceaux se tiennent bien mieux."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 13,
+      "col": 11,
+      "answer": "SPLITS",
+      "clue": "Dans un arbre de décision, les questions qui coupent les données (pluriel anglais)",
+      "alt": [
+        "Découpages successifs qu'un arbre choisit pour démêler les classes (en anglais)"
+      ],
+      "fact": "L'arbre choisit chaque coupure sans penser à la suivante : un glouton, pas un joueur d'échecs."
+    },
+    {
+      "number": 30,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "SVM",
+      "clue": "Modèle qui sépare deux classes avec la marge la plus large possible (sigle)",
+      "alt": [
+        "Seuls les points les plus proches de la frontière le « supportent » (sigle)"
+      ],
+      "fact": "L'astuce du noyau, proposée en 1992 par Boser, Guyon et Vapnik, lui permet de tracer des frontières courbes."
+    }
+  ],
+  "lock": {
+    "word": 28,
+    "keys": [
+      10,
+      13
+    ]
+  }
+}

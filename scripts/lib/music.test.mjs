@@ -6,8 +6,8 @@ import { ECHO, TRACK_FNS } from "../../src/tracks.ts";
 // #221 Musique par branche : une piste par branche, tempo par palier de combo, découverte une seule fois
 
 test("une piste par branche, plus l'accueil", () => {
-  assert.deepEqual([...TRACKS], ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring"]);
-  for (const t of ["git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring"]) assert.equal(trackFor(t), t);
+  assert.deepEqual([...TRACKS], ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring", "data"]);
+  for (const t of ["git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring", "data"]) assert.equal(trackFor(t), t);
   for (const id of TRACKS) assert.equal(typeof TRACK_FNS[id], "function", id);
   // git init joue la piste de git ; une branche sans piste à elle aussi
   assert.equal(trackFor("init"), "git");
@@ -27,6 +27,7 @@ test("tempo par palier de combo, comme dans le ticket", () => {
   assert.deepEqual(TEMPO.securite, [84, 94, 104, 114, 124]);
   assert.deepEqual(TEMPO.iac, [80, 90, 100, 110, 122]);
   assert.deepEqual(TEMPO.spring, [96, 104, 112, 120, 130]);
+  assert.deepEqual(TEMPO.data, TEMPO.git); // en attendant la musique de ML/Data
   for (const id of TRACKS) if (id !== "home") for (let l = 1; l < 5; l++) assert.ok(tempoOf(id, l) > tempoOf(id, l - 1), `${id} ${l}`);
   assert.equal(tempoOf("tests", 9), 132);
   assert.equal(tempoOf("tests", -1), 88);
