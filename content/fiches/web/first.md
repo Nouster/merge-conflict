@@ -2,7 +2,7 @@
 mot: FIRST
 titre: "First"
 niveau: 2
-voir_aussi: [STREAM, SORT]
+voir_aussi: [SORT]
 docs:
   - titre: "Javadoc – Stream (Oracle)"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html

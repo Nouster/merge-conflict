@@ -2,7 +2,7 @@
 mot: ONCALL
 titre: "Astreinte"
 niveau: 1
-voir_aussi: [SCRUM, WASTE, DEVOPS]
+voir_aussi: [WASTE, DEVOPS]
 docs:
   - titre: "Google SRE – Astreinte"
     url: https://sre.google/sre-book/being-on-call/

@@ -4,11 +4,7 @@
   "title": "Coder une API en Java",
   "branch": "feat/java",
   "seed": 3,
-  "mystery": {
-    "answer": "CONTROLLER",
-    "clue": "Classe Spring qui reçoit les requêtes HTTP et délègue la logique au service",
-    "fact": "Spring 4 a introduit @RestController, qui évite d'ajouter @ResponseBody à chaque méthode."
-  },
+  "mystery": {"answer": "CONTROLLER", "clue": "Classe Spring qui reçoit les requêtes HTTP et délègue la logique au service", "fact": "Spring 4 a introduit @RestController, qui évite d'ajouter @ResponseBody à chaque méthode."},
   "words": [
     {"answer": "RETRY", "clue": "Relancer automatiquement un appel qui a échoué à cause d'une erreur passagère", "alt": ["Nouvel essai après échec d'un appel réseau, souvent espacé par un backoff"], "fact": "Un backoff exponentiel double l'attente entre deux essais pour ne pas accabler un service en difficulté."},
     {"answer": "PROFILE", "clue": "Ensemble nommé de réglages activé selon l'environnement (dev, prod…) dans Spring ou Maven", "alt": ["Réglages propres à un environnement, sélectionnés au lancement par un paramètre"], "fact": "Dans Spring Boot, plusieurs profils peuvent être actifs en même temps, séparés par des virgules."},
@@ -24,9 +20,6 @@
     {"answer": "HMAC", "clue": "Code d'authentification de message à clé secrète, basé sur une fonction de hachage", "alt": ["Signature symétrique : la même clé signe et vérifie le message"], "fact": "Le H de cette construction vient de « hash-based » : elle s'appuie sur une fonction de hachage comme SHA-256."},
     {"answer": "SERVICE", "clue": "Classe métier qui porte la logique, appelée par les contrôleurs et les tests", "alt": ["Composant Spring annoté pour la logique métier, entre le contrôleur et le dépôt"], "fact": "L'annotation @Service n'ajoute presque aucun comportement : elle sert surtout à la lisibilité."},
     {"answer": "TAGS", "clue": "Étiquettes OpenAPI (Swagger) qui regroupent les endpoints d'une documentation d'API", "alt": ["Champ d'une opération OpenAPI qui la range sous un groupe dans la documentation"], "fact": "Ce regroupement ne change rien à l'API : il organise la documentation et le code généré."},
-    {"answer": "STREAM", "clue": "Flux de données lu et traité élément par élément, sans tout charger en mémoire", "alt": ["Interface Java qui enchaîne map, filter et collect sur une séquence d'éléments"], "fact": "Un stream Java est à usage unique : une fois consommé, il ne peut pas être relu."},
-    {"answer": "GUIDE", "clue": "Tutoriel pas à pas publié par Spring, comme « Building a RESTful Web Service »", "alt": ["Document d'apprentissage court : un exemple complet d'un seul sujet"], "fact": "Les guides Spring sont des tutoriels dont le code source est publié et versionné sur GitHub."},
-    {"answer": "BEAN", "clue": "Objet géré par le conteneur Spring, créé et relié à ses collaborateurs", "alt": ["Instance Java dont le cycle de vie est confié au conteneur IoC"], "fact": "Par défaut, Spring crée une seule instance de chaque bean, appelée singleton."},
     {"answer": "BEARER", "clue": "Type de jeton d'accès envoyé dans l'en-tête Authorization, sans mot de passe", "alt": ["Quiconque porte le jeton peut l'utiliser : le serveur ne demande pas de preuve d'identité"], "fact": "Bearer signifie « porteur » : celui qui détient le jeton peut s'en servir."},
     {"answer": "MATRIX", "clue": "Paramètres insérés dans un segment de chemin, séparés par « ; » : /livres;genre=sf", "alt": ["Complétez `@___Param`, qui lit en JAX-RS des valeurs placées avant le « ? »"], "fact": "Beaucoup de frameworks les ignorent, car ils ne font pas partie des paramètres de requête classiques."},
     {"answer": "SORTING", "clue": "Ordonner des éléments selon un critère, par exemple des produits par prix", "alt": ["Classer une liste côté serveur (ORDER BY) ou côté client, selon le critère choisi"], "fact": "Le tri utilisé par Java pour les objets (TimSort) est stable : les égalités gardent leur ordre."},
@@ -40,8 +33,11 @@
     {"answer": "JERSEY", "clue": "Implémentation de référence de JAX-RS pour créer des API REST en Java", "alt": ["Framework Java d'Eclipse qui relie des classes annotées à des requêtes HTTP"], "fact": "Le projet Jersey fournit aussi un client HTTP, en plus du côté serveur."},
     {"answer": "GRADLE", "clue": "Outil de build Java, piloté par des scripts Groovy ou Kotlin", "alt": ["Successeur d'Ant et de Maven, qui décrit le build dans un fichier de script"], "fact": "Le script wrapper du projet télécharge automatiquement la version de l'outil qu'il demande."},
     {"answer": "LOGGER", "clue": "Objet qui écrit des messages horodatés par niveau (info, warn, error)", "alt": ["Composant qui consigne les événements d'une application, filtrables par niveau"], "fact": "SLF4J est une façade : elle laisse le choix de l'implémentation, comme Logback, derrière son API."},
-    {"answer": "GUAVA", "clue": "Bibliothèque Java de Google : collections immuables, caches et utilitaires", "alt": ["Boîte à outils de Google qui complète les collections du langage Java"], "fact": "Les collections immuables de Guava ont inspiré List.of, arrivée avec Java 9."},
-    {"answer": "THREAD", "clue": "Chemin d'exécution léger d'un processus, qui partage sa mémoire avec les autres", "alt": ["Dans un serveur, souvent réutilisé via un pool plutôt que créé à chaque requête"], "fact": "Un thread daemon ne bloque pas la fermeture de la JVM, contrairement à un thread normal."}
+    {"answer": "THREAD", "clue": "Chemin d'exécution léger d'un processus, qui partage sa mémoire avec les autres", "alt": ["Dans un serveur, souvent réutilisé via un pool plutôt que créé à chaque requête"], "fact": "Un thread daemon ne bloque pas la fermeture de la JVM, contrairement à un thread normal."},
+    {"answer": "PRAGMA", "clue": "`___: no-cache`, le vieil équivalent HTTP/1.0.", "alt": ["Vieil en-tête de cache encore envoyé par prudence."], "fact": "Certains clients envoient encore `no-cache` dans cet en-tête, pour les anciens proxys HTTP/1.0."},
+    {"answer": "RPC", "clue": "Sigle : appeler une procédure distante comme une fonction locale.", "alt": ["`g___` en est une variante sur HTTP/2."], "fact": "NFS s'appuie historiquement sur ONC RPC, un mécanisme d'appel distant né dans les années 1980."},
+    {"answer": "SPEC", "clue": "Abréviation du document qui définit un protocole ou une API.", "alt": ["`OpenAPI ___` décrit chaque route."], "fact": "La RFC 9110 définit la sémantique commune de HTTP, quelle que soit la version du protocole."},
+    {"answer": "JSON", "clue": "`Content-Type: application/___`", "alt": ["`res.___()` lit le corps d'une réponse `fetch`."], "fact": "Son nom signifie JavaScript Object Notation, mais il est utilisé avec presque tous les langages."}
   ],
   "layout": [
     "2 8 across RETRY",
@@ -58,9 +54,6 @@
     "9 6 down HMAC",
     "3 0 across SERVICE",
     "6 9 across TAGS",
-    "6 12 down STREAM",
-    "9 8 across GUIDE",
-    "7 3 down BEAN",
     "0 2 down BEARER",
     "13 2 down MATRIX",
     "0 11 down SORTING",
@@ -74,7 +67,10 @@
     "1 1 across JERSEY",
     "14 0 across GRADLE",
     "11 0 down LOGGER",
-    "12 11 down GUAVA",
-    "14 7 across THREAD"
+    "14 7 across THREAD",
+    "9 11 down PRAGMA",
+    "9 10 across RPC",
+    "6 12 down SPEC",
+    "8 2 down JSON"
   ]
 }

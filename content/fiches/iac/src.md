@@ -2,7 +2,7 @@
 mot: SRC
 titre: src
 niveau: 1
-voir_aussi: [LINEINFILE, FICHIER, TEMPLATES]
+voir_aussi: [FICHIER, TEMPLATES]
 docs:
   - titre: Documentation d'Ansible – Module copy
     url: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/copy_module.html

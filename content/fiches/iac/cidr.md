@@ -2,7 +2,7 @@
 mot: CIDR
 titre: CIDR
 niveau: 2
-voir_aussi: [ROUTE, LAN]
+voir_aussi: [ROUTE]
 docs:
   - titre: Documentation d'AWS – Blocs CIDR d'un VPC
     url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html

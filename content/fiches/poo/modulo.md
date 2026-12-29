@@ -1,7 +1,7 @@
 ---
 mot: MODULO
 titre: "Modulo"
-niveau: 1
+niveau: 2
 voir_aussi: [OPERATOR, INT]
 docs:
   - titre: "The Java Tutorials – Operators"

@@ -38,8 +38,8 @@
         6
       ],
       [
-        7,
-        7
+        8,
+        2
       ],
       [
         9,
@@ -65,7 +65,7 @@
       "fact": "La façade n'interdit pas d'accéder directement à ces classes si besoin."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "across",
       "row": 2,
       "col": 3,
@@ -77,7 +77,7 @@
       "fact": "L'idée vient des tubes d'Unix."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "across",
       "row": 3,
       "col": 0,
@@ -89,7 +89,19 @@
       "fact": "Un type précis évite de confondre deux chaînes."
     },
     {
-      "number": 8,
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 10,
+      "answer": "MAP",
+      "clue": "`registry = new Hash___<String, Supplier<Shape>>();`",
+      "alt": [
+        "`stream.___(mapper::toDto)`"
+      ],
+      "fact": "Elle remplace souvent une longue suite de `if`."
+    },
+    {
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 3,
@@ -101,7 +113,7 @@
       "fact": "En REST, le même mot désigne ce que désigne une URL."
     },
     {
-      "number": 11,
+      "number": 13,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -113,7 +125,7 @@
       "fact": "C'est le style le plus répandu et le plus simple à expliquer."
     },
     {
-      "number": 12,
+      "number": 14,
       "dir": "across",
       "row": 6,
       "col": 10,
@@ -125,7 +137,7 @@
       "fact": "Le nom vient du raccord en T de plomberie."
     },
     {
-      "number": 13,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 7,
@@ -137,7 +149,7 @@
       "fact": "Elle porte un type et parfois une charge utile."
     },
     {
-      "number": 14,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -149,7 +161,7 @@
       "fact": "La clé de répartition se change difficilement."
     },
     {
-      "number": 16,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 4,
@@ -161,7 +173,7 @@
       "fact": "Ces bugs sont difficiles à reproduire."
     },
     {
-      "number": 17,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 9,
@@ -173,7 +185,7 @@
       "fact": "Un échec précoce est plus facile à diagnostiquer."
     },
     {
-      "number": 19,
+      "number": 21,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -185,7 +197,7 @@
       "fact": "Un arbre en est un cas sans cycle."
     },
     {
-      "number": 22,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 6,
@@ -197,31 +209,7 @@
       "fact": "L'annulation s'appuie sur cette opération."
     },
     {
-      "number": 23,
-      "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "AOT",
-      "clue": "Sigle : compilation faite avant l'exécution, contraire du JIT.",
-      "alt": [
-        "GraalVM native-image l'utilise."
-      ],
-      "fact": "Elle accélère le démarrage."
-    },
-    {
-      "number": 25,
-      "dir": "across",
-      "row": 15,
-      "col": 0,
-      "answer": "HEAP",
-      "clue": "Zone mémoire Java où vivent les objets créés par `new`.",
-      "alt": [
-        "`-Xmx512m` borne la taille du ___."
-      ],
-      "fact": "Le ramasse-miettes le nettoie."
-    },
-    {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 15,
       "col": 5,
@@ -233,7 +221,7 @@
       "fact": "Le ramasse-miettes peut le supprimer s'il n'est que faiblement référencé."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -245,7 +233,7 @@
       "fact": "Avec Spring Data, il insère ou met à jour."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 3,
@@ -305,7 +293,19 @@
       "fact": "Ajouter un type d'élément oblige à changer les visiteurs."
     },
     {
-      "number": 6,
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "SRP",
+      "clue": "Sigle : une classe n'a qu'une seule raison de changer.",
+      "alt": [
+        "`class UserServiceMailerPdf` le viole (sigle)."
+      ],
+      "fact": "C'est le « S » de SOLID, lié aux acteurs qui demandent les changements."
+    },
+    {
+      "number": 7,
       "dir": "down",
       "row": 2,
       "col": 5,
@@ -317,7 +317,7 @@
       "fact": "Jon Postel l'a formulée pour les protocoles d'Internet."
     },
     {
-      "number": 9,
+      "number": 11,
       "dir": "down",
       "row": 4,
       "col": 7,
@@ -329,7 +329,7 @@
       "fact": "La Clean Architecture les met au centre."
     },
     {
-      "number": 10,
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 12,
@@ -341,7 +341,7 @@
       "fact": "Chaque changement demande l'accord des deux équipes."
     },
     {
-      "number": 11,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 2,
@@ -353,7 +353,7 @@
       "fact": "Il cache les dépendances, contrairement à l'injection."
     },
     {
-      "number": 15,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 4,
@@ -365,7 +365,7 @@
       "fact": "Jeter vaut parfois mieux que saturer la mémoire."
     },
     {
-      "number": 17,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 9,
@@ -377,7 +377,7 @@
       "fact": "Passer par elles évite d'éparpiller les `new`."
     },
     {
-      "number": 18,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 11,
@@ -389,7 +389,7 @@
       "fact": "Il doit être immuable pour être partagé."
     },
     {
-      "number": 20,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 3,
@@ -401,7 +401,7 @@
       "fact": "Il ignore qu'on l'adapte."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 7,
@@ -413,7 +413,7 @@
       "fact": "En Java, c'est le rôle de `this`."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 5,
@@ -425,7 +425,7 @@
       "fact": "Le concept a été formalisé en 2003."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "down",
       "row": 15,
       "col": 0,

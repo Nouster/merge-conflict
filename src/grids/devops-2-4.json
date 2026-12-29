@@ -164,13 +164,25 @@
       "number": 17,
       "dir": "across",
       "row": 12,
-      "col": 2,
-      "answer": "ITERATION",
-      "clue": "Cycle court qui produit un résultat à montrer et à corriger.",
+      "col": 1,
+      "answer": "GATE",
+      "clue": "Point de contrôle qui bloque la promotion tant qu'une condition n'est pas remplie.",
       "alt": [
-        "Chaque sprint en est une."
+        "Sonar : « Quality ___ » en échec, le pipeline s'arrête."
       ],
-      "fact": "Des cycles courts réduisent le coût d'une mauvaise idée."
+      "fact": "Une approbation manuelle avant la production en est une."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "TINI",
+      "clue": "Mini processus init pour conteneur, qui relaie les signaux.",
+      "alt": [
+        "`ENTRYPOINT [\"/sbin/___\", \"--\"]`"
+      ],
+      "fact": "`docker run --init` l'ajoute sans modifier l'image."
     },
     {
       "number": 21,
@@ -363,18 +375,6 @@
         "`npm version ___` pour une correction."
       ],
       "fact": "Les outils de mise à jour peuvent être réglés pour les fusionner tout seuls."
-    },
-    {
-      "number": 18,
-      "dir": "down",
-      "row": 12,
-      "col": 6,
-      "answer": "ADD",
-      "clue": "Instruction qui copie et sait aussi extraire une archive ou lire une URL.",
-      "alt": [
-        "Préférez `COPY`, sauf pour ces cas, à ___."
-      ],
-      "fact": "Sa magie surprend : d'où la préférence pour `COPY`."
     },
     {
       "number": 19,

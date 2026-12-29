@@ -2,7 +2,7 @@
 mot: PULL
 titre: "Consommation en mode pull"
 niveau: 3
-voir_aussi: [KAFKA, CELERY]
+voir_aussi: [KAFKA]
 docs:
   - titre: "Apache Kafka – API consommateur"
     url: https://kafka.apache.org/documentation/#consumerapi

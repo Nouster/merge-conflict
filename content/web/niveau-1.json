@@ -4,23 +4,17 @@
   "title": "Premières requêtes",
   "branch": "feat/echanges",
   "seed": 1,
-  "mystery": {
-    "answer": "INTERNET",
-    "clue": "Réseau mondial de réseaux interconnectés par le protocole IP",
-    "fact": "Son ancêtre ARPANET a transmis son premier message en 1969, de l'UCLA au SRI."
-  },
+  "mystery": {"answer": "INTERNET", "clue": "Réseau mondial de réseaux interconnectés par le protocole IP", "fact": "Son ancêtre ARPANET a transmis son premier message en 1969, de l'UCLA au SRI."},
   "words": [
     {"answer": "CACHE", "clue": "Mémoire qui garde une copie d'une ressource pour la servir plus vite", "alt": ["Stockage temporaire d'une réponse, réutilisé tant qu'il reste valide"], "fact": "Le mot vient du français « cacher » : une cachette où l'on range une copie des données."},
     {"answer": "MESSAGE", "clue": "Unité d'échange HTTP, émise par le client ou le serveur, avec un corps", "alt": ["Ce qui circule entre deux machines : une ligne de départ, des en-têtes, un corps"], "fact": "Un message HTTP commence par une ligne de départ, suivie des en-têtes, puis d'un corps facultatif."},
     {"answer": "TYPE", "clue": "Étiquette MIME qui indique le format d'un contenu, ex. image/png", "alt": ["Nature d'un fichier, ex. image/jpeg ou application/pdf"], "fact": "Un type MIME s'écrit en deux parties séparées par une barre oblique, comme image/png."},
     {"answer": "PROTOCOL", "clue": "Ensemble de règles qui fixent comment deux machines échangent des données", "alt": ["Convention d'échange entre machines, comme HTTP ou FTP"], "fact": "Le mot vient du grec « protokollon », la première feuille collée au début d'un manuscrit."},
     {"answer": "JSON", "clue": "Format texte léger d'objets clé-valeur, très utilisé par les API", "alt": ["Notation lisible d'objets et de tableaux, sans commentaires permis"], "fact": "Son nom signifie JavaScript Object Notation, mais il est utilisé avec presque tous les langages."},
-    {"answer": "PING", "clue": "Requête de test qui vérifie qu'une machine répond sur le réseau", "alt": ["Commande qui mesure le temps d'aller-retour vers une machine"], "fact": "Le nom de la commande rappelle le sonar : un signal part, un écho revient."},
     {"answer": "LENGTH", "clue": "En-tête HTTP qui indique la taille du corps, en octets", "alt": ["Nombre d'octets d'un corps de message, donné à l'avance"], "fact": "Content-Length compte des octets, pas des caractères : le « é » en UTF-8 en occupe deux."},
     {"answer": "SITE", "clue": "Ensemble de pages web liées, publiées sous un même domaine", "alt": ["Ce qu'on trouve sous une adresse, avec toutes ses pages reliées"], "fact": "Un site statique peut être servi sans aucun calcul côté serveur : des fichiers, tout simplement."},
     {"answer": "TLS", "clue": "Protocole de chiffrement qui a remplacé SSL, utilisé aujourd'hui par HTTPS", "alt": ["Successeur de SSL, qui chiffre et authentifie la connexion"], "fact": "SSL est l'ancêtre de TLS ; ses versions sont obsolètes et ne doivent plus être utilisées."},
     {"answer": "OFFLINE", "clue": "Hors ligne : appareil sans accès au réseau", "alt": ["Sans connexion : l'appareil n'atteint plus aucun réseau"], "fact": "navigator.onLine peut valoir true alors que la connexion vers le web ne fonctionne pas."},
-    {"answer": "ETHERNET", "clue": "Norme de réseau filaire la plus répandue pour les réseaux locaux", "alt": ["Câblage local relié à une prise RJ45, qui transporte des trames"], "fact": "Ethernet a été développé au Xerox PARC, dans les années 1970."},
     {"answer": "NETWORK", "clue": "Ensemble de machines reliées pour échanger des données", "alt": ["Ensemble d'équipements reliés par des câbles ou des ondes"], "fact": "Internet est un réseau de réseaux : des milliers d'opérateurs interconnectés entre eux."},
     {"answer": "STATIC", "clue": "Qui reste identique pour tous les visiteurs, servi tel quel", "alt": ["Figé : le même fichier est renvoyé à chaque requête"], "fact": "Un site statique peut tenir sur un simple hébergement de fichiers, sans serveur d'application."},
     {"answer": "STATUS", "clue": "Code à trois chiffres renvoyé par le serveur, comme 404 ou 200", "alt": ["Résultat d'une réponse HTTP, donné sur sa première ligne par un nombre et une phrase"], "fact": "Le code 418 « I'm a teapot » vient d'un canular, et les serveurs l'utilisent rarement."},
@@ -41,7 +35,9 @@
     {"answer": "SECURE", "clue": "Qui est chiffré et vérifie l'identité du serveur, comme HTTPS", "alt": ["Protégé contre les écoutes grâce au chiffrement des échanges"], "fact": "La géolocalisation n'est disponible que dans un contexte sécurisé, comme en HTTPS."},
     {"answer": "RESPONSE", "clue": "Ce que le serveur renvoie après une requête, avec son code et son corps", "alt": ["Message de retour HTTP : ligne de statut, en-têtes et corps éventuel"], "fact": "Le code 204 signifie « succès sans contenu » : la réponse n'a pas de corps."},
     {"answer": "QUERY", "clue": "Partie d'une URL après le point d'interrogation, qui porte des paramètres", "alt": ["Chaîne de paramètres ajoutée à une URL après le ?"], "fact": "Le fragment placé après le # n'est jamais envoyé au serveur, contrairement à la query."},
-    {"answer": "REQUEST", "clue": "Message envoyé par un client pour demander une ressource à un serveur", "alt": ["Demande HTTP : méthode, URL, en-têtes et éventuellement un corps"], "fact": "Un navigateur envoie plusieurs requêtes pour une seule page : HTML, CSS, images, scripts."}
+    {"answer": "REQUEST", "clue": "Message envoyé par un client pour demander une ressource à un serveur", "alt": ["Demande HTTP : méthode, URL, en-têtes et éventuellement un corps"], "fact": "Un navigateur envoie plusieurs requêtes pour une seule page : HTML, CSS, images, scripts."},
+    {"answer": "IDEMPOTENT", "clue": "Se dit d'une requête qu'on peut rejouer sans changer davantage le serveur.", "alt": ["`PUT` et `DELETE` le sont, `POST` non."], "fact": "Une clé d'idempotence permet de rejouer sans risque un paiement."},
+    {"answer": "NAN", "clue": "`Number(\"abc\")` renvoie cette valeur spéciale.", "alt": ["`parseInt(\"x\")` donne ___."], "fact": "typeof NaN renvoie 'number' : une valeur issue d'un calcul raté reste classée comme nombre."}
   ],
   "layout": [
     "14 0 across CACHE",
@@ -49,12 +45,10 @@
     "6 3 down TYPE",
     "8 3 across PROTOCOL",
     "2 3 across JSON",
-    "15 7 down PING",
     "13 9 down LENGTH",
     "9 0 across SITE",
     "12 0 across TLS",
     "5 10 down OFFLINE",
-    "17 2 across ETHERNET",
     "5 6 across NETWORK",
     "9 0 down STATIC",
     "10 6 down STATUS",
@@ -75,6 +69,8 @@
     "12 2 down SECURE",
     "15 4 across RESPONSE",
     "11 8 across QUERY",
-    "11 11 down REQUEST"
+    "11 11 down REQUEST",
+    "17 0 across IDEMPOTENT",
+    "3 0 across NAN"
   ]
 }

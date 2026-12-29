@@ -2,7 +2,7 @@
 mot: TRUST
 titre: "Confiance"
 niveau: 1
-voir_aussi: [SHARING, AGILE, ISSUE]
+voir_aussi: [SHARING, ISSUE]
 docs:
   - titre: "DORA – Confiance"
     url: https://dora.dev/capabilities/generative-organizational-culture/

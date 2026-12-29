@@ -2,7 +2,7 @@
 mot: METRIC
 titre: "Métrique"
 niveau: 1
-voir_aussi: [BLAME, LEAN, SCRUM]
+voir_aussi: [BLAME, LEAN]
 docs:
   - titre: "Prometheus – Métrique"
     url: https://prometheus.io/docs/concepts/metric_types/

@@ -2,7 +2,7 @@
 mot: PROTOCOL
 titre: Protocole
 niveau: 1
-voir_aussi: [MESSAGE, PING, FTP]
+voir_aussi: [MESSAGE, FTP]
 docs:
   - titre: "MDN – Glossaire : Protocole"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Protocol

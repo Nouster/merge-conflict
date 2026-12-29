@@ -4,285 +4,48 @@
   "title": "Écrire un workflow",
   "branch": "ci/yaml",
   "seed": 9,
-  "mystery": {
-    "answer": "AUTOMATION",
-    "clue": "Faire exécuter par des machines les tâches répétitives, à la place des humains.",
-    "fact": "Une tâche manuelle répétée est une source d'oublis : le script, lui, n'oublie pas."
-  },
+  "mystery": {"answer": "AUTOMATION", "clue": "Faire exécuter par des machines les tâches répétitives, à la place des humains.", "fact": "Une tâche manuelle répétée est une source d'oublis : le script, lui, n'oublie pas."},
   "words": [
-    {
-      "answer": "TICKET",
-      "clue": "Fiche qui décrit un travail ou un bug à traiter.",
-      "alt": [
-        "Jira en gère des milliers ; on le ferme quand c'est fait."
-      ],
-      "fact": "Citer son numéro dans le commit garde la trace du pourquoi."
-    },
-    {
-      "answer": "LABEL",
-      "clue": "Étiquette posée sur une issue ou un conteneur pour le classer.",
-      "alt": [
-        "`runs-on: [self-hosted, gpu]` : `gpu` en est une."
-      ],
-      "fact": "Sur un runner auto-hébergé, elles orientent les jobs vers la bonne machine."
-    },
-    {
-      "answer": "MINOR",
-      "clue": "Deuxième chiffre d'une version : nouveauté compatible.",
-      "alt": [
-        "`2.4.1` devient `2.5.0` : quel numéro a augmenté, en anglais ?"
-      ],
-      "fact": "Avec SemVer, l'augmenter remet le numéro de correctif à zéro."
-    },
-    {
-      "answer": "VERSION",
-      "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
-      "alt": [
-        "`node --___` affiche ce numéro."
-      ],
-      "fact": "Deux livraisons différentes ne doivent jamais porter le même."
-    },
-    {
-      "answer": "UNIT",
-      "clue": "Type de test qui vérifie une seule petite partie du code, isolée.",
-      "alt": [
-        "___ test : rapide, il n'appelle ni réseau ni base."
-      ],
-      "fact": "La pyramide des tests en recommande beaucoup, à la base."
-    },
-    {
-      "answer": "WASTE",
-      "clue": "En démarche lean, tout ce qui consomme du temps sans apporter de valeur.",
-      "alt": [
-        "Attentes, reprises et travail inutile : en anglais, ce gaspillage."
-      ],
-      "fact": "Le lean en compte plusieurs familles, héritées de l'usine Toyota."
-    },
-    {
-      "answer": "RETRO",
-      "clue": "Réunion de fin de sprint : ce qui a marché et ce qu'il faut changer.",
-      "alt": [
-        "Forme courte du bilan que l'équipe agile dresse à la fin d'un sprint."
-      ],
-      "fact": "Sans action décidée à la fin, elle tourne vite au simple défouloir."
-    },
-    {
-      "answer": "DOMAIN",
-      "clue": "Nom lisible d'un site, comme `example.com`.",
-      "alt": [
-        "On l'achète chez un registraire et on le relie à une IP."
-      ],
-      "fact": "`example.com` est réservé aux exemples : personne ne peut l'acheter."
-    },
-    {
-      "answer": "USES",
-      "clue": "Clé d'une étape qui appelle une action existante.",
-      "alt": [
-        "`- ___: actions/checkout@v4`"
-      ],
-      "fact": "Une étape a soit cette clé, soit `run`, pas les deux."
-    },
-    {
-      "answer": "TLS",
-      "clue": "Protocole qui chiffre les échanges, successeur de SSL.",
-      "alt": [
-        "C'est lui qui se cache derrière le cadenas HTTPS."
-      ],
-      "fact": "Sa version 1.3 ouvre une connexion avec un seul aller-retour."
-    },
-    {
-      "answer": "PROD",
-      "clue": "Abréviation courante de l'environnement des vrais utilisateurs.",
-      "alt": [
-        "`NODE_ENV=___uction` : ses quatre premières lettres."
-      ],
-      "fact": "On évite d'y tester en premier : un bug y coûte cher."
-    },
-    {
-      "answer": "TEST",
-      "clue": "Vérification automatique que le code fait ce qu'on attend.",
-      "alt": [
-        "`npm ___` lance ceux du projet."
-      ],
-      "fact": "En CI, un échec bloque la suite de la pipeline."
-    },
-    {
-      "answer": "PIP",
-      "clue": "Gestionnaire de paquets de Python.",
-      "alt": [
-        "`___ install -r requirements.txt`."
-      ],
-      "fact": "Un environnement virtuel évite de mélanger les versions entre projets."
-    },
-    {
-      "answer": "MACOS",
-      "clue": "Système des Mac, runner `___-latest`.",
-      "alt": [
-        "Seul ce runner permet de construire une application iOS."
-      ],
-      "fact": "Sur GitHub, ses minutes coûtent bien plus cher que celles de Linux."
-    },
-    {
-      "answer": "HOTFIX",
-      "clue": "Correctif urgent livré directement en production.",
-      "alt": [
-        "Branche ___ : partie de `main` pour réparer vite."
-      ],
-      "fact": "Il faut ensuite le reporter dans la branche de développement."
-    },
-    {
-      "answer": "REGISTRY",
-      "clue": "Serveur qui stocke et distribue des paquets ou des images.",
-      "alt": [
-        "`docker push ghcr.io/org/app` y envoie une image."
-      ],
-      "fact": "npmjs.org, Maven Central et Docker Hub en sont les plus connus."
-    },
-    {
-      "answer": "SSL",
-      "clue": "Ancêtre de TLS ; son nom désigne encore les certificats web.",
-      "alt": [
-        "« Certificat ___ » : l'expression courante pour le HTTPS."
-      ],
-      "fact": "Toutes ses versions sont aujourd'hui abandonnées au profit de TLS."
-    },
-    {
-      "answer": "NEEDS",
-      "clue": "Clé qui fait attendre un job jusqu'à la fin d'un autre.",
-      "alt": [
-        "`___: build` avant le job de déploiement."
-      ],
-      "fact": "Sans elle, les jobs d'un workflow partent en parallèle."
-    },
-    {
-      "answer": "KANBAN",
-      "clue": "Méthode visuelle : des cartes qui avancent de colonne en colonne.",
-      "alt": [
-        "Elle limite le travail en cours, colonne par colonne."
-      ],
-      "fact": "Le mot japonais désignait des étiquettes dans les usines Toyota."
-    },
-    {
-      "answer": "TARGET",
-      "clue": "Dossier où Maven écrit les fichiers produits.",
-      "alt": [
-        "`ls ___/` : on y trouve le `.jar` après le build."
-      ],
-      "fact": "Il ne se committe pas : on l'ajoute au `.gitignore`."
-    },
-    {
-      "answer": "ALERT",
-      "clue": "Message envoyé à l'équipe quand une mesure dépasse un seuil.",
-      "alt": [
-        "Elle réveille l'astreinte à trois heures du matin."
-      ],
-      "fact": "Trop d'alertes inutiles, et plus personne ne les lit."
-    },
-    {
-      "answer": "MVN",
-      "clue": "Commande que l'on tape pour lancer Maven.",
-      "alt": [
-        "`___ clean install` dans le terminal."
-      ],
-      "fact": "Avec le wrapper du projet, on tape `./mvnw` à la place."
-    },
-    {
-      "answer": "OWNERSHIP",
-      "clue": "Une équipe est responsable de son service, du code à la production.",
-      "alt": [
-        "« You build it, you run it » résume ce principe."
-      ],
-      "fact": "La formule est attribuée à Werner Vogels, d'Amazon, en 2006."
-    },
-    {
-      "answer": "UPLOAD",
-      "clue": "Envoyer un fichier depuis le runner vers un stockage.",
-      "alt": [
-        "`actions/___-artifact` garde le résultat du build."
-      ],
-      "fact": "Un artefact permet de passer des fichiers d'un job à un autre."
-    },
-    {
-      "answer": "SYNTAX",
-      "clue": "Règles d'écriture d'un langage ; une faute arrête tout avant l'exécution.",
-      "alt": [
-        "`bash -n script.sh` ne vérifie que cela."
-      ],
-      "fact": "Un seul espace de travers suffit à casser un fichier YAML."
-    },
-    {
-      "answer": "GRADLE",
-      "clue": "Outil de build Java configuré en Groovy ou en Kotlin.",
-      "alt": [
-        "Android s'en sert pour construire les applications, avec des scripts Kotlin."
-      ],
-      "fact": "Il réutilise les résultats des tâches inchangées pour aller plus vite."
-    },
-    {
-      "answer": "WINDOWS",
-      "clue": "Système de Microsoft, proposé comme runner par `___-latest`.",
-      "alt": [
-        "Ses fins de ligne sont CRLF, contrairement à Linux."
-      ],
-      "fact": "Des chemins avec `\\` cassent souvent les scripts écrits pour Linux."
-    },
-    {
-      "answer": "SNAPSHOT",
-      "clue": "Version Maven en cours de travail, suffixe `-___`.",
-      "alt": [
-        "`1.3.0-___` : pas encore figée."
-      ],
-      "fact": "Maven retélécharge ces versions car leur contenu peut changer."
-    },
-    {
-      "answer": "STOP",
-      "clue": "Commande Docker qui arrête proprement un conteneur.",
-      "alt": [
-        "`docker ___ web` envoie SIGTERM puis attend."
-      ],
-      "fact": "Sans réponse après 10 secondes, Docker force l'arrêt avec SIGKILL."
-    },
-    {
-      "answer": "STATIC",
-      "clue": "Se dit d'un site fait de fichiers envoyés tels quels, sans calcul serveur.",
-      "alt": [
-        "GitHub Pages n'héberge que ce type de site."
-      ],
-      "fact": "Peu de serveur, donc rapide, peu coûteux et difficile à pirater."
-    },
-    {
-      "answer": "REMOTE",
-      "clue": "Dépôt Git distant, souvent nommé `origin`.",
-      "alt": [
-        "`git ___ -v` les liste avec leurs adresses."
-      ],
-      "fact": "Un même dépôt local peut en avoir plusieurs."
-    },
-    {
-      "answer": "DOCS",
-      "clue": "Les guides et modes d'emploi d'un projet, en raccourci anglais.",
-      "alt": [
-        "`___/README.md` : le dossier habituel des guides d'un dépôt."
-      ],
-      "fact": "Écrite à côté du code, elle se relit dans la même pull request."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "Jeton secret qui prouve son identité à la place d'un mot de passe.",
-      "alt": [
-        "`GITHUB____` est créé pour chaque job."
-      ],
-      "fact": "Il expire à la fin du job : un voleur a peu de temps pour s'en servir."
-    }
+    {"answer": "LABEL", "clue": "Étiquette posée sur une issue ou un conteneur pour le classer.", "alt": ["`runs-on: [self-hosted, gpu]` : `gpu` en est une."], "fact": "Sur un runner auto-hébergé, elles orientent les jobs vers la bonne machine."},
+    {"answer": "MINOR", "clue": "Deuxième chiffre d'une version : nouveauté compatible.", "alt": ["`2.4.1` devient `2.5.0` : quel numéro a augmenté, en anglais ?"], "fact": "Avec SemVer, l'augmenter remet le numéro de correctif à zéro."},
+    {"answer": "VERSION", "clue": "Numéro qui identifie une livraison, comme 2.4.1.", "alt": ["`node --___` affiche ce numéro."], "fact": "Deux livraisons différentes ne doivent jamais porter le même."},
+    {"answer": "UNIT", "clue": "Type de test qui vérifie une seule petite partie du code, isolée.", "alt": ["___ test : rapide, il n'appelle ni réseau ni base."], "fact": "La pyramide des tests en recommande beaucoup, à la base."},
+    {"answer": "WASTE", "clue": "En démarche lean, tout ce qui consomme du temps sans apporter de valeur.", "alt": ["Attentes, reprises et travail inutile : en anglais, ce gaspillage."], "fact": "Le lean en compte plusieurs familles, héritées de l'usine Toyota."},
+    {"answer": "DOMAIN", "clue": "Nom lisible d'un site, comme `example.com`.", "alt": ["On l'achète chez un registraire et on le relie à une IP."], "fact": "`example.com` est réservé aux exemples : personne ne peut l'acheter."},
+    {"answer": "USES", "clue": "Clé d'une étape qui appelle une action existante.", "alt": ["`- ___: actions/checkout@v4`"], "fact": "Une étape a soit cette clé, soit `run`, pas les deux."},
+    {"answer": "TLS", "clue": "Protocole qui chiffre les échanges, successeur de SSL.", "alt": ["C'est lui qui se cache derrière le cadenas HTTPS."], "fact": "Sa version 1.3 ouvre une connexion avec un seul aller-retour."},
+    {"answer": "PROD", "clue": "Abréviation courante de l'environnement des vrais utilisateurs.", "alt": ["`NODE_ENV=___uction` : ses quatre premières lettres."], "fact": "On évite d'y tester en premier : un bug y coûte cher."},
+    {"answer": "TEST", "clue": "Vérification automatique que le code fait ce qu'on attend.", "alt": ["`npm ___` lance ceux du projet."], "fact": "En CI, un échec bloque la suite de la pipeline."},
+    {"answer": "PIP", "clue": "Gestionnaire de paquets de Python.", "alt": ["`___ install -r requirements.txt`."], "fact": "Un environnement virtuel évite de mélanger les versions entre projets."},
+    {"answer": "MACOS", "clue": "Système des Mac, runner `___-latest`.", "alt": ["Seul ce runner permet de construire une application iOS."], "fact": "Sur GitHub, ses minutes coûtent bien plus cher que celles de Linux."},
+    {"answer": "HOTFIX", "clue": "Correctif urgent livré directement en production.", "alt": ["Branche ___ : partie de `main` pour réparer vite."], "fact": "Il faut ensuite le reporter dans la branche de développement."},
+    {"answer": "REGISTRY", "clue": "Serveur qui stocke et distribue des paquets ou des images.", "alt": ["`docker push ghcr.io/org/app` y envoie une image."], "fact": "npmjs.org, Maven Central et Docker Hub en sont les plus connus."},
+    {"answer": "SSL", "clue": "Ancêtre de TLS ; son nom désigne encore les certificats web.", "alt": ["« Certificat ___ » : l'expression courante pour le HTTPS."], "fact": "Toutes ses versions sont aujourd'hui abandonnées au profit de TLS."},
+    {"answer": "NEEDS", "clue": "Clé qui fait attendre un job jusqu'à la fin d'un autre.", "alt": ["`___: build` avant le job de déploiement."], "fact": "Sans elle, les jobs d'un workflow partent en parallèle."},
+    {"answer": "TARGET", "clue": "Dossier où Maven écrit les fichiers produits.", "alt": ["`ls ___/` : on y trouve le `.jar` après le build."], "fact": "Il ne se committe pas : on l'ajoute au `.gitignore`."},
+    {"answer": "ALERT", "clue": "Message envoyé à l'équipe quand une mesure dépasse un seuil.", "alt": ["Elle réveille l'astreinte à trois heures du matin."], "fact": "Trop d'alertes inutiles, et plus personne ne les lit."},
+    {"answer": "MVN", "clue": "Commande que l'on tape pour lancer Maven.", "alt": ["`___ clean install` dans le terminal."], "fact": "Avec le wrapper du projet, on tape `./mvnw` à la place."},
+    {"answer": "OWNERSHIP", "clue": "Une équipe est responsable de son service, du code à la production.", "alt": ["« You build it, you run it » résume ce principe."], "fact": "La formule est attribuée à Werner Vogels, d'Amazon, en 2006."},
+    {"answer": "UPLOAD", "clue": "Envoyer un fichier depuis le runner vers un stockage.", "alt": ["`actions/___-artifact` garde le résultat du build."], "fact": "Un artefact permet de passer des fichiers d'un job à un autre."},
+    {"answer": "SYNTAX", "clue": "Règles d'écriture d'un langage ; une faute arrête tout avant l'exécution.", "alt": ["`bash -n script.sh` ne vérifie que cela."], "fact": "Un seul espace de travers suffit à casser un fichier YAML."},
+    {"answer": "GRADLE", "clue": "Outil de build Java configuré en Groovy ou en Kotlin.", "alt": ["Android s'en sert pour construire les applications, avec des scripts Kotlin."], "fact": "Il réutilise les résultats des tâches inchangées pour aller plus vite."},
+    {"answer": "WINDOWS", "clue": "Système de Microsoft, proposé comme runner par `___-latest`.", "alt": ["Ses fins de ligne sont CRLF, contrairement à Linux."], "fact": "Des chemins avec `\\` cassent souvent les scripts écrits pour Linux."},
+    {"answer": "SNAPSHOT", "clue": "Version Maven en cours de travail, suffixe `-___`.", "alt": ["`1.3.0-___` : pas encore figée."], "fact": "Maven retélécharge ces versions car leur contenu peut changer."},
+    {"answer": "STOP", "clue": "Commande Docker qui arrête proprement un conteneur.", "alt": ["`docker ___ web` envoie SIGTERM puis attend."], "fact": "Sans réponse après 10 secondes, Docker force l'arrêt avec SIGKILL."},
+    {"answer": "STATIC", "clue": "Se dit d'un site fait de fichiers envoyés tels quels, sans calcul serveur.", "alt": ["GitHub Pages n'héberge que ce type de site."], "fact": "Peu de serveur, donc rapide, peu coûteux et difficile à pirater."},
+    {"answer": "REMOTE", "clue": "Dépôt Git distant, souvent nommé `origin`.", "alt": ["`git ___ -v` les liste avec leurs adresses."], "fact": "Un même dépôt local peut en avoir plusieurs."},
+    {"answer": "DOCS", "clue": "Les guides et modes d'emploi d'un projet, en raccourci anglais.", "alt": ["`___/README.md` : le dossier habituel des guides d'un dépôt."], "fact": "Écrite à côté du code, elle se relit dans la même pull request."},
+    {"answer": "TOKEN", "clue": "Jeton secret qui prouve son identité à la place d'un mot de passe.", "alt": ["`GITHUB____` est créé pour chaque job."], "fact": "Il expire à la fin du job : un voleur a peu de temps pour s'en servir."},
+    {"answer": "RATE", "clue": "Fonction PromQL qui transforme un compteur en valeur par seconde.", "alt": ["`sum(___(http_requests_total[5m]))`"], "fact": "Elle gère toute seule la remise à zéro d'un compteur au redémarrage."},
+    {"answer": "FLOW", "clue": "Le lean le veut continu : le travail avance sans attendre, du code à la production.", "alt": ["La première des Three Ways du DevOps porte sur ce mouvement de gauche à droite."], "fact": "Limiter le travail en cours est le moyen le plus sûr de l'accélérer."},
+    {"answer": "SPAN", "clue": "Une étape chronométrée à l'intérieur d'une trace distribuée.", "alt": ["Trace : un arbre dont chaque nœud est un ___ avec début et durée."], "fact": "OpenTelemetry relie chacun à son parent grâce à des identifiants."}
   ],
   "layout": [
-    "0 7 across TICKET",
     "2 2 across LABEL",
     "2 8 across MINOR",
     "4 2 across VERSION",
     "5 9 across UNIT",
     "6 0 across WASTE",
-    "9 0 across RETRO",
     "9 6 across DOMAIN",
     "11 4 across USES",
     "12 7 across TLS",
@@ -294,7 +57,6 @@
     "18 0 across REGISTRY",
     "0 2 down SSL",
     "0 5 down NEEDS",
-    "0 10 down KANBAN",
     "0 12 down TARGET",
     "2 3 down ALERT",
     "2 8 down MVN",
@@ -308,6 +70,9 @@
     "12 9 down STATIC",
     "13 1 down REMOTE",
     "13 3 down DOCS",
-    "13 12 down TOKEN"
+    "13 12 down TOKEN",
+    "9 0 across RATE",
+    "7 8 across FLOW",
+    "0 2 across SPAN"
   ]
 }

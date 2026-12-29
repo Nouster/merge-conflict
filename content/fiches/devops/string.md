@@ -1,7 +1,7 @@
 ---
 mot: STRING
 titre: "Chaîne de caractères"
-niveau: 1
+niveau: 2
 voir_aussi: [COMMENT, LABEL, PERMISSIONS]
 docs:
   - titre: "yaml.org – Chaîne de caractères"

@@ -29,36 +29,36 @@
         8
       ],
       [
-        8,
-        5
-      ],
-      [
-        2,
+        1,
         12
       ],
       [
-        7,
+        6,
         9
+      ],
+      [
+        6,
+        0
       ],
       [
         10,
         2
       ],
       [
-        1,
-        9
-      ],
-      [
-        4,
-        6
-      ],
-      [
-        7,
-        12
+        14,
+        1
       ],
       [
         18,
-        11
+        9
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        3,
+        5
       ]
     ]
   },
@@ -112,7 +112,7 @@
       "fact": "Sous pression, on vérifie moins : raccrocher et rappeler soi-même casse le piège."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -124,7 +124,7 @@
       "fact": "Le nuage, ce sont des ordinateurs bien réels, rangés dans des centres de données."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
       "row": 7,
       "col": 7,
@@ -136,19 +136,19 @@
       "fact": "En 2016, Mirai a enrôlé des caméras et des routeurs gardés avec leur mot de passe d'usine."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 0,
-      "answer": "BROWSER",
-      "clue": "Logiciel qui affiche les pages web, comme Firefox ou Chrome.",
+      "answer": "SSO",
+      "clue": "Sigle : s'identifier une fois pour ouvrir plusieurs services.",
       "alt": [
-        "On le garde à jour car il exécute le code de chaque site visité."
+        "Un compte d'entreprise, un seul mot de passe pour tous les outils (sigle)."
       ],
-      "fact": "Le premier, créé par Tim Berners-Lee vers 1990, s'appelait WorldWideWeb."
+      "fact": "Quand on quitte l'entreprise, couper ce compte ferme toutes les portes d'un coup."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 6,
@@ -160,7 +160,7 @@
       "fact": "Le responsable a en principe un mois pour répondre à votre demande."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 4,
@@ -172,7 +172,7 @@
       "fact": "Les applications d'authentification le calculent hors ligne, à partir d'un secret et de l'heure."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -184,7 +184,7 @@
       "fact": "Un compte invité oublié et jamais désactivé est une porte d'entrée classique."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 11,
       "col": 10,
@@ -196,7 +196,7 @@
       "fact": "Une grande part du trafic web vient d'automates, et non d'humains."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "across",
       "row": 13,
       "col": 3,
@@ -208,7 +208,7 @@
       "fact": "Il n'a pas besoin d'être secret : il est stocké à côté de l'empreinte. Son rôle est d'être unique."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "across",
       "row": 15,
       "col": 3,
@@ -220,7 +220,7 @@
       "fact": "Remplacer un a par @ ne sert presque à rien : les outils appliquent ces variantes automatiquement."
     },
     {
-      "number": 28,
+      "number": 30,
       "dir": "across",
       "row": 16,
       "col": 1,
@@ -232,7 +232,7 @@
       "fact": "Selon Microsoft, elle bloque plus de 99 % des attaques automatisées sur les comptes."
     },
     {
-      "number": 29,
+      "number": 31,
       "dir": "across",
       "row": 18,
       "col": 2,
@@ -319,6 +319,18 @@
       "number": 11,
       "dir": "down",
       "row": 6,
+      "col": 0,
+      "answer": "TLS",
+      "clue": "Sigle du chiffrement qui protège les échanges derrière le cadenas.",
+      "alt": [
+        "Successeur de SSL."
+      ],
+      "fact": "La version 1.3 a retiré les anciens algorithmes jugés fragiles."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
       "col": 2,
       "answer": "COOKIE",
       "clue": "Petit fichier qu'un site dépose dans le navigateur pour vous reconnaître.",
@@ -328,7 +340,7 @@
       "fact": "Son nom vient des « magic cookies » d'Unix, de petits jetons échangés entre programmes."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 7,
       "col": 8,
@@ -340,19 +352,7 @@
       "fact": "Depuis 2021, le contrôle d'accès défaillant est premier de son Top 10, devant l'injection."
     },
     {
-      "number": 14,
-      "dir": "down",
-      "row": 8,
-      "col": 0,
-      "answer": "BADGE",
-      "clue": "Carte ou porte-clés qu'on présente à un lecteur pour ouvrir une porte.",
-      "alt": [
-        "Objet nominatif à ne pas prêter, qui trace les entrées dans les locaux."
-      ],
-      "fact": "Suivre un collègue sans rien présenter s'appelle le « tailgating » : une faille très humaine."
-    },
-    {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 6,
@@ -364,7 +364,7 @@
       "fact": "Un signalement rapide permet de retirer le même message piégé des boîtes des collègues."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 10,
@@ -376,7 +376,7 @@
       "fact": "Certains faux supports se font passer pour un clavier et tapent eux-mêmes des commandes."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 9,
       "col": 12,
@@ -388,7 +388,7 @@
       "fact": "Claude Shannon a repris ce terme de la physique pour mesurer l'information, en 1948."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 3,
@@ -403,6 +403,18 @@
       "number": 24,
       "dir": "down",
       "row": 13,
+      "col": 1,
+      "answer": "SCAM",
+      "clue": "Escroquerie en ligne, comme un faux lot qui exige des « frais ».",
+      "alt": [
+        "Faux support, faux colis, faux placement : autant de formes de ___."
+      ],
+      "fact": "Les fautes grossières d'un message peuvent servir à ne retenir que les victimes les plus crédules."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 13,
       "col": 5,
       "answer": "LOCK",
       "clue": "Verrouiller sa session avant de quitter son bureau, même pour un café.",
@@ -412,7 +424,7 @@
       "fact": "Sur Mac, Ctrl + Cmd + Q le fait instantanément."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "down",
       "row": 14,
       "col": 8,
@@ -424,7 +436,7 @@
       "fact": "Le texte affiché d'un lien peut montrer une adresse et mener à une tout autre."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "down",
       "row": 15,
       "col": 3,
@@ -436,7 +448,7 @@
       "fact": "En latin, ce mot est le pluriel de « datum » : une chose donnée."
     },
     {
-      "number": 27,
+      "number": 29,
       "dir": "down",
       "row": 15,
       "col": 11,

@@ -2,7 +2,7 @@
 mot: SUDOERS
 titre: "sudoers"
 niveau: 3
-voir_aussi: [BECOME, VALIDATE, LINEINFILE]
+voir_aussi: [BECOME, VALIDATE]
 docs:
   - titre: "Sudo – Manuel sudoers"
     url: https://www.sudo.ws/docs/man/sudoers.man/

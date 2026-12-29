@@ -2,7 +2,7 @@
 mot: ANALYSIS
 titre: "Analyse statique"
 niveau: 3
-voir_aussi: [LINT, SCANNER, QUALITY, SMELL]
+voir_aussi: [SCANNER, QUALITY, SMELL]
 docs:
   - titre: "SonarQube – Documentation"
     url: https://docs.sonarsource.com/sonarqube-server/

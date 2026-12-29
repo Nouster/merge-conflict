@@ -2,7 +2,7 @@
 mot: TCP
 titre: TCP
 niveau: 2
-voir_aussi: [SSH, LISTENER, LAN]
+voir_aussi: [SSH, LISTENER]
 docs:
   - titre: RFC 9293 – Transmission Control Protocol
     url: https://www.rfc-editor.org/rfc/rfc9293.html

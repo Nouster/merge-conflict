@@ -38,20 +38,20 @@
         1
       ],
       [
+        9,
+        1
+      ],
+      [
+        0,
+        8
+      ],
+      [
         17,
         9
       ],
       [
-        2,
-        5
-      ],
-      [
-        16,
-        1
-      ],
-      [
-        9,
-        4
+        7,
+        10
       ],
       [
         13,
@@ -137,12 +137,12 @@
       "dir": "across",
       "row": 9,
       "col": 0,
-      "answer": "JDK",
-      "clue": "Kit à installer pour développer en Java : compilateur, outils, bibliothèques.",
+      "answer": "JIT",
+      "clue": "Compilateur qui traduit le bytecode le plus utilisé pendant l'exécution (sigle).",
       "alt": [
-        "`javac` et `jar` viennent avec lui."
+        "Grâce à lui, une méthode Java devient plus rapide à force d'être appelée."
       ],
-      "fact": "OpenJDK en est la version libre de référence."
+      "fact": "C'est pourquoi un programme Java « chauffe »."
     },
     {
       "number": 16,

@@ -2,7 +2,7 @@
 mot: CONTAINS
 titre: "contains()"
 niveau: 2
-voir_aussi: [ASSERTION, ASSERT, ALL]
+voir_aussi: [ASSERTION, ASSERT]
 docs:
   - titre: "Javadoc – Collection"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html

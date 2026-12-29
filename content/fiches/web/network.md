@@ -2,7 +2,7 @@
 mot: NETWORK
 titre: Réseau
 niveau: 1
-voir_aussi: [PING, ETHERNET, ONLINE]
+voir_aussi: [ONLINE]
 docs:
   - titre: "MDN – Glossaire : Packet"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Packet

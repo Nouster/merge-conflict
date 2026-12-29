@@ -2,7 +2,7 @@
 mot: AUTOFIX
 titre: Correction automatique
 niveau: 2
-voir_aussi: [LINT, LINTER, FORMAT]
+voir_aussi: [LINTER, FORMAT]
 docs:
   - titre: "ESLint – Command Line"
     url: https://eslint.org/docs/latest/use/command-line-interface

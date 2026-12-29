@@ -2,7 +2,7 @@
 mot: LEAN
 titre: Lean
 niveau: 1
-voir_aussi: [CALMS, CULTURE]
+voir_aussi: [CULTURE]
 docs:
   - titre: Lean Enterprise Institute – What is Lean?
     url: https://www.lean.org/explore-lean/what-is-lean/

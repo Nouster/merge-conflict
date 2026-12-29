@@ -2,7 +2,7 @@
 mot: ISSUE
 titre: "Issue"
 niveau: 1
-voir_aussi: [SILO, AGILE, KANBAN]
+voir_aussi: [SILO]
 docs:
   - titre: "GitHub Docs – Issue"
     url: https://docs.github.com/en/issues

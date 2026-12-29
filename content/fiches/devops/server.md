@@ -2,7 +2,7 @@
 mot: SERVER
 titre: "Serveur Docker"
 niveau: 2
-voir_aussi: [CHECKLIST, FTP, MIGRATION]
+voir_aussi: [CHECKLIST, MIGRATION]
 docs:
   - titre: "Docker Docs – Serveur Docker"
     url: https://docs.docker.com/get-started/docker-overview/

@@ -2,7 +2,7 @@
 mot: LIVE
 titre: "LiveReload"
 niveau: 1
-voir_aussi: ["BROWSER", "SERVER"]
+voir_aussi: ["SERVER"]
 docs:
   - titre: "Spring Framework – Web on Servlet Stack"
     url: https://docs.spring.io/spring-framework/reference/web/webmvc.html

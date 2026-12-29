@@ -25,32 +25,32 @@
         10
       ],
       [
-        0,
-        4
+        17,
+        0
       ],
       [
-        16,
-        6
-      ],
-      [
-        18,
-        1
+        2,
+        3
       ],
       [
         7,
-        8
+        10
       ],
       [
-        5,
-        2
+        13,
+        7
       ],
       [
-        14,
-        12
+        16,
+        4
       ],
       [
-        10,
+        6,
         6
+      ],
+      [
+        11,
+        12
       ],
       [
         3,
@@ -60,19 +60,19 @@
   },
   "words": [
     {
-      "number": 1,
+      "number": 3,
       "dir": "across",
-      "row": 0,
+      "row": 1,
       "col": 0,
-      "answer": "BOOLEAN",
-      "clue": "Type qui ne prend que deux valeurs : vrai ou faux.",
+      "answer": "REPO",
+      "clue": "Dépôt, en abrégé : le code, son historique et ses workflows.",
       "alt": [
-        "`dry-run: false` : le type de cette entrée de workflow."
+        "Avec un « mono » devant, il réunit tous les projets d'une équipe."
       ],
-      "fact": "En YAML 1.1, `yes`, `no` et `on` sont aussi lus comme vrai ou faux : un piège connu."
+      "fact": "GitHub cherche les workflows dans son dossier `.github/workflows`."
     },
     {
-      "number": 3,
+      "number": 4,
       "dir": "across",
       "row": 2,
       "col": 3,
@@ -84,7 +84,7 @@
       "fact": "Les serveurs web l'utilisent aussi pour alléger les pages envoyées."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 0,
@@ -96,7 +96,7 @@
       "fact": "Un build qui ne passe qu'après ce grand ménage cache souvent une erreur de cache."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 4,
       "col": 8,
@@ -108,7 +108,7 @@
       "fact": "Le même fichier peut réagir à plusieurs de ces déclencheurs."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -120,7 +120,7 @@
       "fact": "En Java, le résultat est du bytecode, que la JVM exécute sur tout système."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 6,
       "col": 10,
@@ -132,7 +132,7 @@
       "fact": "Séparée du développement, elle recevait le code « par-dessus le mur »."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 8,
       "col": 8,
@@ -144,7 +144,7 @@
       "fact": "Ces actions savent aussi mettre en cache les dépendances du projet."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 1,
@@ -156,7 +156,7 @@
       "fact": "Dans beaucoup d'outils, une pipeline rouge bloque la fusion de la demande."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 1,
@@ -168,19 +168,31 @@
       "fact": "On la fige sur un SHA de commit pour éviter qu'elle change dans votre dos."
     },
     {
-      "number": 20,
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 10,
+      "answer": "SLO",
+      "clue": "Objectif chiffré de fiabilité qu'une équipe se fixe, comme 99,9 % (sigle).",
+      "alt": [
+        "Il borne le budget d'erreur d'un service."
+      ],
+      "fact": "Viser 100 % interdirait tout changement : on garde une marge d'échec."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 6,
-      "answer": "SCRUM",
-      "clue": "Cadre agile avec des sprints et une mêlée quotidienne.",
+      "answer": "SCP",
+      "clue": "Commande qui copie un fichier vers un serveur à travers SSH.",
       "alt": [
-        "Il prévoit un Product Owner, un ___ Master et des développeurs."
+        "`___ app.jar deploy@srv:/opt/`"
       ],
-      "fact": "Son nom vient de la mêlée au rugby."
+      "fact": "Les versions récentes d'OpenSSH utilisent SFTP sous le capot."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -192,7 +204,7 @@
       "fact": "Relancer masque parfois un test instable qu'il faudrait corriger."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 5,
@@ -204,7 +216,7 @@
       "fact": "Le découper en morceaux accélère le premier affichage."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 2,
@@ -216,7 +228,7 @@
       "fact": "Une grande partie des pannes en production suit un changement : déploiement ou configuration."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 17,
       "col": 7,
@@ -228,7 +240,7 @@
       "fact": "Le premier, nommé lint, date de 1978 et visait le langage C."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -264,7 +276,7 @@
       "fact": "Un jeton ou un mot de passe ne doit jamais y apparaître."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
       "row": 2,
       "col": 6,
@@ -276,7 +288,7 @@
       "fact": "Donner le moins de droits possible limite les dégâts d'une action compromise."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "down",
       "row": 2,
       "col": 12,
@@ -288,7 +300,7 @@
       "fact": "Un fichier CHANGELOG bien tenu permet de les écrire en un instant."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
       "row": 3,
       "col": 2,
@@ -300,7 +312,7 @@
       "fact": "`git pull` enchaîne en réalité ce téléchargement puis une fusion."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
       "row": 3,
       "col": 8,
@@ -316,7 +328,7 @@
       }
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "down",
       "row": 3,
       "col": 10,
@@ -328,7 +340,7 @@
       "fact": "Le format XML de JUnit est lu par presque tous les outils de CI."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
       "row": 4,
       "col": 4,
@@ -340,7 +352,7 @@
       "fact": "`ci` supprime d'abord `node_modules` : idéal pour la CI."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 1,
@@ -352,7 +364,7 @@
       "fact": "`apt-get update` n'installe rien : il faut ensuite `upgrade` ou `install`."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 4,
@@ -364,7 +376,7 @@
       "fact": "En CI, elle suffit souvent quand on n'a pas besoin d'installer l'artefact."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 12,
@@ -376,7 +388,7 @@
       "fact": "Ses messages d'erreur arrêtent la pipeline bien avant les tests."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 7,
@@ -388,19 +400,7 @@
       "fact": "Arrêter les runs périmés économise des minutes de CI."
     },
     {
-      "number": 22,
-      "dir": "down",
-      "row": 12,
-      "col": 9,
-      "answer": "URL",
-      "clue": "Adresse web complète d'une ressource.",
-      "alt": [
-        "`https://api.github.com/repos` en est une."
-      ],
-      "fact": "Un mot de passe glissé dedans finit souvent dans les journaux."
-    },
-    {
-      "number": 23,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 0,
@@ -412,7 +412,7 @@
       "fact": "Les petites demandes sont relues plus vite et avec plus d'attention."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 5,
@@ -424,7 +424,7 @@
       "fact": "Malgré son nom, elle sert surtout à retrouver le contexte d'un changement."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "down",
       "row": 14,
       "col": 10,
@@ -436,7 +436,7 @@
       "fact": "En CI, tout code différent de zéro fait échouer l'étape."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 3,

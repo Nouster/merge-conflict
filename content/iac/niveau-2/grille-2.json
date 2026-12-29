@@ -4,268 +4,40 @@
   "title": "Réseau et expressions",
   "branch": "feat/valeurs",
   "seed": 1,
-  "mystery": {
-    "answer": "SURCHARGER",
-    "clue": "Redéfinir une variable à un niveau plus prioritaire pour remplacer sa valeur.",
-    "fact": "Ansible compte plus de vingt niveaux de priorité pour les variables."
-  },
+  "mystery": {"answer": "SURCHARGER", "clue": "Redéfinir une variable à un niveau plus prioritaire pour remplacer sa valeur.", "fact": "Ansible compte plus de vingt niveaux de priorité pour les variables."},
   "words": [
-    {
-      "answer": "LAN",
-      "clue": "Réseau local : les machines d'un même bureau ou d'une même maison.",
-      "alt": [
-        "Opposé au WAN : il couvre une petite zone géographique."
-      ],
-      "fact": "La virtualisation permet de découper un même réseau physique en plusieurs réseaux logiques : les VLAN."
-    },
-    {
-      "answer": "ROUTE",
-      "clue": "Règle d'une table AWS : pour telle plage de destination, passer par telle passerelle.",
-      "alt": [
-        "`resource \"aws____\" \"internet\"` : envoie `0.0.0.0/0` vers une passerelle."
-      ],
-      "fact": "Quand plusieurs règles correspondent, la plage la plus précise l'emporte."
-    },
-    {
-      "answer": "EFFECT",
-      "clue": "Champ IAM qui vaut `Allow` ou `Deny`, à ne pas confondre avec `Action`.",
-      "alt": [
-        "`statement { ___ = \"Deny\" }` dans un document de politique."
-      ],
-      "fact": "Un refus explicite l'emporte toujours sur une autorisation."
-    },
-    {
-      "answer": "IMPLICITE",
-      "clue": "`subnet_id = aws_subnet.a.id` crée une dépendance de ce type.",
-      "alt": [
-        "Qualifie une dépendance déduite d'une référence, sans `depends_on`."
-      ],
-      "fact": "C'est la forme à préférer : Terraform la maintient tout seul quand le code change."
-    },
-    {
-      "answer": "UNTIL",
-      "clue": "`___: res.rc == 0` : relancer une tâche jusqu'à ce que la condition soit vraie.",
-      "alt": [
-        "Avec `retries` et `delay`, ce mot clé attend la réussite, là où `when` décide avant."
-      ],
-      "fact": "Sans `retries`, Ansible ne fait qu'un nombre limité d'essais : la boucle n'est pas infinie."
-    },
-    {
-      "answer": "RECREER",
-      "clue": "`-/+` dans l'aperçu : Terraform va détruire la ressource puis la ___.",
-      "alt": [
-        "Verbe : supprimer une ressource puis la bâtir à nouveau."
-      ],
-      "fact": "Sur une base de données, cela peut effacer les données : lis l'aperçu avant d'appliquer."
-    },
-    {
-      "answer": "BGP",
-      "clue": "Protocole par lequel des réseaux distincts s'annoncent les plages qu'ils savent joindre.",
-      "alt": [
-        "`resource \"aws_dx_____peer\"` : session de routage sur une liaison Direct Connect."
-      ],
-      "fact": "Contrairement à des routes statiques, les chemins s'ajustent quand une liaison tombe."
-    },
-    {
-      "answer": "STRING",
-      "clue": "Type HCL d'une valeur texte, à côté de `number` et `bool`.",
-      "alt": [
-        "`variable \"region\" { type = ___ }` pour recevoir `\"eu-west-3\"`."
-      ],
-      "fact": "Terraform convertit souvent un nombre en texte tout seul, ce qui peut masquer une erreur de type."
-    },
-    {
-      "answer": "STOPPED",
-      "clue": "`state: ___` : le service reste installé, mais ne doit pas tourner.",
-      "alt": [
-        "`service: {name: nginx, state: ___}` : l'arrêter s'il est en marche."
-      ],
-      "fact": "Arrêter un service ne l'empêche pas de revenir au redémarrage : il faut aussi `enabled: false`."
-    },
-    {
-      "answer": "CNAME",
-      "clue": "Enregistrement DNS qui renvoie un nom vers un autre nom, et non vers une adresse IP.",
-      "alt": [
-        "`type = \"___\"` : `www.exemple.fr` pointe vers `app.exemple.net`."
-      ],
-      "fact": "Il est interdit à la racine d'un domaine, d'où les enregistrements `alias` de Route 53."
-    },
-    {
-      "answer": "ARTISANAL",
-      "clue": "Monté à la main, serveur par serveur, avec des notes dans un wiki.",
-      "alt": [
-        "Adjectif : tout l'inverse d'une infrastructure décrite en code."
-      ],
-      "fact": "Deux serveurs montés ainsi finissent presque toujours par différer."
-    },
-    {
-      "answer": "LISTENER",
-      "clue": "Sur un répartiteur AWS, il attend les connexions sur un port et un protocole.",
-      "alt": [
-        "`resource \"aws_lb____\" \"https\"` avec `port = 443`."
-      ],
-      "fact": "Ses règles peuvent choisir un groupe cible selon le chemin ou le nom d'hôte."
-    },
-    {
-      "answer": "HELP",
-      "clue": "`terraform plan -___` : afficher les options de la commande sans l'exécuter.",
-      "alt": [
-        "Option qui fait imprimer le mode d'emploi d'une sous-commande Terraform."
-      ],
-      "fact": "La liste affichée correspond à la version installée, parfois différente de la documentation en ligne."
-    },
-    {
-      "answer": "COMPACT",
-      "clue": "`___([\"a\", \"\", \"b\"])` renvoie `[\"a\", \"b\"]`.",
-      "alt": [
-        "Fonction qui purge d'une liste de textes les éléments vides ou nuls."
-      ],
-      "fact": "Elle ne retire pas les doublons : c'est le rôle de `distinct`."
-    },
-    {
-      "answer": "MACRO",
-      "clue": "Dans un modèle Jinja, bloc nommé avec paramètres, appelable comme une fonction.",
-      "alt": [
-        "`{% ___ serveur(nom) %}` … `{% endmacro %}`"
-      ],
-      "fact": "Pour l'utiliser depuis un autre fichier de modèle, il faut l'importer."
-    },
-    {
-      "answer": "CIDR",
-      "clue": "Notation `10.0.0.0/16` : une adresse suivie du nombre de bits fixés.",
-      "alt": [
-        "`____block = \"10.0.1.0/24\"` : la plage d'un réseau dans AWS."
-      ],
-      "fact": "Plus le nombre après la barre est grand, plus la plage est petite."
-    },
-    {
-      "answer": "MIGRATE",
-      "clue": "`terraform init -___-state` : copier l'état vers le nouveau backend.",
-      "alt": [
-        "Option d'`init` qui transporte l'état existant, à l'opposé de `-reconfigure`."
-      ],
-      "fact": "`-reconfigure` ignore l'ancien backend sans rien copier : confondre les deux fait croire à un état vide."
-    },
-    {
-      "answer": "SPLAT",
-      "clue": "Nom de l'expression `[*]`, qui extrait un attribut de chaque élément d'une liste.",
-      "alt": [
-        "`aws_instance.web[*].id` : comment s'appelle ce raccourci d'une boucle `for` ?"
-      ],
-      "fact": "Elle vise les listes : pour une ressource créée avec `for_each`, passer d'abord par `values()`."
-    },
-    {
-      "answer": "ALB",
-      "clue": "Répartiteur AWS de couche 7 : il route selon l'URL ou le nom d'hôte, contrairement au NLB.",
-      "alt": [
-        "`load_balancer_type = \"application\"` : sigle du répartiteur obtenu."
-      ],
-      "fact": "Il exige au moins deux zones de disponibilité."
-    },
-    {
-      "answer": "GITOPS",
-      "clue": "Pratique : le dépôt décrit l'état voulu, un outil l'applique en continu.",
-      "alt": [
-        "Argo CD et Flux mettent en œuvre ce modèle où le dépôt fait foi."
-      ],
-      "fact": "Une modification manuelle du cluster est signalée comme un écart, voire annulée."
-    },
-    {
-      "answer": "TCP",
-      "clue": "Transport qui ouvre une connexion et retransmet les pertes, contrairement à UDP.",
-      "alt": [
-        "Trois messages (SYN, SYN-ACK, ACK) ouvrent une session de ce protocole."
-      ],
-      "fact": "Un port joignable avec lui ne prouve pas que l'application répond correctement."
-    },
-    {
-      "answer": "PRECEDENCE",
-      "clue": "Ordre de priorité qui décide quelle valeur gagne quand une variable est définie deux fois.",
-      "alt": [
-        "Une variable définie à deux endroits : c'est cet ordre qui tranche."
-      ],
-      "fact": "La documentation d'Ansible en donne une liste de plus de vingt niveaux."
-    },
-    {
-      "answer": "ASYNC",
-      "clue": "`___: 600` : durée maximale d'une tâche longue qu'on peut laisser tourner en fond.",
-      "alt": [
-        "Mot clé associé à `poll: 0` pour ne pas attendre la fin d'une tâche."
-      ],
-      "fact": "Il évite qu'une longue commande soit coupée avec la connexion SSH."
-    },
-    {
-      "answer": "MANDATORY",
-      "clue": "`{{ port | ___ }}` : échouer clairement si la variable n'existe pas.",
-      "alt": [
-        "Filtre Jinja qui rend une variable obligatoire."
-      ],
-      "fact": "Mieux vaut une erreur claire qu'un fichier rempli avec une valeur vide."
-    },
-    {
-      "answer": "REQUIRED",
-      "clue": "`____providers` : le bloc qui liste les fournisseurs nécessaires et leurs versions.",
-      "alt": [
-        "`____version = \">= 1.5\"` : version minimale de Terraform exigée."
-      ],
-      "fact": "Sans source précisée, Terraform suppose un fournisseur de l'espace `hashicorp`."
-    },
-    {
-      "answer": "TILDE",
-      "clue": "`version = \"~> 5.0\"` : l'opérateur ___ accepte les 5.x, pas la 6.0.",
-      "alt": [
-        "Nom du signe `~` placé devant `>` dans une contrainte de version."
-      ],
-      "fact": "Avec `~> 5.0.1`, seuls les correctifs de la 5.0 sont acceptés."
-    },
-    {
-      "answer": "REKEY",
-      "clue": "`ansible-vault ___` : changer le mot de passe d'un fichier déjà chiffré.",
-      "alt": [
-        "Sous-commande de coffre qui change la clé sans laisser le fichier en clair sur le disque."
-      ],
-      "fact": "Elle ne change pas les secrets eux-mêmes : après une fuite, il faut aussi les renouveler."
-    },
-    {
-      "answer": "COALESCE",
-      "clue": "`___(var.nom, \"web\")` : le premier argument ni nul ni vide.",
-      "alt": [
-        "Fonction Terraform de repli : elle prend la première valeur utilisable parmi plusieurs."
-      ],
-      "fact": "Si tous les arguments sont vides ou nuls, elle échoue au lieu de renvoyer `null`."
-    },
-    {
-      "answer": "MOUNT",
-      "clue": "Module `ansible.posix.___` : attacher un disque à un dossier et l'inscrire dans `fstab`.",
-      "alt": [
-        "Module qui rend un système de fichiers accessible à un chemin donné."
-      ],
-      "fact": "`state: mounted` agit tout de suite et au démarrage, `present` ne fait qu'écrire `fstab`."
-    },
-    {
-      "answer": "ALIAS",
-      "clue": "Argument qui nomme une seconde configuration d'un même provider, par exemple par région.",
-      "alt": [
-        "`provider \"aws\" { ___ = \"usa\" }` puis `provider = aws.usa`."
-      ],
-      "fact": "Une ressource qui ne précise rien utilise la configuration sans ce nom."
-    },
-    {
-      "answer": "CONCAT",
-      "clue": "`___([\"a\"], [\"b\"])` renvoie `[\"a\", \"b\"]`.",
-      "alt": [
-        "Fonction qui met plusieurs listes bout à bout, sans retirer les doublons."
-      ],
-      "fact": "Pour fusionner des maps, c'est `merge` qu'il faut."
-    },
-    {
-      "answer": "NIC",
-      "clue": "Sigle de la carte réseau d'une machine, physique ou virtuelle.",
-      "alt": [
-        "Dans AWS, l'ENI est la version virtuelle de ce composant."
-      ],
-      "fact": "Une machine peut en avoir plusieurs, chacune avec sa propre adresse."
-    }
+    {"answer": "ROUTE", "clue": "Règle d'une table AWS : pour telle plage de destination, passer par telle passerelle.", "alt": ["`resource \"aws____\" \"internet\"` : envoie `0.0.0.0/0` vers une passerelle."], "fact": "Quand plusieurs règles correspondent, la plage la plus précise l'emporte."},
+    {"answer": "EFFECT", "clue": "Champ IAM qui vaut `Allow` ou `Deny`, à ne pas confondre avec `Action`.", "alt": ["`statement { ___ = \"Deny\" }` dans un document de politique."], "fact": "Un refus explicite l'emporte toujours sur une autorisation."},
+    {"answer": "IMPLICITE", "clue": "`subnet_id = aws_subnet.a.id` crée une dépendance de ce type.", "alt": ["Qualifie une dépendance déduite d'une référence, sans `depends_on`."], "fact": "C'est la forme à préférer : Terraform la maintient tout seul quand le code change."},
+    {"answer": "UNTIL", "clue": "`___: res.rc == 0` : relancer une tâche jusqu'à ce que la condition soit vraie.", "alt": ["Avec `retries` et `delay`, ce mot clé attend la réussite, là où `when` décide avant."], "fact": "Sans `retries`, Ansible ne fait qu'un nombre limité d'essais : la boucle n'est pas infinie."},
+    {"answer": "RECREER", "clue": "`-/+` dans l'aperçu : Terraform va détruire la ressource puis la ___.", "alt": ["Verbe : supprimer une ressource puis la bâtir à nouveau."], "fact": "Sur une base de données, cela peut effacer les données : lis l'aperçu avant d'appliquer."},
+    {"answer": "BGP", "clue": "Protocole par lequel des réseaux distincts s'annoncent les plages qu'ils savent joindre.", "alt": ["`resource \"aws_dx_____peer\"` : session de routage sur une liaison Direct Connect."], "fact": "Contrairement à des routes statiques, les chemins s'ajustent quand une liaison tombe."},
+    {"answer": "STRING", "clue": "Type HCL d'une valeur texte, à côté de `number` et `bool`.", "alt": ["`variable \"region\" { type = ___ }` pour recevoir `\"eu-west-3\"`."], "fact": "Terraform convertit souvent un nombre en texte tout seul, ce qui peut masquer une erreur de type."},
+    {"answer": "STOPPED", "clue": "`state: ___` : le service reste installé, mais ne doit pas tourner.", "alt": ["`service: {name: nginx, state: ___}` : l'arrêter s'il est en marche."], "fact": "Arrêter un service ne l'empêche pas de revenir au redémarrage : il faut aussi `enabled: false`."},
+    {"answer": "CNAME", "clue": "Enregistrement DNS qui renvoie un nom vers un autre nom, et non vers une adresse IP.", "alt": ["`type = \"___\"` : `www.exemple.fr` pointe vers `app.exemple.net`."], "fact": "Il est interdit à la racine d'un domaine, d'où les enregistrements `alias` de Route 53."},
+    {"answer": "ARTISANAL", "clue": "Monté à la main, serveur par serveur, avec des notes dans un wiki.", "alt": ["Adjectif : tout l'inverse d'une infrastructure décrite en code."], "fact": "Deux serveurs montés ainsi finissent presque toujours par différer."},
+    {"answer": "LISTENER", "clue": "Sur un répartiteur AWS, il attend les connexions sur un port et un protocole.", "alt": ["`resource \"aws_lb____\" \"https\"` avec `port = 443`."], "fact": "Ses règles peuvent choisir un groupe cible selon le chemin ou le nom d'hôte."},
+    {"answer": "HELP", "clue": "`terraform plan -___` : afficher les options de la commande sans l'exécuter.", "alt": ["Option qui fait imprimer le mode d'emploi d'une sous-commande Terraform."], "fact": "La liste affichée correspond à la version installée, parfois différente de la documentation en ligne."},
+    {"answer": "COMPACT", "clue": "`___([\"a\", \"\", \"b\"])` renvoie `[\"a\", \"b\"]`.", "alt": ["Fonction qui purge d'une liste de textes les éléments vides ou nuls."], "fact": "Elle ne retire pas les doublons : c'est le rôle de `distinct`."},
+    {"answer": "MACRO", "clue": "Dans un modèle Jinja, bloc nommé avec paramètres, appelable comme une fonction.", "alt": ["`{% ___ serveur(nom) %}` … `{% endmacro %}`"], "fact": "Pour l'utiliser depuis un autre fichier de modèle, il faut l'importer."},
+    {"answer": "CIDR", "clue": "Notation `10.0.0.0/16` : une adresse suivie du nombre de bits fixés.", "alt": ["`____block = \"10.0.1.0/24\"` : la plage d'un réseau dans AWS."], "fact": "Plus le nombre après la barre est grand, plus la plage est petite."},
+    {"answer": "MIGRATE", "clue": "`terraform init -___-state` : copier l'état vers le nouveau backend.", "alt": ["Option d'`init` qui transporte l'état existant, à l'opposé de `-reconfigure`."], "fact": "`-reconfigure` ignore l'ancien backend sans rien copier : confondre les deux fait croire à un état vide."},
+    {"answer": "SPLAT", "clue": "Nom de l'expression `[*]`, qui extrait un attribut de chaque élément d'une liste.", "alt": ["`aws_instance.web[*].id` : comment s'appelle ce raccourci d'une boucle `for` ?"], "fact": "Elle vise les listes : pour une ressource créée avec `for_each`, passer d'abord par `values()`."},
+    {"answer": "ALB", "clue": "Répartiteur AWS de couche 7 : il route selon l'URL ou le nom d'hôte, contrairement au NLB.", "alt": ["`load_balancer_type = \"application\"` : sigle du répartiteur obtenu."], "fact": "Il exige au moins deux zones de disponibilité."},
+    {"answer": "GITOPS", "clue": "Pratique : le dépôt décrit l'état voulu, un outil l'applique en continu.", "alt": ["Argo CD et Flux mettent en œuvre ce modèle où le dépôt fait foi."], "fact": "Une modification manuelle du cluster est signalée comme un écart, voire annulée."},
+    {"answer": "TCP", "clue": "Transport qui ouvre une connexion et retransmet les pertes, contrairement à UDP.", "alt": ["Trois messages (SYN, SYN-ACK, ACK) ouvrent une session de ce protocole."], "fact": "Un port joignable avec lui ne prouve pas que l'application répond correctement."},
+    {"answer": "PRECEDENCE", "clue": "Ordre de priorité qui décide quelle valeur gagne quand une variable est définie deux fois.", "alt": ["Une variable définie à deux endroits : c'est cet ordre qui tranche."], "fact": "La documentation d'Ansible en donne une liste de plus de vingt niveaux."},
+    {"answer": "ASYNC", "clue": "`___: 600` : durée maximale d'une tâche longue qu'on peut laisser tourner en fond.", "alt": ["Mot clé associé à `poll: 0` pour ne pas attendre la fin d'une tâche."], "fact": "Il évite qu'une longue commande soit coupée avec la connexion SSH."},
+    {"answer": "MANDATORY", "clue": "`{{ port | ___ }}` : échouer clairement si la variable n'existe pas.", "alt": ["Filtre Jinja qui rend une variable obligatoire."], "fact": "Mieux vaut une erreur claire qu'un fichier rempli avec une valeur vide."},
+    {"answer": "REQUIRED", "clue": "`____providers` : le bloc qui liste les fournisseurs nécessaires et leurs versions.", "alt": ["`____version = \">= 1.5\"` : version minimale de Terraform exigée."], "fact": "Sans source précisée, Terraform suppose un fournisseur de l'espace `hashicorp`."},
+    {"answer": "TILDE", "clue": "`version = \"~> 5.0\"` : l'opérateur ___ accepte les 5.x, pas la 6.0.", "alt": ["Nom du signe `~` placé devant `>` dans une contrainte de version."], "fact": "Avec `~> 5.0.1`, seuls les correctifs de la 5.0 sont acceptés."},
+    {"answer": "REKEY", "clue": "`ansible-vault ___` : changer le mot de passe d'un fichier déjà chiffré.", "alt": ["Sous-commande de coffre qui change la clé sans laisser le fichier en clair sur le disque."], "fact": "Elle ne change pas les secrets eux-mêmes : après une fuite, il faut aussi les renouveler."},
+    {"answer": "COALESCE", "clue": "`___(var.nom, \"web\")` : le premier argument ni nul ni vide.", "alt": ["Fonction Terraform de repli : elle prend la première valeur utilisable parmi plusieurs."], "fact": "Si tous les arguments sont vides ou nuls, elle échoue au lieu de renvoyer `null`."},
+    {"answer": "MOUNT", "clue": "Module `ansible.posix.___` : attacher un disque à un dossier et l'inscrire dans `fstab`.", "alt": ["Module qui rend un système de fichiers accessible à un chemin donné."], "fact": "`state: mounted` agit tout de suite et au démarrage, `present` ne fait qu'écrire `fstab`."},
+    {"answer": "ALIAS", "clue": "Argument qui nomme une seconde configuration d'un même provider, par exemple par région.", "alt": ["`provider \"aws\" { ___ = \"usa\" }` puis `provider = aws.usa`."], "fact": "Une ressource qui ne précise rien utilise la configuration sans ce nom."},
+    {"answer": "CONCAT", "clue": "`___([\"a\"], [\"b\"])` renvoie `[\"a\", \"b\"]`.", "alt": ["Fonction qui met plusieurs listes bout à bout, sans retirer les doublons."], "fact": "Pour fusionner des maps, c'est `merge` qu'il faut."},
+    {"answer": "LINT", "clue": "Vérifier le style et les erreurs probables d'un code sans l'exécuter.", "alt": ["`ansible-___ site.yml`"], "fact": "En CI, cette vérification coûte quelques secondes et évite des échecs tardifs."},
+    {"answer": "IAC", "clue": "Sigle de la pratique qui versionne serveurs et réseaux comme du code.", "alt": ["Terraform et Pulumi en sont des outils (sigle)."], "fact": "Le code se relit et se rejoue, là où une suite de clics s'oublie."}
   ],
   "layout": [
     "9 8 across ROUTE",
@@ -280,7 +52,6 @@
     "9 0 down ARTISANAL",
     "16 5 across LISTENER",
     "15 9 down HELP",
-    "17 0 across LAN",
     "0 4 across COMPACT",
     "2 0 down MACRO",
     "1 12 down CIDR",
@@ -299,6 +70,7 @@
     "14 2 down MOUNT",
     "14 6 down ALIAS",
     "0 2 down CONCAT",
-    "0 0 across NIC"
+    "17 0 across LINT",
+    "1 10 across IAC"
   ]
 }

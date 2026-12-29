@@ -2,7 +2,7 @@
 mot: ARCHITECTURE
 titre: "Tests d'architecture"
 niveau: 3
-voir_aussi: [LAYER, ONION, RESIDE, RULE]
+voir_aussi: [LAYER, RESIDE, RULE]
 docs:
   - titre: "ArchUnit – User Guide"
     url: https://www.archunit.org/userguide/html/000_Index.html

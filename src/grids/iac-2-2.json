@@ -26,8 +26,8 @@
         0
       ],
       [
-        0,
-        9
+        1,
+        12
       ],
       [
         15,
@@ -39,15 +39,15 @@
       ],
       [
         4,
-        12
+        6
       ],
       [
         10,
         2
       ],
       [
-        5,
-        6
+        17,
+        12
       ],
       [
         14,
@@ -57,19 +57,7 @@
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 0,
-      "answer": "NIC",
-      "clue": "Sigle de la carte réseau d'une machine, physique ou virtuelle.",
-      "alt": [
-        "Dans AWS, l'ENI est la version virtuelle de ce composant."
-      ],
-      "fact": "Une machine peut en avoir plusieurs, chacune avec sa propre adresse."
-    },
-    {
-      "number": 3,
+      "number": 2,
       "dir": "across",
       "row": 0,
       "col": 4,
@@ -79,6 +67,18 @@
         "Fonction qui purge d'une liste de textes les éléments vides ou nuls."
       ],
       "fact": "Elle ne retire pas les doublons : c'est le rôle de `distinct`."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 10,
+      "answer": "IAC",
+      "clue": "Sigle de la pratique qui versionne serveurs et réseaux comme du code.",
+      "alt": [
+        "Terraform et Pulumi en sont des outils (sigle)."
+      ],
+      "fact": "Le code se relit et se rejoue, là où une suite de clics s'oublie."
     },
     {
       "number": 7,
@@ -217,12 +217,12 @@
       "dir": "across",
       "row": 17,
       "col": 0,
-      "answer": "LAN",
-      "clue": "Réseau local : les machines d'un même bureau ou d'une même maison.",
+      "answer": "LINT",
+      "clue": "Vérifier le style et les erreurs probables d'un code sans l'exécuter.",
       "alt": [
-        "Opposé au WAN : il couvre une petite zone géographique."
+        "`ansible-___ site.yml`"
       ],
-      "fact": "La virtualisation permet de découper un même réseau physique en plusieurs réseaux logiques : les VLAN."
+      "fact": "En CI, cette vérification coûte quelques secondes et évite des échecs tardifs."
     },
     {
       "number": 27,
@@ -237,7 +237,7 @@
       "fact": "Arrêter un service ne l'empêche pas de revenir au redémarrage : il faut aussi `enabled: false`."
     },
     {
-      "number": 2,
+      "number": 1,
       "dir": "down",
       "row": 0,
       "col": 2,
@@ -249,7 +249,7 @@
       "fact": "Pour fusionner des maps, c'est `merge` qu'il faut."
     },
     {
-      "number": 3,
+      "number": 2,
       "dir": "down",
       "row": 0,
       "col": 4,
@@ -261,7 +261,7 @@
       "fact": "Si tous les arguments sont vides ou nuls, elle échoue au lieu de renvoyer `null`."
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
       "row": 0,
       "col": 8,
@@ -273,7 +273,7 @@
       "fact": "Il évite qu'une longue commande soit coupée avec la connexion SSH."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "down",
       "row": 0,
       "col": 10,

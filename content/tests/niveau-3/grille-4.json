@@ -4,11 +4,7 @@
   "title": "Analyser sans exécuter",
   "branch": "ci/controle",
   "seed": 1,
-  "mystery": {
-    "answer": "ANALYSIS",
-    "clue": "Examen du code par un outil, sans l'exécuter, pour repérer défauts et doublons.",
-    "fact": "Le premier « lint », écrit dans les années 1970, traquait les constructions suspectes du langage C."
-  },
+  "mystery": {"answer": "ANALYSIS", "clue": "Examen du code par un outil, sans l'exécuter, pour repérer défauts et doublons.", "fact": "Le premier « lint », écrit dans les années 1970, traquait les constructions suspectes du langage C."},
   "words": [
     {"answer": "RELEASE", "clue": "`mvn ___:prepare` : relance les tests puis pose le tag de version", "alt": ["`javac --___ 17 App.java` : compiler contre l'API de Java 17"], "fact": "Avec `--release`, javac refuse une méthode absente de la version visée, contrairement à `-source` et `-target` seuls."},
     {"answer": "METRICS", "clue": "`curl localhost:8080/actuator/___` liste `jvm.memory.used` et ses voisines", "alt": ["`GET /api/___/search` : SonarQube liste tout ce qu'il sait mesurer"], "fact": "Spring Boot n'expose pas cet endpoint sur le web par défaut : il faut l'ajouter à la liste d'exposition."},
@@ -31,7 +27,6 @@
     {"answer": "THRESHOLD", "clue": "`coverage___: { global: { lines: 80 } }` : Jest échoue en dessous", "alt": ["`toHaveScreenshot({ ___: 0.2 })` : tolérance de couleur par pixel"], "fact": "Un minimum global peut rester atteint alors qu'un fichier critique n'est pas testé."},
     {"answer": "SCANNER", "clue": "`sonar-___ -Dsonar.projectKey=api` : envoyer le code à SonarQube", "alt": ["`new ___(\"3 4\").nextInt()` vaut `3`"], "fact": "En Java, `nextInt()` laisse le saut de ligne dans le tampon : un piège classique avant `nextLine()`."},
     {"answer": "MAPPING", "clue": "WireMock charge ses stubs JSON depuis le dossier `___s/`", "alt": ["`@___(source = \"name\", target = \"nom\")` : MapStruct relie deux champs"], "fact": "WireMock sépare la règle de correspondance des gros corps de réponse, rangés dans `__files`."},
-    {"answer": "LOCALE", "clue": "`\"i\".toUpperCase(new ___(\"tr\", \"TR\"))` renvoie `İ`", "alt": ["Vert chez moi, rouge en CI : `1,5` au lieu de `1.5` (réglage régional)"], "fact": "Le « bug du i turc » casse des comparaisons de chaînes : `Locale.ROOT` l'évite."},
     {"answer": "RESOLVER", "clue": "`implements Parameter___` : extension JUnit qui injecte un argument", "alt": ["`___: './tests/paths.cjs'` : config Jest qui trouve les modules"], "fact": "JUnit s'en sert lui-même pour fournir `TestInfo` aux méthodes de test."},
     {"answer": "VINTAGE", "clue": "`junit-___-engine` : exécuter les tests JUnit 4 sur la plateforme", "alt": ["`[engine:junit-___]` : ID des vieux tests `@RunWith` dans le rapport"], "fact": "Ce moteur sert de pont pendant une migration : JUnit 4 doit rester présent à côté."},
     {"answer": "ESCAPE", "clue": "`await page.keyboard.press('___')` : fermer la modale au clavier", "alt": ["`CSS.___('a.b')` renvoie `a\\.b` : sélecteur sans ambiguïté"], "fact": "Une modale ouverte avec `showModal()` se ferme avec cette touche sans code supplémentaire."},
@@ -41,7 +36,8 @@
     {"answer": "OUTLIER", "clue": "`Warning: Statistical ___s were detected.` : hyperfine se méfie", "alt": ["`[12, 11, 13, 980, 12]` ms : comment nomme-t-on la valeur `980` ?"], "fact": "Une seule valeur extrême déplace beaucoup la moyenne, mais à peine la médiane."},
     {"answer": "ORDER", "clue": "`@___(1) @Test void first() {}` : fixer le rang d'exécution", "alt": ["`SELECT id FROM t ___ BY id;` : sans cela, le test devient instable"], "fact": "Des tests qui ne passent que dans un certain ordre partagent un état caché."},
     {"answer": "ARCHITECTURE", "clue": "`layered___().consideringAllDependencies()` : ArchUnit, les couches", "alt": ["`onion___()` : ArchUnit protège le domaine des adaptateurs"], "fact": "En « oignon », le domaine est au centre et les dépendances pointent vers lui."},
-    {"answer": "COLD", "clue": "`Init Duration: 1800 ms` au premier appel Lambda : un « ___ start »", "alt": ["`p95 = 3 s` juste après le déploiement, puis `80 ms` : démarrage à froid"], "fact": "En Java, les premiers appels sont lents : classes à charger et code pas encore compilé."}
+    {"answer": "COLD", "clue": "`Init Duration: 1800 ms` au premier appel Lambda : un « ___ start »", "alt": ["`p95 = 3 s` juste après le déploiement, puis `80 ms` : démarrage à froid"], "fact": "En Java, les premiers appels sont lents : classes à charger et code pas encore compilé."},
+    {"answer": "LOAD", "clue": "« ___ test » : mesurer le comportement sous un trafic simulé.", "alt": ["`k6 run --vus 100 script.js` : un test de ___."], "fact": "L'événement du même nom ne garantit pas que les données chargées par JavaScript sont arrivées."}
   ],
   "layout": [
     "16 0 across RELEASE",
@@ -65,7 +61,6 @@
     "5 3 down THRESHOLD",
     "18 4 across SCANNER",
     "1 5 across MAPPING",
-    "0 2 down LOCALE",
     "7 3 across RESOLVER",
     "7 8 down VINTAGE",
     "2 0 across ESCAPE",
@@ -75,6 +70,7 @@
     "7 6 down OUTLIER",
     "16 8 across ORDER",
     "6 0 down ARCHITECTURE",
-    "13 0 across COLD"
+    "13 0 across COLD",
+    "0 3 down LOAD"
   ]
 }

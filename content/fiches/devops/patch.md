@@ -1,7 +1,7 @@
 ---
 mot: PATCH
 titre: "Correctif"
-niveau: 1
+niveau: 2
 voir_aussi: [VERIFY, CLEAN, JAR]
 docs:
   - titre: "semver.org – Correctif"

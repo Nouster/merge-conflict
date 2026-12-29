@@ -2,7 +2,7 @@
 mot: CYCLES
 titre: Dépendances cycliques
 niveau: 3
-voir_aussi: [ARCHITECTURE, IMPORT, MODULE, LINT]
+voir_aussi: [ARCHITECTURE, IMPORT, MODULE]
 docs:
   - titre: ArchUnit – User Guide
     url: https://www.archunit.org/userguide/html/000_Index.html#_cycle_checks

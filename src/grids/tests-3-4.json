@@ -14,36 +14,36 @@
     "fact": "Le premier « lint », écrit dans les années 1970, traquait les constructions suspectes du langage C.",
     "cells": [
       [
-        2,
+        16,
+        4
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
         3
-      ],
-      [
-        18,
-        8
-      ],
-      [
-        12,
-        12
-      ],
-      [
-        13,
-        2
       ],
       [
         8,
         10
       ],
       [
-        7,
-        5
-      ],
-      [
-        1,
-        9
-      ],
-      [
         17,
         12
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        3,
+        7
       ]
     ]
   },
@@ -256,13 +256,13 @@
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "LOCALE",
-      "clue": "`\"i\".toUpperCase(new ___(\"tr\", \"TR\"))` renvoie `İ`",
+      "col": 3,
+      "answer": "LOAD",
+      "clue": "« ___ test » : mesurer le comportement sous un trafic simulé.",
       "alt": [
-        "Vert chez moi, rouge en CI : `1,5` au lieu de `1.5` (réglage régional)"
+        "`k6 run --vus 100 script.js` : un test de ___."
       ],
-      "fact": "Le « bug du i turc » casse des comparaisons de chaînes : `Locale.ROOT` l'évite."
+      "fact": "L'événement du même nom ne garantit pas que les données chargées par JavaScript sont arrivées."
     },
     {
       "number": 3,

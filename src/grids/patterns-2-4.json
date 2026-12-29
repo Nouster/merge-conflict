@@ -14,44 +14,44 @@
     "fact": "Le patron Commande rend des actions de ce genre en gardant de quoi les annuler.",
     "cells": [
       [
-        8,
-        8
-      ],
-      [
-        15,
+        7,
         1
-      ],
-      [
-        5,
-        2
       ],
       [
         15,
         12
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        3,
+        6
       ],
       [
         0,
         12
       ],
       [
-        5,
-        9
+        8,
+        5
       ],
       [
-        14,
-        5
+        3,
+        11
       ],
       [
         0,
         3
       ],
       [
-        4,
-        5
+        6,
+        10
       ],
       [
-        10,
-        12
+        11,
+        9
       ]
     ]
   },
@@ -325,12 +325,12 @@
       "dir": "down",
       "row": 7,
       "col": 2,
-      "answer": "URL",
-      "clue": "Adresse d'une ressource sur le web, en 3 lettres.",
+      "answer": "UML",
+      "clue": "`A <|-- B` en PlantUML : une notation ___.",
       "alt": [
-        "`URI.create(s).to___().openStream()`"
+        "Diagrammes de classes et de séquence : notation ___."
       ],
-      "fact": "Elle précise le schéma, l'hôte et le chemin."
+      "fact": "Il est normalisé par l'OMG."
     },
     {
       "number": 13,

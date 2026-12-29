@@ -2,7 +2,7 @@
 mot: JAVA
 titre: "Java"
 niveau: 1
-voir_aussi: [JVM, JDK, BYTECODE]
+voir_aussi: [JVM, BYTECODE]
 docs:
   - titre: "The Java Tutorials – About the Java Technology"
     url: https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html

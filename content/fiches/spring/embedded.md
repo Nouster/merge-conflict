@@ -2,7 +2,7 @@
 mot: EMBEDDED
 titre: "Base embarquée"
 niveau: 1
-voir_aussi: ["MYSQL", "DIALECT"]
+voir_aussi: ["DIALECT"]
 docs:
   - titre: "Spring Data JPA – Reference"
     url: https://docs.spring.io/spring-data/jpa/reference/index.html

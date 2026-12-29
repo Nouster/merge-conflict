@@ -29,36 +29,36 @@
         0
       ],
       [
-        9,
-        3
+        2,
+        0
       ],
       [
         9,
         5
       ],
       [
-        17,
-        4
+        8,
+        2
       ],
       [
-        6,
-        0
-      ],
-      [
-        3,
+        4,
         11
+      ],
+      [
+        14,
+        2
       ],
       [
         18,
         11
       ],
       [
-        2,
-        5
+        9,
+        3
       ],
       [
-        16,
-        9
+        18,
+        7
       ],
       [
         6,
@@ -80,7 +80,7 @@
       "fact": "Reprendre ne relit pas le `Vagrantfile` : pour appliquer un changement, c'est `vagrant reload`."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
       "row": 2,
       "col": 7,
@@ -92,7 +92,7 @@
       "fact": "Par défaut, si cette première étape échoue, CloudFormation annule tout ce qu'il avait commencé."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
       "row": 4,
       "col": 5,
@@ -104,7 +104,7 @@
       "fact": "Écrit en clair dans l'inventaire, il finit dans Git : mieux vaut Vault, ou une clé SSH."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -116,7 +116,7 @@
       "fact": "Une réponse DNS reste en cache pendant la durée du TTL : un changement n'est pas vu tout de suite par tous."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 6,
       "col": 7,
@@ -128,7 +128,7 @@
       "fact": "Après sa mise à jour, l'ancienne version tourne toujours : il faut redémarrer la machine."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
       "row": 9,
       "col": 2,
@@ -140,7 +140,7 @@
       "fact": "Ce n'est pas un ping réseau (ICMP) : il teste la connexion SSH et la présence de Python."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 7,
@@ -152,7 +152,7 @@
       "fact": "Le jeton n'est retiré que du poste : il reste valide côté serveur tant qu'on ne le révoque pas."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 11,
       "col": 7,
@@ -164,7 +164,7 @@
       "fact": "Avec `string`, un nombre passé est converti en texte ; une liste, elle, est refusée."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 3,
@@ -176,7 +176,7 @@
       "fact": "Attendre une durée fixe est fragile : pour un port ou un fichier, le module `wait_for` est plus sûr."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -188,7 +188,7 @@
       "fact": "Ansible n'a pas d'agent : il lui suffit de SSH et de Python sur la machine gérée."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 7,
@@ -200,7 +200,7 @@
       "fact": "Les empreintes ont quitté `/etc/passwd` parce que tout le monde peut le lire."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 2,
@@ -299,6 +299,18 @@
       "number": 4,
       "dir": "down",
       "row": 1,
+      "col": 0,
+      "answer": "PILLAR",
+      "clue": "Chez SaltStack, données réservées à certaines machines, souvent secrètes.",
+      "alt": [
+        "Salt : `grains` décrit la machine, le ___ lui envoie des valeurs."
+      ],
+      "fact": "Seules les machines ciblées le reçoivent, d'où son usage pour les secrets."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
       "col": 9,
       "answer": "KEYWORD",
       "clue": "Mot réservé d'Ansible qui règle un play ou une tâche, comme `become`.",
@@ -308,7 +320,7 @@
       "fact": "Il se place au niveau de la tâche : indenté sous le module, il est pris pour un de ses paramètres."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "down",
       "row": 1,
       "col": 11,
@@ -320,7 +332,7 @@
       "fact": "Il ne relance pas un service qui tourne déjà : pour appliquer une nouvelle configuration, c'est `restarted`."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
       "row": 4,
       "col": 2,
@@ -332,7 +344,7 @@
       "fact": "Une copie jamais restaurée n'est qu'un espoir : il faut tester la restauration."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -344,7 +356,7 @@
       "fact": "Répartir les serveurs sur deux d'entre elles permet de survivre à la panne d'un site."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 9,
       "col": 3,
@@ -356,7 +368,7 @@
       "fact": "Une machine qui ne répond pas au `ping` n'est pas forcément éteinte : un pare-feu bloque souvent ces messages."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -368,7 +380,7 @@
       "fact": "Deux existent toujours : `all` (toutes les machines) et `ungrouped` (celles sans groupe)."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 7,
@@ -384,7 +396,7 @@
       }
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 11,
       "col": 9,
@@ -396,7 +408,7 @@
       "fact": "Le nom vient du sport : le cahier de tactiques d'une équipe, rejoué match après match."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 12,
       "col": 0,
@@ -408,7 +420,7 @@
       "fact": "Une ligne fausse peut bloquer le démarrage : teste avec `mount -a` avant de redémarrer."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 11,
@@ -420,7 +432,7 @@
       "fact": "Un `#` collé à un mot fait partie de la valeur : il faut une espace devant pour qu'il soit ignoré."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -432,7 +444,7 @@
       "fact": "Un mot de passe Linux se stocke sous forme d'empreinte : on compare les empreintes, sans jamais déchiffrer."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "down",
       "row": 14,
       "col": 4,
@@ -442,18 +454,6 @@
         "`ansible web1 -m ___` : affiche système, mémoire, adresses IP de `web1`."
       ],
       "fact": "Un play le lance tout seul au début ; `gather_facts: false` le désactive pour gagner du temps."
-    },
-    {
-      "number": 26,
-      "dir": "down",
-      "row": 14,
-      "col": 6,
-      "answer": "REDIS",
-      "clue": "Base clé-valeur gardée en mémoire, souvent utilisée comme cache.",
-      "alt": [
-        "`aws_elasticache_cluster` avec `engine = \"___\"` : un cache géré."
-      ],
-      "fact": "Lire en mémoire est bien plus rapide que sur disque, d'où son usage comme cache ou file d'attente."
     }
   ]
 }

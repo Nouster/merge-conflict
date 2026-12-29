@@ -2,7 +2,7 @@
 mot: OWNERSHIP
 titre: "Responsabilité d'équipe"
 niveau: 1
-voir_aussi: [CALMS, METRIC, SHARING]
+voir_aussi: [METRIC, SHARING]
 docs:
   - titre: "DORA – Responsabilité d'équipe"
     url: https://dora.dev/capabilities/generative-organizational-culture/

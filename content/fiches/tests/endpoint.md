@@ -2,7 +2,7 @@
 mot: ENDPOINT
 titre: "Endpoint"
 niveau: 2
-voir_aussi: [API, REQUEST, RESPONSE, STATUS]
+voir_aussi: [REQUEST, RESPONSE, STATUS]
 docs:
   - titre: "Playwright – API testing"
     url: https://playwright.dev/docs/api-testing

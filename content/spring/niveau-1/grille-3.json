@@ -4,280 +4,51 @@
   "title": "Premier service web",
   "branch": "feat/web",
   "seed": 9,
-  "mystery": {
-    "answer": "REQUEST",
-    "clue": "Message HTTP qu'un client envoie au serveur : méthode, URL, en-têtes, parfois un corps.",
-    "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page : HTML, images, scripts…"
-  },
+  "mystery": {"answer": "REQUEST", "clue": "Message HTTP qu'un client envoie au serveur : méthode, URL, en-têtes, parfois un corps.", "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page : HTML, images, scripts…"},
   "words": [
-    {
-      "answer": "SETTING",
-      "clue": "Réglage ou paramètre d'une application, défini dans un fichier",
-      "alt": [
-        "Valeur fixée pour une option du programme, comme un numéro de port"
-      ],
-      "fact": "Spring Boot lit ses réglages dans application.properties ou application.yml."
-    },
-    {
-      "answer": "QUERY",
-      "clue": "Demande de données adressée à une base, souvent écrite en SQL",
-      "alt": [
-        "Instruction de lecture envoyée à une base pour obtenir des lignes"
-      ],
-      "fact": "En SQL, l'instruction SELECT sert à lire des lignes d'une table."
-    },
-    {
-      "answer": "INSTALL",
-      "clue": "Mettre en place un logiciel sur une machine pour l'utiliser",
-      "alt": [
-        "Copier et préparer un outil sur son poste, pour qu'il soit utilisable"
-      ],
-      "fact": "Le JDK doit être présent sur la machine pour compiler un projet Java."
-    },
-    {
-      "answer": "TEMPLATE",
-      "clue": "Modèle de page ou de fichier, rempli avec des données variables",
-      "alt": [
-        "Gabarit réutilisable qui se remplit avec des valeurs à l'exécution"
-      ],
-      "fact": "Thymeleaf est un moteur de gabarits souvent utilisé avec Spring MVC."
-    },
-    {
-      "answer": "PROJECT",
-      "clue": "Ensemble de fichiers et de réglages qui forment une application",
-      "alt": [
-        "Dossier de travail qui regroupe le code, le POM et les ressources"
-      ],
-      "fact": "Spring Initializr génère un dossier prêt à être ouvert dans un IDE."
-    },
-    {
-      "answer": "POST",
-      "clue": "Verbe HTTP qui envoie des données pour créer une ressource",
-      "alt": [
-        "Méthode HTTP qui transmet un corps pour créer ou traiter une donnée"
-      ],
-      "fact": "Une requête HTTP de création peut transporter un corps au format JSON."
-    },
-    {
-      "answer": "CONTROLLER",
-      "clue": "Classe annotée qui reçoit les appels HTTP et renvoie une réponse.",
-      "alt": [
-        "`@Rest___ class ChatApi { }` : la porte d'entrée de l'API."
-      ],
-      "fact": "Il fait partie du patron MVC (Modèle-Vue-Contrôleur) : c'est lui qui reçoit les requêtes."
-    },
-    {
-      "answer": "CONSUMER",
-      "clue": "Composant qui reçoit et traite les messages d'une file",
-      "alt": [
-        "Partie d'un système qui lit les messages publiés par un producteur"
-      ],
-      "fact": "Dans Kafka, chaque groupe de lecture suit sa propre progression dans le topic."
-    },
-    {
-      "answer": "LIVE",
-      "clue": "Mot qui qualifie un rechargement du navigateur, sans relancer le serveur",
-      "alt": [
-        "Qualifie une fonction de rechargement immédiat, activée dans DevTools"
-      ],
-      "fact": "Spring Boot DevTools inclut un serveur de rechargement qui rafraîchit le navigateur."
-    },
-    {
-      "answer": "BROWSER",
-      "clue": "Logiciel qui affiche les pages web, comme Firefox ou Chrome",
-      "alt": [
-        "Programme qui télécharge et affiche les pages HTML pour l'utilisateur"
-      ],
-      "fact": "Saisir une adresse dans ce logiciel déclenche une requête HTTP `GET` vers le serveur."
-    },
-    {
-      "answer": "SHUTDOWN",
-      "clue": "`SIGTERM` : la JVM lance cette phase, qui ferme le contexte et détruit les beans.",
-      "alt": [
-        "Un hook de la JVM déclenche la fermeture du contexte à la réception de `SIGTERM`."
-      ],
-      "fact": "Avec `kill -9`, la fermeture propre n'a pas lieu : le processus est tué net."
-    },
-    {
-      "answer": "LIBRARY",
-      "clue": "Ensemble de classes réutilisables qu'un projet importe pour ses besoins",
-      "alt": [
-        "Dépendance externe qui fournit des fonctions prêtes à l'emploi"
-      ],
-      "fact": "Ajouter spring-boot-starter-web au POM importe les outils pour exposer des API REST."
-    },
-    {
-      "answer": "NAME",
-      "clue": "Chaîne qui identifie un élément, comme le libellé d'un champ",
-      "alt": [
-        "Identifiant textuel donné à une ressource ou à un paramètre"
-      ],
-      "fact": "Dans une adresse, le segment final désigne souvent la ressource demandée."
-    },
-    {
-      "answer": "MANAGE",
-      "clue": "Piloter et contrôler le cycle de vie d'une ressource ou d'un service",
-      "alt": [
-        "Administrer le fonctionnement d'un service, via des points d'accès dédiés"
-      ],
-      "fact": "Le module Actuator de Spring Boot expose des points de terminaison de surveillance."
-    },
-    {
-      "answer": "ENV",
-      "clue": "Ensemble des réglages du système où s'exécute le programme",
-      "alt": [
-        "Variables de configuration lues au lancement du processus"
-      ],
-      "fact": "Spring peut lire une variable système pour remplacer une valeur du fichier de configuration."
-    },
-    {
-      "answer": "DATABASE",
-      "clue": "Ensemble structuré de données stocké pour être interrogé",
-      "alt": [
-        "Système qui stocke et restitue les tables, comme PostgreSQL"
-      ],
-      "fact": "PostgreSQL est un système de gestion de bases relationnelles open source."
-    },
-    {
-      "answer": "URI",
-      "clue": "Identifiant textuel d'une ressource, dont l'URL est un cas particulier",
-      "alt": [
-        "Format standard qui désigne une ressource par un nom ou une adresse"
-      ],
-      "fact": "L'URL est une forme particulière de cet identifiant, avec un protocole."
-    },
-    {
-      "answer": "HEADER",
-      "clue": "En anglais : ligne comme `Content-Type: application/json`, placée avant le corps.",
-      "alt": [
-        "En anglais : la ligne `Authorization: Bearer abc` qui porte le jeton."
-      ],
-      "fact": "Les noms ne sont pas sensibles à la casse : `content-type` vaut `Content-Type`."
-    },
-    {
-      "answer": "REST",
-      "clue": "Style d'API web où chaque ressource a une URL et où la méthode HTTP dit l'action.",
-      "alt": [
-        "`GET`, `POST`, `PUT`, `DELETE` appliqués à des URL de ressources, comme `/chats`."
-      ],
-      "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."
-    },
-    {
-      "answer": "REDIRECT",
-      "clue": "Réponse qui indique au demandeur de consulter une autre adresse",
-      "alt": [
-        "Réponse de code 3xx qui envoie le navigateur vers une nouvelle adresse"
-      ],
-      "fact": "Le code 301 signale un déplacement définitif de la ressource vers une autre adresse."
-    },
-    {
-      "answer": "SERVER",
-      "clue": "Machine ou programme qui répond aux requêtes des autres programmes",
-      "alt": [
-        "Logiciel qui écoute un port et traite les demandes entrantes"
-      ],
-      "fact": "Spring Boot embarque par défaut Tomcat, un moteur qui écoute sur le port 8080."
-    },
-    {
-      "answer": "CLIENT",
-      "clue": "Programme qui envoie des requêtes à un autre programme",
-      "alt": [
-        "Partie qui demande une ressource à un service distant"
-      ],
-      "fact": "Le navigateur et curl sont deux exemples d'outils qui envoient des requêtes HTTP."
-    },
-    {
-      "answer": "PUT",
-      "clue": "Verbe HTTP qui remplace entièrement une ressource à une adresse donnée",
-      "alt": [
-        "Méthode HTTP idempotente qui écrit une ressource à une URL fixe"
-      ],
-      "fact": "Envoyer deux fois la même requête de remplacement donne le même résultat."
-    },
-    {
-      "answer": "ECLIPSE",
-      "clue": "Environnement de développement Java très répandu, libre et gratuit",
-      "alt": [
-        "IDE Java historique, piloté par une fondation open source"
-      ],
-      "fact": "Spring Tools est une distribution adaptée à Spring, dérivée d'un IDE Java bien connu."
-    },
-    {
-      "answer": "HTTP",
-      "clue": "Protocole de communication du web, basé sur des requêtes et des réponses",
-      "alt": [
-        "Protocole de transfert d'hypertexte, sur lequel repose le web"
-      ],
-      "fact": "Les codes de statut comme 200 ou 404 font partie de cette norme de communication."
-    },
-    {
-      "answer": "ORIGIN",
-      "clue": "Adresse d'où provient une requête : schéma, hôte et port",
-      "alt": [
-        "Combinaison du schéma, de l'hôte et du port d'une URL"
-      ],
-      "fact": "Le mécanisme CORS compare la provenance d'une requête aux sites autorisés."
-    },
-    {
-      "answer": "CONFIG",
-      "clue": "Fichier ou ensemble de réglages qui adaptent le comportement d'un programme",
-      "alt": [
-        "Paramétrage externe chargé au démarrage, sans recompilation"
-      ],
-      "fact": "Spring Boot lit application.yml au démarrage pour régler ses composants."
-    },
-    {
-      "answer": "URL",
-      "clue": "Adresse complète d'une ressource sur le web, avec protocole et chemin",
-      "alt": [
-        "Chaîne qui indique le protocole, l'hôte et le chemin d'une ressource"
-      ],
-      "fact": "Le protocole placé au début d'une adresse web indique comment joindre la ressource."
-    },
-    {
-      "answer": "CURL",
-      "clue": "Outil en ligne de commande qui envoie des requêtes HTTP",
-      "alt": [
-        "Commande du terminal pour tester une API, sans interface graphique"
-      ],
-      "fact": "L'option -X permet de choisir le verbe HTTP envoyé avec la requête."
-    },
-    {
-      "answer": "PATH",
-      "clue": "Suite de dossiers qui mène à un fichier ou une ressource",
-      "alt": [
-        "Partie d'une URL qui suit le domaine et désigne la ressource"
-      ],
-      "fact": "Une annotation Spring peut déclarer une partie variable dans l'adresse, comme /chats/{id}."
-    },
-    {
-      "answer": "VERSION",
-      "clue": "Numéro qui identifie l'état d'un logiciel après une livraison",
-      "alt": [
-        "Identifiant d'une édition, souvent au format majeur.mineur.correctif"
-      ],
-      "fact": "Spring Boot 3 exige au minimum Java 17 pour fonctionner."
-    },
-    {
-      "answer": "VERB",
-      "clue": "Action demandée par une requête HTTP, comme lire ou supprimer",
-      "alt": [
-        "Mot de la requête HTTP qui indique l'opération à réaliser"
-      ],
-      "fact": "Les actions HTTP les plus courantes sont GET, POST, PUT, PATCH et DELETE."
-    }
+    {"answer": "SETTING", "clue": "Réglage ou paramètre d'une application, défini dans un fichier", "alt": ["Valeur fixée pour une option du programme, comme un numéro de port"], "fact": "Spring Boot lit ses réglages dans application.properties ou application.yml."},
+    {"answer": "QUERY", "clue": "Demande de données adressée à une base, souvent écrite en SQL", "alt": ["Instruction de lecture envoyée à une base pour obtenir des lignes"], "fact": "En SQL, l'instruction SELECT sert à lire des lignes d'une table."},
+    {"answer": "INSTALL", "clue": "Mettre en place un logiciel sur une machine pour l'utiliser", "alt": ["Copier et préparer un outil sur son poste, pour qu'il soit utilisable"], "fact": "Le JDK doit être présent sur la machine pour compiler un projet Java."},
+    {"answer": "TEMPLATE", "clue": "Modèle de page ou de fichier, rempli avec des données variables", "alt": ["Gabarit réutilisable qui se remplit avec des valeurs à l'exécution"], "fact": "Thymeleaf est un moteur de gabarits souvent utilisé avec Spring MVC."},
+    {"answer": "POST", "clue": "Verbe HTTP qui envoie des données pour créer une ressource", "alt": ["Méthode HTTP qui transmet un corps pour créer ou traiter une donnée"], "fact": "Une requête HTTP de création peut transporter un corps au format JSON."},
+    {"answer": "CONTROLLER", "clue": "Classe annotée qui reçoit les appels HTTP et renvoie une réponse.", "alt": ["`@Rest___ class ChatApi { }` : la porte d'entrée de l'API."], "fact": "Il fait partie du patron MVC (Modèle-Vue-Contrôleur) : c'est lui qui reçoit les requêtes."},
+    {"answer": "CONSUMER", "clue": "Composant qui reçoit et traite les messages d'une file", "alt": ["Partie d'un système qui lit les messages publiés par un producteur"], "fact": "Dans Kafka, chaque groupe de lecture suit sa propre progression dans le topic."},
+    {"answer": "LIVE", "clue": "Mot qui qualifie un rechargement du navigateur, sans relancer le serveur", "alt": ["Qualifie une fonction de rechargement immédiat, activée dans DevTools"], "fact": "Spring Boot DevTools inclut un serveur de rechargement qui rafraîchit le navigateur."},
+    {"answer": "SHUTDOWN", "clue": "`SIGTERM` : la JVM lance cette phase, qui ferme le contexte et détruit les beans.", "alt": ["Un hook de la JVM déclenche la fermeture du contexte à la réception de `SIGTERM`."], "fact": "Avec `kill -9`, la fermeture propre n'a pas lieu : le processus est tué net."},
+    {"answer": "LIBRARY", "clue": "Ensemble de classes réutilisables qu'un projet importe pour ses besoins", "alt": ["Dépendance externe qui fournit des fonctions prêtes à l'emploi"], "fact": "Ajouter spring-boot-starter-web au POM importe les outils pour exposer des API REST."},
+    {"answer": "NAME", "clue": "Chaîne qui identifie un élément, comme le libellé d'un champ", "alt": ["Identifiant textuel donné à une ressource ou à un paramètre"], "fact": "Dans une adresse, le segment final désigne souvent la ressource demandée."},
+    {"answer": "MANAGE", "clue": "Piloter et contrôler le cycle de vie d'une ressource ou d'un service", "alt": ["Administrer le fonctionnement d'un service, via des points d'accès dédiés"], "fact": "Le module Actuator de Spring Boot expose des points de terminaison de surveillance."},
+    {"answer": "ENV", "clue": "Ensemble des réglages du système où s'exécute le programme", "alt": ["Variables de configuration lues au lancement du processus"], "fact": "Spring peut lire une variable système pour remplacer une valeur du fichier de configuration."},
+    {"answer": "DATABASE", "clue": "Ensemble structuré de données stocké pour être interrogé", "alt": ["Système qui stocke et restitue les tables, comme PostgreSQL"], "fact": "PostgreSQL est un système de gestion de bases relationnelles open source."},
+    {"answer": "URI", "clue": "Identifiant textuel d'une ressource, dont l'URL est un cas particulier", "alt": ["Format standard qui désigne une ressource par un nom ou une adresse"], "fact": "L'URL est une forme particulière de cet identifiant, avec un protocole."},
+    {"answer": "HEADER", "clue": "En anglais : ligne comme `Content-Type: application/json`, placée avant le corps.", "alt": ["En anglais : la ligne `Authorization: Bearer abc` qui porte le jeton."], "fact": "Les noms ne sont pas sensibles à la casse : `content-type` vaut `Content-Type`."},
+    {"answer": "REST", "clue": "Style d'API web où chaque ressource a une URL et où la méthode HTTP dit l'action.", "alt": ["`GET`, `POST`, `PUT`, `DELETE` appliqués à des URL de ressources, comme `/chats`."], "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."},
+    {"answer": "REDIRECT", "clue": "Réponse qui indique au demandeur de consulter une autre adresse", "alt": ["Réponse de code 3xx qui envoie le navigateur vers une nouvelle adresse"], "fact": "Le code 301 signale un déplacement définitif de la ressource vers une autre adresse."},
+    {"answer": "SERVER", "clue": "Machine ou programme qui répond aux requêtes des autres programmes", "alt": ["Logiciel qui écoute un port et traite les demandes entrantes"], "fact": "Spring Boot embarque par défaut Tomcat, un moteur qui écoute sur le port 8080."},
+    {"answer": "CLIENT", "clue": "Programme qui envoie des requêtes à un autre programme", "alt": ["Partie qui demande une ressource à un service distant"], "fact": "Le navigateur et curl sont deux exemples d'outils qui envoient des requêtes HTTP."},
+    {"answer": "PUT", "clue": "Verbe HTTP qui remplace entièrement une ressource à une adresse donnée", "alt": ["Méthode HTTP idempotente qui écrit une ressource à une URL fixe"], "fact": "Envoyer deux fois la même requête de remplacement donne le même résultat."},
+    {"answer": "HTTP", "clue": "Protocole de communication du web, basé sur des requêtes et des réponses", "alt": ["Protocole de transfert d'hypertexte, sur lequel repose le web"], "fact": "Les codes de statut comme 200 ou 404 font partie de cette norme de communication."},
+    {"answer": "CONFIG", "clue": "Fichier ou ensemble de réglages qui adaptent le comportement d'un programme", "alt": ["Paramétrage externe chargé au démarrage, sans recompilation"], "fact": "Spring Boot lit application.yml au démarrage pour régler ses composants."},
+    {"answer": "URL", "clue": "Adresse complète d'une ressource sur le web, avec protocole et chemin", "alt": ["Chaîne qui indique le protocole, l'hôte et le chemin d'une ressource"], "fact": "Le protocole placé au début d'une adresse web indique comment joindre la ressource."},
+    {"answer": "PATH", "clue": "Suite de dossiers qui mène à un fichier ou une ressource", "alt": ["Partie d'une URL qui suit le domaine et désigne la ressource"], "fact": "Une annotation Spring peut déclarer une partie variable dans l'adresse, comme /chats/{id}."},
+    {"answer": "VERSION", "clue": "Numéro qui identifie l'état d'un logiciel après une livraison", "alt": ["Identifiant d'une édition, souvent au format majeur.mineur.correctif"], "fact": "Spring Boot 3 exige au minimum Java 17 pour fonctionner."},
+    {"answer": "VERB", "clue": "Action demandée par une requête HTTP, comme lire ou supprimer", "alt": ["Mot de la requête HTTP qui indique l'opération à réaliser"], "fact": "Les actions HTTP les plus courantes sont GET, POST, PUT, PATCH et DELETE."},
+    {"answer": "SPECS", "clue": "Abréviation des critères réutilisables de `JpaSpecificationExecutor`.", "alt": ["`repo.findAll(___.byName(\"a\"))`"], "fact": "Elles se combinent avec `and` et `or`."},
+    {"answer": "SPAN", "clue": "Portion chronométrée d'une trace, créée par Micrometer Tracing.", "alt": ["`tracer.next___().name(\"pay\")`"], "fact": "Spring Boot peut ajouter son identifiant aux lignes de journal."},
+    {"answer": "AUDITOR", "clue": "`___Aware` indique à Spring Data qui a modifié la ligne.", "alt": ["`class Me implements ___Aware<String>`"], "fact": "Sans lui, `@CreatedBy` reste vide."},
+    {"answer": "MAIN", "clue": "`public static void ___(String[] args)` qui lance `SpringApplication.run`.", "alt": ["La méthode de départ d'une application Boot."], "fact": "En Java classique, le point d'entrée attend un tableau de String en paramètre."},
+    {"answer": "BEAN", "clue": "`@___` sur une méthode : son retour est géré par le conteneur.", "alt": ["`ctx.get___(Clock.class)`"], "fact": "Le mot vient de JavaBeans (« grain de café ») ; chez Spring, il désigne tout objet géré par le conteneur."},
+    {"answer": "SRC", "clue": "`___/main/resources/application.yml`", "alt": ["Dossier racine du code et des tests."], "fact": "Par convention, Maven sépare le code de production et les tests dans des dossiers distincts."}
   ],
   "layout": [
     "13 5 across SETTING",
     "7 1 across QUERY",
     "9 2 across INSTALL",
     "0 3 down TEMPLATE",
-    "1 7 down PROJECT",
     "0 1 down POST",
     "18 1 across CONTROLLER",
     "11 10 down CONSUMER",
     "15 12 down LIVE",
-    "3 5 across BROWSER",
     "11 3 down SHUTDOWN",
     "1 5 down LIBRARY",
     "11 5 across NAME",
@@ -291,14 +62,17 @@
     "13 5 down SERVER",
     "8 8 down CLIENT",
     "0 1 across PUT",
-    "1 3 across ECLIPSE",
     "3 0 across HTTP",
-    "2 11 down ORIGIN",
     "6 7 across CONFIG",
     "15 10 across URL",
-    "15 7 down CURL",
     "12 0 across PATH",
     "0 9 down VERSION",
-    "0 9 across VERB"
+    "0 9 across VERB",
+    "3 7 down SPECS",
+    "3 9 across SPAN",
+    "3 11 down AUDITOR",
+    "2 3 across MAIN",
+    "0 12 down BEAN",
+    "9 10 across SRC"
   ]
 }

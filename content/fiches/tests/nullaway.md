@@ -2,7 +2,7 @@
 mot: NULLAWAY
 titre: "NullAway"
 niveau: 3
-voir_aussi: ["NULL", LINT, ANALYSIS, BUILD]
+voir_aussi: ["NULL", ANALYSIS, BUILD]
 docs:
   - titre: "NullAway – dépôt officiel"
     url: https://github.com/uber/NullAway

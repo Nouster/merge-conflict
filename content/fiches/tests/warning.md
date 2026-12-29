@@ -2,7 +2,7 @@
 mot: WARNING
 titre: "Warning (avertissement)"
 niveau: 1
-voir_aussi: [ERROR, WARN, LINT]
+voir_aussi: [ERROR, WARN]
 docs:
   - titre: "pytest – How to capture warnings"
     url: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

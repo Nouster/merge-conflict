@@ -2,7 +2,7 @@
 mot: FORMAT
 titre: "Format"
 niveau: 1
-voir_aussi: [LINT, LINTER, IDE]
+voir_aussi: [LINTER]
 docs:
   - titre: "Documentation Prettier"
     url: https://prettier.io/docs/

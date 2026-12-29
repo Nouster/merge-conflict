@@ -4,268 +4,41 @@
   "title": "Fonctions et services cloud",
   "branch": "build/images",
   "seed": 8,
-  "mystery": {
-    "answer": "REMPLACER",
-    "clue": "Infrastructure immuable : plutôt que réparer un serveur, on préfère le ___ par un neuf.",
-    "fact": "Une nouvelle version, c'est une nouvelle image et de nouvelles machines, jamais une retouche."
-  },
+  "mystery": {"answer": "REMPLACER", "clue": "Infrastructure immuable : plutôt que réparer un serveur, on préfère le ___ par un neuf.", "fact": "Une nouvelle version, c'est une nouvelle image et de nouvelles machines, jamais une retouche."},
   "words": [
-    {
-      "answer": "AMI",
-      "clue": "`___-0abc123` : l'identifiant d'une image de machine chez AWS.",
-      "alt": [
-        "`data \"aws____\" \"ubuntu\" {}` : retrouver la dernière image de machine."
-      ],
-      "fact": "Chaque région AWS a ses propres identifiants d'images."
-    },
-    {
-      "answer": "DESTROY",
-      "clue": "`terraform ___ -auto-approve` : démonter tout un environnement de test.",
-      "alt": [
-        "`terraform plan -___` : prévisualiser la suppression de toute l'infrastructure."
-      ],
-      "fact": "Sans `-auto-approve`, un plan s'affiche et attend ta confirmation avant de supprimer."
-    },
-    {
-      "answer": "BASENAME",
-      "clue": "`___(\"modules/vpc/main.tf\")` renvoie `\"main.tf\"`.",
-      "alt": [
-        "`___(path.cwd)` : ne garder que le nom du répertoire courant."
-      ],
-      "fact": "La fonction ne lit pas le disque : elle ne fait que découper la chaîne."
-    },
-    {
-      "answer": "EXISTING",
-      "clue": "`resource sa '…/storageAccounts@2023-01-01' ___ = { name: 'logs' }` (Bicep)",
-      "alt": [
-        "Bicep : le mot-clé pour référencer une ressource déjà là, sans la déployer."
-      ],
-      "fact": "Le bloc ne demande que ce qui identifie la ressource, comme son nom."
-    },
-    {
-      "answer": "BASE",
-      "clue": "`___64encode(\"bonjour\")` : obtenir une version en texte ASCII (Terraform).",
-      "alt": [
-        "`___64decode(var.secret)` : retrouver le texte d'origine (Terraform)."
-      ],
-      "fact": "Cet encodage n'est pas du chiffrement : n'importe qui peut le décoder."
-    },
-    {
-      "answer": "MULTIAZ",
-      "clue": "Panne d'une zone : la base RDS bascule seule, grâce à son déploiement ___.",
-      "alt": [
-        "RDS : le déploiement avec réplique de secours synchrone et bascule automatique."
-      ],
-      "fact": "La bascule protège d'une panne de zone, mais pas d'une suppression de données."
-    },
-    {
-      "answer": "ARN",
-      "clue": "`___:aws:s3:::mon-bucket` : le préfixe d'un identifiant unique AWS.",
-      "alt": [
-        "`aws_s3_bucket.logs.___` : ce qu'on cite dans le `Resource` d'une politique."
-      ],
-      "fact": "Certains services n'y mettent ni région ni compte : on voit alors des `:` qui se suivent."
-    },
-    {
-      "answer": "CHANGED",
-      "clue": "`PLAY RECAP` : un playbook relancé affiche encore `___=3`, signe d'une tâche non idempotente.",
-      "alt": [
-        "`____when: false` : la tâche ne signalera jamais de modification."
-      ],
-      "fact": "Un playbook idempotent relancé doit afficher zéro à cet endroit."
-    },
-    {
-      "answer": "TRACE",
-      "clue": "`TF_LOG=___ terraform apply` : le journal le plus bavard.",
-      "alt": [
-        "Niveau de log Terraform encore plus détaillé que `DEBUG`."
-      ],
-      "fact": "Ces journaux peuvent contenir des données sensibles : on les relit avant de les partager."
-    },
-    {
-      "answer": "DEFINED",
-      "clue": "`when: http_port is ___` : la tâche ne tourne que si la variable existe (Jinja).",
-      "alt": [
-        "`{% if proxy is ___ %}` : tester qu'une variable a bien reçu une valeur."
-      ],
-      "fact": "Une variable qui contient une chaîne vide réussit quand même ce test."
-    },
-    {
-      "answer": "DDOS",
-      "clue": "Trafic x100 depuis des milliers d'IP, site à genoux : une attaque ___, que Shield contre.",
-      "alt": [
-        "AWS Shield et une règle de limitation de débit WAF servent à amortir une attaque ___."
-      ],
-      "fact": "La version standard d'AWS Shield est incluse sans supplément."
-    },
-    {
-      "answer": "SPACELIFT",
-      "clue": "`.___/config.yml` : la configuration de cette plateforme d'orchestration commerciale.",
-      "alt": [
-        "Service d'orchestration d'IaC où chaque « stack » est reliée à un dépôt Git."
-      ],
-      "fact": "Ses règles sont écrites en Rego, le langage d'Open Policy Agent."
-    },
-    {
-      "answer": "AKS",
-      "clue": "`az ___ get-credentials` : brancher `kubectl` sur un cluster Kubernetes géré d'Azure.",
-      "alt": [
-        "`Microsoft.ContainerService/managedClusters` : le type Bicep de ce service Azure."
-      ],
-      "fact": "Azure gère le plan de contrôle ; les nœuds restent visibles dans ton abonnement."
-    },
-    {
-      "answer": "FETCH",
-      "clue": "`ansible.builtin.___` : rapatrier un fichier d'une machine gérée vers ton poste.",
-      "alt": [
-        "Le contraire de `copy` : le fichier remonte de la cible vers le contrôleur."
-      ],
-      "fact": "Par défaut, le fichier est rangé sous un dossier au nom de l'hôte, pour éviter les écrasements."
-    },
-    {
-      "answer": "SETFACT",
-      "clue": "`debug` affiche une valeur calculée plus tôt dans le play : quel module l'a définie ?",
-      "alt": [
-        "Ansible : définir pour un hôte une valeur réutilisable par les tâches suivantes."
-      ],
-      "fact": "La variable reste disponible dans les plays suivants du même lancement."
-    },
-    {
-      "answer": "GKE",
-      "clue": "`gcloud container clusters create` : la commande de ce Kubernetes géré, en sigle.",
-      "alt": [
-        "Le cousin d'EKS chez Google Cloud."
-      ],
-      "fact": "En mode Autopilot, Google gère aussi les nœuds à ta place."
-    },
-    {
-      "answer": "BACKEND",
-      "clue": "`___ \"s3\" { bucket = \"tfstate\" }` : où est rangé l'état, partagé par toute l'équipe.",
-      "alt": [
-        "Réglage qui place l'état dans un bucket plutôt que sur le poste de chacun."
-      ],
-      "fact": "Beaucoup de stockages distants gèrent le verrouillage : deux `apply` simultanés ne s'écrasent plus."
-    },
-    {
-      "answer": "AGENTPOOL",
-      "clue": "HCP Terraform : le groupe d'exécuteurs installés dans ton réseau privé.",
-      "alt": [
-        "Les runs doivent joindre une base privée : on rattache le workspace à ce groupe."
-      ],
-      "fact": "Les exécuteurs appellent HCP Terraform : aucun port entrant n'est à ouvrir."
-    },
-    {
-      "answer": "DETAILED",
-      "clue": "`terraform plan -___-exitcode` : code 2 si des changements sont prévus.",
-      "alt": [
-        "En CI, l'option `-___-exitcode` distingue « rien à faire » d'un écart à appliquer."
-      ],
-      "fact": "Le code 0 veut dire aucun changement, 1 une erreur, 2 des changements."
-    },
-    {
-      "answer": "OCI",
-      "clue": "`source = \"___://ghcr.io/acme/vpc\"` : un module OpenTofu tiré d'un registre d'images.",
-      "alt": [
-        "Le standard ouvert des registres de conteneurs, en sigle."
-      ],
-      "fact": "Les registres de conteneurs peuvent ainsi distribuer bien autre chose que des images."
-    },
-    {
-      "answer": "IPAM",
-      "clue": "`aws_vpc____` : gérer de façon centralisée les plages d'adresses AWS.",
-      "alt": [
-        "Symptôme : deux VPC ont le même CIDR. Quel service AWS d'adressage l'aurait évité ?"
-      ],
-      "fact": "Des plages qui se chevauchent empêchent de relier deux VPC par un appairage."
-    },
-    {
-      "answer": "DIFFMODE",
-      "clue": "Réglage d'Ansible qui affiche les lignes changées dans chaque fichier géré.",
-      "alt": [
-        "Sur une tâche, il montre le contenu avant et après, ligne par ligne."
-      ],
-      "fact": "Combiné à `--check`, il montre ce qui changerait sans rien toucher."
-    },
-    {
-      "answer": "OPA",
-      "clue": "`___ test policies/` : lancer les tests unitaires de règles Rego.",
-      "alt": [
-        "`conftest` s'appuie sur ce moteur pour vérifier un plan avec des règles Rego."
-      ],
-      "fact": "Il n'est pas réservé à l'infrastructure : il sert aussi à autoriser des requêtes d'API."
-    },
-    {
-      "answer": "ENCODE",
-      "clue": "`yaml___(var.config)` : écrire une valeur en YAML (Terraform).",
-      "alt": [
-        "`json___({ Version = \"2012-10-17\" })` : produire du JSON depuis du HCL."
-      ],
-      "fact": "Générer le texte avec une fonction évite les erreurs de guillemets et d'indentation."
-    },
-    {
-      "answer": "TAINT",
-      "clue": "`terraform ___ aws_instance.web` puis `apply` : la machine abîmée est remplacée.",
-      "alt": [
-        "Ancienne commande qui marque une ressource comme abîmée dans l'état."
-      ],
-      "fact": "Elle est dépréciée : on préfère `apply -replace`, qui montre l'effet dans le plan."
-    },
-    {
-      "answer": "COGNITO",
-      "clue": "AWS : le service qui gère les inscriptions et connexions des utilisateurs d'une app.",
-      "alt": [
-        "`aws_____user_pool` : déclarer l'annuaire des comptes d'une application."
-      ],
-      "fact": "Un « user pool » authentifie, un « identity pool » donne des identifiants AWS."
-    },
-    {
-      "answer": "USERDATA",
-      "clue": "EC2 : les consignes remises à l'instance, que cloud-init lit au premier démarrage.",
-      "alt": [
-        "`file(\"init.sh\")` passé au lancement : comment AWS appelle ce champ ?"
-      ],
-      "fact": "Elles ne sont pas secrètes : on n'y met pas de mot de passe."
-    },
-    {
-      "answer": "MTLS",
-      "clue": "`curl --cert client.crt --key client.key` : le serveur vérifie aussi le client, en ___.",
-      "alt": [
-        "ALB : `mutual_authentication { mode = \"verify\" }` met en place ce protocole."
-      ],
-      "fact": "Très utilisé entre services : chacun prouve son identité, sans mot de passe partagé."
-    },
-    {
-      "answer": "BAKE",
-      "clue": "Symptôme : 10 min d'`apt install` au démarrage. Remède, en anglais : ___ l'image.",
-      "alt": [
-        "« Cuire » l'image : le serveur démarre déjà prêt."
-      ],
-      "fact": "Le démarrage est plus rapide et identique à chaque fois."
-    },
-    {
-      "answer": "CONTAINS",
-      "clue": "`___([\"dev\", \"prod\"], var.env)` renvoie `true` ou `false` (Terraform).",
-      "alt": [
-        "Dans un bloc `validation` : vérifie qu'une valeur figure dans la liste permise."
-      ],
-      "fact": "Elle cherche un élément dans une collection, pas un bout de texte : voir `strcontains`."
-    },
-    {
-      "answer": "DATASOURCE",
-      "clue": "`data.aws_vpc.main.id` : la valeur vient de ce type de bloc, nom anglais en un mot.",
-      "alt": [
-        "`data \"aws_vpc\" \"main\" {}` : comment nomme-t-on ce genre de bloc, en anglais ?"
-      ],
-      "fact": "Un `destroy` ne supprime pas ce qu'un tel bloc se contente de lire."
-    },
-    {
-      "answer": "IAM",
-      "clue": "`AccessDenied: not authorized to perform s3:PutObject` : revoir la politique ___.",
-      "alt": [
-        "`aws_____role` : le service AWS des identités et des permissions."
-      ],
-      "fact": "Un refus explicite l'emporte toujours sur une autorisation."
-    }
+    {"answer": "AMI", "clue": "`___-0abc123` : l'identifiant d'une image de machine chez AWS.", "alt": ["`data \"aws____\" \"ubuntu\" {}` : retrouver la dernière image de machine."], "fact": "Chaque région AWS a ses propres identifiants d'images."},
+    {"answer": "DESTROY", "clue": "`terraform ___ -auto-approve` : démonter tout un environnement de test.", "alt": ["`terraform plan -___` : prévisualiser la suppression de toute l'infrastructure."], "fact": "Sans `-auto-approve`, un plan s'affiche et attend ta confirmation avant de supprimer."},
+    {"answer": "BASENAME", "clue": "`___(\"modules/vpc/main.tf\")` renvoie `\"main.tf\"`.", "alt": ["`___(path.cwd)` : ne garder que le nom du répertoire courant."], "fact": "La fonction ne lit pas le disque : elle ne fait que découper la chaîne."},
+    {"answer": "EXISTING", "clue": "`resource sa '…/storageAccounts@2023-01-01' ___ = { name: 'logs' }` (Bicep)", "alt": ["Bicep : le mot-clé pour référencer une ressource déjà là, sans la déployer."], "fact": "Le bloc ne demande que ce qui identifie la ressource, comme son nom."},
+    {"answer": "BASE", "clue": "`___64encode(\"bonjour\")` : obtenir une version en texte ASCII (Terraform).", "alt": ["`___64decode(var.secret)` : retrouver le texte d'origine (Terraform)."], "fact": "Cet encodage n'est pas du chiffrement : n'importe qui peut le décoder."},
+    {"answer": "MULTIAZ", "clue": "Panne d'une zone : la base RDS bascule seule, grâce à son déploiement ___.", "alt": ["RDS : le déploiement avec réplique de secours synchrone et bascule automatique."], "fact": "La bascule protège d'une panne de zone, mais pas d'une suppression de données."},
+    {"answer": "ARN", "clue": "`___:aws:s3:::mon-bucket` : le préfixe d'un identifiant unique AWS.", "alt": ["`aws_s3_bucket.logs.___` : ce qu'on cite dans le `Resource` d'une politique."], "fact": "Certains services n'y mettent ni région ni compte : on voit alors des `:` qui se suivent."},
+    {"answer": "CHANGED", "clue": "`PLAY RECAP` : un playbook relancé affiche encore `___=3`, signe d'une tâche non idempotente.", "alt": ["`____when: false` : la tâche ne signalera jamais de modification."], "fact": "Un playbook idempotent relancé doit afficher zéro à cet endroit."},
+    {"answer": "TRACE", "clue": "`TF_LOG=___ terraform apply` : le journal le plus bavard.", "alt": ["Niveau de log Terraform encore plus détaillé que `DEBUG`."], "fact": "Ces journaux peuvent contenir des données sensibles : on les relit avant de les partager."},
+    {"answer": "DEFINED", "clue": "`when: http_port is ___` : la tâche ne tourne que si la variable existe (Jinja).", "alt": ["`{% if proxy is ___ %}` : tester qu'une variable a bien reçu une valeur."], "fact": "Une variable qui contient une chaîne vide réussit quand même ce test."},
+    {"answer": "DDOS", "clue": "Trafic x100 depuis des milliers d'IP, site à genoux : une attaque ___, que Shield contre.", "alt": ["AWS Shield et une règle de limitation de débit WAF servent à amortir une attaque ___."], "fact": "La version standard d'AWS Shield est incluse sans supplément."},
+    {"answer": "SPACELIFT", "clue": "`.___/config.yml` : la configuration de cette plateforme d'orchestration commerciale.", "alt": ["Service d'orchestration d'IaC où chaque « stack » est reliée à un dépôt Git."], "fact": "Ses règles sont écrites en Rego, le langage d'Open Policy Agent."},
+    {"answer": "AKS", "clue": "`az ___ get-credentials` : brancher `kubectl` sur un cluster Kubernetes géré d'Azure.", "alt": ["`Microsoft.ContainerService/managedClusters` : le type Bicep de ce service Azure."], "fact": "Azure gère le plan de contrôle ; les nœuds restent visibles dans ton abonnement."},
+    {"answer": "FETCH", "clue": "`ansible.builtin.___` : rapatrier un fichier d'une machine gérée vers ton poste.", "alt": ["Le contraire de `copy` : le fichier remonte de la cible vers le contrôleur."], "fact": "Par défaut, le fichier est rangé sous un dossier au nom de l'hôte, pour éviter les écrasements."},
+    {"answer": "SETFACT", "clue": "`debug` affiche une valeur calculée plus tôt dans le play : quel module l'a définie ?", "alt": ["Ansible : définir pour un hôte une valeur réutilisable par les tâches suivantes."], "fact": "La variable reste disponible dans les plays suivants du même lancement."},
+    {"answer": "GKE", "clue": "`gcloud container clusters create` : la commande de ce Kubernetes géré, en sigle.", "alt": ["Le cousin d'EKS chez Google Cloud."], "fact": "En mode Autopilot, Google gère aussi les nœuds à ta place."},
+    {"answer": "BACKEND", "clue": "`___ \"s3\" { bucket = \"tfstate\" }` : où est rangé l'état, partagé par toute l'équipe.", "alt": ["Réglage qui place l'état dans un bucket plutôt que sur le poste de chacun."], "fact": "Beaucoup de stockages distants gèrent le verrouillage : deux `apply` simultanés ne s'écrasent plus."},
+    {"answer": "AGENTPOOL", "clue": "HCP Terraform : le groupe d'exécuteurs installés dans ton réseau privé.", "alt": ["Les runs doivent joindre une base privée : on rattache le workspace à ce groupe."], "fact": "Les exécuteurs appellent HCP Terraform : aucun port entrant n'est à ouvrir."},
+    {"answer": "DETAILED", "clue": "`terraform plan -___-exitcode` : code 2 si des changements sont prévus.", "alt": ["En CI, l'option `-___-exitcode` distingue « rien à faire » d'un écart à appliquer."], "fact": "Le code 0 veut dire aucun changement, 1 une erreur, 2 des changements."},
+    {"answer": "OCI", "clue": "`source = \"___://ghcr.io/acme/vpc\"` : un module OpenTofu tiré d'un registre d'images.", "alt": ["Le standard ouvert des registres de conteneurs, en sigle."], "fact": "Les registres de conteneurs peuvent ainsi distribuer bien autre chose que des images."},
+    {"answer": "IPAM", "clue": "`aws_vpc____` : gérer de façon centralisée les plages d'adresses AWS.", "alt": ["Symptôme : deux VPC ont le même CIDR. Quel service AWS d'adressage l'aurait évité ?"], "fact": "Des plages qui se chevauchent empêchent de relier deux VPC par un appairage."},
+    {"answer": "DIFFMODE", "clue": "Réglage d'Ansible qui affiche les lignes changées dans chaque fichier géré.", "alt": ["Sur une tâche, il montre le contenu avant et après, ligne par ligne."], "fact": "Combiné à `--check`, il montre ce qui changerait sans rien toucher."},
+    {"answer": "OPA", "clue": "`___ test policies/` : lancer les tests unitaires de règles Rego.", "alt": ["`conftest` s'appuie sur ce moteur pour vérifier un plan avec des règles Rego."], "fact": "Il n'est pas réservé à l'infrastructure : il sert aussi à autoriser des requêtes d'API."},
+    {"answer": "ENCODE", "clue": "`yaml___(var.config)` : écrire une valeur en YAML (Terraform).", "alt": ["`json___({ Version = \"2012-10-17\" })` : produire du JSON depuis du HCL."], "fact": "Générer le texte avec une fonction évite les erreurs de guillemets et d'indentation."},
+    {"answer": "TAINT", "clue": "`terraform ___ aws_instance.web` puis `apply` : la machine abîmée est remplacée.", "alt": ["Ancienne commande qui marque une ressource comme abîmée dans l'état."], "fact": "Elle est dépréciée : on préfère `apply -replace`, qui montre l'effet dans le plan."},
+    {"answer": "USERDATA", "clue": "EC2 : les consignes remises à l'instance, que cloud-init lit au premier démarrage.", "alt": ["`file(\"init.sh\")` passé au lancement : comment AWS appelle ce champ ?"], "fact": "Elles ne sont pas secrètes : on n'y met pas de mot de passe."},
+    {"answer": "MTLS", "clue": "`curl --cert client.crt --key client.key` : le serveur vérifie aussi le client, en ___.", "alt": ["ALB : `mutual_authentication { mode = \"verify\" }` met en place ce protocole."], "fact": "Très utilisé entre services : chacun prouve son identité, sans mot de passe partagé."},
+    {"answer": "BAKE", "clue": "Symptôme : 10 min d'`apt install` au démarrage. Remède, en anglais : ___ l'image.", "alt": ["« Cuire » l'image : le serveur démarre déjà prêt."], "fact": "Le démarrage est plus rapide et identique à chaque fois."},
+    {"answer": "CONTAINS", "clue": "`___([\"dev\", \"prod\"], var.env)` renvoie `true` ou `false` (Terraform).", "alt": ["Dans un bloc `validation` : vérifie qu'une valeur figure dans la liste permise."], "fact": "Elle cherche un élément dans une collection, pas un bout de texte : voir `strcontains`."},
+    {"answer": "DATASOURCE", "clue": "`data.aws_vpc.main.id` : la valeur vient de ce type de bloc, nom anglais en un mot.", "alt": ["`data \"aws_vpc\" \"main\" {}` : comment nomme-t-on ce genre de bloc, en anglais ?"], "fact": "Un `destroy` ne supprime pas ce qu'un tel bloc se contente de lire."},
+    {"answer": "IAM", "clue": "`AccessDenied: not authorized to perform s3:PutObject` : revoir la politique ___.", "alt": ["`aws_____role` : le service AWS des identités et des permissions."], "fact": "Un refus explicite l'emporte toujours sur une autorisation."},
+    {"answer": "TEMPLATE", "clue": "`ansible.builtin.___: src=nginx.conf.j2`", "alt": ["`___file(\"init.tftpl\", { port = 80 })`"], "fact": "Les variables sont remplacées au moment du déploiement, pas dans le dépôt."},
+    {"answer": "TYPE", "clue": "`variable \"n\" { ___ = number }`", "alt": ["`___ = list(string)` dans un bloc `variable`."], "fact": "Avec `string`, un nombre passé est converti en texte ; une liste, elle, est refusée."}
   ],
   "layout": [
     "5 0 across BASENAME",
@@ -280,7 +53,6 @@
     "18 4 across DETAILED",
     "0 7 down DEFINED",
     "0 12 down BACKEND",
-    "16 2 across COGNITO",
     "13 2 down TRACE",
     "16 8 down OCI",
     "15 0 across OPA",
@@ -299,6 +71,8 @@
     "9 10 down DATASOURCE",
     "10 8 down TAINT",
     "12 6 across AMI",
-    "0 1 down ARN"
+    "0 1 down ARN",
+    "10 12 down TEMPLATE",
+    "4 9 across TYPE"
   ]
 }

@@ -2,7 +2,7 @@
 mot: MATCH
 titre: MATCH
 niveau: 1
-voir_aussi: [LIKE, PATTERN, EQUAL]
+voir_aussi: [LIKE, PATTERN]
 docs:
   - titre: Documentation SQLite – Expressions
     url: https://www.sqlite.org/lang_expr.html

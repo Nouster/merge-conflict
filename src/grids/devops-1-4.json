@@ -177,7 +177,7 @@
       "fact": "Placé en tête de pipeline, il échoue vite et coûte peu."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 3,
@@ -400,18 +400,6 @@
       "number": 20,
       "dir": "down",
       "row": 12,
-      "col": 5,
-      "answer": "STRING",
-      "clue": "Type de données : une chaîne de caractères.",
-      "alt": [
-        "`\"1.20\"` entre guillemets en YAML."
-      ],
-      "fact": "Sans guillemets, `1.20` devient le nombre 1.2."
-    },
-    {
-      "number": 21,
-      "dir": "down",
-      "row": 12,
       "col": 7,
       "answer": "CULTURE",
       "clue": "Le C de CALMS : les habitudes et valeurs partagées d'une équipe.",
@@ -421,7 +409,7 @@
       "fact": "La culture « sans reproche » aide à parler franchement des erreurs."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 1,
@@ -431,6 +419,18 @@
         "Ses fusions s'appellent des merge requests."
       ],
       "fact": "Elle peut être installée sur ses propres serveurs."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "TRUNK",
+      "clue": "En « ___-based development », chacun fusionne souvent dans la branche principale.",
+      "alt": [
+        "Le tronc commun, où les branches courtes reviennent vite."
+      ],
+      "fact": "Des drapeaux de fonctionnalité permettent d'y fusionner du travail inachevé."
     },
     {
       "number": 25,

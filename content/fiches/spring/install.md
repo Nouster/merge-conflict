@@ -2,7 +2,7 @@
 mot: INSTALL
 titre: "Installation"
 niveau: 1
-voir_aussi: ["PROJECT", "ECLIPSE"]
+voir_aussi: []
 docs:
   - titre: "Spring Framework – Web on Servlet Stack"
     url: https://docs.spring.io/spring-framework/reference/web/webmvc.html

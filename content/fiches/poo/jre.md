@@ -2,7 +2,7 @@
 mot: JRE
 titre: "JRE"
 niveau: 1
-voir_aussi: [JVM, JDK]
+voir_aussi: [JVM]
 docs:
   - titre: "The Java Tutorials – About the Java Technology"
     url: https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html

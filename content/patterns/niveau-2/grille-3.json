@@ -4,268 +4,40 @@
   "title": "Arbres et partage",
   "branch": "perf/arbres",
   "seed": 5,
-  "mystery": {
-    "answer": "HIERARCHY",
-    "clue": "Organisation en niveaux, parents au-dessus de leurs enfants.",
-    "fact": "Le composite modélise ce genre de structure, comme des dossiers et des fichiers."
-  },
+  "mystery": {"answer": "HIERARCHY", "clue": "Organisation en niveaux, parents au-dessus de leurs enfants.", "fact": "Le composite modélise ce genre de structure, comme des dossiers et des fichiers."},
   "words": [
-    {
-      "answer": "PIPELINE",
-      "clue": "Suite d'étapes où chacune transforme la sortie de la précédente.",
-      "alt": [
-        "`lines.stream().map(…).filter(…).toList()` en forme un."
-      ],
-      "fact": "L'idée vient des tubes d'Unix."
-    },
-    {
-      "answer": "DROP",
-      "clue": "Rejeter des éléments quand le consommateur ne suit plus (mot anglais).",
-      "alt": [
-        "`onBackpressure___()` en Reactor."
-      ],
-      "fact": "Jeter vaut parfois mieux que saturer la mémoire."
-    },
-    {
-      "answer": "INTRINSIC",
-      "clue": "Dans le poids mouche, l'état partagé qui ne dépend pas du contexte.",
-      "alt": [
-        "La forme d'une lettre, mais pas sa position : « ___ state »."
-      ],
-      "fact": "Il doit être immuable pour être partagé."
-    },
-    {
-      "answer": "SUPER",
-      "clue": "Mot-clé Java qui appelle la méthode ou le constructeur du parent.",
-      "alt": [
-        "`___.close();`"
-      ],
-      "fact": "Le patron de méthode évite qu'on doive l'appeler."
-    },
-    {
-      "answer": "LAYERED",
-      "clue": "Qualifie une architecture où chaque niveau ne s'appuie que sur celui d'en dessous.",
-      "alt": [
-        "« ___ architecture » : présentation, métier, données."
-      ],
-      "fact": "C'est le style le plus répandu et le plus simple à expliquer."
-    },
-    {
-      "answer": "ELEMENT",
-      "clue": "Dans le visiteur, l'objet visité qui expose une méthode d'acceptation.",
-      "alt": [
-        "`interface ___ { void accept(Visitor v); }`"
-      ],
-      "fact": "Ajouter un type d'élément oblige à changer les visiteurs."
-    },
-    {
-      "answer": "REFERENT",
-      "clue": "Objet visé par un pointeur, par exemple un pointeur faible.",
-      "alt": [
-        "`weakRef.get()` renvoie le ___."
-      ],
-      "fact": "Le ramasse-miettes peut le supprimer s'il n'est que faiblement référencé."
-    },
-    {
-      "answer": "TRAIT",
-      "clue": "Unité de comportement réutilisable que Scala et PHP déclarent avec un mot-clé dédié.",
-      "alt": [
-        "Scala et PHP ont ce mot-clé."
-      ],
-      "fact": "Le concept a été formalisé en 2003."
-    },
-    {
-      "answer": "USECASE",
-      "clue": "Classe qui réalise une intention de l'utilisateur, en un seul mot anglais.",
-      "alt": [
-        "`class RegisterUser___` : ni web ni base."
-      ],
-      "fact": "La Clean Architecture les met au centre."
-    },
-    {
-      "answer": "ACTION",
-      "clue": "Objet qui décrit ce qui s'est passé, envoyé à un store.",
-      "alt": [
-        "`dispatch({ type: \"todo/added\" })` envoie une ___."
-      ],
-      "fact": "Elle porte un type et parfois une charge utile."
-    },
-    {
-      "answer": "LOCATOR",
-      "clue": "« Service ___ » : annuaire qu'un objet interroge pour trouver ses dépendances.",
-      "alt": [
-        "`Services.lookup(Mailer.class)` en est un."
-      ],
-      "fact": "Il cache les dépendances, contrairement à l'injection."
-    },
-    {
-      "answer": "KERNEL",
-      "clue": "« Shared ___ » : petit modèle commun à deux contextes en DDD.",
-      "alt": [
-        "Le noyau d'un système d'exploitation porte ce nom."
-      ],
-      "fact": "Chaque changement demande l'accord des deux équipes."
-    },
-    {
-      "answer": "SUBSYSTEM",
-      "clue": "Ensemble de classes qu'une façade cache derrière une interface simple.",
-      "alt": [
-        "La façade connaît le ___, pas l'inverse."
-      ],
-      "fact": "La façade n'interdit pas d'accéder directement à ces classes si besoin."
-    },
-    {
-      "answer": "FACTORIES",
-      "clue": "En anglais, au pluriel : les objets spécialisés dans la création d'autres objets.",
-      "alt": [
-        "L'Abstract Factory les regroupe par famille."
-      ],
-      "fact": "Passer par elles évite d'éparpiller les `new`."
-    },
-    {
-      "answer": "FAIL",
-      "clue": "« ___ fast » : signaler l'erreur dès qu'elle survient.",
-      "alt": [
-        "`Objects.requireNonNull(x)` applique « ___ fast »."
-      ],
-      "fact": "Un échec précoce est plus facile à diagnostiquer."
-    },
-    {
-      "answer": "RESTORE",
-      "clue": "Remettre un objet dans l'état sauvegardé, en anglais.",
-      "alt": [
-        "`editor.___(memento);`"
-      ],
-      "fact": "L'annulation s'appuie sur cette opération."
-    },
-    {
-      "answer": "EXTRINSIC",
-      "clue": "Dans le poids mouche, l'état propre à chaque usage, passé en paramètre.",
-      "alt": [
-        "La position d'une lettre à l'écran : « ___ state »."
-      ],
-      "fact": "Le sortir de l'objet permet de le partager."
-    },
-    {
-      "answer": "POSTEL",
-      "clue": "« Loi de ___ » : strict dans ce qu'on envoie, tolérant dans ce qu'on reçoit.",
-      "alt": [
-        "Aussi appelée principe de robustesse."
-      ],
-      "fact": "Jon Postel l'a formulée pour les protocoles d'Internet."
-    },
-    {
-      "answer": "SHARD",
-      "clue": "Morceau d'une base réparti sur un autre serveur.",
-      "alt": [
-        "`___ = hash(userId) % 4`"
-      ],
-      "fact": "La clé de répartition se change difficilement."
-    },
-    {
-      "answer": "ADAPTEE",
-      "clue": "L'objet existant, à l'interface incompatible, qu'on enveloppe pour le brancher.",
-      "alt": [
-        "`new Wrapper(old)` : `old`, à l’interface incompatible, est celui-ci."
-      ],
-      "fact": "Il ignore qu'on l'adapte."
-    },
-    {
-      "answer": "HOST",
-      "clue": "Programme qui charge et exécute des extensions, en anglais.",
-      "alt": [
-        "Les plugins se branchent sur un ___."
-      ],
-      "fact": "L'en-tête HTTP du même nom désigne le serveur visé."
-    },
-    {
-      "answer": "SAVE",
-      "clue": "Persister un objet, nom de méthode courant d'un dépôt, en anglais.",
-      "alt": [
-        "`repository.___(user);`"
-      ],
-      "fact": "Avec Spring Data, il insère ou met à jour."
-    },
-    {
-      "answer": "GRAPH",
-      "clue": "Ensemble de nœuds reliés, où les cycles sont permis.",
-      "alt": [
-        "`Map<Node, List<Node>>` en représente un."
-      ],
-      "fact": "Un arbre en est un cas sans cycle."
-    },
-    {
-      "answer": "RESOURCE",
-      "clue": "Chose limitée à ouvrir puis fermer : fichier, connexion, socket.",
-      "alt": [
-        "`try (var ___ = open())` la ferme seul."
-      ],
-      "fact": "En REST, le même mot désigne ce que désigne une URL."
-    },
-    {
-      "answer": "SELF",
-      "clue": "Référence de l'objet à lui-même en Python ou en Ruby (mot anglais).",
-      "alt": [
-        "Python : premier paramètre `___`."
-      ],
-      "fact": "En Java, c'est le rôle de `this`."
-    },
-    {
-      "answer": "TYPE",
-      "clue": "Classe de valeurs et les opérations permises dessus, en anglais.",
-      "alt": [
-        "`record Email(String value)` crée un ___ métier."
-      ],
-      "fact": "Un type précis évite de confondre deux chaînes."
-    },
-    {
-      "answer": "AOT",
-      "clue": "Sigle : compilation faite avant l'exécution, contraire du JIT.",
-      "alt": [
-        "GraalVM native-image l'utilise."
-      ],
-      "fact": "Elle accélère le démarrage."
-    },
-    {
-      "answer": "POLTERGEIST",
-      "clue": "Anti-patron : objet éphémère qui ne fait que déclencher d'autres objets.",
-      "alt": [
-        "Un « ___ » apparaît, appelle, disparaît : on peut le supprimer."
-      ],
-      "fact": "Le nom allemand signifie « esprit frappeur »."
-    },
-    {
-      "answer": "RACE",
-      "clue": "« ___ condition » : résultat qui dépend de l'ordre des threads.",
-      "alt": [
-        "`count++` sans verrou en est le cas d'école."
-      ],
-      "fact": "Ces bugs sont difficiles à reproduire."
-    },
-    {
-      "answer": "TEE",
-      "clue": "Branchement qui envoie un flux vers deux destinations.",
-      "alt": [
-        "`ls | ___ out.txt`"
-      ],
-      "fact": "Le nom vient du raccord en T de plomberie."
-    },
-    {
-      "answer": "SPI",
-      "clue": "Sigle : interface qu'un fournisseur implémente pour se brancher sur un framework.",
-      "alt": [
-        "`ServiceLoader` charge les implémentations d'un ___."
-      ],
-      "fact": "L'API s'appelle ; le SPI s'implémente."
-    },
-    {
-      "answer": "HEAP",
-      "clue": "Zone mémoire Java où vivent les objets créés par `new`.",
-      "alt": [
-        "`-Xmx512m` borne la taille du ___."
-      ],
-      "fact": "Le ramasse-miettes le nettoie."
-    }
+    {"answer": "PIPELINE", "clue": "Suite d'étapes où chacune transforme la sortie de la précédente.", "alt": ["`lines.stream().map(…).filter(…).toList()` en forme un."], "fact": "L'idée vient des tubes d'Unix."},
+    {"answer": "DROP", "clue": "Rejeter des éléments quand le consommateur ne suit plus (mot anglais).", "alt": ["`onBackpressure___()` en Reactor."], "fact": "Jeter vaut parfois mieux que saturer la mémoire."},
+    {"answer": "INTRINSIC", "clue": "Dans le poids mouche, l'état partagé qui ne dépend pas du contexte.", "alt": ["La forme d'une lettre, mais pas sa position : « ___ state »."], "fact": "Il doit être immuable pour être partagé."},
+    {"answer": "SUPER", "clue": "Mot-clé Java qui appelle la méthode ou le constructeur du parent.", "alt": ["`___.close();`"], "fact": "Le patron de méthode évite qu'on doive l'appeler."},
+    {"answer": "LAYERED", "clue": "Qualifie une architecture où chaque niveau ne s'appuie que sur celui d'en dessous.", "alt": ["« ___ architecture » : présentation, métier, données."], "fact": "C'est le style le plus répandu et le plus simple à expliquer."},
+    {"answer": "ELEMENT", "clue": "Dans le visiteur, l'objet visité qui expose une méthode d'acceptation.", "alt": ["`interface ___ { void accept(Visitor v); }`"], "fact": "Ajouter un type d'élément oblige à changer les visiteurs."},
+    {"answer": "REFERENT", "clue": "Objet visé par un pointeur, par exemple un pointeur faible.", "alt": ["`weakRef.get()` renvoie le ___."], "fact": "Le ramasse-miettes peut le supprimer s'il n'est que faiblement référencé."},
+    {"answer": "TRAIT", "clue": "Unité de comportement réutilisable que Scala et PHP déclarent avec un mot-clé dédié.", "alt": ["Scala et PHP ont ce mot-clé."], "fact": "Le concept a été formalisé en 2003."},
+    {"answer": "USECASE", "clue": "Classe qui réalise une intention de l'utilisateur, en un seul mot anglais.", "alt": ["`class RegisterUser___` : ni web ni base."], "fact": "La Clean Architecture les met au centre."},
+    {"answer": "ACTION", "clue": "Objet qui décrit ce qui s'est passé, envoyé à un store.", "alt": ["`dispatch({ type: \"todo/added\" })` envoie une ___."], "fact": "Elle porte un type et parfois une charge utile."},
+    {"answer": "LOCATOR", "clue": "« Service ___ » : annuaire qu'un objet interroge pour trouver ses dépendances.", "alt": ["`Services.lookup(Mailer.class)` en est un."], "fact": "Il cache les dépendances, contrairement à l'injection."},
+    {"answer": "KERNEL", "clue": "« Shared ___ » : petit modèle commun à deux contextes en DDD.", "alt": ["Le noyau d'un système d'exploitation porte ce nom."], "fact": "Chaque changement demande l'accord des deux équipes."},
+    {"answer": "SUBSYSTEM", "clue": "Ensemble de classes qu'une façade cache derrière une interface simple.", "alt": ["La façade connaît le ___, pas l'inverse."], "fact": "La façade n'interdit pas d'accéder directement à ces classes si besoin."},
+    {"answer": "FACTORIES", "clue": "En anglais, au pluriel : les objets spécialisés dans la création d'autres objets.", "alt": ["L'Abstract Factory les regroupe par famille."], "fact": "Passer par elles évite d'éparpiller les `new`."},
+    {"answer": "FAIL", "clue": "« ___ fast » : signaler l'erreur dès qu'elle survient.", "alt": ["`Objects.requireNonNull(x)` applique « ___ fast »."], "fact": "Un échec précoce est plus facile à diagnostiquer."},
+    {"answer": "RESTORE", "clue": "Remettre un objet dans l'état sauvegardé, en anglais.", "alt": ["`editor.___(memento);`"], "fact": "L'annulation s'appuie sur cette opération."},
+    {"answer": "EXTRINSIC", "clue": "Dans le poids mouche, l'état propre à chaque usage, passé en paramètre.", "alt": ["La position d'une lettre à l'écran : « ___ state »."], "fact": "Le sortir de l'objet permet de le partager."},
+    {"answer": "POSTEL", "clue": "« Loi de ___ » : strict dans ce qu'on envoie, tolérant dans ce qu'on reçoit.", "alt": ["Aussi appelée principe de robustesse."], "fact": "Jon Postel l'a formulée pour les protocoles d'Internet."},
+    {"answer": "SHARD", "clue": "Morceau d'une base réparti sur un autre serveur.", "alt": ["`___ = hash(userId) % 4`"], "fact": "La clé de répartition se change difficilement."},
+    {"answer": "ADAPTEE", "clue": "L'objet existant, à l'interface incompatible, qu'on enveloppe pour le brancher.", "alt": ["`new Wrapper(old)` : `old`, à l’interface incompatible, est celui-ci."], "fact": "Il ignore qu'on l'adapte."},
+    {"answer": "HOST", "clue": "Programme qui charge et exécute des extensions, en anglais.", "alt": ["Les plugins se branchent sur un ___."], "fact": "L'en-tête HTTP du même nom désigne le serveur visé."},
+    {"answer": "SAVE", "clue": "Persister un objet, nom de méthode courant d'un dépôt, en anglais.", "alt": ["`repository.___(user);`"], "fact": "Avec Spring Data, il insère ou met à jour."},
+    {"answer": "GRAPH", "clue": "Ensemble de nœuds reliés, où les cycles sont permis.", "alt": ["`Map<Node, List<Node>>` en représente un."], "fact": "Un arbre en est un cas sans cycle."},
+    {"answer": "RESOURCE", "clue": "Chose limitée à ouvrir puis fermer : fichier, connexion, socket.", "alt": ["`try (var ___ = open())` la ferme seul."], "fact": "En REST, le même mot désigne ce que désigne une URL."},
+    {"answer": "SELF", "clue": "Référence de l'objet à lui-même en Python ou en Ruby (mot anglais).", "alt": ["Python : premier paramètre `___`."], "fact": "En Java, c'est le rôle de `this`."},
+    {"answer": "TYPE", "clue": "Classe de valeurs et les opérations permises dessus, en anglais.", "alt": ["`record Email(String value)` crée un ___ métier."], "fact": "Un type précis évite de confondre deux chaînes."},
+    {"answer": "POLTERGEIST", "clue": "Anti-patron : objet éphémère qui ne fait que déclencher d'autres objets.", "alt": ["Un « ___ » apparaît, appelle, disparaît : on peut le supprimer."], "fact": "Le nom allemand signifie « esprit frappeur »."},
+    {"answer": "RACE", "clue": "« ___ condition » : résultat qui dépend de l'ordre des threads.", "alt": ["`count++` sans verrou en est le cas d'école."], "fact": "Ces bugs sont difficiles à reproduire."},
+    {"answer": "TEE", "clue": "Branchement qui envoie un flux vers deux destinations.", "alt": ["`ls | ___ out.txt`"], "fact": "Le nom vient du raccord en T de plomberie."},
+    {"answer": "SPI", "clue": "Sigle : interface qu'un fournisseur implémente pour se brancher sur un framework.", "alt": ["`ServiceLoader` charge les implémentations d'un ___."], "fact": "L'API s'appelle ; le SPI s'implémente."},
+    {"answer": "MAP", "clue": "`registry = new Hash___<String, Supplier<Shape>>();`", "alt": ["`stream.___(mapper::toDto)`"], "fact": "Elle remplace souvent une longue suite de `if`."},
+    {"answer": "SRP", "clue": "Sigle : une classe n'a qu'une seule raison de changer.", "alt": ["`class UserServiceMailerPdf` le viole (sigle)."], "fact": "C'est le « S » de SOLID, lié aux acteurs qui demandent les changements."}
   ],
   "layout": [
     "2 3 across PIPELINE",
@@ -294,11 +66,11 @@
     "4 3 across RESOURCE",
     "12 7 down SELF",
     "3 0 across TYPE",
-    "14 3 across AOT",
     "0 0 down POLTERGEIST",
     "10 4 across RACE",
     "6 10 across TEE",
     "0 8 down SPI",
-    "15 0 across HEAP"
+    "3 10 across MAP",
+    "1 12 down SRP"
   ]
 }

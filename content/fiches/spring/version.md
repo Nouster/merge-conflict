@@ -2,7 +2,7 @@
 mot: VERSION
 titre: "Version"
 niveau: 1
-voir_aussi: ["PROJECT", "CONFIG"]
+voir_aussi: ["CONFIG"]
 docs:
   - titre: "Spring Framework – Web on Servlet Stack"
     url: https://docs.spring.io/spring-framework/reference/web/webmvc.html

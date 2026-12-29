@@ -2,7 +2,7 @@
 mot: CLIENT
 titre: "Client"
 niveau: 1
-voir_aussi: ["SERVER", "BROWSER"]
+voir_aussi: ["SERVER"]
 docs:
   - titre: "Spring Framework – Web on Servlet Stack"
     url: https://docs.spring.io/spring-framework/reference/web/webmvc.html

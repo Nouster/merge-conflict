@@ -2,7 +2,7 @@
 mot: ARGS
 titre: "Args (arguments du programme)"
 niveau: 1
-voir_aussi: [ARG, CLI, INPUT]
+voir_aussi: [CLI, INPUT]
 docs:
   - titre: "Java – Tutoriel : arguments de ligne de commande"
     url: https://docs.oracle.com/javase/tutorial/essential/environment/cmdLineArgs.html

@@ -4,11 +4,7 @@
   "title": "Traitements longs et messages",
   "branch": "perf/attente",
   "seed": 3,
-  "mystery": {
-    "answer": "MESSAGING",
-    "clue": "Forme générale de l'échange asynchrone entre services, via `publish()` et `subscribe()`",
-    "fact": "Les brokers comme Kafka, RabbitMQ ou NATS appliquent ce modèle, à la différence des appels HTTP directs."
-  },
+  "mystery": {"answer": "MESSAGING", "clue": "Forme générale de l'échange asynchrone entre services, via `publish()` et `subscribe()`", "fact": "Les brokers comme Kafka, RabbitMQ ou NATS appliquent ce modèle, à la différence des appels HTTP directs."},
   "words": [
     {"answer": "RABBITMQ", "clue": "Courtier AMQP open source écrit en `Erlang`, dont la console écoute sur `15672`", "alt": ["Broker AMQP qui route les messages via des `exchange`s vers des files"], "fact": "Son plugin de gestion expose une API HTTP et une console web, ce qui simplifie la supervision."},
     {"answer": "ONCLOSE", "clue": "Gestionnaire d'un WebSocket `ws`, appelé quand la connexion est fermée", "alt": ["Handler WebSocket appelé à la fin de la connexion, après un éventuel `onerror`"], "fact": "Un WebSocket peut se fermer proprement ou après une erreur : le gestionnaire de fin est appelé dans les deux cas."},
@@ -25,7 +21,6 @@
     {"answer": "QPACK", "clue": "Compression des en-têtes HTTP/3, alternative à `HPACK` de HTTP/2", "alt": ["Compresseur d'en-têtes de HTTP/3 à tables dynamiques, décrit par la RFC `9204`"], "fact": "QPACK sépare ses instructions sur des flux dédiés pour éviter les blocages que HPACK subirait sur QUIC."},
     {"answer": "PULL", "clue": "Mode opposé au push : le consommateur réclame ses messages quand il est prêt", "alt": ["Consommation où le client réclame les données au lieu de les recevoir"], "fact": "RabbitMQ permet aussi de tirer un seul message avec `basic.get`, sans abonnement."},
     {"answer": "OUTBOX", "clue": "Table d'événements écrite dans la même `transaction` que la donnée, puis publiée", "alt": ["Pattern qui stocke les événements en base avant de les publier sur un broker"], "fact": "Le relais qui publie les lignes peut être un simple processus qui relit la table en boucle."},
-    {"answer": "CELERY", "clue": "File de tâches Python distribuée, qui s'appuie sur `@app.task` et un broker", "alt": ["Gestionnaire de tâches asynchrones Python, avec `Redis` ou RabbitMQ en broker"], "fact": "Celery accepte Redis, RabbitMQ ou SQS comme broker ; les résultats vont dans un backend."},
     {"answer": "FOLLOWER", "clue": "Réplica qui recopie le journal du `leader` et n'ordonne aucune écriture", "alt": ["Nœud passif d'un cluster qui réplique les écritures et peut être promu"], "fact": "Dans Raft, un follower qui ne reçoit plus de nouvelles du leader passe candidat et demande des votes."},
     {"answer": "WORKER", "clue": "Thread isolé qui calcule sans bloquer l'interface, relié par `postMessage()`", "alt": ["Processus d'arrière-plan qui consomme les jobs d'une file, ex. `job-runner.js`"], "fact": "Un Web Worker ne peut pas toucher au DOM : la page et lui échangent uniquement des messages."},
     {"answer": "WAF", "clue": "Pare-feu applicatif qui filtre le trafic HTTP, ex. des règles `ModSecurity`", "alt": ["Filtre HTTP placé devant l'application, qui bloque les `<script>` injectés"], "fact": "Un WAF lit le contenu des requêtes HTTP et ignore le trafic TCP qui n'est pas du HTTP."},
@@ -41,7 +36,8 @@
     {"answer": "NATS", "clue": "Messagerie légère du CNCF, écrite en `Go`, avec des sujets comme `orders.eu.*`", "alt": ["Bus publish/subscribe léger, avec des `queue groups` pour répartir la charge"], "fact": "NATS est un projet hébergé par le CNCF, la fondation qui héberge aussi Kubernetes."},
     {"answer": "REBALANCE", "clue": "Redistribution des `partitions` entre consommateurs, quand un membre arrive ou part", "alt": ["Réaffectation automatique des partitions, déclenchée par un `max.poll.interval.ms` dépassé"], "fact": "Avec le protocole eager, tous les consommateurs d'un groupe arrêtent de lire pendant la redistribution."},
     {"answer": "MEMORY", "clue": "Ressource RAM d'un broker dont le seuil bloque les publications, ex. `free -m`", "alt": ["Mesure de la RAM utilisée, affichée par `free -m` sur la ligne `Mem:`"], "fact": "Les brokers comme RabbitMQ bloquent les publications au-delà d'un seuil de RAM pour protéger le nœud."},
-    {"answer": "LAZY", "clue": "Chargement différé d'une ressource hors écran, avec `loading` sur `img`", "alt": ["Chargement reporté à la première utilisation, à ne pas confondre avec `async`"], "fact": "Un `img` avec `loading=\"lazy\"` ne télécharge l'image qu'à l'approche de l'écran."}
+    {"answer": "LAZY", "clue": "Chargement différé d'une ressource hors écran, avec `loading` sur `img`", "alt": ["Chargement reporté à la première utilisation, à ne pas confondre avec `async`"], "fact": "Un `img` avec `loading=\"lazy\"` ne télécharge l'image qu'à l'approche de l'écran."},
+    {"answer": "BOM", "clue": "Trois octets `EF BB BF` qui peuvent casser un parseur JSON.", "alt": ["Invisible en tête d'un fichier UTF-8 (sigle)."], "fact": "Un caractère U+FEFF en tête de fichier peut faire échouer `JSON.parse`, sans rien afficher."}
   ],
   "layout": [
     "15 3 across RABBITMQ",
@@ -59,7 +55,6 @@
     "17 0 across QPACK",
     "13 0 across PULL",
     "13 8 down OUTBOX",
-    "1 0 across CELERY",
     "6 7 down FOLLOWER",
     "6 5 down WORKER",
     "6 5 across WAF",
@@ -75,6 +70,7 @@
     "0 8 down NATS",
     "0 1 down REBALANCE",
     "0 3 down MEMORY",
-    "5 0 across LAZY"
+    "5 0 across LAZY",
+    "2 1 across BOM"
   ]
 }

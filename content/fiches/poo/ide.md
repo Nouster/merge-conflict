@@ -2,7 +2,7 @@
 mot: IDE
 titre: "IDE"
 niveau: 1
-voir_aussi: [DEBUG, JDK, BUILD]
+voir_aussi: [DEBUG, BUILD]
 docs:
   - titre: "The jdb Command"
     url: https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdb.html

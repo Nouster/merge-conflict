@@ -20,6 +20,7 @@ Document de référence unique pour ajouter une branche au jeu : **3 niveaux, 5 
 Momo joue aux grilles : **ne jamais lui montrer un mot, un indice ni un merge final**, ni dans un message, ni dans un document, ni dans une capture. Une PR de contenu commence par « Spoiler warning ». Il valide le cadre, pas les listes de mots.
 
 - [ ] **Sujet** : public, ce que la branche couvre, ce qu'elle laisse aux autres branches (frontière écrite), langages des exemples, grands thèmes de chaque niveau.
+- [ ] **Périmètre** : ajouter la branche à `content/PERIMETRES.md` (dedans, dehors) et le faire valider.
 - [ ] **Identité**, sur une maquette faite à partir du vrai jeu (ordinateur et téléphone) :
   - `id` : **lettres minuscules seulement**, sans accent, chiffre ni tiret (l'adresse `#/<id>/1` ne reconnaît rien d'autre). `home`, `init` et `hotfix` sont pris. Il ne change plus une fois la branche ouverte : sauvegardes, classements et futures traductions s'en servent ;
   - nom complet et nom court (8 caractères au plus, comme les plus longs aujourd'hui) ;

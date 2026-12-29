@@ -4,11 +4,7 @@
   "title": "Données en série",
   "branch": "feat/serie",
   "seed": 6,
-  "mystery": {
-    "answer": "CLASS",
-    "clue": "Elle réunit attributs et méthodes, et sert de gabarit à `new` (mot anglais).",
-    "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`."
-  },
+  "mystery": {"answer": "CLASS", "clue": "Elle réunit attributs et méthodes, et sert de gabarit à `new` (mot anglais).", "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`."},
   "words": [
     {"answer": "HIDE", "clue": "Cacher les détails internes d'une classe (verbe anglais).", "alt": ["`private` sert à ___ un champ aux autres classes."], "fact": "Ce qui est caché peut changer sans casser le reste du code."},
     {"answer": "FIELD", "clue": "`private String nom;` dans une classe déclare un tel membre (mot anglais).", "alt": ["En anglais, `this.x` désigne le ___ x, pas le paramètre."], "fact": "On le nomme aussi variable d'instance quand il n'est pas `static`."},
@@ -19,8 +15,6 @@
     {"answer": "CODE", "clue": "`javac` compile le ___ que tu as écrit.", "alt": ["La JVM ne lit pas le ___ source, mais sa traduction par `javac`."], "fact": "Un code mort n'est jamais exécuté, mais il faut quand même le relire."},
     {"answer": "GET", "clue": "Méthode qui lit l'élément à une position d'une liste.", "alt": ["`noms.___(0)` renvoie le premier."], "fact": "Sur une `Map`, elle renvoie `null` si la clé est absente."},
     {"answer": "BUG", "clue": "Défaut qui fait agir un programme autrement que prévu.", "alt": ["Une boucle qui saute le dernier élément en est un."], "fact": "Grace Hopper a popularisé l'anecdote de l'insecte dans la machine."},
-    {"answer": "TRUE", "clue": "Valeur booléenne d'une condition vérifiée.", "alt": ["`3 > 1` vaut ___."], "fact": "La boucle `while` qui le reçoit en condition ne s’arrête qu’avec `break`, `return` ou une exception."},
-    {"answer": "MODULO", "clue": "Pour tester si `n` est pair, on regarde ce reste de division par 2.", "alt": ["`n % 2 == 0` utilise l'opérateur ___."], "fact": "Il sert aussi à boucler sur les cases d'un tableau circulaire."},
     {"answer": "COMPILE", "clue": "Traduire le code source avant l'exécution (verbe anglais).", "alt": ["`javac` sert à ___ les fichiers `.java`."], "fact": "Une erreur de type l'empêche : aucun `.class` n'est produit."},
     {"answer": "TRY", "clue": "Mot-clé du bloc qui surveille du code pouvant échouer.", "alt": ["`___ { lire(); } finally { fermer(); }`"], "fact": "Depuis Java 7, il peut fermer les ressources tout seul."},
     {"answer": "DERIVED", "clue": "Classe fille, avec le mot anglais venu du C++.", "alt": ["En C++, `class B : public A` fait de B une classe ___."], "fact": "Java dit plutôt sous-classe."},
@@ -41,7 +35,9 @@
     {"answer": "CONSTANT", "clue": "Valeur nommée qui ne change jamais, déclarée `static final`.", "alt": ["`MAX_JOUEURS` en est une, écrite en majuscules."], "fact": "La convention des majuscules la repère au premier coup d'œil."},
     {"answer": "THROW", "clue": "Mot-clé qui lance une exception.", "alt": ["`___ new IllegalStateException();`"], "fact": "`throws`, avec un s, se met dans l'en-tête de la méthode."},
     {"answer": "EXTENDS", "clue": "Mot-clé de l'héritage entre classes.", "alt": ["`class Chat ___ Animal`"], "fact": "Java n'autorise qu'une seule classe après lui."},
-    {"answer": "ERROR", "clue": "Sorte de `Throwable` levée quand la pile d'appels déborde (mot anglais).", "alt": ["Famille de `Throwable` qui regroupe les pannes graves de la JVM."], "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."}
+    {"answer": "ERROR", "clue": "Sorte de `Throwable` levée quand la pile d'appels déborde (mot anglais).", "alt": ["Famille de `Throwable` qui regroupe les pannes graves de la JVM."], "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."},
+    {"answer": "CONTRACT", "clue": "Ce qu'une classe promet : préconditions, résultats et invariants.", "alt": ["`equals` et `hashCode` doivent respecter le même engagement."], "fact": "Bertrand Meyer a fait de cette idée une méthode de conception."},
+    {"answer": "VOID", "clue": "Devant une méthode, indique qu'elle n'a aucune valeur à rendre.", "alt": ["`public static ___ main(String[] a)`"], "fact": "Le mot veut dire « vide » en anglais."}
   ],
   "layout": [
     "10 5 down HIDE",
@@ -53,8 +49,6 @@
     "6 11 down CODE",
     "14 8 across GET",
     "14 0 across BUG",
-    "16 2 across TRUE",
-    "13 4 down MODULO",
     "3 2 down COMPILE",
     "16 2 down TRY",
     "12 5 across DERIVED",
@@ -75,6 +69,8 @@
     "0 3 across CONSTANT",
     "7 8 across THROW",
     "4 4 down EXTENDS",
-    "14 9 down ERROR"
+    "14 9 down ERROR",
+    "16 5 across CONTRACT",
+    "15 6 down VOID"
   ]
 }

@@ -2,7 +2,7 @@
 mot: ZONE
 titre: "Fuseau horaire"
 niveau: 3
-voir_aussi: [TIMEZONE, LOCALE, DATE, FREEZE]
+voir_aussi: [TIMEZONE, DATE, FREEZE]
 docs:
   - titre: "Javadoc – ZoneId"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/ZoneId.html

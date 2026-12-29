@@ -2,7 +2,7 @@
 mot: ROOT
 titre: "Utilisateur root"
 niveau: 2
-voir_aussi: [USER, ENTRYPOINT, ADD]
+voir_aussi: [USER, ENTRYPOINT]
 docs:
   - titre: "Docker Docs – Utilisateur root"
     url: https://docs.docker.com/reference/dockerfile/

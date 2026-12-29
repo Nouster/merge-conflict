@@ -2,7 +2,7 @@
 mot: FEDORA
 titre: Fedora
 niveau: 1
-voir_aussi: [REDHAT, DEBIAN, PACKAGE]
+voir_aussi: [REDHAT, PACKAGE]
 docs:
   - titre: Documentation de Fedora – Guides rapides
     url: https://docs.fedoraproject.org/en-US/quick-docs/

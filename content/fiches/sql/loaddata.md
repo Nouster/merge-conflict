@@ -2,7 +2,7 @@
 mot: LOADDATA
 titre: LOADDATA
 niveau: 2
-voir_aussi: [BULK, CSV, COPY]
+voir_aussi: [CSV, COPY]
 docs:
   - titre: Documentation MySQL – LOAD DATA
     url: https://dev.mysql.com/doc/refman/8.0/en/load-data.html

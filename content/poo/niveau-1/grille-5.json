@@ -4,11 +4,7 @@
   "title": "Familles de classes",
   "branch": "feat/famille",
   "seed": 7,
-  "mystery": {
-    "answer": "INSTANCE",
-    "clue": "Ce qu'est un objet par rapport à sa classe : `rex` en est une de `Chien`.",
-    "fact": "Le verbe « instancier » veut dire créer un exemplaire d'une classe."
-  },
+  "mystery": {"answer": "INSTANCE", "clue": "Ce qu'est un objet par rapport à sa classe : `rex` en est une de `Chien`.", "fact": "Le verbe « instancier » veut dire créer un exemplaire d'une classe."},
   "words": [
     {"answer": "COMPILER", "clue": "Il refuse un programme dont les types ne collent pas (mot anglais).", "alt": ["Il transforme les `.java` en `.class`."], "fact": "Le JIT, dans la machine virtuelle, recompile ensuite à la volée."},
     {"answer": "GLOBAL", "clue": "Variable visible partout, à éviter (mot anglais).", "alt": ["Un champ `public static` modifiable joue ce rôle : un état ___."], "fact": "Java n'en a pas vraiment : tout vit dans une classe."},
@@ -26,7 +22,6 @@
     {"answer": "TRUE", "clue": "Résultat de `!false`.", "alt": ["Une boucle `while` continue tant que la condition l'est."], "fact": "Comparer un booléen avec `==` à une valeur est inutile : `if (ok)` suffit."},
     {"answer": "BREAK", "clue": "Mot-clé qui sort immédiatement d'une boucle ou d'un `switch`.", "alt": ["`if (x == 0) ___;`"], "fact": "Sans étiquette, il ne quitte que la boucle ou le `switch` le plus proche."},
     {"answer": "IDE", "clue": "Logiciel qui réunit éditeur, compilation et débogueur.", "alt": ["Eclipse et NetBeans en sont."], "fact": "Ses refactorisations renomment partout sans oublier un appel."},
-    {"answer": "JDK", "clue": "Sans lui, pas de commande `javac`.", "alt": ["Il contient la machine virtuelle et les outils de développement."], "fact": "Plusieurs éditeurs en publient, tous bâtis sur OpenJDK."},
     {"answer": "GET", "clue": "Préfixe des méthodes de lecture : `___Nom()`.", "alt": ["`map.___(\"cle\")`"], "fact": "Pour un booléen, la convention préfère `is`."},
     {"answer": "DECLARE", "clue": "Écrire `int x;` revient à le faire pour x (verbe anglais).", "alt": ["Il faut ___ une variable avant de l'utiliser."], "fact": "`var` permet de le faire sans répéter le type."},
     {"answer": "CONTINUE", "clue": "Il saute la fin du tour courant d'une boucle.", "alt": ["`for (...) { if (vide) ___; traiter(); }`"], "fact": "Dans un `while`, attention à ne pas sauter l'incrémentation."},
@@ -41,7 +36,8 @@
     {"answer": "SETTER", "clue": "Accesseur en écriture.", "alt": ["`void setAge(int age)`"], "fact": "Un objet immuable n'en a aucun."},
     {"answer": "CONSOLE", "clue": "Là où s'affiche le résultat de `println`.", "alt": ["Fenêtre noire des entrées et sorties texte."], "fact": "Les journaux remplacent ses affichages dans un vrai projet."},
     {"answer": "TRY", "clue": "Bloc suivi d'un `catch` ou d'un `finally`, sauf s'il déclare des ressources.", "alt": ["`___ (var in = ouvrir()) { }`"], "fact": "Sa forme avec ressource ferme celle-ci même en cas d'erreur."},
-    {"answer": "METHOD", "clue": "`main` en est une (mot anglais).", "alt": ["Elle a un nom, des paramètres et un type de retour."], "fact": "Si deux partagent un nom, leurs paramètres doivent différer."}
+    {"answer": "METHOD", "clue": "`main` en est une (mot anglais).", "alt": ["Elle a un nom, des paramètres et un type de retour."], "fact": "Si deux partagent un nom, leurs paramètres doivent différer."},
+    {"answer": "POJO", "clue": "Objet Java simple, sans héritage ni annotation imposés par un framework.", "alt": ["Sigle : Plain Old Java Object."], "fact": "Martin Fowler et ses collègues ont créé ce terme pour le rendre désirable."}
   ],
   "layout": [
     "6 2 across COMPILER",
@@ -60,7 +56,6 @@
     "16 7 across TRUE",
     "14 7 across BREAK",
     "5 0 across IDE",
-    "0 4 across JDK",
     "7 0 across GET",
     "10 10 down DECLARE",
     "11 3 across CONTINUE",
@@ -75,6 +70,7 @@
     "0 11 down SETTER",
     "17 1 across CONSOLE",
     "15 5 across TRY",
-    "13 5 down METHOD"
+    "13 5 down METHOD",
+    "0 2 across POJO"
   ]
 }

@@ -2,7 +2,7 @@
 mot: ARGUMENT
 titre: Argument
 niveau: 2
-voir_aussi: [PARAMETER, CAPTOR, ARG, METHOD]
+voir_aussi: [PARAMETER, CAPTOR, METHOD]
 docs:
   - titre: Javadoc – ArgumentCaptor
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/ArgumentCaptor.html

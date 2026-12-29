@@ -34,20 +34,20 @@
         5
       ],
       [
-        12,
-        7
+        2,
+        3
       ],
       [
         11,
         0
       ],
       [
-        6,
-        5
+        9,
+        8
       ],
       [
-        4,
-        2
+        13,
+        11
       ]
     ]
   },
@@ -197,7 +197,7 @@
       "fact": "Une suite d'opérations atomiques ne l'est pas."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -209,7 +209,7 @@
       "fact": "Optimiser le chemin rapide paie le plus."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 5,
@@ -221,19 +221,31 @@
       "fact": "À ne pas confondre avec l'expiration."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 5,
-      "answer": "TENURED",
-      "clue": "Objets survivants promus dans cette ancienne génération du tas.",
+      "answer": "TEE",
+      "clue": "`cmd | ___ out.log` : un flux, deux destinations.",
       "alt": [
-        "La « ___ generation » du ramasse-miettes."
+        "`Collectors.___ing(min, max, …)`"
       ],
-      "fact": "La collecter coûte plus cher."
+      "fact": "Le nom vient du raccord en T de plomberie."
     },
     {
       "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 9,
+      "answer": "REDO",
+      "clue": "Après un undo, rejoue la commande annulée.",
+      "alt": [
+        "`history.___()` réapplique le dernier Command annulé."
+      ],
+      "fact": "Il faut une deuxième pile : les commandes annulées."
+    },
+    {
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -245,7 +257,7 @@
       "fact": "Les versions doivent rester compatibles."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 5,
@@ -379,18 +391,6 @@
     {
       "number": 21,
       "dir": "down",
-      "row": 12,
-      "col": 7,
-      "answer": "ONION",
-      "clue": "Architecture en ___ : des anneaux, le domaine au centre.",
-      "alt": [
-        "Les dépendances pointent vers l'intérieur."
-      ],
-      "fact": "Jeffrey Palermo l'a nommée en 2008."
-    },
-    {
-      "number": 22,
-      "dir": "down",
       "row": 13,
       "col": 11,
       "answer": "LOADER",
@@ -401,7 +401,7 @@
       "fact": "Java en a une hiérarchie."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 14,
       "col": 0,
@@ -413,7 +413,7 @@
       "fact": "Il ne remplace pas le commit."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 3,
@@ -425,7 +425,7 @@
       "fact": "Un jeton de clôture ou d'accès porte le même mot."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 16,
       "col": 5,
@@ -435,6 +435,18 @@
         "`git ___ v1.0` marque un commit."
       ],
       "fact": "Une étiquette mobile comme `latest` trompe."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 7,
+      "answer": "EDA",
+      "clue": "Sigle : architecture où les services réagissent à des événements.",
+      "alt": [
+        "`OrderPaid` publié, trois consommateurs réagissent (sigle)."
+      ],
+      "fact": "L'émetteur ne connaît pas ceux qui écoutent : on en ajoute sans le toucher."
     }
   ]
 }

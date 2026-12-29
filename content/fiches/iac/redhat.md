@@ -2,7 +2,7 @@
 mot: REDHAT
 titre: Famille RedHat
 niveau: 1
-voir_aussi: [FEDORA, DEBIAN, FACTS, WHEN]
+voir_aussi: [FEDORA, FACTS, WHEN]
 docs:
   - titre: Documentation d'Ansible – Conditions
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html

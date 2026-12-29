@@ -2,7 +2,7 @@
 mot: DELIVERY
 titre: "Livraison continue"
 niveau: 2
-voir_aussi: [TOIL, CALMS, LEAN]
+voir_aussi: [TOIL, LEAN]
 docs:
   - titre: "continuousdelivery.com – Livraison continue"
     url: https://continuousdelivery.com/

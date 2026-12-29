@@ -2365,9 +2365,9 @@ export class Game {
       const el = c.el, at = delay + (c.r + c.c) * 45;
       last = Math.max(last, at);
       this.fx.later(at, () => {
-        const id = this.fx.tag(el);
         el.classList.add("fx-wave");
-        this.fx.later(700, () => el.dataset.fx === id && el.classList.remove("fx-wave"));
+        // chaque effet retire sa propre classe : sur une grande grille, la vague et les cases dorées se chevauchent
+        this.fx.later(700, () => el.classList.remove("fx-wave"));
       });
     }
     // 2. bandeau
@@ -2375,9 +2375,8 @@ export class Game {
     // 3. cases dorées une à une, dans l'ordre des numéros
     golds.forEach((c, i) =>
       this.fx.later(goldAt + i * step, () => {
-        const id = this.fx.tag(c.el);
         c.el.classList.add("fx-goldon", "gold-ready");
-        this.fx.later(650, () => c.el.dataset.fx === id && c.el.classList.remove("fx-goldon"));
+        this.fx.later(650, () => c.el.classList.remove("fx-goldon"));
       }),
     );
     // 4. la PR attend le merge final

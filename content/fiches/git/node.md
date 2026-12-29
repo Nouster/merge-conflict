@@ -2,7 +2,7 @@
 mot: "NODE"
 titre: "Node.js"
 niveau: 1
-voir_aussi: [IMAGE, RUNNER]
+voir_aussi: [RUNNER]
 docs:
   - titre: "Documentation GitHub – Node.js"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

@@ -7,19 +7,19 @@
   "branch": "refactor/lien",
   "crossed": true,
   "width": 13,
-  "height": 18,
+  "height": 19,
   "mystery": {
     "answer": "INJECTION",
     "clue": "Fourniture des dépendances d'un objet par l'extérieur.",
     "fact": "`new Service(repo)` : le conteneur le fait à votre place.",
     "cells": [
       [
-        7,
-        10
+        9,
+        9
       ],
       [
-        10,
-        0
+        3,
+        3
       ],
       [
         6,
@@ -34,20 +34,20 @@
         11
       ],
       [
-        1,
-        0
+        13,
+        2
       ],
       [
         14,
         11
       ],
       [
-        11,
-        6
+        4,
+        7
       ],
       [
-        2,
-        4
+        7,
+        12
       ]
     ]
   },
@@ -113,19 +113,7 @@
       "fact": "La pagination par offset ralentit sur les grandes pages."
     },
     {
-      "number": 12,
-      "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "JIT",
-      "clue": "`-XX:+PrintCompilation` montre ce que ce compilateur traduit à l'exécution.",
-      "alt": [
-        "Compilation « juste à temps », en sigle."
-      ],
-      "fact": "Le code chaud est optimisé après quelques milliers d'appels."
-    },
-    {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 7,
       "col": 4,
@@ -137,7 +125,7 @@
       "fact": "On attend toujours dans une boucle : des réveils parasites existent."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 0,
@@ -147,6 +135,18 @@
         "Arrêt brutal d'un processus, à survivre sans perte."
       ],
       "fact": "Erlang a pour devise de laisser les processus tomber puis de les relancer."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "IDIOM",
+      "clue": "`try (var in = Files.newInputStream(p))` : un ___ Java.",
+      "alt": [
+        "`for (var x : liste)` : tournure habituelle, ou ___."
+      ],
+      "fact": "Il ne se transpose pas forcément dans un autre langage."
     },
     {
       "number": 19,
@@ -161,7 +161,7 @@
       "fact": "Le terme s'est imposé avec les téléphones."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -173,19 +173,19 @@
       "fact": "Il reste fréquent dans la banque."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 11,
-      "col": 5,
-      "answer": "ROLLOUT",
-      "clue": "`kubectl ___ status deploy/api`",
+      "col": 7,
+      "answer": "BLOAT",
+      "clue": "Code smell : classes et méthodes devenues énormes, en anglais.",
       "alt": [
-        "Mise en service par vagues d'une nouvelle version."
+        "Famille « ___ers » : Long Method, Large Class."
       ],
-      "fact": "On surveille avant d'élargir."
+      "fact": "Ces odeurs s'installent lentement, une ligne après l'autre."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -197,7 +197,7 @@
       "fact": "Une méthode courte se teste mieux."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 7,
@@ -209,7 +209,7 @@
       "fact": "Java 21 l'autorise dans les `switch`."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -221,7 +221,7 @@
       "fact": "etcd l'utilise."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 15,
       "col": 5,
@@ -332,18 +332,6 @@
       "number": 13,
       "dir": "down",
       "row": 6,
-      "col": 6,
-      "answer": "ONE",
-      "clue": "`@___ToMany(mappedBy = \"order\")`",
-      "alt": [
-        "`findFirst` ou `findAny` : le nombre d'éléments voulus, en anglais."
-      ],
-      "fact": "En JPA, `@OneToMany` charge sa collection paresseusement par défaut."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 6,
       "col": 11,
       "answer": "COMMIT",
       "clue": "`consumer.___Sync()` valide les messages lus.",
@@ -353,7 +341,7 @@
       "fact": "Avant, les autres ne voient pas les changements."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 0,
@@ -365,7 +353,7 @@
       "fact": "L'interface Java du même nom ne renvoie rien."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 3,
@@ -401,19 +389,19 @@
       "fact": "Un producteur plus rapide que ses lecteurs remplit la file."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
-      "row": 10,
+      "row": 11,
       "col": 7,
-      "answer": "PLUG",
-      "clue": "« ___ and play » : brancher un adaptateur sans toucher au cœur.",
+      "answer": "BUG",
+      "clue": "Ce qu'un test de caractérisation fige parfois, avant de le corriger.",
       "alt": [
-        "Verbe anglais : enfoncer une prise pour se connecter."
+        "`i <= tab.length` : un ___ classique."
       ],
-      "fact": "Un port bien défini permet cela."
+      "fact": "En 1947, un vrai insecte a été retrouvé dans un ordinateur Mark II."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 13,
       "col": 11,
@@ -425,7 +413,7 @@
       "fact": "Hibernate repère de même les objets modifiés avant de les écrire."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 1,
@@ -435,6 +423,18 @@
         "Sigle : fiche d'une décision d'architecture et de son contexte."
       ],
       "fact": "Une décision remplacée reste dans l'historique."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "RAII",
+      "clue": "`std::lock_guard<std::mutex> g(m);` : idiome C++ (sigle).",
+      "alt": [
+        "La destruction de l'objet libère ce qu'il détient (sigle)."
+      ],
+      "fact": "Java obtient un effet proche avec try-with-resources."
     }
   ]
 }

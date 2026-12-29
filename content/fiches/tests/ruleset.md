@@ -2,7 +2,7 @@
 mot: RULESET
 titre: "Ensemble de règles (ruleset)"
 niveau: 3
-voir_aussi: [RULE, LINT, CONFIG]
+voir_aussi: [RULE, CONFIG]
 docs:
   - titre: "PMD – Making rulesets"
     url: https://docs.pmd-code.org/latest/pmd_userdocs_making_rulesets.html

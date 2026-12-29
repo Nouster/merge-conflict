@@ -2,7 +2,7 @@
 mot: SOFTLY
 titre: "Assertions souples (assertSoftly)"
 niveau: 3
-voir_aussi: [ASSERT, ASSERTION, ALL]
+voir_aussi: [ASSERT, ASSERTION]
 docs:
   - titre: "AssertJ – Documentation"
     url: https://assertj.github.io/doc/

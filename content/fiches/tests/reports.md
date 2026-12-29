@@ -2,7 +2,7 @@
 mot: REPORTS
 titre: Rapports de test
 niveau: 2
-voir_aussi: [REPORT, MAVEN, GRADLE]
+voir_aussi: [REPORT, MAVEN]
 docs:
   - titre: "Maven Surefire Plugin"
     url: https://maven.apache.org/surefire/maven-surefire-plugin/

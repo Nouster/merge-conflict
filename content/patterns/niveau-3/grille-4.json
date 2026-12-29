@@ -4,268 +4,41 @@
   "title": "Organiser une application",
   "branch": "refactor/plan",
   "seed": 2,
-  "mystery": {
-    "answer": "HEXAGONAL",
-    "clue": "Architecture dont le cœur ne parle au dehors que par des ports.",
-    "fact": "Aussi appelée « ports et adaptateurs », proposée par Alistair Cockburn."
-  },
+  "mystery": {"answer": "HEXAGONAL", "clue": "Architecture dont le cœur ne parle au dehors que par des ports.", "fact": "Aussi appelée « ports et adaptateurs », proposée par Alistair Cockburn."},
   "words": [
-    {
-      "answer": "MESSAGE",
-      "clue": "`channel.basicPublish(ex, key, null, bytes);` envoie un ___.",
-      "alt": [
-        "Unité échangée entre services par une file."
-      ],
-      "fact": "Il doit se comprendre seul."
-    },
-    {
-      "answer": "DEADLOCK",
-      "clue": "`jstack` : « Found one Java-level ___ ».",
-      "alt": [
-        "T1 tient A et veut B, T2 tient B et veut A."
-      ],
-      "fact": "Prendre les verrous dans le même ordre l'évite."
-    },
-    {
-      "answer": "PROXYGEN",
-      "clue": "Création à l'exécution de classes mandataires : contraction anglaise de deux mots.",
-      "alt": [
-        "Génération de mandataires, en un mot anglais contracté."
-      ],
-      "fact": "Byte Buddy sert à cela."
-    },
-    {
-      "answer": "LOADER",
-      "clue": "`Thread.currentThread().getContextClass___()`",
-      "alt": [
-        "`ClassNotFoundException` : le class ___ ne trouve pas la classe."
-      ],
-      "fact": "Java en a une hiérarchie."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "`Authorization: Bearer <___>`",
-      "alt": [
-        "Unité produite par l'analyseur lexical."
-      ],
-      "fact": "Un jeton de clôture ou d'accès porte le même mot."
-    },
-    {
-      "answer": "AGGREGATE",
-      "clue": "`@___Root class Order` : frontière de cohérence en DDD.",
-      "alt": [
-        "Grappe d'objets modifiée par une seule entrée."
-      ],
-      "fact": "Une transaction n'en modifie qu'un, idéalement."
-    },
-    {
-      "answer": "CDC",
-      "clue": "Debezium lit le journal de la base : `___` (sigle).",
-      "alt": [
-        "Capture des changements d'une base pour les publier."
-      ],
-      "fact": "Il évite la double écriture."
-    },
-    {
-      "answer": "EXPERT",
-      "clue": "`order.total()` plutôt que dans un service : patron « ___ » (GRASP).",
-      "alt": [
-        "Donner la tâche à la classe qui a les données."
-      ],
-      "fact": "C'est l'un des principes GRASP de Craig Larman."
-    },
-    {
-      "answer": "GRAMMAR",
-      "clue": "`expr ::= expr '+' term | term` : une ___.",
-      "alt": [
-        "Règles qui définissent un langage, que l'Interprète suit."
-      ],
-      "fact": "La notation BNF sert à l'écrire."
-    },
-    {
-      "answer": "EVICTION",
-      "clue": "`maxmemory-policy allkeys-lru` règle la politique d'___.",
-      "alt": [
-        "Retrait d'entrées quand le cache est plein."
-      ],
-      "fact": "À ne pas confondre avec l'expiration."
-    },
-    {
-      "answer": "POLICY",
-      "clue": "`RejectedExecutionHandler` applique une « saturation ___ » remplaçable.",
-      "alt": [
-        "Règle de décision rangée dans son propre objet."
-      ],
-      "fact": "C'est Strategy sous un autre nom."
-    },
-    {
-      "answer": "SCHEMA",
-      "clue": "Le registre Avro refuse un ___ incompatible avec l'ancien.",
-      "alt": [
-        "Description de la forme des données."
-      ],
-      "fact": "Les versions doivent rester compatibles."
-    },
-    {
-      "answer": "TAG",
-      "clue": "`docker build -t api:1.4` attribue un ___.",
-      "alt": [
-        "`git ___ v1.0` marque un commit."
-      ],
-      "fact": "Une étiquette mobile comme `latest` trompe."
-    },
-    {
-      "answer": "JITTER",
-      "clue": "`delay = base * 2^n + random()` : le terme aléatoire.",
-      "alt": [
-        "Hasard ajouté aux reprises pour désynchroniser les clients."
-      ],
-      "fact": "Sans ce hasard, tous réessaient au même instant."
-    },
-    {
-      "answer": "PROVIDER",
-      "clue": "`ServiceLoader` charge des « service ___s ».",
-      "alt": [
-        "`Object___<T>` : en Spring, fournit un bean à la demande."
-      ],
-      "fact": "Le SPI est son contrat."
-    },
-    {
-      "answer": "BOUNDARY",
-      "clue": "`@RestController` et `@Repository` marquent la ___ du système.",
-      "alt": [
-        "Limite où l'on traduit et valide."
-      ],
-      "fact": "La Clean Architecture y place des interfaces."
-    },
-    {
-      "answer": "ONION",
-      "clue": "Architecture en ___ : des anneaux, le domaine au centre.",
-      "alt": [
-        "Les dépendances pointent vers l'intérieur."
-      ],
-      "fact": "Jeffrey Palermo l'a nommée en 2008."
-    },
-    {
-      "answer": "PAXOS",
-      "clue": "Consensus de Leslie Lamport, réputé ardu.",
-      "alt": [
-        "Algorithme à proposants, accepteurs et apprenants."
-      ],
-      "fact": "Raft est né pour être plus lisible."
-    },
-    {
-      "answer": "FLUSH",
-      "clue": "`entityManager.___();` envoie le SQL sans valider.",
-      "alt": [
-        "`writer.___()` pousse le tampon."
-      ],
-      "fact": "Il ne remplace pas le commit."
-    },
-    {
-      "answer": "ROUTER",
-      "clue": "`switch (msg.type()) { … -> send(queue) }` : un ___ de messages.",
-      "alt": [
-        "Composant qui choisit la destination."
-      ],
-      "fact": "Spring Cloud Gateway aiguille ainsi chaque requête vers le bon service."
-    },
-    {
-      "answer": "OPENS",
-      "clue": "`module app { ___ com.app.model to com.fasterxml; }`",
-      "alt": [
-        "Directive Java qui autorise la réflexion sur un package."
-      ],
-      "fact": "`exports` expose l'API publique ; ici, il s'agit de réflexion à l'exécution."
-    },
-    {
-      "answer": "ROW",
-      "clue": "`SELECT ... FOR UPDATE` verrouille chaque ___ lue.",
-      "alt": [
-        "`___Mapper` convertit un résultat SQL en objet."
-      ],
-      "fact": "Spring JDBC en fait un usage central."
-    },
-    {
-      "answer": "REGISTRY",
-      "clue": "`Eureka`, `Consul` : un ___ de services.",
-      "alt": [
-        "Annuaire où les instances s'inscrivent."
-      ],
-      "fact": "Sans battement, l'entrée est retirée."
-    },
-    {
-      "answer": "RETRY",
-      "clue": "`@___able(maxAttempts = 3)`",
-      "alt": [
-        "Nouvelle tentative après un échec passager."
-      ],
-      "fact": "Sur une opération non idempotente, elle duplique les effets."
-    },
-    {
-      "answer": "ATOMIC",
-      "clue": "`new ___Integer().incrementAndGet();`",
-      "alt": [
-        "Qualifie une opération indivisible."
-      ],
-      "fact": "Une suite d'opérations atomiques ne l'est pas."
-    },
-    {
-      "answer": "FAST",
-      "clue": "« ___ path » : le chemin court sans verrou dans le code.",
-      "alt": [
-        "`fail-___` : échouer vite."
-      ],
-      "fact": "Optimiser le chemin rapide paie le plus."
-    },
-    {
-      "answer": "GATHER",
-      "clue": "Scatter-___ : la phase qui réunit les réponses.",
-      "alt": [
-        "En anglais, réunir les réponses : `allOf(f1, f2, f3).thenApply(…)`."
-      ],
-      "fact": "Il faut décider quoi faire des réponses manquantes."
-    },
-    {
-      "answer": "STREAMS",
-      "clue": "`Kafka ___` : traiter les topics sans cluster séparé.",
-      "alt": [
-        "`builder…mapValues(…).to(\"out\")` avec la librairie Kafka ___."
-      ],
-      "fact": "Il conserve son état dans des topics."
-    },
-    {
-      "answer": "WAR",
-      "clue": "`mvn package` produit `shop.___` pour un serveur d'applications.",
-      "alt": [
-        "Archive web Java, à la différence du JAR."
-      ],
-      "fact": "Spring Boot préfère souvent le JAR exécutable."
-    },
-    {
-      "answer": "PROCESSOR",
-      "clue": "`@interface Entity` : un annotation ___ génère le code à la compilation.",
-      "alt": [
-        "`BeanPost___` retouche les beans."
-      ],
-      "fact": "Lombok et MapStruct en sont."
-    },
-    {
-      "answer": "RAW",
-      "clue": "`List list = new ArrayList();` : type « ___ », sans générique.",
-      "alt": [
-        "Le compilateur avertit : « unchecked »."
-      ],
-      "fact": "Ils n'existent que pour la compatibilité."
-    },
-    {
-      "answer": "TENURED",
-      "clue": "Objets survivants promus dans cette ancienne génération du tas.",
-      "alt": [
-        "La « ___ generation » du ramasse-miettes."
-      ],
-      "fact": "La collecter coûte plus cher."
-    }
+    {"answer": "MESSAGE", "clue": "`channel.basicPublish(ex, key, null, bytes);` envoie un ___.", "alt": ["Unité échangée entre services par une file."], "fact": "Il doit se comprendre seul."},
+    {"answer": "DEADLOCK", "clue": "`jstack` : « Found one Java-level ___ ».", "alt": ["T1 tient A et veut B, T2 tient B et veut A."], "fact": "Prendre les verrous dans le même ordre l'évite."},
+    {"answer": "PROXYGEN", "clue": "Création à l'exécution de classes mandataires : contraction anglaise de deux mots.", "alt": ["Génération de mandataires, en un mot anglais contracté."], "fact": "Byte Buddy sert à cela."},
+    {"answer": "LOADER", "clue": "`Thread.currentThread().getContextClass___()`", "alt": ["`ClassNotFoundException` : le class ___ ne trouve pas la classe."], "fact": "Java en a une hiérarchie."},
+    {"answer": "TOKEN", "clue": "`Authorization: Bearer <___>`", "alt": ["Unité produite par l'analyseur lexical."], "fact": "Un jeton de clôture ou d'accès porte le même mot."},
+    {"answer": "AGGREGATE", "clue": "`@___Root class Order` : frontière de cohérence en DDD.", "alt": ["Grappe d'objets modifiée par une seule entrée."], "fact": "Une transaction n'en modifie qu'un, idéalement."},
+    {"answer": "CDC", "clue": "Debezium lit le journal de la base : `___` (sigle).", "alt": ["Capture des changements d'une base pour les publier."], "fact": "Il évite la double écriture."},
+    {"answer": "EXPERT", "clue": "`order.total()` plutôt que dans un service : patron « ___ » (GRASP).", "alt": ["Donner la tâche à la classe qui a les données."], "fact": "C'est l'un des principes GRASP de Craig Larman."},
+    {"answer": "GRAMMAR", "clue": "`expr ::= expr '+' term | term` : une ___.", "alt": ["Règles qui définissent un langage, que l'Interprète suit."], "fact": "La notation BNF sert à l'écrire."},
+    {"answer": "EVICTION", "clue": "`maxmemory-policy allkeys-lru` règle la politique d'___.", "alt": ["Retrait d'entrées quand le cache est plein."], "fact": "À ne pas confondre avec l'expiration."},
+    {"answer": "POLICY", "clue": "`RejectedExecutionHandler` applique une « saturation ___ » remplaçable.", "alt": ["Règle de décision rangée dans son propre objet."], "fact": "C'est Strategy sous un autre nom."},
+    {"answer": "SCHEMA", "clue": "Le registre Avro refuse un ___ incompatible avec l'ancien.", "alt": ["Description de la forme des données."], "fact": "Les versions doivent rester compatibles."},
+    {"answer": "TAG", "clue": "`docker build -t api:1.4` attribue un ___.", "alt": ["`git ___ v1.0` marque un commit."], "fact": "Une étiquette mobile comme `latest` trompe."},
+    {"answer": "JITTER", "clue": "`delay = base * 2^n + random()` : le terme aléatoire.", "alt": ["Hasard ajouté aux reprises pour désynchroniser les clients."], "fact": "Sans ce hasard, tous réessaient au même instant."},
+    {"answer": "PROVIDER", "clue": "`ServiceLoader` charge des « service ___s ».", "alt": ["`Object___<T>` : en Spring, fournit un bean à la demande."], "fact": "Le SPI est son contrat."},
+    {"answer": "BOUNDARY", "clue": "`@RestController` et `@Repository` marquent la ___ du système.", "alt": ["Limite où l'on traduit et valide."], "fact": "La Clean Architecture y place des interfaces."},
+    {"answer": "PAXOS", "clue": "Consensus de Leslie Lamport, réputé ardu.", "alt": ["Algorithme à proposants, accepteurs et apprenants."], "fact": "Raft est né pour être plus lisible."},
+    {"answer": "FLUSH", "clue": "`entityManager.___();` envoie le SQL sans valider.", "alt": ["`writer.___()` pousse le tampon."], "fact": "Il ne remplace pas le commit."},
+    {"answer": "ROUTER", "clue": "`switch (msg.type()) { … -> send(queue) }` : un ___ de messages.", "alt": ["Composant qui choisit la destination."], "fact": "Spring Cloud Gateway aiguille ainsi chaque requête vers le bon service."},
+    {"answer": "OPENS", "clue": "`module app { ___ com.app.model to com.fasterxml; }`", "alt": ["Directive Java qui autorise la réflexion sur un package."], "fact": "`exports` expose l'API publique ; ici, il s'agit de réflexion à l'exécution."},
+    {"answer": "ROW", "clue": "`SELECT ... FOR UPDATE` verrouille chaque ___ lue.", "alt": ["`___Mapper` convertit un résultat SQL en objet."], "fact": "Spring JDBC en fait un usage central."},
+    {"answer": "REGISTRY", "clue": "`Eureka`, `Consul` : un ___ de services.", "alt": ["Annuaire où les instances s'inscrivent."], "fact": "Sans battement, l'entrée est retirée."},
+    {"answer": "RETRY", "clue": "`@___able(maxAttempts = 3)`", "alt": ["Nouvelle tentative après un échec passager."], "fact": "Sur une opération non idempotente, elle duplique les effets."},
+    {"answer": "ATOMIC", "clue": "`new ___Integer().incrementAndGet();`", "alt": ["Qualifie une opération indivisible."], "fact": "Une suite d'opérations atomiques ne l'est pas."},
+    {"answer": "FAST", "clue": "« ___ path » : le chemin court sans verrou dans le code.", "alt": ["`fail-___` : échouer vite."], "fact": "Optimiser le chemin rapide paie le plus."},
+    {"answer": "GATHER", "clue": "Scatter-___ : la phase qui réunit les réponses.", "alt": ["En anglais, réunir les réponses : `allOf(f1, f2, f3).thenApply(…)`."], "fact": "Il faut décider quoi faire des réponses manquantes."},
+    {"answer": "STREAMS", "clue": "`Kafka ___` : traiter les topics sans cluster séparé.", "alt": ["`builder…mapValues(…).to(\"out\")` avec la librairie Kafka ___."], "fact": "Il conserve son état dans des topics."},
+    {"answer": "WAR", "clue": "`mvn package` produit `shop.___` pour un serveur d'applications.", "alt": ["Archive web Java, à la différence du JAR."], "fact": "Spring Boot préfère souvent le JAR exécutable."},
+    {"answer": "PROCESSOR", "clue": "`@interface Entity` : un annotation ___ génère le code à la compilation.", "alt": ["`BeanPost___` retouche les beans."], "fact": "Lombok et MapStruct en sont."},
+    {"answer": "RAW", "clue": "`List list = new ArrayList();` : type « ___ », sans générique.", "alt": ["Le compilateur avertit : « unchecked »."], "fact": "Ils n'existent que pour la compatibilité."},
+    {"answer": "EDA", "clue": "Sigle : architecture où les services réagissent à des événements.", "alt": ["`OrderPaid` publié, trois consommateurs réagissent (sigle)."], "fact": "L'émetteur ne connaît pas ceux qui écoutent : on en ajoute sans le toucher."},
+    {"answer": "TEE", "clue": "`cmd | ___ out.log` : un flux, deux destinations.", "alt": ["`Collectors.___ing(min, max, …)`"], "fact": "Le nom vient du raccord en T de plomberie."},
+    {"answer": "REDO", "clue": "Après un undo, rejoue la commande annulée.", "alt": ["`history.___()` réapplique le dernier Command annulé."], "fact": "Il faut une deuxième pile : les commandes annulées."}
   ],
   "layout": [
     "5 6 across MESSAGE",
@@ -284,7 +57,6 @@
     "11 9 down JITTER",
     "0 3 down PROVIDER",
     "0 10 down BOUNDARY",
-    "12 7 down ONION",
     "1 7 across PAXOS",
     "14 0 down FLUSH",
     "2 2 across ROUTER",
@@ -299,6 +71,8 @@
     "12 1 across WAR",
     "1 7 down PROCESSOR",
     "9 7 across RAW",
-    "16 5 across TENURED"
+    "16 7 down EDA",
+    "16 5 across TEE",
+    "16 9 across REDO"
   ]
 }

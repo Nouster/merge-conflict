@@ -4,11 +4,7 @@
   "title": "Chasser les tests instables",
   "branch": "fix/instables",
   "seed": 1,
-  "mystery": {
-    "answer": "FLAKY",
-    "clue": "Résumé Playwright `1 ___, 41 passed` : quel mot désigne le test qui hésite ?",
-    "fact": "Un test instable est pire qu'un test absent quand l'équipe prend l'habitude d'ignorer le rouge."
-  },
+  "mystery": {"answer": "FLAKY", "clue": "Résumé Playwright `1 ___, 41 passed` : quel mot désigne le test qui hésite ?", "fact": "Un test instable est pire qu'un test absent quand l'équipe prend l'habitude d'ignorer le rouge."},
   "words": [
     {"answer": "HYPOTHESIS", "clue": "`from ___ import given, strategies as st`", "alt": ["`Falsifying example: test_tri(xs=[0, 0])` : sortie de quelle librairie Python ?"], "fact": "Quand un cas échoue, l'outil le réduit à l'exemple le plus simple avant de l'afficher."},
     {"answer": "CSVSOURCE", "clue": "`@ParameterizedTest @___({\"1, un\", \"2, deux\"})`", "alt": ["`@___(value = \"Paris;75\", delimiter = ';')` : des cas en ligne dans l'annotation."], "fact": "Avec cette annotation JUnit, des apostrophes simples protègent une valeur qui contient une virgule."},
@@ -37,11 +33,11 @@
     {"answer": "OFFSET", "clue": "`SELECT * FROM t ORDER BY id LIMIT 10 ___ 20;`", "alt": ["`kafka-consumer-groups --reset-___s --to-earliest` : rejouer les messages."], "fact": "Une pagination par décalage saute ou répète des lignes si des données arrivent entre deux pages."},
     {"answer": "HOST", "clue": "`could not translate ___ name \"db\"` : le test ne joint pas la base.", "alt": ["`postgres.get___()` : Testcontainers donne l'adresse où joindre la base."], "fact": "Avec Docker, l'adresse d'un conteneur change selon la machine : mieux vaut la demander que la coder."},
     {"answer": "HASH", "clue": "`new ___Map<>()` : ordre d'itération non garanti, assertion instable.", "alt": ["`PYTHON___SEED=0` : fige l'ordre des `set` de chaînes entre deux runs."], "fact": "Python change par défaut l'empreinte des chaînes à chaque lancement pour gêner certaines attaques."},
-    {"answer": "SALT", "clue": "`BCrypt.gen___()` : deux résultats différents pour un même mot de passe.", "alt": ["`pbkdf2_sha256$600000$___$clé` : la partie aléatoire stockée par Django."], "fact": "On ne compare jamais deux empreintes de mot de passe : on vérifie le mot de passe contre l'empreinte."},
     {"answer": "SANDBOX", "clue": "`<iframe ___=\"allow-scripts\">` : attribut qui bride la page embarquée.", "alt": ["`chromium.launch({ args: ['--no-___'] })` : réglage risqué vu en CI Docker."], "fact": "Ce mot désigne à l'origine le bac à sable où un enfant joue sans abîmer le reste du jardin."},
     {"answer": "STORY", "clue": "CSF : `export const Vide: ___ = { args: { items: [] } };`", "alt": ["« En tant que client, je veux payer » et ses `Given/When/Then` : une user ___."], "fact": "Un exemple de composant écrit pour Storybook peut aussi servir de point de départ à un test."},
-    {"answer": "VISITOR", "clue": "`<R> R accept(___<R> v);` : double dispatch pour parcourir un AST.", "alt": ["`Files.walkFileTree(tmp, new SimpleFile___<>() {…})` : vider un dossier."], "fact": "Les outils de mutation et les linters parcourent souvent le code avec ce patron de conception."},
-    {"answer": "MATCHERS", "clue": "`import static org.mockito.Argument___.anyString;`", "alt": ["`InvalidUseOf___Exception` : `any()` mêlé à une valeur brute."], "fact": "Mockito empile ces critères en interne : d'où des erreurs qui surgissent parfois au test suivant."}
+    {"answer": "MATCHERS", "clue": "`import static org.mockito.Argument___.anyString;`", "alt": ["`InvalidUseOf___Exception` : `any()` mêlé à une valeur brute."], "fact": "Mockito empile ces critères en interne : d'où des erreurs qui surgissent parfois au test suivant."},
+    {"answer": "RUN", "clue": "`npx vitest ___` : exécuter une fois, sans surveiller les fichiers.", "alt": ["`k6 ___ load.js`"], "fact": "La commande npm test est un raccourci de npm run test."},
+    {"answer": "ACT", "clue": "La deuxième étape du motif Arrange, ___, Assert.", "alt": ["`// ___\nvar total = cart.total();`"], "fact": "Le motif Arrange, Act, Assert se lit comme Given, When, Then : préparer, agir, vérifier."}
   ],
   "layout": [
     "8 3 across HYPOTHESIS",
@@ -71,10 +67,10 @@
     "0 11 down OFFSET",
     "3 0 across HOST",
     "8 8 down HASH",
-    "0 3 down SALT",
     "12 1 across SANDBOX",
     "6 6 across STORY",
-    "10 6 across VISITOR",
-    "18 0 across MATCHERS"
+    "18 0 across MATCHERS",
+    "2 5 across RUN",
+    "1 3 down ACT"
   ]
 }

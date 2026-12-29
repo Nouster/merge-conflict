@@ -2,7 +2,7 @@
 mot: INJECT
 titre: "Inject"
 niveau: 2
-voir_aussi: [BEAN, SERVICE]
+voir_aussi: [SERVICE]
 docs:
   - titre: "Spring Framework"
     url: https://spring.io/projects/spring-framework

@@ -2,7 +2,7 @@
 mot: TEAM
 titre: "Équipe"
 niveau: 2
-voir_aussi: [OWNERSHIP, SPRINT, ALERT]
+voir_aussi: [OWNERSHIP, ALERT]
 docs:
   - titre: "DORA – Équipe"
     url: https://dora.dev/capabilities/generative-organizational-culture/

@@ -157,7 +157,7 @@
       "fact": "Un test interrompu de force peut laisser un serveur ou un navigateur encore ouvert."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 4,
@@ -169,7 +169,7 @@
       "fact": "Par défaut, un test Jest dispose de 5 secondes et un test Playwright de 30."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -209,12 +209,12 @@
       "dir": "across",
       "row": 18,
       "col": 6,
-      "answer": "GRADLE",
-      "clue": "Outil de build Java au logo d'éléphant, configuré en Groovy ou en Kotlin.",
+      "answer": "READ",
+      "clue": "`fs.___FileSync('rapport.json')` : relire un résultat dans un test Node.",
       "alt": [
-        "Son « wrapper » `./___w test` lance les tests sans installation préalable."
+        "Après l'écriture, le test d'intégration doit ___ la valeur en base."
       ],
-      "fact": "Une tâche de test dont rien n'a changé est marquée `UP-TO-DATE` et n'est pas rejouée."
+      "fact": "Vérifier par une relecture prouve que l'écriture a vraiment eu lieu."
     },
     {
       "number": 1,
@@ -373,7 +373,19 @@
       "fact": "L'option `reuseExistingServer` évite d'en relancer un quand il tourne déjà en local."
     },
     {
-      "number": 23,
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "JMETER",
+      "clue": "Outil d'Apache pour les tests de charge, avec une interface graphique.",
+      "alt": [
+        "`___ -n -t plan.jmx` lance un tir en ligne de commande."
+      ],
+      "fact": "Son interface sert à préparer les tirs, pas à les exécuter."
+    },
+    {
+      "number": 24,
       "dir": "down",
       "row": 15,
       "col": 3,
@@ -385,7 +397,7 @@
       "fact": "En Java, le nom est libre : seul le type `String[]` (ou `String...`) compte."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 15,
       "col": 11,
@@ -395,18 +407,6 @@
         "`testEnvironment: '___'` : réglage Jest sans DOM simulé."
       ],
       "fact": "Depuis Jest 27, l'environnement par défaut n'est plus jsdom : il faut le demander."
-    },
-    {
-      "number": 25,
-      "dir": "down",
-      "row": 16,
-      "col": 6,
-      "answer": "ARG",
-      "clue": "Valeur unique transmise à la page : `page.evaluate(fn, ___)`.",
-      "alt": [
-        "Instruction Dockerfile : variable qui n'existe que pendant la construction."
-      ],
-      "fact": "`page.evaluate` n'accepte qu'une seule valeur en plus de la fonction : grouper dans un objet."
     },
     {
       "number": 27,
@@ -425,7 +425,7 @@
     "word": 13,
     "keys": [
       27,
-      28
+      29
     ]
   }
 }

@@ -4,268 +4,41 @@
   "title": "Premiers réflexes",
   "branch": "feat/reflexes",
   "seed": 2,
-  "mystery": {
-    "answer": "AUTHENTICATE",
-    "clue": "Vérifier que quelqu'un est bien qui il prétend être.",
-    "fact": "Trois familles de preuves : ce que tu sais (mot de passe), ce que tu as (téléphone), ce que tu es (empreinte)."
-  },
+  "mystery": {"answer": "AUTHENTICATE", "clue": "Vérifier que quelqu'un est bien qui il prétend être.", "fact": "Trois familles de preuves : ce que tu sais (mot de passe), ce que tu as (téléphone), ce que tu es (empreinte)."},
   "words": [
-    {
-      "answer": "SALT",
-      "clue": "Valeur aléatoire ajoutée à chaque mot de passe avant de le hacher.",
-      "alt": [
-        "Grâce à lui, deux comptes avec le même mot de passe ont des empreintes différentes."
-      ],
-      "fact": "Il n'a pas besoin d'être secret : il est stocké à côté de l'empreinte. Son rôle est d'être unique."
-    },
-    {
-      "answer": "SUDO",
-      "clue": "Commande Linux qui lance une action avec les droits d'administrateur.",
-      "alt": [
-        "`___ apt install nginx` : installer en tant que root."
-      ],
-      "fact": "Chaque usage est journalisé : on sait qui a fait quoi en administrateur, contrairement à un compte root partagé."
-    },
-    {
-      "answer": "OWASP",
-      "clue": "Fondation qui publie le Top 10 des risques de sécurité des applications web.",
-      "alt": [
-        "Son « Top 10 » est la liste de référence des failles web les plus courantes."
-      ],
-      "fact": "Depuis 2021, le contrôle d'accès défaillant est premier de son Top 10, devant l'injection."
-    },
-    {
-      "answer": "MFA",
-      "clue": "Connexion qui demande au moins deux preuves différentes, comme un code reçu.",
-      "alt": [
-        "Mot de passe + code à 6 chiffres de l'appli : authentification multifacteur."
-      ],
-      "fact": "Selon Microsoft, elle bloque plus de 99 % des attaques automatisées sur les comptes."
-    },
-    {
-      "answer": "ENCRYPT",
-      "clue": "Rendre un message illisible sans la clé, de façon réversible.",
-      "alt": [
-        "Contrairement au hachage, on peut revenir au texte d'origine avec la clé."
-      ],
-      "fact": "On dit chiffrer, pas « crypter » : sans clé, on décrypte ; avec la clé, on déchiffre."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "Preuve d'identité temporaire remise après la connexion, envoyée à chaque appel.",
-      "alt": [
-        "On le place dans `Authorization: Bearer …` à chaque requête."
-      ],
-      "fact": "Un jeton volé suffit à se faire passer pour quelqu'un : c'est pour ça qu'il expire vite."
-    },
-    {
-      "answer": "PASSWORD",
-      "clue": "Secret fait de lettres, chiffres et symboles, tapé avec l'identifiant pour se connecter.",
-      "alt": [
-        "Avec un identifiant, il ouvre un compte ; `123456` en est un très mauvais exemple."
-      ],
-      "fact": "Une phrase de quatre mots au hasard est plus longue, donc plus dure à deviner, que « P@ssw0rd! »."
-    },
-    {
-      "answer": "ROLE",
-      "clue": "Groupe de droits attribué à un utilisateur : admin, lecteur, éditeur…",
-      "alt": [
-        "On donne « éditeur » à Ada plutôt que vingt droits un par un."
-      ],
-      "fact": "Gérer les droits par ce biais (RBAC) évite d'oublier un accès quand quelqu'un change de poste."
-    },
-    {
-      "answer": "FRAUD",
-      "clue": "Tromperie volontaire pour obtenir de l'argent ou un avantage indu.",
-      "alt": [
-        "Délit visé quand un faux vendeur encaisse un paiement sans jamais rien livrer."
-      ],
-      "fact": "La « fraude au président » a coûté des millions à des entreprises avec de simples appels et courriels."
-    },
-    {
-      "answer": "RECOVERY",
-      "clue": "Procédure qui rend l'accès à un compte quand on a perdu ses identifiants.",
-      "alt": [
-        "Les codes de secours à imprimer servent à cette démarche si le téléphone disparaît."
-      ],
-      "fact": "Les « questions secrètes » sont déconseillées : la réponse se trouve souvent sur les réseaux sociaux."
-    },
-    {
-      "answer": "DICTIONARY",
-      "clue": "Type d'attaque qui teste une liste de mots probables plutôt que toutes les combinaisons.",
-      "alt": [
-        "___ attack : essayer « soleil », « azerty » et leurs variantes à la chaîne."
-      ],
-      "fact": "Remplacer un a par @ ne sert presque à rien : les outils appliquent ces variantes automatiquement."
-    },
-    {
-      "answer": "HOTSPOT",
-      "clue": "Point d'accès sans fil ouvert au public, dans une gare ou un café par exemple.",
-      "alt": [
-        "Partage de connexion d'un téléphone, pour relier un ordinateur à Internet."
-      ],
-      "fact": "N'importe qui peut créer un réseau nommé comme celui du café : on parle de « jumeau maléfique »."
-    },
-    {
-      "answer": "COOKIE",
-      "clue": "Petit fichier qu'un site dépose dans le navigateur pour vous reconnaître.",
-      "alt": [
-        "Il permet de rester connecté d'une page à l'autre."
-      ],
-      "fact": "Son nom vient des « magic cookies » d'Unix, de petits jetons échangés entre programmes."
-    },
-    {
-      "answer": "USB",
-      "clue": "Port où brancher une clé ; une clé inconnue trouvée par terre ne doit pas y aller.",
-      "alt": [
-        "Prise par laquelle un support piégé peut infecter un poste en quelques secondes."
-      ],
-      "fact": "Certains faux supports se font passer pour un clavier et tapent eux-mêmes des commandes."
-    },
-    {
-      "answer": "REPORT",
-      "clue": "Signaler un message suspect à l'équipe sécurité ou à une plateforme officielle.",
-      "alt": [
-        "Bouton de messagerie qui alerte sur un courrier douteux et aide à protéger les autres."
-      ],
-      "fact": "Un signalement rapide permet de retirer le même message piégé des boîtes des collègues."
-    },
-    {
-      "answer": "DATA",
-      "clue": "Informations enregistrées et traitées par un système : noms, achats, positions…",
-      "alt": [
-        "Ce qu'on qualifie de « personnelles » quand elles permettent d'identifier quelqu'un."
-      ],
-      "fact": "En latin, ce mot est le pluriel de « datum » : une chose donnée."
-    },
-    {
-      "answer": "ENTROPY",
-      "clue": "Grandeur qui dit à quel point un secret est difficile à deviner.",
-      "alt": [
-        "Elle est faible pour une date de naissance, forte pour un tirage vraiment aléatoire."
-      ],
-      "fact": "Claude Shannon a repris ce terme de la physique pour mesurer l'information, en 1948."
-    },
-    {
-      "answer": "GUEST",
-      "clue": "Compte invité aux droits très limités, destiné à un visiteur de passage.",
-      "alt": [
-        "Réseau ___ : le Wi-Fi séparé qu'on prête aux visiteurs sans ouvrir le réseau interne."
-      ],
-      "fact": "Un compte invité oublié et jamais désactivé est une porte d'entrée classique."
-    },
-    {
-      "answer": "ERASURE",
-      "clue": "Effacement de vos données, que vous pouvez exiger d'un organisme.",
-      "alt": [
-        "Right to ___ : le droit de demander à disparaître d'un fichier."
-      ],
-      "fact": "Le responsable a en principe un mois pour répondre à votre demande."
-    },
-    {
-      "answer": "CLOUD",
-      "clue": "Serveurs d'un prestataire, joignables par Internet, qui hébergent fichiers et applis.",
-      "alt": [
-        "Stocker ses photos « dans le nuage », c'est les confier à ce type de service."
-      ],
-      "fact": "Le nuage, ce sont des ordinateurs bien réels, rangés dans des centres de données."
-    },
-    {
-      "answer": "BADGE",
-      "clue": "Carte ou porte-clés qu'on présente à un lecteur pour ouvrir une porte.",
-      "alt": [
-        "Objet nominatif à ne pas prêter, qui trace les entrées dans les locaux."
-      ],
-      "fact": "Suivre un collègue sans rien présenter s'appelle le « tailgating » : une faille très humaine."
-    },
-    {
-      "answer": "BROWSER",
-      "clue": "Logiciel qui affiche les pages web, comme Firefox ou Chrome.",
-      "alt": [
-        "On le garde à jour car il exécute le code de chaque site visité."
-      ],
-      "fact": "Le premier, créé par Tim Berners-Lee vers 1990, s'appelait WorldWideWeb."
-    },
-    {
-      "answer": "URGENCY",
-      "clue": "Fausse impression qu'il faut agir tout de suite, levier favori des escrocs.",
-      "alt": [
-        "« Dernière chance, répondez avant ce soir » joue sur ce sentiment."
-      ],
-      "fact": "Sous pression, on vérifie moins : raccrocher et rappeler soi-même casse le piège."
-    },
-    {
-      "answer": "LOCK",
-      "clue": "Verrouiller sa session avant de quitter son bureau, même pour un café.",
-      "alt": [
-        "Win + L le fait sous Windows : l'écran demande de nouveau le secret."
-      ],
-      "fact": "Sur Mac, Ctrl + Cmd + Q le fait instantanément."
-    },
-    {
-      "answer": "SMS",
-      "clue": "Court message texte reçu sur mobile, parfois utilisé pour envoyer un code.",
-      "alt": [
-        "Canal d'un faux avis de colis avec un lien piégé, sur le téléphone."
-      ],
-      "fact": "Le premier, envoyé en 1992, disait simplement « Merry Christmas »."
-    },
-    {
-      "answer": "OTP",
-      "clue": "Code qui ne sert qu'une fois, souvent six chiffres valables quelques instants.",
-      "alt": [
-        "Sigle du « one-time password » affiché par une application d'authentification."
-      ],
-      "fact": "Les applications d'authentification le calculent hors ligne, à partir d'un secret et de l'heure."
-    },
-    {
-      "answer": "BOTNET",
-      "clue": "Réseau de machines infectées, commandées à distance par un pirate.",
-      "alt": [
-        "Armée de « zombies » utilisée pour saturer un site ou envoyer des courriels en masse."
-      ],
-      "fact": "En 2016, Mirai a enrôlé des caméras et des routeurs gardés avec leur mot de passe d'usine."
-    },
-    {
-      "answer": "CONSENT",
-      "clue": "Accord que la personne donne, et peut retirer, avant l'usage de ses données.",
-      "alt": [
-        "Ce que recueille un bandeau avec « Accepter » et « Refuser »."
-      ],
-      "fact": "La CNIL exige que refuser les traceurs soit aussi simple que les accepter."
-    },
-    {
-      "answer": "ACCESS",
-      "clue": "Possibilité d'entrer dans un système ou de lire une ressource, accordée ou refusée.",
-      "alt": [
-        "Right of ___ : obtenir une copie des données détenues sur vous."
-      ],
-      "fact": "Le jour du départ d'un salarié, on coupe ses entrées : un compte oublié reste exploitable."
-    },
-    {
-      "answer": "PASSPHRASE",
-      "clue": "Secret fait d'une suite de mots, long mais mémorisable.",
-      "alt": [
-        "On préfère « girafe violon nuage tapis citron » à « P@ss1! » : c'est une ___."
-      ],
-      "fact": "La méthode Diceware tire chaque mot en lançant cinq dés."
-    },
-    {
-      "answer": "HOVER",
-      "clue": "Survoler un lien avec le pointeur pour voir sa destination réelle.",
-      "alt": [
-        "Geste de la souris qui révèle l'adresse cachée derrière « Cliquez ici »."
-      ],
-      "fact": "Le texte affiché d'un lien peut montrer une adresse et mener à une tout autre."
-    },
-    {
-      "answer": "BOT",
-      "clue": "Programme qui agit seul et répète des tâches, parfois pour le compte d'un pirate.",
-      "alt": [
-        "Un captcha cherche à l'empêcher de remplir un formulaire à la place d'un humain."
-      ],
-      "fact": "Une grande part du trafic web vient d'automates, et non d'humains."
-    }
+    {"answer": "SALT", "clue": "Valeur aléatoire ajoutée à chaque mot de passe avant de le hacher.", "alt": ["Grâce à lui, deux comptes avec le même mot de passe ont des empreintes différentes."], "fact": "Il n'a pas besoin d'être secret : il est stocké à côté de l'empreinte. Son rôle est d'être unique."},
+    {"answer": "SUDO", "clue": "Commande Linux qui lance une action avec les droits d'administrateur.", "alt": ["`___ apt install nginx` : installer en tant que root."], "fact": "Chaque usage est journalisé : on sait qui a fait quoi en administrateur, contrairement à un compte root partagé."},
+    {"answer": "OWASP", "clue": "Fondation qui publie le Top 10 des risques de sécurité des applications web.", "alt": ["Son « Top 10 » est la liste de référence des failles web les plus courantes."], "fact": "Depuis 2021, le contrôle d'accès défaillant est premier de son Top 10, devant l'injection."},
+    {"answer": "MFA", "clue": "Connexion qui demande au moins deux preuves différentes, comme un code reçu.", "alt": ["Mot de passe + code à 6 chiffres de l'appli : authentification multifacteur."], "fact": "Selon Microsoft, elle bloque plus de 99 % des attaques automatisées sur les comptes."},
+    {"answer": "ENCRYPT", "clue": "Rendre un message illisible sans la clé, de façon réversible.", "alt": ["Contrairement au hachage, on peut revenir au texte d'origine avec la clé."], "fact": "On dit chiffrer, pas « crypter » : sans clé, on décrypte ; avec la clé, on déchiffre."},
+    {"answer": "TOKEN", "clue": "Preuve d'identité temporaire remise après la connexion, envoyée à chaque appel.", "alt": ["On le place dans `Authorization: Bearer …` à chaque requête."], "fact": "Un jeton volé suffit à se faire passer pour quelqu'un : c'est pour ça qu'il expire vite."},
+    {"answer": "PASSWORD", "clue": "Secret fait de lettres, chiffres et symboles, tapé avec l'identifiant pour se connecter.", "alt": ["Avec un identifiant, il ouvre un compte ; `123456` en est un très mauvais exemple."], "fact": "Une phrase de quatre mots au hasard est plus longue, donc plus dure à deviner, que « P@ssw0rd! »."},
+    {"answer": "ROLE", "clue": "Groupe de droits attribué à un utilisateur : admin, lecteur, éditeur…", "alt": ["On donne « éditeur » à Ada plutôt que vingt droits un par un."], "fact": "Gérer les droits par ce biais (RBAC) évite d'oublier un accès quand quelqu'un change de poste."},
+    {"answer": "FRAUD", "clue": "Tromperie volontaire pour obtenir de l'argent ou un avantage indu.", "alt": ["Délit visé quand un faux vendeur encaisse un paiement sans jamais rien livrer."], "fact": "La « fraude au président » a coûté des millions à des entreprises avec de simples appels et courriels."},
+    {"answer": "RECOVERY", "clue": "Procédure qui rend l'accès à un compte quand on a perdu ses identifiants.", "alt": ["Les codes de secours à imprimer servent à cette démarche si le téléphone disparaît."], "fact": "Les « questions secrètes » sont déconseillées : la réponse se trouve souvent sur les réseaux sociaux."},
+    {"answer": "DICTIONARY", "clue": "Type d'attaque qui teste une liste de mots probables plutôt que toutes les combinaisons.", "alt": ["___ attack : essayer « soleil », « azerty » et leurs variantes à la chaîne."], "fact": "Remplacer un a par @ ne sert presque à rien : les outils appliquent ces variantes automatiquement."},
+    {"answer": "HOTSPOT", "clue": "Point d'accès sans fil ouvert au public, dans une gare ou un café par exemple.", "alt": ["Partage de connexion d'un téléphone, pour relier un ordinateur à Internet."], "fact": "N'importe qui peut créer un réseau nommé comme celui du café : on parle de « jumeau maléfique »."},
+    {"answer": "COOKIE", "clue": "Petit fichier qu'un site dépose dans le navigateur pour vous reconnaître.", "alt": ["Il permet de rester connecté d'une page à l'autre."], "fact": "Son nom vient des « magic cookies » d'Unix, de petits jetons échangés entre programmes."},
+    {"answer": "USB", "clue": "Port où brancher une clé ; une clé inconnue trouvée par terre ne doit pas y aller.", "alt": ["Prise par laquelle un support piégé peut infecter un poste en quelques secondes."], "fact": "Certains faux supports se font passer pour un clavier et tapent eux-mêmes des commandes."},
+    {"answer": "REPORT", "clue": "Signaler un message suspect à l'équipe sécurité ou à une plateforme officielle.", "alt": ["Bouton de messagerie qui alerte sur un courrier douteux et aide à protéger les autres."], "fact": "Un signalement rapide permet de retirer le même message piégé des boîtes des collègues."},
+    {"answer": "DATA", "clue": "Informations enregistrées et traitées par un système : noms, achats, positions…", "alt": ["Ce qu'on qualifie de « personnelles » quand elles permettent d'identifier quelqu'un."], "fact": "En latin, ce mot est le pluriel de « datum » : une chose donnée."},
+    {"answer": "ENTROPY", "clue": "Grandeur qui dit à quel point un secret est difficile à deviner.", "alt": ["Elle est faible pour une date de naissance, forte pour un tirage vraiment aléatoire."], "fact": "Claude Shannon a repris ce terme de la physique pour mesurer l'information, en 1948."},
+    {"answer": "GUEST", "clue": "Compte invité aux droits très limités, destiné à un visiteur de passage.", "alt": ["Réseau ___ : le Wi-Fi séparé qu'on prête aux visiteurs sans ouvrir le réseau interne."], "fact": "Un compte invité oublié et jamais désactivé est une porte d'entrée classique."},
+    {"answer": "ERASURE", "clue": "Effacement de vos données, que vous pouvez exiger d'un organisme.", "alt": ["Right to ___ : le droit de demander à disparaître d'un fichier."], "fact": "Le responsable a en principe un mois pour répondre à votre demande."},
+    {"answer": "CLOUD", "clue": "Serveurs d'un prestataire, joignables par Internet, qui hébergent fichiers et applis.", "alt": ["Stocker ses photos « dans le nuage », c'est les confier à ce type de service."], "fact": "Le nuage, ce sont des ordinateurs bien réels, rangés dans des centres de données."},
+    {"answer": "URGENCY", "clue": "Fausse impression qu'il faut agir tout de suite, levier favori des escrocs.", "alt": ["« Dernière chance, répondez avant ce soir » joue sur ce sentiment."], "fact": "Sous pression, on vérifie moins : raccrocher et rappeler soi-même casse le piège."},
+    {"answer": "LOCK", "clue": "Verrouiller sa session avant de quitter son bureau, même pour un café.", "alt": ["Win + L le fait sous Windows : l'écran demande de nouveau le secret."], "fact": "Sur Mac, Ctrl + Cmd + Q le fait instantanément."},
+    {"answer": "SMS", "clue": "Court message texte reçu sur mobile, parfois utilisé pour envoyer un code.", "alt": ["Canal d'un faux avis de colis avec un lien piégé, sur le téléphone."], "fact": "Le premier, envoyé en 1992, disait simplement « Merry Christmas »."},
+    {"answer": "OTP", "clue": "Code qui ne sert qu'une fois, souvent six chiffres valables quelques instants.", "alt": ["Sigle du « one-time password » affiché par une application d'authentification."], "fact": "Les applications d'authentification le calculent hors ligne, à partir d'un secret et de l'heure."},
+    {"answer": "BOTNET", "clue": "Réseau de machines infectées, commandées à distance par un pirate.", "alt": ["Armée de « zombies » utilisée pour saturer un site ou envoyer des courriels en masse."], "fact": "En 2016, Mirai a enrôlé des caméras et des routeurs gardés avec leur mot de passe d'usine."},
+    {"answer": "CONSENT", "clue": "Accord que la personne donne, et peut retirer, avant l'usage de ses données.", "alt": ["Ce que recueille un bandeau avec « Accepter » et « Refuser »."], "fact": "La CNIL exige que refuser les traceurs soit aussi simple que les accepter."},
+    {"answer": "ACCESS", "clue": "Possibilité d'entrer dans un système ou de lire une ressource, accordée ou refusée.", "alt": ["Right of ___ : obtenir une copie des données détenues sur vous."], "fact": "Le jour du départ d'un salarié, on coupe ses entrées : un compte oublié reste exploitable."},
+    {"answer": "PASSPHRASE", "clue": "Secret fait d'une suite de mots, long mais mémorisable.", "alt": ["On préfère « girafe violon nuage tapis citron » à « P@ss1! » : c'est une ___."], "fact": "La méthode Diceware tire chaque mot en lançant cinq dés."},
+    {"answer": "HOVER", "clue": "Survoler un lien avec le pointeur pour voir sa destination réelle.", "alt": ["Geste de la souris qui révèle l'adresse cachée derrière « Cliquez ici »."], "fact": "Le texte affiché d'un lien peut montrer une adresse et mener à une tout autre."},
+    {"answer": "BOT", "clue": "Programme qui agit seul et répète des tâches, parfois pour le compte d'un pirate.", "alt": ["Un captcha cherche à l'empêcher de remplir un formulaire à la place d'un humain."], "fact": "Une grande part du trafic web vient d'automates, et non d'humains."},
+    {"answer": "SSO", "clue": "Sigle : s'identifier une fois pour ouvrir plusieurs services.", "alt": ["Un compte d'entreprise, un seul mot de passe pour tous les outils (sigle)."], "fact": "Quand on quitte l'entreprise, couper ce compte ferme toutes les portes d'un coup."},
+    {"answer": "SCAM", "clue": "Escroquerie en ligne, comme un faux lot qui exige des « frais ».", "alt": ["Faux support, faux colis, faux placement : autant de formes de ___."], "fact": "Les fautes grossières d'un message peuvent servir à ne retenir que les victimes les plus crédules."},
+    {"answer": "TLS", "clue": "Sigle du chiffrement qui protège les échanges derrière le cadenas.", "alt": ["Successeur de SSL."], "fact": "La version 1.3 a retiré les anciens algorithmes jugés fragiles."}
   ],
   "layout": [
     "2 6 down FRAUD",
@@ -288,8 +61,6 @@
     "6 2 across CLOUD",
     "0 0 across PASSWORD",
     "15 11 down ROLE",
-    "8 0 down BADGE",
-    "8 0 across BROWSER",
     "5 6 across URGENCY",
     "13 5 down LOCK",
     "11 3 down SMS",
@@ -299,6 +70,9 @@
     "0 1 down ACCESS",
     "18 2 across PASSPHRASE",
     "14 8 down HOVER",
-    "11 10 across BOT"
+    "11 10 across BOT",
+    "8 0 across SSO",
+    "13 1 down SCAM",
+    "6 0 down TLS"
   ]
 }

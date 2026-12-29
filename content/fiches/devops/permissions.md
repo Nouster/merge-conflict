@@ -2,7 +2,7 @@
 mot: PERMISSIONS
 titre: "Permissions du jeton"
 niveau: 1
-voir_aussi: [BOOLEAN, INDENT, PATHS]
+voir_aussi: [INDENT, PATHS]
 docs:
   - titre: "GitHub Docs – Permissions du jeton"
     url: https://docs.github.com/en/actions/reference/security/secure-use

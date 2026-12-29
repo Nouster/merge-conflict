@@ -2,7 +2,7 @@
 mot: WIKI
 titre: "Wiki"
 niveau: 1
-voir_aussi: [KANBAN, RETRO, TOIL]
+voir_aussi: [RETRO, TOIL]
 docs:
   - titre: "GitHub Docs – Wiki"
     url: https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis

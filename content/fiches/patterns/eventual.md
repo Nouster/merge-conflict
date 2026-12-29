@@ -2,7 +2,7 @@
 mot: "EVENTUAL"
 titre: "Cohérence à terme"
 niveau: 3
-voir_aussi: ["INBOUND", "PACKAGE", "PADDING"]
+voir_aussi: ["INBOUND", "PACKAGE"]
 docs:
   - titre: "Refactoring.Guru – Catalogue des patrons"
     url: https://refactoring.guru/fr/design-patterns/catalog

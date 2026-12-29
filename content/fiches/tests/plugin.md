@@ -2,7 +2,7 @@
 mot: PLUGIN
 titre: Plugin
 niveau: 2
-voir_aussi: [MAVEN, GRADLE, BUILD, COVERAGE]
+voir_aussi: [MAVEN, BUILD, COVERAGE]
 docs:
   - titre: pytest – Plugins
     url: https://docs.pytest.org/en/stable/how-to/plugins.html

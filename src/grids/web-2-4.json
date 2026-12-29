@@ -42,16 +42,16 @@
         1
       ],
       [
-        14,
-        4
+        4,
+        5
       ],
       [
-        9,
+        8,
         12
       ],
       [
-        1,
-        3
+        16,
+        5
       ]
     ]
   },
@@ -141,7 +141,7 @@
       "fact": "Ce regroupement ne change rien à l'API : il organise la documentation et le code généré."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "across",
       "row": 7,
       "col": 5,
@@ -153,7 +153,7 @@
       "fact": "Reactor Netty est le serveur par défaut de Spring WebFlux quand il est présent dans le projet."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 8,
       "col": 0,
@@ -165,19 +165,19 @@
       "fact": "L'annotation @Inject est définie par la spécification JSR-330, partagée par Spring et Jakarta CDI."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 9,
-      "col": 8,
-      "answer": "GUIDE",
-      "clue": "Tutoriel pas à pas publié par Spring, comme « Building a RESTful Web Service »",
+      "col": 10,
+      "answer": "RPC",
+      "clue": "Sigle : appeler une procédure distante comme une fonction locale.",
       "alt": [
-        "Document d'apprentissage court : un exemple complet d'un seul sujet"
+        "`g___` en est une variante sur HTTP/2."
       ],
-      "fact": "Les guides Spring sont des tutoriels dont le code source est publié et versionné sur GitHub."
+      "fact": "NFS s'appuie historiquement sur ONC RPC, un mécanisme d'appel distant né dans les années 1980."
     },
     {
-      "number": 18,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 1,
@@ -189,7 +189,7 @@
       "fact": "Sans @Consumes, une méthode JAX-RS accepte n'importe quel type de corps de requête."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "across",
       "row": 12,
       "col": 6,
@@ -201,7 +201,7 @@
       "fact": "Spring Boot peut lire ses réglages dans des variables d'environnement, qui l'emportent sur le fichier application.yml."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -213,7 +213,7 @@
       "fact": "Le script wrapper du projet télécharge automatiquement la version de l'outil qu'il demande."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 14,
       "col": 7,
@@ -225,7 +225,7 @@
       "fact": "Un thread daemon ne bloque pas la fermeture de la JVM, contrairement à un thread normal."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 16,
       "col": 2,
@@ -237,7 +237,7 @@
       "fact": "Développée par Square, cette bibliothèque transforme des appels HTTP en appels de méthodes."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 1,
@@ -325,24 +325,24 @@
       "dir": "down",
       "row": 6,
       "col": 12,
-      "answer": "STREAM",
-      "clue": "Flux de données lu et traité élément par élément, sans tout charger en mémoire",
+      "answer": "SPEC",
+      "clue": "Abréviation du document qui définit un protocole ou une API.",
       "alt": [
-        "Interface Java qui enchaîne map, filter et collect sur une séquence d'éléments"
+        "`OpenAPI ___` décrit chaque route."
       ],
-      "fact": "Un stream Java est à usage unique : une fois consommé, il ne peut pas être relu."
+      "fact": "La RFC 9110 définit la sémantique commune de HTTP, quelle que soit la version du protocole."
     },
     {
-      "number": 13,
+      "number": 15,
       "dir": "down",
-      "row": 7,
-      "col": 3,
-      "answer": "BEAN",
-      "clue": "Objet géré par le conteneur Spring, créé et relié à ses collaborateurs",
+      "row": 8,
+      "col": 2,
+      "answer": "JSON",
+      "clue": "`Content-Type: application/___`",
       "alt": [
-        "Instance Java dont le cycle de vie est confié au conteneur IoC"
+        "`res.___()` lit le corps d'une réponse `fetch`."
       ],
-      "fact": "Par défaut, Spring crée une seule instance de chaque bean, appelée singleton."
+      "fact": "Son nom signifie JavaScript Object Notation, mais il est utilisé avec presque tous les langages."
     },
     {
       "number": 16,
@@ -371,6 +371,18 @@
     {
       "number": 19,
       "dir": "down",
+      "row": 9,
+      "col": 11,
+      "answer": "PRAGMA",
+      "clue": "`___: no-cache`, le vieil équivalent HTTP/1.0.",
+      "alt": [
+        "Vieil en-tête de cache encore envoyé par prudence."
+      ],
+      "fact": "Certains clients envoient encore `no-cache` dans cet en-tête, pour les anciens proxys HTTP/1.0."
+    },
+    {
+      "number": 21,
+      "dir": "down",
       "row": 10,
       "col": 4,
       "answer": "SERVLET",
@@ -381,7 +393,7 @@
       "fact": "Jakarta EE, successeur de Java EE, continue de publier la spécification de ce composant."
     },
     {
-      "number": 20,
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 0,
@@ -393,7 +405,7 @@
       "fact": "SLF4J est une façade : elle laisse le choix de l'implémentation, comme Logback, derrière son API."
     },
     {
-      "number": 22,
+      "number": 24,
       "dir": "down",
       "row": 12,
       "col": 9,
@@ -405,19 +417,7 @@
       "fact": "Sur un flux parallèle, la méthode findAny va souvent plus vite, car elle ignore l'ordre des éléments."
     },
     {
-      "number": 23,
-      "dir": "down",
-      "row": 12,
-      "col": 11,
-      "answer": "GUAVA",
-      "clue": "Bibliothèque Java de Google : collections immuables, caches et utilitaires",
-      "alt": [
-        "Boîte à outils de Google qui complète les collections du langage Java"
-      ],
-      "fact": "Les collections immuables de Guava ont inspiré List.of, arrivée avec Java 9."
-    },
-    {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -429,7 +429,7 @@
       "fact": "Beaucoup de frameworks les ignorent, car ils ne font pas partie des paramètres de requête classiques."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "down",
       "row": 15,
       "col": 6,

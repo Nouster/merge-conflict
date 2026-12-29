@@ -2,7 +2,7 @@
 mot: HEAP
 titre: "Heap (tas)"
 niveau: 2
-voir_aussi: [MEMORY, STACK, GRADLE]
+voir_aussi: [MEMORY, STACK]
 docs:
   - titre: "Javadoc – OutOfMemoryError"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/OutOfMemoryError.html

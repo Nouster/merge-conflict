@@ -2,7 +2,7 @@
 mot: CHMOD
 titre: "chmod"
 niveau: 2
-voir_aussi: [USER, EXPOSE, ADD]
+voir_aussi: [USER, EXPOSE]
 docs:
   - titre: "Manuel GNU – chmod"
     url: https://www.gnu.org/software/coreutils/manual/coreutils.html#chmod-invocation

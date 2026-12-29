@@ -26,28 +26,28 @@
         5
       ],
       [
-        14,
-        9
+        13,
+        12
       ],
       [
-        9,
-        4
+        18,
+        9
       ],
       [
         6,
         0
       ],
       [
-        10,
-        11
+        3,
+        2
       ],
       [
-        18,
-        5
+        10,
+        7
       ],
       [
         1,
-        1
+        8
       ]
     ]
   },
@@ -91,6 +91,18 @@
     {
       "number": 10,
       "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "TYPE",
+      "clue": "`variable \"n\" { ___ = number }`",
+      "alt": [
+        "`___ = list(string)` dans un bloc `variable`."
+      ],
+      "fact": "Avec `string`, un nombre passé est converti en texte ; une liste, elle, est refusée."
+    },
+    {
+      "number": 11,
+      "dir": "across",
       "row": 5,
       "col": 0,
       "answer": "BASENAME",
@@ -101,7 +113,7 @@
       "fact": "La fonction ne lit pas le disque : elle ne fait que découper la chaîne."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 7,
@@ -113,7 +125,7 @@
       "fact": "La version standard d'AWS Shield est incluse sans supplément."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 8,
       "col": 0,
@@ -125,7 +137,7 @@
       "fact": "Le bloc ne demande que ce qui identifie la ressource, comme son nom."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 2,
@@ -137,7 +149,7 @@
       "fact": "Azure gère le plan de contrôle ; les nœuds restent visibles dans ton abonnement."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 6,
@@ -149,7 +161,7 @@
       "fact": "La variable reste disponible dans les plays suivants du même lancement."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -161,7 +173,7 @@
       "fact": "Un refus explicite l'emporte toujours sur une autorisation."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "across",
       "row": 12,
       "col": 6,
@@ -173,7 +185,7 @@
       "fact": "Chaque région AWS a ses propres identifiants d'images."
     },
     {
-      "number": 24,
+      "number": 26,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -185,7 +197,7 @@
       "fact": "Par défaut, le fichier est rangé sous un dossier au nom de l'hôte, pour éviter les écrasements."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "across",
       "row": 14,
       "col": 4,
@@ -197,7 +209,7 @@
       "fact": "Les exécuteurs appellent HCP Terraform : aucun port entrant n'est à ouvrir."
     },
     {
-      "number": 27,
+      "number": 29,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -209,19 +221,7 @@
       "fact": "Il n'est pas réservé à l'infrastructure : il sert aussi à autoriser des requêtes d'API."
     },
     {
-      "number": 28,
-      "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "COGNITO",
-      "clue": "AWS : le service qui gère les inscriptions et connexions des utilisateurs d'une app.",
-      "alt": [
-        "`aws_____user_pool` : déclarer l'annuaire des comptes d'une application."
-      ],
-      "fact": "Un « user pool » authentifie, un « identity pool » donne des identifiants AWS."
-    },
-    {
-      "number": 30,
+      "number": 31,
       "dir": "across",
       "row": 18,
       "col": 4,
@@ -305,7 +305,7 @@
       "fact": "Sans `-auto-approve`, un plan s'affiche et attend ta confirmation avant de supprimer."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 0,
@@ -317,7 +317,7 @@
       "fact": "Cet encodage n'est pas du chiffrement : n'importe qui peut le décoder."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 4,
@@ -329,7 +329,7 @@
       "fact": "Très utilisé entre services : chacun prouve son identité, sans mot de passe partagé."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 2,
@@ -341,7 +341,7 @@
       "fact": "Des plages qui se chevauchent empêchent de relier deux VPC par un appairage."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 7,
@@ -353,7 +353,7 @@
       "fact": "En mode Autopilot, Google gère aussi les nœuds à ta place."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 10,
@@ -365,7 +365,7 @@
       "fact": "Un `destroy` ne supprime pas ce qu'un tel bloc se contente de lire."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 10,
       "col": 0,
@@ -377,7 +377,7 @@
       "fact": "Combiné à `--check`, il montre ce qui changerait sans rien toucher."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 6,
@@ -389,7 +389,7 @@
       "fact": "Ses règles sont écrites en Rego, le langage d'Open Policy Agent."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 8,
@@ -403,6 +403,18 @@
     {
       "number": 22,
       "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "TEMPLATE",
+      "clue": "`ansible.builtin.___: src=nginx.conf.j2`",
+      "alt": [
+        "`___file(\"init.tftpl\", { port = 80 })`"
+      ],
+      "fact": "Les variables sont remplacées au moment du déploiement, pas dans le dépôt."
+    },
+    {
+      "number": 24,
+      "dir": "down",
       "row": 12,
       "col": 4,
       "answer": "CHANGED",
@@ -413,7 +425,7 @@
       "fact": "Un playbook idempotent relancé doit afficher zéro à cet endroit."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -425,7 +437,7 @@
       "fact": "Ces journaux peuvent contenir des données sensibles : on les relit avant de les partager."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "down",
       "row": 16,
       "col": 8,

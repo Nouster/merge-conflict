@@ -2,7 +2,7 @@
 mot: MAVEN
 titre: "Maven"
 niveau: 1
-voir_aussi: [GRADLE, PACKAGE]
+voir_aussi: [PACKAGE]
 docs:
   - titre: "Maven – Getting Started"
     url: https://maven.apache.org/guides/getting-started/

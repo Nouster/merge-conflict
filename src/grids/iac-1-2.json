@@ -14,23 +14,23 @@
     "fact": "Un administrateur qui gère dix serveurs à la main peut en gérer mille avec un playbook.",
     "cells": [
       [
-        10,
-        3
-      ],
-      [
-        15,
+        3,
         6
       ],
       [
-        5,
-        7
+        14,
+        3
       ],
       [
-        11,
-        12
+        7,
+        0
       ],
       [
-        0,
+        16,
+        8
+      ],
+      [
+        9,
         10
       ],
       [
@@ -42,20 +42,20 @@
         12
       ],
       [
-        16,
-        1
-      ],
-      [
-        3,
-        2
-      ],
-      [
         8,
-        10
+        5
       ],
       [
-        17,
-        4
+        2,
+        12
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        5,
+        10
       ]
     ]
   },
@@ -123,18 +123,6 @@
     {
       "number": 12,
       "dir": "across",
-      "row": 7,
-      "col": 10,
-      "answer": "SQL",
-      "clue": "Langage des bases de données relationnelles.",
-      "alt": [
-        "`SELECT * FROM users;` est écrit dans ce langage."
-      ],
-      "fact": "Une injection survient quand une saisie est collée telle quelle dans la requête."
-    },
-    {
-      "number": 14,
-      "dir": "across",
       "row": 8,
       "col": 0,
       "answer": "ABSENT",
@@ -145,7 +133,7 @@
       "fact": "Supprimer une tâche du playbook ne désinstalle rien : il faut écrire cet état."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 7,
@@ -157,7 +145,7 @@
       "fact": "Comme pour une application, une erreur s'y repère en relecture, avant la production."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 10,
       "col": 3,
@@ -185,12 +173,12 @@
       "dir": "across",
       "row": 12,
       "col": 7,
-      "answer": "DEBIAN",
-      "clue": "`ansible_facts['os_family'] == '___'` : la famille qui utilise `apt`.",
+      "answer": "DOCS",
+      "clue": "Documentation d'un module, souvent générée à partir de ses variables.",
       "alt": [
-        "Distribution dont Ubuntu est dérivée."
+        "`terraform-___ markdown .`"
       ],
-      "fact": "Sur Ubuntu, `os_family` garde le nom de la distribution mère, mais `distribution` non."
+      "fact": "Un README généré reste à jour tant que la chaîne le régénère."
     },
     {
       "number": 22,
@@ -343,18 +331,6 @@
     {
       "number": 13,
       "dir": "down",
-      "row": 7,
-      "col": 12,
-      "answer": "LINEINFILE",
-      "clue": "Garantit qu'une ligne précise figure dans un document de configuration.",
-      "alt": [
-        "Changer une seule ligne de `sshd_config` sans tout réécrire."
-      ],
-      "fact": "Pour un fichier entier, on préfère un gabarit : plus lisible et plus sûr."
-    },
-    {
-      "number": 15,
-      "dir": "down",
       "row": 8,
       "col": 3,
       "answer": "ENABLED",
@@ -365,7 +341,19 @@
       "fact": "Un service démarré n'est pas forcément activé : au redémarrage, il peut ne pas revenir."
     },
     {
-      "number": 16,
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
+      "answer": "TAG",
+      "clue": "Étiquette clé-valeur posée sur une ressource cloud pour la retrouver.",
+      "alt": [
+        "`default_tags` : chaque ressource reçoit ce genre de ___."
+      ],
+      "fact": "Sans étiquettes, attribuer une facture cloud à une équipe devient très difficile."
+    },
+    {
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 7,
@@ -375,6 +363,18 @@
         "`___ 600 cle.pem` : seul le propriétaire peut lire et modifier la clé."
       ],
       "fact": "SSH refuse une clé privée lisible par les autres : on resserre alors ses droits."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "NACL",
+      "clue": "Filtre réseau sans état, posé sur tout un sous-réseau AWS (sigle).",
+      "alt": [
+        "`aws_network_acl`, en quatre lettres."
+      ],
+      "fact": "Il faut y autoriser aussi le trafic de retour, contrairement à un groupe de sécurité."
     },
     {
       "number": 18,

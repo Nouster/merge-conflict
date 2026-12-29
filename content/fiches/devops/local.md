@@ -2,7 +2,7 @@
 mot: LOCAL
 titre: "Local"
 niveau: 1
-voir_aussi: [URL, FTP, PAGES]
+voir_aussi: [PAGES]
 docs:
   - titre: "MDN – Local"
     url: https://developer.mozilla.org/en-US/docs/Glossary/localhost
