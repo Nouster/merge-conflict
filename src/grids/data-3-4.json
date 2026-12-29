@@ -1,0 +1,440 @@
+{
+  "id": "data-3-4",
+  "theme": "data",
+  "level": 3,
+  "grid": 4,
+  "title": "Mettre un modèle en production",
+  "branch": "ci/deploie",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "INFERENCE",
+    "clue": "Phase où le modèle entraîné répond aux requêtes réelles, sans plus rien apprendre.",
+    "fact": "En production, cette phase se répète à chaque requête : sa facture cumulée peut dépasser celle de l'entraînement.",
+    "cells": [
+      [
+        8,
+        9
+      ],
+      [
+        17,
+        12
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        3,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "SKEWNESS",
+      "clue": "`z = stats.zscore(latency_ms)\n___ = (z ** 3).mean()`",
+      "alt": [
+        "`$ python moments.py\nmean variance ___ kurtosis`"
+      ],
+      "fact": "Les latences ont souvent une longue queue à droite : leur moyenne cache alors les requêtes très lentes."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "COEFS",
+      "clue": "`alphas, ___, _ = lasso_path(X, y)`",
+      "alt": [
+        "`>>> _, ___, _ = enet_path(X, y)\n>>> y_hat = X @ ___[:, -1]`"
+      ],
+      "fact": "Une pénalité L1 peut en ramener certains exactement à zéro ; une pénalité L2 les rapetisse sans les annuler en général."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "DECILE",
+      "clue": "`df[\"___\"] = pd.qcut(\n    p, 10, labels=False)`",
+      "alt": [
+        "`>>> df.groupby(\"___\").ngroups\n10`"
+      ],
+      "fact": "En marketing, on classe les clients par score puis par tranches de 10 % pour ne contacter que le haut du panier."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "RAG",
+      "clue": "`[___] retrieved 4 chunks\n[___] prompt augmented`",
+      "alt": [
+        "`from transformers import (\n    ___Tokenizer)`"
+      ],
+      "fact": "Le nom vient d'un article de 2020 : chercher des documents, puis générer la réponse à partir d'eux."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "NEIGHBORS",
+      "clue": "`from sklearn.___ import (\n    LocalOutlierFactor)`",
+      "alt": [
+        "`umap.UMAP(n____=15, min_dist=0.1)`"
+      ],
+      "fact": "Fix et Hodges ont décrit la méthode des plus proches voisins en 1951, dans un rapport pour l'US Air Force."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "BPE",
+      "clue": "`tok = Tokenizer(models.___())`",
+      "alt": [
+        "`from tokenizers.models import ___`"
+      ],
+      "fact": "L'algorithme date de 1994 : il servait à compresser des fichiers, bien avant de découper du texte pour les modèles."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "MATMUL",
+      "clue": "`>>> torch.___(torch.ones(2, 3),\n...   torch.ones(3, 4)).shape`",
+      "alt": [
+        "`torch.einsum(\"ik,kj->ij\", a, b)\n== torch.___(a, b)`"
+      ],
+      "fact": "Python a gagné l'opérateur `@` en 3.5 (PEP 465), précisément pour écrire ce produit."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 8,
+      "col": 9,
+      "answer": "ISNA",
+      "clue": "`if df.___().mean().max() > 0.05:\n    raise ValueError(\"data\")`",
+      "alt": [
+        "`rate = batch[\"age\"].___().mean()`"
+      ],
+      "fact": "Son jumeau `isnull` fait exactement la même chose : pandas garde les deux noms pour une seule méthode."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ROLLOUT",
+      "clue": "`$ kubectl ___ status deploy/scoring`",
+      "alt": [
+        "`$ kubectl ___ undo deployment/scoring`"
+      ],
+      "fact": "Par défaut, un Deployment remplace ses pods petit à petit : deux versions du modèle peuvent alors répondre en même temps."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "COHESION",
+      "clue": "`___ = wcss(X, labels)\nseparation = bss(X, labels)`",
+      "alt": [
+        "`silhouette: ___ a=0.41\n            separation b=2.73`"
+      ],
+      "fact": "Ce critère seul pousse à créer toujours plus de groupes : avec un point par cluster, il devient parfait."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 10,
+      "answer": "SLO",
+      "clue": "`kind: ___\nmetadata: {name: scoring}\nspec: {budgetingMethod: Occurrences}`",
+      "alt": [
+        "`___ = 0.999\nerror_budget = 1 - ___`"
+      ],
+      "fact": "Viser 100 % de disponibilité interdit tout déploiement : le budget d'erreur sert justement à oser livrer."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "KSERVE",
+      "clue": "`apiVersion: serving.___.io/v1beta1\nkind: InferenceService`",
+      "alt": [
+        "`from ___ import Model, ModelServer`"
+      ],
+      "fact": "Ce projet est né sous le nom KFServing, au sein de Kubeflow, avant de prendre son indépendance."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 7,
+      "answer": "FILLNA",
+      "clue": "`df[\"age\"] = df[\"age\"].___(med)`",
+      "alt": [
+        "`df = df.___({\"city\": \"?\", \"age\": 0})`"
+      ],
+      "fact": "Calculez la médiane sur le train et réutilisez-la en production : la recalculer sur chaque lot change le modèle en douce."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 15,
+      "col": 2,
+      "answer": "BROADCAST",
+      "clue": "`ValueError: operands could not be\n___ together with shapes (3,) (4,)`",
+      "alt": [
+        "`torch.distributed.___(t, src=0)`"
+      ],
+      "fact": "NumPy étire les petites dimensions sans les copier : pratique, mais une forme (n,) contre (n, 1) produit une matrice n × n."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 17,
+      "col": 8,
+      "answer": "GMEAN",
+      "clue": "`>>> stats.___([2, 8])\nnp.float64(4.0)`",
+      "alt": [
+        "`>>> x = stats.___([1, 4, 16])\n>>> round(float(x), 6)\n4.0`"
+      ],
+      "fact": "Pour des ratios ou des taux de croissance, la moyenne arithmétique flatte le résultat."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "SPARSITY",
+      "clue": "`global ___: 90.0% (weights == 0)`",
+      "alt": [
+        "`___ = 1 - X.nnz / np.prod(X.shape)`"
+      ],
+      "fact": "Mettre des poids à zéro n'accélère rien tant que le format de stockage et le matériel n'en profitent pas."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "ASSIGN",
+      "clue": "`out = df.___(score=probas)`",
+      "alt": [
+        "`df.___(z=lambda d: d.x - d.x.mean())`"
+      ],
+      "fact": "Cette méthode renvoie une copie : oublier de récupérer le résultat fait disparaître la colonne sans erreur."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "RELIABILITY",
+      "clue": "`from netcal.presentation import (\n    ___Diagram)`",
+      "alt": [
+        "`from model_diagnostics import (\n    calibration as cal)\ncal.plot____diagram(y, p)`"
+      ],
+      "fact": "Les météorologues s'en servent depuis longtemps : quand ils annoncent 70 % de pluie, pleut-il 7 fois sur 10 ?"
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "RETRIEVE",
+      "clue": "`docs = ___(question, top_k=5)\nprompt = augment(question, docs)\nanswer = generate(prompt)`",
+      "alt": [
+        "`span=___ hits=5 ms=41\nspan=rerank kept=3 ms=88\nspan=generate tokens=212 ms=930`"
+      ],
+      "fact": "Si le bon passage n'est pas remonté, le meilleur modèle du monde ne peut pas le citer : mesurez cette étape à part."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "WOE",
+      "clue": "`from category_encoders import (\n    ___Encoder)`",
+      "alt": [
+        "`___ = np.log(pct_good / pct_bad)`"
+      ],
+      "fact": "Cet encodage vient du scoring de crédit ; calculé sur toutes les données, il fait fuiter la cible."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 11,
+      "answer": "SPEARMAN",
+      "clue": "`df.corr(method=\"___\")`",
+      "alt": [
+        "`rho, p = stats.___r(y, ranks)`"
+      ],
+      "fact": "Charles Spearman, psychologue britannique, a proposé sa corrélation de rangs en 1904."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "CALLBACK",
+      "clue": "`class Alerter(\n    transformers.Trainer___):`",
+      "alt": [
+        "`xgb.___.EarlyStopping(rounds=10)`"
+      ],
+      "fact": "Ce mécanisme suit le « principe d'Hollywood » : ne nous appelez pas, c'est nous qui vous appellerons."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "DRIFT",
+      "clue": "`from evidently.metrics import (\n    Value___)\nValue___(column=\"age\", method=\"psi\")`",
+      "alt": [
+        "`Report([Data___Preset()])`"
+      ],
+      "fact": "Un modèle peut se dégrader sans qu'une ligne de code ne change : c'est le monde autour qui bouge."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "MLOPS",
+      "clue": "`git clone \\\n  github.com/DataTalksClub/\\\n  ___-zoomcamp`",
+      "alt": [
+        "`topics: [___, model-registry, ci-cd]`"
+      ],
+      "fact": "Un article de Google de 2015 montrait que le code du modèle n'est qu'une petite boîte au milieu du système."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "ANNOTATION",
+      "clue": "`___ = {\"start\": 0, \"end\": 5,\n  \"label\": \"PER\", \"labeler\": \"ana\"}`",
+      "alt": [
+        "`___ queue: 1200 texts, 3 labelers`"
+      ],
+      "fact": "Des chercheurs ont relevé des erreurs d'étiquetage jusque dans les jeux de test les plus célèbres, dont ImageNet."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "LOO",
+      "clue": "`___ = LeaveOneOut()`",
+      "alt": [
+        "`az.___(idata, pointwise=True)`"
+      ],
+      "fact": "Autant d'entraînements que d'exemples : parfait sur cinquante lignes, ruineux sur un million."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 3,
+      "answer": "ERRORBAR",
+      "clue": "`ax.___(x, mean, yerr=std)`",
+      "alt": [
+        "`sns.lineplot(df, x=\"t\", y=\"p\",\n    ___=(\"ci\", 95))`"
+      ],
+      "fact": "Une barre peut montrer l'écart-type, l'erreur standard ou un intervalle de confiance : sans légende, impossible à lire."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "NMF",
+      "clue": "`m = ___(5, init=\"nndsvda\")\nW = m.fit_transform(counts)`",
+      "alt": [
+        "`___(solver=\"mu\",\n  beta_loss=\"kullback-leibler\")`"
+      ],
+      "fact": "L'article de Lee et Seung dans Nature, en 1999, l'a rendue célèbre en montrant qu'elle découpe des visages en parties."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "SPLITTER",
+      "clue": "`DecisionTreeClassifier(\n    ___=\"random\")`",
+      "alt": [
+        "`>>> tree.get_params()[\"___\"]\n'best'`"
+      ],
+      "fact": "Tirer les seuils au hasard paraît absurde, mais c'est ce qui permet aux forêts « extra-trees » de décorréler leurs arbres."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 0,
+      "answer": "KWARGS",
+      "clue": "`>>> m = Mock(); _ = m(lr=0.1)\n>>> m.call_args.___\n{'lr': 0.1}`",
+      "alt": [
+        "`def log(*args, **___):\n    print(args, ___)`"
+      ],
+      "fact": "Ce nom n'est qu'une convention : un paramètre mal orthographié y est avalé sans la moindre erreur."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "EVAL",
+      "clue": "`model.___()\nwith torch.no_grad():\n    y = model(x)`",
+      "alt": [
+        "`>>> model.___().training\nFalse`"
+      ],
+      "fact": "Oublier ce mode laisse le dropout actif : la même entrée donne alors des réponses différentes."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 8,
+      "answer": "AGG",
+      "clue": "`df.groupby(\"id\").___([\"mean\", \"max\"])`",
+      "alt": [
+        "`g.___(total=(\"amount\", \"sum\"))`"
+      ],
+      "fact": "Calculer ces statistiques autrement à l'entraînement et en service est une cause classique d'écart en production."
+    }
+  ]
+}

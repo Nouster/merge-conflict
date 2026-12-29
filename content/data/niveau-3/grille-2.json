@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 3,
+  "title": "Automatiser avec scikit-learn",
+  "branch": "ci/entraine",
+  "seed": 22,
+  "mystery": {
+    "answer": "ESTIMATOR",
+    "clue": "L'objet scikit-learn qui apprend des données par `fit`, du modèle au transformateur.",
+    "fact": "Ses attributs appris finissent par un tiret bas, comme `coef_` : ils n'existent qu'après `fit`."
+  },
+  "words": [
+    {
+      "answer": "SHAPE",
+      "clue": "`>>> X.___\n(1000, 20)`",
+      "alt": [
+        "`n_rows, n_cols = df.___`"
+      ],
+      "fact": "Un `y` de forme `(n, 1)` au lieu de `(n,)` déclenche un avertissement chez plusieurs modèles scikit-learn."
+    },
+    {
+      "answer": "SERIES",
+      "clue": "`>>> type(df[\"age\"]).__name__\n'___'`",
+      "alt": [
+        "`s = pd.___([0.1, 0.4], name=\"proba\")`"
+      ],
+      "fact": "Additionner deux Series aligne sur l'index, pas sur la position : des `NaN` peuvent surgir."
+    },
+    {
+      "answer": "GRU",
+      "clue": "`>>> r = nn.___(10, 20)\n>>> r.weight_ih_l0.shape\ntorch.Size([60, 10])`",
+      "alt": [
+        "`tf.keras.layers.___(64,\n    reset_after=True)`"
+      ],
+      "fact": "Présentée en 2014 par Cho et ses coauteurs, cette cellule se passe de la mémoire séparée du LSTM."
+    },
+    {
+      "answer": "STEPS",
+      "clue": "`pipe = Pipeline(___=[\n  (\"sc\", StandardScaler()),\n  (\"clf\", SVC())])`",
+      "alt": [
+        "`pipe.named____[\"clf\"]`"
+      ],
+      "fact": "Dans une recherche d'hyperparamètres, `clf__C` vise le paramètre `C` de l'étape `clf`."
+    },
+    {
+      "answer": "PRECISION",
+      "clue": "`trainer = L.Trainer(\n    ___=\"16-mixed\")`",
+      "alt": [
+        "`>>> print(classification_report(y, p))\n        ___  recall  f1-score`"
+      ],
+      "fact": "Le `float16` plafonne à 65504 et écrase les tout petits gradients : d'où la mise à l'échelle de la perte."
+    },
+    {
+      "answer": "SCORER",
+      "clue": "`gain = make____(profit,\n    greater_is_better=True)`",
+      "alt": [
+        "`s = get____(\"roc_auc\")\ns(model, X, y)`"
+      ],
+      "fact": "Chez scikit-learn, un score plus grand est toujours meilleur : d'où le nom `neg_mean_squared_error`."
+    },
+    {
+      "answer": "SORT",
+      "clue": "`df.____values(\"score\",\n    ascending=False)`",
+      "alt": [
+        "`top = np.arg___(-proba)[:10]`"
+      ],
+      "fact": "Timsort, l'algorithme de tri historique de Python, a été écrit par Tim Peters en 2002."
+    },
+    {
+      "answer": "TEMPERATURE",
+      "clue": "`probs = softmax(logits / ___)`",
+      "alt": [
+        "`client.messages.create(\n  model=m, max_tokens=64,\n  ___=0.0, messages=msgs)`"
+      ],
+      "fact": "Le terme vient de la physique statistique : la loi de Boltzmann divise l'énergie par elle."
+    },
+    {
+      "answer": "DEPLOY",
+      "clue": "`$ kubectl rollout status \\\n    ___/churn-api`",
+      "alt": [
+        "`jobs:\n  ___:\n    needs: [train, evaluate]\n    environment: production`"
+      ],
+      "fact": "En « shadow », le nouveau modèle reçoit le trafic réel sans que ses réponses soient montrées."
+    },
+    {
+      "answer": "MONITOR",
+      "clue": "`ModelCheckpoint(\n    ___=\"val_loss\", mode=\"min\")`",
+      "alt": [
+        "`kind: Service___\nspec:\n  endpoints:\n    - port: http`"
+      ],
+      "fact": "Surveiller la seule latence ne suffit pas : un modèle peut répondre très vite et très faux."
+    },
+    {
+      "answer": "RETRAIN",
+      "clue": "`def ___(old, X_new, y_new):\n  return clone(old).fit(X_new, y_new)`",
+      "alt": [
+        "`drift detected -> ___ job queued\nmodel v13 fitted on last 90 days`"
+      ],
+      "fact": "Sans test de non-régression, l'automatisation peut livrer un modèle pire que l'ancien."
+    },
+    {
+      "answer": "MOMENTUM",
+      "clue": "`torch.optim.SGD(params, lr=0.1,\n    ___=0.9, nesterov=True)`",
+      "alt": [
+        "`nn.BatchNorm1d(64, ___=0.01)`"
+      ],
+      "fact": "Piège PyTorch : dans BatchNorm, ce réglage pèse la nouvelle statistique, pas l'historique."
+    },
+    {
+      "answer": "MACRO",
+      "clue": "`f1 per class: [0.9, 0.1]\nsupport:      [990, 10]\n___ avg f1:   0.50`",
+      "alt": [
+        "`f1 = f1_score(y, p, average=None)\nassert f1.mean() == f1_score(\n  y, p, average=\"___\")`"
+      ],
+      "fact": "Cette moyenne donne le même poids à une classe de 10 exemples qu'à une classe de 10 000."
+    },
+    {
+      "answer": "HEAD",
+      "clue": "`logits = model.lm____(hidden)`",
+      "alt": [
+        "`$ ___ -n 1 train.csv\nid,age,churn`"
+      ],
+      "fact": "Pour adapter un réseau pré-entraîné à de nouvelles classes, on change souvent sa seule dernière couche."
+    },
+    {
+      "answer": "CONTRACT",
+      "clue": "`models:\n  - name: orders\n    config:\n      ___: {enforced: true}`",
+      "alt": [
+        "`$ data___ test orders.yaml`"
+      ],
+      "fact": "Un changement d'unité en amont ne lève aucune erreur : seule une règle explicite l'arrête."
+    },
+    {
+      "answer": "PCT",
+      "clue": "`s.____change()`",
+      "alt": [
+        "`df[\"score\"].rank(___=True)`"
+      ],
+      "fact": "`pct_change` renvoie une fraction, pas un pourcentage : 0.05 veut dire 5 %."
+    },
+    {
+      "answer": "UNFREEZE",
+      "clue": "`def ___(layer):\n  for p in layer.parameters():\n    p.requires_grad_(True)`",
+      "alt": [
+        "`epoch 3: ___ backbone, lr=1e-5`"
+      ],
+      "fact": "On redonne souvent la main aux couches profondes avec un petit taux, pour ne pas effacer l'acquis."
+    },
+    {
+      "answer": "STREAM",
+      "clue": "`for chunk in client.chat.completions\\\n    .create(model=m, messages=msgs,\n            ___=True):`",
+      "alt": [
+        "`with httpx.___(\"GET\", url) as r:\n    for line in r.iter_lines():`"
+      ],
+      "fact": "Afficher les tokens au fil de l'eau ne raccourcit pas la génération, mais l'attente paraît moindre."
+    },
+    {
+      "answer": "PEFT",
+      "clue": "`from ___ import LoraConfig`",
+      "alt": [
+        "`from ___ import (\n  prepare_model_for_kbit_training)`"
+      ],
+      "fact": "Un adaptateur pèse souvent quelques mégaoctets, là où le modèle de base se compte en gigaoctets."
+    },
+    {
+      "answer": "SERVE",
+      "clue": "`$ mlflow models ___ \\\n  -m models:/churn@prod -p 5001`",
+      "alt": [
+        "`from ray import ___\n@___.deployment\nclass Churn: ...`"
+      ],
+      "fact": "Un modèle exposé en HTTP doit préparer les données exactement comme à l'entraînement."
+    },
+    {
+      "answer": "EYE",
+      "clue": "`>>> np.___(2, k=1)\narray([[0., 1.],\n       [0., 0.]])`",
+      "alt": [
+        "`>>> torch.___(3).sum()\ntensor(3.)`"
+      ],
+      "fact": "Le nom est un jeu de mots : en anglais, il se prononce comme la lettre I de la matrice identité."
+    },
+    {
+      "answer": "TTL",
+      "clue": "`> SET pred:42 0.83 EX 60\nOK\n> ___ pred:42\n(integer) 57`",
+      "alt": [
+        "`kind: Job\nspec:\n  ___SecondsAfterFinished: 600`"
+      ],
+      "fact": "En IPv4, ce champ d'un paquet baisse à chaque routeur : à zéro, le paquet est jeté."
+    },
+    {
+      "answer": "METADATA",
+      "clue": "`mlflow.sklearn.log_model(\n    model, name=\"churn\",\n    ___={\"git_sha\": sha})`",
+      "alt": [
+        "`kind: Service\n___:\n  name: churn-api`"
+      ],
+      "fact": "Noter le commit et la version des données permet de reconstruire un modèle des mois plus tard."
+    },
+    {
+      "answer": "TRACE",
+      "clue": "`@mlflow.___\ndef answer(question):`",
+      "alt": [
+        "`acc = np.___(cm) / cm.sum()`"
+      ],
+      "fact": "En algèbre, la somme de la diagonale égale aussi la somme des valeurs propres."
+    },
+    {
+      "answer": "PPV",
+      "clue": "`tn, fp, fn, tp = cm.ravel()\n___ = tp / (tp + fp)`",
+      "alt": [
+        "`>>> round(___(se=.99, sp=.95,\n...           prev=.001), 2)\n0.02`"
+      ],
+      "fact": "Pour une maladie rare, même un très bon test peut produire surtout des faux positifs."
+    },
+    {
+      "answer": "FEEDBACK",
+      "clue": "`mlflow.log____(\n    trace_id=tid,\n    name=\"thumbs\", value=False)`",
+      "alt": [
+        "`POST /v1/___\n{\"request_id\": \"r-42\",\n \"thumbs\": \"down\"}`"
+      ],
+      "fact": "Un pouce baissé n'est qu'un signal partiel : beaucoup d'utilisateurs ne votent jamais."
+    },
+    {
+      "answer": "RFECV",
+      "clue": "`sel = ___(SVC(kernel=\"linear\"),\n    step=1, cv=5,\n    min_features_to_select=3)`",
+      "alt": [
+        "`s = ___(est, cv=5).fit(X, y)\ns.cv_results_[\"mean_test_score\"]`"
+      ],
+      "fact": "Avec des variables très corrélées, la liste retenue peut changer d'un échantillon à l'autre : ne la lisez pas comme une vérité."
+    },
+    {
+      "answer": "CORE",
+      "clue": "`from langchain____.prompts import (\n    ChatPromptTemplate)`",
+      "alt": [
+        "`from kubernetes import client\napi = client.___V1Api()\napi.list_namespaced_pod(\"prod\")`"
+      ],
+      "fact": "Dans Kubernetes, `500m` de CPU désigne la moitié d'un cœur."
+    },
+    {
+      "answer": "SOFTPLUS",
+      "clue": "`>>> F.___(torch.tensor(0.))\ntensor(0.6931)`",
+      "alt": [
+        "`sigma = F.___(raw) + 1e-6`"
+      ],
+      "fact": "Sa dérivée est exactement la sigmoïde."
+    },
+    {
+      "answer": "SFT",
+      "clue": "`___Trainer(model,\n  train_dataset=Dataset.from_list(\n    [{\"prompt\": \"2+2?\",\n      \"completion\": \"4\"}]))`",
+      "alt": [
+        "`$ trl ___ \\\n  --model_name_or_path my-model \\\n  --dataset_name trl-lib/Capybara`"
+      ],
+      "fact": "InstructGPT (2022) enchaînait un apprentissage sur des démonstrations puis du RLHF."
+    },
+    {
+      "answer": "HDI",
+      "clue": "`def ___(x, n):\n  x = np.sort(x)\n  i = (x[n:] - x[:-n]).argmin()\n  return x[i], x[i + n]`",
+      "alt": [
+        "`>>> x = rng.exponential(size=99_999)\n>>> az.___(x, prob=0.94).round(2)\narray([0.  , 2.82])`"
+      ],
+      "fact": "Contrairement à l'intervalle à queues égales, celui-ci contient toujours le mode d'une loi unimodale."
+    },
+    {
+      "answer": "PRUNING",
+      "clue": "`from optuna_integration import (\n    LightGBM___Callback)`",
+      "alt": [
+        "`cb = tfmot.sparsity.keras\\\n    .Update___Step()`"
+      ],
+      "fact": "L'hypothèse du « billet de loterie » (2018) : un petit sous-réseau peut rivaliser avec le réseau entier."
+    }
+  ],
+  "layout": [
+    "13 4 down SERVE",
+    "14 0 across SHAPE",
+    "7 0 across TEMPERATURE",
+    "9 0 across PEFT",
+    "15 4 across RETRAIN",
+    "7 3 down PCT",
+    "11 5 across CONTRACT",
+    "0 4 down UNFREEZE",
+    "3 9 across CORE",
+    "17 3 across DEPLOY",
+    "2 9 down SCORER",
+    "2 2 across SOFTPLUS",
+    "9 0 down PRECISION",
+    "9 2 down FEEDBACK",
+    "5 7 across SERIES",
+    "1 12 down STEPS",
+    "13 9 across HEAD",
+    "4 2 across RFECV",
+    "15 6 down TTL",
+    "13 4 across SORT",
+    "9 12 down METADATA",
+    "2 6 down PPV",
+    "9 5 across MOMENTUM",
+    "9 5 down MACRO",
+    "9 7 down MONITOR",
+    "13 9 down HDI",
+    "9 10 down TRACE",
+    "5 7 down SFT",
+    "2 2 down STREAM",
+    "7 1 down EYE",
+    "0 8 down GRU",
+    "0 2 across PRUNING"
+  ]
+}

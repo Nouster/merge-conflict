@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 3,
+  "title": "Réseaux de neurones",
+  "branch": "feat/reseaux",
+  "seed": 23,
+  "mystery": {
+    "answer": "BACKPROP",
+    "clue": "L'algorithme qui remonte l'erreur de la sortie vers l'entrée pour calculer chaque gradient.",
+    "fact": "L'article de Rumelhart, Hinton et Williams l'a popularisé en 1986, mais l'idée avait déjà été formulée auparavant."
+  },
+  "words": [
+    {
+      "answer": "HAM",
+      "clue": "`y = df.label.map(\n  {\"___\": 0, \"spam\": 1})`",
+      "alt": [
+        "`Counter(y_train)\n{'___': 4825, 'spam': 747}`"
+      ],
+      "fact": "Bloquer un message légitime coûte souvent plus cher que laisser passer une publicité : le seuil se règle en conséquence."
+    },
+    {
+      "answer": "SYSTEM",
+      "clue": "`{\"role\": \"___\",\n \"content\": \"Tu es un expert SQL.\"}`",
+      "alt": [
+        "`msgs = [\n {\"role\": \"___\", \"content\": RULES},\n {\"role\": \"user\", \"content\": q}]`"
+      ],
+      "fact": "Une consigne placée là oriente le modèle mais ne constitue pas une barrière de sécurité : l'injection de prompt peut la contourner."
+    },
+    {
+      "answer": "CONV",
+      "clue": "`nn.___2d(3, 16, kernel_size=3)`",
+      "alt": [
+        "`y = F.___1d(x, weight, padding=1)`"
+      ],
+      "fact": "La plupart des bibliothèques calculent en réalité une corrélation croisée : le noyau n'est pas retourné."
+    },
+    {
+      "answer": "DESCRIBE",
+      "clue": "`>>> df.___()\n         age   salaire\ncount  100.0     98.0`",
+      "alt": [
+        "`$ kubectl ___ pod scorer-7d9f\nEvents:\n  Warning  BackOff`"
+      ],
+      "fact": "Côté pandas, un compte inférieur au nombre de lignes trahit des valeurs manquantes avant même de regarder les moyennes."
+    },
+    {
+      "answer": "TOKENIZER",
+      "clue": "`___.pad_token = ___.eos_token`",
+      "alt": [
+        "`ids = ___(\n  texts, truncation=True,\n  max_length=512)[\"input_ids\"]`"
+      ],
+      "fact": "Changer de découpage de texte sans changer de modèle donne des identifiants qui ne veulent plus rien dire pour lui."
+    },
+    {
+      "answer": "MASK",
+      "clue": "`scores = scores.___ed_fill(\n  tri == 0, float(\"-inf\"))`",
+      "alt": [
+        "`x = np.ma.array(x, ___=x < 0)`"
+      ],
+      "fact": "Dans un décodeur, sans ce cache sur le futur, le modèle triche à l'entraînement en lisant la réponse."
+    },
+    {
+      "answer": "CUMSUM",
+      "clue": "`>>> np.___([1, 2, 3, 4])\narray([ 1,  3,  6, 10])`",
+      "alt": [
+        "`>>> s = pd.Series([5, 5, 5])\n>>> s.___().tolist()\n[5, 10, 15]`"
+      ],
+      "fact": "Sur de très longues séries en float32, les erreurs d'arrondi s'accumulent : le total final peut dériver visiblement."
+    },
+    {
+      "answer": "REGEX",
+      "clue": "`df.col.str.replace(\n  r\"\\s+\", \" \", ___=True)`",
+      "alt": [
+        "`X.filter(___=\"^temp_\", axis=1)`"
+      ],
+      "fact": "Certaines expressions à retours en arrière explosent en temps de calcul : en 2019, l'une d'elles a mis Cloudflare hors service."
+    },
+    {
+      "answer": "EWM",
+      "clue": "`s.___(span=7).mean()`",
+      "alt": [
+        "`df[\"prix\"].___(\n  alpha=0.3, adjust=False).mean()`"
+      ],
+      "fact": "Le lissage exponentiel donne un poids décroissant au passé : les prévisionnistes l'utilisent depuis les années 1950."
+    },
+    {
+      "answer": "PAIRPLOT",
+      "clue": "`sns.___(\n  df, hue=\"species\",\n  diag_kind=\"kde\")`",
+      "alt": [
+        "`g = sns.___(\n  df, corner=True, kind=\"reg\")`"
+      ],
+      "fact": "Le nombre de cases croît comme le carré du nombre de colonnes : sélectionnez-les avant d'en tracer cinquante."
+    },
+    {
+      "answer": "OVERLAP",
+      "clue": "`RecursiveCharacterTextSplitter(\n  chunk_size=512, chunk____=64)`",
+      "alt": [
+        "`parts = chunk(\n  doc, size=500, ___=50)`"
+      ],
+      "fact": "Un peu de recouvrement évite de couper une idée en deux, mais il augmente aussi la taille et le coût de l'index."
+    },
+    {
+      "answer": "LOC",
+      "clue": "`df.___[df.age > 30, \"nom\"]`",
+      "alt": [
+        "`df.___[\"2024-01\":\"2024-03\"]`"
+      ],
+      "fact": "Avec des étiquettes, la borne de fin d'une tranche est incluse, contrairement aux tranches Python habituelles."
+    },
+    {
+      "answer": "OPTIMIZE",
+      "clue": "`study.___(\n  objective, n_trials=50)`",
+      "alt": [
+        "`from scipy.___ import minimize`"
+      ],
+      "fact": "Un réglage automatique exploite tout ce qu'on lui donne, y compris les fuites de données qui gonflent le score."
+    },
+    {
+      "answer": "ALERT",
+      "clue": "`groups:\n- name: modele\n  rules:\n  - ___: DriftEleve`",
+      "alt": [
+        "`run.___(\n  title=\"Dérive\",\n  text=f\"PSI={psi:.2f}\")`"
+      ],
+      "fact": "Trop de notifications sans action possible fatiguent l'astreinte, qui finit par ignorer la vraie panne."
+    },
+    {
+      "answer": "SILU",
+      "clue": "`y = x * torch.sigmoid(x)\ntorch.allclose(y, F.___(x))`",
+      "alt": [
+        "`>>> nn.___()(torch.tensor(1.0))\ntensor(0.7311)`"
+      ],
+      "fact": "La même fonction est aussi connue sous le nom de Swish, mis en avant par des chercheurs de Google en 2017."
+    },
+    {
+      "answer": "VAE",
+      "clue": "`class ___(nn.Module):\n  def forward(self, x):\n    mu, logvar = self.enc(x)`",
+      "alt": [
+        "`___ = AutoencoderKL.from_pretrained(\n  path)`"
+      ],
+      "fact": "L'astuce de reparamétrisation sort le hasard du chemin du gradient, ce qui rend l'échantillonnage entraînable."
+    },
+    {
+      "answer": "EMBED",
+      "clue": "`res = co.___(\n  model=M, texts=[\"panier vide\"],\n  input_type=\"search_query\")`",
+      "alt": [
+        "`$ curl localhost:11434/api/___ \\\n  -d '{\"model\": \"m\",\n       \"input\": \"salut\"}'`"
+      ],
+      "fact": "Changer de modèle de vectorisation oblige à réindexer tout le corpus : deux espaces différents ne se comparent pas."
+    },
+    {
+      "answer": "CAP",
+      "clue": "`[clip] ___=p99 -> 4200.0\n[clip] rows ___ped: 1.0%`",
+      "alt": [
+        "`p99 = train.x.quantile(0.99)\nx____ped = test.x.clip(upper=p99)`"
+      ],
+      "fact": "Le seuil se calcule sur les données d'entraînement seules, puis se réutilise tel quel en production."
+    },
+    {
+      "answer": "ZIPF",
+      "clue": "`rng = np.random.default_rng(0)\nx = rng.___(a=2.0, size=1000)`",
+      "alt": [
+        "`from scipy.stats import ___\n___.pmf([1, 2, 3], a=2.0)`"
+      ],
+      "fact": "Le linguiste George Zipf a popularisé l'observation : la fréquence d'un mot décroît à peu près comme l'inverse de son rang."
+    },
+    {
+      "answer": "RMSPROP",
+      "clue": "`opt = torch.optim.___(\n  model.parameters(),\n  lr=1e-3, alpha=0.99)`",
+      "alt": [
+        "`tf.keras.optimizers.___(\n  learning_rate=1e-3, rho=0.9)`"
+      ],
+      "fact": "Cette méthode a été popularisée par un cours en ligne de Geoffrey Hinton, et non par un article scientifique."
+    },
+    {
+      "answer": "HNSW",
+      "clue": "`CREATE INDEX ON docs USING ___\n  (embedding vector_cosine_ops);`",
+      "alt": [
+        "`index = faiss.Index___Flat(768, 32)`"
+      ],
+      "fact": "La recherche est approchée : elle peut manquer un vrai voisin, en échange d'une vitesse bien supérieure à un parcours complet."
+    },
+    {
+      "answer": "USECOLS",
+      "clue": "`pd.read_csv(\"big.csv\",\n  ___=[\"id\", \"prix\"])`",
+      "alt": [
+        "`pd.read_excel(f, ___=\"A:C\")`"
+      ],
+      "fact": "Ne charger que le nécessaire réduit la mémoire, et un changement de schéma en amont échoue plus tôt et plus clairement."
+    },
+    {
+      "answer": "TYPO",
+      "clue": "`\"___Tolerance\": {\n  \"enabled\": true\n}`",
+      "alt": [
+        "`{\"alert\": \"___squatting\",\n \"package\": \"reqeusts\"}`"
+      ],
+      "fact": "Le typosquattage exploite nos fautes de frappe : de faux paquets aux noms presque exacts ont été publiés sur PyPI."
+    },
+    {
+      "answer": "QUARTILE",
+      "clue": "`=___.INC(A2:A100; 1)`",
+      "alt": [
+        "`iqr = q3 - q1\nlog.info(\"inter___: %s\", iqr)`"
+      ],
+      "fact": "Il existe plusieurs conventions d'interpolation : deux logiciels peuvent donner des valeurs différentes sur les mêmes données."
+    },
+    {
+      "answer": "SELECTOR",
+      "clue": "`spec:\n  ___:\n    matchLabels:\n      app: scorer`",
+      "alt": [
+        "`$ kubectl get svc scorer \\\n  -o jsonpath='{.spec.___}'\n{\"app\":\"scorer\"}`"
+      ],
+      "fact": "Choisir les colonnes par type évite une liste écrite à la main, mais un identifiant numérique sera alors mis à l'échelle aussi."
+    },
+    {
+      "answer": "QUANTIZE",
+      "clue": "`$ ./llama-___ \\\n  in.gguf out.gguf Q4_K_M`",
+      "alt": [
+        "`$ optimum-cli onnxruntime ___ \\\n  --onnx_model m/ --avx2 -o q/`"
+      ],
+      "fact": "Passer de 16 à 4 bits divise environ par quatre la taille des poids, au prix d'une précision à mesurer sur vos cas."
+    },
+    {
+      "answer": "FRIEDMAN",
+      "clue": "`from scipy.stats import (\n  ___chisquare)`",
+      "alt": [
+        "`> ___.test(as.matrix(scores))`"
+      ],
+      "fact": "Milton Friedman, futur prix Nobel d'économie, a proposé ce test fondé sur les rangs en 1937."
+    },
+    {
+      "answer": "IMBALANCE",
+      "clue": "`$ python check_data.py\nratio 0/1 = 99:1\nERROR: class ___`",
+      "alt": [
+        "`>>> y.value_counts(normalize=True)\n0    0.993\n1    0.007\nWARN: ___`"
+      ],
+      "fact": "Une courbe ROC peut y paraître flatteuse, là où la courbe précision-rappel révèle un modèle médiocre."
+    },
+    {
+      "answer": "SELDON",
+      "clue": "`apiVersion: mlops.___.io/v1alpha1\nkind: Model`",
+      "alt": [
+        "`kind: ___Deployment\nmetadata:\n  name: scorer`"
+      ],
+      "fact": "Seldon est aussi le nom d'un mathématicien de fiction, Hari Seldon, qui prédit l'avenir des foules dans le cycle Fondation d'Asimov."
+    },
+    {
+      "answer": "LSE",
+      "clue": "`>>> ___ = scipy.special.logsumexp\n>>> ___([1000, 1000])\nnp.float64(1000.6931471805599)`",
+      "alt": [
+        "`def ___(x):\n  m = x.max()\n  e = np.exp(x - m)\n  return m + np.log(e.sum())`"
+      ],
+      "fact": "Retrancher le maximum avant l'exponentielle évite le débordement : en flottant, exp(1000) donne l'infini."
+    },
+    {
+      "answer": "UNDERSAMPLE",
+      "clue": "`[resample] mode=___\nclass 0: 98000 -> 2000\nclass 1:  2000 -> 2000`",
+      "alt": [
+        "`maj = resample(maj, replace=False,\n  n_samples=len(mino))\nmode = \"___\"`"
+      ],
+      "fact": "Jeter des exemples accélère aussi l'entraînement, mais rien ne garantit qu'on a gardé les plus instructifs."
+    },
+    {
+      "answer": "BONFERRONI",
+      "clue": "`alpha_adj = 0.05 / n_tests\nmultipletests(p, method=\"___\")`",
+      "alt": [
+        "`def ___(p):\n  return np.minimum(p * len(p), 1)`"
+      ],
+      "fact": "La correction porte le nom d'un mathématicien italien, dont les inégalités ont été reprises en statistique par Olive Dunn."
+    }
+  ],
+  "layout": [
+    "4 1 across SELECTOR",
+    "0 2 down SYSTEM",
+    "0 8 down UNDERSAMPLE",
+    "13 0 across LOC",
+    "3 8 across EMBED",
+    "13 0 down LSE",
+    "15 0 across EWM",
+    "0 0 down HAM",
+    "7 12 down OPTIMIZE",
+    "9 6 down ZIPF",
+    "13 2 down CUMSUM",
+    "12 8 down RMSPROP",
+    "11 10 down CONV",
+    "14 10 across VAE",
+    "10 1 across TOKENIZER",
+    "1 5 across QUANTIZE",
+    "1 10 down IMBALANCE",
+    "8 10 across CAP",
+    "16 8 across REGEX",
+    "18 4 across PAIRPLOT",
+    "16 2 across SILU",
+    "12 3 across BONFERRONI",
+    "12 4 down OVERLAP",
+    "10 1 down TYPO",
+    "0 12 down SELDON",
+    "0 6 down QUARTILE",
+    "3 4 down DESCRIBE",
+    "0 0 across HNSW",
+    "7 3 across FRIEDMAN",
+    "2 0 across MASK",
+    "14 11 down ALERT",
+    "14 2 across USECOLS"
+  ]
+}
