@@ -71,7 +71,7 @@ function compter() {
     line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
     line("+210", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10 points pour un seul, jusqu'à 210 pour six."),
     line("◆", "gh-o", "Un debug te permet de révéler une lettre. Avec deux debugs, tu révèles un mot entier, mais il ne rapporte aucun point. Une aide ne casse pas le combo. Chaque debug gardé à la fin vaut 100 points."),
-    line("+4000", "gh-o", "Merge final. Trouve le mot caché dans les cases dorées : il rapporte de 2500 à 4000 points. Moins tu as validé de cases, plus tu gagnes."),
+    line("+3000", "gh-o", "Merge final. Devine le mot caché dans les cases dorées : jusqu'à 3 000 points, au prorata des lettres qui te manquent. Terminer la grille rapporte 1 000 points de plus."),
   ];
 }
 

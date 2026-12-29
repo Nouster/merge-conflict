@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openMerge, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { openMerge, pressMerge, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -152,10 +152,8 @@ test("#58 grille validée : la saisie du merge final s'ouvre avec le clavier du 
     for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
     await page.locator(".key.enter").tap();
   }
-  await expect(page.locator(".mystery .fx-pill")).toHaveText("Open");
-  await expect(page.locator(".typing .merge-bar")).toBeInViewport();
-  await expect(page.locator(".typing .keyboard")).toBeVisible();
-  await expect(page.locator(".mystery input")).toHaveCount(0); // pas de clavier du téléphone
+  await expect(page.locator(".pr-card .fx-pill")).toHaveText("Open");
+  await expect(page.locator(".pr-card")).toBeInViewport();
   await guessMystery(page, g.mystery.answer);
   await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20_000 });
 });
@@ -281,14 +279,15 @@ test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({
   }
 });
 
-test("#141 téléphone : merge final trouvé tôt, le terminal et la PR mergée restent au-dessus du clavier", async ({ page }) => {
+test("#723 téléphone : merge final trouvé tôt, la carte attend au-dessus, puis le clavier revient", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await guessMystery(page, g.mystery.answer, { wait: false });
-  const pr = page.locator(".mystery.as-overlay .pr-head");
-  await expect(pr.locator(".fx-pill")).toHaveText("Merged");
-  await expect(pr).toBeInViewport();
-  await expect(page.locator(".mystery.as-overlay")).toHaveCount(0); // la carte se referme seule
+  await openMerge(page);
+  await page.keyboard.type(g.mystery.answer);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".pr-card .pr-go")).toBeInViewport();
+  await pressMerge(page);
+  await expect(page.locator(".pr-card")).toHaveCount(0);
   await expect(page.locator(".typing")).toBeVisible(); // la grille n'est pas finie : le clavier reste
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
@@ -302,7 +301,7 @@ test("#143 téléphone : le push refusé se lit dans la saisie du merge final, s
   await page.keyboard.press("Enter");
   await expect(page.locator(".merge-err")).toContainText("! [rejected]");
   await expect(page.locator(".merge-err")).toBeInViewport();
-  await page.waitForTimeout(1200); // le terminal de la carte finit de s'écrire
+  await page.waitForTimeout(1200);
   expect(await page.evaluate(() => document.querySelector(".game")!.scrollTop)).toBe(y);
 });
 
@@ -311,13 +310,12 @@ test("#142 téléphone : le bandeau Deployed to production est visible avant l'�
   test.setTimeout(Math.max(60_000, g.words.length * 4_000)); // #615 32 mots tapés un à un sur téléphone
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
-  await expect(page.locator(".deploy-wait")).toBeVisible();
   for (const w of ordered(g)) {
     await selectWord(page, g, w);
     for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
     await page.locator(".key.enter").tap();
   }
-  await expect(page.locator(".mystery .deploy")).toBeInViewport();
+  await expect(page.locator(".deploy-dock .deploy")).toBeInViewport();
   await expect(page.locator("dialog.end")).toBeVisible();
 });
 

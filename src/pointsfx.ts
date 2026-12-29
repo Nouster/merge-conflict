@@ -1,5 +1,6 @@
 // #449 Les points volent vers la pastille score : icônes Git pour un mot, branches dorées au merge final.
 // Calque fixe sur la page : la pastille est dans la barre du haut, collante, même quand la grille défile.
+import { fmtNumber } from "./runcore";
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { active } from "./setupkit";
@@ -170,7 +171,7 @@ export function mergeFinale(cells: HTMLElement[], pill: HTMLElement, bonus: numb
   window.setTimeout(() => {
     if (pill.isConnected) {
       const to = center(pill), small = window.innerWidth < 700;
-      const tag = at(h("span", { class: "pfx-tag gold" }, `merged +${bonus}`), { x: to.x, y: to.y + (small ? 46 : 44) });
+      const tag = at(h("span", { class: "pfx-tag gold" }, bonus ? `merged +${fmtNumber(bonus)}` : "merged"), { x: to.x, y: to.y + (small ? 46 : 44) });
       layer.append(tag);
       tag.style.left = `${Math.max(tag.offsetWidth / 2 + 8, to.x)}px`;
       ring(layer, to, true);

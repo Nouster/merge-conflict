@@ -70,8 +70,8 @@ export const INIT_TIPS: Tip[] = [
   { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1.5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
   { id: "conflit", help: "erreur", text: ["Niveau 1 : les lettres fausses passent en ", ["rouge", "r"], ". Corrige et recommite. Une erreur remet le combo à zéro."] },
   { id: "jetons", help: "jetons", text: ["Touche ", ["Debug ◆", "k"], " puis ", ["Lettre", "k"], " : 1 debug ◆ par lettre. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus)."] },
+  { id: "merge", help: "merge", text: ["Devine le mot caché dans les cases dorées avec « merge final » : ", ["jusqu'à 3 000 points", "g"], ". Plus il te manque de lettres, plus tu gagnes."] },
   { id: "cascade", help: "croisement", text: ["Un mot qui relie des ", ["mots déjà trouvés", "g"], " fait exploser chaque case partagée. Plus il en relie, plus ça rapporte."] },
-  { id: "merge", help: "merge", text: ["Trouve le mot caché dans les cases dorées : il rapporte de ", ["2500 à 4000 points", "g"], ". Moins tu as validé de cases, plus tu gagnes."] },
   { id: "checks", help: "checks", text: ["Ta CI vérifie 3 checks : ", ["grille-finie", "v"], ", ", ["max-2-erreurs", "v"], ", ", ["merge-anticipe", "v"], "."] },
   { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help", "k"], "."] },
 ];
@@ -100,7 +100,7 @@ export const EXTRA_TIPS = {
 
 /** « Revoir » dans git help : toutes les bulles rejouables, dans l'ordre où elles arrivent. */
 export const SEEN_TIPS: [label: string, tip: Tip][] = [
-  ...["commit", "croiser", "combo", "erreur", "debugs ◆", "cascade", "merge final", "checks", "grades"].map((l, i): [string, Tip] => [l, INIT_TIPS[i]]),
+  ...["commit", "croiser", "combo", "erreur", "debugs ◆", "merge final", "cascade", "checks", "grades"].map((l, i): [string, Tip] => [l, INIT_TIPS[i]]),
   ["menu", MENU_TIP],
   ["debug gagné", GAME_TIPS.token],
   ["niveau 2", GAME_TIPS.niveau2],

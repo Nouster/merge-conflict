@@ -19,6 +19,9 @@ export const V5 = {
   jeton: 100, serie: 100, serieMots: 4,
 };
 
+/** #732 Merge final deviné au prorata des lettres manquantes, 1 000 pour la grille terminée. */
+export const V6 = { ...V5, mergeDevine: 3000, livraison: 1000 };
+
 /** Base d'un mot : un nombre, ou un par niveau. */
 export const baseDe = (S, G) => (Array.isArray(S.base) ? S.base[G.niv] : S.base);
 
@@ -67,9 +70,10 @@ export function partie(G, S, banque = 0) {
   // #585 une lettre offerte verrouille sa case (ni joker ni frappe), sans compter contre le bonus du merge final
   p.verrou = (c) => p.offert.has(c) || acquise(c);
   p.vide = () => { const t = [...new Set(G.cases.flat())]; return t.filter((c) => !acquise(c)).length / G.total; };
-  p.merge = () => { p.bonusMerge = S.mergeBase + Math.round(S.mergeTot * p.vide()); add("merge", p.bonusMerge); };
+  p.manque = () => G.g.mystery.cells.filter(([r, c]) => !acquise(`${r},${c}`)).length / G.g.mystery.cells.length;
+  p.merge = () => { p.bonusMerge = S.mergeDevine ? Math.round(S.mergeDevine * p.manque()) : S.mergeBase + Math.round(S.mergeTot * p.vide()); add("merge", p.bonusMerge); };
   p.mergeRate = () => add("malus", -S.mergeFaux);
-  p.fin = () => { add("jetons", p.jetons * S.jeton); p.score = Math.max(0, p.score); return p; };
+  p.fin = () => { add("merge", S.livraison ?? 0); add("jetons", p.jetons * S.jeton); p.score = Math.max(0, p.score); return p; };
   return p;
 }
 
