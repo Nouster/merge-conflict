@@ -15,6 +15,8 @@ test("une forme par famille de branche, des tracés stables", () => {
   assert.equal(shapeOf("git"), "curves");
   assert.equal(shapeOf("tests"), "tables");
   assert.equal(shapeOf("spring"), "chips");
+  assert.equal(shapeOf("data"), "contours");
+  assert.doesNotMatch(zonePath("contours", 3), /NaN/);
   assert.equal(zonePath("curves", 2), zonePath("curves", 2));
   assert.doesNotMatch(zonePath("tables", 7), /NaN/);
 });

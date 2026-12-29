@@ -34,6 +34,15 @@ test("Spring Boot : ouverte aux joueurs, couleur verte, grilles du niveau 1", ()
   for (const g of ["spring-1", "spring-1-2", "spring-1-3", "spring-1-4", "spring-1-5"]) assert.ok(existsSync(new URL(`../../src/grids/${g}.json`, import.meta.url)), g);
 });
 
+test("ML/Data : en préparation, dégradé violet vers menthe", () => {
+  const b = branches.find((t) => t.id === "data");
+  assert.ok(b);
+  assert.deepEqual([b.color, b.color2], ["#9d8cff", "#5ef2d6"]);
+  assert.equal(b.branch, "feature/data");
+  assert.equal(b.available, false);
+  assert.equal(b.preview, true);
+});
+
 // #720 Dégradé de deux couleurs : la seconde est optionnelle
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const linear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);

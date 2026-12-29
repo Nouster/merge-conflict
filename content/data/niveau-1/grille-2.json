@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 1,
+  "title": "Régression",
+  "branch": "feat/droite",
+  "seed": 2,
+  "mystery": {
+    "answer": "PREDICTION",
+    "clue": "Ce qu'un modèle rend face à une nouvelle entrée, avant de connaître la vraie réponse.",
+    "fact": "À l'hiver 2012-2013, Google Flu Trends a estimé plus du double des consultations pour grippe relevées aux États-Unis."
+  },
+  "words": [
+    {
+      "answer": "FIT",
+      "clue": "Méthode qui entraîne un estimateur sur les données",
+      "alt": [
+        "`model.___(X, y)` : l'instant où l'apprentissage a lieu"
+      ],
+      "fact": "Appelée une seconde fois, elle repart en général de zéro : l'ancien apprentissage est oublié."
+    },
+    {
+      "answer": "NODE",
+      "clue": "Point d'un arbre où l'on pose une question ou rend une réponse",
+      "alt": [
+        "`tree_.____count` : combien de points compte l'arbre"
+      ],
+      "fact": "Chaque question ne porte en général que sur une seule variable : d'où des frontières en escalier."
+    },
+    {
+      "answer": "LEAF",
+      "clue": "Bout d'un arbre de décision : plus de question, seulement la réponse",
+      "alt": [
+        "`min_samples____=5` : au moins cinq cas au bout de chaque chemin"
+      ],
+      "fact": "Un arbre qui isole chaque cas tout au bout récite ses données au lieu d'apprendre."
+    },
+    {
+      "answer": "DEPTH",
+      "clue": "Nombre d'étages entre la racine d'un arbre et son point le plus bas",
+      "alt": [
+        "`max____=3` : limite la hauteur d'un arbre de décision"
+      ],
+      "fact": "Sans limite, un arbre grandit souvent jusqu'à coller au bruit des données d'entraînement."
+    },
+    {
+      "answer": "OUTLIER",
+      "clue": "Valeur aberrante, très éloignée du reste des données",
+      "alt": [
+        "Point isolé capable de tirer toute une droite de régression vers lui"
+      ],
+      "fact": "Avant de le supprimer, enquêtez : faute de saisie et vraie découverte ne se traitent pas pareil."
+    },
+    {
+      "answer": "REWARD",
+      "clue": "Signal chiffré qu'un agent reçoit après son action, en apprentissage par renforcement",
+      "alt": [
+        "La carotte de l'agent : il cherche à en cumuler le plus possible"
+      ],
+      "fact": "Dans un jeu de course, un agent d'OpenAI tournait en rond pour ramasser des bonus sans jamais finir."
+    },
+    {
+      "answer": "PIPELINE",
+      "clue": "Enchaînement de préparation et d'entraînement manipulé comme un seul objet",
+      "alt": [
+        "`make____(scaler, model)` : les étapes à la queue leu leu"
+      ],
+      "fact": "Il évite un piège classique : préparer les données en regardant aussi celles du test."
+    },
+    {
+      "answer": "THRESHOLD",
+      "clue": "Valeur limite : au-dessus, un score devient une réponse positive",
+      "alt": [
+        "`positif = score > ___` : la barre de décision"
+      ],
+      "fact": "La valeur 0,5 n'a rien de sacré : pour dépister une maladie grave, on la baisse souvent."
+    },
+    {
+      "answer": "CONFUSION",
+      "clue": "`___ matrix` : tableau qui croise classes réelles et classes annoncées",
+      "alt": [
+        "`____matrix(y_true, y_pred)` : qui a été pris pour qui"
+      ],
+      "fact": "Elle montre ce que l'exactitude cache : quelles classes sont prises les unes pour les autres."
+    },
+    {
+      "answer": "LABELED",
+      "clue": "`___ data` : des données accompagnées de la bonne réponse",
+      "alt": [
+        "Se dit d'un jeu annoté à la main, nécessaire à l'apprentissage supervisé"
+      ],
+      "fact": "ImageNet, qui a lancé la vague du deep learning, a été annoté par une foule de travailleurs en ligne."
+    },
+    {
+      "answer": "EXAMPLE",
+      "clue": "Une ligne d'entraînement : des entrées, souvent avec la bonne réponse",
+      "alt": [
+        "Ce qu'on montre au modèle par milliers pour qu'il apprenne"
+      ],
+      "fact": "Des milliers de copies identiques n'apprennent rien de plus : la variété compte autant que le nombre."
+    },
+    {
+      "answer": "OFFLINE",
+      "clue": "Évaluation sur des données passées, sans toucher les vrais utilisateurs",
+      "alt": [
+        "`___ evaluation` : on juge avant la mise en production"
+      ],
+      "fact": "Un meilleur score en laboratoire ne garantit rien en production : un test A/B tranche."
+    },
+    {
+      "answer": "RIDGE",
+      "clue": "Régression pénalisée par le carré des poids, rétrécis sans être annulés",
+      "alt": [
+        "`linear_model.___(alpha=1.0)` : la pénalité L2"
+      ],
+      "fact": "En anglais, c'est une crête : la méthode de Hoerl et Kennard vient de l'« analyse de crête »."
+    },
+    {
+      "answer": "INTERCEPT",
+      "clue": "Valeur prédite quand toutes les variables valent zéro",
+      "alt": [
+        "`model.____` : l'ordonnée à l'origine dans scikit-learn"
+      ],
+      "fact": "L'oublier force la droite à passer par l'origine, et la pente se tord pour compenser."
+    },
+    {
+      "answer": "PCA",
+      "clue": "Sigle : réduire les dimensions en gardant les axes les plus dispersés",
+      "alt": [
+        "Sigle : axes orthogonaux, classés par variance expliquée"
+      ],
+      "fact": "Karl Pearson en a posé les bases en 1901, bien avant le premier ordinateur électronique."
+    },
+    {
+      "answer": "LAMBDA",
+      "clue": "Lettre grecque qui règle la force de la régularisation",
+      "alt": [
+        "En Python, le mot-clé d'une fonction anonyme"
+      ],
+      "fact": "Scikit-learn le nomme souvent `alpha`, car le mot grec est réservé en Python."
+    },
+    {
+      "answer": "OUTCOME",
+      "clue": "Résultat observé d'une expérience, la variable qu'on veut expliquer",
+      "alt": [
+        "En statistiques, ce qui arrive au final : guéri ou non, acheté ou non"
+      ],
+      "fact": "S'il se glisse dans les variables d'entrée, les scores deviennent magiques : c'est la fuite de données."
+    },
+    {
+      "answer": "MODELING",
+      "clue": "Étape où l'on bâtit la représentation mathématique des données",
+      "alt": [
+        "Dans CRISP-DM, la phase qui suit la préparation des données"
+      ],
+      "fact": "Le statisticien George Box l'a résumé : tous les modèles sont faux, mais certains sont utiles."
+    },
+    {
+      "answer": "FPR",
+      "clue": "Sigle anglais du taux de faux positifs",
+      "alt": [
+        "Sigle : FP / (FP + TN), l'abscisse de la courbe ROC"
+      ],
+      "fact": "La courbe ROC vient des radars : il fallait distinguer les avions des fausses alarmes."
+    },
+    {
+      "answer": "ODDS",
+      "clue": "Probabilité qu'un fait arrive divisée par celle qu'il n'arrive pas",
+      "alt": [
+        "`___ ratio` : compare les cotes de deux groupes"
+      ],
+      "fact": "Au pari, « 4 contre 1 » annonce souvent quatre chances de perdre pour une de gagner : l'inverse du sens statistique."
+    },
+    {
+      "answer": "CART",
+      "clue": "Sigle des arbres de Breiman, pour classer comme pour régresser",
+      "alt": [
+        "Algorithme à coupes binaires derrière les arbres de scikit-learn"
+      ],
+      "fact": "Le livre qui l'a présenté date de 1984, signé Breiman, Friedman, Olshen et Stone."
+    },
+    {
+      "answer": "BLOB",
+      "clue": "Amas rond de points générés autour d'un centre pour tester un clustering",
+      "alt": [
+        "Tache informe sur un graphe, jouet préféré des démos de clustering"
+      ],
+      "fact": "K-means brille sur ces formes rondes, puis échoue sur des croissants emboîtés."
+    },
+    {
+      "answer": "EPS",
+      "clue": "Dans DBSCAN, le rayon du voisinage de chaque point",
+      "alt": [
+        "`DBSCAN(___=0.5)` : distance maximale entre deux voisins"
+      ],
+      "fact": "Trop petit, presque tout devient du bruit ; trop grand, tout fusionne en un seul groupe."
+    },
+    {
+      "answer": "OVO",
+      "clue": "Sigle : en multiclasse, un duel pour chaque paire de classes",
+      "alt": [
+        "Sigle : avec k classes, on entraîne k(k-1)/2 modèles"
+      ],
+      "fact": "Avec 10 classes, il faut déjà 45 modèles, mais chacun ne voit que deux classes."
+    },
+    {
+      "answer": "LOGIT",
+      "clue": "Fonction qui étire une probabilité de moins l'infini à plus l'infini",
+      "alt": [
+        "L'inverse de la sigmoïde, au cœur de la régression logistique"
+      ],
+      "fact": "Joseph Berkson a proposé ce nom en 1944, en écho au « probit » déjà en usage."
+    },
+    {
+      "answer": "RBF",
+      "clue": "Sigle du noyau gaussien : la similarité fond quand la distance grandit",
+      "alt": [
+        "`SVC(kernel=\"___\")` : le noyau par défaut"
+      ],
+      "fact": "Il dépend des distances : sans mise à l'échelle, la variable aux grands nombres écrase les autres."
+    },
+    {
+      "answer": "POSTERIOR",
+      "clue": "En bayésien, la probabilité d'une hypothèse après avoir vu les données",
+      "alt": [
+        "`___ ∝ prior × likelihood` : la règle de Bayes"
+      ],
+      "fact": "Le théorème de Bayes a été publié en 1763, après la mort de son auteur."
+    },
+    {
+      "answer": "SSW",
+      "clue": "Sigle en SS… (« within ») : somme des carrés à l'intérieur des groupes",
+      "alt": [
+        "Sigle en SS… (« within ») : l'inertie que K-means cherche à réduire"
+      ],
+      "fact": "Au mieux de chaque découpage, elle ne fait que baisser quand on ajoute des groupes : la minimiser seule n'a pas de sens."
+    },
+    {
+      "answer": "CATBOOST",
+      "clue": "Librairie de gradient de Yandex, à l'aise avec les colonnes de texte comme la ville",
+      "alt": [
+        "Rival de LightGBM, avec un félin caché dans le nom"
+      ],
+      "fact": "Son « ordered boosting » vise une fuite discrète : une ligne qui profite de sa propre réponse."
+    },
+    {
+      "answer": "LDA",
+      "clue": "Sigle : projeter les données pour séparer au mieux des classes connues",
+      "alt": [
+        "Sigle : cousin supervisé de l'ACP, il écarte les classes entre elles"
+      ],
+      "fact": "Fisher l'a illustrée en 1936 avec des mesures d'iris, devenues un classique des tutoriels."
+    },
+    {
+      "answer": "BRIER",
+      "clue": "Score : erreur quadratique moyenne entre probabilités annoncées et résultats 0/1",
+      "alt": [
+        "`___ score loss` : bas quand les probabilités sont justes"
+      ],
+      "fact": "Glenn Brier l'a proposé en 1950 pour noter les prévisions météo."
+    },
+    {
+      "answer": "MATTHEWS",
+      "clue": "`___ correlation coefficient` : de -1 à 1, avec les quatre cases du tableau",
+      "alt": [
+        "Le M du sigle MCC, du nom d'un biochimiste"
+      ],
+      "fact": "Brian Matthews l'a utilisé en 1975 pour juger des prédictions sur la structure de protéines."
+    }
+  ],
+  "layout": [
+    "11 0 across NODE",
+    "6 2 down REWARD",
+    "8 10 across EPS",
+    "12 6 across LABELED",
+    "6 5 across PIPELINE",
+    "4 0 across OUTCOME",
+    "2 1 across CATBOOST",
+    "10 7 down PCA",
+    "3 0 down CONFUSION",
+    "9 9 down THRESHOLD",
+    "17 8 across LDA",
+    "0 8 down INTERCEPT",
+    "0 7 across RIDGE",
+    "1 6 down MODELING",
+    "3 10 across FIT",
+    "2 10 down OFFLINE",
+    "8 4 across LOGIT",
+    "10 5 across DEPTH",
+    "8 11 down POSTERIOR",
+    "14 1 across LAMBDA",
+    "12 6 down LEAF",
+    "8 5 down ODDS",
+    "11 1 down OUTLIER",
+    "17 0 across BRIER",
+    "1 12 down MATTHEWS",
+    "8 0 across SSW",
+    "6 0 across FPR",
+    "11 3 down EXAMPLE",
+    "15 9 across OVO",
+    "1 2 down CART",
+    "4 8 across RBF",
+    "2 4 down BLOB"
+  ]
+}

@@ -2,6 +2,11 @@
 -- Remplit la table grids (bornes du score et de la durée vérifiées par submit_run). Rejouable sans risque.
 -- Sur les projets Supabase, ce sont les migrations « _grids » qui appliquent ces lignes.
 insert into public.grids (id, branch, version, max_score, min_duration_ms) values
+  ('data-1-2', 'data', 3, 16105, 24950),
+  ('data-1-3', 'data', 3, 15940, 25850),
+  ('data-1-4', 'data', 3, 15940, 25250),
+  ('data-1-5', 'data', 3, 16360, 25250),
+  ('data-1', 'data', 3, 16090, 25100),
   ('devops-1-2', 'devops', 3, 15040, 24950),
   ('devops-1-3', 'devops', 3, 15355, 25400),
   ('devops-1-4', 'devops', 3, 15055, 24650),

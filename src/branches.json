@@ -78,5 +78,15 @@
     "branch": "feature/spring",
     "available": true,
     "color": "#86c81e"
+  },
+  {
+    "id": "data",
+    "name": "ML/Data",
+    "short": "ML/Data",
+    "branch": "feature/data",
+    "available": false,
+    "preview": true,
+    "color": "#9d8cff",
+    "color2": "#5ef2d6"
   }
 ]
