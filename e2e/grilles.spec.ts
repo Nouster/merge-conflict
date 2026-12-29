@@ -34,7 +34,7 @@ test("#31 une branche pas encore ouverte n'est ni jouable ni listée", async ({ 
   await page.goto(`./#/${closed!.id}/1`);
   await expect(page.locator(".gitgraph")).toBeVisible(); // retour à l'accueil
   await expect(page.locator(".grid")).toHaveCount(0);
-  await expect(page.locator(".gg-branch.locked", { hasText: closed!.name })).toContainText("bientôt");
+  await expect(page.locator(".gg-bhead.locked", { hasText: closed!.name })).toContainText("bientôt");
   await page.goto("./#/notions");
   await expect(page.locator(`.np-branch[data-theme="${closed!.id}"]`)).toHaveCount(0);
 });
