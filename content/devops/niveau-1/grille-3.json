@@ -4,274 +4,46 @@
   "title": "Construire le livrable",
   "branch": "build/java",
   "seed": 1,
-  "mystery": {
-    "answer": "DELIVERABLE",
-    "clue": "Le fichier produit par le build, prêt à être livré : jar, image ou archive.",
-    "fact": "Le construire une seule fois et le promouvoir évite les surprises entre environnements."
-  },
+  "mystery": {"answer": "DELIVERABLE", "clue": "Le fichier produit par le build, prêt à être livré : jar, image ou archive.", "fact": "Le construire une seule fois et le promouvoir évite les surprises entre environnements."},
   "words": [
-    {
-      "answer": "DEBUG",
-      "clue": "Traquer puis corriger la cause d'un défaut dans un programme.",
-      "alt": [
-        "Niveau de log le plus bavard des deux : `___` ou `info`."
-      ],
-      "fact": "Le secret `ACTIONS_STEP_DEBUG` à `true` affiche plus de détails dans un run."
-    },
-    {
-      "answer": "ARTIFACT",
-      "clue": "Fichier produit par un build et conservé par la CI.",
-      "alt": [
-        "`actions/upload-___` le garde après le job."
-      ],
-      "fact": "GitHub les conserve 90 jours par défaut."
-    },
-    {
-      "answer": "NODE",
-      "clue": "Environnement qui exécute JavaScript hors du navigateur.",
-      "alt": [
-        "`___ server.js` lance un serveur."
-      ],
-      "fact": "Créé en 2009, il repose sur le moteur V8 de Chrome."
-    },
-    {
-      "answer": "AGILE",
-      "clue": "Démarche qui livre par petites étapes et s'adapte aux retours.",
-      "alt": [
-        "Un manifeste de 2001 porte ce nom."
-      ],
-      "fact": "Ses auteurs étaient 17, réunis dans une station de ski de l'Utah."
-    },
-    {
-      "answer": "TAG",
-      "clue": "Étiquette fixe posée sur un commit ou une image.",
-      "alt": [
-        "`git ___ v1.2.0` marque la version."
-      ],
-      "fact": "Sur une image Docker, `latest` n'est qu'une étiquette ordinaire."
-    },
-    {
-      "answer": "PHASE",
-      "clue": "Étape du cycle de vie Maven, comme `compile` ou `test`.",
-      "alt": [
-        "`mvn package` : `package` en est une."
-      ],
-      "fact": "En demander une exécute aussi toutes celles qui la précèdent."
-    },
-    {
-      "answer": "ANCHOR",
-      "clue": "Repère YAML `&nom` que l'on réutilise avec `*nom`.",
-      "alt": [
-        "`x-defaults: &def` : ce `&def` en crée un."
-      ],
-      "fact": "GitLab CI s'en sert pour éviter de répéter des blocs."
-    },
-    {
-      "answer": "MANUAL",
-      "clue": "Qui attend un clic humain avant de s'exécuter.",
-      "alt": [
-        "`when: ___` dans GitLab CI."
-      ],
-      "fact": "Le déploiement en production est souvent laissé ainsi."
-    },
-    {
-      "answer": "MARKETPLACE",
-      "clue": "Catalogue GitHub où trouver des actions prêtes à l'emploi.",
-      "alt": [
-        "Des milliers d'actions y sont publiées."
-      ],
-      "fact": "Une action tierce a accès à votre code : lisez-la ou figez son SHA."
-    },
-    {
-      "answer": "PROCESS",
-      "clue": "Programme en cours d'exécution, identifié par un PID.",
-      "alt": [
-        "`ps` les liste : des programmes en cours d'exécution, au singulier anglais."
-      ],
-      "fact": "Un conteneur ne vit que tant que son processus principal tourne."
-    },
-    {
-      "answer": "ARCHIVE",
-      "clue": "Fichier unique qui regroupe plusieurs fichiers, comme un zip.",
-      "alt": [
-        "Un JAR en est une, au format zip."
-      ],
-      "fact": "`unzip -l app.jar` montre son contenu."
-    },
-    {
-      "answer": "HOSTED",
-      "clue": "Self-___ runner : votre propre machine qui exécute les jobs.",
-      "alt": [
-        "GitHub-___ runner : une machine neuve fournie par GitHub."
-      ],
-      "fact": "Une machine à soi sur un dépôt public peut exécuter le code d'un inconnu."
-    },
-    {
-      "answer": "BADGE",
-      "clue": "Petite image qui affiche l'état du build dans le README.",
-      "alt": [
-        "L'image du README qui passe au vert ou au rouge."
-      ],
-      "fact": "Il passe au rouge dès que la branche principale casse."
-    },
-    {
-      "answer": "MAJOR",
-      "clue": "Premier chiffre d'une version : changement incompatible.",
-      "alt": [
-        "Dans SemVer, `3.0.0` après `2.9.4` : quel numéro a changé ?"
-      ],
-      "fact": "Avant 1.0.0, tout peut changer à tout moment."
-    },
-    {
-      "answer": "MINIFY",
-      "clue": "Réduire du code JavaScript ou CSS en ôtant espaces et noms longs.",
-      "alt": [
-        "Ce que fait Terser sur vos fichiers avant la mise en ligne."
-      ],
-      "fact": "Les source maps permettent de déboguer quand même le code d'origine."
-    },
-    {
-      "answer": "TAR",
-      "clue": "Outil Unix qui regroupe des fichiers en une seule archive.",
-      "alt": [
-        "`___ -czf app.tgz dist/`"
-      ],
-      "fact": "Son nom vient de « tape archive », les bandes magnétiques."
-    },
-    {
-      "answer": "TRUST",
-      "clue": "La confiance entre équipes, socle de la culture DevOps.",
-      "alt": [
-        "___ but verify : faire confiance, mais vérifier."
-      ],
-      "fact": "Sans elle, les erreurs sont cachées au lieu d'être discutées."
-    },
-    {
-      "answer": "INSTALL",
-      "clue": "Phase Maven qui copie le paquet dans le dépôt local `~/.m2`.",
-      "alt": [
-        "`npm ___ lodash` ajoute une dépendance."
-      ],
-      "fact": "Les autres projets de la machine peuvent ensuite l'utiliser."
-    },
-    {
-      "answer": "SMOKE",
-      "clue": "___ test : vérification rapide que l'application démarre et répond.",
-      "alt": [
-        "Le premier test après un déploiement : la page d'accueil s'affiche-t-elle ?"
-      ],
-      "fact": "Le nom vient de l'électronique : on branche et on guette la fumée."
-    },
-    {
-      "answer": "LINUX",
-      "clue": "Noyau du système le plus courant sur les serveurs.",
-      "alt": [
-        "`ubuntu-latest` en est une distribution."
-      ],
-      "fact": "Linus Torvalds l'a annoncé en 1991."
-    },
-    {
-      "answer": "DEV",
-      "clue": "Environnement de travail où le code naît, avant les autres.",
-      "alt": [
-        "`npm run ___` lance souvent le serveur local."
-      ],
-      "fact": "C'est aussi le début du mot DevOps."
-    },
-    {
-      "answer": "PACKAGE",
-      "clue": "Phase Maven qui produit le JAR ou le WAR.",
-      "alt": [
-        "`npm` installe ce que décrit un fichier `___.json`."
-      ],
-      "fact": "Les tests unitaires ont déjà tourné quand elle s'exécute."
-    },
-    {
-      "answer": "SCHEDULE",
-      "clue": "Déclencheur d'un workflow à heures fixes.",
-      "alt": [
-        "`on.___` suivi d'un `cron`"
-      ],
-      "fact": "Les horaires sont en UTC par défaut et un run peut être retardé si le service est chargé."
-    },
-    {
-      "answer": "INDENT",
-      "clue": "Décalage en début de ligne qui structure un fichier YAML.",
-      "alt": [
-        "Deux espaces de plus : un niveau de plus. En anglais."
-      ],
-      "fact": "YAML interdit les tabulations pour ce décalage."
-    },
-    {
-      "answer": "PASS",
-      "clue": "Un test réussi a ce statut.",
-      "alt": [
-        "`3 ___ed, 0 failed` dans le rapport."
-      ],
-      "fact": "Un test qui réussit toujours ne prouve peut-être rien."
-    },
-    {
-      "answer": "START",
-      "clue": "Commande Docker qui relance un conteneur arrêté.",
-      "alt": [
-        "`npm ___` lance l'application."
-      ],
-      "fact": "`docker run` crée un nouveau conteneur, celui-ci en reprend un existant."
-    },
-    {
-      "answer": "POM",
-      "clue": "Fichier `___.xml` qui décrit un projet Maven.",
-      "alt": [
-        "`<dependencies>` se trouve dans ce fichier."
-      ],
-      "fact": "Les trois lettres signifient Project Object Model."
-    },
-    {
-      "answer": "DAEMON",
-      "clue": "Programme qui tourne en arrière-plan sans terminal.",
-      "alt": [
-        "`dockerd` en est un."
-      ],
-      "fact": "Le mot désigne en mythologie un esprit qui agit en coulisse."
-    },
-    {
-      "answer": "APACHE",
-      "clue": "Serveur web historique, `httpd`.",
-      "alt": [
-        "Son nom est aussi celui d'une fondation open source."
-      ],
-      "fact": "Il a longtemps été le serveur web le plus utilisé au monde."
-    },
-    {
-      "answer": "STAGE",
-      "clue": "Grande étape d'une pipeline qui regroupe des jobs.",
-      "alt": [
-        "`___s: [build, test, deploy]` dans GitLab CI."
-      ],
-      "fact": "Dans un Dockerfile, chaque `FROM` en ouvre un nouveau."
-    },
-    {
-      "answer": "COMMIT",
-      "clue": "Enregistrement d'un état du projet, avec auteur et date.",
-      "alt": [
-        "`git ___ -m \"ci: cache\"`"
-      ],
-      "fact": "Son empreinte change si on modifie un seul caractère."
-    },
-    {
-      "answer": "REVERT",
-      "clue": "Commande Git qui crée un commit inverse pour annuler un autre.",
-      "alt": [
-        "`git ___ a1b2c3`"
-      ],
-      "fact": "Contrairement à un reset, elle ne réécrit pas l'historique partagé."
-    }
+    {"answer": "DEBUG", "clue": "Traquer puis corriger la cause d'un défaut dans un programme.", "alt": ["Niveau de log le plus bavard des deux : `___` ou `info`."], "fact": "Le secret `ACTIONS_STEP_DEBUG` à `true` affiche plus de détails dans un run."},
+    {"answer": "ARTIFACT", "clue": "Fichier produit par un build et conservé par la CI.", "alt": ["`actions/upload-___` le garde après le job."], "fact": "GitHub les conserve 90 jours par défaut."},
+    {"answer": "NODE", "clue": "Environnement qui exécute JavaScript hors du navigateur.", "alt": ["`___ server.js` lance un serveur."], "fact": "Créé en 2009, il repose sur le moteur V8 de Chrome."},
+    {"answer": "TAG", "clue": "Étiquette fixe posée sur un commit ou une image.", "alt": ["`git ___ v1.2.0` marque la version."], "fact": "Sur une image Docker, `latest` n'est qu'une étiquette ordinaire."},
+    {"answer": "PHASE", "clue": "Étape du cycle de vie Maven, comme `compile` ou `test`.", "alt": ["`mvn package` : `package` en est une."], "fact": "En demander une exécute aussi toutes celles qui la précèdent."},
+    {"answer": "ANCHOR", "clue": "Repère YAML `&nom` que l'on réutilise avec `*nom`.", "alt": ["`x-defaults: &def` : ce `&def` en crée un."], "fact": "GitLab CI s'en sert pour éviter de répéter des blocs."},
+    {"answer": "MANUAL", "clue": "Qui attend un clic humain avant de s'exécuter.", "alt": ["`when: ___` dans GitLab CI."], "fact": "Le déploiement en production est souvent laissé ainsi."},
+    {"answer": "MARKETPLACE", "clue": "Catalogue GitHub où trouver des actions prêtes à l'emploi.", "alt": ["Des milliers d'actions y sont publiées."], "fact": "Une action tierce a accès à votre code : lisez-la ou figez son SHA."},
+    {"answer": "PROCESS", "clue": "Programme en cours d'exécution, identifié par un PID.", "alt": ["`ps` les liste : des programmes en cours d'exécution, au singulier anglais."], "fact": "Un conteneur ne vit que tant que son processus principal tourne."},
+    {"answer": "ARCHIVE", "clue": "Fichier unique qui regroupe plusieurs fichiers, comme un zip.", "alt": ["Un JAR en est une, au format zip."], "fact": "`unzip -l app.jar` montre son contenu."},
+    {"answer": "HOSTED", "clue": "Self-___ runner : votre propre machine qui exécute les jobs.", "alt": ["GitHub-___ runner : une machine neuve fournie par GitHub."], "fact": "Une machine à soi sur un dépôt public peut exécuter le code d'un inconnu."},
+    {"answer": "BADGE", "clue": "Petite image qui affiche l'état du build dans le README.", "alt": ["L'image du README qui passe au vert ou au rouge."], "fact": "Il passe au rouge dès que la branche principale casse."},
+    {"answer": "MAJOR", "clue": "Premier chiffre d'une version : changement incompatible.", "alt": ["Dans SemVer, `3.0.0` après `2.9.4` : quel numéro a changé ?"], "fact": "Avant 1.0.0, tout peut changer à tout moment."},
+    {"answer": "MINIFY", "clue": "Réduire du code JavaScript ou CSS en ôtant espaces et noms longs.", "alt": ["Ce que fait Terser sur vos fichiers avant la mise en ligne."], "fact": "Les source maps permettent de déboguer quand même le code d'origine."},
+    {"answer": "TAR", "clue": "Outil Unix qui regroupe des fichiers en une seule archive.", "alt": ["`___ -czf app.tgz dist/`"], "fact": "Son nom vient de « tape archive », les bandes magnétiques."},
+    {"answer": "TRUST", "clue": "La confiance entre équipes, socle de la culture DevOps.", "alt": ["___ but verify : faire confiance, mais vérifier."], "fact": "Sans elle, les erreurs sont cachées au lieu d'être discutées."},
+    {"answer": "INSTALL", "clue": "Phase Maven qui copie le paquet dans le dépôt local `~/.m2`.", "alt": ["`npm ___ lodash` ajoute une dépendance."], "fact": "Les autres projets de la machine peuvent ensuite l'utiliser."},
+    {"answer": "SMOKE", "clue": "___ test : vérification rapide que l'application démarre et répond.", "alt": ["Le premier test après un déploiement : la page d'accueil s'affiche-t-elle ?"], "fact": "Le nom vient de l'électronique : on branche et on guette la fumée."},
+    {"answer": "DEV", "clue": "Environnement de travail où le code naît, avant les autres.", "alt": ["`npm run ___` lance souvent le serveur local."], "fact": "C'est aussi le début du mot DevOps."},
+    {"answer": "PACKAGE", "clue": "Phase Maven qui produit le JAR ou le WAR.", "alt": ["`npm` installe ce que décrit un fichier `___.json`."], "fact": "Les tests unitaires ont déjà tourné quand elle s'exécute."},
+    {"answer": "SCHEDULE", "clue": "Déclencheur d'un workflow à heures fixes.", "alt": ["`on.___` suivi d'un `cron`"], "fact": "Les horaires sont en UTC par défaut et un run peut être retardé si le service est chargé."},
+    {"answer": "INDENT", "clue": "Décalage en début de ligne qui structure un fichier YAML.", "alt": ["Deux espaces de plus : un niveau de plus. En anglais."], "fact": "YAML interdit les tabulations pour ce décalage."},
+    {"answer": "PASS", "clue": "Un test réussi a ce statut.", "alt": ["`3 ___ed, 0 failed` dans le rapport."], "fact": "Un test qui réussit toujours ne prouve peut-être rien."},
+    {"answer": "START", "clue": "Commande Docker qui relance un conteneur arrêté.", "alt": ["`npm ___` lance l'application."], "fact": "`docker run` crée un nouveau conteneur, celui-ci en reprend un existant."},
+    {"answer": "POM", "clue": "Fichier `___.xml` qui décrit un projet Maven.", "alt": ["`<dependencies>` se trouve dans ce fichier."], "fact": "Les trois lettres signifient Project Object Model."},
+    {"answer": "DAEMON", "clue": "Programme qui tourne en arrière-plan sans terminal.", "alt": ["`dockerd` en est un."], "fact": "Le mot désigne en mythologie un esprit qui agit en coulisse."},
+    {"answer": "APACHE", "clue": "Serveur web historique, `httpd`.", "alt": ["Son nom est aussi celui d'une fondation open source."], "fact": "Il a longtemps été le serveur web le plus utilisé au monde."},
+    {"answer": "STAGE", "clue": "Grande étape d'une pipeline qui regroupe des jobs.", "alt": ["`___s: [build, test, deploy]` dans GitLab CI."], "fact": "Dans un Dockerfile, chaque `FROM` en ouvre un nouveau."},
+    {"answer": "COMMIT", "clue": "Enregistrement d'un état du projet, avec auteur et date.", "alt": ["`git ___ -m \"ci: cache\"`"], "fact": "Son empreinte change si on modifie un seul caractère."},
+    {"answer": "REVERT", "clue": "Commande Git qui crée un commit inverse pour annuler un autre.", "alt": ["`git ___ a1b2c3`"], "fact": "Contrairement à un reset, elle ne réécrit pas l'historique partagé."},
+    {"answer": "SRE", "clue": "Métier qui applique l'ingénierie logicielle à l'exploitation (sigle).", "alt": ["Chez Google, ce rôle gère les budgets d'erreur."], "fact": "Le terme est né chez Google au début des années 2000."},
+    {"answer": "ISSUE", "clue": "Fiche ouverte sur la forge pour signaler un défaut avant de le corriger.", "alt": ["`Closes #12` dans la PR la referme à la fusion."], "fact": "On peut proposer des formulaires pour la remplir correctement."},
+    {"answer": "PLAN", "clue": "Aperçu des changements que Terraform propose avant de les appliquer.", "alt": ["`terraform ___ -out=tfplan`"], "fact": "Le relire dans la pull request évite bien des suppressions surprises."}
   ],
   "layout": [
     "8 2 down DEBUG",
     "10 0 down ARTIFACT",
     "8 0 across NODE",
-    "15 0 across AGILE",
     "12 0 across TAG",
     "11 4 down PHASE",
     "13 7 down ANCHOR",
@@ -287,7 +59,6 @@
     "17 0 across TRUST",
     "7 8 down INSTALL",
     "0 5 down SMOKE",
-    "14 2 down LINUX",
     "16 9 down DEV",
     "11 4 across PACKAGE",
     "16 5 across SCHEDULE",
@@ -299,6 +70,9 @@
     "4 0 across APACHE",
     "9 8 across STAGE",
     "1 7 across COMMIT",
-    "18 7 across REVERT"
+    "18 7 across REVERT",
+    "15 2 across SRE",
+    "14 2 down ISSUE",
+    "14 9 across PLAN"
   ]
 }

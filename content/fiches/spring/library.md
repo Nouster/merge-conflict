@@ -2,7 +2,7 @@
 mot: LIBRARY
 titre: "Dépendance"
 niveau: 1
-voir_aussi: ["PROJECT", "PATH"]
+voir_aussi: ["PATH"]
 docs:
   - titre: "Spring Framework – Web on Servlet Stack"
     url: https://docs.spring.io/spring-framework/reference/web/webmvc.html

@@ -2,7 +2,7 @@
 mot: DEAD
 titre: Code mort
 niveau: 2
-voir_aussi: [UNUSED, LINT, COVERED]
+voir_aussi: [UNUSED, COVERED]
 docs:
   - titre: Java – Language Specification, instructions
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html

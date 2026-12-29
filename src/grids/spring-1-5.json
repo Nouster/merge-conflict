@@ -14,16 +14,16 @@
     "fact": "On parle de « décalage d'impédance » entre modèle objet et modèle relationnel : cet outil le cache.",
     "cells": [
       [
-        6,
+        13,
         8
       ],
       [
-        18,
-        12
+        4,
+        0
       ],
       [
-        8,
-        0
+        0,
+        5
       ]
     ]
   },
@@ -104,18 +104,6 @@
       "number": 13,
       "dir": "across",
       "row": 8,
-      "col": 0,
-      "answer": "MYSQL",
-      "clue": "Moteur de base relationnelle open source très répandu chez les hébergeurs web",
-      "alt": [
-        "Base SQL libre, à brancher avec un pilote JDBC dédié"
-      ],
-      "fact": "Le pilote JDBC de cette base s'appelle Connector/J."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 8,
       "col": 6,
       "answer": "BANNER",
       "clue": "Dessin en lettres qui s'affiche dans la console au démarrage de l'application.",
@@ -125,7 +113,7 @@
       "fact": "Le dessin par défaut affiche la version de Boot utilisée : pratique pour la repérer d'un coup d'œil."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 10,
       "col": 1,
@@ -137,7 +125,7 @@
       "fact": "Un écran de gestion (liste, formulaire, suppression) n'est le plus souvent que ces quatre actions."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 10,
       "col": 6,
@@ -149,7 +137,7 @@
       "fact": "Spring Boot démarre sur le port 8080 par défaut."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -161,7 +149,7 @@
       "fact": "En JPA, une entité gérée puis modifiée est enregistrée au flush, sans appel à `save`."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 8,
@@ -173,7 +161,7 @@
       "fact": "Une classe verrouillée ne peut pas avoir de sous-classe."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -185,7 +173,7 @@
       "fact": "Redis peut servir de magasin clé-valeur, en mémoire et très rapide."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 8,
@@ -195,6 +183,18 @@
         "Valeur comme READ_COMMITTED ou SERIALIZABLE qui fixe l'isolation transactionnelle"
       ],
       "fact": "READ_COMMITTED est un réglage fréquent, plus permissif que SERIALIZABLE."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "LOG",
+      "clue": "`___.info(\"started {}\", id);` avec SLF4J.",
+      "alt": [
+        "`@Slf4j` crée ce champ avec Lombok."
+      ],
+      "fact": "Spring Boot affiche des messages de démarrage dès que le programme se lance."
     },
     {
       "number": 26,
@@ -317,7 +317,7 @@
       "fact": "Spring Security s'appuie sur un objet de compte pour vérifier les droits."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 11,
@@ -329,7 +329,7 @@
       "fact": "Un SNAPSHOT Maven peut changer d'un téléchargement à l'autre, contrairement à une version figée."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 10,
       "col": 1,
@@ -341,7 +341,7 @@
       "fact": "Spring Data peut écrire une requête de comptage à partir du nom de la méthode."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 4,
@@ -353,7 +353,7 @@
       "fact": "Hibernate détecte souvent le moteur à partir de la connexion JDBC."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "down",
       "row": 10,
       "col": 9,
@@ -365,7 +365,7 @@
       "fact": "Spring Boot peut générer une documentation des endpoints avec springdoc."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 12,
       "col": 8,
@@ -377,7 +377,7 @@
       "fact": "Flyway lit par défaut les scripts situés sous classpath:db/migration."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 14,
       "col": 0,
@@ -389,7 +389,7 @@
       "fact": "Chaque moteur de base relationnelle a de légères variantes de syntaxe, appelées dialectes."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 10,
@@ -401,7 +401,7 @@
       "fact": "On peut donner un défaut : `${app.nom:Inconnu}` s'utilise si la clé est absente."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 14,
       "col": 12,
@@ -416,9 +416,9 @@
   "lock": {
     "word": 25,
     "keys": [
-      8,
-      10,
-      12
+      7,
+      9,
+      11
     ]
   }
 }

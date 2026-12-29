@@ -18,28 +18,28 @@
         8
       ],
       [
-        15,
-        3
-      ],
-      [
         16,
         12
+      ],
+      [
+        15,
+        3
       ],
       [
         8,
         1
       ],
       [
-        0,
-        11
+        2,
+        5
       ],
       [
         10,
         12
       ],
       [
-        2,
-        3
+        0,
+        9
       ],
       [
         18,
@@ -53,19 +53,31 @@
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 4,
-      "answer": "SOFTWARE",
-      "clue": "En anglais, un logiciel.",
+      "col": 0,
+      "answer": "TTL",
+      "clue": "Durée de vie d'une donnée avant sa suppression automatique (sigle).",
       "alt": [
-        "Un SGBD est un ___ de gestion de données."
+        "Redis et Cassandra savent faire expirer une ligne après ce délai (sigle)."
       ],
-      "fact": "PostgreSQL et MariaDB sont des logiciels libres."
+      "fact": "Redis l'affiche en secondes avec la commande du même nom."
     },
     {
-      "number": 7,
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "FLOAT",
+      "clue": "Type approché, à éviter pour stocker des montants d'argent.",
+      "alt": [
+        "En binaire, `0.1 + 0.2` n'y donne pas exactement `0.3`."
+      ],
+      "fact": "Pour de l'argent, mieux vaut un type décimal exact : les arrondis s'accumulent sinon."
+    },
+    {
+      "number": 6,
       "dir": "across",
       "row": 2,
       "col": 0,
@@ -233,7 +245,7 @@
       "fact": "Le versionner avec le code permet de rejouer l'évolution de la base."
     },
     {
-      "number": 1,
+      "number": 2,
       "dir": "down",
       "row": 0,
       "col": 1,
@@ -271,18 +283,6 @@
     {
       "number": 5,
       "dir": "down",
-      "row": 0,
-      "col": 11,
-      "answer": "EQUAL",
-      "clue": "En anglais, « égal » : ce que teste le signe `=`.",
-      "alt": [
-        "`NOT ___` s'écrit `<>` en SQL."
-      ],
-      "fact": "SQL teste l'égalité avec un seul signe =, pas deux."
-    },
-    {
-      "number": 6,
-      "dir": "down",
       "row": 1,
       "col": 3,
       "answer": "VARCHAR",
@@ -291,6 +291,18 @@
         "`nom ___(50)`"
       ],
       "fact": "Dépasser la limite provoque une erreur dans PostgreSQL, sans coupure silencieuse."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 11,
+      "answer": "LAG",
+      "clue": "Fonction fenêtre qui lit la valeur de la ligne précédente.",
+      "alt": [
+        "Elle permet de comparer un mois avec celui d'avant, sans jointure."
+      ],
+      "fact": "`LEAD` fait la même chose vers la ligne suivante."
     },
     {
       "number": 10,
@@ -438,10 +450,10 @@
     }
   ],
   "lock": {
-    "word": 7,
+    "word": 8,
     "keys": [
-      24,
-      20
+      25,
+      21
     ]
   }
 }

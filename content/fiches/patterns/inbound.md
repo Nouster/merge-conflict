@@ -2,7 +2,7 @@
 mot: "INBOUND"
 titre: "Port entrant"
 niveau: 3
-voir_aussi: ["PACKAGE", "PADDING", "LAYERING"]
+voir_aussi: ["PACKAGE", "LAYERING"]
 docs:
   - titre: "Refactoring.Guru – Catalogue des patrons"
     url: https://refactoring.guru/fr/design-patterns/catalog

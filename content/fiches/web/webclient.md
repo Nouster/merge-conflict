@@ -2,7 +2,7 @@
 mot: WEBCLIENT
 titre: "WebClient"
 niveau: 2
-voir_aussi: [RETRY, STREAM]
+voir_aussi: [RETRY]
 docs:
   - titre: "Spring Framework"
     url: https://spring.io/projects/spring-framework

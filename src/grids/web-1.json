@@ -86,6 +86,18 @@
     {
       "number": 8,
       "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "NAN",
+      "clue": "`Number(\"abc\")` renvoie cette valeur spéciale.",
+      "alt": [
+        "`parseInt(\"x\")` donne ___."
+      ],
+      "fact": "typeof NaN renvoie 'number' : une valeur issue d'un calcul raté reste classée comme nombre."
+    },
+    {
+      "number": 9,
+      "dir": "across",
       "row": 4,
       "col": 3,
       "answer": "DATE",
@@ -96,7 +108,7 @@
       "fact": "Les horodatages des en-têtes HTTP sont toujours en GMT, jamais en heure locale."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 6,
@@ -108,7 +120,7 @@
       "fact": "Internet est un réseau de réseaux : des milliers d'opérateurs interconnectés entre eux."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 3,
@@ -120,7 +132,7 @@
       "fact": "L'ASCII ne compte que 128 caractères ; UTF-8 peut encoder tous les caractères d'Unicode."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 7,
       "col": 10,
@@ -132,7 +144,7 @@
       "fact": "FTP envoie identifiants et fichiers en clair, sauf dans des variantes chiffrées comme FTPS."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "across",
       "row": 8,
       "col": 3,
@@ -144,7 +156,7 @@
       "fact": "Le mot vient du grec « protokollon », la première feuille collée au début d'un manuscrit."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -156,7 +168,7 @@
       "fact": "Un site statique peut être servi sans aucun calcul côté serveur : des fichiers, tout simplement."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 4,
@@ -168,7 +180,7 @@
       "fact": "Un seul serveur IP peut héberger plusieurs sites : c'est l'en-tête Host qui les distingue."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 8,
@@ -180,7 +192,7 @@
       "fact": "Le fragment placé après le # n'est jamais envoyé au serveur, contrairement à la query."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -192,7 +204,7 @@
       "fact": "SSL est l'ancêtre de TLS ; ses versions sont obsolètes et ne doivent plus être utilisées."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 4,
@@ -204,7 +216,7 @@
       "fact": "Une URL data: intègre directement un fichier dans la page, sans requête supplémentaire."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -216,7 +228,7 @@
       "fact": "Le mot vient du français « cacher » : une cachette où l'on range une copie des données."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 15,
       "col": 4,
@@ -231,13 +243,13 @@
       "number": 28,
       "dir": "across",
       "row": 17,
-      "col": 2,
-      "answer": "ETHERNET",
-      "clue": "Norme de réseau filaire la plus répandue pour les réseaux locaux",
+      "col": 0,
+      "answer": "IDEMPOTENT",
+      "clue": "Se dit d'une requête qu'on peut rejouer sans changer davantage le serveur.",
       "alt": [
-        "Câblage local relié à une prise RJ45, qui transporte des trames"
+        "`PUT` et `DELETE` le sont, `POST` non."
       ],
-      "fact": "Ethernet a été développé au Xerox PARC, dans les années 1970."
+      "fact": "Une clé d'idempotence permet de rejouer sans risque un paiement."
     },
     {
       "number": 1,
@@ -300,7 +312,7 @@
       "fact": "Un même serveur physique peut héberger de nombreux sites grâce à l'hébergement mutualisé."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 10,
@@ -312,7 +324,7 @@
       "fact": "navigator.onLine peut valoir true alors que la connexion vers le web ne fonctionne pas."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 3,
@@ -324,7 +336,7 @@
       "fact": "Un type MIME s'écrit en deux parties séparées par une barre oblique, comme image/png."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 7,
@@ -336,7 +348,7 @@
       "fact": "Recharger une page issue d'un POST peut proposer de renvoyer les données, ce qui est risqué."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 7,
       "col": 12,
@@ -348,7 +360,7 @@
       "fact": "Le mot « proxy » signifie « procuration » : celui qui agit à la place d'un autre."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 0,
@@ -360,7 +372,7 @@
       "fact": "Un site statique peut tenir sur un simple hébergement de fichiers, sans serveur d'application."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 10,
       "col": 4,
@@ -372,7 +384,7 @@
       "fact": "Les noms d'en-têtes HTTP ne sont pas sensibles à la casse : Host et host sont équivalents."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 6,
@@ -384,7 +396,7 @@
       "fact": "Le code 418 « I'm a teapot » vient d'un canular, et les serveurs l'utilisent rarement."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 11,
@@ -396,7 +408,7 @@
       "fact": "Un navigateur envoie plusieurs requêtes pour une seule page : HTML, CSS, images, scripts."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 2,
@@ -408,7 +420,7 @@
       "fact": "La géolocalisation n'est disponible que dans un contexte sécurisé, comme en HTTPS."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 13,
       "col": 9,
@@ -418,18 +430,6 @@
         "Nombre d'octets d'un corps de message, donné à l'avance"
       ],
       "fact": "Content-Length compte des octets, pas des caractères : le « é » en UTF-8 en occupe deux."
-    },
-    {
-      "number": 27,
-      "dir": "down",
-      "row": 15,
-      "col": 7,
-      "answer": "PING",
-      "clue": "Requête de test qui vérifie qu'une machine répond sur le réseau",
-      "alt": [
-        "Commande qui mesure le temps d'aller-retour vers une machine"
-      ],
-      "fact": "Le nom de la commande rappelle le sonar : un signal part, un écho revient."
     }
   ]
 }

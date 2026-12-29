@@ -2,7 +2,7 @@
 mot: BUILD
 titre: Build
 niveau: 2
-voir_aussi: [MAVEN, GRADLE, TEST]
+voir_aussi: [MAVEN, TEST]
 docs:
   - titre: Maven – Build lifecycle
     url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html

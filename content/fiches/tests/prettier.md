@@ -2,7 +2,7 @@
 mot: PRETTIER
 titre: "Prettier"
 niveau: 3
-voir_aussi: [LINT, FORMAT, STYLE]
+voir_aussi: [FORMAT, STYLE]
 docs:
   - titre: "Prettier – CLI"
     url: https://prettier.io/docs/cli

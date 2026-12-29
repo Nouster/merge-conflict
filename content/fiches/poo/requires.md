@@ -2,7 +2,7 @@
 mot: REQUIRES
 titre: "requires"
 niveau: 3
-voir_aussi: [MODULE, EXPORTS]
+voir_aussi: [MODULE]
 docs:
   - titre: "The Java Tutorials – Class Members"
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html

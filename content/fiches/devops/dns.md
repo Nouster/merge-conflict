@@ -2,7 +2,7 @@
 mot: DNS
 titre: "DNS"
 niveau: 1
-voir_aussi: [FTP, OUTAGE, REVERT]
+voir_aussi: [OUTAGE, REVERT]
 docs:
   - titre: "MDN – DNS"
     url: https://developer.mozilla.org/en-US/docs/Glossary/DNS

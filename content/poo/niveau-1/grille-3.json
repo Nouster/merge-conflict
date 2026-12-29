@@ -4,11 +4,7 @@
   "title": "Compiler et lancer",
   "branch": "build/lancer",
   "seed": 33,
-  "mystery": {
-    "answer": "PORTABILITY",
-    "clue": "Un même programme tourne sans modification sur Windows, Linux ou macOS.",
-    "fact": "Le slogan de Sun en 1995 : « Write once, run anywhere », écrire une fois, exécuter partout."
-  },
+  "mystery": {"answer": "PORTABILITY", "clue": "Un même programme tourne sans modification sur Windows, Linux ou macOS.", "fact": "Le slogan de Sun en 1995 : « Write once, run anywhere », écrire une fois, exécuter partout."},
   "words": [
     {"answer": "ACCESS", "clue": "Droit de lire ou d'utiliser un membre, réglé par un modificateur (mot anglais).", "alt": ["`private` restreint l'___ à la classe."], "fact": "Sans modificateur, un membre reste visible dans son paquet seulement."},
     {"answer": "STATE", "clue": "Ce que mémorise un objet entre deux appels, en un mot anglais.", "alt": ["Un interrupteur allumé ou éteint : voilà son ___."], "fact": "Deux appels identiques peuvent répondre différemment à cause de lui."},
@@ -41,7 +37,7 @@
     {"answer": "CONTINUE", "clue": "Mot-clé qui passe directement au tour de boucle suivant.", "alt": ["`if (x < 0) ___;` ignore les négatifs."], "fact": "`break`, lui, quitte la boucle."},
     {"answer": "CLASS", "clue": "Extension des fichiers compilés : `Main.___`.", "alt": ["`String.___` donne l'objet qui décrit le type String."], "fact": "Chaque objet connaît sa classe grâce à `getClass()`."},
     {"answer": "PRIVATE", "clue": "Visibilité la plus fermée : la classe elle-même seulement.", "alt": ["`___ double solde;`"], "fact": "C'est la base de l'encapsulation."},
-    {"answer": "JDK", "clue": "Kit à installer pour développer en Java : compilateur, outils, bibliothèques.", "alt": ["`javac` et `jar` viennent avec lui."], "fact": "OpenJDK en est la version libre de référence."}
+    {"answer": "JIT", "clue": "Compilateur qui traduit le bytecode le plus utilisé pendant l'exécution (sigle).", "alt": ["Grâce à lui, une méthode Java devient plus rapide à force d'être appelée."], "fact": "C'est pourquoi un programme Java « chauffe »."}
   ],
   "layout": [
     "13 5 across ACCESS",
@@ -75,6 +71,6 @@
     "6 8 down CONTINUE",
     "6 8 across CLASS",
     "2 10 down PRIVATE",
-    "9 0 across JDK"
+    "9 0 across JIT"
   ]
 }

@@ -13,52 +13,52 @@
     "fact": "Ses décisions sont celles qui coûtent le plus cher à changer.",
     "cells": [
       [
-        18,
-        5
+        13,
+        10
       ],
       [
         5,
         1
       ],
       [
-        9,
-        11
-      ],
-      [
-        15,
-        0
-      ],
-      [
-        12,
-        4
-      ],
-      [
-        2,
-        7
-      ],
-      [
-        15,
-        12
-      ],
-      [
-        5,
-        8
-      ],
-      [
-        1,
+        18,
         3
       ],
       [
-        1,
-        11
+        2,
+        12
       ],
       [
-        12,
-        8
+        13,
+        0
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        16,
+        5
       ],
       [
         9,
-        6
+        1
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        18,
+        7
       ]
     ]
   },
@@ -112,7 +112,7 @@
       "fact": "Utile pour interroger deux répliques et prendre la plus rapide."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 10,
@@ -124,7 +124,7 @@
       "fact": "Elle doit supporter d'être relancée."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -136,7 +136,7 @@
       "fact": "La conception par contrat en a fait un outil central."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 7,
       "col": 5,
@@ -148,7 +148,7 @@
       "fact": "Côté entrant, l'extérieur appelle le cœur."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -160,7 +160,7 @@
       "fact": "Une clé de map de ce genre produit des bugs sournois."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 8,
@@ -172,7 +172,7 @@
       "fact": "Raft l'appelle « term »."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -184,7 +184,7 @@
       "fact": "Kafka est au fond un journal réparti."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -196,7 +196,7 @@
       "fact": "Le retard de réplication surprend après une écriture."
     },
     {
-      "number": 24,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 8,
@@ -208,7 +208,7 @@
       "fact": "Il attend sans bloquer en JavaScript."
     },
     {
-      "number": 25,
+      "number": 23,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -220,7 +220,7 @@
       "fact": "Le principe des dépendances acycliques l'interdit entre modules."
     },
     {
-      "number": 26,
+      "number": 24,
       "dir": "across",
       "row": 15,
       "col": 8,
@@ -232,7 +232,7 @@
       "fact": "Elle n'est sûre que pour des requêtes idempotentes."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 3,
@@ -242,6 +242,18 @@
         "Réveille un thread en attente sur un moniteur."
       ],
       "fact": "La variante « All » est plus sûre quand plusieurs conditions coexistent."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 10,
+      "answer": "LSP",
+      "clue": "Sigle : un sous-type doit pouvoir remplacer son type de base sans surprise.",
+      "alt": [
+        "`class Carre extends Rectangle` le viole souvent (sigle)."
+      ],
+      "fact": "Barbara Liskov a présenté cette idée en 1987."
     },
     {
       "number": 28,
@@ -328,16 +340,16 @@
       "fact": "La variante à vue passive facilite les tests."
     },
     {
-      "number": 10,
+      "number": 12,
       "dir": "down",
-      "row": 4,
-      "col": 6,
-      "answer": "EDEN",
-      "clue": "`new Object()` naît le plus souvent dans cette zone du tas.",
+      "row": 5,
+      "col": 1,
+      "answer": "RESOURCE",
+      "clue": "Ce que RAII ou try-with-resources garantit de libérer.",
       "alt": [
-        "La partie de la jeune génération où l'on alloue."
+        "En REST, chaque URL désigne une ___."
       ],
-      "fact": "La plupart des objets y meurent très vite."
+      "fact": "En REST, le même mot désigne ce que désigne une URL."
     },
     {
       "number": 13,
@@ -355,18 +367,6 @@
       "number": 14,
       "dir": "down",
       "row": 7,
-      "col": 2,
-      "answer": "METASPACE",
-      "clue": "`OutOfMemoryError: ___` : trop de classes chargées.",
-      "alt": [
-        "Zone hors tas qui contient les métadonnées des classes depuis Java 8."
-      ],
-      "fact": "Elle remplace l'ancien PermGen."
-    },
-    {
-      "number": 15,
-      "dir": "down",
-      "row": 7,
       "col": 5,
       "answer": "IDLE",
       "clue": "`keepAliveTime` : durée d'un thread ___ avant sa suppression.",
@@ -376,7 +376,7 @@
       "fact": "Les threads principaux restent par défaut."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 7,
       "col": 10,
@@ -388,7 +388,7 @@
       "fact": "C'est l'esprit du Null Object."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 12,
@@ -400,7 +400,7 @@
       "fact": "Il protège un service contre les clients trop pressés."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 4,
@@ -412,7 +412,7 @@
       "fact": "C'est comme deux personnes qui s'évitent du même côté dans un couloir."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 11,
       "col": 6,
@@ -424,7 +424,7 @@
       "fact": "Un test d'architecture empêche l'érosion silencieuse."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 0,
@@ -436,16 +436,16 @@
       "fact": "C'est ce que défend le DDD."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "down",
-      "row": 12,
+      "row": 15,
       "col": 10,
-      "answer": "PADDING",
-      "clue": "`@Contended long counter;` ajoute ce remplissage contre le faux partage.",
+      "answer": "DCL",
+      "clue": "`if (i == null) synchronized (lock) { if (i == null) … }` (sigle).",
       "alt": [
-        "Des octets inutiles entre deux champs pour les mettre sur deux lignes de cache."
+        "`volatile` est indispensable à ce double contrôle (sigle)."
       ],
-      "fact": "Le faux partage ruine les performances sans aucune erreur visible."
+      "fact": "Sans `volatile`, un autre thread peut voir un objet à moitié construit."
     }
   ]
 }

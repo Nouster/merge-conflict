@@ -2,7 +2,7 @@
 mot: SMELL
 titre: "Code smell"
 niveau: 3
-voir_aussi: [REFACTOR, QUALITY, DESIGN, LINT]
+voir_aussi: [REFACTOR, QUALITY, DESIGN]
 docs:
   - titre: "Martin Fowler – Code Smell"
     url: https://martinfowler.com/bliki/CodeSmell.html

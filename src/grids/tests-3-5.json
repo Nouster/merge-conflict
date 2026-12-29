@@ -30,8 +30,8 @@
         1
       ],
       [
-        2,
-        8
+        1,
+        9
       ],
       [
         7,
@@ -42,8 +42,8 @@
         8
       ],
       [
-        8,
-        2
+        2,
+        11
       ]
     ]
   },
@@ -61,7 +61,7 @@
       "fact": "Une méthode très brève peut passer entre deux relevés et manquer au profil."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "across",
       "row": 2,
       "col": 3,
@@ -73,7 +73,7 @@
       "fact": "Ce matcher compare les éléments avec `===` ; pour un objet de même contenu, il faut `toContainEqual`."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
       "row": 4,
       "col": 1,
@@ -85,7 +85,7 @@
       "fact": "Une base en mémoire démarre vite, mais son dialecte SQL peut différer de celui de la production."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 10,
@@ -97,7 +97,7 @@
       "fact": "`jest.spyOn` appelle par défaut la méthode d'origine, contrairement à un `jest.fn()` vide."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -109,7 +109,7 @@
       "fact": "Il faut passer une fonction à `expect` : un appel direct lève l'erreur avant le matcher."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
       "row": 8,
       "col": 7,
@@ -121,7 +121,7 @@
       "fact": "Sans écouteur `dialog`, Playwright ferme tout seul les boîtes de dialogue natives."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -133,7 +133,7 @@
       "fact": "Il ne lance contre chaque mutant que les tests qui couvrent la ligne modifiée."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 7,
@@ -145,7 +145,7 @@
       "fact": "Avec Playwright, `launch` démarre un navigateur ; `connect` rejoint un serveur déjà en route."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -157,7 +157,7 @@
       "fact": "`beforeAll` ne s'exécute qu'une fois : un état préparé là peut fuir d'un test à l'autre."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 9,
@@ -169,7 +169,7 @@
       "fact": "`git diff main...HEAD` part de l'ancêtre commun : les commits ajoutés ensuite sur `main` sont ignorés."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -268,6 +268,18 @@
       "number": 4,
       "dir": "down",
       "row": 1,
+      "col": 9,
+      "answer": "TAG",
+      "clue": "`@___(\"slow\")` en JUnit 5.",
+      "alt": [
+        "`test('paiement @smoke')` : on lui colle ce genre d'étiquette."
+      ],
+      "fact": "Playwright permet aussi d'écrire `@smoke` dans un titre et de filtrer avec `--grep`."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
       "col": 11,
       "answer": "SNAPSHOT",
       "clue": "`expect(tree).toMatch___();` : Jest compare à la référence enregistrée.",
@@ -277,7 +289,7 @@
       "fact": "Ces références se committent et se relisent en revue comme du code."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
       "row": 4,
       "col": 2,
@@ -289,7 +301,7 @@
       "fact": "Certains sont équivalents : le code change mais pas le comportement, et aucun test ne peut les tuer."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "down",
       "row": 4,
       "col": 8,
@@ -301,7 +313,7 @@
       "fact": "Playwright supprime les fichiers reçus quand le contexte navigateur qui les a produits se ferme."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 0,
@@ -313,7 +325,7 @@
       "fact": "Hypothesis garde en base locale les cas en échec et les rejoue à l'exécution suivante."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -325,7 +337,7 @@
       "fact": "Sans `@Retention`, une annotation Java reste dans le `.class` mais n'est pas lisible par réflexion."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -337,7 +349,7 @@
       "fact": "Jest accepte aussi des cas écrits en colonnes dans un gabarit de chaîne passé à `test.each`."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 12,
@@ -349,7 +361,7 @@
       "fact": "Un test qui ne passe que dans un ordre précis dépend d'un état partagé : mélanger le révèle."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 11,
       "col": 3,
@@ -361,7 +373,7 @@
       "fact": "Ce format d'archive réseau est du JSON : il peut contenir cookies et jetons, à nettoyer avant commit."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 7,
@@ -373,7 +385,7 @@
       "fact": "pytest distingue `failed`, un échec dans le test, de `error`, un échec hors du test, par exemple en fixture."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 1,
@@ -383,18 +395,6 @@
         "`assert tri_rapide(x) == sorted(x)` : quel rôle de test joue `sorted` ?"
       ],
       "fact": "Faute de résultat attendu connu, un test métamorphique compare plusieurs exécutions entre elles."
-    },
-    {
-      "number": 24,
-      "dir": "down",
-      "row": 13,
-      "col": 4,
-      "answer": "CPU",
-      "clue": "`process.___Usage()` : temps processeur consommé par Node.",
-      "alt": [
-        "`Emulation.set___ThrottlingRate` : Chrome ralentit la page testée."
-      ],
-      "fact": "Le temps processeur n'avance presque pas pendant un `sleep` : il diffère du temps écoulé."
     },
     {
       "number": 26,

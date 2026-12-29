@@ -2,7 +2,7 @@
 mot: TASK
 titre: "Task (tâche Gradle)"
 niveau: 1
-voir_aussi: [GRADLE, RUN, MAVEN]
+voir_aussi: [RUN, MAVEN]
 docs:
   - titre: "Gradle – Tasks"
     url: https://docs.gradle.org/current/userguide/more_about_tasks.html

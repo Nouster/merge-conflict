@@ -2,7 +2,7 @@
 mot: MATRIX
 titre: "Matrice de jobs"
 niveau: 2
-voir_aussi: [PERMISSIONS, UPLOAD, BOOLEAN]
+voir_aussi: [PERMISSIONS, UPLOAD]
 docs:
   - titre: "GitHub Docs – Matrice de jobs"
     url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations

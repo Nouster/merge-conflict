@@ -4,268 +4,40 @@
   "title": "Injecter et inverser",
   "branch": "refactor/lien",
   "seed": 1,
-  "mystery": {
-    "answer": "INJECTION",
-    "clue": "Fourniture des dépendances d'un objet par l'extérieur.",
-    "fact": "`new Service(repo)` : le conteneur le fait à votre place."
-  },
+  "mystery": {"answer": "INJECTION", "clue": "Fourniture des dépendances d'un objet par l'extérieur.", "fact": "`new Service(repo)` : le conteneur le fait à votre place."},
   "words": [
-    {
-      "answer": "FAILFAST",
-      "clue": "`ConcurrentModificationException` : l'itérateur est « ___ ».",
-      "alt": [
-        "Qualifie un composant qui signale l'erreur au plus tôt."
-      ],
-      "fact": "Les collections `java.util` l'appliquent au mieux, sans garantie."
-    },
-    {
-      "answer": "OFFSET",
-      "clue": "`consumer.commitSync();` enregistre cette position dans la partition.",
-      "alt": [
-        "`?___=40&limit=20` : on saute 40 lignes."
-      ],
-      "fact": "La pagination par offset ralentit sur les grandes pages."
-    },
-    {
-      "answer": "HALF",
-      "clue": "Disjoncteur « ___-open » : quelques appels d'essai passent.",
-      "alt": [
-        "La moitié, en anglais : état intermédiaire avant de refermer."
-      ],
-      "fact": "Trop d'échecs le rouvrent ; des essais réussis le referment."
-    },
-    {
-      "answer": "RAFT",
-      "clue": "`AppendEntries` et `RequestVote` : les messages de ce consensus.",
-      "alt": [
-        "Algorithme de consensus conçu pour être compréhensible."
-      ],
-      "fact": "etcd l'utilise."
-    },
-    {
-      "answer": "ISOLATION",
-      "clue": "`SET TRANSACTION ___ LEVEL SERIALIZABLE;`",
-      "alt": [
-        "Propriété qui cache une transaction en cours aux autres."
-      ],
-      "fact": "C'est le « I » d'ACID."
-    },
-    {
-      "answer": "PHASER",
-      "clue": "`p.arriveAndAwaitAdvance();` : synchroniseur à étapes.",
-      "alt": [
-        "Barrière dont le nombre de participants peut changer."
-      ],
-      "fact": "Il généralise `CyclicBarrier`."
-    },
-    {
-      "answer": "CONSUMER",
-      "clue": "`new Kafka___<>(props)` : celui qui lit les messages.",
-      "alt": [
-        "`___<String> print = System.out::println;`"
-      ],
-      "fact": "L'interface Java du même nom ne renvoie rien."
-    },
-    {
-      "answer": "ROOT",
-      "clue": "`order.addLine(sku)` et jamais `order.lines().add(…)` : passer par la ___.",
-      "alt": [
-        "Entité qui garde les règles d'un agrégat."
-      ],
-      "fact": "Seule elle a un dépôt, qui charge tout l'agrégat."
-    },
-    {
-      "answer": "ADR",
-      "clue": "`docs/___/0007-use-kafka.md` : note qui explique une décision.",
-      "alt": [
-        "Sigle : fiche d'une décision d'architecture et de son contexte."
-      ],
-      "fact": "Une décision remplacée reste dans l'historique."
-    },
-    {
-      "answer": "RECURSION",
-      "clue": "`StackOverflowError` après des milliers d'appels à soi-même.",
-      "alt": [
-        "Parcourir un arbre : la fonction s'appelle sur chaque enfant."
-      ],
-      "fact": "Java n'optimise pas la récursion terminale."
-    },
-    {
-      "answer": "SOAP",
-      "clue": "Protocole XML avec enveloppe, en-tête et corps.",
-      "alt": [
-        "Protocole des services web décrits par WSDL."
-      ],
-      "fact": "Il reste fréquent dans la banque."
-    },
-    {
-      "answer": "SINK",
-      "clue": "`source -> filtre -> ___` : la fin d'un flux.",
-      "alt": [
-        "Destination finale d'un flux, en anglais : comme un évier."
-      ],
-      "fact": "La « source » émet, lui reçoit."
-    },
-    {
-      "answer": "JPA",
-      "clue": "`@Entity class User {}` : norme Java de persistance (sigle).",
-      "alt": [
-        "Hibernate en est une implémentation."
-      ],
-      "fact": "Elle a été renommée Jakarta Persistence."
-    },
-    {
-      "answer": "JIT",
-      "clue": "`-XX:+PrintCompilation` montre ce que ce compilateur traduit à l'exécution.",
-      "alt": [
-        "Compilation « juste à temps », en sigle."
-      ],
-      "fact": "Le code chaud est optimisé après quelques milliers d'appels."
-    },
-    {
-      "answer": "COMMIT",
-      "clue": "`consumer.___Sync()` valide les messages lus.",
-      "alt": [
-        "`conn.___();` rend une transaction définitive."
-      ],
-      "fact": "Avant, les autres ne voient pas les changements."
-    },
-    {
-      "answer": "INVERSION",
-      "clue": "`OrderService(PaymentPort p)` : ___ des dépendances.",
-      "alt": [
-        "Principe où le détail dépend de l'abstraction, pas l'inverse."
-      ],
-      "fact": "C'est le « D » de SOLID."
-    },
-    {
-      "answer": "CRASH",
-      "clue": "`Restarts: 14` et `___LoopBackOff` dans Kubernetes.",
-      "alt": [
-        "Arrêt brutal d'un processus, à survivre sans perte."
-      ],
-      "fact": "Erlang a pour devise de laisser les processus tomber puis de les relancer."
-    },
-    {
-      "answer": "SNAPSHOT",
-      "clue": "`load(___) + replay(events after version 500)`.",
-      "alt": [
-        "Photo de l'état qui évite de rejouer tout l'historique."
-      ],
-      "fact": "C'est une optimisation, jamais la source de vérité."
-    },
-    {
-      "answer": "METHOD",
-      "clue": "`Template ___` : patron qui fixe l'ordre des étapes.",
-      "alt": [
-        "`java.lang.reflect.___` représente une fonction d'une classe."
-      ],
-      "fact": "Une méthode courte se teste mieux."
-    },
-    {
-      "answer": "MERKLE",
-      "clue": "`hash(hash(a) + hash(b))` : arbre de ___.",
-      "alt": [
-        "Arbre de condensats pour comparer deux copies sans tout échanger."
-      ],
-      "fact": "Git et les blockchains s'en servent."
-    },
-    {
-      "answer": "PLUG",
-      "clue": "« ___ and play » : brancher un adaptateur sans toucher au cœur.",
-      "alt": [
-        "Verbe anglais : enfoncer une prise pour se connecter."
-      ],
-      "fact": "Un port bien défini permet cela."
-    },
-    {
-      "answer": "APP",
-      "clue": "`@SpringBoot___lication` : le mot coupé en 3 lettres, au début.",
-      "alt": [
-        "Programme complet tel que l'utilisateur le voit, en abrégé."
-      ],
-      "fact": "Le terme s'est imposé avec les téléphones."
-    },
-    {
-      "answer": "CONDITION",
-      "clue": "`Lock lock = …; var c = lock.new___();`",
-      "alt": [
-        "`notEmpty.await();` : `notEmpty` est un objet de type ___."
-      ],
-      "fact": "On attend toujours dans une boucle : des réveils parasites existent."
-    },
-    {
-      "answer": "FENCE",
-      "clue": "`if (token < lastToken) reject();` : une « ___ » contre l'ancien détenteur.",
-      "alt": [
-        "Barrière contre un ancien détenteur de verrou revenu à la vie."
-      ],
-      "fact": "Un bail expiré seul ne suffit pas à l'arrêter."
-    },
-    {
-      "answer": "THIS",
-      "clue": "`list.add(___);` passe l'objet courant.",
-      "alt": [
-        "Mot-clé Java qui désigne l'instance courante."
-      ],
-      "fact": "Le publier dans un constructeur est dangereux."
-    },
-    {
-      "answer": "LATCH",
-      "clue": "`new CountDown___(3).countDown();`",
-      "alt": [
-        "Synchroniseur qui libère les threads quand le compte arrive à zéro."
-      ],
-      "fact": "Il ne sert qu'une fois."
-    },
-    {
-      "answer": "PRODUCER",
-      "clue": "`new Kafka___<>(props).send(record);`",
-      "alt": [
-        "Celui qui écrit dans une file."
-      ],
-      "fact": "Un producteur plus rapide que ses lecteurs remplit la file."
-    },
-    {
-      "answer": "ROLLOUT",
-      "clue": "`kubectl ___ status deploy/api`",
-      "alt": [
-        "Mise en service par vagues d'une nouvelle version."
-      ],
-      "fact": "On surveille avant d'élargir."
-    },
-    {
-      "answer": "ONE",
-      "clue": "`@___ToMany(mappedBy = \"order\")`",
-      "alt": [
-        "`findFirst` ou `findAny` : le nombre d'éléments voulus, en anglais."
-      ],
-      "fact": "En JPA, `@OneToMany` charge sa collection paresseusement par défaut."
-    },
-    {
-      "answer": "GUARD",
-      "clue": "`case Circle c when c.r() > 0 ->` : la clause `when` est une ___.",
-      "alt": [
-        "Condition qui protège une transition ou une branche."
-      ],
-      "fact": "Java 21 l'autorise dans les `switch`."
-    },
-    {
-      "answer": "CARRIER",
-      "clue": "Un thread virtuel s'exécute sur un thread « ___ » de la plateforme.",
-      "alt": [
-        "Quand il bloque, il se détache de ce thread."
-      ],
-      "fact": "L'épinglage empêche ce détachement."
-    },
-    {
-      "answer": "DIRTY",
-      "clue": "`READ UNCOMMITTED` permet la « ___ read ».",
-      "alt": [
-        "Donnée modifiée mais pas encore écrite ou validée."
-      ],
-      "fact": "Hibernate repère de même les objets modifiés avant de les écrire."
-    }
+    {"answer": "FAILFAST", "clue": "`ConcurrentModificationException` : l'itérateur est « ___ ».", "alt": ["Qualifie un composant qui signale l'erreur au plus tôt."], "fact": "Les collections `java.util` l'appliquent au mieux, sans garantie."},
+    {"answer": "OFFSET", "clue": "`consumer.commitSync();` enregistre cette position dans la partition.", "alt": ["`?___=40&limit=20` : on saute 40 lignes."], "fact": "La pagination par offset ralentit sur les grandes pages."},
+    {"answer": "HALF", "clue": "Disjoncteur « ___-open » : quelques appels d'essai passent.", "alt": ["La moitié, en anglais : état intermédiaire avant de refermer."], "fact": "Trop d'échecs le rouvrent ; des essais réussis le referment."},
+    {"answer": "RAFT", "clue": "`AppendEntries` et `RequestVote` : les messages de ce consensus.", "alt": ["Algorithme de consensus conçu pour être compréhensible."], "fact": "etcd l'utilise."},
+    {"answer": "ISOLATION", "clue": "`SET TRANSACTION ___ LEVEL SERIALIZABLE;`", "alt": ["Propriété qui cache une transaction en cours aux autres."], "fact": "C'est le « I » d'ACID."},
+    {"answer": "PHASER", "clue": "`p.arriveAndAwaitAdvance();` : synchroniseur à étapes.", "alt": ["Barrière dont le nombre de participants peut changer."], "fact": "Il généralise `CyclicBarrier`."},
+    {"answer": "CONSUMER", "clue": "`new Kafka___<>(props)` : celui qui lit les messages.", "alt": ["`___<String> print = System.out::println;`"], "fact": "L'interface Java du même nom ne renvoie rien."},
+    {"answer": "ROOT", "clue": "`order.addLine(sku)` et jamais `order.lines().add(…)` : passer par la ___.", "alt": ["Entité qui garde les règles d'un agrégat."], "fact": "Seule elle a un dépôt, qui charge tout l'agrégat."},
+    {"answer": "ADR", "clue": "`docs/___/0007-use-kafka.md` : note qui explique une décision.", "alt": ["Sigle : fiche d'une décision d'architecture et de son contexte."], "fact": "Une décision remplacée reste dans l'historique."},
+    {"answer": "RECURSION", "clue": "`StackOverflowError` après des milliers d'appels à soi-même.", "alt": ["Parcourir un arbre : la fonction s'appelle sur chaque enfant."], "fact": "Java n'optimise pas la récursion terminale."},
+    {"answer": "SOAP", "clue": "Protocole XML avec enveloppe, en-tête et corps.", "alt": ["Protocole des services web décrits par WSDL."], "fact": "Il reste fréquent dans la banque."},
+    {"answer": "SINK", "clue": "`source -> filtre -> ___` : la fin d'un flux.", "alt": ["Destination finale d'un flux, en anglais : comme un évier."], "fact": "La « source » émet, lui reçoit."},
+    {"answer": "JPA", "clue": "`@Entity class User {}` : norme Java de persistance (sigle).", "alt": ["Hibernate en est une implémentation."], "fact": "Elle a été renommée Jakarta Persistence."},
+    {"answer": "COMMIT", "clue": "`consumer.___Sync()` valide les messages lus.", "alt": ["`conn.___();` rend une transaction définitive."], "fact": "Avant, les autres ne voient pas les changements."},
+    {"answer": "INVERSION", "clue": "`OrderService(PaymentPort p)` : ___ des dépendances.", "alt": ["Principe où le détail dépend de l'abstraction, pas l'inverse."], "fact": "C'est le « D » de SOLID."},
+    {"answer": "CRASH", "clue": "`Restarts: 14` et `___LoopBackOff` dans Kubernetes.", "alt": ["Arrêt brutal d'un processus, à survivre sans perte."], "fact": "Erlang a pour devise de laisser les processus tomber puis de les relancer."},
+    {"answer": "SNAPSHOT", "clue": "`load(___) + replay(events after version 500)`.", "alt": ["Photo de l'état qui évite de rejouer tout l'historique."], "fact": "C'est une optimisation, jamais la source de vérité."},
+    {"answer": "METHOD", "clue": "`Template ___` : patron qui fixe l'ordre des étapes.", "alt": ["`java.lang.reflect.___` représente une fonction d'une classe."], "fact": "Une méthode courte se teste mieux."},
+    {"answer": "MERKLE", "clue": "`hash(hash(a) + hash(b))` : arbre de ___.", "alt": ["Arbre de condensats pour comparer deux copies sans tout échanger."], "fact": "Git et les blockchains s'en servent."},
+    {"answer": "APP", "clue": "`@SpringBoot___lication` : le mot coupé en 3 lettres, au début.", "alt": ["Programme complet tel que l'utilisateur le voit, en abrégé."], "fact": "Le terme s'est imposé avec les téléphones."},
+    {"answer": "CONDITION", "clue": "`Lock lock = …; var c = lock.new___();`", "alt": ["`notEmpty.await();` : `notEmpty` est un objet de type ___."], "fact": "On attend toujours dans une boucle : des réveils parasites existent."},
+    {"answer": "FENCE", "clue": "`if (token < lastToken) reject();` : une « ___ » contre l'ancien détenteur.", "alt": ["Barrière contre un ancien détenteur de verrou revenu à la vie."], "fact": "Un bail expiré seul ne suffit pas à l'arrêter."},
+    {"answer": "THIS", "clue": "`list.add(___);` passe l'objet courant.", "alt": ["Mot-clé Java qui désigne l'instance courante."], "fact": "Le publier dans un constructeur est dangereux."},
+    {"answer": "LATCH", "clue": "`new CountDown___(3).countDown();`", "alt": ["Synchroniseur qui libère les threads quand le compte arrive à zéro."], "fact": "Il ne sert qu'une fois."},
+    {"answer": "PRODUCER", "clue": "`new Kafka___<>(props).send(record);`", "alt": ["Celui qui écrit dans une file."], "fact": "Un producteur plus rapide que ses lecteurs remplit la file."},
+    {"answer": "GUARD", "clue": "`case Circle c when c.r() > 0 ->` : la clause `when` est une ___.", "alt": ["Condition qui protège une transition ou une branche."], "fact": "Java 21 l'autorise dans les `switch`."},
+    {"answer": "CARRIER", "clue": "Un thread virtuel s'exécute sur un thread « ___ » de la plateforme.", "alt": ["Quand il bloque, il se détache de ce thread."], "fact": "L'épinglage empêche ce détachement."},
+    {"answer": "DIRTY", "clue": "`READ UNCOMMITTED` permet la « ___ read ».", "alt": ["Donnée modifiée mais pas encore écrite ou validée."], "fact": "Hibernate repère de même les objets modifiés avant de les écrire."},
+    {"answer": "BLOAT", "clue": "Code smell : classes et méthodes devenues énormes, en anglais.", "alt": ["Famille « ___ers » : Long Method, Large Class."], "fact": "Ces odeurs s'installent lentement, une ligne après l'autre."},
+    {"answer": "RAII", "clue": "`std::lock_guard<std::mutex> g(m);` : idiome C++ (sigle).", "alt": ["La destruction de l'objet libère ce qu'il détient (sigle)."], "fact": "Java obtient un effet proche avec try-with-resources."},
+    {"answer": "BUG", "clue": "Ce qu'un test de caractérisation fige parfois, avant de le corriger.", "alt": ["`i <= tab.length` : un ___ classique."], "fact": "En 1947, un vrai insecte a été retrouvé dans un ordinateur Mark II."},
+    {"answer": "IDIOM", "clue": "`try (var in = Files.newInputStream(p))` : un ___ Java.", "alt": ["`for (var x : liste)` : tournure habituelle, ou ___."], "fact": "Il ne se transpose pas forcément dans un autre langage."}
   ],
   "layout": [
     "0 9 down FAILFAST",
@@ -281,24 +53,24 @@
     "11 0 across SOAP",
     "1 3 down SINK",
     "6 2 down JPA",
-    "6 2 across JIT",
     "6 11 down COMMIT",
     "2 3 across INVERSION",
     "8 0 across CRASH",
     "8 3 down SNAPSHOT",
     "13 0 across METHOD",
     "4 0 across MERKLE",
-    "10 7 down PLUG",
     "10 3 across APP",
     "7 4 across CONDITION",
     "0 11 down FENCE",
     "1 0 across THIS",
     "4 4 down LATCH",
     "10 5 down PRODUCER",
-    "11 5 across ROLLOUT",
-    "6 6 down ONE",
     "13 7 across GUARD",
     "15 5 across CARRIER",
-    "13 11 down DIRTY"
+    "13 11 down DIRTY",
+    "11 7 across BLOAT",
+    "15 7 down RAII",
+    "11 7 down BUG",
+    "9 7 across IDIOM"
   ]
 }

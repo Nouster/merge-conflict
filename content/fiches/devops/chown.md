@@ -2,7 +2,7 @@
 mot: CHOWN
 titre: "chown"
 niveau: 2
-voir_aussi: [EXPOSE, ADD, HEALTHCHECK]
+voir_aussi: [EXPOSE, HEALTHCHECK]
 docs:
   - titre: "Docker Docs – chown"
     url: https://docs.docker.com/reference/dockerfile/

@@ -14,24 +14,24 @@
     "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`.",
     "cells": [
       [
-        17,
+        16,
+        5
+      ],
+      [
+        5,
         0
       ],
       [
-        4,
+        0,
         8
       ],
       [
-        10,
+        9,
+        8
+      ],
+      [
+        4,
         10
-      ],
-      [
-        1,
-        11
-      ],
-      [
-        0,
-        6
       ]
     ]
   },
@@ -181,7 +181,7 @@
       "fact": "Un bon choix évite bien des commentaires."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -193,7 +193,7 @@
       "fact": "Grace Hopper a popularisé l'anecdote de l'insecte dans la machine."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 8,
@@ -205,19 +205,19 @@
       "fact": "Sur une `Map`, elle renvoie `null` si la clé est absente."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 16,
-      "col": 2,
-      "answer": "TRUE",
-      "clue": "Valeur booléenne d'une condition vérifiée.",
+      "col": 5,
+      "answer": "CONTRACT",
+      "clue": "Ce qu'une classe promet : préconditions, résultats et invariants.",
       "alt": [
-        "`3 > 1` vaut ___."
+        "`equals` et `hashCode` doivent respecter le même engagement."
       ],
-      "fact": "La boucle `while` qui le reçoit en condition ne s’arrête qu’avec `break`, `return` ou une exception."
+      "fact": "Bertrand Meyer a fait de cette idée une méthode de conception."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -375,18 +375,6 @@
     {
       "number": 23,
       "dir": "down",
-      "row": 13,
-      "col": 4,
-      "answer": "MODULO",
-      "clue": "Pour tester si `n` est pair, on regarde ce reste de division par 2.",
-      "alt": [
-        "`n % 2 == 0` utilise l'opérateur ___."
-      ],
-      "fact": "Il sert aussi à boucler sur les cases d'un tableau circulaire."
-    },
-    {
-      "number": 24,
-      "dir": "down",
       "row": 14,
       "col": 0,
       "answer": "BLOCK",
@@ -397,7 +385,7 @@
       "fact": "Une variable déclarée dedans disparaît à la fin."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 9,
@@ -407,6 +395,18 @@
         "Famille de `Throwable` qui regroupe les pannes graves de la JVM."
       ],
       "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 6,
+      "answer": "VOID",
+      "clue": "Devant une méthode, indique qu'elle n'a aucune valeur à rendre.",
+      "alt": [
+        "`public static ___ main(String[] a)`"
+      ],
+      "fact": "Le mot veut dire « vide » en anglais."
     },
     {
       "number": 27,
@@ -422,10 +422,10 @@
     }
   ],
   "lock": {
-    "word": 29,
+    "word": 14,
     "keys": [
-      12,
-      15
+      30,
+      29
     ]
   }
 }

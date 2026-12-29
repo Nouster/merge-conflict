@@ -2,7 +2,7 @@
 mot: SYSCTL
 titre: "Module sysctl"
 niveau: 2
-voir_aussi: [MODULE, BECOME, LINEINFILE]
+voir_aussi: [MODULE, BECOME]
 docs:
   - titre: "Ansible – module sysctl"
     url: https://docs.ansible.com/ansible/latest/collections/ansible/posix/sysctl_module.html

@@ -2,7 +2,7 @@
 mot: DEVELOPER
 titre: DEVELOPER
 niveau: 1
-voir_aussi: [CLIENT, SOFTWARE, ORM]
+voir_aussi: [CLIENT, ORM]
 docs:
   - titre: Documentation SQLite – Référence du langage SQL
     url: https://www.sqlite.org/lang.html

@@ -22,47 +22,47 @@
         0
       ],
       [
-        9,
-        12
+        6,
+        10
       ],
       [
         11,
         3
       ],
       [
-        3,
-        9
-      ],
-      [
         12,
-        9
+        12
       ],
       [
-        16,
-        11
+        1,
+        8
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        9,
+        8
       ],
       [
         18,
-        3
+        1
       ],
       [
         6,
-        4
-      ],
-      [
-        0,
-        10
+        3
       ],
       [
         9,
         4
       ],
       [
-        14,
-        6
+        16,
+        12
       ],
       [
-        6,
+        15,
         10
       ]
     ]
@@ -96,16 +96,28 @@
       "number": 6,
       "dir": "across",
       "row": 3,
-      "col": 5,
-      "answer": "README",
-      "clue": "Fichier d'accueil d'un dépôt, écrit en Markdown et lu en premier",
+      "col": 3,
+      "answer": "AVRO",
+      "clue": "Sérialisation binaire dont le schéma est écrit en JSON.",
       "alt": [
-        "Document d'entrée d'un projet présentant son but et son installation"
+        "`.avsc` : le fichier de schéma de ce format."
       ],
-      "fact": "Le fichier README.md s'affiche automatiquement sur la page d'accueil d'un dépôt GitHub."
+      "fact": "Un fichier Avro embarque son schéma : on peut le relire même si le code a changé."
     },
     {
       "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "DOT",
+      "clue": "`api.example.com.` : chaque ___ sépare un niveau DNS.",
+      "alt": [
+        "Séparateur dans `user.address.city`, en anglais."
+      ],
+      "fact": "Dans un nom de domaine, le plus général est à droite : on lit de droite à gauche."
+    },
+    {
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -117,7 +129,7 @@
       "fact": "CRUD désigne les quatre opérations de base : Create, Read, Update, Delete."
     },
     {
-      "number": 9,
+      "number": 11,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -129,7 +141,7 @@
       "fact": "Beaucoup de portails proposent un bac à sable pour tester les appels avant la production."
     },
     {
-      "number": 12,
+      "number": 14,
       "dir": "across",
       "row": 7,
       "col": 9,
@@ -141,7 +153,7 @@
       "fact": "Dans la terminologie de Martin Fowler, un stub renvoie des réponses figées, alors qu'un mock vérifie les appels."
     },
     {
-      "number": 13,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 6,
@@ -153,7 +165,7 @@
       "fact": "Dans l'alphabet grec, alpha est suivi de bêta, d'où ces noms pour les phases de test."
     },
     {
-      "number": 14,
+      "number": 16,
       "dir": "across",
       "row": 10,
       "col": 0,
@@ -165,7 +177,7 @@
       "fact": "Une disponibilité de 99,9 % autorise environ 8 h 45 d'indisponibilité par an."
     },
     {
-      "number": 15,
+      "number": 17,
       "dir": "across",
       "row": 10,
       "col": 9,
@@ -177,7 +189,7 @@
       "fact": "Les API d'import en masse peuvent renvoyer le statut 207 pour détailler le succès de chaque élément."
     },
     {
-      "number": 16,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 2,
@@ -189,7 +201,7 @@
       "fact": "L'en-tête HTTP Sunset indique aux clients la date prévue de retrait d'une ressource."
     },
     {
-      "number": 18,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 9,
@@ -201,7 +213,7 @@
       "fact": "En Java, un enum est une classe à part entière, pas une simple constante entière."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "across",
       "row": 14,
       "col": 2,
@@ -213,7 +225,7 @@
       "fact": "Les Web Components reposent sur trois standards : Custom Elements, Shadow DOM et HTML Templates."
     },
     {
-      "number": 24,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -225,7 +237,7 @@
       "fact": "En HTML, la balise summary s'utilise dans details pour afficher un titre cliquable."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 8,
@@ -237,7 +249,7 @@
       "fact": "Bruno stocke ses collections dans des fichiers texte, ce qui facilite leur versionnement avec Git."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -249,7 +261,7 @@
       "fact": "Pact existe aujourd'hui en plusieurs langages, pour vérifier les mêmes contrats entre services."
     },
     {
-      "number": 27,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 6,
@@ -289,12 +301,12 @@
       "dir": "down",
       "row": 0,
       "col": 10,
-      "answer": "TOLERANT",
-      "clue": "Qualifie un lecteur qui ignore les champs inconnus au lieu de planter",
+      "answer": "CONTRACT",
+      "clue": "`openapi.yaml` sert de ___ entre front et back.",
       "alt": [
-        "Principe de robustesse : strict à l'envoi, souple à la réception"
+        "« ___ testing » : vérifier que client et serveur s'accordent."
       ],
-      "fact": "Cette idée rejoint la loi de Postel, du nom de Jon Postel, éditeur de la RFC 793."
+      "fact": "Dans les tests « consumer-driven », chaque client écrit les attentes que le serveur doit respecter."
     },
     {
       "number": 4,
@@ -309,7 +321,7 @@
       "fact": "OkHttp est développé par Square et sert de base à Retrofit."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
       "row": 3,
       "col": 5,
@@ -321,7 +333,7 @@
       "fact": "RAML signifie RESTful API Modeling Language."
     },
     {
-      "number": 7,
+      "number": 9,
       "dir": "down",
       "row": 3,
       "col": 12,
@@ -333,7 +345,7 @@
       "fact": "Le terme rétroaction est un équivalent français de feedback, notamment en automatique."
     },
     {
-      "number": 8,
+      "number": 10,
       "dir": "down",
       "row": 5,
       "col": 7,
@@ -345,7 +357,7 @@
       "fact": "Postman peut exporter une collection au format JSON pour la partager ou la versionner."
     },
     {
-      "number": 10,
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 2,
@@ -357,7 +369,7 @@
       "fact": "Dans le versionnage sémantique, incrémenter la version majeure signale un changement incompatible."
     },
     {
-      "number": 11,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 4,
@@ -369,7 +381,7 @@
       "fact": "Dans Redux, une action est un simple objet JavaScript qui doit contenir une propriété type."
     },
     {
-      "number": 12,
+      "number": 14,
       "dir": "down",
       "row": 7,
       "col": 9,
@@ -381,7 +393,7 @@
       "fact": "Le versionnage sémantique ne garantit la compatibilité qu'à partir de la version 1.0.0."
     },
     {
-      "number": 14,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 0,
@@ -393,7 +405,7 @@
       "fact": "Dans OpenAPI, un même fichier peut déclarer plusieurs serveurs, par exemple production et préproduction."
     },
     {
-      "number": 17,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 5,
@@ -405,7 +417,7 @@
       "fact": "Un contrat de support peut prévoir un délai de réponse garanti selon la gravité."
     },
     {
-      "number": 19,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 10,
@@ -417,7 +429,7 @@
       "fact": "En SQL, NULL n'est égal à aucune valeur, pas même à un autre NULL."
     },
     {
-      "number": 20,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 3,
@@ -429,7 +441,7 @@
       "fact": "Un type MIME se compose d'un type et d'un sous-type séparés par une barre oblique, comme text/html."
     },
     {
-      "number": 22,
+      "number": 24,
       "dir": "down",
       "row": 14,
       "col": 8,
@@ -441,7 +453,7 @@
       "fact": "La balise embed est une balise vide : elle n'accepte aucun contenu entre ses balises."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 12,

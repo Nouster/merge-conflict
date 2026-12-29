@@ -2,7 +2,7 @@
 mot: GRAPH
 titre: "Graphe de tâches et de dépendances"
 niveau: 3
-voir_aussi: [GRADLE, BUILD, TASK, PIPELINE]
+voir_aussi: [BUILD, TASK, PIPELINE]
 docs:
   - titre: "Gradle – Build Lifecycle"
     url: https://docs.gradle.org/current/userguide/build_lifecycle.html

@@ -2,7 +2,7 @@
 mot: PAYLOAD
 titre: "Payload"
 niveau: 3
-voir_aussi: [REQUEST, RESPONSE, JSON, API]
+voir_aussi: [REQUEST, RESPONSE, JSON]
 docs:
   - titre: "MDN – 413 Content Too Large"
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413

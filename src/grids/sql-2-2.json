@@ -73,7 +73,7 @@
       "fact": "ROLLUP, lui, ne suit qu'une hiérarchie, de gauche à droite."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "across",
       "row": 2,
       "col": 7,
@@ -85,7 +85,7 @@
       "fact": "COALESCE est la version standard de ce remplacement."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
       "row": 3,
       "col": 0,
@@ -97,7 +97,7 @@
       "fact": "Ses données restent figées jusqu'au prochain REFRESH."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -109,7 +109,7 @@
       "fact": "Certains classent aussi SELECT dans cette famille, d'autres à part."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
       "row": 5,
       "col": 4,
@@ -121,7 +121,7 @@
       "fact": "Le MVCC s'en sert pour que les lecteurs ne bloquent pas les écrivains."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -133,7 +133,7 @@
       "fact": "La clé étrangère se place de l'autre côté de cette relation."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 7,
       "col": 4,
@@ -145,7 +145,7 @@
       "fact": "Sans volume, les données disparaissent quand on le supprime."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 2,
@@ -157,7 +157,7 @@
       "fact": "La préparation disparaît à la fin de la session."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -169,7 +169,7 @@
       "fact": "Les branches sont testées dans l'ordre et la première vraie gagne."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -181,7 +181,7 @@
       "fact": "C'est la parade classique à la division par zéro."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 9,
@@ -193,7 +193,7 @@
       "fact": "La table est supprimée toute seule à la fin de la session."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 5,
@@ -205,7 +205,7 @@
       "fact": "Le serveur limite par sécurité les dossiers depuis lesquels on peut lire."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -217,7 +217,7 @@
       "fact": "Son marqueur %I protège un nom de table, %L une valeur."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 3,
@@ -227,18 +227,6 @@
         "`EXISTS (… WHERE c.id = o.client_id)` : ___."
       ],
       "fact": "Elle est en principe réévaluée pour chaque ligne, sauf si l'optimiseur la réécrit."
-    },
-    {
-      "number": 28,
-      "dir": "across",
-      "row": 18,
-      "col": 0,
-      "answer": "BULK",
-      "clue": "Mode de chargement massif, par opposition au ligne à ligne.",
-      "alt": [
-        "SQL Server : `___ INSERT t FROM 'f.csv';`"
-      ],
-      "fact": "Couper index et contraintes pendant le chargement peut l'accélérer beaucoup."
     },
     {
       "number": 1,
@@ -289,7 +277,19 @@
       "fact": "La vue standard information_schema en offre une version portable."
     },
     {
-      "number": 6,
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "ELT",
+      "clue": "Sigle : charger les données brutes puis les transformer dans l'entrepôt.",
+      "alt": [
+        "À la différence de l'ETL, la transformation se fait après le chargement (sigle)."
+      ],
+      "fact": "Les entrepôts cloud, très puissants, ont popularisé cet ordre."
+    },
+    {
+      "number": 7,
       "dir": "down",
       "row": 3,
       "col": 0,
@@ -301,7 +301,7 @@
       "fact": "Le schéma physique en est la traduction dans une base précise."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "down",
       "row": 5,
       "col": 4,
@@ -313,7 +313,7 @@
       "fact": "Une fois poussé dans Git, il doit être considéré comme compromis et changé."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
       "row": 5,
       "col": 8,
@@ -325,7 +325,7 @@
       "fact": "Vérifier les données à ce palier évite de salir les tables finales."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 12,
@@ -337,7 +337,7 @@
       "fact": "Les lignes de sous-total portent NULL dans les colonnes repliées."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 9,
       "col": 0,
@@ -349,7 +349,7 @@
       "fact": "En PostgreSQL on écrit COUNT(*) FILTER (WHERE …)."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 6,
@@ -361,7 +361,7 @@
       "fact": "Dans PostgreSQL, les NULL arrivent alors à la fin."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 10,
       "col": 9,
@@ -373,7 +373,7 @@
       "fact": "Les outils graphiques s'en servent pour dessiner les tables."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 11,
       "col": 2,
@@ -385,7 +385,7 @@
       "fact": "Pour un négatif, elle s'éloigne de zéro : -2,1 donne -3."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -397,7 +397,7 @@
       "fact": "Elle évite d'écrire un CASE à l'intérieur de la fonction."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 11,
@@ -409,7 +409,7 @@
       "fact": "Sa forme négative sert à insérer les lignes absentes."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 7,
@@ -421,16 +421,16 @@
       "fact": "La table qui fournit les lignes s'appelle la source."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 3,
-      "answer": "MOCK",
-      "clue": "Faux objet qui remplace la base pendant un test unitaire.",
+      "answer": "MVCC",
+      "clue": "Sigle : garder plusieurs versions d'une ligne pour lire sans bloquer les écritures.",
       "alt": [
-        "Mockito : `Repo r = ___(Repo.class);`"
+        "PostgreSQL, `xmin` et `xmax` : les colonnes cachées de ce mécanisme (sigle)."
       ],
-      "fact": "Il ne prouve pas que la requête SQL est correcte : un test d'intégration reste utile."
+      "fact": "C'est pour nettoyer les anciennes versions que PostgreSQL a `VACUUM`."
     }
   ]
 }

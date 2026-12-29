@@ -2,7 +2,7 @@
 mot: START
 titre: "Start"
 niveau: 1
-voir_aussi: [FTP, OUTAGE, REVERT]
+voir_aussi: [OUTAGE, REVERT]
 docs:
   - titre: "Docker Docs – docker start"
     url: https://docs.docker.com/reference/cli/docker/container/start/

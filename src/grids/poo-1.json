@@ -13,48 +13,48 @@
     "fact": "L'abstraction est souvent citée comme le 4e pilier de la POO, avec l'encapsulation, l'héritage et le polymorphisme.",
     "cells": [
       [
-        2,
-        3
-      ],
-      [
-        7,
-        9
-      ],
-      [
-        14,
-        9
-      ],
-      [
         12,
+        9
+      ],
+      [
+        0,
         2
       ],
       [
-        5,
+        16,
+        1
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        4,
         6
       ],
       [
-        1,
-        9
+        7,
+        12
       ],
       [
-        5,
-        0
-      ],
-      [
-        11,
+        10,
         6
       ],
       [
-        17,
-        3
+        15,
+        8
       ],
       [
         17,
         10
       ],
       [
-        12,
-        12
+        5,
+        11
       ]
     ]
   },
@@ -156,6 +156,18 @@
       "fact": "Ce qu'on rend visible devient difficile à changer : d'autres en dépendent."
     },
     {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "NESTED",
+      "clue": "Se dit d'une classe déclarée à l'intérieur d'une autre (anglais).",
+      "alt": [
+        "`static class` dans une classe : on la dit ___."
+      ],
+      "fact": "Une classe imbriquée peut lire les champs privés de sa classe englobante."
+    },
+    {
       "number": 16,
       "dir": "across",
       "row": 11,
@@ -172,12 +184,12 @@
       "dir": "across",
       "row": 13,
       "col": 1,
-      "answer": "GETTER",
-      "clue": "Méthode qui ne sert qu'à lire la valeur d'un champ privé.",
+      "answer": "MEMBER",
+      "clue": "Un champ ou une méthode qui fait partie d'une classe.",
       "alt": [
-        "`String getNom() { return nom; }`"
+        "Il peut être `private` ou `static` : c'est un ___ de la classe."
       ],
-      "fact": "Renvoyer directement une liste interne permet à l'appelant de la modifier."
+      "fact": "Les constructeurs, eux, n'en sont pas selon la spécification Java."
     },
     {
       "number": 19,
@@ -192,7 +204,7 @@
       "fact": "Sa précision est faible : environ 7 chiffres significatifs."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 15,
       "col": 7,
@@ -204,19 +216,19 @@
       "fact": "Contrairement à une variable locale, il reçoit une valeur par défaut."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 16,
-      "col": 2,
-      "answer": "MODULO",
-      "clue": "Opération qui donne le reste d'une division, notée `%`.",
+      "col": 1,
+      "answer": "SCOPE",
+      "clue": "Région du programme dans laquelle une variable existe.",
       "alt": [
-        "`7 % 3` vaut 1 : c'est le ___."
+        "Déclarée dans un bloc `for`, `i` ne sort pas de ce périmètre."
       ],
-      "fact": "En Java, le résultat prend le signe du nombre de gauche : `-7 % 3` vaut -1."
+      "fact": "Plus elle est petite, moins on risque de confusion."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 17,
       "col": 7,
@@ -228,7 +240,7 @@
       "fact": "Sur une liste d'`Integer`, l'appel avec un `int` vise une position, pas une valeur."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 1,
@@ -348,18 +360,6 @@
       "fact": "Il permet de refuser une valeur invalide avant de l'enregistrer."
     },
     {
-      "number": 15,
-      "dir": "down",
-      "row": 9,
-      "col": 4,
-      "answer": "PRINT",
-      "clue": "Méthode qui affiche un texte sans passer à la ligne.",
-      "alt": [
-        "`System.out.___(\"A\");` puis encore : on lit AA."
-      ],
-      "fact": "Sa cousine `println` ajoute un retour à la ligne après le texte."
-    },
-    {
       "number": 17,
       "dir": "down",
       "row": 11,
@@ -370,6 +370,18 @@
         "`5 > 9` vaut ___."
       ],
       "fact": "Un champ `boolean` non initialisé contient cette valeur."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "MAPS",
+      "clue": "Pluriel des structures clé-valeur, comme `HashMap` et `TreeMap`.",
+      "alt": [
+        "`Map.of` en crée d'immuables : des ___."
+      ],
+      "fact": "`Map` n'hérite pas de `Collection`."
     },
     {
       "number": 20,
@@ -399,18 +411,6 @@
       "number": 22,
       "dir": "down",
       "row": 15,
-      "col": 5,
-      "answer": "NULL",
-      "clue": "Valeur d'une référence qui ne désigne aucun objet.",
-      "alt": [
-        "`String s = ___;` : la variable ne pointe sur rien."
-      ],
-      "fact": "Tony Hoare, son inventeur, l'a appelé son « erreur à un milliard de dollars »."
-    },
-    {
-      "number": 23,
-      "dir": "down",
-      "row": 15,
       "col": 7,
       "answer": "FOR",
       "clue": "Boucle qui réunit départ, condition et pas sur sa première ligne.",
@@ -420,7 +420,7 @@
       "fact": "Ses trois parties sont facultatives : `;;` entre parenthèses boucle sans fin."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 15,
       "col": 10,
@@ -432,7 +432,7 @@
       "fact": "Une condition qui ne devient jamais fausse bloque le programme."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 16,
       "col": 12,

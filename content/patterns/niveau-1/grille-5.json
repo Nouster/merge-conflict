@@ -4,272 +4,40 @@
   "title": "Garder le code simple",
   "branch": "refactor/net",
   "seed": 1,
-  "mystery": {
-    "answer": "SIMPLICITY",
-    "clue": "Qualité d'un code sans détours ni pièces inutiles, en anglais.",
-    "fact": "KISS et YAGNI la défendent tous les deux : moins de code, moins de choses à casser."
-  },
+  "mystery": {"answer": "SIMPLICITY", "clue": "Qualité d'un code sans détours ni pièces inutiles, en anglais.", "fact": "KISS et YAGNI la défendent tous les deux : moins de code, moins de choses à casser."},
   "words": [
-    {
-      "answer": "LISTENER",
-      "clue": "Objet inscrit pour réagir aux événements d'une source, en anglais.",
-      "alt": [
-        "Un bouton Swing reçoit `e -> save()` pour réagir au clic : la lambda est son ___."
-      ],
-      "fact": "C'est le nom Java le plus courant d'un observateur."
-    },
-    {
-      "answer": "INJECT",
-      "clue": "Verbe anglais : fournir à un objet ses dépendances depuis l'extérieur.",
-      "alt": [
-        "`new OrderService(repository)` : on ___ le dépôt."
-      ],
-      "fact": "L'objet ne fabrique plus ce dont il a besoin."
-    },
-    {
-      "answer": "MAPPER",
-      "clue": "Objet qui convertit un modèle en un autre, en anglais.",
-      "alt": [
-        "`UserDto toDto(User u)` vit dans un ___."
-      ],
-      "fact": "Il évite que l'entité et le DTO se connaissent."
-    },
-    {
-      "answer": "CONTAINER",
-      "clue": "Objet du framework qui crée les composants et les relie, en anglais.",
-      "alt": [
-        "Le « IoC ___ » de Spring."
-      ],
-      "fact": "Vous déclarez les pièces, il les assemble."
-    },
-    {
-      "answer": "PRODUCT",
-      "clue": "Objet que construit une fabrique ou un monteur, en anglais.",
-      "alt": [
-        "`abstract ___ factoryMethod();`"
-      ],
-      "fact": "Le client ne voit souvent que son interface."
-    },
-    {
-      "answer": "CHILD",
-      "clue": "Élément contenu dans un nœud d'un arbre, en anglais.",
-      "alt": [
-        "`parent.add(___);`"
-      ],
-      "fact": "Un composite en garde une liste."
-    },
-    {
-      "answer": "EVENT",
-      "clue": "Fait survenu, qu'on annonce aux abonnés, en anglais.",
-      "alt": [
-        "`record OrderPaid(long id) {}` en est un."
-      ],
-      "fact": "On les nomme au passé, car ils ont déjà eu lieu."
-    },
-    {
-      "answer": "SINGLE",
-      "clue": "« ___ Responsibility Principle » : une seule raison de changer.",
-      "alt": [
-        "Le « S » de SOLID commence par ce mot."
-      ],
-      "fact": "C'est le principe SOLID le plus cité."
-    },
-    {
-      "answer": "LIBRARY",
-      "clue": "Code réutilisable que votre programme appelle quand il veut.",
-      "alt": [
-        "Contrairement à un framework, c'est vous qui gardez la main."
-      ],
-      "fact": "Guava et Jackson en sont, côté Java."
-    },
-    {
-      "answer": "FLAG",
-      "clue": "Booléen qui fait changer le comportement d'une méthode, en anglais.",
-      "alt": [
-        "`render(true)` : ce paramètre est un « ___ argument »."
-      ],
-      "fact": "Deux méthodes bien nommées valent souvent mieux."
-    },
-    {
-      "answer": "RAVIOLI",
-      "clue": "« ___ code » : une multitude de petits objets isolés, dur à suivre.",
-      "alt": [
-        "Autre métaphore de pâtes, après spaghetti et lasagnes."
-      ],
-      "fact": "Trop découper peut nuire autant que ne pas découper."
-    },
-    {
-      "answer": "TREE",
-      "clue": "Structure hiérarchique à une racine, en anglais.",
-      "alt": [
-        "Le composite sert à traiter ce genre de structure."
-      ],
-      "fact": "Le DOM d'une page web en est un."
-    },
-    {
-      "answer": "TIER",
-      "clue": "« Three-___ » : architecture répartie en trois niveaux de machines.",
-      "alt": [
-        "Client, serveur, base : chacun est un ___."
-      ],
-      "fact": "Une couche est logique, celui-ci est souvent une machine distincte."
-    },
-    {
-      "answer": "CONTROL",
-      "clue": "« Inversion of ___ » : le framework appelle votre code, pas l'inverse.",
-      "alt": [
-        "Ce qui est « inversé » dans IoC."
-      ],
-      "fact": "On résume parfois par le principe d'Hollywood."
-    },
-    {
-      "answer": "FRAMEWORK",
-      "clue": "Socle qui impose sa structure et appelle votre code.",
-      "alt": [
-        "Spring en est un : c'est lui qui mène la danse."
-      ],
-      "fact": "Une bibliothèque, on l'appelle ; lui, il vous appelle."
-    },
-    {
-      "answer": "PORT",
-      "clue": "En architecture hexagonale, interface par laquelle le cœur parle au dehors.",
-      "alt": [
-        "Les adaptateurs se branchent dessus."
-      ],
-      "fact": "L'idée est d'Alistair Cockburn."
-    },
-    {
-      "answer": "MOVE",
-      "clue": "Refactoring : mettre une méthode dans la classe qui lui convient.",
-      "alt": [
-        "« ___ Method », contre le « feature envy »."
-      ],
-      "fact": "Rapprocher le code des données réduit le couplage."
-    },
-    {
-      "answer": "IOC",
-      "clue": "Sigle : principe d'Hollywood, « ne nous appelez pas, nous vous appellerons ».",
-      "alt": [
-        "Le principe derrière un conteneur Spring, en 3 lettres."
-      ],
-      "fact": "L'injection de dépendances en est la forme la plus connue."
-    },
-    {
-      "answer": "ACCESSOR",
-      "clue": "Méthode qui permet de lire un champ privé, comme un getter, en anglais.",
-      "alt": [
-        "`String name() { return name; }`"
-      ],
-      "fact": "Exposer tous les champs ainsi affaiblit l'encapsulation."
-    },
-    {
-      "answer": "CLASS",
-      "clue": "Modèle qui décrit l'état et le comportement de ses objets, en anglais.",
-      "alt": [
-        "`___ Dog { String name; }`"
-      ],
-      "fact": "En Java, un record en est une forme abrégée."
-    },
-    {
-      "answer": "VIEW",
-      "clue": "Partie de MVC chargée d'afficher les données, en anglais.",
-      "alt": [
-        "Le « V » de MVC."
-      ],
-      "fact": "Elle ne devrait contenir aucune règle métier."
-    },
-    {
-      "answer": "STATE",
-      "clue": "Patron où un objet change de comportement selon sa situation interne.",
-      "alt": [
-        "Un feu tricolore : chaque couleur est un objet, pas un `if`."
-      ],
-      "fact": "Il ressemble à Strategy, mais les objets se remplacent eux-mêmes."
-    },
-    {
-      "answer": "MAKE",
-      "clue": "Verbe anglais courant pour « fabriquer », aussi un outil de build.",
-      "alt": [
-        "`___ test` lance la cible `test` d'un projet en C."
-      ],
-      "fact": "L'outil date de 1976."
-    },
-    {
-      "answer": "DEMETER",
-      "clue": "« Loi de ___ » : ne parler qu'à ses voisins immédiats.",
-      "alt": [
-        "`a.getB().getC().run()` viole la loi de ___."
-      ],
-      "fact": "Elle vient d'un projet de recherche du même nom, à la fin des années 1980."
-    },
-    {
-      "answer": "CONFIG",
-      "clue": "Réglages externes au code, en abrégé anglais.",
-      "alt": [
-        "`application.yml` porte la ___ d'une application."
-      ],
-      "fact": "Un singleton est souvent utilisé pour la lire une fois."
-    },
-    {
-      "answer": "ASYNC",
-      "clue": "Qualifie un appel dont on n'attend pas la réponse, en abrégé.",
-      "alt": [
-        "`___ function load() { await fetch(url); }`"
-      ],
-      "fact": "Les événements découplent aussi dans le temps."
-    },
-    {
-      "answer": "FIELD",
-      "clue": "Variable déclarée dans une classe, en anglais.",
-      "alt": [
-        "`private int count;` en est un."
-      ],
-      "fact": "Un champ `static` est partagé par toutes les instances."
-    },
-    {
-      "answer": "QUERY",
-      "clue": "Dans CQRS, demande qui lit sans rien modifier, en anglais.",
-      "alt": [
-        "Son contraire dans CQRS est la « command »."
-      ],
-      "fact": "`SELECT` en SQL en est l'exemple type."
-    },
-    {
-      "answer": "ATTACH",
-      "clue": "Nom classique de la méthode qui inscrit un observateur, en anglais.",
-      "alt": [
-        "`subject.___(observer);` et son contraire `detach`."
-      ],
-      "fact": "Oublier de se désabonner provoque des fuites de mémoire."
-    },
-    {
-      "answer": "CAST",
-      "clue": "Forcer le type d'une référence, en anglais.",
-      "alt": [
-        "`Dog d = (Dog) animal;`"
-      ],
-      "fact": "Une série de `instanceof` suivis de ça signale un polymorphisme manqué."
-    },
-    {
-      "answer": "DECORATOR",
-      "clue": "Patron qui ajoute un comportement en enveloppant l'objet.",
-      "alt": [
-        "`new BufferedReader(new FileReader(f))`"
-      ],
-      "fact": "Les flux de `java.io` l'empilent.",
-      "confusion": {
-        "with": "PROXY",
-        "hint": "Ici, on ajoute un comportement : l’objet enveloppé fait plus que l’original."
-      }
-    },
-    {
-      "answer": "COPY",
-      "clue": "Double d'un objet, en anglais.",
-      "alt": [
-        "`List.___Of(items)`"
-      ],
-      "fact": "Une copie défensive protège l'état interne."
-    }
+    {"answer": "LISTENER", "clue": "Objet inscrit pour réagir aux événements d'une source, en anglais.", "alt": ["Un bouton Swing reçoit `e -> save()` pour réagir au clic : la lambda est son ___."], "fact": "C'est le nom Java le plus courant d'un observateur."},
+    {"answer": "INJECT", "clue": "Verbe anglais : fournir à un objet ses dépendances depuis l'extérieur.", "alt": ["`new OrderService(repository)` : on ___ le dépôt."], "fact": "L'objet ne fabrique plus ce dont il a besoin."},
+    {"answer": "MAPPER", "clue": "Objet qui convertit un modèle en un autre, en anglais.", "alt": ["`UserDto toDto(User u)` vit dans un ___."], "fact": "Il évite que l'entité et le DTO se connaissent."},
+    {"answer": "CONTAINER", "clue": "Objet du framework qui crée les composants et les relie, en anglais.", "alt": ["Le « IoC ___ » de Spring."], "fact": "Vous déclarez les pièces, il les assemble."},
+    {"answer": "PRODUCT", "clue": "Objet que construit une fabrique ou un monteur, en anglais.", "alt": ["`abstract ___ factoryMethod();`"], "fact": "Le client ne voit souvent que son interface."},
+    {"answer": "CHILD", "clue": "Élément contenu dans un nœud d'un arbre, en anglais.", "alt": ["`parent.add(___);`"], "fact": "Un composite en garde une liste."},
+    {"answer": "EVENT", "clue": "Fait survenu, qu'on annonce aux abonnés, en anglais.", "alt": ["`record OrderPaid(long id) {}` en est un."], "fact": "On les nomme au passé, car ils ont déjà eu lieu."},
+    {"answer": "SINGLE", "clue": "« ___ Responsibility Principle » : une seule raison de changer.", "alt": ["Le « S » de SOLID commence par ce mot."], "fact": "C'est le principe SOLID le plus cité."},
+    {"answer": "LIBRARY", "clue": "Code réutilisable que votre programme appelle quand il veut.", "alt": ["Contrairement à un framework, c'est vous qui gardez la main."], "fact": "Guava et Jackson en sont, côté Java."},
+    {"answer": "FLAG", "clue": "Booléen qui fait changer le comportement d'une méthode, en anglais.", "alt": ["`render(true)` : ce paramètre est un « ___ argument »."], "fact": "Deux méthodes bien nommées valent souvent mieux."},
+    {"answer": "RAVIOLI", "clue": "« ___ code » : une multitude de petits objets isolés, dur à suivre.", "alt": ["Autre métaphore de pâtes, après spaghetti et lasagnes."], "fact": "Trop découper peut nuire autant que ne pas découper."},
+    {"answer": "TREE", "clue": "Structure hiérarchique à une racine, en anglais.", "alt": ["Le composite sert à traiter ce genre de structure."], "fact": "Le DOM d'une page web en est un."},
+    {"answer": "TIER", "clue": "« Three-___ » : architecture répartie en trois niveaux de machines.", "alt": ["Client, serveur, base : chacun est un ___."], "fact": "Une couche est logique, celui-ci est souvent une machine distincte."},
+    {"answer": "CONTROL", "clue": "« Inversion of ___ » : le framework appelle votre code, pas l'inverse.", "alt": ["Ce qui est « inversé » dans IoC."], "fact": "On résume parfois par le principe d'Hollywood."},
+    {"answer": "FRAMEWORK", "clue": "Socle qui impose sa structure et appelle votre code.", "alt": ["Spring en est un : c'est lui qui mène la danse."], "fact": "Une bibliothèque, on l'appelle ; lui, il vous appelle."},
+    {"answer": "PORT", "clue": "En architecture hexagonale, interface par laquelle le cœur parle au dehors.", "alt": ["Les adaptateurs se branchent dessus."], "fact": "L'idée est d'Alistair Cockburn."},
+    {"answer": "MOVE", "clue": "Refactoring : mettre une méthode dans la classe qui lui convient.", "alt": ["« ___ Method », contre le « feature envy »."], "fact": "Rapprocher le code des données réduit le couplage."},
+    {"answer": "IOC", "clue": "Sigle : principe d'Hollywood, « ne nous appelez pas, nous vous appellerons ».", "alt": ["Le principe derrière un conteneur Spring, en 3 lettres."], "fact": "L'injection de dépendances en est la forme la plus connue."},
+    {"answer": "ACCESSOR", "clue": "Méthode qui permet de lire un champ privé, comme un getter, en anglais.", "alt": ["`String name() { return name; }`"], "fact": "Exposer tous les champs ainsi affaiblit l'encapsulation."},
+    {"answer": "CLASS", "clue": "Modèle qui décrit l'état et le comportement de ses objets, en anglais.", "alt": ["`___ Dog { String name; }`"], "fact": "En Java, un record en est une forme abrégée."},
+    {"answer": "VIEW", "clue": "Partie de MVC chargée d'afficher les données, en anglais.", "alt": ["Le « V » de MVC."], "fact": "Elle ne devrait contenir aucune règle métier."},
+    {"answer": "STATE", "clue": "Patron où un objet change de comportement selon sa situation interne.", "alt": ["Un feu tricolore : chaque couleur est un objet, pas un `if`."], "fact": "Il ressemble à Strategy, mais les objets se remplacent eux-mêmes."},
+    {"answer": "MAKE", "clue": "Verbe anglais courant pour « fabriquer », aussi un outil de build.", "alt": ["`___ test` lance la cible `test` d'un projet en C."], "fact": "L'outil date de 1976."},
+    {"answer": "DEMETER", "clue": "« Loi de ___ » : ne parler qu'à ses voisins immédiats.", "alt": ["`a.getB().getC().run()` viole la loi de ___."], "fact": "Elle vient d'un projet de recherche du même nom, à la fin des années 1980."},
+    {"answer": "CONFIG", "clue": "Réglages externes au code, en abrégé anglais.", "alt": ["`application.yml` porte la ___ d'une application."], "fact": "Un singleton est souvent utilisé pour la lire une fois."},
+    {"answer": "ASYNC", "clue": "Qualifie un appel dont on n'attend pas la réponse, en abrégé.", "alt": ["`___ function load() { await fetch(url); }`"], "fact": "Les événements découplent aussi dans le temps."},
+    {"answer": "FIELD", "clue": "Variable déclarée dans une classe, en anglais.", "alt": ["`private int count;` en est un."], "fact": "Un champ `static` est partagé par toutes les instances."},
+    {"answer": "QUERY", "clue": "Dans CQRS, demande qui lit sans rien modifier, en anglais.", "alt": ["Son contraire dans CQRS est la « command »."], "fact": "`SELECT` en SQL en est l'exemple type."},
+    {"answer": "ATTACH", "clue": "Nom classique de la méthode qui inscrit un observateur, en anglais.", "alt": ["`subject.___(observer);` et son contraire `detach`."], "fact": "Oublier de se désabonner provoque des fuites de mémoire."},
+    {"answer": "DECORATOR", "clue": "Patron qui ajoute un comportement en enveloppant l'objet.", "alt": ["`new BufferedReader(new FileReader(f))`"], "fact": "Les flux de `java.io` l'empilent.", "confusion": {"with": "PROXY", "hint": "Ici, on ajoute un comportement : l’objet enveloppé fait plus que l’original."}},
+    {"answer": "COPY", "clue": "Double d'un objet, en anglais.", "alt": ["`List.___Of(items)`"], "fact": "Une copie défensive protège l'état interne."},
+    {"answer": "CQS", "clue": "Sigle : une méthode modifie l'état ou répond, jamais les deux.", "alt": ["`int pop()` viole ce principe de Meyer (sigle)."], "fact": "Bertrand Meyer l'a formulé avec le langage Eiffel."}
   ],
   "layout": [
     "9 0 across LISTENER",
@@ -301,8 +69,8 @@
     "10 8 across FIELD",
     "8 10 down QUERY",
     "1 0 across ATTACH",
-    "0 0 down CAST",
     "10 12 down DECORATOR",
-    "14 6 down COPY"
+    "14 6 down COPY",
+    "1 12 down CQS"
   ]
 }

@@ -2,7 +2,7 @@
 mot: APACHE
 titre: "Apache HTTP Server"
 niveau: 1
-voir_aussi: [TLS, FTP, OUTAGE]
+voir_aussi: [TLS, OUTAGE]
 docs:
   - titre: "httpd.apache.org – Apache HTTP Server"
     url: https://httpd.apache.org/docs/

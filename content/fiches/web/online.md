@@ -2,7 +2,7 @@
 mot: ONLINE
 titre: En ligne
 niveau: 1
-voir_aussi: [OFFLINE, NETWORK, PING]
+voir_aussi: [OFFLINE, NETWORK]
 docs:
   - titre: MDN – Navigator.onLine
     url: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine

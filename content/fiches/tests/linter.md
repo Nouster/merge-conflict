@@ -2,7 +2,7 @@
 mot: LINTER
 titre: "Linter"
 niveau: 1
-voir_aussi: [LINT, FORMAT, WARNING]
+voir_aussi: [FORMAT, WARNING]
 docs:
   - titre: "ESLint – Démarrage"
     url: https://eslint.org/docs/latest/use/getting-started

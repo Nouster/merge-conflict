@@ -38,16 +38,16 @@
         5
       ],
       [
-        0,
-        0
+        16,
+        11
       ],
       [
         11,
         5
       ],
       [
-        16,
-        12
+        3,
+        0
       ],
       [
         17,
@@ -57,7 +57,7 @@
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
       "dir": "across",
       "row": 0,
       "col": 5,
@@ -69,7 +69,7 @@
       "fact": "En Java, un record en est une forme abrégée."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "across",
       "row": 1,
       "col": 0,
@@ -81,7 +81,7 @@
       "fact": "Oublier de se désabonner provoque des fuites de mémoire."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "across",
       "row": 1,
       "col": 10,
@@ -252,18 +252,6 @@
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "CAST",
-      "clue": "Forcer le type d'une référence, en anglais.",
-      "alt": [
-        "`Dog d = (Dog) animal;`"
-      ],
-      "fact": "Une série de `instanceof` suivis de ça signale un polymorphisme manqué."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
       "col": 3,
       "answer": "MAKE",
       "clue": "Verbe anglais courant pour « fabriquer », aussi un outil de build.",
@@ -273,7 +261,7 @@
       "fact": "L'outil date de 1976."
     },
     {
-      "number": 3,
+      "number": 2,
       "dir": "down",
       "row": 0,
       "col": 5,
@@ -285,7 +273,7 @@
       "fact": "Un composite en garde une liste."
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
       "row": 0,
       "col": 8,
@@ -297,7 +285,7 @@
       "fact": "Il ressemble à Strategy, mais les objets se remplacent eux-mêmes."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
       "row": 1,
       "col": 10,
@@ -307,6 +295,18 @@
         "`new OrderService(repository)` : on ___ le dépôt."
       ],
       "fact": "L'objet ne fabrique plus ce dont il a besoin."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "CQS",
+      "clue": "Sigle : une méthode modifie l'état ou répond, jamais les deux.",
+      "alt": [
+        "`int pop()` viole ce principe de Meyer (sigle)."
+      ],
+      "fact": "Bertrand Meyer l'a formulé avec le langage Eiffel."
     },
     {
       "number": 8,

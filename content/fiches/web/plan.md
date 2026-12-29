@@ -2,7 +2,7 @@
 mot: PLAN
 titre: "Plan"
 niveau: 2
-voir_aussi: [THREAD, GUAVA]
+voir_aussi: [THREAD]
 docs:
   - titre: "Apache JMeter"
     url: https://jmeter.apache.org/

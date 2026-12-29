@@ -2,7 +2,7 @@
 mot: WASTE
 titre: "Gaspillage"
 niveau: 1
-voir_aussi: [OWNERSHIP, SPRINT, BLAME]
+voir_aussi: [OWNERSHIP, BLAME]
 docs:
   - titre: "DORA – Gaspillage"
     url: https://dora.dev/guides/value-stream-management/

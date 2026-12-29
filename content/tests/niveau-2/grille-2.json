@@ -4,11 +4,7 @@
   "title": "Programmer une doublure",
   "branch": "test/scenario",
   "seed": 1,
-  "mystery": {
-    "answer": "MOCKITO",
-    "clue": "En Java, le duo `when` et `verify` : quelle bibliothèque le fournit ?",
-    "fact": "Son nom est un clin d'œil au cocktail mojito."
-  },
+  "mystery": {"answer": "MOCKITO", "clue": "En Java, le duo `when` et `verify` : quelle bibliothèque le fournit ?", "fact": "Son nom est un clin d'œil au cocktail mojito."},
   "words": [
     {"answer": "BEHAVIOR", "clue": "Ce qu'un bon test observe de l'extérieur, et non la façon dont le code s'y prend.", "alt": ["`___-driven development` : des scénarios écrits du point de vue de l'utilisateur."], "fact": "Dan North, père du BDD, préférait dire « comportement » plutôt que « test »."},
     {"answer": "ERRORS", "clue": "Compteur Surefire des exceptions imprévues, distinct des assertions ratées.", "alt": ["`Tests run: 3, Failures: 0, ___: 1` : un `NullPointerException` est passé."], "fact": "JUnit 4 et Maven séparent les assertions fausses des exceptions imprévues : on ne les corrige pas pareil."},
@@ -21,7 +17,6 @@
     {"answer": "STUBBING", "clue": "Action de programmer la réponse d'une doublure, à distinguer de la vérification.", "alt": ["`when(repo.count()).thenReturn(3);` illustre cette étape de préparation."], "fact": "Par défaut, une doublure non programmée renvoie zéro, `false`, `null` ou une collection vide."},
     {"answer": "POOL", "clue": "Réserve de threads ou de connexions réutilisés au lieu d'être recréés.", "alt": ["Vitest : l'option `___: 'forks'` choisit où s'exécutent les fichiers de test."], "fact": "Un test qui oublie de rendre une connexion peut bloquer tous les suivants."},
     {"answer": "FILL", "clue": "Action Playwright qui remplace d'un coup le contenu d'un champ, sans frappe par touche.", "alt": ["`await page.getByLabel('Email').___('a@b.fr');`"], "fact": "Playwright attend que le champ soit visible, actif et modifiable avant d'y écrire."},
-    {"answer": "ONION", "clue": "Architecture en anneaux : le domaine au centre ne dépend d'aucune infrastructure.", "alt": ["Jeffrey Palermo, 2008 : « ___ Architecture », dépendances vers l'intérieur."], "fact": "Grâce aux dépendances tournées vers l'intérieur, le métier se teste sans base de données."},
     {"answer": "SKEW", "clue": "Écart entre les horloges de deux machines, qui fait rejeter un jeton encore valide.", "alt": ["`clock ___` : marge tolérée lors de la vérification d'expiration d'un JWT."], "fact": "La norme JWT autorise une petite tolérance, de quelques minutes au plus, sur l'expiration."},
     {"answer": "FIXED", "clue": "`Clock` Java qui renvoie toujours le même instant, contrairement à `system()`.", "alt": ["`Clock.___(instant, ZoneOffset.UTC)` rend le test déterministe."], "fact": "Injecter une horloge évite les tests qui échouent seulement à minuit ou le 29 février."},
     {"answer": "RANGE", "clue": "Fonction Python donnant des entiers d'un début à une fin exclue.", "alt": ["`@pytest.mark.parametrize(\"n\", ___(3))` : trois cas, 0, 1 et 2."], "fact": "L'oubli que la fin est exclue est une source classique d'erreurs d'un cran."},
@@ -41,7 +36,8 @@
     {"answer": "PICK", "clue": "Bouton « ___ locator » de Playwright : cliquer un élément pour obtenir son sélecteur.", "alt": ["Dans l'inspecteur, action de désigner à la souris la cible à localiser."], "fact": "L'outil propose en priorité un localisateur par rôle, texte ou identifiant de test."},
     {"answer": "OFFER", "clue": "Ajout à une file qui renvoie `false` si elle est pleine, sans lever d'exception.", "alt": ["`boolean ok = queue.___(job);`"], "fact": "Sur une file bornée pleine, `add` lève `IllegalStateException`, contrairement à cette méthode."},
     {"answer": "LONDON", "clue": "École de TDD qui isole par des doublures, à l'opposé de celle de Detroit.", "alt": ["École « mockist » : on conçoit de l'extérieur vers l'intérieur."], "fact": "L'école opposée, dite classique ou de Chicago, préfère les vrais objets quand c'est possible."},
-    {"answer": "BOUND", "clue": "Paramètre de `Random.nextInt` : la limite haute, jamais tirée.", "alt": ["`int nextInt(int ___)` renvoie de 0 à cette valeur exclue."], "fact": "Depuis Java 17, `RandomGenerator` propose aussi une variante avec limite basse et haute."}
+    {"answer": "BOUND", "clue": "Paramètre de `Random.nextInt` : la limite haute, jamais tirée.", "alt": ["`int nextInt(int ___)` renvoie de 0 à cette valeur exclue."], "fact": "Depuis Java 17, `RandomGenerator` propose aussi une variante avec limite basse et haute."},
+    {"answer": "TICK", "clue": "`jest.advanceTimersToNextTimer()` ou `clock.___(1000)`.", "alt": ["`cy.___(500)` avance l'horloge simulée."], "fact": "Avec une horloge simulée, une heure d'attente se teste en quelques millisecondes."}
   ],
   "layout": [
     "13 1 across BEHAVIOR",
@@ -55,7 +51,6 @@
     "3 0 down STUBBING",
     "4 8 down POOL",
     "9 9 across FILL",
-    "14 8 across ONION",
     "16 8 across SKEW",
     "13 10 down FIXED",
     "2 3 across RANGE",
@@ -75,6 +70,7 @@
     "8 10 down PICK",
     "6 8 across OFFER",
     "9 12 down LONDON",
-    "13 1 down BOUND"
+    "13 1 down BOUND",
+    "18 6 across TICK"
   ]
 }

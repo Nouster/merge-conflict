@@ -2,7 +2,7 @@
 mot: WORKER
 titre: "Processus de traitement"
 niveau: 3
-voir_aussi: [CELERY, QUEUE]
+voir_aussi: [QUEUE]
 docs:
   - titre: "MDN – Worker"
     url: https://developer.mozilla.org/en-US/docs/Web/API/Worker

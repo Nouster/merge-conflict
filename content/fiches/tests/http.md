@@ -2,7 +2,7 @@
 mot: HTTP
 titre: "HTTP"
 niveau: 1
-voir_aussi: [API, REQUEST, RESPONSE, STATUS]
+voir_aussi: [REQUEST, RESPONSE, STATUS]
 docs:
   - titre: "MDN – HTTP"
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP

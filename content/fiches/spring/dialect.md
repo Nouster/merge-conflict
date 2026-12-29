@@ -2,7 +2,7 @@
 mot: DIALECT
 titre: "Dialecte (dialect)"
 niveau: 1
-voir_aussi: ["MYSQL", "JOIN"]
+voir_aussi: ["JOIN"]
 docs:
   - titre: "Spring Data JPA – Reference"
     url: https://docs.spring.io/spring-data/jpa/reference/index.html

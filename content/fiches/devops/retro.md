@@ -1,8 +1,8 @@
 ---
 mot: RETRO
 titre: "Rétrospective"
-niveau: 1
-voir_aussi: [TOIL, CALMS, METRIC]
+niveau: 2
+voir_aussi: [TOIL, METRIC]
 docs:
   - titre: "scrumguides.org – Rétrospective"
     url: https://scrumguides.org/scrum-guide.html

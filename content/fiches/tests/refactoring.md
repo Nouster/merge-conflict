@@ -2,7 +2,7 @@
 mot: REFACTORING
 titre: Refactoring
 niveau: 3
-voir_aussi: [MUTATION, LINT]
+voir_aussi: [MUTATION]
 docs:
   - titre: Refactoring.com – Martin Fowler
     url: https://refactoring.com/

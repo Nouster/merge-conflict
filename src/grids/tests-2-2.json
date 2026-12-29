@@ -26,7 +26,7 @@
         11
       ],
       [
-        16,
+        18,
         9
       ],
       [
@@ -191,18 +191,6 @@
     {
       "number": 25,
       "dir": "across",
-      "row": 14,
-      "col": 8,
-      "answer": "ONION",
-      "clue": "Architecture en anneaux : le domaine au centre ne dépend d'aucune infrastructure.",
-      "alt": [
-        "Jeffrey Palermo, 2008 : « ___ Architecture », dépendances vers l'intérieur."
-      ],
-      "fact": "Grâce aux dépendances tournées vers l'intérieur, le métier se teste sans base de données."
-    },
-    {
-      "number": 26,
-      "dir": "across",
       "row": 15,
       "col": 1,
       "answer": "UNUSED",
@@ -213,7 +201,7 @@
       "fact": "Une préparation jamais consommée ment au lecteur sur ce dont le code a vraiment besoin."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 8,
@@ -225,7 +213,7 @@
       "fact": "La norme JWT autorise une petite tolérance, de quelques minutes au plus, sur l'expiration."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 17,
       "col": 1,
@@ -235,6 +223,18 @@
         "Gradle en garde un actif entre deux builds pour relancer les tests plus vite."
       ],
       "fact": "La JVM se termine dès qu'il ne reste que ce genre de threads, même en plein travail."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "TICK",
+      "clue": "`jest.advanceTimersToNextTimer()` ou `clock.___(1000)`.",
+      "alt": [
+        "`cy.___(500)` avance l'horloge simulée."
+      ],
+      "fact": "Avec une horloge simulée, une heure d'attente se teste en quelques millisecondes."
     },
     {
       "number": 1,

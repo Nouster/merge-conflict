@@ -2,7 +2,7 @@
 mot: HASH
 titre: "Hachage et ordre d'itération"
 niveau: 3
-voir_aussi: [KEY, SEED, SALT, ORDER]
+voir_aussi: [KEY, SEED, ORDER]
 docs:
   - titre: "Javadoc – HashMap"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html

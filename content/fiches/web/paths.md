@@ -2,7 +2,7 @@
 mot: PATHS
 titre: "Paths"
 niveau: 2
-voir_aussi: [TAGS, GUIDE]
+voir_aussi: [TAGS]
 docs:
   - titre: "Spécification OpenAPI"
     url: https://spec.openapis.org/oas/latest.html

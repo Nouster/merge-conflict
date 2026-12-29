@@ -2,7 +2,7 @@
 mot: CONFIG
 titre: "Config"
 niveau: 2
-voir_aussi: [PROFILE, BEAN]
+voir_aussi: [PROFILE]
 docs:
   - titre: "Spring Boot"
     url: https://spring.io/projects/spring-boot

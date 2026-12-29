@@ -14,7 +14,7 @@
     "fact": "Les brokers comme Kafka, RabbitMQ ou NATS appliquent ce modèle, à la différence des appels HTTP directs.",
     "cells": [
       [
-        2,
+        0,
         3
       ],
       [
@@ -34,8 +34,8 @@
         0
       ],
       [
-        0,
-        7
+        13,
+        6
       ],
       [
         12,
@@ -67,14 +67,14 @@
     {
       "number": 6,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "CELERY",
-      "clue": "File de tâches Python distribuée, qui s'appuie sur `@app.task` et un broker",
+      "row": 2,
+      "col": 1,
+      "answer": "BOM",
+      "clue": "Trois octets `EF BB BF` qui peuvent casser un parseur JSON.",
       "alt": [
-        "Gestionnaire de tâches asynchrones Python, avec `Redis` ou RabbitMQ en broker"
+        "Invisible en tête d'un fichier UTF-8 (sigle)."
       ],
-      "fact": "Celery accepte Redis, RabbitMQ ou SQS comme broker ; les résultats vont dans un backend."
+      "fact": "Un caractère U+FEFF en tête de fichier peut faire échouer `JSON.parse`, sans rien afficher."
     },
     {
       "number": 7,

@@ -4,280 +4,50 @@
   "title": "Architecture",
   "branch": "docs/plans",
   "seed": 2,
-  "mystery": {
-    "answer": "ARCHITECTURE",
-    "clue": "Organisation d'ensemble d'une application, au-delà de ses classes.",
-    "fact": "Ses décisions sont celles qui coûtent le plus cher à changer."
-  },
+  "mystery": {"answer": "ARCHITECTURE", "clue": "Organisation d'ensemble d'une application, au-delà de ses classes.", "fact": "Ses décisions sont celles qui coûtent le plus cher à changer."},
   "words": [
-    {
-      "answer": "INBOUND",
-      "clue": "`interface PlaceOrderUseCase {}` : port « ___ » (entrant), appelé par le web.",
-      "alt": [
-        "Le contrôleur REST est un adaptateur « ___ »."
-      ],
-      "fact": "Côté entrant, l'extérieur appelle le cœur."
-    },
-    {
-      "answer": "PACKAGE",
-      "clue": "`___ com.shop.order;` : découper par fonction plutôt que par couche.",
-      "alt": [
-        "Deux ___s qui s'importent l'un l'autre forment un cycle."
-      ],
-      "fact": "ArchUnit peut vérifier les dépendances entre eux."
-    },
-    {
-      "answer": "DATACLASS",
-      "clue": "`getX(); setX(v);` partout, aucune règle : le smell « ___ ».",
-      "alt": [
-        "Une classe qui n'est qu'un sac de champs."
-      ],
-      "fact": "Un record immuable pour transporter n'est pas forcément un défaut."
-    },
-    {
-      "answer": "PADDING",
-      "clue": "`@Contended long counter;` ajoute ce remplissage contre le faux partage.",
-      "alt": [
-        "Des octets inutiles entre deux champs pour les mettre sur deux lignes de cache."
-      ],
-      "fact": "Le faux partage ruine les performances sans aucune erreur visible."
-    },
-    {
-      "answer": "LAYERING",
-      "clue": "Test ArchUnit rouge : `web` importé par `domain`. Le « ___ » est violé.",
-      "alt": [
-        "Activité qui consiste à organiser le code en niveaux dépendants."
-      ],
-      "fact": "Un test d'architecture empêche l'érosion silencieuse."
-    },
-    {
-      "answer": "HANDLE",
-      "clue": "Référence typée vers un champ ou une méthode, fournie par `java.lang.invoke`.",
-      "alt": [
-        "Poignée, en anglais : un accès direct et typé à une variable ou une méthode."
-      ],
-      "fact": "Elle permet des opérations atomiques sans créer d'objet atomique."
-    },
-    {
-      "answer": "MVP",
-      "clue": "`view.show(presenter.load());` avec une vue passive : modèle en 3 lettres.",
-      "alt": [
-        "La vue délègue tout au présentateur."
-      ],
-      "fact": "La variante à vue passive facilite les tests."
-    },
-    {
-      "answer": "MUTABLE",
-      "clue": "`map.put(key, v); key.setId(2);` : la clé ___ devient introuvable.",
-      "alt": [
-        "Objet dont l'état peut changer après sa création."
-      ],
-      "fact": "Une clé de map de ce genre produit des bugs sournois."
-    },
-    {
-      "answer": "PATH",
-      "clue": "`___.of(\"a\", \"b\")` : où trouver un fichier, en anglais.",
-      "alt": [
-        "`GET /orders/{id}` : la partie après l'hôte."
-      ],
-      "fact": "Java préfère ce type à l'ancienne classe `File`."
-    },
-    {
-      "answer": "METASPACE",
-      "clue": "`OutOfMemoryError: ___` : trop de classes chargées.",
-      "alt": [
-        "Zone hors tas qui contient les métadonnées des classes depuis Java 8."
-      ],
-      "fact": "Elle remplace l'ancien PermGen."
-    },
-    {
-      "answer": "EPOCH",
-      "clue": "`if (msg.term < current___) reject();` : un numéro qui monte à chaque leader.",
-      "alt": [
-        "Compteur qui périme les ordres d'un ancien chef."
-      ],
-      "fact": "Raft l'appelle « term »."
-    },
-    {
-      "answer": "LOG",
-      "clue": "`append(event)` sans jamais réécrire : un ___ en ajout seul.",
-      "alt": [
-        "`org.slf4j` sert à en produire."
-      ],
-      "fact": "Kafka est au fond un journal réparti."
-    },
-    {
-      "answer": "IDLE",
-      "clue": "`keepAliveTime` : durée d'un thread ___ avant sa suppression.",
-      "alt": [
-        "État d'un pool sans tâche à traiter."
-      ],
-      "fact": "Les threads principaux restent par défaut."
-    },
-    {
-      "answer": "ANY",
-      "clue": "`CompletableFuture.___Of(a, b)` : la première réponse l'emporte.",
-      "alt": [
-        "En TypeScript, le type qui désactive toute vérification."
-      ],
-      "fact": "Utile pour interroger deux répliques et prendre la plus rapide."
-    },
-    {
-      "answer": "KATA",
-      "clue": "Exercice répété pour affiner une technique, comme « FizzBuzz » en TDD.",
-      "alt": [
-        "« Code ___ » : on refait le même problème pour le style, pas pour la solution."
-      ],
-      "fact": "Le mot vient des arts martiaux."
-    },
-    {
-      "answer": "AWAIT",
-      "clue": "`latch.___(2, TimeUnit.SECONDS);`",
-      "alt": [
-        "`const user = ___ fetchUser();` suspend la fonction."
-      ],
-      "fact": "Il attend sans bloquer en JavaScript."
-    },
-    {
-      "answer": "THROTTLE",
-      "clue": "`429 Too Many Requests` avec `Retry-After` : le serveur ___ le client.",
-      "alt": [
-        "Limiter la cadence : un appel toutes les 100 ms au plus."
-      ],
-      "fact": "Il protège un service contre les clients trop pressés."
-    },
-    {
-      "answer": "REPLICA",
-      "clue": "`kind: Deployment` demande 3 copies : 3 ___s.",
-      "alt": [
-        "Copie d'une base servant les lectures, avec un peu de retard."
-      ],
-      "fact": "Le retard de réplication surprend après une écriture."
-    },
-    {
-      "answer": "CYCLE",
-      "clue": "`A imports B; B imports A;` : dépendance en ___.",
-      "alt": [
-        "Le ramasse-miettes Java libère aussi des objets en ___."
-      ],
-      "fact": "Le principe des dépendances acycliques l'interdit entre modules."
-    },
-    {
-      "answer": "RICH",
-      "clue": "`order.cancel()` porte la règle : modèle ___, pas anémique.",
-      "alt": [
-        "Domaine dont les objets ont du comportement."
-      ],
-      "fact": "C'est ce que défend le DDD."
-    },
-    {
-      "answer": "CHOREOGRAPHY",
-      "clue": "`on(OrderPaid e) -> publish(StockReserved)` sans chef d'orchestre.",
-      "alt": [
-        "Saga où chaque service réagit aux événements des autres."
-      ],
-      "fact": "Simple à démarrer, difficile à suivre quand elle grandit."
-    },
-    {
-      "answer": "NOTIFY",
-      "clue": "`synchronized(q) { q.add(x); q.___All(); }`",
-      "alt": [
-        "Réveille un thread en attente sur un moniteur."
-      ],
-      "fact": "La variante « All » est plus sûre quand plusieurs conditions coexistent."
-    },
-    {
-      "answer": "MODEL",
-      "clue": "`record Order(…)` et ses règles : le « M » de MVC.",
-      "alt": [
-        "Représentation d'un domaine, sans détails d'affichage."
-      ],
-      "fact": "Tout modèle est faux, certains sont utiles."
-    },
-    {
-      "answer": "NOOP",
-      "clue": "`class ___Logger implements Logger { void log(String s) {} }`",
-      "alt": [
-        "Implémentation qui ne fait rien, à la place d'un test sur `null`."
-      ],
-      "fact": "C'est l'esprit du Null Object."
-    },
-    {
-      "answer": "SPY",
-      "clue": "`List<String> list = ___(new ArrayList<>());` en Mockito.",
-      "alt": [
-        "Un vrai objet dont on observe les appels."
-      ],
-      "fact": "À la différence d'un mock, il exécute le vrai code."
-    },
-    {
-      "answer": "OUTBOUND",
-      "clue": "`interface PaymentPort {}` implémenté par un client HTTP : port ___.",
-      "alt": [
-        "Port « ___ » : celui où se branche la base de données, côté sortie."
-      ],
-      "fact": "Le cœur appelle, l'adaptateur exécute."
-    },
-    {
-      "answer": "JOB",
-      "clue": "`@Scheduled(cron = \"0 0 2 * * *\")` : un traitement de nuit, en 3 lettres.",
-      "alt": [
-        "Tâche mise en file pour être exécutée plus tard."
-      ],
-      "fact": "Elle doit supporter d'être relancée."
-    },
-    {
-      "answer": "PRECOND",
-      "clue": "`Objects.requireNonNull(x)` en tête de méthode : une ___ (abrégé).",
-      "alt": [
-        "Ce qui doit être vrai avant d'appeler une méthode (abrégé)."
-      ],
-      "fact": "La conception par contrat en a fait un outil central."
-    },
-    {
-      "answer": "EDEN",
-      "clue": "`new Object()` naît le plus souvent dans cette zone du tas.",
-      "alt": [
-        "La partie de la jeune génération où l'on alloue."
-      ],
-      "fact": "La plupart des objets y meurent très vite."
-    },
-    {
-      "answer": "LIVELOCK",
-      "clue": "Deux threads réagissent sans cesse l'un à l'autre et n'avancent pas.",
-      "alt": [
-        "CPU à 100 %, aucun progrès, et pas de blocage visible."
-      ],
-      "fact": "C'est comme deux personnes qui s'évitent du même côté dans un couloir."
-    },
-    {
-      "answer": "MAILBOX",
-      "clue": "`actor ! Msg` range le message dans sa ___.",
-      "alt": [
-        "File d'attente privée d'un acteur."
-      ],
-      "fact": "L'acteur traite un message à la fois."
-    },
-    {
-      "answer": "HEDGE",
-      "clue": "Après 50 ms sans réponse, on envoie un double à une autre réplique.",
-      "alt": [
-        "Technique contre la latence de queue : parier sur deux serveurs."
-      ],
-      "fact": "Elle n'est sûre que pour des requêtes idempotentes."
-    }
+    {"answer": "INBOUND", "clue": "`interface PlaceOrderUseCase {}` : port « ___ » (entrant), appelé par le web.", "alt": ["Le contrôleur REST est un adaptateur « ___ »."], "fact": "Côté entrant, l'extérieur appelle le cœur."},
+    {"answer": "PACKAGE", "clue": "`___ com.shop.order;` : découper par fonction plutôt que par couche.", "alt": ["Deux ___s qui s'importent l'un l'autre forment un cycle."], "fact": "ArchUnit peut vérifier les dépendances entre eux."},
+    {"answer": "DATACLASS", "clue": "`getX(); setX(v);` partout, aucune règle : le smell « ___ ».", "alt": ["Une classe qui n'est qu'un sac de champs."], "fact": "Un record immuable pour transporter n'est pas forcément un défaut."},
+    {"answer": "LAYERING", "clue": "Test ArchUnit rouge : `web` importé par `domain`. Le « ___ » est violé.", "alt": ["Activité qui consiste à organiser le code en niveaux dépendants."], "fact": "Un test d'architecture empêche l'érosion silencieuse."},
+    {"answer": "HANDLE", "clue": "Référence typée vers un champ ou une méthode, fournie par `java.lang.invoke`.", "alt": ["Poignée, en anglais : un accès direct et typé à une variable ou une méthode."], "fact": "Elle permet des opérations atomiques sans créer d'objet atomique."},
+    {"answer": "MVP", "clue": "`view.show(presenter.load());` avec une vue passive : modèle en 3 lettres.", "alt": ["La vue délègue tout au présentateur."], "fact": "La variante à vue passive facilite les tests."},
+    {"answer": "MUTABLE", "clue": "`map.put(key, v); key.setId(2);` : la clé ___ devient introuvable.", "alt": ["Objet dont l'état peut changer après sa création."], "fact": "Une clé de map de ce genre produit des bugs sournois."},
+    {"answer": "PATH", "clue": "`___.of(\"a\", \"b\")` : où trouver un fichier, en anglais.", "alt": ["`GET /orders/{id}` : la partie après l'hôte."], "fact": "Java préfère ce type à l'ancienne classe `File`."},
+    {"answer": "EPOCH", "clue": "`if (msg.term < current___) reject();` : un numéro qui monte à chaque leader.", "alt": ["Compteur qui périme les ordres d'un ancien chef."], "fact": "Raft l'appelle « term »."},
+    {"answer": "LOG", "clue": "`append(event)` sans jamais réécrire : un ___ en ajout seul.", "alt": ["`org.slf4j` sert à en produire."], "fact": "Kafka est au fond un journal réparti."},
+    {"answer": "IDLE", "clue": "`keepAliveTime` : durée d'un thread ___ avant sa suppression.", "alt": ["État d'un pool sans tâche à traiter."], "fact": "Les threads principaux restent par défaut."},
+    {"answer": "ANY", "clue": "`CompletableFuture.___Of(a, b)` : la première réponse l'emporte.", "alt": ["En TypeScript, le type qui désactive toute vérification."], "fact": "Utile pour interroger deux répliques et prendre la plus rapide."},
+    {"answer": "KATA", "clue": "Exercice répété pour affiner une technique, comme « FizzBuzz » en TDD.", "alt": ["« Code ___ » : on refait le même problème pour le style, pas pour la solution."], "fact": "Le mot vient des arts martiaux."},
+    {"answer": "AWAIT", "clue": "`latch.___(2, TimeUnit.SECONDS);`", "alt": ["`const user = ___ fetchUser();` suspend la fonction."], "fact": "Il attend sans bloquer en JavaScript."},
+    {"answer": "THROTTLE", "clue": "`429 Too Many Requests` avec `Retry-After` : le serveur ___ le client.", "alt": ["Limiter la cadence : un appel toutes les 100 ms au plus."], "fact": "Il protège un service contre les clients trop pressés."},
+    {"answer": "REPLICA", "clue": "`kind: Deployment` demande 3 copies : 3 ___s.", "alt": ["Copie d'une base servant les lectures, avec un peu de retard."], "fact": "Le retard de réplication surprend après une écriture."},
+    {"answer": "CYCLE", "clue": "`A imports B; B imports A;` : dépendance en ___.", "alt": ["Le ramasse-miettes Java libère aussi des objets en ___."], "fact": "Le principe des dépendances acycliques l'interdit entre modules."},
+    {"answer": "RICH", "clue": "`order.cancel()` porte la règle : modèle ___, pas anémique.", "alt": ["Domaine dont les objets ont du comportement."], "fact": "C'est ce que défend le DDD."},
+    {"answer": "CHOREOGRAPHY", "clue": "`on(OrderPaid e) -> publish(StockReserved)` sans chef d'orchestre.", "alt": ["Saga où chaque service réagit aux événements des autres."], "fact": "Simple à démarrer, difficile à suivre quand elle grandit."},
+    {"answer": "NOTIFY", "clue": "`synchronized(q) { q.add(x); q.___All(); }`", "alt": ["Réveille un thread en attente sur un moniteur."], "fact": "La variante « All » est plus sûre quand plusieurs conditions coexistent."},
+    {"answer": "MODEL", "clue": "`record Order(…)` et ses règles : le « M » de MVC.", "alt": ["Représentation d'un domaine, sans détails d'affichage."], "fact": "Tout modèle est faux, certains sont utiles."},
+    {"answer": "NOOP", "clue": "`class ___Logger implements Logger { void log(String s) {} }`", "alt": ["Implémentation qui ne fait rien, à la place d'un test sur `null`."], "fact": "C'est l'esprit du Null Object."},
+    {"answer": "SPY", "clue": "`List<String> list = ___(new ArrayList<>());` en Mockito.", "alt": ["Un vrai objet dont on observe les appels."], "fact": "À la différence d'un mock, il exécute le vrai code."},
+    {"answer": "OUTBOUND", "clue": "`interface PaymentPort {}` implémenté par un client HTTP : port ___.", "alt": ["Port « ___ » : celui où se branche la base de données, côté sortie."], "fact": "Le cœur appelle, l'adaptateur exécute."},
+    {"answer": "JOB", "clue": "`@Scheduled(cron = \"0 0 2 * * *\")` : un traitement de nuit, en 3 lettres.", "alt": ["Tâche mise en file pour être exécutée plus tard."], "fact": "Elle doit supporter d'être relancée."},
+    {"answer": "PRECOND", "clue": "`Objects.requireNonNull(x)` en tête de méthode : une ___ (abrégé).", "alt": ["Ce qui doit être vrai avant d'appeler une méthode (abrégé)."], "fact": "La conception par contrat en a fait un outil central."},
+    {"answer": "LIVELOCK", "clue": "Deux threads réagissent sans cesse l'un à l'autre et n'avancent pas.", "alt": ["CPU à 100 %, aucun progrès, et pas de blocage visible."], "fact": "C'est comme deux personnes qui s'évitent du même côté dans un couloir."},
+    {"answer": "MAILBOX", "clue": "`actor ! Msg` range le message dans sa ___.", "alt": ["File d'attente privée d'un acteur."], "fact": "L'acteur traite un message à la fois."},
+    {"answer": "HEDGE", "clue": "Après 50 ms sans réponse, on envoie un double à une autre réplique.", "alt": ["Technique contre la latence de queue : parier sur deux serveurs."], "fact": "Elle n'est sûre que pour des requêtes idempotentes."},
+    {"answer": "RESOURCE", "clue": "Ce que RAII ou try-with-resources garantit de libérer.", "alt": ["En REST, chaque URL désigne une ___."], "fact": "En REST, le même mot désigne ce que désigne une URL."},
+    {"answer": "DCL", "clue": "`if (i == null) synchronized (lock) { if (i == null) … }` (sigle).", "alt": ["`volatile` est indispensable à ce double contrôle (sigle)."], "fact": "Sans `volatile`, un autre thread peut voir un objet à moitié construit."},
+    {"answer": "LSP", "clue": "Sigle : un sous-type doit pouvoir remplacer son type de base sans surprise.", "alt": ["`class Carre extends Rectangle` le viole souvent (sigle)."], "fact": "Barbara Liskov a présenté cette idée en 1987."}
   ],
   "layout": [
     "7 5 across INBOUND",
     "18 1 across PACKAGE",
     "1 1 across DATACLASS",
-    "12 10 down PADDING",
     "11 6 down LAYERING",
     "0 2 down HANDLE",
     "3 0 down MVP",
     "9 0 across MUTABLE",
     "2 9 across PATH",
-    "7 2 down METASPACE",
     "9 8 across EPOCH",
     "11 6 across LOG",
     "7 5 down IDLE",
@@ -296,9 +66,11 @@
     "0 11 down OUTBOUND",
     "4 10 across JOB",
     "5 0 across PRECOND",
-    "4 6 down EDEN",
     "11 4 down LIVELOCK",
     "0 4 down MAILBOX",
-    "15 8 across HEDGE"
+    "15 8 across HEDGE",
+    "5 1 down RESOURCE",
+    "15 10 down DCL",
+    "17 10 across LSP"
   ]
 }

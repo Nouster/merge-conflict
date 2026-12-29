@@ -2,7 +2,7 @@
 mot: CACHE
 titre: "Cache de build et de tests"
 niveau: 3
-voir_aussi: [BUILD, GRADLE, PIPELINE, FLAKY]
+voir_aussi: [BUILD, PIPELINE, FLAKY]
 docs:
   - titre: "Gradle – Build Cache"
     url: https://docs.gradle.org/current/userguide/build_cache.html

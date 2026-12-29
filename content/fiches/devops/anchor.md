@@ -2,7 +2,7 @@
 mot: ANCHOR
 titre: "Ancre YAML"
 niveau: 1
-voir_aussi: [BOOLEAN, INDENT, PATHS]
+voir_aussi: [INDENT, PATHS]
 docs:
   - titre: "GitLab Docs – Ancre YAML"
     url: https://docs.gitlab.com/ci/yaml/yaml_optimization/

@@ -4,11 +4,7 @@
   "title": "Premiers tests",
   "branch": "test/premiers",
   "seed": 1,
-  "mystery": {
-    "answer": "VALIDATION",
-    "clue": "Confirmer que le produit répond bien au besoin de ses utilisateurs.",
-    "fact": "La vérification demande « construit-on correctement le produit ? », l'autre démarche « construit-on le bon produit ? »."
-  },
+  "mystery": {"answer": "VALIDATION", "clue": "Confirmer que le produit répond bien au besoin de ses utilisateurs.", "fact": "La vérification demande « construit-on correctement le produit ? », l'autre démarche « construit-on le bon produit ? »."},
   "words": [
     {"answer": "LABEL", "clue": "Texte affiché à côté d'un champ, que Playwright peut utiliser pour le retrouver.", "alt": ["`<___ for=\"email\">Adresse</___>`"], "fact": "Cliquer sur un texte relié à son champ y place le curseur : c'est utile à tous, et pas seulement aux tests."},
     {"answer": "STATUS", "clue": "Code à trois chiffres d'une réponse HTTP, comme 200 ou 404.", "alt": ["`assert response.___ == 200  # Playwright Python`"], "fact": "Un code 200 ne prouve pas que la réponse est bonne : un test d'API vérifie aussi le corps."},
@@ -24,11 +20,7 @@
     {"answer": "ASSERTION", "clue": "Affirmation vérifiée par le test : si elle est fausse, le test échoue.", "alt": ["Sans elle, un test exécute le code mais ne contrôle rien."], "fact": "Avec Jest, un test sans aucune vérification réussit ; expect.hasAssertions() permet de l'interdire."},
     {"answer": "WARN", "clue": "Niveau de message qui alerte d'un souci sans arrêter le programme.", "alt": ["`console.___('Méthode dépréciée');`"], "fact": "La bibliothèque java.util.logging nomme ce niveau WARNING, alors que SLF4J propose la méthode warn()."},
     {"answer": "INSPECT", "clue": "Examiner de près un élément ou une variable, sans rien changer au code.", "alt": ["Clic droit sur une page web, puis cette commande montre le HTML de l'élément visé."], "fact": "Dans la console d'un navigateur, $0 désigne l'élément sélectionné dans l'onglet des éléments."},
-    {"answer": "IDE", "clue": "Logiciel qui réunit éditeur, lancement des tests et débogueur, comme IntelliJ.", "alt": ["Eclipse en est un : on y écrit le code et on lance les tests d'un clic."], "fact": "Ce sigle signifie Integrated Development Environment."},
-    {"answer": "ALL", "clue": "`before___(() => db.connect());` : exécuté une seule fois avant les tests.", "alt": ["`Promise.___([a(), b()])` attend la réussite des deux promesses."], "fact": "Préparer un état une seule fois pour plusieurs tests fait gagner du temps, mais peut les rendre dépendants."},
     {"answer": "DISABLED", "clue": "Se dit d'un champ grisé, avec lequel on ne peut pas interagir.", "alt": ["`@___(\"bug #12\")` : JUnit 5 ignore ce test et le signale dans le rapport."], "fact": "Playwright ne clique pas sur un élément désactivé : click() attend qu'il redevienne actif."},
-    {"answer": "API", "clue": "Ensemble de fonctions ou d'adresses qu'un programme offre aux autres.", "alt": ["On la teste en envoyant des requêtes HTTP, sans ouvrir de navigateur."], "fact": "Ce sigle signifie Application Programming Interface."},
-    {"answer": "LINT", "clue": "Analyser le code sans l'exécuter pour repérer erreurs et maladresses.", "alt": ["`npm run ___` : le script qui vérifie le style avant de fusionner."], "fact": "Le nom vient d'un outil de 1978 pour le langage C : en anglais, ce sont les peluches sur un vêtement."},
     {"answer": "DEBUG", "clue": "Chercher la cause d'un défaut et la corriger, souvent pas à pas.", "alt": ["`npx playwright test --___` : avancer dans le test pas à pas."], "fact": "Écrire d'abord un test qui reproduit le problème évite qu'il revienne sans qu'on le voie."},
     {"answer": "TOBE", "clue": "Matcher Jest qui compare deux valeurs avec une égalité stricte.", "alt": ["`expect(2 + 2).___(4);`"], "fact": "Deux objets au contenu identique ne passent pas ce matcher : pour comparer le contenu, il faut toEqual."},
     {"answer": "SUBMIT", "clue": "Envoyer un formulaire au serveur.", "alt": ["`<input type=\"___\" value=\"Envoyer\">`"], "fact": "Appuyer sur Entrée dans un champ de texte peut envoyer un formulaire sans aucun clic."},
@@ -41,7 +33,11 @@
     {"answer": "PRESS", "clue": "Action Playwright qui simule l'appui sur une touche, comme Entrée.", "alt": ["`await champ.___('Enter');`"], "fact": "Cette action accepte aussi les combinaisons de touches, comme Control+A."},
     {"answer": "THROWS", "clue": "Mot-clé Java qui annonce, dans une signature, les exceptions possibles.", "alt": ["`void lire() ___ IOException {}`"], "fact": "Ne pas confondre : throws déclare des exceptions possibles, tandis que throw en lance une."},
     {"answer": "FAILURE", "clue": "Nom anglais de l'échec d'un test dont une vérification est fausse.", "alt": ["`<___ message=\"expected 4\"/>` dans un rapport XML de JUnit."], "fact": "Les rapports XML au format JUnit séparent l'assertion fausse (failure) de l'exception inattendue (error)."},
-    {"answer": "PASS", "clue": "Verdict d'un test qui réussit.", "alt": ["Mot sur fond vert que Jest affiche devant un fichier dont tous les tests réussissent."], "fact": "Un test qu'on n'a jamais vu échouer peut réussir pour de mauvaises raisons : le TDD commence par le rouge."}
+    {"answer": "PASS", "clue": "Verdict d'un test qui réussit.", "alt": ["Mot sur fond vert que Jest affiche devant un fichier dont tous les tests réussissent."], "fact": "Un test qu'on n'a jamais vu échouer peut réussir pour de mauvaises raisons : le TDD commence par le rouge."},
+    {"answer": "HOOKS", "clue": "Fonctions lancées avant ou après les tests, comme `beforeEach`.", "alt": ["Cucumber : `@Before` et `@After` sont des ___."], "fact": "Jest exécute les plus internes après les externes avant chaque test."},
+    {"answer": "SAVE", "clue": "`repo.___(user);` puis relire : un test d'intégration classique.", "alt": ["`verify(repo).___(any());`"], "fact": "Avec un mock du dépôt, on vérifie la demande d'enregistrement sans toucher à une vraie base."},
+    {"answer": "AXE", "clue": "Moteur d'analyse d'accessibilité utilisé dans les tests d'interface.", "alt": ["`new ___Builder({ page }).analyze()`"], "fact": "Un outil automatique ne détecte qu'une partie des défauts d'accessibilité."},
+    {"answer": "OPEN", "clue": "`npx cypress ___` : lancer l'interface interactive des tests.", "alt": ["`npx playwright ___` suivi d'une adresse."], "fact": "La commande Playwright du même nom permet d'explorer une page sans écrire de test."}
   ],
   "layout": [
     "10 10 down LABEL",
@@ -58,11 +54,7 @@
     "8 7 down ASSERTION",
     "1 6 down WARN",
     "4 5 across INSPECT",
-    "16 6 down IDE",
-    "14 5 down ALL",
     "10 5 across DISABLED",
-    "14 5 across API",
-    "16 5 across LINT",
     "10 12 down DEBUG",
     "13 7 across TOBE",
     "3 0 down SUBMIT",
@@ -75,6 +67,10 @@
     "6 7 across PRESS",
     "5 3 down THROWS",
     "9 1 down FAILURE",
-    "10 0 across PASS"
+    "10 0 across PASS",
+    "15 5 across HOOKS",
+    "15 9 down SAVE",
+    "16 9 across AXE",
+    "14 11 down OPEN"
   ]
 }

@@ -2,7 +2,7 @@
 mot: TIMEZONE
 titre: "Fuseau horaire"
 niveau: 3
-voir_aussi: [DATE, LOCALE, NOW, FLAKY]
+voir_aussi: [DATE, NOW, FLAKY]
 docs:
   - titre: "Playwright – Emulation"
     url: https://playwright.dev/docs/emulation

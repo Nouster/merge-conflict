@@ -63,18 +63,6 @@
     {
       "number": 4,
       "dir": "across",
-      "row": 1,
-      "col": 10,
-      "answer": "ENV",
-      "clue": "`System.get___(\"DB_URL\")` lit une variable d'___.",
-      "alt": [
-        "`___:` dans un manifeste Kubernetes."
-      ],
-      "fact": "Douze facteurs : la configuration y vit."
-    },
-    {
-      "number": 5,
-      "dir": "across",
       "row": 2,
       "col": 0,
       "answer": "ESCAPE",
@@ -85,7 +73,7 @@
       "fact": "Un objet resté local peut ne jamais être alloué sur le tas."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
       "row": 2,
       "col": 7,
@@ -97,7 +85,7 @@
       "fact": "`Thread.onSpinWait()` l'adoucit."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
       "row": 4,
       "col": 0,
@@ -109,7 +97,7 @@
       "fact": "Le reste reste caché, même s'il est `public`."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -121,7 +109,7 @@
       "fact": "Elle s'oppose à la cohérence à terme."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 7,
       "col": 4,
@@ -133,7 +121,7 @@
       "fact": "Un verrou par clé ou un TTL aléatoire l'évitent."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -145,7 +133,7 @@
       "fact": "Il évite qu'un nœud mort garde un verrou pour toujours."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 6,
@@ -157,7 +145,7 @@
       "fact": "Ils sont apparus avec Java 16."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -169,7 +157,7 @@
       "fact": "Des tests d'architecture la freinent."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -181,7 +169,7 @@
       "fact": "La linéarisabilité coûte de la latence."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -193,7 +181,7 @@
       "fact": "Les outils de build s'en servent pour ordonner les tâches."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 5,
@@ -277,7 +265,7 @@
       "fact": "Une même clé garde l'ordre dans une partition."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "down",
       "row": 2,
       "col": 0,
@@ -289,7 +277,7 @@
       "fact": "C'est un choix courant des systèmes répartis."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
       "row": 2,
       "col": 2,
@@ -301,7 +289,7 @@
       "fact": "Le choix ne se pose qu'en cas de partition."
     },
     {
-      "number": 7,
+      "number": 6,
       "dir": "down",
       "row": 2,
       "col": 4,
@@ -313,7 +301,7 @@
       "fact": "JPA en est la norme Java."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "down",
       "row": 4,
       "col": 10,
@@ -325,7 +313,7 @@
       "fact": "C'est le cœur de l'event sourcing."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 8,
@@ -337,7 +325,7 @@
       "fact": "Kafka le découpe en partitions."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 2,
@@ -349,7 +337,7 @@
       "fact": "Les événements écrits ne se réécrivent pas."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 6,
@@ -361,7 +349,7 @@
       "fact": "Une barrière cyclique se réutilise, un compte à rebours non."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 7,
       "col": 11,
@@ -373,7 +361,7 @@
       "fact": "Spring Boot Actuator en expose plusieurs."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 9,
@@ -385,7 +373,7 @@
       "fact": "La réponse la plus lente fixe la latence totale."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -397,7 +385,7 @@
       "fact": "Le cache ne contient que ce qui est demandé."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 0,
@@ -409,7 +397,7 @@
       "fact": "`@Before` et `@After` en sont d'autres formes."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 7,
@@ -421,16 +409,28 @@
       "fact": "Sans lui, une livraison « au moins une fois » double les effets."
     },
     {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "SIDE",
+      "clue": "« ___ effect » : ce qu'une fonction change en dehors de son résultat.",
+      "alt": [
+        "`log.info()` dans un calcul : un ___ effect."
+      ],
+      "fact": "Les fonctions pures n'en ont aucun, d'où des tests très simples."
+    },
+    {
       "number": 28,
       "dir": "down",
       "row": 16,
-      "col": 4,
-      "answer": "NIL",
-      "clue": "En Go ou Ruby, la valeur qui signifie « rien » (3 lettres).",
+      "col": 11,
+      "answer": "ISP",
+      "clue": "Sigle : préférer plusieurs interfaces fines à une seule trop large.",
       "alt": [
-        "`if err != ___ { return err }`"
+        "`throw new UnsupportedOperationException()` trahit souvent son non-respect."
       ],
-      "fact": "Java l'appelle `null`."
+      "fact": "C'est le « I » de SOLID."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: OPTION
 titre: "Option"
 niveau: 1
-voir_aussi: [FLAG, CLI, ARG]
+voir_aussi: [FLAG, CLI]
 docs:
   - titre: "Jest – CLI Options"
     url: https://jestjs.io/docs/cli

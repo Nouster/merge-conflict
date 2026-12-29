@@ -50,8 +50,8 @@
         0
       ],
       [
-        10,
-        7
+        3,
+        2
       ],
       [
         7,
@@ -61,31 +61,31 @@
   },
   "words": [
     {
-      "number": 3,
-      "dir": "across",
-      "row": 0,
-      "col": 8,
-      "answer": "JVM",
-      "clue": "`$ java -XX:+UseZGC App\n// option de la ___`",
-      "alt": [
-        "`Error occurred during\ninitialization of VM // la ___`"
-      ],
-      "fact": "Elle vérifie le bytecode avant de l'exécuter."
-    },
-    {
       "number": 5,
       "dir": "across",
       "row": 1,
-      "col": 2,
-      "answer": "EXPORTS",
-      "clue": "`module lib {\n  ___ lib.api;\n}`",
+      "col": 4,
+      "answer": "ARRAY",
+      "clue": "`int[] t = new int[3];\n// un ___`",
       "alt": [
-        "`// ouvre le paquet aux autres\n// modules : ___ lib.api;`"
+        "`String[] args\n// un ___ de chaînes`"
       ],
-      "fact": "Un paquet non exporté reste privé au module."
+      "fact": "Ses indices commencent à 0."
     },
     {
-      "number": 6,
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "INNER",
+      "clue": "`Outer.___Class x = o.new ___Class();`",
+      "alt": [
+        "`// classe liée à son objet externe\n// ___ class`"
+      ],
+      "fact": "Elle garde une référence cachée vers l'objet englobant."
+    },
+    {
+      "number": 8,
       "dir": "across",
       "row": 3,
       "col": 2,
@@ -97,7 +97,7 @@
       "fact": "En Java, les variables capturées doivent être effectivement finales."
     },
     {
-      "number": 8,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 8,
@@ -109,7 +109,7 @@
       "fact": "Il ne se réinitialise pas."
     },
     {
-      "number": 10,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -121,7 +121,7 @@
       "fact": "Ne pas confondre avec la classe `Pattern`, réservée aux expressions régulières."
     },
     {
-      "number": 11,
+      "number": 13,
       "dir": "across",
       "row": 6,
       "col": 9,
@@ -133,7 +133,7 @@
       "fact": "Les guillemets du shell regroupent un argument."
     },
     {
-      "number": 13,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 9,
@@ -145,7 +145,7 @@
       "fact": "Le bug apparaît rarement, donc il est difficile à reproduire."
     },
     {
-      "number": 15,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -157,7 +157,7 @@
       "fact": "Il peut valider ou copier les arguments."
     },
     {
-      "number": 17,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 9,
@@ -169,7 +169,7 @@
       "fact": "Plus forte qu'une référence « weak »."
     },
     {
-      "number": 18,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -181,7 +181,7 @@
       "fact": "Le code natif, souvent en C, se charge avec `System.loadLibrary`."
     },
     {
-      "number": 20,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 4,
@@ -193,7 +193,7 @@
       "fact": "Contrairement à l'interblocage, les fils ne sont pas bloqués."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 2,
@@ -205,7 +205,7 @@
       "fact": "Ses optimisations faussent les micro-mesures."
     },
     {
-      "number": 24,
+      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 6,
@@ -217,7 +217,7 @@
       "fact": "Avec `sorted` avant, tout le flux est lu."
     },
     {
-      "number": 27,
+      "number": 29,
       "dir": "across",
       "row": 17,
       "col": 2,
@@ -229,7 +229,7 @@
       "fact": "Java passe toujours par valeur."
     },
     {
-      "number": 28,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 6,
@@ -268,18 +268,6 @@
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "JSHELL",
-      "clue": "`$ ___\n___> int x = 2 + 2`",
-      "alt": [
-        "`___> /exit`"
-      ],
-      "fact": "Il n'exige ni classe ni `main`."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 0,
       "col": 10,
       "answer": "MONITOR",
       "clue": "`// wait() et notify() exigent de\n// détenir le ___ de l'objet`",
@@ -289,7 +277,7 @@
       "fact": "`synchronized` l'acquiert et le libère."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "down",
       "row": 1,
       "col": 2,
@@ -301,7 +289,19 @@
       "fact": "La classe `RuntimeException` n'est pas contrôlée."
     },
     {
-      "number": 7,
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "YIELD",
+      "clue": "`String s = switch (n) {\n  default -> { ___ \"x\"; }\n};`",
+      "alt": [
+        "`case 1 -> {\n  ___ 10; // valeur du switch\n}`"
+      ],
+      "fact": "`Thread.yield()` existe aussi et n'est qu'un indice pour l'ordonnanceur."
+    },
+    {
+      "number": 9,
       "dir": "down",
       "row": 3,
       "col": 4,
@@ -313,7 +313,7 @@
       "fact": "Une classe `static` imbriquée n'a pas d'objet englobant."
     },
     {
-      "number": 9,
+      "number": 11,
       "dir": "down",
       "row": 4,
       "col": 12,
@@ -325,7 +325,7 @@
       "fact": "Sur un `Scanner`, il peut bloquer en attendant la saisie."
     },
     {
-      "number": 12,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 7,
@@ -337,7 +337,7 @@
       "fact": "Elle ne bloque pas l'accès au sous-système."
     },
     {
-      "number": 14,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -349,7 +349,7 @@
       "fact": "`LongAdder` est préférable sous forte contention."
     },
     {
-      "number": 15,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 0,
@@ -361,7 +361,7 @@
       "fact": "Elle permet plusieurs files d'attente sur un même verrou."
     },
     {
-      "number": 16,
+      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -373,7 +373,7 @@
       "fact": "Il indexe le projet pour naviguer vite."
     },
     {
-      "number": 19,
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 4,
@@ -385,7 +385,7 @@
       "fact": "`count++` reste non atomique avec lui."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 6,
@@ -397,7 +397,7 @@
       "fact": "La méthode renvoie une copie à chaque appel."
     },
     {
-      "number": 22,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 8,
@@ -409,7 +409,7 @@
       "fact": "`this` y désigne l'objet englobant, pas la lambda."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "down",
       "row": 15,
       "col": 2,
@@ -421,7 +421,7 @@
       "fact": "Les paquets en `java.` sont réservés au JDK."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 10,
@@ -433,7 +433,7 @@
       "fact": "Ce principe garde la logique près des données."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "down",
       "row": 15,
       "col": 12,

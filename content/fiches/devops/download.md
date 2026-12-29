@@ -2,7 +2,7 @@
 mot: DOWNLOAD
 titre: "Téléchargement d'artefact"
 niveau: 1
-voir_aussi: [BOOLEAN, LABEL, PERMISSIONS]
+voir_aussi: [LABEL, PERMISSIONS]
 docs:
   - titre: "GitHub Docs – Téléchargement d'artefact"
     url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts

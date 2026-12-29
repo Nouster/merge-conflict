@@ -4,272 +4,40 @@
   "title": "Mettre en ligne",
   "branch": "feat/en-ligne",
   "seed": 2,
-  "mystery": {
-    "answer": "DEPLOYMENT",
-    "clue": "Mettre une nouvelle version de l'application en service.",
-    "fact": "Les équipes les plus performantes le font plusieurs fois par jour, par petits pas."
-  },
+  "mystery": {"answer": "DEPLOYMENT", "clue": "Mettre une nouvelle version de l'application en service.", "fact": "Les équipes les plus performantes le font plusieurs fois par jour, par petits pas."},
   "words": [
-    {
-      "answer": "STAGING",
-      "clue": "Environnement de recette, copie de la prod, avant la mise en service.",
-      "alt": [
-        "On y valide la version juste avant la production."
-      ],
-      "fact": "Plus il ressemble à la prod, moins on a de surprises."
-    },
-    {
-      "answer": "GITHUB",
-      "clue": "Plateforme qui héberge des dépôts Git et propose Actions.",
-      "alt": [
-        "`___.com/org/repo`"
-      ],
-      "fact": "Microsoft l'a rachetée en 2018."
-    },
-    {
-      "answer": "CULTURE",
-      "clue": "Le C de CALMS : les habitudes et valeurs partagées d'une équipe.",
-      "alt": [
-        "DevOps est d'abord cela, avant les outils."
-      ],
-      "fact": "La culture « sans reproche » aide à parler franchement des erreurs."
-    },
-    {
-      "answer": "STEP",
-      "clue": "Commande ou action à l'intérieur d'un job.",
-      "alt": [
-        "Une ligne `- run: npm test` en est une."
-      ],
-      "fact": "Si l'une échoue, les suivantes du même job ne sont pas lancées."
-    },
-    {
-      "answer": "NULL",
-      "clue": "Valeur YAML pour « rien », aussi écrite `~`.",
-      "alt": [
-        "`tag: ___` : la clé existe mais n'a pas de valeur."
-      ],
-      "fact": "Une clé sans rien après les deux-points a aussi cette valeur."
-    },
-    {
-      "answer": "STRING",
-      "clue": "Type de données : une chaîne de caractères.",
-      "alt": [
-        "`\"1.20\"` entre guillemets en YAML."
-      ],
-      "fact": "Sans guillemets, `1.20` devient le nombre 1.2."
-    },
-    {
-      "answer": "UBUNTU",
-      "clue": "Distribution Linux du runner `___-latest`.",
-      "alt": [
-        "`FROM ___:24.04`"
-      ],
-      "fact": "Le mot vient des langues bantoues et évoque l'humanité partagée."
-    },
-    {
-      "answer": "PUSH",
-      "clue": "Envoyer ses commits vers le dépôt distant.",
-      "alt": [
-        "`git ___ origin main`"
-      ],
-      "fact": "Le serveur le refuse s'il possède des commits absents de votre dépôt."
-    },
-    {
-      "answer": "PROXY",
-      "clue": "Intermédiaire qui relaie les requêtes entre client et serveur.",
-      "alt": [
-        "Nginx en « reverse » reçoit les requêtes et les passe aux serveurs."
-      ],
-      "fact": "Placé devant des serveurs, on parle de « reverse proxy »."
-    },
-    {
-      "answer": "README",
-      "clue": "Fichier qui présente un projet à l'ouverture du dépôt.",
-      "alt": [
-        "`___.md` à la racine."
-      ],
-      "fact": "GitHub l'affiche automatiquement sous la liste des fichiers."
-    },
-    {
-      "answer": "DISPATCH",
-      "clue": "`workflow____` : lancer un workflow à la main.",
-      "alt": [
-        "`repository____` : déclencher depuis l'extérieur via l'API."
-      ],
-      "fact": "Le bouton « Run workflow » n'apparaît qu'avec ce déclencheur sur la branche par défaut."
-    },
-    {
-      "answer": "WIKI",
-      "clue": "Site de documentation que toute l'équipe peut modifier.",
-      "alt": [
-        "GitHub en propose un onglet à côté du code."
-      ],
-      "fact": "Le mot hawaïen signifie « rapide »."
-    },
-    {
-      "answer": "METRIC",
-      "clue": "Mesure chiffrée suivie dans le temps : temps de réponse, erreurs.",
-      "alt": [
-        "Grafana en trace les courbes."
-      ],
-      "fact": "Une mesure qu'on ne regarde jamais ne sert à rien."
-    },
-    {
-      "answer": "DNS",
-      "clue": "Système qui traduit un nom de site en adresse IP.",
-      "alt": [
-        "`dig example.com` l'interroge."
-      ],
-      "fact": "Ses réponses sont mises en cache : un changement peut mettre du temps."
-    },
-    {
-      "answer": "PATHS",
-      "clue": "Filtre d'un workflow sur les fichiers modifiés.",
-      "alt": [
-        "`on.push.___: ['src/**']`"
-      ],
-      "fact": "On évite ainsi de relancer la CI pour une simple faute dans la doc."
-    },
-    {
-      "answer": "SHELL",
-      "clue": "Interpréteur de commandes, comme bash.",
-      "alt": [
-        "`___: bash` choisit celui d'une étape."
-      ],
-      "fact": "Sur Windows, les runners utilisent PowerShell par défaut."
-    },
-    {
-      "answer": "PLUGIN",
-      "clue": "Extension qui ajoute des tâches à Maven ou Gradle.",
-      "alt": [
-        "`maven-surefire-___` lance les tests."
-      ],
-      "fact": "Chaque objectif Maven est en réalité fourni par l'un d'eux."
-    },
-    {
-      "answer": "GITLAB",
-      "clue": "Plateforme avec CI intégrée, décrite dans `.___-ci.yml`.",
-      "alt": [
-        "Ses fusions s'appellent des merge requests."
-      ],
-      "fact": "Elle peut être installée sur ses propres serveurs."
-    },
-    {
-      "answer": "CODE",
-      "clue": "Le texte écrit par les développeurs.",
-      "alt": [
-        "Infrastructure as ___ : décrire les serveurs dans des fichiers."
-      ],
-      "fact": "Ce qui est versionné se relit, se teste et se restaure."
-    },
-    {
-      "answer": "TOIL",
-      "clue": "Travail manuel répétitif, sans valeur durable.",
-      "alt": [
-        "Le terme de Google SRE pour la corvée à automatiser."
-      ],
-      "fact": "Les équipes SRE de Google visent à le garder sous 50 % de leur temps."
-    },
-    {
-      "answer": "LOCAL",
-      "clue": "Qui se passe sur sa propre machine.",
-      "alt": [
-        "`___host` désigne la machine elle-même."
-      ],
-      "fact": "« Ça marche chez moi » : le local n'est pas la production."
-    },
-    {
-      "answer": "ONCALL",
-      "clue": "Être joignable pour intervenir en cas de panne, la nuit aussi.",
-      "alt": [
-        "La personne de garde cette semaine : « who is ___ ? »."
-      ],
-      "fact": "Un bon planning tourne pour ne pas épuiser toujours les mêmes."
-    },
-    {
-      "answer": "HEALTH",
-      "clue": "`/___` : route qu'on interroge pour savoir si le service va bien.",
-      "alt": [
-        "`___check` : test périodique d'un conteneur."
-      ],
-      "fact": "Elle doit rester rapide : on l'appelle très souvent."
-    },
-    {
-      "answer": "DEVOPS",
-      "clue": "Rapprocher développement et exploitation pour livrer vite et bien.",
-      "alt": [
-        "Contraction de deux métiers longtemps séparés."
-      ],
-      "fact": "Le mot s'est répandu avec les conférences DevOpsDays, lancées à Gand en 2009."
-    },
-    {
-      "answer": "DOWNLOAD",
-      "clue": "Récupérer un fichier sur sa machine ou son runner.",
-      "alt": [
-        "`actions/___-artifact` récupère un artefact."
-      ],
-      "fact": "Le cache des dépendances évite de tout retélécharger à chaque run."
-    },
-    {
-      "answer": "LINT",
-      "clue": "La passe qui épluche le style du code avant même les tests.",
-      "alt": [
-        "`npm run ___` : repère défauts et style sans exécuter le code."
-      ],
-      "fact": "Placé en tête de pipeline, il échoue vite et coûte peu."
-    },
-    {
-      "answer": "MODULE",
-      "clue": "Partie d'un projet qui se construit ou s'importe séparément.",
-      "alt": [
-        "`<___s>` liste les sous-projets d'un POM parent."
-      ],
-      "fact": "Maven construit les sous-projets dans l'ordre de leurs dépendances."
-    },
-    {
-      "answer": "QUEUE",
-      "clue": "File d'attente où les jobs patientent jusqu'à un runner libre.",
-      "alt": [
-        "Les jobs y patientent tant qu'aucun runner n'est libre. Nom anglais."
-      ],
-      "fact": "Si elle grossit, il manque des machines."
-    },
-    {
-      "answer": "DEPLOY",
-      "clue": "Installer et activer une version sur un serveur.",
-      "alt": [
-        "`kubectl apply` est une façon de le faire sur Kubernetes."
-      ],
-      "fact": "Déployer n'est pas forcément ouvrir aux utilisateurs : un feature flag peut tout cacher."
-    },
-    {
-      "answer": "BASH",
-      "clue": "Le shell par défaut des runners Linux.",
-      "alt": [
-        "`#!/usr/bin/env ___`"
-      ],
-      "fact": "Son nom signifie « Bourne-Again SHell »."
-    },
-    {
-      "answer": "BUILD",
-      "clue": "Compiler et assembler le code en un livrable.",
-      "alt": [
-        "`docker ___ .` fabrique une image."
-      ],
-      "fact": "Deux builds du même commit devraient donner le même résultat.",
-      "confusion": {
-        "with": "RELEASE",
-        "hint": "Ici, on fabrique le livrable à partir du code, à chaque commit."
-      }
-    },
-    {
-      "answer": "BACKUP",
-      "clue": "Copie de secours des données.",
-      "alt": [
-        "`pg_dump` en crée un pour PostgreSQL."
-      ],
-      "fact": "Une copie jamais restaurée est une copie dont on ne sait rien."
-    }
+    {"answer": "STAGING", "clue": "Environnement de recette, copie de la prod, avant la mise en service.", "alt": ["On y valide la version juste avant la production."], "fact": "Plus il ressemble à la prod, moins on a de surprises."},
+    {"answer": "GITHUB", "clue": "Plateforme qui héberge des dépôts Git et propose Actions.", "alt": ["`___.com/org/repo`"], "fact": "Microsoft l'a rachetée en 2018."},
+    {"answer": "CULTURE", "clue": "Le C de CALMS : les habitudes et valeurs partagées d'une équipe.", "alt": ["DevOps est d'abord cela, avant les outils."], "fact": "La culture « sans reproche » aide à parler franchement des erreurs."},
+    {"answer": "STEP", "clue": "Commande ou action à l'intérieur d'un job.", "alt": ["Une ligne `- run: npm test` en est une."], "fact": "Si l'une échoue, les suivantes du même job ne sont pas lancées."},
+    {"answer": "NULL", "clue": "Valeur YAML pour « rien », aussi écrite `~`.", "alt": ["`tag: ___` : la clé existe mais n'a pas de valeur."], "fact": "Une clé sans rien après les deux-points a aussi cette valeur."},
+    {"answer": "UBUNTU", "clue": "Distribution Linux du runner `___-latest`.", "alt": ["`FROM ___:24.04`"], "fact": "Le mot vient des langues bantoues et évoque l'humanité partagée."},
+    {"answer": "PUSH", "clue": "Envoyer ses commits vers le dépôt distant.", "alt": ["`git ___ origin main`"], "fact": "Le serveur le refuse s'il possède des commits absents de votre dépôt."},
+    {"answer": "PROXY", "clue": "Intermédiaire qui relaie les requêtes entre client et serveur.", "alt": ["Nginx en « reverse » reçoit les requêtes et les passe aux serveurs."], "fact": "Placé devant des serveurs, on parle de « reverse proxy »."},
+    {"answer": "README", "clue": "Fichier qui présente un projet à l'ouverture du dépôt.", "alt": ["`___.md` à la racine."], "fact": "GitHub l'affiche automatiquement sous la liste des fichiers."},
+    {"answer": "DISPATCH", "clue": "`workflow____` : lancer un workflow à la main.", "alt": ["`repository____` : déclencher depuis l'extérieur via l'API."], "fact": "Le bouton « Run workflow » n'apparaît qu'avec ce déclencheur sur la branche par défaut."},
+    {"answer": "WIKI", "clue": "Site de documentation que toute l'équipe peut modifier.", "alt": ["GitHub en propose un onglet à côté du code."], "fact": "Le mot hawaïen signifie « rapide »."},
+    {"answer": "METRIC", "clue": "Mesure chiffrée suivie dans le temps : temps de réponse, erreurs.", "alt": ["Grafana en trace les courbes."], "fact": "Une mesure qu'on ne regarde jamais ne sert à rien."},
+    {"answer": "DNS", "clue": "Système qui traduit un nom de site en adresse IP.", "alt": ["`dig example.com` l'interroge."], "fact": "Ses réponses sont mises en cache : un changement peut mettre du temps."},
+    {"answer": "PATHS", "clue": "Filtre d'un workflow sur les fichiers modifiés.", "alt": ["`on.push.___: ['src/**']`"], "fact": "On évite ainsi de relancer la CI pour une simple faute dans la doc."},
+    {"answer": "SHELL", "clue": "Interpréteur de commandes, comme bash.", "alt": ["`___: bash` choisit celui d'une étape."], "fact": "Sur Windows, les runners utilisent PowerShell par défaut."},
+    {"answer": "PLUGIN", "clue": "Extension qui ajoute des tâches à Maven ou Gradle.", "alt": ["`maven-surefire-___` lance les tests."], "fact": "Chaque objectif Maven est en réalité fourni par l'un d'eux."},
+    {"answer": "GITLAB", "clue": "Plateforme avec CI intégrée, décrite dans `.___-ci.yml`.", "alt": ["Ses fusions s'appellent des merge requests."], "fact": "Elle peut être installée sur ses propres serveurs."},
+    {"answer": "CODE", "clue": "Le texte écrit par les développeurs.", "alt": ["Infrastructure as ___ : décrire les serveurs dans des fichiers."], "fact": "Ce qui est versionné se relit, se teste et se restaure."},
+    {"answer": "TOIL", "clue": "Travail manuel répétitif, sans valeur durable.", "alt": ["Le terme de Google SRE pour la corvée à automatiser."], "fact": "Les équipes SRE de Google visent à le garder sous 50 % de leur temps."},
+    {"answer": "LOCAL", "clue": "Qui se passe sur sa propre machine.", "alt": ["`___host` désigne la machine elle-même."], "fact": "« Ça marche chez moi » : le local n'est pas la production."},
+    {"answer": "ONCALL", "clue": "Être joignable pour intervenir en cas de panne, la nuit aussi.", "alt": ["La personne de garde cette semaine : « who is ___ ? »."], "fact": "Un bon planning tourne pour ne pas épuiser toujours les mêmes."},
+    {"answer": "HEALTH", "clue": "`/___` : route qu'on interroge pour savoir si le service va bien.", "alt": ["`___check` : test périodique d'un conteneur."], "fact": "Elle doit rester rapide : on l'appelle très souvent."},
+    {"answer": "DEVOPS", "clue": "Rapprocher développement et exploitation pour livrer vite et bien.", "alt": ["Contraction de deux métiers longtemps séparés."], "fact": "Le mot s'est répandu avec les conférences DevOpsDays, lancées à Gand en 2009."},
+    {"answer": "DOWNLOAD", "clue": "Récupérer un fichier sur sa machine ou son runner.", "alt": ["`actions/___-artifact` récupère un artefact."], "fact": "Le cache des dépendances évite de tout retélécharger à chaque run."},
+    {"answer": "LINT", "clue": "La passe qui épluche le style du code avant même les tests.", "alt": ["`npm run ___` : repère défauts et style sans exécuter le code."], "fact": "Placé en tête de pipeline, il échoue vite et coûte peu."},
+    {"answer": "MODULE", "clue": "Partie d'un projet qui se construit ou s'importe séparément.", "alt": ["`<___s>` liste les sous-projets d'un POM parent."], "fact": "Maven construit les sous-projets dans l'ordre de leurs dépendances."},
+    {"answer": "QUEUE", "clue": "File d'attente où les jobs patientent jusqu'à un runner libre.", "alt": ["Les jobs y patientent tant qu'aucun runner n'est libre. Nom anglais."], "fact": "Si elle grossit, il manque des machines."},
+    {"answer": "DEPLOY", "clue": "Installer et activer une version sur un serveur.", "alt": ["`kubectl apply` est une façon de le faire sur Kubernetes."], "fact": "Déployer n'est pas forcément ouvrir aux utilisateurs : un feature flag peut tout cacher."},
+    {"answer": "BASH", "clue": "Le shell par défaut des runners Linux.", "alt": ["`#!/usr/bin/env ___`"], "fact": "Son nom signifie « Bourne-Again SHell »."},
+    {"answer": "BUILD", "clue": "Compiler et assembler le code en un livrable.", "alt": ["`docker ___ .` fabrique une image."], "fact": "Deux builds du même commit devraient donner le même résultat.", "confusion": {"with": "RELEASE", "hint": "Ici, on fabrique le livrable à partir du code, à chaque commit."}},
+    {"answer": "BACKUP", "clue": "Copie de secours des données.", "alt": ["`pg_dump` en crée un pour PostgreSQL."], "fact": "Une copie jamais restaurée est une copie dont on ne sait rien."},
+    {"answer": "TRUNK", "clue": "En « ___-based development », chacun fusionne souvent dans la branche principale.", "alt": ["Le tronc commun, où les branches courtes reviennent vite."], "fact": "Des drapeaux de fonctionnalité permettent d'y fusionner du travail inachevé."}
   ],
   "layout": [
     "10 3 down STAGING",
@@ -277,7 +45,6 @@
     "12 7 down CULTURE",
     "5 9 across STEP",
     "15 9 down NULL",
-    "12 5 down STRING",
     "16 7 across UBUNTU",
     "5 12 down PUSH",
     "1 5 down PROXY",
@@ -303,6 +70,7 @@
     "5 0 across DEPLOY",
     "18 1 across BASH",
     "1 0 down BUILD",
-    "1 0 across BACKUP"
+    "1 0 across BACKUP",
+    "13 5 down TRUNK"
   ]
 }

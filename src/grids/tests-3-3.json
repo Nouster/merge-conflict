@@ -37,7 +37,7 @@
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
       "dir": "across",
       "row": 0,
       "col": 5,
@@ -49,7 +49,7 @@
       "fact": "Un chemin CSS qui dépend de la mise en page casse au moindre changement de style."
     },
     {
-      "number": 7,
+      "number": 6,
       "dir": "across",
       "row": 1,
       "col": 1,
@@ -63,6 +63,18 @@
     {
       "number": 8,
       "dir": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "RUN",
+      "clue": "`npx vitest ___` : exécuter une fois, sans surveiller les fichiers.",
+      "alt": [
+        "`k6 ___ load.js`"
+      ],
+      "fact": "La commande npm test est un raccourci de npm run test."
+    },
+    {
+      "number": 9,
+      "dir": "across",
       "row": 3,
       "col": 0,
       "answer": "HOST",
@@ -73,7 +85,7 @@
       "fact": "Avec Docker, l'adresse d'un conteneur change selon la machine : mieux vaut la demander que la coder."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 5,
@@ -85,7 +97,7 @@
       "fact": "Un point d'arrêt placé dans la fonction survolée interrompt quand même l'exécution."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -97,7 +109,7 @@
       "fact": "Des JVM séparées isolent les champs statiques, mais pas la base de données ni les fichiers."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 6,
       "col": 6,
@@ -109,7 +121,7 @@
       "fact": "Un exemple de composant écrit pour Storybook peut aussi servir de point de départ à un test."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 7,
       "col": 0,
@@ -121,7 +133,7 @@
       "fact": "Injecter une horloge dans le code évite d'avoir à truquer le temps de toute la machine."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "across",
       "row": 8,
       "col": 3,
@@ -131,18 +143,6 @@
         "`Falsifying example: test_tri(xs=[0, 0])` : sortie de quelle librairie Python ?"
       ],
       "fact": "Quand un cas échoue, l'outil le réduit à l'exemple le plus simple avant de l'afficher."
-    },
-    {
-      "number": 21,
-      "dir": "across",
-      "row": 10,
-      "col": 6,
-      "answer": "VISITOR",
-      "clue": "`<R> R accept(___<R> v);` : double dispatch pour parcourir un AST.",
-      "alt": [
-        "`Files.walkFileTree(tmp, new SimpleFile___<>() {…})` : vider un dossier."
-      ],
-      "fact": "Les outils de mutation et les linters parcourent souvent le code avec ce patron de conception."
     },
     {
       "number": 22,
@@ -232,18 +232,6 @@
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "SALT",
-      "clue": "`BCrypt.gen___()` : deux résultats différents pour un même mot de passe.",
-      "alt": [
-        "`pbkdf2_sha256$600000$___$clé` : la partie aléatoire stockée par Django."
-      ],
-      "fact": "On ne compare jamais deux empreintes de mot de passe : on vérifie le mot de passe contre l'empreinte."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
       "col": 5,
       "answer": "STRESS",
       "clue": "`___-ng --cpu 8` pendant `npm test` : affamer la machine révèle les courses.",
@@ -253,7 +241,7 @@
       "fact": "Charger la machine pendant la suite fait souvent apparaître des courses invisibles sur un poste au repos."
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
       "row": 0,
       "col": 7,
@@ -265,7 +253,7 @@
       "fact": "Mockito permet d'assouplir un seul stubbing, ce qui évite de relâcher toute la classe."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "down",
       "row": 0,
       "col": 9,
@@ -277,7 +265,7 @@
       "fact": "Avec cette annotation JUnit, des apostrophes simples protègent une valeur qui contient une virgule."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
       "row": 0,
       "col": 11,
@@ -289,7 +277,19 @@
       "fact": "Une pagination par décalage saute ou répète des lignes si des données arrivent entre deux pages."
     },
     {
-      "number": 10,
+      "number": 7,
+      "dir": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "ACT",
+      "clue": "La deuxième étape du motif Arrange, ___, Assert.",
+      "alt": [
+        "`// ___\nvar total = cart.total();`"
+      ],
+      "fact": "Le motif Arrange, Act, Assert se lit comme Given, When, Then : préparer, agir, vérifier."
+    },
+    {
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 0,
@@ -301,7 +301,7 @@
       "fact": "Dans Testing Library, cette famille de requêtes renvoie une promesse et réessaie jusqu'au délai."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 2,
@@ -313,7 +313,7 @@
       "fact": "Sans ORDER BY, une base ne garantit pas l'ordre des lignes renvoyées."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 4,
@@ -325,7 +325,7 @@
       "fact": "Le terme vient du transport : c'est la charge qui rapporte de l'argent, par opposition au carburant."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 8,
       "col": 6,
@@ -337,7 +337,7 @@
       "fact": "Kent Beck conseille de revenir à de plus petits pas dès qu'une solution évidente échoue."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 8,
       "col": 8,
@@ -349,7 +349,7 @@
       "fact": "Python change par défaut l'empreinte des chaînes à chaque lancement pour gêner certaines attaques."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -361,7 +361,7 @@
       "fact": "La latence grimpe souvent bien avant qu'une ressource soit occupée à cent pour cent."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 8,
       "col": 12,
@@ -373,7 +373,7 @@
       "fact": "Remplacer les identifiants et les dates à l'écriture d'un snapshot évite des différences à chaque exécution."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 1,

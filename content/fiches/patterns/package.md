@@ -2,7 +2,7 @@
 mot: "PACKAGE"
 titre: "Package"
 niveau: 3
-voir_aussi: ["INBOUND", "PADDING", "LAYERING"]
+voir_aussi: ["INBOUND", "LAYERING"]
 docs:
   - titre: "Refactoring.Guru – Catalogue des patrons"
     url: https://refactoring.guru/fr/design-patterns/catalog

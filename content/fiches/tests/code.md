@@ -2,7 +2,7 @@
 mot: CODE
 titre: "Code"
 niveau: 1
-voir_aussi: [TEST, REVIEW, LINT]
+voir_aussi: [TEST, REVIEW]
 docs:
   - titre: "Jest – Démarrage"
     url: https://jestjs.io/docs/getting-started

@@ -4,11 +4,7 @@
   "title": "Traquer un bug",
   "branch": "fix/enquete",
   "seed": 1,
-  "mystery": {
-    "answer": "DEBUG",
-    "clue": "Traquer puis éliminer l'origine d'un comportement anormal du programme.",
-    "fact": "En 1947, l'équipe de Grace Hopper a collé un vrai papillon de nuit trouvé dans un relais sur son journal."
-  },
+  "mystery": {"answer": "DEBUG", "clue": "Traquer puis éliminer l'origine d'un comportement anormal du programme.", "fact": "En 1947, l'équipe de Grace Hopper a collé un vrai papillon de nuit trouvé dans un relais sur son journal."},
   "words": [
     {"answer": "EMPTY", "clue": "Se dit d'une liste ou d'un texte sans aucun élément : un cas limite à tester.", "alt": ["`assertTrue(\"\".is___());` : la chaîne ne contient aucun caractère."], "fact": "Une liste vide et `null` sont deux cas différents : un bon test vérifie les deux."},
     {"answer": "CLOSE", "clue": "Fermer un navigateur ou un fichier à la fin d'un test pour libérer ses ressources.", "alt": ["`await browser.___();` : dernière ligne d'un script Playwright."], "fact": "En Java, un bloc try-with-resources ferme la ressource même si le test échoue."},
@@ -28,8 +24,6 @@
     {"answer": "ARRAY", "clue": "Suite d'éléments rangés par index, comparée en Jest avec `toEqual`.", "alt": ["`[1, 2, 3]` : type de cette valeur en JavaScript (mot anglais)."], "fact": "`toBe` échoue sur deux listes identiques mais distinctes : il compare les références."},
     {"answer": "CRASH", "clue": "Plantage brutal qui interrompt net un programme ou un onglet.", "alt": ["`page.on('___', () => console.log('onglet planté'));`"], "fact": "Après un tel incident, la page Playwright ne répond plus : il faut en ouvrir une autre."},
     {"answer": "ARGS", "clue": "Nom habituel du tableau reçu par `main`, lu depuis la ligne de commande.", "alt": ["`chromium.launch({ ___: ['--lang=fr'] })` : options passées au navigateur."], "fact": "En Java, le nom est libre : seul le type `String[]` (ou `String...`) compte."},
-    {"answer": "GRADLE", "clue": "Outil de build Java au logo d'éléphant, configuré en Groovy ou en Kotlin.", "alt": ["Son « wrapper » `./___w test` lance les tests sans installation préalable."], "fact": "Une tâche de test dont rien n'a changé est marquée `UP-TO-DATE` et n'est pas rejouée."},
-    {"answer": "ARG", "clue": "Valeur unique transmise à la page : `page.evaluate(fn, ___)`.", "alt": ["Instruction Dockerfile : variable qui n'existe que pendant la construction."], "fact": "`page.evaluate` n'accepte qu'une seule valeur en plus de la fonction : grouper dans un objet."},
     {"answer": "OPEN", "clue": "Ouvrir, en anglais : `npx playwright ___` lance un navigateur sur une adresse.", "alt": ["`npx cypress ___` affiche l'interface graphique pour choisir les tests."], "fact": "La commande Playwright du même nom permet d'explorer une page sans écrire de test."},
     {"answer": "SERVER", "clue": "Programme qui attend les requêtes ; Playwright peut le démarrer avant les tests.", "alt": ["`web___` : clé de `playwright.config` qui lance l'application à tester."], "fact": "L'option `reuseExistingServer` évite d'en relancer un quand il tourne déjà en local."},
     {"answer": "STATIC", "clue": "Mot-clé Java exigé par défaut sur une méthode `@BeforeAll` de JUnit 5.", "alt": ["Analyse qui lit le code sans l'exécuter : on la dit « ___ » (même mot en anglais)."], "fact": "Avec `@TestInstance(Lifecycle.PER_CLASS)`, JUnit n'exige plus ce mot-clé."},
@@ -41,7 +35,9 @@
     {"answer": "WAIT", "clue": "Attendre, en anglais : Playwright le fait seul avant de cliquer.", "alt": ["`locator.___For()` : patiente jusqu'à ce que l'élément soit visible."], "fact": "Une pause fixe ralentit les tests et les rend instables : mieux vaut attendre une condition."},
     {"answer": "LINTER", "clue": "Outil qui signale variables inutilisées et maladresses sans exécuter le code.", "alt": ["Ruff pour Python et RuboCop pour Ruby appartiennent à cette famille d'outils."], "fact": "Certains de ces outils corrigent seuls une partie des problèmes, comme ESLint avec `--fix`."},
     {"answer": "PERCENT", "clue": "Le « % » écrit en anglais : un seuil de couverture s'exprime ainsi.", "alt": ["`80 ___` : en anglais, ce que représentent 80 lignes couvertes sur 100."], "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : une ligne exécutée peut rester non vérifiée."},
-    {"answer": "REQUEST", "clue": "Demande HTTP envoyée par un client, qui attend une réponse.", "alt": ["`async ({ ___ }) => { await ___.get('/api'); }` : test d'API Playwright."], "fact": "La fixture Playwright de ce nom appelle une API sans ouvrir de page."}
+    {"answer": "REQUEST", "clue": "Demande HTTP envoyée par un client, qui attend une réponse.", "alt": ["`async ({ ___ }) => { await ___.get('/api'); }` : test d'API Playwright."], "fact": "La fixture Playwright de ce nom appelle une API sans ouvrir de page."},
+    {"answer": "JMETER", "clue": "Outil d'Apache pour les tests de charge, avec une interface graphique.", "alt": ["`___ -n -t plan.jmx` lance un tir en ligne de commande."], "fact": "Son interface sert à préparer les tirs, pas à les exécuter."},
+    {"answer": "READ", "clue": "`fs.___FileSync('rapport.json')` : relire un résultat dans un test Node.", "alt": ["Après l'écriture, le test d'intégration doit ___ la valeur en base."], "fact": "Vérifier par une relecture prouve que l'écriture a vraiment eu lieu."}
   ],
   "layout": [
     "11 4 down EMPTY",
@@ -62,8 +58,6 @@
     "15 0 across ARRAY",
     "18 0 across CRASH",
     "15 3 down ARGS",
-    "18 6 across GRADLE",
-    "16 6 down ARG",
     "1 0 across OPEN",
     "13 1 down SERVER",
     "2 5 across STATIC",
@@ -75,6 +69,8 @@
     "1 7 down WAIT",
     "4 8 down LINTER",
     "9 6 across PERCENT",
-    "8 10 down REQUEST"
+    "8 10 down REQUEST",
+    "13 6 down JMETER",
+    "18 6 across READ"
   ]
 }

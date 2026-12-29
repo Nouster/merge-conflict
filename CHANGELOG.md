@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- fix: Words that did not belong to their branch (such as agile ceremonies in DevOps) have been replaced, and the grids concerned were rebuilt
 - feat: Everything that unfolds now shows the same round chevron, pointing down when closed and up when open
 - feat: Every chip in Setup now shows its universe, and a new tab lets you pick and plug chips by universe
 - feat: A tab bar brings Branches, Notions and Setup one tap away, and tells you when a new chip is within reach

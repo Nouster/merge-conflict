@@ -22,7 +22,7 @@
       ],
       [
         16,
-        0
+        2
       ],
       [
         0,
@@ -49,12 +49,12 @@
         7
       ],
       [
-        12,
-        2
+        7,
+        5
       ],
       [
-        16,
-        4
+        10,
+        3
       ]
     ]
   },
@@ -204,7 +204,7 @@
       "fact": "Sans lui, un service lent bloque ses appelants."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 6,
@@ -216,16 +216,16 @@
       "fact": "Le nom vient de l'électricité."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
-      "answer": "MIXIN",
-      "clue": "Comportement greffé à des classes sans rapport ; son nom anglais évoque un mélange.",
+      "answer": "PIMPL",
+      "clue": "`class Widget { struct Impl; std::unique_ptr<Impl> p; };` : idiome C++.",
       "alt": [
-        "En Java, une interface à méthodes `default` s'en rapproche."
+        "Idiome C++ qui cache les membres privés derrière un pointeur vers l'implémentation."
       ],
-      "fact": "Le mot viendrait d'un glacier qui mélangeait des garnitures."
+      "fact": "Il évite de recompiler tous les fichiers clients quand l'intérieur change."
     },
     {
       "number": 27,
@@ -427,6 +427,18 @@
       "number": 24,
       "dir": "down",
       "row": 15,
+      "col": 4,
+      "answer": "FLAG",
+      "clue": "`if (features.isOn(\"new-cart\"))` : un feature ___.",
+      "alt": [
+        "Interrupteur qui active une fonctionnalité sans redéployer."
+      ],
+      "fact": "Chacun de ces interrupteurs oubliés devient une dette : on les retire."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
       "col": 6,
       "answer": "BEAN",
       "clue": "Objet créé et géré par le conteneur Spring.",
@@ -434,18 +446,6 @@
         "`@___ Clock clock() { return Clock.systemUTC(); }`"
       ],
       "fact": "JavaBean désigne aussi une convention plus ancienne."
-    },
-    {
-      "number": 26,
-      "dir": "down",
-      "row": 16,
-      "col": 4,
-      "answer": "NAN",
-      "clue": "Résultat flottant indéfini, qui n'est égal à rien, même à lui-même.",
-      "alt": [
-        "`0.0 / 0.0` affiche ___."
-      ],
-      "fact": "`Double.isNaN` sert à la détecter."
     }
   ]
 }

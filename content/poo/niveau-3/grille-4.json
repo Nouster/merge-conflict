@@ -4,15 +4,10 @@
   "title": "Concurrence",
   "branch": "fix/parallele",
   "seed": 1,
-  "mystery": {
-    "answer": "CONCURRENCY",
-    "clue": "Des tâches avancent par tranches, même sur un seul cœur, et partagent des données.",
-    "fact": "Les bugs de ce genre dépendent du timing : un test qui passe cent fois peut échouer à la cent unième."
-  },
+  "mystery": {"answer": "CONCURRENCY", "clue": "Des tâches avancent par tranches, même sur un seul cœur, et partagent des données.", "fact": "Les bugs de ce genre dépendent du timing : un test qui passe cent fois peut échouer à la cent unième."},
   "words": [
     {"answer": "LIVELOCK", "clue": "`// ils se cèdent le passage sans\n// fin, actifs sans avancer : ___`", "alt": ["`while (autre.veut()) ceder();\n// des deux côtés : ___`"], "fact": "Contrairement à l'interblocage, les fils ne sont pas bloqués."},
     {"answer": "VALUES", "clue": "`Jour.___() // toutes les constantes`", "alt": ["`for (var j : Jour.___()) {}`"], "fact": "La méthode renvoie une copie à chaque appel."},
-    {"answer": "JSHELL", "clue": "`$ ___\n___> int x = 2 + 2`", "alt": ["`___> /exit`"], "fact": "Il n'exige ni classe ni `main`."},
     {"answer": "CLOSURE", "clue": "`int seuil = 10;\nx -> x > seuil // ___`", "alt": ["`// fonction + variables capturées\n// = ___`"], "fact": "En Java, les variables capturées doivent être effectivement finales."},
     {"answer": "JAVA", "clue": "`$ ___ -XX:+PrintFlagsFinal -version`", "alt": ["`$ ___ Main.___`"], "fact": "Les paquets en `java.` sont réservés au JDK."},
     {"answer": "LAMBDA", "clue": "`Runnable r = () -> {}; // ___`", "alt": ["`invokedynamic // derrière une ___`"], "fact": "`this` y désigne l'objet englobant, pas la lambda."},
@@ -25,7 +20,6 @@
     {"answer": "DEEPCOPY", "clue": "`// copier l'objet ET tout ce\n// qu'il référence : ___`", "alt": ["`b.items = a.items.stream()\n  .map(Item::new).toList(); // ___`"], "fact": "La sérialisation permet d'en faire une, mais elle est lente."},
     {"answer": "GROUPING", "clue": "`Collectors.___By(Person::ville)`", "alt": ["`.collect(___By(f, counting()))`"], "fact": "Sans second collecteur, le résultat est une `Map` de listes."},
     {"answer": "IDE", "clue": "`// Run configuration, points\n// d'arrêt : dans l'___`", "alt": ["`// IntelliJ, Eclipse : un ___`"], "fact": "Il indexe le projet pour naviguer vite."},
-    {"answer": "EXPORTS", "clue": "`module lib {\n  ___ lib.api;\n}`", "alt": ["`// ouvre le paquet aux autres\n// modules : ___ lib.api;`"], "fact": "Un paquet non exporté reste privé au module."},
     {"answer": "TELL", "clue": "`// ___, don't ask`", "alt": ["`if (c.getSolde() > p) c.set…\n// mieux : c.payer(p) // « ___ »`"], "fact": "Ce principe garde la logique près des données."},
     {"answer": "FACADE", "clue": "`Files.readString(p)\n// cache flux et encodage : ___`", "alt": ["`class Boutique {\n  void commander() { a(); b(); }\n} // patron ___`"], "fact": "Elle ne bloque pas l'accès au sous-système."},
     {"answer": "OUTER", "clue": "`___.this.x // classe englobante`", "alt": ["`class ___ { class Inner {} }`"], "fact": "Une classe `static` imbriquée n'a pas d'objet englobant."},
@@ -37,16 +31,17 @@
     {"answer": "HASNEXT", "clue": "`while (it.___()) it.next();`", "alt": ["`if (sc.___()) sc.next();`"], "fact": "Sur un `Scanner`, il peut bloquer en attendant la saisie."},
     {"answer": "LATCH", "clue": "`CountDown___ l =\n  new CountDown___(3);\nl.await();`", "alt": ["`l.countDown(); // l : un ___`"], "fact": "Il ne se réinitialise pas."},
     {"answer": "MONITOR", "clue": "`// wait() et notify() exigent de\n// détenir le ___ de l'objet`", "alt": ["`// synchronized prend le ___\n// de l'objet`"], "fact": "`synchronized` l'acquiert et le libère."},
-    {"answer": "JVM", "clue": "`$ java -XX:+UseZGC App\n// option de la ___`", "alt": ["`Error occurred during\ninitialization of VM // la ___`"], "fact": "Elle vérifie le bytecode avant de l'exécuter."},
     {"answer": "ARGS", "clue": "`main(String[] ___)`", "alt": ["`___[0] // 1er paramètre du shell`"], "fact": "Les guillemets du shell regroupent un argument."},
     {"answer": "CANONICAL", "clue": "`record R(int a) {\n  R { … } // compact ___ constructor`", "alt": ["`record R(int a) {\n  R(int a) {…} // constructeur ___`"], "fact": "Il peut valider ou copier les arguments."},
     {"answer": "CONDITION", "clue": "`var c = lock.new___();`", "alt": ["`c.await(); // c : une ___`"], "fact": "Elle permet plusieurs files d'attente sur un même verrou."},
-    {"answer": "VIEW", "clue": "`map.keySet() // reflète la table :\n// une ___`", "alt": ["`list.subList(0, 2) // une ___`"], "fact": "La copier évite les surprises."}
+    {"answer": "VIEW", "clue": "`map.keySet() // reflète la table :\n// une ___`", "alt": ["`list.subList(0, 2) // une ___`"], "fact": "La copier évite les surprises."},
+    {"answer": "YIELD", "clue": "`String s = switch (n) {\n  default -> { ___ \"x\"; }\n};`", "alt": ["`case 1 -> {\n  ___ 10; // valeur du switch\n}`"], "fact": "`Thread.yield()` existe aussi et n'est qu'un indice pour l'ordonnanceur."},
+    {"answer": "ARRAY", "clue": "`int[] t = new int[3];\n// un ___`", "alt": ["`String[] args\n// un ___ de chaînes`"], "fact": "Ses indices commencent à 0."},
+    {"answer": "INNER", "clue": "`Outer.___Class x = o.new ___Class();`", "alt": ["`// classe liée à son objet externe\n// ___ class`"], "fact": "Elle garde une référence cachée vers l'objet englobant."}
   ],
   "layout": [
     "13 4 across LIVELOCK",
     "13 6 down VALUES",
-    "0 8 down JSHELL",
     "3 2 across CLOSURE",
     "15 2 down JAVA",
     "13 8 down LAMBDA",
@@ -59,7 +54,6 @@
     "0 0 down DEEPCOPY",
     "0 6 down GROUPING",
     "9 5 down IDE",
-    "1 2 across EXPORTS",
     "15 10 down TELL",
     "8 7 down FACADE",
     "3 4 down OUTER",
@@ -71,10 +65,12 @@
     "4 12 down HASNEXT",
     "4 8 across LATCH",
     "0 10 down MONITOR",
-    "0 8 across JVM",
     "6 9 across ARGS",
     "9 0 across CANONICAL",
     "9 0 down CONDITION",
-    "15 12 down VIEW"
+    "15 12 down VIEW",
+    "1 8 down YIELD",
+    "1 4 across ARRAY",
+    "2 8 across INNER"
   ]
 }

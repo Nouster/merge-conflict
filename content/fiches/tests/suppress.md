@@ -2,7 +2,7 @@
 mot: SUPPRESS
 titre: "Suppression d'avertissements"
 niveau: 3
-voir_aussi: [LINT, WARNING, ANNOTATION]
+voir_aussi: [WARNING, ANNOTATION]
 docs:
   - titre: "Java API – SuppressWarnings"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/SuppressWarnings.html

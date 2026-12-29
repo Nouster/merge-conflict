@@ -4,11 +4,7 @@
   "title": "Documenter son API",
   "branch": "docs/api",
   "seed": 5,
-  "mystery": {
-    "answer": "DOCUMENTATION",
-    "clue": "Ensemble des guides, références et exemples qui expliquent comment utiliser une API",
-    "fact": "Une spécification OpenAPI décrit l'API dans un fichier JSON ou YAML, et des outils en tirent la documentation."
-  },
+  "mystery": {"answer": "DOCUMENTATION", "clue": "Ensemble des guides, références et exemples qui expliquent comment utiliser une API", "fact": "Une spécification OpenAPI décrit l'API dans un fichier JSON ou YAML, et des outils en tirent la documentation."},
   "words": [
     {"answer": "PORTAL", "clue": "Espace web qui réunit documentation, clés d'accès et tutoriels pour développeurs", "alt": ["Page d'accueil où un développeur s'inscrit et récupère ses identifiants"], "fact": "Beaucoup de portails proposent un bac à sable pour tester les appels avant la production."},
     {"answer": "SLA", "clue": "Engagement contractuel sur le taux de disponibilité d'un service", "alt": ["Contrat fixant la disponibilité minimale promise par un fournisseur"], "fact": "Une disponibilité de 99,9 % autorise environ 8 h 45 d'indisponibilité par an."},
@@ -17,7 +13,6 @@
     {"answer": "MODEL", "clue": "Description réutilisable de la forme d'un objet échangé avec l'API", "alt": ["Gabarit décrivant les champs et types d'un objet JSON échangé avec l'API"], "fact": "Les schémas OpenAPI s'inspirent de JSON Schema, un standard de description de données."},
     {"answer": "ACTION", "clue": "Dans Redux, objet décrivant un changement d'état, envoyé au store", "alt": ["Dans Redux, message qu'un composant envoie pour déclencher une mise à jour"], "fact": "Dans Redux, une action est un simple objet JavaScript qui doit contenir une propriété type."},
     {"answer": "NOTNULL", "clue": "Contrainte SQL qui interdit une valeur absente dans une colonne", "alt": ["Règle de base de données obligeant chaque ligne à avoir une valeur"], "fact": "En SQL, NULL n'est égal à aucune valeur, pas même à un autre NULL."},
-    {"answer": "README", "clue": "Fichier d'accueil d'un dépôt, écrit en Markdown et lu en premier", "alt": ["Document d'entrée d'un projet présentant son but et son installation"], "fact": "Le fichier README.md s'affiche automatiquement sur la page d'accueil d'un dépôt GitHub."},
     {"answer": "RELEASE", "clue": "Version figée d'un logiciel, publiée et étiquetée pour les utilisateurs", "alt": ["Mise à disposition officielle d'une version, avec numéro et notes"], "fact": "Dans le versionnage sémantique, incrémenter la version majeure signale un changement incompatible."},
     {"answer": "RAML", "clue": "Langage de description d'API écrit en YAML, concurrent d'OpenAPI", "alt": ["Format YAML qui décrit ressources et méthodes d'une API"], "fact": "RAML signifie RESTful API Modeling Language."},
     {"answer": "COMPONENT", "clue": "Brique d'interface isolée, avec sa structure et son style, réutilisable", "alt": ["Élément d'interface encapsulé, réutilisable dans plusieurs pages"], "fact": "Les Web Components reposent sur trois standards : Custom Elements, Shadow DOM et HTML Templates."},
@@ -34,14 +29,16 @@
     {"answer": "BRUNO", "clue": "Client d'API open source dont les requêtes sont stockées dans des fichiers", "alt": ["Alternative à Postman qui versionne ses requêtes dans le dépôt Git"], "fact": "Bruno stocke ses collections dans des fichiers texte, ce qui facilite leur versionnement avec Git."},
     {"answer": "COLLECTION", "clue": "Groupe de requêtes d'API sauvegardées pour les rejouer, dans Postman", "alt": ["Ensemble ordonné de requêtes partageable avec une équipe"], "fact": "Postman peut exporter une collection au format JSON pour la partager ou la versionner."},
     {"answer": "FEEDBACK", "clue": "Retour qu'un lecteur adresse aux auteurs, souvent via un formulaire", "alt": ["Avis recueilli sous forme de bouton « utile » ou de commentaire"], "fact": "Le terme rétroaction est un équivalent français de feedback, notamment en automatique."},
-    {"answer": "TOLERANT", "clue": "Qualifie un lecteur qui ignore les champs inconnus au lieu de planter", "alt": ["Principe de robustesse : strict à l'envoi, souple à la réception"], "fact": "Cette idée rejoint la loi de Postel, du nom de Jon Postel, éditeur de la RFC 793."},
     {"answer": "CREATE", "clue": "Opération CRUD qui ajoute un enregistrement, souvent envoyée en POST", "alt": ["Premier verbe du CRUD, avec lire, mettre à jour et supprimer"], "fact": "CRUD désigne les quatre opérations de base : Create, Read, Update, Delete."},
     {"answer": "READER", "clue": "Logiciel d'assistance qui lit une page à voix haute", "alt": ["Outil d'accessibilité qui annonce les boutons et liens d'une page"], "fact": "Les lecteurs d'écran s'appuient sur l'arbre d'accessibilité, pas directement sur le rendu visuel."},
     {"answer": "REDOC", "clue": "Générateur de pages de documentation à partir d'un fichier OpenAPI", "alt": ["Outil qui met en page une spécification sur trois panneaux, sans édition"], "fact": "Une page statique peut être produite à partir d'un fichier OpenAPI, sans serveur d'API nécessaire."},
     {"answer": "BETA", "clue": "Version d'essai publique, encore susceptible de changer avant la sortie", "alt": ["Étape de test qui suit l'alpha et précède la sortie officielle"], "fact": "Dans l'alphabet grec, alpha est suivi de bêta, d'où ces noms pour les phases de test."},
     {"answer": "SUMMARY", "clue": "Résumé court qui condense un contenu plus long, souvent en tête de page", "alt": ["Balise HTML donnant le titre cliquable d'un bloc qui se déplie"], "fact": "En HTML, la balise summary s'utilise dans details pour afficher un titre cliquable."},
     {"answer": "SUPPORT", "clue": "Assistance fournie aux clients d'une API, parfois payante, avec délais", "alt": ["Aide technique et canaux de contact proposés par un éditeur"], "fact": "Un contrat de support peut prévoir un délai de réponse garanti selon la gravité."},
-    {"answer": "QUOTA", "clue": "Part d'appels allouée à chaque client par jour ou par mois, avant tout refus", "alt": ["Limite de consommation fixée par un fournisseur ; la dépasser déclenche une erreur 429"], "fact": "Une erreur HTTP 429 signale qu'un client a envoyé trop de requêtes sur une période donnée."}
+    {"answer": "QUOTA", "clue": "Part d'appels allouée à chaque client par jour ou par mois, avant tout refus", "alt": ["Limite de consommation fixée par un fournisseur ; la dépasser déclenche une erreur 429"], "fact": "Une erreur HTTP 429 signale qu'un client a envoyé trop de requêtes sur une période donnée."},
+    {"answer": "CONTRACT", "clue": "`openapi.yaml` sert de ___ entre front et back.", "alt": ["« ___ testing » : vérifier que client et serveur s'accordent."], "fact": "Dans les tests « consumer-driven », chaque client écrit les attentes que le serveur doit respecter."},
+    {"answer": "DOT", "clue": "`api.example.com.` : chaque ___ sépare un niveau DNS.", "alt": ["Séparateur dans `user.address.city`, en anglais."], "fact": "Dans un nom de domaine, le plus général est à droite : on lit de droite à gauche."},
+    {"answer": "AVRO", "clue": "Sérialisation binaire dont le schéma est écrit en JSON.", "alt": ["`.avsc` : le fichier de schéma de ce format."], "fact": "Un fichier Avro embarque son schéma : on peut le relire même si le code a changé."}
   ],
   "layout": [
     "6 0 across PORTAL",
@@ -51,7 +48,6 @@
     "18 6 across MODEL",
     "6 4 down ACTION",
     "12 10 down NOTNULL",
-    "3 5 across README",
     "6 2 down RELEASE",
     "3 5 down RAML",
     "14 2 across COMPONENT",
@@ -68,13 +64,15 @@
     "16 8 across BRUNO",
     "5 7 down COLLECTION",
     "3 12 down FEEDBACK",
-    "0 10 down TOLERANT",
     "5 7 across CREATE",
     "0 8 down READER",
     "1 7 across REDOC",
     "9 6 across BETA",
     "16 0 across SUMMARY",
     "11 5 down SUPPORT",
-    "14 12 down QUOTA"
+    "14 12 down QUOTA",
+    "0 10 down CONTRACT",
+    "3 8 across DOT",
+    "3 3 across AVRO"
   ]
 }

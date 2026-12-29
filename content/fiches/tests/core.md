@@ -2,7 +2,7 @@
 mot: CORE
 titre: "Cœur métier (core)"
 niveau: 2
-voir_aussi: [ONION, SERVICE, ADAPTER, MOCK]
+voir_aussi: [SERVICE, ADAPTER, MOCK]
 docs:
   - titre: "Javadoc – java.util.function"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/package-summary.html

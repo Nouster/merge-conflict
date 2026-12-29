@@ -4,277 +4,47 @@
   "title": "Regrouper et calculer",
   "branch": "feat/totaux",
   "seed": 6,
-  "mystery": {
-    "answer": "GROUPING",
-    "clue": "En anglais, le rassemblement des lignes pour calculer par paquet.",
-    "fact": "La fonction du même nom distingue les lignes de sous-total des vrais NULL."
-  },
+  "mystery": {"answer": "GROUPING", "clue": "En anglais, le rassemblement des lignes pour calculer par paquet.", "fact": "La fonction du même nom distingue les lignes de sous-total des vrais NULL."},
   "words": [
-    {
-      "answer": "STAGE",
-      "clue": "Palier intermédiaire où l'on dépose des données avant traitement.",
-      "alt": [
-        "Snowflake : `COPY INTO t FROM @mon____;`"
-      ],
-      "fact": "Vérifier les données à ce palier évite de salir les tables finales."
-    },
-    {
-      "answer": "MOCK",
-      "clue": "Faux objet qui remplace la base pendant un test unitaire.",
-      "alt": [
-        "Mockito : `Repo r = ___(Repo.class);`"
-      ],
-      "fact": "Il ne prouve pas que la requête SQL est correcte : un test d'intégration reste utile."
-    },
-    {
-      "answer": "CATALOG",
-      "clue": "Tables système qui décrivent les objets de la base elle-même.",
-      "alt": [
-        "`SELECT relname FROM pg____.pg_class;`"
-      ],
-      "fact": "La vue standard information_schema en offre une version portable."
-    },
-    {
-      "answer": "PREPARE",
-      "clue": "Fait analyser une requête une fois pour l'exécuter ensuite avec des valeurs.",
-      "alt": [
-        "`___ p AS SELECT * FROM t WHERE id=$1;`"
-      ],
-      "fact": "La préparation disparaît à la fin de la session."
-    },
-    {
-      "answer": "DML",
-      "clue": "Famille des commandes qui changent les lignes, à distinguer du DDL.",
-      "alt": [
-        "`INSERT`, `UPDATE`, `DELETE`."
-      ],
-      "fact": "Certains classent aussi SELECT dans cette famille, d'autres à part."
-    },
-    {
-      "answer": "FORMAT",
-      "clue": "Fonction PostgreSQL qui compose un texte à partir d'un gabarit.",
-      "alt": [
-        "`___('SELECT * FROM %I', tbl)`"
-      ],
-      "fact": "Son marqueur %I protège un nom de table, %L une valeur."
-    },
-    {
-      "answer": "BULK",
-      "clue": "Mode de chargement massif, par opposition au ligne à ligne.",
-      "alt": [
-        "SQL Server : `___ INSERT t FROM 'f.csv';`"
-      ],
-      "fact": "Couper index et contraintes pendant le chargement peut l'accélérer beaucoup."
-    },
-    {
-      "answer": "COUNTIF",
-      "clue": "Fonction BigQuery qui compte les lignes où une condition est vraie.",
-      "alt": [
-        "`SELECT ___(montant > 100) FROM vente;`"
-      ],
-      "fact": "En PostgreSQL on écrit COUNT(*) FILTER (WHERE …)."
-    },
-    {
-      "answer": "SNAPSHOT",
-      "clue": "Vue figée des données telles qu'elles étaient à un instant donné.",
-      "alt": [
-        "`SET TRANSACTION ___ '00000003-1';`"
-      ],
-      "fact": "Le MVCC s'en sert pour que les lecteurs ne bloquent pas les écrivains."
-    },
-    {
-      "answer": "ASC",
-      "clue": "Sens de tri du plus petit au plus grand, celui par défaut.",
-      "alt": [
-        "`ORDER BY nom ___`"
-      ],
-      "fact": "Dans PostgreSQL, les NULL arrivent alors à la fin."
-    },
-    {
-      "answer": "MATCHED",
-      "clue": "Dans `MERGE`, condition des lignes source qui ont trouvé leur cible.",
-      "alt": [
-        "`WHEN ___ THEN UPDATE SET …`"
-      ],
-      "fact": "Sa forme négative sert à insérer les lignes absentes."
-    },
-    {
-      "answer": "MATERIAL",
-      "clue": "Début du mot anglais qui qualifie une vue stockée sur disque, avant « IZED ».",
-      "alt": [
-        "`CREATE ___IZED VIEW v AS …`"
-      ],
-      "fact": "Ses données restent figées jusqu'au prochain REFRESH."
-    },
-    {
-      "answer": "FILTER",
-      "clue": "Clause qui limite un seul agrégat à certaines lignes, sans toucher aux autres.",
-      "alt": [
-        "`COUNT(*) ___ (WHERE payee)`"
-      ],
-      "fact": "Elle évite d'écrire un CASE à l'intérieur de la fonction."
-    },
-    {
-      "answer": "LOADDATA",
-      "clue": "Nom collé de la commande MySQL qui charge vite un fichier CSV.",
-      "alt": [
-        "`___ INFILE 'f.csv'` (sans espace)"
-      ],
-      "fact": "Le serveur limite par sécurité les dossiers depuis lesquels on peut lire."
-    },
-    {
-      "answer": "CASE",
-      "clue": "Le « si… alors… sinon » de SQL, à l'intérieur d'une requête.",
-      "alt": [
-        "`___ WHEN n = 0 THEN 'vide' END`"
-      ],
-      "fact": "Les branches sont testées dans l'ordre et la première vraie gagne."
-    },
-    {
-      "answer": "ONE",
-      "clue": "En anglais, le côté « un » d'une relation, face à « plusieurs ».",
-      "alt": [
-        "`___-to-many`"
-      ],
-      "fact": "La clé étrangère se place de l'autre côté de cette relation."
-    },
-    {
-      "answer": "METADATA",
-      "clue": "Données qui décrivent d'autres données : noms, types, tailles.",
-      "alt": [
-        "JDBC : `conn.get___()` décrit la base."
-      ],
-      "fact": "Les outils graphiques s'en servent pour dessiner les tables."
-    },
-    {
-      "answer": "IFNULL",
-      "clue": "Remplace un NULL, dans MySQL et SQLite, avec deux arguments.",
-      "alt": [
-        "`SELECT ___(remise, 0);`"
-      ],
-      "fact": "COALESCE est la version standard de ce remplacement."
-    },
-    {
-      "answer": "TARGET",
-      "clue": "En anglais, la table qui reçoit les changements d'un `MERGE`.",
-      "alt": [
-        "`MERGE INTO ___ USING source ON …`"
-      ],
-      "fact": "La table qui fournit les lignes s'appelle la source."
-    },
-    {
-      "answer": "CORRELATED",
-      "clue": "En anglais, se dit d'une sous-requête qui cite une colonne de la requête englobante.",
-      "alt": [
-        "`EXISTS (… WHERE c.id = o.client_id)` : ___."
-      ],
-      "fact": "Elle est en principe réévaluée pour chaque ligne, sauf si l'optimiseur la réécrit."
-    },
-    {
-      "answer": "DESIGN",
-      "clue": "En anglais, la conception d'un schéma avant de coder.",
-      "alt": [
-        "Database ___ : tables, clés, liens."
-      ],
-      "fact": "Une erreur à ce stade coûte bien plus cher à corriger en production."
-    },
-    {
-      "answer": "NULLIF",
-      "clue": "Renvoie NULL si les deux valeurs sont égales, sinon la première.",
-      "alt": [
-        "`SELECT a / ___(b, 0);`"
-      ],
-      "fact": "C'est la parade classique à la division par zéro."
-    },
-    {
-      "answer": "FLOOR",
-      "clue": "Arrondit à l'entier inférieur.",
-      "alt": [
-        "`SELECT ___(2.9);  -- 2`"
-      ],
-      "fact": "Pour un négatif, elle s'éloigne de zéro : -2,1 donne -3."
-    },
-    {
-      "answer": "EQUIJOIN",
-      "clue": "En anglais, jointure dont la condition est une simple égalité.",
-      "alt": [
-        "`ON a.id = b.a_id` : une ___."
-      ],
-      "fact": "Elle peut profiter d'une jointure par hachage, pas les conditions d'inégalité."
-    },
-    {
-      "answer": "DECODE",
-      "clue": "Fonction Oracle qui compare une valeur à une liste de cas.",
-      "alt": [
-        "`___(code, 'F', 'Femme', 'H', 'Homme')`"
-      ],
-      "fact": "Contrairement à CASE, elle considère deux NULL comme égaux."
-    },
-    {
-      "answer": "CEIL",
-      "clue": "Arrondit à l'entier supérieur.",
-      "alt": [
-        "`SELECT ___(total / 20.0);`"
-      ],
-      "fact": "Très utile pour calculer le nombre de pages d'un résultat."
-    },
-    {
-      "answer": "CUBE",
-      "clue": "Regroupement qui calcule les sous-totaux de toutes les combinaisons.",
-      "alt": [
-        "`GROUP BY ___(ville, annee)`"
-      ],
-      "fact": "ROLLUP, lui, ne suit qu'une hiérarchie, de gauche à droite."
-    },
-    {
-      "answer": "SECRET",
-      "clue": "Valeur confidentielle, comme un mot de passe, à garder hors du code.",
-      "alt": [
-        "`kubectl create ___ generic db`"
-      ],
-      "fact": "Une fois poussé dans Git, il doit être considéré comme compromis et changé."
-    },
-    {
-      "answer": "CONTAINER",
-      "clue": "En anglais, processus isolé avec ses fichiers, pour lancer une base de test.",
-      "alt": [
-        "Testcontainers : `new PostgreSQL___<>()`"
-      ],
-      "fact": "Sans volume, les données disparaissent quand on le supprime."
-    },
-    {
-      "answer": "TEMP",
-      "clue": "Abréviation qui rend une table limitée à la session.",
-      "alt": [
-        "`CREATE ___ TABLE brouillon (…);`"
-      ],
-      "fact": "La table est supprimée toute seule à la fin de la session."
-    },
-    {
-      "answer": "ROLLUP",
-      "clue": "Regroupement qui ajoute des sous-totaux hiérarchiques puis le total.",
-      "alt": [
-        "`GROUP BY ___(pays, ville)`"
-      ],
-      "fact": "Les lignes de sous-total portent NULL dans les colonnes repliées."
-    },
-    {
-      "answer": "MODEL",
-      "clue": "En anglais, la représentation des données et de leurs liens.",
-      "alt": [
-        "Entity-relationship ___."
-      ],
-      "fact": "Le schéma physique en est la traduction dans une base précise."
-    }
+    {"answer": "STAGE", "clue": "Palier intermédiaire où l'on dépose des données avant traitement.", "alt": ["Snowflake : `COPY INTO t FROM @mon____;`"], "fact": "Vérifier les données à ce palier évite de salir les tables finales."},
+    {"answer": "CATALOG", "clue": "Tables système qui décrivent les objets de la base elle-même.", "alt": ["`SELECT relname FROM pg____.pg_class;`"], "fact": "La vue standard information_schema en offre une version portable."},
+    {"answer": "PREPARE", "clue": "Fait analyser une requête une fois pour l'exécuter ensuite avec des valeurs.", "alt": ["`___ p AS SELECT * FROM t WHERE id=$1;`"], "fact": "La préparation disparaît à la fin de la session."},
+    {"answer": "DML", "clue": "Famille des commandes qui changent les lignes, à distinguer du DDL.", "alt": ["`INSERT`, `UPDATE`, `DELETE`."], "fact": "Certains classent aussi SELECT dans cette famille, d'autres à part."},
+    {"answer": "FORMAT", "clue": "Fonction PostgreSQL qui compose un texte à partir d'un gabarit.", "alt": ["`___('SELECT * FROM %I', tbl)`"], "fact": "Son marqueur %I protège un nom de table, %L une valeur."},
+    {"answer": "COUNTIF", "clue": "Fonction BigQuery qui compte les lignes où une condition est vraie.", "alt": ["`SELECT ___(montant > 100) FROM vente;`"], "fact": "En PostgreSQL on écrit COUNT(*) FILTER (WHERE …)."},
+    {"answer": "SNAPSHOT", "clue": "Vue figée des données telles qu'elles étaient à un instant donné.", "alt": ["`SET TRANSACTION ___ '00000003-1';`"], "fact": "Le MVCC s'en sert pour que les lecteurs ne bloquent pas les écrivains."},
+    {"answer": "ASC", "clue": "Sens de tri du plus petit au plus grand, celui par défaut.", "alt": ["`ORDER BY nom ___`"], "fact": "Dans PostgreSQL, les NULL arrivent alors à la fin."},
+    {"answer": "MATCHED", "clue": "Dans `MERGE`, condition des lignes source qui ont trouvé leur cible.", "alt": ["`WHEN ___ THEN UPDATE SET …`"], "fact": "Sa forme négative sert à insérer les lignes absentes."},
+    {"answer": "MATERIAL", "clue": "Début du mot anglais qui qualifie une vue stockée sur disque, avant « IZED ».", "alt": ["`CREATE ___IZED VIEW v AS …`"], "fact": "Ses données restent figées jusqu'au prochain REFRESH."},
+    {"answer": "FILTER", "clue": "Clause qui limite un seul agrégat à certaines lignes, sans toucher aux autres.", "alt": ["`COUNT(*) ___ (WHERE payee)`"], "fact": "Elle évite d'écrire un CASE à l'intérieur de la fonction."},
+    {"answer": "LOADDATA", "clue": "Nom collé de la commande MySQL qui charge vite un fichier CSV.", "alt": ["`___ INFILE 'f.csv'` (sans espace)"], "fact": "Le serveur limite par sécurité les dossiers depuis lesquels on peut lire."},
+    {"answer": "CASE", "clue": "Le « si… alors… sinon » de SQL, à l'intérieur d'une requête.", "alt": ["`___ WHEN n = 0 THEN 'vide' END`"], "fact": "Les branches sont testées dans l'ordre et la première vraie gagne."},
+    {"answer": "ONE", "clue": "En anglais, le côté « un » d'une relation, face à « plusieurs ».", "alt": ["`___-to-many`"], "fact": "La clé étrangère se place de l'autre côté de cette relation."},
+    {"answer": "METADATA", "clue": "Données qui décrivent d'autres données : noms, types, tailles.", "alt": ["JDBC : `conn.get___()` décrit la base."], "fact": "Les outils graphiques s'en servent pour dessiner les tables."},
+    {"answer": "IFNULL", "clue": "Remplace un NULL, dans MySQL et SQLite, avec deux arguments.", "alt": ["`SELECT ___(remise, 0);`"], "fact": "COALESCE est la version standard de ce remplacement."},
+    {"answer": "TARGET", "clue": "En anglais, la table qui reçoit les changements d'un `MERGE`.", "alt": ["`MERGE INTO ___ USING source ON …`"], "fact": "La table qui fournit les lignes s'appelle la source."},
+    {"answer": "CORRELATED", "clue": "En anglais, se dit d'une sous-requête qui cite une colonne de la requête englobante.", "alt": ["`EXISTS (… WHERE c.id = o.client_id)` : ___."], "fact": "Elle est en principe réévaluée pour chaque ligne, sauf si l'optimiseur la réécrit."},
+    {"answer": "DESIGN", "clue": "En anglais, la conception d'un schéma avant de coder.", "alt": ["Database ___ : tables, clés, liens."], "fact": "Une erreur à ce stade coûte bien plus cher à corriger en production."},
+    {"answer": "NULLIF", "clue": "Renvoie NULL si les deux valeurs sont égales, sinon la première.", "alt": ["`SELECT a / ___(b, 0);`"], "fact": "C'est la parade classique à la division par zéro."},
+    {"answer": "FLOOR", "clue": "Arrondit à l'entier inférieur.", "alt": ["`SELECT ___(2.9);  -- 2`"], "fact": "Pour un négatif, elle s'éloigne de zéro : -2,1 donne -3."},
+    {"answer": "EQUIJOIN", "clue": "En anglais, jointure dont la condition est une simple égalité.", "alt": ["`ON a.id = b.a_id` : une ___."], "fact": "Elle peut profiter d'une jointure par hachage, pas les conditions d'inégalité."},
+    {"answer": "DECODE", "clue": "Fonction Oracle qui compare une valeur à une liste de cas.", "alt": ["`___(code, 'F', 'Femme', 'H', 'Homme')`"], "fact": "Contrairement à CASE, elle considère deux NULL comme égaux."},
+    {"answer": "CEIL", "clue": "Arrondit à l'entier supérieur.", "alt": ["`SELECT ___(total / 20.0);`"], "fact": "Très utile pour calculer le nombre de pages d'un résultat."},
+    {"answer": "CUBE", "clue": "Regroupement qui calcule les sous-totaux de toutes les combinaisons.", "alt": ["`GROUP BY ___(ville, annee)`"], "fact": "ROLLUP, lui, ne suit qu'une hiérarchie, de gauche à droite."},
+    {"answer": "SECRET", "clue": "Valeur confidentielle, comme un mot de passe, à garder hors du code.", "alt": ["`kubectl create ___ generic db`"], "fact": "Une fois poussé dans Git, il doit être considéré comme compromis et changé."},
+    {"answer": "CONTAINER", "clue": "En anglais, processus isolé avec ses fichiers, pour lancer une base de test.", "alt": ["Testcontainers : `new PostgreSQL___<>()`"], "fact": "Sans volume, les données disparaissent quand on le supprime."},
+    {"answer": "TEMP", "clue": "Abréviation qui rend une table limitée à la session.", "alt": ["`CREATE ___ TABLE brouillon (…);`"], "fact": "La table est supprimée toute seule à la fin de la session."},
+    {"answer": "ROLLUP", "clue": "Regroupement qui ajoute des sous-totaux hiérarchiques puis le total.", "alt": ["`GROUP BY ___(pays, ville)`"], "fact": "Les lignes de sous-total portent NULL dans les colonnes repliées."},
+    {"answer": "MODEL", "clue": "En anglais, la représentation des données et de leurs liens.", "alt": ["Entity-relationship ___."], "fact": "Le schéma physique en est la traduction dans une base précise."},
+    {"answer": "MVCC", "clue": "Sigle : garder plusieurs versions d'une ligne pour lire sans bloquer les écritures.", "alt": ["PostgreSQL, `xmin` et `xmax` : les colonnes cachées de ce mécanisme (sigle)."], "fact": "C'est pour nettoyer les anciennes versions que PostgreSQL a `VACUUM`."},
+    {"answer": "ELT", "clue": "Sigle : charger les données brutes puis les transformer dans l'entrepôt.", "alt": ["À la différence de l'ETL, la transformation se fait après le chargement (sigle)."], "fact": "Les entrepôts cloud, très puissants, ont popularisé cet ordre."}
   ],
   "layout": [
     "5 8 down STAGE",
-    "15 3 down MOCK",
     "1 2 down CATALOG",
     "9 2 across PREPARE",
     "5 0 across DML",
     "15 0 across FORMAT",
-    "18 0 across BULK",
     "9 0 down COUNTIF",
     "5 4 across SNAPSHOT",
     "9 6 down ASC",
@@ -299,6 +69,8 @@
     "7 4 across CONTAINER",
     "12 9 across TEMP",
     "7 12 down ROLLUP",
-    "3 0 down MODEL"
+    "3 0 down MODEL",
+    "15 3 down MVCC",
+    "1 12 down ELT"
   ]
 }

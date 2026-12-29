@@ -2,7 +2,7 @@
 mot: UNUSED
 titre: "Préparation inutilisée"
 niveau: 2
-voir_aussi: [STUB, STRICT, LINT, WARNING]
+voir_aussi: [STUB, STRICT, WARNING]
 docs:
   - titre: "Javadoc – Mockito"
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html

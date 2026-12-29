@@ -2,7 +2,7 @@
 mot: SCAN
 titre: "Scan"
 niveau: 2
-voir_aussi: [GRADLE, BUILD, REPORT]
+voir_aussi: [BUILD, REPORT]
 docs:
   - titre: "Gradle – Build Scans"
     url: https://docs.gradle.org/current/userguide/build_scans.html

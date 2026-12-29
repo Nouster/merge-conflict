@@ -14,36 +14,36 @@
     "fact": "Git ne stocke pas des différences, mais des instantanés : les fichiers inchangés sont réutilisés.",
     "cells": [
       [
-        2,
-        3
+        17,
+        11
       ],
       [
-        10,
-        9
+        4,
+        6
       ],
       [
         16,
         0
       ],
       [
-        15,
-        8
+        0,
+        1
       ],
       [
-        5,
-        9
+        9,
+        10
       ],
       [
         3,
         1
       ],
       [
-        8,
-        2
+        13,
+        8
       ],
       [
-        12,
-        4
+        18,
+        5
       ]
     ]
   },
@@ -109,7 +109,7 @@
       "fact": "Relancer la commande sur un dépôt existant ne détruit rien."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
       "row": 6,
       "col": 1,
@@ -121,19 +121,19 @@
       "fact": "Ces fichiers n'ont jamais été validés : on ne peut pas les récupérer."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "across",
       "row": 7,
       "col": 7,
-      "answer": "IMAGE",
-      "clue": "Modèle figé à partir duquel on lance un conteneur.",
+      "answer": "ISSUE",
+      "clue": "Elle sert à suivre un bug ou une demande, avec son numéro.",
       "alt": [
-        "`ubuntu:latest` en désigne une."
+        "`gh ___ create` ouvre ce suivi depuis le terminal."
       ],
-      "fact": "Elle se construit avec un Dockerfile."
+      "fact": "Sur GitHub, ses numéros sont partagés avec les pull requests."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 8,
       "col": 1,
@@ -145,7 +145,7 @@
       "fact": "GitHub Projects propose cette vue à côté du tableau."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 8,
@@ -157,7 +157,7 @@
       "fact": "Chaque gist est lui-même un petit dépôt Git, qu'on peut cloner."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 1,
@@ -169,7 +169,7 @@
       "fact": "La relecture se fait souvent fichier par fichier dans cet onglet."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 5,
@@ -181,7 +181,7 @@
       "fact": "`workflow_dispatch` en permet un manuel."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -193,7 +193,7 @@
       "fact": "`-C` en majuscule réinitialise la branche si elle existe déjà."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 7,
@@ -205,7 +205,7 @@
       "fact": "Ce n'est pas une commande Git mais une fonction des plateformes."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -217,7 +217,7 @@
       "fact": "On peut aussi se désabonner d'un fil précis."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 5,
@@ -243,14 +243,14 @@
     {
       "number": 28,
       "dir": "across",
-      "row": 18,
-      "col": 3,
-      "answer": "ARTIFACT",
-      "clue": "Fichier produit par un workflow et conservé pour le télécharger.",
+      "row": 17,
+      "col": 5,
+      "answer": "STASHES",
+      "clue": "Au pluriel anglais, les travaux non terminés mis de côté pour plus tard.",
       "alt": [
-        "`actions/upload-___` l'enregistre à la fin d'un job."
+        "Ils forment une pile : le dernier rangé est le premier repris."
       ],
-      "fact": "Il disparaît après une durée de conservation réglable."
+      "fact": "Chacun est en réalité un commit, rangé hors des branches."
     },
     {
       "number": 1,
@@ -301,19 +301,7 @@
       "fact": "Certaines équipes en mettent au début des messages de commit (« gitmoji »)."
     },
     {
-      "number": 9,
-      "dir": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "STAGING",
-      "clue": "Environnement qui imite la production pour tester avant de publier.",
-      "alt": [
-        "Entre le développement et la prod."
-      ],
-      "fact": "Git appelle aussi « staging area » la zone où l'on prépare un commit."
-    },
-    {
-      "number": 11,
+      "number": 10,
       "dir": "down",
       "row": 6,
       "col": 4,
@@ -325,7 +313,7 @@
       "fact": "`git add -p` permet de choisir morceau par morceau ce qu'on prépare."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 6,
       "col": 7,
@@ -337,7 +325,7 @@
       "fact": "Ainsi, on n'a ni `.git` ni lien avec le dépôt distant."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 11,
@@ -349,7 +337,7 @@
       "fact": "Une branche de ce genre qui dure des semaines devient dure à fusionner."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 1,
@@ -361,7 +349,7 @@
       "fact": "Elles sont rangées dans `.git/refs`."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 3,
@@ -373,7 +361,7 @@
       "fact": "Sans elle, `git log` ne montre que l'historique accessible depuis la branche courante."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 5,
@@ -385,7 +373,7 @@
       "fact": "On la renomme avec `git branch -m main`."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 2,
@@ -397,7 +385,7 @@
       "fact": "Sans elle, Git peut refuser le commit, ou deviner une adresse d'après ta machine."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 8,
@@ -409,7 +397,7 @@
       "fact": "Sur GitLab, on peut les imbriquer les uns dans les autres."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 0,
@@ -421,7 +409,7 @@
       "fact": "On y voit les commits et les fichiers qui partiraient en fusion."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 15,
       "col": 5,
@@ -431,14 +419,26 @@
         "`npm ___` : une étape essentielle d'une CI."
       ],
       "fact": "Un bon test échoue quand le code est cassé."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 11,
+      "answer": "TASK",
+      "clue": "Case `- [ ]` d'une liste, que GitHub permet de cocher.",
+      "alt": [
+        "Un élément à faire dans une « ___ list »."
+      ],
+      "fact": "GitHub affiche l'avancement, comme « 3 of 5 tasks »."
     }
   ],
   "lock": {
-    "word": 6,
+    "word": 14,
     "keys": [
-      23,
-      21,
-      24
+      30,
+      28,
+      31
     ]
   }
 }

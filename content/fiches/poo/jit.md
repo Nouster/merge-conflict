@@ -1,7 +1,7 @@
 ---
 mot: JIT
 titre: "Compilation à la volée (JIT)"
-niveau: 3
+niveau: 1
 voir_aussi: [JVM, BYTECODE]
 docs:
   - titre: "The Java Tutorials – About the Java Technology"

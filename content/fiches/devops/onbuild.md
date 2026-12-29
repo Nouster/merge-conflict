@@ -2,7 +2,7 @@
 mot: ONBUILD
 titre: "Instruction ONBUILD"
 niveau: 3
-voir_aussi: [EXPOSE, ADD]
+voir_aussi: [EXPOSE]
 docs:
   - titre: "Docker Docs – Instruction ONBUILD"
     url: https://docs.docker.com/reference/dockerfile/

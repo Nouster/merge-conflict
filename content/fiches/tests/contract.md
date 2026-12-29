@@ -2,7 +2,7 @@
 mot: CONTRACT
 titre: "Test de contrat"
 niveau: 3
-voir_aussi: [PACT, CONTAINERS, API]
+voir_aussi: [PACT, CONTAINERS]
 docs:
   - titre: "Pact – Documentation"
     url: https://docs.pact.io/

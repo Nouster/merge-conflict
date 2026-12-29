@@ -2,7 +2,7 @@
 mot: DAEMON
 titre: "Daemon"
 niveau: 2
-voir_aussi: [THREAD, GRADLE, EXIT, SERVER]
+voir_aussi: [THREAD, EXIT, SERVER]
 docs:
   - titre: "Javadoc – Thread"
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html

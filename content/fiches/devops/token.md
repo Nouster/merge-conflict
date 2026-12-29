@@ -2,7 +2,7 @@
 mot: TOKEN
 titre: "Jeton"
 niveau: 1
-voir_aussi: [SYNTAX, BOOLEAN, INDENT]
+voir_aussi: [SYNTAX, INDENT]
 docs:
   - titre: "GitHub Docs – Jeton"
     url: https://docs.github.com/en/actions/concepts/security/github_token

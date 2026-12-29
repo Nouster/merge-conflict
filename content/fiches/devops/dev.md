@@ -2,7 +2,7 @@
 mot: DEV
 titre: Environnement de développement
 niveau: 1
-voir_aussi: [URL, HEALTH, PAGES]
+voir_aussi: [HEALTH, PAGES]
 docs:
   - titre: Spring Boot – Profiles
     url: https://docs.spring.io/spring-boot/reference/features/profiles.html

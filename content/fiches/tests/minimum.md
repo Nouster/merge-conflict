@@ -2,7 +2,7 @@
 mot: MINIMUM
 titre: "Seuil minimum"
 niveau: 2
-voir_aussi: [COVERAGE, GRADLE, RATIO, BUILD]
+voir_aussi: [COVERAGE, RATIO, BUILD]
 docs:
   - titre: "Gradle – JaCoCo plugin"
     url: https://docs.gradle.org/current/userguide/jacoco_plugin.html

@@ -2,7 +2,7 @@
 mot: PORTAL
 titre: Portail développeur
 niveau: 2
-voir_aussi: [SUPPORT, README]
+voir_aussi: [SUPPORT]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Glossary/API

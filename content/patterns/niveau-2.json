@@ -4,272 +4,40 @@
   "title": "Assembler les objets",
   "branch": "feat/pieces",
   "seed": 4,
-  "mystery": {
-    "answer": "COMPOSITION",
-    "clue": "Assembler des objets qui en contiennent d'autres, plutôt que d'en hériter.",
-    "fact": "Préférer cette technique à l'héritage est un conseil célèbre du Gang of Four."
-  },
+  "mystery": {"answer": "COMPOSITION", "clue": "Assembler des objets qui en contiennent d'autres, plutôt que d'en hériter.", "fact": "Préférer cette technique à l'héritage est un conseil célèbre du Gang of Four."},
   "words": [
-    {
-      "answer": "POOL",
-      "clue": "Réserve d'objets coûteux prêtés puis rendus, au lieu d'en créer à chaque fois.",
-      "alt": [
-        "`var c = ___.borrow(); … ___.giveBack(c);`"
-      ],
-      "fact": "Les bases de données s'en servent pour les connexions."
-    },
-    {
-      "answer": "PROXIED",
-      "clue": "En anglais : qualifie l'objet placé derrière un mandataire, qui filtre les appels.",
-      "alt": [
-        "Spring crée des beans « ___ » pour appliquer les transactions."
-      ],
-      "fact": "Un appel interne à l'objet contourne le mandataire."
-    },
-    {
-      "answer": "UNIFORM",
-      "clue": "Qualifie le traitement identique d'une feuille et d'un groupe dans le composite.",
-      "alt": [
-        "« ___ treatment » : le client ne teste pas le type de l'élément."
-      ],
-      "fact": "C'est toute la raison d'être du composite."
-    },
-    {
-      "answer": "PUT",
-      "clue": "Méthode d'une map Java qui écrit sous une clé, en écrasant l'ancienne valeur.",
-      "alt": [
-        "`scores.___(\"ana\", 12);`"
-      ],
-      "fact": "En HTTP, le verbe du même nom remplace une ressource entière."
-    },
-    {
-      "answer": "RELEASE",
-      "clue": "Contraire d'« acquire » : rendre une ressource pour que d'autres la prennent.",
-      "alt": [
-        "`semaphore.acquire(); try {} finally { semaphore.___(); }`"
-      ],
-      "fact": "Oublier cette étape finit par épuiser la réserve."
-    },
-    {
-      "answer": "ASPECT",
-      "clue": "En AOP, module qui regroupe un comportement transverse comme la journalisation.",
-      "alt": [
-        "`@___ class Audit {}` avec Spring AOP."
-      ],
-      "fact": "Le mot évite de répéter le même code dans cent méthodes."
-    },
-    {
-      "answer": "MIXIN",
-      "clue": "Comportement greffé à des classes sans rapport ; son nom anglais évoque un mélange.",
-      "alt": [
-        "En Java, une interface à méthodes `default` s'en rapproche."
-      ],
-      "fact": "Le mot viendrait d'un glacier qui mélangeait des garnitures."
-    },
-    {
-      "answer": "PARAMETER",
-      "clue": "Variable déclarée dans la signature d'une méthode, en anglais.",
-      "alt": [
-        "`void greet(String name)` : `name` en est un."
-      ],
-      "fact": "La valeur passée à l'appel s'appelle l'argument."
-    },
-    {
-      "answer": "VALUE",
-      "clue": "Objet « ___ Object » : défini par son contenu, sans identité propre.",
-      "alt": [
-        "Deux montants de 5 EUR sont égaux : c'est le principe du « ___ Object »."
-      ],
-      "fact": "Il est en général immuable."
-    },
-    {
-      "answer": "PEER",
-      "clue": "Participant de même rang qu'un autre, sans serveur central, en anglais.",
-      "alt": [
-        "« ___-to-___ » : chacun est client et serveur."
-      ],
-      "fact": "Les collègues d'un médiateur sont souvent de ce type."
-    },
-    {
-      "answer": "TIMEOUT",
-      "clue": "Limite d'attente au-delà de laquelle on abandonne un appel distant.",
-      "alt": [
-        "`client.setRead___(Duration.ofSeconds(2));`"
-      ],
-      "fact": "Sans lui, un service lent bloque ses appelants."
-    },
-    {
-      "answer": "BREAKER",
-      "clue": "« Circuit ___ » : coupe les appels vers un service qui échoue sans cesse.",
-      "alt": [
-        "Après cinq échecs il s'ouvre et répond tout de suite en erreur."
-      ],
-      "fact": "Le nom vient de l'électricité."
-    },
-    {
-      "answer": "FLYWEIGHT",
-      "clue": "Patron qui partage l'état commun d'innombrables petits objets pour épargner la mémoire.",
-      "alt": [
-        "Un million de caractères, mais un seul objet par glyphe."
-      ],
-      "fact": "`Integer.valueOf` réutilise des instances pour les petites valeurs."
-    },
-    {
-      "answer": "STREAM",
-      "clue": "Suite d'éléments traitée à la demande, sans les stocker comme une collection.",
-      "alt": [
-        "`names.___().map(String::trim).toList()`"
-      ],
-      "fact": "Un flux Java ne se consomme qu'une fois."
-    },
-    {
-      "answer": "NEXT",
-      "clue": "Méthode qui avance un itérateur et donne l'élément, en anglais.",
-      "alt": [
-        "`while (it.hasNext()) it.___();`"
-      ],
-      "fact": "`hasNext` ne doit rien faire avancer."
-    },
-    {
-      "answer": "LRU",
-      "clue": "Sigle : politique de cache qui évince l'élément utilisé le moins récemment.",
-      "alt": [
-        "`new LinkedHashMap<>(16, .75f, true)` sert de base à ce cache."
-      ],
-      "fact": "Les processeurs utilisent des variantes de cette idée."
-    },
-    {
-      "answer": "REPLACE",
-      "clue": "Verbe des refactorings qui substituent une construction à une autre, en anglais.",
-      "alt": [
-        "« ___ Conditional with Polymorphism »"
-      ],
-      "fact": "Le catalogue de Fowler compte plusieurs recettes de ce nom."
-    },
-    {
-      "answer": "STRANGLER",
-      "clue": "Migration qui entoure peu à peu l'ancien système jusqu'à le remplacer.",
-      "alt": [
-        "« ___ Fig » : les nouvelles routes quittent le monolithe une à une."
-      ],
-      "fact": "Martin Fowler l'a nommée d'après un arbre tropical."
-    },
-    {
-      "answer": "BEAN",
-      "clue": "Objet créé et géré par le conteneur Spring.",
-      "alt": [
-        "`@___ Clock clock() { return Clock.systemUTC(); }`"
-      ],
-      "fact": "JavaBean désigne aussi une convention plus ancienne."
-    },
-    {
-      "answer": "SAGA",
-      "clue": "Suite de transactions locales, chacune annulable par une action compensatoire.",
-      "alt": [
-        "Réservation d'avion puis d'hôtel : si l'hôtel échoue, on annule le vol."
-      ],
-      "fact": "L'idée date d'un article de 1987 sur les longues transactions."
-    },
-    {
-      "answer": "COMMENTS",
-      "clue": "En anglais, au pluriel : textes ignorés du compilateur, smell s'ils excusent un code flou.",
-      "alt": [
-        "`/** … */` et `//` en sont deux formes, en anglais au pluriel."
-      ],
-      "fact": "Un commentaire périmé est pire que rien."
-    },
-    {
-      "answer": "NAN",
-      "clue": "Résultat flottant indéfini, qui n'est égal à rien, même à lui-même.",
-      "alt": [
-        "`0.0 / 0.0` affiche ___."
-      ],
-      "fact": "`Double.isNaN` sert à la détecter."
-    },
-    {
-      "answer": "AGENT",
-      "clue": "Programme autonome qui agit pour le compte d'un autre, en anglais.",
-      "alt": [
-        "L'en-tête « User-___ » nomme le navigateur."
-      ],
-      "fact": "Le modèle « acteur » en est un cousin."
-    },
-    {
-      "answer": "LEAD",
-      "clue": "Personne ou nœud qui mène les autres, en anglais court.",
-      "alt": [
-        "« Tech ___ » : la personne qui guide les choix d'une équipe."
-      ],
-      "fact": "Dans un consensus, un nœud élu coordonne les autres."
-    },
-    {
-      "answer": "PRESENTER",
-      "clue": "Dans MVP, l'objet qui prépare les données et pilote la vue.",
-      "alt": [
-        "La vue ne fait qu'afficher : la logique vit dans le ___."
-      ],
-      "fact": "C'est le « P » de MVP."
-    },
-    {
-      "answer": "MERGE",
-      "clue": "Combiner deux valeurs ou deux branches en une seule, en anglais.",
-      "alt": [
-        "`counts.___(word, 1, Integer::sum);`"
-      ],
-      "fact": "`Map.merge` évite le test « la clé existe-t-elle ? »."
-    },
-    {
-      "answer": "ADAPTERS",
-      "clue": "Pièces qui branchent une technologie concrète sur les ports du cœur (au pluriel).",
-      "alt": [
-        "« Ports and ___ » : l'autre nom de l'architecture hexagonale."
-      ],
-      "fact": "Alistair Cockburn a proposé ce nom."
-    },
-    {
-      "answer": "WORKER",
-      "clue": "Thread ou processus qui prend des tâches dans une file et les exécute.",
-      "alt": [
-        "Un pool de `___`s consomme la file."
-      ],
-      "fact": "Ajouter des travailleurs augmente le débit tant que la ressource suit."
-    },
-    {
-      "answer": "SPROUT",
-      "clue": "Technique : écrire le code neuf dans une méthode à part, testée, puis l'appeler.",
-      "alt": [
-        "« ___ Method » : on fait germer du code propre dans un vieux bloc."
-      ],
-      "fact": "Michael Feathers la recommande pour le code hérité."
-    },
-    {
-      "answer": "USE",
-      "clue": "« ___ case » : décrit un but qu'un acteur atteint avec le système.",
-      "alt": [
-        "Dans la Clean Architecture, « ___ cases » forment la couche application."
-      ],
-      "fact": "La relation « utilise » en UML marque une dépendance."
-    },
-    {
-      "answer": "STALE",
-      "clue": "Qualifie une donnée en cache qui ne reflète plus la source.",
-      "alt": [
-        "« ___-while-revalidate » sert la vieille copie en attendant la neuve."
-      ],
-      "fact": "Accepter un peu de retard est souvent un choix conscient."
-    },
-    {
-      "answer": "PROXY",
-      "clue": "Objet de même interface qui contrôle l'accès à un autre.",
-      "alt": [
-        "En Java, on peut en générer à l'exécution, sans écrire la classe."
-      ],
-      "fact": "Hibernate en crée pour charger les relations à la demande.",
-      "confusion": {
-        "with": "DECORATOR",
-        "hint": "Ici, on contrôle l’accès : droits, chargement à la demande ou cache."
-      }
-    }
+    {"answer": "POOL", "clue": "Réserve d'objets coûteux prêtés puis rendus, au lieu d'en créer à chaque fois.", "alt": ["`var c = ___.borrow(); … ___.giveBack(c);`"], "fact": "Les bases de données s'en servent pour les connexions."},
+    {"answer": "PROXIED", "clue": "En anglais : qualifie l'objet placé derrière un mandataire, qui filtre les appels.", "alt": ["Spring crée des beans « ___ » pour appliquer les transactions."], "fact": "Un appel interne à l'objet contourne le mandataire."},
+    {"answer": "UNIFORM", "clue": "Qualifie le traitement identique d'une feuille et d'un groupe dans le composite.", "alt": ["« ___ treatment » : le client ne teste pas le type de l'élément."], "fact": "C'est toute la raison d'être du composite."},
+    {"answer": "PUT", "clue": "Méthode d'une map Java qui écrit sous une clé, en écrasant l'ancienne valeur.", "alt": ["`scores.___(\"ana\", 12);`"], "fact": "En HTTP, le verbe du même nom remplace une ressource entière."},
+    {"answer": "RELEASE", "clue": "Contraire d'« acquire » : rendre une ressource pour que d'autres la prennent.", "alt": ["`semaphore.acquire(); try {} finally { semaphore.___(); }`"], "fact": "Oublier cette étape finit par épuiser la réserve."},
+    {"answer": "ASPECT", "clue": "En AOP, module qui regroupe un comportement transverse comme la journalisation.", "alt": ["`@___ class Audit {}` avec Spring AOP."], "fact": "Le mot évite de répéter le même code dans cent méthodes."},
+    {"answer": "PARAMETER", "clue": "Variable déclarée dans la signature d'une méthode, en anglais.", "alt": ["`void greet(String name)` : `name` en est un."], "fact": "La valeur passée à l'appel s'appelle l'argument."},
+    {"answer": "VALUE", "clue": "Objet « ___ Object » : défini par son contenu, sans identité propre.", "alt": ["Deux montants de 5 EUR sont égaux : c'est le principe du « ___ Object »."], "fact": "Il est en général immuable."},
+    {"answer": "PEER", "clue": "Participant de même rang qu'un autre, sans serveur central, en anglais.", "alt": ["« ___-to-___ » : chacun est client et serveur."], "fact": "Les collègues d'un médiateur sont souvent de ce type."},
+    {"answer": "TIMEOUT", "clue": "Limite d'attente au-delà de laquelle on abandonne un appel distant.", "alt": ["`client.setRead___(Duration.ofSeconds(2));`"], "fact": "Sans lui, un service lent bloque ses appelants."},
+    {"answer": "BREAKER", "clue": "« Circuit ___ » : coupe les appels vers un service qui échoue sans cesse.", "alt": ["Après cinq échecs il s'ouvre et répond tout de suite en erreur."], "fact": "Le nom vient de l'électricité."},
+    {"answer": "FLYWEIGHT", "clue": "Patron qui partage l'état commun d'innombrables petits objets pour épargner la mémoire.", "alt": ["Un million de caractères, mais un seul objet par glyphe."], "fact": "`Integer.valueOf` réutilise des instances pour les petites valeurs."},
+    {"answer": "STREAM", "clue": "Suite d'éléments traitée à la demande, sans les stocker comme une collection.", "alt": ["`names.___().map(String::trim).toList()`"], "fact": "Un flux Java ne se consomme qu'une fois."},
+    {"answer": "NEXT", "clue": "Méthode qui avance un itérateur et donne l'élément, en anglais.", "alt": ["`while (it.hasNext()) it.___();`"], "fact": "`hasNext` ne doit rien faire avancer."},
+    {"answer": "LRU", "clue": "Sigle : politique de cache qui évince l'élément utilisé le moins récemment.", "alt": ["`new LinkedHashMap<>(16, .75f, true)` sert de base à ce cache."], "fact": "Les processeurs utilisent des variantes de cette idée."},
+    {"answer": "REPLACE", "clue": "Verbe des refactorings qui substituent une construction à une autre, en anglais.", "alt": ["« ___ Conditional with Polymorphism »"], "fact": "Le catalogue de Fowler compte plusieurs recettes de ce nom."},
+    {"answer": "STRANGLER", "clue": "Migration qui entoure peu à peu l'ancien système jusqu'à le remplacer.", "alt": ["« ___ Fig » : les nouvelles routes quittent le monolithe une à une."], "fact": "Martin Fowler l'a nommée d'après un arbre tropical."},
+    {"answer": "BEAN", "clue": "Objet créé et géré par le conteneur Spring.", "alt": ["`@___ Clock clock() { return Clock.systemUTC(); }`"], "fact": "JavaBean désigne aussi une convention plus ancienne."},
+    {"answer": "SAGA", "clue": "Suite de transactions locales, chacune annulable par une action compensatoire.", "alt": ["Réservation d'avion puis d'hôtel : si l'hôtel échoue, on annule le vol."], "fact": "L'idée date d'un article de 1987 sur les longues transactions."},
+    {"answer": "COMMENTS", "clue": "En anglais, au pluriel : textes ignorés du compilateur, smell s'ils excusent un code flou.", "alt": ["`/** … */` et `//` en sont deux formes, en anglais au pluriel."], "fact": "Un commentaire périmé est pire que rien."},
+    {"answer": "AGENT", "clue": "Programme autonome qui agit pour le compte d'un autre, en anglais.", "alt": ["L'en-tête « User-___ » nomme le navigateur."], "fact": "Le modèle « acteur » en est un cousin."},
+    {"answer": "LEAD", "clue": "Personne ou nœud qui mène les autres, en anglais court.", "alt": ["« Tech ___ » : la personne qui guide les choix d'une équipe."], "fact": "Dans un consensus, un nœud élu coordonne les autres."},
+    {"answer": "PRESENTER", "clue": "Dans MVP, l'objet qui prépare les données et pilote la vue.", "alt": ["La vue ne fait qu'afficher : la logique vit dans le ___."], "fact": "C'est le « P » de MVP."},
+    {"answer": "MERGE", "clue": "Combiner deux valeurs ou deux branches en une seule, en anglais.", "alt": ["`counts.___(word, 1, Integer::sum);`"], "fact": "`Map.merge` évite le test « la clé existe-t-elle ? »."},
+    {"answer": "ADAPTERS", "clue": "Pièces qui branchent une technologie concrète sur les ports du cœur (au pluriel).", "alt": ["« Ports and ___ » : l'autre nom de l'architecture hexagonale."], "fact": "Alistair Cockburn a proposé ce nom."},
+    {"answer": "WORKER", "clue": "Thread ou processus qui prend des tâches dans une file et les exécute.", "alt": ["Un pool de `___`s consomme la file."], "fact": "Ajouter des travailleurs augmente le débit tant que la ressource suit."},
+    {"answer": "SPROUT", "clue": "Technique : écrire le code neuf dans une méthode à part, testée, puis l'appeler.", "alt": ["« ___ Method » : on fait germer du code propre dans un vieux bloc."], "fact": "Michael Feathers la recommande pour le code hérité."},
+    {"answer": "USE", "clue": "« ___ case » : décrit un but qu'un acteur atteint avec le système.", "alt": ["Dans la Clean Architecture, « ___ cases » forment la couche application."], "fact": "La relation « utilise » en UML marque une dépendance."},
+    {"answer": "STALE", "clue": "Qualifie une donnée en cache qui ne reflète plus la source.", "alt": ["« ___-while-revalidate » sert la vieille copie en attendant la neuve."], "fact": "Accepter un peu de retard est souvent un choix conscient."},
+    {"answer": "PROXY", "clue": "Objet de même interface qui contrôle l'accès à un autre.", "alt": ["En Java, on peut en générer à l'exécution, sans écrire la classe."], "fact": "Hibernate en crée pour charger les relations à la demande.", "confusion": {"with": "DECORATOR", "hint": "Ici, on contrôle l’accès : droits, chargement à la demande ou cache."}},
+    {"answer": "FLAG", "clue": "`if (features.isOn(\"new-cart\"))` : un feature ___.", "alt": ["Interrupteur qui active une fonctionnalité sans redéployer."], "fact": "Chacun de ces interrupteurs oubliés devient une dette : on les retire."},
+    {"answer": "PIMPL", "clue": "`class Widget { struct Impl; std::unique_ptr<Impl> p; };` : idiome C++.", "alt": ["Idiome C++ qui cache les membres privés derrière un pointeur vers l'implémentation."], "fact": "Il évite de recompiler tous les fichiers clients quand l'intérieur change."}
   ],
   "layout": [
     "12 1 across POOL",
@@ -278,7 +46,6 @@
     "11 6 down PUT",
     "4 0 across RELEASE",
     "11 4 across ASPECT",
-    "16 0 across MIXIN",
     "7 12 down PARAMETER",
     "0 6 down VALUE",
     "7 7 across PEER",
@@ -293,7 +60,6 @@
     "15 6 down BEAN",
     "1 3 across SAGA",
     "11 8 down COMMENTS",
-    "16 4 down NAN",
     "10 0 across AGENT",
     "8 0 down LEAD",
     "0 1 down PRESENTER",
@@ -303,6 +69,8 @@
     "4 5 down SPROUT",
     "8 2 down USE",
     "9 4 down STALE",
-    "2 11 down PROXY"
+    "2 11 down PROXY",
+    "15 4 down FLAG",
+    "16 0 across PIMPL"
   ]
 }

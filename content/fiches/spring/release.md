@@ -2,7 +2,7 @@
 mot: RELEASE
 titre: "Release"
 niveau: 1
-voir_aussi: ["CENTRAL", "MYSQL"]
+voir_aussi: ["CENTRAL"]
 docs:
   - titre: "Spring Data JPA – Reference"
     url: https://docs.spring.io/spring-data/jpa/reference/index.html

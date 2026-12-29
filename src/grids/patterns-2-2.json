@@ -7,7 +7,7 @@
   "branch": "feat/emballer",
   "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 18,
   "mystery": {
     "answer": "WRAPPING",
     "clue": "En anglais, en -ing : entourer un objet pour ajouter ou traduire, sans le modifier.",
@@ -30,16 +30,16 @@
         3
       ],
       [
-        6,
+        17,
+        9
+      ],
+      [
+        8,
         6
       ],
       [
         13,
-        7
-      ],
-      [
-        11,
-        3
+        8
       ],
       [
         9,
@@ -145,7 +145,7 @@
       "fact": "Un nom métier vaut souvent mieux que ce suffixe."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 6,
@@ -157,7 +157,7 @@
       "fact": "La loi de Déméter les vise directement."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 0,
@@ -169,7 +169,7 @@
       "fact": "La fragilité d'une classe de base est un problème connu."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -181,7 +181,7 @@
       "fact": "AWT et Swing en sont."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -193,7 +193,7 @@
       "fact": "Disponible en Java depuis la version 15."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 13,
       "col": 3,
@@ -361,19 +361,7 @@
       "fact": "Le nom vient du jeu de Mikado : retirer une baguette sans faire bouger les autres."
     },
     {
-      "number": 18,
-      "dir": "down",
-      "row": 7,
-      "col": 10,
-      "answer": "PIN",
-      "clue": "Verbe : fixer une version précise d'une dépendance, en anglais court.",
-      "alt": [
-        "`<version>5.10.2</version>` : on « ___ » la version."
-      ],
-      "fact": "Cela rend les builds reproductibles."
-    },
-    {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 9,
       "col": 11,
@@ -385,7 +373,7 @@
       "fact": "Fowler les nomme « repeated », c'est-à-dire répétés."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 3,
@@ -397,7 +385,7 @@
       "fact": "La théorie de la fenêtre brisée l'illustre."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 11,
       "col": 7,
@@ -409,7 +397,7 @@
       "fact": "Dans le Memento, « originator » désigne l'objet à sauvegarder."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 12,
       "col": 0,
@@ -421,7 +409,7 @@
       "fact": "Le catch et le finally sont facultatifs avec des ressources."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -431,6 +419,18 @@
         "`synchronized` en Java s'appuie sur ce principe."
       ],
       "fact": "Le nom abrège « mutual exclusion »."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 13,
+      "col": 9,
+      "answer": "GRASP",
+      "clue": "Sigle des neuf principes de Larman pour répartir les responsabilités.",
+      "alt": [
+        "Information Expert et Low Coupling en font partie."
+      ],
+      "fact": "Il complète les patrons du GoF en expliquant à qui confier quoi."
     }
   ]
 }

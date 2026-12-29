@@ -2,7 +2,7 @@
 mot: SCANNER
 titre: "SonarScanner"
 niveau: 3
-voir_aussi: [TOKEN, QUALITY, LINT, COVERAGE]
+voir_aussi: [TOKEN, QUALITY, COVERAGE]
 docs:
   - titre: "SonarQube – SonarScanner CLI"
     url: https://docs.sonarsource.com/sonarqube-server/latest/analyzing-source-code/scanners/sonarscanner/
