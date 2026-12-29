@@ -61,7 +61,7 @@ export function openPrCard(o: PrCardOptions): () => void {
   const trap = (e: KeyboardEvent) => {
     if (!card.isConnected) return removeEventListener("keydown", trap, true);
     // Une fenêtre ouverte par-dessus (fiche, promotion) garde son clavier
-    if (e.target instanceof Element && e.target !== document.body && !card.contains(e.target)) return;
+    if (document.querySelector(".fiche-overlay") || (e.target instanceof Element && e.target !== document.body && !card.contains(e.target))) return;
     if (e.key === "Tab") {
       e.preventDefault();
       go.focus();
