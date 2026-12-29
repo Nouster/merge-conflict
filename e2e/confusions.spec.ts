@@ -157,12 +157,12 @@ test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE 
   await hint(page).getByRole("button", { name: "Comparer WHERE et HAVING" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("GROUP BY");
 
-  // #615 Depuis les grilles croisées, REBASE est au niveau 1 (grille 4) et MERGE au niveau 2 (grille 5)
-  const git14 = loadGridK("git", 1, 4);
-  await open(page, git14);
-  const rebase = word(git14, "REBASE");
-  await commit(page, git14, rebase, wrong(rebase, 0));
-  await commit(page, git14, rebase, wrong(rebase, 1));
+  // #615 Depuis les grilles croisées, REBASE est au niveau 3 (grille 4) et MERGE au niveau 2 (grille 5)
+  const git34 = loadGridK("git", 3, 4);
+  await open(page, git34);
+  const rebase = word(git34, "REBASE");
+  await commit(page, git34, rebase, wrong(rebase, 0));
+  await commit(page, git34, rebase, wrong(rebase, 1));
   await hint(page).getByRole("button", { name: "Comparer REBASE et MERGE" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("MERGE");
   await page.keyboard.press("Escape");

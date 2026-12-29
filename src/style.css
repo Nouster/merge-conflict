@@ -2833,6 +2833,8 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
   .game:not(.hotfix) .typing .clue-text { min-height: 2.7em; }
   /* #653 La barre garde sa hauteur avec le sélecteur ; la définition, plus étroite, peut tenir sur trois lignes resserrées */
   .game:not(.hotfix) .typing .clue-text:has(.sense) { min-height: 44px; margin-block: -1.5px; max-height: 3.6em; line-height: 1.2; }
+  /* #738 Un extrait de code se lit en entier, même sur une case de deux mots */
+  .game:not(.hotfix) .typing .clue-text:has(.sense):has(code.code-block) { max-height: none; }
   .typing .sense-tab { margin-block: -2px; }
   .game:not(.hotfix) .typing .clue-foot { margin-inline: -1.6rem; }
 }

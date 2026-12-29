@@ -63,7 +63,11 @@ test("toutes les lettres trouvées : la carte s'ouvre seule, sans gain, puis éc
   await open(page, g);
   for (const w of ordered(g)) await solveWord(page, g, w);
   await expect(page.locator(".pr-go")).toBeFocused({ timeout: 30_000 });
-  await page.keyboard.press("Space");
+  // un appui dans les 600 premières ms est ignoré (#723)
+  await expect(async () => {
+    await page.keyboard.press("Space");
+    await expect(page.locator(".pr-go:enabled")).toHaveCount(0, { timeout: 100 });
+  }).toPass({ timeout: 10_000 });
   await expect(page.locator(".deploy")).toContainText("Deployed to production");
   await expect(page.locator("dialog.end")).toBeVisible();
 });

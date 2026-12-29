@@ -52,9 +52,10 @@ export const ordered = (g: Grid): Word[] =>
 
 /** Ordre de jeu : la liste des indices, le mot verrouillé (#601) en dernier, une fois ses mots-clés trouvés */
 /** Premier mot sans lettre de départ (#652) ni case dorée (qui a son propre son) : pour compter les frappes ou placer une faute à une case précise. */
-export const unaided = (g: Grid): Word => {
+export const unaided = (g: Grid): Word => unaidedAll(g)[0];
+export const unaidedAll = (g: Grid): Word[] => {
   const busy = new Set([...pickHoles(g).cells, ...g.mystery.cells.map((c) => c.join())]);
-  return ordered(g).find((w) => ![...w.answer].some((_, i) => busy.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)))!;
+  return ordered(g).filter((w) => ![...w.answer].some((_, i) => busy.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)));
 };
 
 export const playable = (g: Grid): Word[] => {
@@ -119,11 +120,14 @@ export async function typeGaps(page: Page, answer: string) {
 
 /** #723 Presse « Merge pull request » (un appui dans les 600 premières ms est ignoré). */
 export async function pressMerge(page: Page) {
-  const go = page.locator(".pr-go");
+  const go = page.locator(".pr-go"), enabled = page.locator(".pr-go:enabled");
+  let pressed = false;
   await expect(async () => {
+    if (pressed && !(await enabled.count())) return; // machine lente : l'appui d'avant a compté après les 100 ms
     await go.click({ timeout: 1000 });
+    pressed = true;
     // Animations réduites : la carte part tout de suite
-    await expect(page.locator(".pr-go:enabled")).toHaveCount(0, { timeout: 100 });
+    await expect(enabled).toHaveCount(0, { timeout: 100 });
   }).toPass({ timeout: 40_000 }); // grille validée : la carte arrive après la vague et les cascades
 }
 
