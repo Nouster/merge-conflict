@@ -25,13 +25,18 @@ STOMP est **un protocole de messagerie texte** souvent transporté par WebSocket
 
 Des enveloppes adressées dans un tuyau, qui permettent de savoir à qui va chaque message.
 
-## En Java
+## En pratique
 
-```java
-@Override
-public void registerStompEndpoints(StompEndpointRegistry registry) {
-    registry.addEndpoint("/ws"); // point d'entrée des clients STOMP
-}
+```text
+SUBSCRIBE
+id:sub-0
+destination:/topic/chat
+
+SEND
+destination:/app/chat
+content-type:application/json
+
+{"texte":"Bonjour"}
 ```
 
 ## Pièges courants
