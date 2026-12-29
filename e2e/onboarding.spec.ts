@@ -88,17 +88,19 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(page.locator(".cell.revealed")).toHaveCount(1);
   await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
   await commit(page, "EAD"); // HEAD, sa première lettre révélée
-  // #487 avant le dernier mot : la bulle désigne la pastille
+  // #732 avant le dernier mot : « merge final », tant qu'il reste quelque chose à deviner
+  await expect(bubble(page)).toContainText("Devine le mot caché dans les cases dorées avec « merge final » : jusqu'à 3 000 points. Plus il te manque de lettres, plus tu gagnes.");
+  await expect(bubble(page)).toContainText("6/9");
+  await ok(page);
+  // #487 puis la bulle désigne la pastille
   await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +180"); // #671 × combo : HEAD, aidé d'une lettre, garde le ×3
   await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée explose. Plus tu en relies, plus ça rapporte.");
-  await expect(bubble(page)).toContainText("6/9");
+  await expect(bubble(page)).toContainText("7/9");
   await expect(bubble(page)).not.toContainText("MERGE");
   await commit(page, "EG");
   await expect(bubble(page)).toHaveCount(0);
   await expect(page.locator(".cx-stamp")).toContainText("octopus merge");
-  await expect(bubble(page)).toContainText("Trouve le mot caché dans les cases dorées : il rapporte de 2500 à 4000 points. Moins tu as validé de cases, plus tu gagnes.");
-  await expect(bubble(page)).toContainText("7/9");
-  await guessMystery(page, "INIT");
+  await guessMystery(page, "INIT"); // la pull request s'est ouverte seule
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
   await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card.locator(".mck.on")).toHaveCount(3);
@@ -175,8 +177,9 @@ test("#487 GIT en dernier : la cascade annonce une seule liaison, après l'avoir
   await commit(page, "HEAD");
   await pick("Réunir deux branches");
   await commit(page, "EG");
+  await ok(page); // #732 la bulle « merge final » passe avant
   await expect(bubble(page)).toContainText("Ce mot relie 1 mot déjà trouvé : commite, et la case partagée explose.");
-  await expect(bubble(page)).toContainText("6/9");
+  await expect(bubble(page)).toContainText("7/9");
 });
 
 test("#487 la bulle combo attend la fin de la première cascade", async ({ page }) => {
@@ -197,6 +200,7 @@ test("#487 animations réduites : la bulle cascade parle de bonus, sans explosio
   await page.goto("./#/init");
   await ok(page);
   for (const word of ["COMMIT", "GIT", "BRANCH", "HEAD"]) await commit(page, word);
+  await ok(page); // #732 la bulle « merge final » passe avant
   await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée donne un bonus.");
   await commit(page, "EG");
   await expect(page.locator(".cx-stamp.still")).toContainText("octopus merge");
@@ -231,14 +235,14 @@ test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --
   await theme("Compter").click();
   await expect(theme("Jouer")).toHaveAttribute("aria-expanded", "false");
   await expect(term.locator("#gh-jouer")).toBeHidden();
-  await expect(term.locator("#gh-compter")).toContainText("il rapporte de 2500 à 4000 points");
+  await expect(term.locator("#gh-compter")).toContainText("jusqu'à 3 000 points");
   await theme("Progresser").click();
   await expect(term.locator("#gh-progresser")).toContainText("Stagiaire");
   await expect(term.locator("#gh-progresser")).toContainText("8 autres grades ensuite, jusqu'à Core maintainer.");
   await theme("Revoir").click();
   await expect(term.locator(".gx-chip")).toHaveText(["merge final"]); // seulement les bulles déjà vues
   await term.locator(".gx-chip").click();
-  await expect(term.locator(".gx-bub")).toContainText("hint: Trouve le mot caché dans les cases dorées");
+  await expect(term.locator(".gx-bub")).toContainText("hint: Devine le mot caché dans les cases dorées");
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);
   await help();

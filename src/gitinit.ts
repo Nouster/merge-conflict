@@ -133,11 +133,11 @@ export function playInit(app: HTMLElement): Game {
             ok: "Révéler une lettre",
             onOk: () => game.revealLetter(),
           });
-        if (solved === INIT_GRID.words.length - 1) cascadeTip();
+        // #732 La pull request s'ouvre d'elle-même à la dernière case : « merge final » se découvre avant le dernier mot
+        if (solved === INIT_GRID.words.length - 1) calm(() => show("merge", () => game.anchor("mystery"), { onOk: cascadeTip }));
       }
       if (e.type === "debug" && current("jetons")) closeBubble(); // le panneau s'ouvre là où est la bulle
       if (e.type === "reveal" && current("jetons")) window.setTimeout(() => current("jetons") && closeBubble(), 1200);
-      if (e.type === "allSolved") calm(() => show("merge", () => game.anchor("mystery")), reducedMotion() ? 0 : 1800);
       if (e.type === "mystery") closeBubble();
     },
   });

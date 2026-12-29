@@ -19,6 +19,7 @@ Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuva
 ## Principal terminal
 
 - Un seul par écran. Pas de bouton vert plein.
+- Seule exception : « Merge pull request » sur la carte du merge final (#723), geste signature en vert plein, violet « Pull request merged » une fois pressé.
 - Vraie commande git quand elle est exacte, sinon le mot français après `$`. La commande git ne se traduit pas.
 - La 2e ligne est facultative : seulement une information que la commande ne donne pas (nom de grille, « 2/5 », score). Elle n'explique jamais la commande.
 - Repère à droite : `↵` sur ordinateur, `›` sur téléphone.

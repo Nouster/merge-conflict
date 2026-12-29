@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { cell, guessMystery, joker, loadGridK, open, selectWord, solveWord, typeWord, score } from "./helpers";
 // @ts-expect-error modèle en JavaScript, sans types
-import { V5, alea, charge, meilleur, melange, partie } from "./bareme-modele.mjs";
+import { V6, alea, charge, meilleur, melange, partie } from "./bareme-modele.mjs";
 
 // #497 #633 Barème v5 : de vraies parties (erreurs, linter, jokers, mauvais merge final, ◆ des Notions) donnent au point près
 // le score d'un modèle écrit à part du jeu. Le score est comparé tous les 4 mots, puis le record de fin de grille.
@@ -27,7 +27,7 @@ for (const [id, seed, bank, perfect] of CASES)
     const [theme, level, k] = id.split("-");
     const g = loadGridK(theme, Number(level), Number(k ?? 1));
     const r = alea(seed);
-    const p = partie(G, V5, bank);
+    const p = partie(G, V6, bank);
     await page.addInitScript(
       ([key, b]) => {
         if (sessionStorage.getItem("seeded")) return;
@@ -37,7 +37,7 @@ for (const [id, seed, bank, perfect] of CASES)
       [DEFIS, bank],
     );
     await open(page, g);
-    const order: number[] = perfect ? meilleur(G, V5).ordre : melange(G.n, r);
+    const order: number[] = perfect ? meilleur(G, V6).ordre : melange(G.n, r);
     const mergeAt = perfect ? 0 : Math.floor(r() * (G.n + 1));
     const log: string[] = [];
     const merge = async () => {
@@ -110,6 +110,6 @@ for (const [id, seed, bank, perfect] of CASES)
       });
     await expect.poll(best, { timeout: 20_000, message: log.join(" | ") }).toBe(p.score);
     // #497 Les ◆ qui ne tiennent pas en main restent en réserve
-    const left = Math.max(0, bank - (5 - V5.depart[G.niv]));
+    const left = Math.max(0, bank - (5 - V6.depart[G.niv]));
     expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "{}").bonus, "merge-conflict:defis:v2")).toBe(left);
   });

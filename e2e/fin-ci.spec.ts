@@ -19,7 +19,7 @@ async function play(page: Page, opts: { errors?: number; early?: boolean; grid?:
   await solveWord(page, grid, first);
   for (const w of rest) await solveWord(page, grid, w);
   if (opts.early === false) {
-    await expect(page.locator(".mystery.pr-ready")).toBeVisible();
+    await expect(page.locator(".pr-card")).toBeVisible();
     await guessMystery(page, grid.mystery.answer);
   }
   const end = page.locator("dialog.end");

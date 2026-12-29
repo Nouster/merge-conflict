@@ -4,21 +4,14 @@ import { cell, guessMystery, loadGrid, open, ordered, score, selectWord, solveWo
 test.describe("#1 Merge final jamais révélé", () => {
   const g = loadGrid("poo", 1);
 
-  test("les emplacements restent vides, le jeu demande le mot en fin de grille", async ({ page }) => {
+  test("le mot n'est montré qu'en fin de grille, sur la pull request", async ({ page }) => {
     await open(page, g);
     for (const w of ordered(g)) {
+      await expect(page.locator(".pr-card")).toHaveCount(0);
       await solveWord(page, g, w);
-      await expect(page.locator(".mystery .slots")).not.toContainText(/[A-Z]/);
     }
-    await expect(page.locator(".mystery")).toHaveClass(/pending/);
-    await expect(page.locator("dialog.end")).toHaveCount(0);
-
-    const before = await score(page);
-    await guessMystery(page, "Z".repeat(g.mystery.answer.length));
-    expect(await score(page)).toBe(before - 200);
-
-    await guessMystery(page, g.mystery.answer.toLowerCase());
-    await expect(page.locator(".mystery .slots")).toContainText(g.mystery.answer.split("").join(""));
+    await expect(page.locator(".pr-word")).toHaveText(g.mystery.answer);
+    await guessMystery(page, g.mystery.answer);
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
     await expect(end.locator(".end-count")).toHaveText("2/3"); // pas trouvé avant la fin
