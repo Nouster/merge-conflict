@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { loadGrid, open } from "./helpers";
+import { everyGrid, loadGrid, open } from "./helpers";
 
 // #457 Téléphone 360 px : tout se fait au doigt, sans clavier du téléphone
 test.use({ viewport: { width: 360, height: 740 } });
@@ -18,18 +18,26 @@ test("merge final au clavier du jeu : cibles de 44 px, bouton sans débordement,
   expect(push.y + push.height).toBeLessThanOrEqual(740);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.locator(".push-bar").tap();
-  const card = page.locator(".mystery.as-overlay");
-  await expect(card.locator(".fx-pill")).toHaveText("Merged");
+  const card = page.locator(".pr-card");
+  await expect(card.locator(".fx-pill")).toHaveText("Open");
   const box = (await card.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(360);
-  await card.tap();
+  expect(box.y + box.height).toBeLessThanOrEqual(740);
+  expect((await card.locator(".pr-go").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await page.waitForTimeout(700);
+  await card.locator(".pr-go").tap();
   await expect(card).toHaveCount(0);
 });
 
-test("#461 toucher la carte sous la grille ouvre la saisie, à l'écran", async ({ page }) => {
-  await open(page, loadGrid("poo", 1));
-  await page.locator(".mystery .slots").tap();
-  await expect(page.locator(".merge-bar")).toBeInViewport();
-  await expect(page.locator(".typing .key").first()).toBeInViewport();
+test("#732 pas de carte sous la grille ; 13 lettres tiennent à 360 px", async ({ page }) => {
+  const g = everyGrid().find((x) => x.mystery.answer.length >= 13) ?? everyGrid().sort((a, b) => b.mystery.answer.length - a.mystery.answer.length)[0];
+  await open(page, g);
+  await expect(page.locator(".mystery")).toHaveCount(0);
+  await page.locator(".merge-chip").tap();
+  for (const slot of await page.locator(".merge-bar .slot").all()) {
+    const b = (await slot.boundingBox())!;
+    expect(b.x).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width).toBeLessThanOrEqual(360);
+  }
 });

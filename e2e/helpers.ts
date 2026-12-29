@@ -111,31 +111,52 @@ export async function openMerge(page: Page) {
   }).toPass();
 }
 
+/** #732 Tape le mot à trous : seules les cases sans lettre dorée déjà posée. */
+export async function typeGaps(page: Page, answer: string) {
+  const given = await page.locator(".merge-bar .slot").evaluateAll((els) => els.map((e) => e.classList.contains("given")));
+  await page.keyboard.type([...answer].filter((_, i) => !given[i]).join(""));
+}
+
+/** #723 Presse « Merge pull request » (un appui dans les 600 premières ms est ignoré). */
+export async function pressMerge(page: Page) {
+  const go = page.locator(".pr-go");
+  await expect(async () => {
+    await go.click({ timeout: 1000 });
+    // Animations réduites : la carte part tout de suite
+    await expect(page.locator(".pr-go:enabled")).toHaveCount(0, { timeout: 100 });
+  }).toPass({ timeout: 40_000 }); // grille validée : la carte arrive après la vague et les cascades
+}
+
 /**
- * Propose un merge final avec les touches du jeu ; après un refus, revient à la grille.
- * Trouvé avant la fin : attend que la carte du merge final se soit refermée (`wait: false` pour la regarder).
+ * Propose un merge final avec les touches du jeu ; après un refus, revient à la grille. Accepté, presse « Merge pull request » (#723).
+ * Grille déjà validée (#732) : la carte s'ouvre seule, il ne reste qu'à presser. Trouvé avant la fin, attend que la main revienne (`wait: false` : non).
  */
 export async function guessMystery(page: Page, answer: string, { wait = true } = {}) {
-  await openMerge(page);
-  await page.keyboard.type(answer);
-  await page.keyboard.press("Enter");
-  const back = page.getByRole("button", { name: "Retour à la grille" });
-  if (await back.isVisible()) await back.click();
-  else if (wait && !(await page.locator(".checks-banner").count())) await expect(page.locator("html")).not.toHaveClass(/merge-cine/, { timeout: 15_000 });
+  await expect(page.locator(".clue-list li").first()).toBeAttached(); // grille affichée
+  const solved = await page.locator(".clue-list li:not(.done)").count() === 0;
+  if (!solved) {
+    await openMerge(page);
+    await typeGaps(page, answer);
+    await page.keyboard.press("Enter");
+    const back = page.getByRole("button", { name: "Retour à la grille" });
+    if (await back.isVisible()) return back.click();
+  }
+  await pressMerge(page);
+  if (wait && !solved) await expect(page.locator("html")).not.toHaveClass(/merge-cine/, { timeout: 15_000 });
 }
 
 /** Score affiché une fois son animation terminée (il défile jusqu'à sa vraie valeur). */
 export async function score(page: Page) {
   const el = page.locator(".stats .stat strong").first();
   await expect
-    .poll(async () => (await el.innerText()) === (await el.getAttribute("data-target")), { timeout: 8000 })
+    .poll(async () => (await el.innerText()).replace(/\s/g, "") === (await el.getAttribute("data-target")), { timeout: 8000 })
     .toBe(true);
-  return Number(await el.innerText());
+  return Number((await el.innerText()).replace(/\s/g, ""));
 }
 
 export const stat = async (page: Page, name: "score" | "erreurs") => {
   const text = await page.locator(".stats").innerText();
   // #203 sur téléphone, « erreurs » devient « ✗ »
-  const m = text.match(new RegExp(`${name === "erreurs" ? "(?:erreurs|✗)" : name}\\s+(-?\\d+)`));
-  return m ? Number(m[1]) : NaN;
+  const m = text.match(new RegExp(`${name === "erreurs" ? "(?:erreurs|✗)" : name}\\s+(-?\\d+(?:\u202f\\d{3})*)`));
+  return m ? Number(m[1].replace(/\s/g, "")) : NaN;
 };

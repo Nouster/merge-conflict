@@ -87,11 +87,11 @@ test("pendant la fiche, le clavier ne touche pas la grille ; la partie reprend �
   await expect(cell(page, target.row, target.col).locator(".letter")).toHaveText(target.answer[0]);
 });
 
-test("toutes les fiches de la grille s'ouvrent une fois la grille finie", async ({ page }) => {
+test("toutes les fiches des mots trouvés s'ouvrent depuis le git log", async ({ page }) => {
   await open(page, g1);
-  for (const w of W) await solveWord(page, g1, w);
-  await expect(page.locator(".log .gitshow")).toHaveCount(g1.words.length);
-  for (let i = 0; i < g1.words.length; i++) {
+  for (const w of W.slice(0, -1)) await solveWord(page, g1, w); // #723 grille finie, la pull request couvre le git log
+  await expect(page.locator(".log .gitshow")).toHaveCount(g1.words.length - 1);
+  for (let i = 0; i < g1.words.length - 1; i++) {
     if (i) await page.locator(".log .commit").nth(i).click(); // #711 une seule carte ouverte, la première au départ
     await page.locator(".log .gitshow").nth(i).click();
     await expect(page.locator(".fiche-panel h2")).not.toBeEmpty();

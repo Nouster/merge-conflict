@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { exam, holdAbort, playable } from "./examen-helpers";
-import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, pressMerge } from "./helpers";
 
 // Site de test (build develop) : bandeau visible et progression séparée de la production.
 test("site develop : bandeau, titre et progression à part", async ({ page }) => {
@@ -86,6 +86,7 @@ test("site develop : grade imposé, outils en partie et Hotfix à la demande", a
   await page.goto("./#/poo/1");
   await page.getByLabel("Outils de test").click();
   await page.getByRole("button", { name: "Finir" }).click();
+  await pressMerge(page);
   await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20000 });
   const seen = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:grade-seen:v2"));
   expect(seen).not.toBe("3");

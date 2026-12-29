@@ -286,12 +286,7 @@ h2.forkTitle::before { content: none; }
 .danger { color: var(--theirs); }
 @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
 
-.mystery { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem; }
-.mystery.found { border-color: var(--gold); background: var(--gold-bg); }
-.mystery.pending { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.25); animation: glow 1.6s ease-in-out infinite alternate; }
 @keyframes glow { to { box-shadow: 0 0 0 6px rgba(240, 180, 41, 0.1); } }
-.mystery.typable:not(.found, .pr-merged, .as-overlay) { cursor: pointer; }
-.mystery-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
 .tag { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bg); background: var(--gold); padding: 0.1em 0.5em; border-radius: 4px; }
 .slots { display: flex; gap: 0.3rem; flex-wrap: wrap; margin: 0.7rem 0; }
 .slot {
@@ -299,7 +294,6 @@ h2.forkTitle::before { content: none; }
   font-family: var(--mono); font-weight: 700; font-size: 1.2rem; color: var(--gold);
 }
 .slot::after { content: attr(data-n); position: absolute; bottom: -1.2em; font-size: 0.6rem; color: var(--muted); font-weight: 400; }
-.mystery.found .slot { color: #fff; }
 .hint { font-size: 0.8rem; margin: 0.6rem 0 0; }
 
 .keyboard { display: none; flex-direction: column; gap: 0.35rem; user-select: none; }
@@ -1014,18 +1008,10 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 }
 .checks-banner small { color: var(--muted); font-weight: 500; }
 @keyframes fxbanner { from { opacity: 0; transform: translate(-50%, -90%) scale(.8); } }
-.pr-head { margin-bottom: .7rem; }
 /* #141 La PR du merge final : branche, bouton qui se presse tout seul, puis Merged */
 .pr-branch { margin: .25rem 0 0; font: .75rem var(--mono); color: var(--muted); }
 .pr-branch b { color: #79c0ff; font-weight: 600; }
-.pr-check.pending { color: var(--muted); }
-.pr-mergebtn { display: inline-block; margin-top: .6rem; background: #238636; color: #fff; font: 600 .8rem var(--sans); padding: 6px 12px; border-radius: 6px; transition: transform .2s, background .3s; }
-.pr-mergebtn.press { transform: scale(.92); background: #2ea043; }
-.pr-mergebtn.done { background: #8957e5; animation: fxbadge .45s cubic-bezier(.3, 1.8, .5, 1) both; }
-.pr-head.pr-late { margin: .7rem 0 0; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); animation: ptup .25s ease-out both; }
 /* #142 Mise en production : en attente (trouvé tôt), puis le bandeau de fin de partie */
-.deploy-wait { margin: .7rem 0 0; font: .78rem/1.45 var(--mono); color: #d29922; background: #2b2111; border: 1px solid #9e6a0355; border-radius: 8px; padding: .5rem .65rem; animation: ptup .25s ease-out both; }
-.deploy-wait strong { color: #d2a8ff; }
 .deploy { display: flex; align-items: center; gap: .75rem; margin-top: .7rem; padding: .75rem 1rem; border-radius: 12px; background: linear-gradient(90deg, #0f2a17, #12361e); border: 1px solid #2ea043; box-shadow: 0 0 30px rgba(46, 160, 67, .35); animation: dpin .45s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes dpin { from { opacity: 0; transform: scale(.85); } }
 .deploy .dp-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #2ea043; color: #fff; display: flex; align-items: center; justify-content: center; font: 800 18px var(--sans); }
@@ -1048,16 +1034,9 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .pt-line .ok { color: #3fb950; }
 .pt-bar { display: inline-block; width: 7.5em; max-width: 30%; height: 8px; border-radius: 4px; background: var(--bg3); vertical-align: middle; margin: 0 6px; overflow: hidden; }
 .pt-bar i { display: block; width: 0; height: 100%; background: #3fb950; transition: width .12s linear; }
-.pr-check { margin: .3rem 0 0; font: .8rem var(--mono); color: var(--muted); display: flex; align-items: center; gap: .4rem; }
-.pr-check.wait { color: #e3b341; }
-.pr-ok { color: #3fb950; font-weight: 800; }
-.pr-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #d29922; border-top-color: transparent; animation: fxrot 0.8s linear infinite; flex: none; }
 @keyframes fxrot { to { transform: rotate(360deg); } }
-.mystery.pr-ready { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 30px rgba(240, 180, 41, .22); animation: fxprready 0.6s cubic-bezier(.3, 1.5, .5, 1) both; }
 @keyframes fxprready { 0% { transform: scale(.97); } 60% { transform: scale(1.015); } }
-.mystery.pr-merged { border-color: #8250df; box-shadow: 0 0 0 1px #8250df, 0 0 30px rgba(130, 80, 223, .25); background: var(--bg2); }
 @media (max-width: 700px) { .checks-banner { font-size: .78rem; padding: .35rem .7rem; } }
-.mystery.pr-ready .mystery-head .tag, .mystery.pr-merged .mystery-head .tag { display: none; } /* le titre de la PR suffit */
 
 /* ───────── Accueil : la carte (#692). Un rail de 5 grilles par niveau, sur la ligne de sa branche.
    --t : le tronc main, --l : la ligne de la branche. */
@@ -2512,18 +2491,9 @@ html.reduce-motion :is(.sv-ok, .sv-dash, .sv-toast, .sv-cloud, .sv-sheet) { anim
   .typing .merge-chip { margin-left: 2rem; margin-right: -1.6rem; } /* aligné sous « Debug ◆ », sans le recouvrir */
 }
 .merge-cine .typing { pointer-events: none; }
-.merge-backdrop { position: fixed; inset: 0; z-index: 39; background: rgba(1, 4, 9, .72); }
-.mystery.as-overlay, .mystery.as-overlay.pr-merged { position: fixed; left: 10px; right: 10px; top: 12vh; margin: 0 auto; max-width: 620px; max-height: 80vh; overflow-y: auto; overscroll-behavior: contain; z-index: 40; background: var(--bg2); box-shadow: 0 0 30px rgba(130, 80, 223, .5); animation: cardin .3s ease-out; }
-.mystery.as-overlay > .hint, .mystery.as-overlay > .slots { display: none; }
-.mystery.as-overlay:focus { outline: none; }
-@media (pointer: fine) { .mystery.as-overlay::after { content: "cliquer ou Échap pour passer"; } }
-.mystery.as-overlay::after { content: "toucher pour passer"; display: block; margin-top: .6rem; text-align: center; font: .72rem var(--mono); color: var(--muted); }
 @keyframes cardin { from { opacity: 0; transform: translateY(30px); } }
-.merge-card .tip-bubble, .merge-card .tip-ring { visibility: hidden !important; }
-html.reduce-motion .mystery.as-overlay { animation: none; }
 html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
 @media (prefers-reduced-motion: reduce) {
-  .mystery.as-overlay { animation: none; }
   .typing.merging .push-bar.nudge { animation: none; opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
 }
 
@@ -2897,3 +2867,58 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
   .tb-dot { left: 15px; top: -4px; }
   html:has(.tabbar) .appnav .nav-ttl { visibility: hidden; }
 }
+
+/* ───── #723 La pull request attend le joueur ───── */
+.pr-card { position: fixed; z-index: 41; left: 10px; right: 10px; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0 auto; max-width: 620px; max-height: 80vh; overflow-y: auto; overscroll-behavior: contain; background: var(--bg2); border: 1px solid #8957e5; border-radius: var(--radius); padding: 1rem; transition: opacity .3s, translate .42s cubic-bezier(.5, 0, .8, .4); }
+.pr-card.out { opacity: 0; translate: 0 70px; }
+.pr-veil { position: fixed; inset: 0; z-index: 39; background: var(--bg); opacity: .72; transition: opacity .4s; animation: pr-veil .7s; }
+.pr-veil.out { opacity: 0; }
+@keyframes pr-veil { from { opacity: 0; } }
+html.pr-open { overflow: hidden; }
+html.pr-open :is(.tip-bubble, .tip-ring, .push-bar, .abort, .track-toast) { visibility: hidden !important; }
+.pr-card .fx-prhead { font-size: 1.05rem; }
+.pr-card .fx-prhead strong { min-width: 0; overflow-wrap: anywhere; }
+.pr-word { color: var(--gold); font: 800 1.25rem var(--mono); }
+.pr-card :is(.fx-pill, .pr-go) span[aria-hidden], .pr-card .fx-pill span { line-height: 0; }
+.pr-card :is(.fx-pill, .pr-go) svg { width: 15px; height: 15px; fill: currentColor; display: block; position: static; }
+.pr-card .pr-branch, .pr-card .pr-branch b { color: var(--text); opacity: 1; }
+.pr-fact { margin: .8rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+.pr-card .push-term { overflow-x: auto; animation: none; box-shadow: none; color: #c9d1d9; }
+.pr-card .pt-line { animation: none; color: #c9d1d9; }
+.pr-card :is(.pt-line.dim, .pt-ttl) { color: #9aa4af; opacity: 1; }
+.pr-card .pt-line.cmd b { color: #56d364; }
+.pr-go { width: 100%; min-height: 54px; margin-top: .9rem; display: flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 10px; background: #238636; color: #fff; font: 700 1.05rem var(--sans); cursor: pointer; transition: transform .15s, background .2s; }
+.pr-go:active { transform: scale(.97); }
+.pr-go.done { background: #8250df; animation: fxbadge .4s cubic-bezier(.3, 1.8, .5, 1); }
+.pr-go:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
+@media (pointer: coarse) { .pr-go:focus-visible { outline: none; } }
+[data-uni="os98"] .pr-go { box-shadow: inset 1px 1px #fff, inset -1px -1px #000, inset -2px -2px #0006; }
+@media (min-width: 1000px) { .pr-card { width: 430px; margin: 0; bottom: auto; top: 50%; transform: translateY(-50%); } }
+@media (max-height: 700px) { .pr-card { padding: .75rem; } .pr-fact { font-size: .98rem; margin-top: .5rem; line-height: 1.42; } .pr-card .pt-ttl, .pr-card .pt-line:nth-child(n + 4) { display: none; } .pr-card .push-term { margin-top: .5rem; padding: .45rem .6rem; } .pr-go { min-height: 48px; margin-top: .6rem; } }
+@media (max-height: 500px) { .pr-card { max-height: calc(100vh - 20px); bottom: 8px; } }
+@media (max-height: 500px) and (max-width: 999px) { .pr-card { left: 46%; right: 10px; } .pr-card .push-term { display: none; } }
+.deploy-dock { position: fixed; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); max-width: 480px; margin-inline: auto; z-index: 45; background: var(--bg2); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 12px 34px #000b; }
+.deploy-dock .deploy { margin: 0; background: #0f2a17; }
+.deploy-dock .dp-gems { padding: 10px 14px; }
+@media (max-width: 480px) { .deploy-dock .deploy strong { font-size: .84rem; white-space: nowrap; } .deploy-dock .dp-pts { font-size: 1.1rem; } }
+.merged-chip { position: fixed; z-index: 45; left: 50%; top: 140px; translate: -50% 0; margin: 0; white-space: nowrap; padding: 9px 14px; border-radius: 99px; border: 1px solid #8957e5; background: var(--bg2); color: var(--text); font: 500 .86rem var(--mono); box-shadow: 0 10px 30px #000a; pointer-events: none; transition: opacity .25s; }
+.merged-chip.out { opacity: 0; }
+.merged-chip b { color: #a371f7; }
+
+/* ───── #732 Le bouton « merge final » se remplit d'or ; saisie à trous ───── */
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.merge-chip { background: linear-gradient(90deg, #6f4f0d var(--p), var(--gold-bg) var(--p)); transition: --p .5s cubic-bezier(.3, 1.2, .5, 1); }
+.merge-chip.full { background: var(--gold); color: #1f1600; }
+.merge-chip.shine { animation: chip-shine .9s .45s ease-out; }
+.merge-chip.wait { animation: glow 1.6s ease-in-out infinite alternate; box-shadow: 0 0 0 3px rgba(240, 180, 41, .25); }
+@keyframes chip-shine { 30% { box-shadow: 0 0 0 5px rgba(240, 180, 41, .45), 0 0 26px var(--gold); } to { box-shadow: 0 0 0 14px rgba(240, 180, 41, 0); } }
+.merge-gain { margin-left: auto; font: 800 1.05rem var(--mono); color: #ffd866; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.merge-bar .slots { gap: 5px; margin-bottom: 1.7rem; }
+.merge-bar .slot { height: 2.6rem; max-width: 2.6rem; cursor: pointer; box-sizing: border-box; }
+.merge-bar .slot::after { bottom: -1.65em; }
+.merge-bar .slot.given { background: #fff3c4; color: #0d1117; border: 2px solid var(--gold); border-radius: 4px; cursor: default; }
+@media (max-width: 480px) { .merge-bar .slots:has(.slot:nth-child(10)) { gap: 3px; } .merge-bar .slots:has(.slot:nth-child(10)) .slot { font-size: 1rem; height: 2.3rem; } }
+@media (max-width: 380px) { .merge-head { font-size: .69rem; gap: .3rem; } .merge-head > span { white-space: nowrap; } .merge-gain { font-size: .95rem; } }
+@media (pointer: coarse) { .typing.merging.all-given .keyboard { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-card, .pr-veil, .merge-chip { transition: none; animation: none; } }
+html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; animation: none; }
