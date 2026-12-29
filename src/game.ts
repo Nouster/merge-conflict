@@ -1398,7 +1398,7 @@ export class Game {
     chip.hidden = this.mysteryFound;
     const golds = [...this.cells.values()].filter((c) => c.mystery.length);
     const n = golds.filter((c) => this.isLocked(c.key)).length, full = n === golds.length;
-    chip.style.setProperty("--p", `${(n / golds.length) * 100}%`);
+    chip.style.setProperty("--merge-p", `${(n / golds.length) * 100}%`);
     if (full && fresh && !reducedMotion()) chip.classList.add("shine");
     chip.classList.toggle("full", full);
     chip.setAttribute("aria-label", `merge final, ${n} case${n > 1 ? "s" : ""} dorée${n > 1 ? "s" : ""} sur ${golds.length}`);

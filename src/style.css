@@ -2906,8 +2906,8 @@ html.pr-open :is(.tip-bubble, .tip-ring, .push-bar, .abort, .track-toast) { visi
 .merged-chip b { color: #a371f7; }
 
 /* ───── #732 Le bouton « merge final » se remplit d'or ; saisie à trous ───── */
-@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-.merge-chip { background: linear-gradient(90deg, #6f4f0d var(--p), var(--gold-bg) var(--p)); transition: --p .5s cubic-bezier(.3, 1.2, .5, 1); }
+@property --merge-p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.merge-chip { background: linear-gradient(90deg, #6f4f0d var(--merge-p), var(--gold-bg) var(--merge-p)); transition: --merge-p .5s cubic-bezier(.3, 1.2, .5, 1); }
 .merge-chip.full { background: var(--gold); color: #1f1600; }
 .merge-chip.shine { animation: chip-shine .9s .45s ease-out; }
 .merge-chip.wait { animation: glow 1.6s ease-in-out infinite alternate; box-shadow: 0 0 0 3px rgba(240, 180, 41, .25); }
