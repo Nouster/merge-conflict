@@ -392,7 +392,12 @@ function play(grid: Grid, ghost?: Ghost) {
   dress(app.querySelector<HTMLElement>(".game") ?? app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
-  if (found) trackToast(found);
+  // En duel, la piste attend son tour : après le fantôme et les ◆
+  const opened = game;
+  if (found) {
+    if (ghost) window.setTimeout(() => opened?.root.isConnected && trackToast(found), 6500);
+    else trackToast(found);
+  }
 }
 
 /** #221 « ♪ Nouvelle piste : feature/<branche> » en haut de l'écran, 3,5 s, sans bloquer le jeu. */

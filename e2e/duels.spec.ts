@@ -237,3 +237,19 @@ test("abandonner un duel laisse intacte la partie en pause sur la même grille",
   await expect(page.locator(".gitgraph")).toBeVisible();
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toContain("gardée");
 });
+
+test("ouverture d'un duel : un message à la fois, le fantôme puis les ◆ puis la piste", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 2, hinted: true, failNoted: false })));
+  await playDuel(page);
+  const msg = page.locator(".ghost-msg"), toast = page.locator(".track-toast");
+  await expect(msg).toContainText("Face au fantôme");
+  await expect(toast).toHaveCount(0);
+  await expect(page.locator(".tok-note")).toHaveCount(0);
+  await page.clock.runFor(3_500);
+  await expect(msg).toContainText("des notions");
+  await expect(toast).toHaveCount(0);
+  await page.clock.runFor(3_500);
+  await expect(msg).toHaveText("");
+  await expect(toast).toContainText("Nouvelle piste");
+});
