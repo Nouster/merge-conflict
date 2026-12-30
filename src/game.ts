@@ -314,7 +314,7 @@ export class Game {
     const saved = this.opts.resume && !this.exam ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length, this.cells) : null;
     // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux debugs de la grille (ni examen, ni git init).
     // #497 Plafond de 5 en main : seules celles qui tiennent sont prises, les autres restent en réserve pour la grille suivante.
-    if (!this.exam && this.opts.tokens === undefined) this.bonusTokens = takeBonusTokens(tokenRoom(saved ? saved.tokens : this.tokens));
+    if (!this.exam && this.opts.tokens === undefined) this.bonusTokens = this.pendingBonus = Math.min(reservedTokens(), tokenRoom(saved ? saved.tokens : this.tokens));
     if (saved) this.applySave(saved);
     else if (this.bonusTokens) {
       this.tokens += this.bonusTokens;
@@ -330,7 +330,7 @@ export class Game {
     if (!this.exam) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 l'examen a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
-    if (!this.exam && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens());
+    if (!this.exam && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens() - this.pendingBonus);
     if (!saved) this.levelThreeHint();
   }
 
@@ -405,7 +405,8 @@ export class Game {
       streak: this.streak,
       bestStreak: this.bestStreak,
       errors: this.errors,
-      tokens: this.tokens + (this.pendingHelp?.cost ?? 0), // une aide encore en vol n'a pas eu lieu
+      // une aide encore en vol n'a pas eu lieu ; des ◆ pas encore débités restent à la réserve
+      tokens: Math.max(0, this.tokens + (this.pendingHelp?.cost ?? 0) - this.pendingBonus),
       topRun: this.topRun,
       ...(this.seriesPaid ? { seriesPaid: true } : {}),
       tokenEarned: false, // lu par les versions d'avant #671
@@ -554,6 +555,18 @@ export class Game {
 
   /** #214 Debugs ◆ gagnés avec les notions testées, ajoutés à cette grille. */
   private bonusTokens = 0;
+  /** #755 ◆ de la réserve montrés en main mais pas encore débités : ils le sont à la première lettre ou à la première aide. */
+  private pendingBonus = 0;
+
+  private claimBonus() {
+    if (!this.pendingBonus) return;
+    const missing = this.pendingBonus - takeBonusTokens(this.pendingBonus); // réserve dépensée ailleurs entre-temps
+    this.pendingBonus = 0;
+    if (missing) {
+      this.tokens = Math.max(0, this.tokens - missing);
+      this.refreshStats();
+    }
+  }
   /** #277 Le ◆ de la grille est déjà tombé (les séries suivantes rapportent des points). */
   private comboTokenGiven = false;
 
@@ -1539,6 +1552,7 @@ export class Game {
       key = this.current.cell = free;
     }
     const cell = this.cells.get(key)!;
+    this.claimBonus();
     // Aucune vérification à la frappe : une faute se corrige librement, seule la validation compte
     cell.value = ch;
     cell.state = "filled";
@@ -1697,6 +1711,7 @@ export class Game {
   }
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
+    this.claimBonus();
     w.solved = true;
     this.almost.get(w.index)?.();
     this.almost.delete(w.index);
@@ -2148,6 +2163,7 @@ export class Game {
   private spend(cost: number, to: HTMLElement, help: () => void) {
     if (this.finished) return;
     if (this.tokens < cost) return this.showToast(`<span class="danger">Plus assez de debugs ◆.</span>`);
+    this.claimBonus();
     const had = this.tokens;
     const paid = testFlag("infinite-tokens") ? 0 : cost;
     this.tokens -= paid;
@@ -2364,6 +2380,7 @@ export class Game {
   private guessMystery(raw: string) {
     this.settleHelp();
     if (this.finished) return;
+    this.claimBonus();
     if (this.mysteryFound) return this.showToast("Merge final déjà trouvé : termine la grille !");
     const guess = normalize(raw);
     if (!guess) return;
@@ -2461,6 +2478,7 @@ export class Game {
 
   private finish(delay = 900, endAfter = 1800) {
     if (this.finished) return;
+    this.claimBonus();
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.closeMerge();
     this.finished = true;

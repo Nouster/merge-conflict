@@ -19,7 +19,11 @@ test("#497 ◆ des fiches testées : plafond de 5, l'excédent reste en réserve
   expect(await count(page)).toBe(5);
   await expect(page.locator(".tok-note")).toHaveText("+2 ◆ des notions · 2 en réserve");
   expect(await score(page)).toBe(0);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2")!).bonus)).toBe(2);
+  const reserve = () => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2") ?? localStorage.getItem("merge-conflict:defis:v1")!).bonus);
+  expect(await reserve()).toBe(4); // #755 rien n'est débité tant que rien n'est joué
+  await selectWord(page, loadGrid("poo", 1), unaided(loadGrid("poo", 1)));
+  await page.keyboard.type("A");
+  expect(await reserve()).toBe(2);
 });
 
 test("◆ des fiches testées sous le plafond : tous gardés, pas de points", async ({ page }) => {
