@@ -24,6 +24,8 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
   | "toggle" | "keyenter" | "plug"
+  // #748 Grille du jour : la case s'allume (arg = rang dans la semaine, 0 à 4), puis l'accord d'une semaine complète
+  | "day" | "week"
   // #551 un point arrive au score (univers gagnés), un univers est gagné (arg = son rang)
   | "point" | "universe"
   // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
@@ -409,6 +411,15 @@ class Sound {
       case "keyenter": // la touche commit : la même frappe, plus lourde
         this.keyTone(t, 0.8, 1.25);
         break;
+      case "day":
+      case "week": {
+        const bells = ev === "day" ? [[[72, 74, 76, 79, 81][arg] ?? 72, 0.3, 0.9]] : [72, 76, 79, 84].map((m) => [m, 0.2, 1.8]);
+        for (const [m, g, dur] of bells) {
+          this.note(b, this.mf(m), t, dur, "sine", g, 6000, 0.003);
+          this.note(b, this.mf(m) * 3.01, t, dur / 3, "sine", g * 0.22, 6000, 0.003);
+        }
+        break;
+      }
       case "plug": // une puce se branche : claquement de connecteur
         this.hit(b, t, 0.018, 0.4, "bandpass", 2400, 2);
         this.note(b, 170, t + 0.012, 0.11, "sine", 0.4, 900, 0.002, 80);

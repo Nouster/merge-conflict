@@ -2843,7 +2843,7 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
 }
 
 /* #693 Barre d'onglets : Branches, Notions, Setup */
-.tabbar { position: fixed; z-index: 32; left: 0; right: 0; bottom: 0; height: calc(60px + env(safe-area-inset-bottom)); box-sizing: border-box; padding: 0 8px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg2); border-top: 1px solid var(--line); }
+.tabbar { position: fixed; z-index: 32; left: 0; right: 0; bottom: 0; height: calc(60px + env(safe-area-inset-bottom)); box-sizing: border-box; padding: 0 8px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg2); border-top: 1px solid var(--line); }
 .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; border-radius: 10px; color: #a8b1bb; font: 600 .78rem var(--sans); text-decoration: none; }
 .tabbar a[aria-current] { color: var(--text); }
 .tabbar a:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }

@@ -9,6 +9,7 @@ import { bonusOf, emptyCounts, freezeCards, parseCards, parseCounts, type CardSt
 import { examOf, mergeRefusal, parseRefusals, pauseIsOver, pausedAttempt, pruneRefusals, type Refusals } from "./examcore.ts";
 import type { HotfixState, Incident, IncidentStatus } from "./hotfixcore.ts";
 import { legacyHistory, mergeHistory, parseHistory, type PointLine } from "./pointscore.ts";
+import { mergeDaily, parseDaily, type DailyDays } from "./dailycore.ts";
 import { emptySetup, mergeSetup, parseSetup, type SetupState } from "./setupcore.ts";
 import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts";
 
@@ -22,8 +23,9 @@ import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts"
  * et un jeu au format 5 ne renvoie plus les siens.
  * 7 (#684) : compteurs de bonnes réponses et de ◆ dépensées par appareil, qu'un jeu au format 6 effacerait.
  * 8 (#692) : lesquels des 3 checks de chaque grille, qu'un jeu au format 7 effacerait.
+ * 9 (#748) : grilles du jour, qu'un jeu au format 8 effacerait.
  */
-export const SAVE_SCHEMA = 8;
+export const SAVE_SCHEMA = 9;
 /** #633 Premier format dont les points sont au barème v5. */
 export const POINTS_SCHEMA = 6;
 /** #684 Premier format qui compte les bonnes réponses. Avant, les ◆ se déduisaient des fiches testées. */
@@ -114,6 +116,8 @@ export interface SaveDoc {
   pending: Record<string, Paused>;
   /** #550 Examens refusés, par grade visé. */
   exams: Refusals;
+  /** #748 Grilles du jour finies, par jour compté. */
+  daily: DailyDays;
 }
 
 export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [] });
@@ -137,6 +141,7 @@ export const emptySave = (): SaveDoc => ({
   setup: emptySetup(),
   pending: {},
   exams: {},
+  daily: {},
 });
 
 // ───────────────────────────── outils
@@ -316,6 +321,7 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
     setup: mergeSetup(a.setup, b.setup),
     pending: capPaused(joinRecords(a.pending, b.pending, mergePaused)),
     exams: joinRecords(a.exams, b.exams, mergeRefusal),
+    daily: mergeDaily(a.daily, b.daily),
   });
 }
 
@@ -432,6 +438,7 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
       return save || p.save === null ? { at: nat(p.at), save } : null;
     }),
     exams: parseRefusals(r.exams),
+    daily: parseDaily(r.daily),
   });
   return { status: "ok", save: r.schema < POINTS_SCHEMA ? withoutPoints(save) : save };
 }
