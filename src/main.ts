@@ -359,13 +359,15 @@ function playDaily(techno: string) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Daily · Merge Conflict`;
   const { name, color } = TECHNOS[techno];
   const chip = h("span", { class: "stat hc dl-chip", role: "img", "aria-label": name, style: `--t: ${color}` }, h("span", { class: "dl-tile" }, logo(techno)), h("span", { class: "dl-nm", "aria-hidden": "true" }, name));
+  const tips = gameTips(() => game);
   game = new Game(grid, (r) => {
     clearGridSave(grid.id);
     recordDay(day, { t: techno, g: grid.grid ?? 1, pts: r.score, errors: r.errors, on: now, at: Date.now() });
     celebrate(day);
     void requestSync(false);
     location.hash = "#/daily";
-  }, undefined, { aids: true, resume: true, tokens: 3, branch: `daily/${techno}`, daily: chip });
+    // La grille du jour ne débloque pas de notion : la bulle qui en montre une n'a pas lieu d'être
+  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, branch: `daily/${techno}`, daily: chip });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   seedCells(app);

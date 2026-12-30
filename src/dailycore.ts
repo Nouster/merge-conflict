@@ -160,6 +160,9 @@ export function trio(history: DailyDays, date: string, branches: readonly string
   return out;
 }
 
+/** Les points de toutes les grilles du jour : chaque jour compte une fois. */
+export const dailyPoints = (days: DailyDays) => Object.values(days).reduce((n, d) => n + d.pts, 0);
+
 /** La bulle d'un label : grilles, record et erreurs de la techno. */
 export function labelStats(days: DailyDays, t: string) {
   const list = playedGrids(days, t);

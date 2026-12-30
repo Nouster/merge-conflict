@@ -100,15 +100,13 @@ button.dl-opt[aria-disabled="true"] { opacity: .45; cursor: default; }
 /* par découpe : un tracé en pointillés ne suit pas un trait qui ne change pas d'épaisseur avec la largeur */
 @keyframes dl-draw { from { clip-path: inset(-50% 100% -50% -10%); } to { clip-path: inset(-50% -10% -50% -10%); } }
 
-/* La grille du jour : ni ◆, et la puce de la techno dans la barre du haut */
-.game.daily :is(.hc-tok, .deploy-dock) { display: none; }
+/* La grille du jour : la puce de la techno dans la barre du haut */
 .hud .dl-chip { display: inline-flex; align-items: center; gap: 7px; flex: none; font: 700 .9rem var(--sans); color: var(--text); white-space: nowrap; }
 .dl-chip .dl-tile { display: grid; place-items: center; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid var(--t); border-radius: 6px; overflow: hidden; background: #0d1117; }
 .dl-chip .tl { width: 22px; height: 22px; }
 .dl-chip .tl img { width: 20px; height: 20px; }
 .dl-chip .tl[data-k="react"] img { width: 30px; height: 22px; margin: 0 -4px; }
 .topbar.compact .dl-chip .dl-nm { display: none; }
-.dbg-left { font: 800 .82rem var(--mono); }
 
 @media (min-width: 900px) {
   .dl { --h: 44px; max-width: 980px; padding-top: 30px; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto 1fr; gap: 0 56px; align-items: start; }

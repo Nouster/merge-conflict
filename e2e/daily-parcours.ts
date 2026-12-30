@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import type { Grid } from "../src/types";
-import { cell, guessMystery, joker, selectWord } from "./helpers";
+import { cell, gems, guessMystery, joker, selectWord } from "./helpers";
 
 // #748 La grille du jour : mêmes parcours sur ordinateur et téléphone
 
@@ -45,7 +45,7 @@ async function finish(page: Page, g: Grid) {
 }
 
 export function daily() {
-  test("choisir une techno, 3 aides puis une lettre offerte, finir : la case et la branche s'allument", async ({ page }) => {
+  test("choisir une techno, jouer avec les ◆ d'une grille normale, finir : la case et la branche s'allument", async ({ page }) => {
     await seed(page);
     await page.goto("./#/");
     await expect(tab(page)).toHaveAccessibleName("Daily, grille du jour à jouer");
@@ -63,34 +63,19 @@ export function daily() {
     await page.locator(".dl-play").click();
     await expect(page.locator(".game.daily")).toBeVisible();
     await expect(page.locator(".dl-chip img")).toBeVisible();
-    await expect(page.locator(".hc-tok")).toBeHidden();
+    await expect(gems(page)).toHaveCount(3);
     await expect(page.locator(".appnav .back, .game .back")).toHaveAttribute("href", "#/daily");
 
     const g = gridOf(techno);
-    const help = page.locator(".dbg-btn");
-    const open = async (name: "Lettre" | "Mot") => {
-      await joker(page, name);
-    };
-    await expect(help).toHaveAccessibleName("Aide : 3 sur 3");
-    for (const left of [2, 1]) {
-      await selectWord(page, g, g.words[left]);
-      await open("Mot");
-      await expect(help).toHaveAccessibleName(`Aide : ${left} sur 3`);
-    }
+    await selectWord(page, g, g.words[2]);
+    await joker(page, "Mot");
+    await expect(gems(page)).toHaveCount(1);
     await selectWord(page, g, g.words[5]);
-    await open("Lettre");
-    await expect(help).toHaveAccessibleName("Lettre offerte");
-    const revealed = await page.locator(".cell.revealed").count();
-    await selectWord(page, g, g.words[8]);
-    // une case encore vide : sur une lettre déjà posée, l'aide ne sert à rien
-    for (let i = 0; i < g.words[8].answer.length; i++) {
-      const w = g.words[8], c = cell(page, w.dir === "across" ? w.row : w.row + i, w.dir === "across" ? w.col + i : w.col);
-      if (/\b(correct|revealed)\b/.test((await c.getAttribute("class")) ?? "")) continue;
-      await c.click();
-      break;
-    }
-    await help.click();
-    await expect.poll(() => page.locator(".cell.revealed").count()).toBeGreaterThan(revealed);
+    await page.locator(".dbg-btn").click();
+    await expect(page.locator(".dbg-item", { hasText: "Mot" })).toBeDisabled();
+    await page.locator(".dbg-item", { hasText: "Lettre" }).isEnabled();
+    await page.keyboard.press("Escape");
+    await noSideScroll(page);
 
     await finish(page, g);
     await expect(page).toHaveURL(/#\/daily$/);
@@ -103,8 +88,37 @@ export function daily() {
     // jamais de points, de grade ni de notion
     const kept = await page.evaluate(() => ["progress:v1", "points-history:v1", "notions:v1", "word-history:v1"].map((k) => localStorage.getItem(`merge-conflict:${k}`)));
     expect(kept.map((x) => (x === null || x === "[]" || x === "{}" ? null : x))).toEqual([null, null, null, null]);
+    // chaque score du Daily compte pour les puces du Setup, une fois
+    const pts = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("merge-conflict:daily:v1")!) as Record<string, { pts: number }>)[0].pts);
+    expect(pts).toBeGreaterThan(1000);
+    const shown = new RegExp(String(pts).replace(/\B(?=(\d{3})+$)/, "\\s"));
+    await page.goto("./#/stats");
+    await expect(page.locator(".st-spend")).toContainText(shown);
+    await expect(page.locator(".st-daily")).toContainText(shown);
+    await page.goto("./#/daily");
     await page.goto(`./#/daily/${techno}`);
     await expect(page).toHaveURL(/#\/daily$/);
+  });
+
+  test("les ◆ de la réserve s'ajoutent à l'ouverture, pas une seconde fois à la reprise", async ({ page }) => {
+    await seed(page);
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem("daily-reserve")) return;
+      sessionStorage.setItem("daily-reserve", "1");
+      localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 2, hinted: false, failNoted: false }));
+    });
+    await page.goto("./#/daily");
+    await page.locator(".dl-play").click();
+    await expect(gems(page)).toHaveCount(5);
+    const techno = page.url().split("/").pop()!;
+    await selectWord(page, gridOf(techno), gridOf(techno).words[0]);
+    await joker(page, "Mot");
+    await expect(page.locator(".cell.revealed").first()).toBeVisible(); // l'aide agit quand les ◆ sont arrivés
+    await expect(gems(page)).toHaveCount(3);
+    await page.locator(".game .back").click();
+    await page.locator(".dl-play").click();
+    await expect(gems(page)).toHaveCount(3);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2")!).bonus)).toBe(0);
   });
 
   test("grille laissée avant la fin : reprise, et la techno du jour est verrouillée", async ({ page }) => {
@@ -115,10 +129,11 @@ export function daily() {
     const g = gridOf(techno);
     await selectWord(page, g, g.words[0]);
     await joker(page, "Mot");
+    await expect(page.locator(".cell.revealed").first()).toBeVisible();
     await page.locator(".game .back").click();
     await expect(page.locator("button.dl-opt[aria-disabled=true]")).toHaveCount(2);
     await page.locator(".dl-play").click();
-    await expect(page.locator(".dbg-btn")).toHaveAccessibleName("Aide : 2 sur 3");
+    await expect(gems(page)).toHaveCount(1);
     await expect(page.locator(".cell.revealed").first()).toBeVisible();
   });
 
