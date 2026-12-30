@@ -205,6 +205,22 @@ export function daily() {
     await expect(page.locator(".dl-ci")).toHaveCount(0);
   });
 
+  test("écusson : le logo de la techno, un anneau qui suit les mots, aucune case couverte", async ({ page }) => {
+    await seed(page);
+    await page.goto("./#/daily");
+    const techno = (await page.locator(".dl-play").getAttribute("href"))!.split("/").pop()!;
+    await page.locator(".dl-play").click();
+    const badge = page.locator(".grid-wrap .emb");
+    await expect(badge.locator(`.tl[data-k="${techno}"] img`)).toBeVisible();
+    await selectWord(page, gridOf(techno), gridOf(techno).words[0]);
+    await joker(page, "Mot");
+    await expect.poll(() => badge.evaluate((e) => Number(e.style.getPropertyValue("--p")))).toBeGreaterThan(0);
+    const box = (await badge.boundingBox())!;
+    const top = (await page.locator(".cell").first().boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(top.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
   test("grille pas finie : gardée, reprise le jour où sa techno est reproposée", async ({ page }) => {
     await seed(page);
     await page.goto("./#/daily");

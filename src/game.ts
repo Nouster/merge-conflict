@@ -22,7 +22,8 @@ import { trackFor } from "./musiccore";
 import { reservedTokens, takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
-import { circuit } from "./circuit";
+import { circuit, emblem } from "./circuit";
+import { TECHNOS } from "./dailycore";
 import { badge, crash, decrypt } from "./univers";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
@@ -57,6 +58,7 @@ const DUEL_NOTE_MS = 3250;
 /** Relance : balayage de la grille, puis durée de l'effacement d'une case (ms). */
 const RESTART_SWEEP_MS = 520, RESTART_CELL_MS = 260;
 const KEPT_MS = 2200;
+const DAILY_SHAPES = { web: "curves", server: "tables", system: "chips" } as const;
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
 const themeShort = (id: string) => THEMES.find((t) => t.id === id)?.short ?? id;
 
@@ -862,12 +864,30 @@ export class Game {
 
   /** #463 Zone de la grille : teintée à la couleur de la branche, sauf en examen. */
   private gridPanel(boardWrap: HTMLElement, theme: (typeof THEMES)[number] | undefined) {
+    if (this.opts.daily) return this.dailyPanel(boardWrap);
     if (this.exam || !theme) return h("div", { class: "grid-wrap" }, boardWrap);
     this.circuit = circuit(theme.id);
     this.circuit.update(0, this.words.length, false);
     // #720 Deux couleurs : bord en dégradé, fond à mi-chemin (les zones du circuit ont chacune la leur)
     const style = theme.color2 ? `--c1: ${theme.color}; --c2: ${theme.color2}; --br: ${colorAt(theme, 0.5)}` : `--br: ${theme.color}`;
     return h("div", { class: `grid-wrap tinted${theme.color2 ? " two" : ""}`, style }, this.circuit.el, boardWrap);
+  }
+
+  /** Le panneau des grilles normales à la couleur de la techno, avec son écusson sur le bord haut. */
+  private dailyPanel(boardWrap: HTMLElement) {
+    const id = this.grid.theme.replace("daily-", "");
+    const { color, family } = TECHNOS[id];
+    const paths = circuit(this.grid.theme, DAILY_SHAPES[family]);
+    const badge = emblem(id);
+    this.circuit = {
+      el: paths.el,
+      update: (solved, total, flash) => {
+        paths.update(solved, total, flash);
+        badge.update(solved, total, flash);
+      },
+    };
+    this.circuit.update(0, this.words.length, false);
+    return h("div", { class: "grid-wrap tinted emblemed", style: `--br: ${color}` }, paths.el, badge.el, boardWrap);
   }
 
   private build() {
