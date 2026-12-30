@@ -1961,6 +1961,7 @@ export class Game {
 
   /** La case servie est hors de l'écran : une pastille le dit et permet d'y aller, la vue ne bouge pas seule. */
   private offScreenChip(word: WordState, cell: Cell, ref: string) {
+    if (this.finished) return; // la pastille couvrirait les boutons de fin
     const r = cell.el.getBoundingClientRect();
     const { top, bottom } = this.playZone();
     const above = r.top < top;
@@ -2464,6 +2465,7 @@ export class Game {
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.closeMerge();
     this.finished = true;
+    this.depChip?.remove();
     const durationMs = this.elapsedMs();
     this.opts.duel?.stop();
     // Les ◆ gardés sont déjà dans le score ; l'affichage les compte un par un
