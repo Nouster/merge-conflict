@@ -1,0 +1,166 @@
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import type { Grid } from "../src/types";
+import { cell, guessMystery, joker, selectWord } from "./helpers";
+
+// #748 La grille du jour : mêmes parcours sur ordinateur et téléphone
+
+/** Mercredi 30 décembre 2026 à midi. */
+const WED = new Date(2026, 11, 30, 12);
+const SAT = new Date(2027, 0, 2, 12);
+const day = (t: string, on: string, more: object = {}) => ({ t, g: 1, pts: 2701, errors: 2, on, at: 1, ...more });
+
+async function seed(page: Page, days: object = {}, now = WED) {
+  await page.clock.setFixedTime(now);
+  await page.addInitScript((days) => {
+    if (sessionStorage.getItem("daily-seed")) return;
+    sessionStorage.setItem("daily-seed", "1");
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:daily:v1", JSON.stringify(days));
+  }, days);
+}
+const gridOf = (techno: string, k = 1) => JSON.parse(readFileSync(`src/daily/${techno}-${k}.json`, "utf8")) as Grid;
+const tab = (page: Page) => page.locator(".tabbar a[href='#/daily']");
+const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+/** Tape tous les mots qu'aucune lettre offerte n'a déjà finis, puis le merge final. */
+async function finish(page: Page, g: Grid) {
+  await expect(page.locator(".clue-list li").first()).toBeAttached();
+  for (const w of g.words) {
+    const last = w.answer.length - 1;
+    const cells = [...w.answer].map((_, i) => cell(page, w.dir === "across" ? w.row : w.row + i, w.dir === "across" ? w.col + i : w.col));
+    if (!(await page.locator(".clue-list li:not(.done)").count())) break;
+    await selectWord(page, g, w);
+    for (let i = 0; i <= last; i++) {
+      const cls = (await cells[i].getAttribute("class")) ?? "";
+      if (/\b(correct|revealed)\b/.test(cls)) continue;
+      await cells[i].click();
+      await page.keyboard.type(w.answer[i]);
+    }
+    await selectWord(page, g, w); // toucher une case croisée a pu changer de mot
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.locator(".clue-list li:not(.done)")).toHaveCount(0);
+  await guessMystery(page, g.mystery.answer);
+}
+
+export function daily() {
+  test("choisir une techno, 3 aides puis une lettre offerte, finir : la case et la branche s'allument", async ({ page }) => {
+    await seed(page);
+    await page.goto("./#/");
+    await expect(tab(page)).toHaveAccessibleName("Daily, grille du jour à jouer");
+    await tab(page).click();
+    await expect(page.locator(".dl-c.now")).toHaveCount(1);
+    await expect(page.locator(".tabbar .tb-dot")).toHaveCount(0);
+    const options = page.getByRole("radio");
+    await expect(options).toHaveCount(3);
+    await expect(options.first()).toHaveAttribute("aria-checked", "true");
+    await options.nth(1).click();
+    await expect(options.nth(1)).toHaveAttribute("aria-checked", "true");
+    await expect(options.nth(1).locator("img")).toBeVisible();
+    const href = await page.locator(".dl-play").getAttribute("href");
+    const techno = href!.split("/").pop()!;
+    await page.locator(".dl-play").click();
+    await expect(page.locator(".game.daily")).toBeVisible();
+    await expect(page.locator(".dl-chip img")).toBeVisible();
+    await expect(page.locator(".hc-tok")).toBeHidden();
+    await expect(page.locator(".appnav .back, .game .back")).toHaveAttribute("href", "#/daily");
+
+    const g = gridOf(techno);
+    const help = page.locator(".dbg-btn");
+    const open = async (name: "Lettre" | "Mot") => {
+      await joker(page, name);
+    };
+    await expect(help).toHaveAccessibleName("Aide : 3 sur 3");
+    for (const left of [2, 1]) {
+      await selectWord(page, g, g.words[left]);
+      await open("Mot");
+      await expect(help).toHaveAccessibleName(`Aide : ${left} sur 3`);
+    }
+    await selectWord(page, g, g.words[5]);
+    await open("Lettre");
+    await expect(help).toHaveAccessibleName("Lettre offerte");
+    const revealed = await page.locator(".cell.revealed").count();
+    await selectWord(page, g, g.words[8]);
+    // une case encore vide : sur une lettre déjà posée, l'aide ne sert à rien
+    for (let i = 0; i < g.words[8].answer.length; i++) {
+      const w = g.words[8], c = cell(page, w.dir === "across" ? w.row : w.row + i, w.dir === "across" ? w.col + i : w.col);
+      if (/\b(correct|revealed)\b/.test((await c.getAttribute("class")) ?? "")) continue;
+      await c.click();
+      break;
+    }
+    await help.click();
+    await expect.poll(() => page.locator(".cell.revealed").count()).toBeGreaterThan(revealed);
+
+    await finish(page, g);
+    await expect(page).toHaveURL(/#\/daily$/);
+    await expect(page.locator(".dl-w.cur .dl-c.on")).toHaveCount(1);
+    await expect(page.locator(".dl-st.ok")).toHaveCount(1);
+    await expect(page.locator(".dl-tags button img")).toHaveCount(1);
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.locator(".dl-when")).toHaveText("demain");
+    await expect(page.locator(".tb-done")).toHaveCount(1);
+    // jamais de points, de grade ni de notion
+    const kept = await page.evaluate(() => ["progress:v1", "points-history:v1", "notions:v1", "word-history:v1"].map((k) => localStorage.getItem(`merge-conflict:${k}`)));
+    expect(kept.map((x) => (x === null || x === "[]" || x === "{}" ? null : x))).toEqual([null, null, null, null]);
+    await page.goto(`./#/daily/${techno}`);
+    await expect(page).toHaveURL(/#\/daily$/);
+  });
+
+  test("grille laissée avant la fin : reprise, et la techno du jour est verrouillée", async ({ page }) => {
+    await seed(page);
+    await page.goto("./#/daily");
+    const techno = (await page.locator(".dl-play").getAttribute("href"))!.split("/").pop()!;
+    await page.locator(".dl-play").click();
+    const g = gridOf(techno);
+    await selectWord(page, g, g.words[0]);
+    await joker(page, "Mot");
+    await page.locator(".game .back").click();
+    await expect(page.locator("button.dl-opt[aria-disabled=true]")).toHaveCount(2);
+    await page.locator(".dl-play").click();
+    await expect(page.locator(".dbg-btn")).toHaveAccessibleName("Aide : 2 sur 3");
+    await expect(page.locator(".cell.revealed").first()).toBeVisible();
+  });
+
+  test("bulles sur chaque sorte de jour et sur un label, à 360 px sans défilement de côté", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await seed(page, { "2026-12-28": day("java", "2026-12-28") });
+    await page.goto("./#/daily");
+    const tip = page.locator(".dl-tip");
+    for (const [key, text] of [["2026-12-28", /Java.*2\s?701 pts.*2 erreurs/s], ["2026-12-29", /Pas de grille jouée.*Rattrapable ce week-end/s], ["2026-12-30", /Grille du jour, à jouer/], ["2026-12-31", /À venir/]] as const) {
+      await page.locator(`.dl-wall [data-day="${key}"]`).click();
+      await expect(tip).toContainText(text);
+      await page.keyboard.press("Escape");
+      await expect(tip).toHaveCount(0);
+      await page.locator(`.dl-st[data-day="${key}"]`).focus();
+      await page.keyboard.press("Enter");
+      await expect(tip).toContainText(text);
+      await page.keyboard.press("Escape");
+    }
+    await page.locator(".dl-tags button").click();
+    await expect(tip).toContainText(/1 grille.*Record 2\s?701 pts/s);
+    await expect(page.locator(".dl-tags img, .dl-n img").first()).toBeVisible();
+    await noSideScroll(page);
+    await page.locator(".dl-play").click();
+    await expect(page.locator(".dl-chip img")).toBeVisible();
+    await noSideScroll(page);
+  });
+
+  test("samedi : le premier jour manqué se rattrape et la case de ce jour s'allume (animations réduites)", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await seed(page, { "2026-12-28": day("java", "2026-12-28") }, SAT);
+    await page.goto("./#/daily");
+    await expect(page.locator('.dl-wall [data-day="2026-12-29"]')).toHaveClass(/now/);
+    await page.locator('.dl-wall [data-day="2026-12-30"]').click();
+    await expect(page.locator(".dl-tip")).toContainText("Rattrapable demain");
+    await page.keyboard.press("Escape");
+    const techno = (await page.locator(".dl-play").getAttribute("href"))!.split("/").pop()!;
+    await page.locator(".dl-play").click();
+    await finish(page, gridOf(techno, techno === "java" ? 2 : 1));
+    await expect(page).toHaveURL(/#\/daily$/);
+    await expect(page.locator('.dl-wall [data-day="2026-12-29"]')).toHaveClass(/\bon\b/);
+    await expect(page.locator(".dl-c.wait")).toHaveCount(0);
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.locator(".dl-when")).toHaveText("demain");
+  });
+}
