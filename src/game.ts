@@ -1,4 +1,6 @@
 import { colorAt } from "./branchcolor";
+import { langBadge } from "./lang";
+import { showLangHint } from "./langhint";
 import { chevron } from "./chevron";
 import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
@@ -1017,6 +1019,7 @@ export class Game {
     }
     this.typing = h("div", { class: "typing" }, this.mergeBar, clueNav, keyboard, this.pushBar);
     this.stowKeyboard(false);
+    if (!this.hotfix) showLangHint(clueNav);
     this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
     this.typingObserver.observe(this.typing);
 
@@ -1044,7 +1047,7 @@ export class Game {
                 h("span", { class: "n" }, order ? this.clueLetter(at) : String(w.number)),
                 // #173 Hotfix : chaque définition porte la couleur et l'identifiant de sa branche
                 this.hotfix ? h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: w.theme, "aria-hidden": "true" }) : null,
-                h("span", { html: clueHtml(w.clue) }),
+                h("span", { html: langBadge(w.answer) + clueHtml(w.clue) }),
               );
               w.clueEl = li;
               return li;
@@ -1182,12 +1185,12 @@ export class Game {
     const order = this.hotfix?.exam?.order;
     const shown = order ? this.words[order[this.clueAt]] : w;
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === shown.index);
-    const clue = order && shown.solved ? `<s class="muted">${clueHtml(shown.clue)}</s>` : clueHtml(shown.clue);
+    const clue = langBadge(shown.answer) + (order && shown.solved ? `<s class="muted">${clueHtml(shown.clue)}</s>` : clueHtml(shown.clue));
     const focused = this.clueBar.contains(document.activeElement);
     if (!this.lock?.select(w)) {
       this.clueBar.innerHTML = this.hotfix
         ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(shown.theme)}</span>${clue}</span>`
-        : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
+        : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clue}`;
       if (!this.hotfix) this.paintSense(w);
       if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
     }
@@ -1370,7 +1373,7 @@ export class Game {
       "div",
       { class: "merge-bar", role: "group", "aria-label": "Saisie du merge final", tabindex: "-1" },
       h("div", { class: "merge-head" }, h("span", {}, "⑂ pull request · merge final"), h("button", { type: "button", class: "icon", "aria-label": "Retour à la grille", onclick: () => this.closeMerge() }, "✕")),
-      h("p", { class: "merge-clue", html: clueHtml(clue) }),
+      h("p", { class: "merge-clue", html: langBadge(answer) + clueHtml(clue) }),
       this.mergeSlotsBox,
       this.mergeErr,
     );

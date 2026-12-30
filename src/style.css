@@ -2924,3 +2924,9 @@ html.pr-open :is(.tip-bubble, .tip-ring, .push-bar, .abort, .track-toast) { visi
 @media (pointer: coarse) { .typing.merging.all-given .keyboard { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pr-card, .pr-veil, .merge-chip { transition: none; animation: none; } }
 html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; animation: none; }
+
+/* Badge « FR » devant la définition d'une réponse française, et son rappel à la première grille */
+.lang-fr { display: inline-block; flex: none; margin-right: .15em; padding: 0 .35em; border: 1.5px solid #7cc4ff; border-radius: 5px; color: #7cc4ff; font: 700 .7rem/1.5 var(--mono); vertical-align: .1em; }
+.lang-hint { position: absolute; z-index: 12; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 92%; margin: 0; padding: .5rem .8rem; border: 1px solid var(--gold); border-radius: 10px; background: #0d1117; color: #e6edf3; font: .8rem var(--mono); pointer-events: none; }
+.lang-hint .h { color: var(--gold); font-weight: 700; }
+@media (pointer: coarse) { .lang-hint { top: auto; bottom: calc(100% + 8px); } }
