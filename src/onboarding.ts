@@ -95,7 +95,6 @@ export const EXTRA_TIPS = {
   defis: { id: "defis", help: "defis", text: ["Teste les notions trouvées dans ", ["Notions", "k"], ". 5 bonnes réponses = ", ["+1 ◆", "g"], "."] },
   "defi-envoi": { id: "defi-envoi", help: "score", text: ["Ton score part avec le défi : la même grille, à toi d'être battu·e. Le résultat arrivera sur l'accueil."] },
   "defi-resultat": { id: "defi-resultat", help: "score", text: ["Ton défi a été relevé : ", ["git pull", "k"], " pour voir qui gagne."] },
-  hotfix: { id: "hotfix", help: "hotfix", text: ["Mode ", ["Hotfix", "r"], " débloqué : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s."] },
 } satisfies Record<string, Tip>;
 
 /** « Revoir » dans git help : toutes les bulles rejouables, dans l'ordre où elles arrivent. */
@@ -110,5 +109,4 @@ export const SEEN_TIPS: [label: string, tip: Tip][] = [
   ["quiz des notions", EXTRA_TIPS.defis],
   ["défi", EXTRA_TIPS["defi-envoi"]],
   ["résultat du défi", EXTRA_TIPS["defi-resultat"]],
-  ["hotfix", EXTRA_TIPS.hotfix],
 ];

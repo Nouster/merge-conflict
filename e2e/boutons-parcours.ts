@@ -64,13 +64,10 @@ export function boutonsParcours(phone: boolean) {
     expect(clipped).toBe(0);
   });
 
-  test("version compacte et hotfix", async ({ page }) => {
+  test("version compacte", async ({ page }) => {
     await mount(page, [{ model: "primary", text: "commit", compact: true }, { model: "quiet", text: "Plus tard" }]);
     expect(await buttonIssues(page)).toEqual([]);
     expect((await page.locator(".mcb-compact").boundingBox())!.height).toBe(48);
-    await mount(page, [{ model: "primary", text: "git switch hotfix", hotfix: true, guard: false }]);
-    await page.locator(".mcb").click();
-    expect(await drain(page)).toEqual({ n: 1, sons: ["go"], buzz: [40] });
   });
 
   test("chaque modèle a son son et sa vibration", async ({ page }) => {

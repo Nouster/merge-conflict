@@ -92,7 +92,7 @@ export const CODE_ONLY = { git: [3], poo: [3], sql: [3], data: [3] };
 export const CODE_LINES = 4;
 export const CODE_WIDTH = 38;
 
-/** Définitions et variantes Hotfix en code seul : un seul extrait, 4 lignes de 38 caractères au plus, avec `___`. */
+/** Définitions et variantes en code seul : un seul extrait, 4 lignes de 38 caractères au plus, avec `___`. */
 export function codeOnlyErrors(grids) {
   const errors = [];
   for (const { id, theme, level, src } of grids) {

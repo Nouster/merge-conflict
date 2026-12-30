@@ -82,16 +82,3 @@ test("fiche ouverte en pleine grille : lecture seule, puis retour à la grille",
   await expect(page.locator(".fiche-panel")).toHaveCount(0);
 });
 
-test("Hotfix : pas de QCM des notions, et les ◆ gagnées attendent une vraie grille", async ({ page }) => {
-  const { seedHotfix } = await import("./hotfix-helpers");
-  await seedHotfix(page);
-  await page.addInitScript(() => {
-    if (!localStorage.getItem("merge-conflict:defis:v1")) localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, bonus: 1, hinted: true }));
-  });
-  await page.goto("./#/");
-  await page.locator("button.gg-hotfix").click();
-  await page.locator(".hf-card .hf-go").click();
-  await expect(page.locator(".game.hotfix")).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1")!).bonus)).toBe(1); // pas touché
-  await expect(page.locator(".tok-note")).toHaveCount(0);
-});

@@ -25,8 +25,8 @@ export const ficheData = (theme: string, mot: string) => fiches[theme]?.[mot];
 
 /** Ouvre la fiche si elle existe et si la notion est débloquée. Renvoie false sinon. */
 /** `pipeline` : #475 fiche ouverte après une erreur du pipeline ; « ‹ git checkout - » en haut remplace la ×, et la fermer passe à la question suivante. */
-/** `hotfix` : #255 pas de carte des notions voisines pendant un Hotfix. */
-export function openFiche(theme: string, mot: string, opts: { force?: boolean; hotfix?: boolean; pipeline?: () => void } = {}): boolean {
+/** `exam` : #255 pas de carte des notions voisines pendant un examen. */
+export function openFiche(theme: string, mot: string, opts: { force?: boolean; exam?: boolean; pipeline?: () => void } = {}): boolean {
   const data = fiches[theme]?.[mot];
   // #206 « Voir la fiche » depuis la carte Ne pas confondre : la carte vient déjà de montrer le mot
   if (!data || (!opts.force && !isNotionUnlocked(theme, mot))) return false;
@@ -69,7 +69,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
             opts.pipeline ? null : h("button", { class: "nv-backbtn", type: "button", "aria-label": `Revenir à la fiche ${prev}`, onclick: () => go(stack.pop()!, "back") }, "‹ git checkout -"),
           )
         : null,
-      h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), ...(!opts.hotfix && defiStatus(theme, m) === "tested" ? [" ", h("span", { class: "defi-badge" }, "✓ testée")] : [])),
+      h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), ...(!opts.exam && defiStatus(theme, m) === "tested" ? [" ", h("span", { class: "defi-badge" }, "✓ testée")] : [])),
       h("h2", { id: "fiche-titre" }, f.titre),
       ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
       // #206 Ne pas confondre : le même git diff que dans la partie
@@ -77,8 +77,8 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
         const other = p.words.find((x) => x !== f.mot)!;
         return h("section", { class: "fiche-sec fiche-cmp", "data-other": other }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, other, "cette notion"));
       }),
-      // #255 « Voir aussi » devient la carte des notions voisines (jamais pendant un Hotfix)
-      opts.hotfix
+      // #255 « Voir aussi » devient la carte des notions voisines (jamais pendant un examen)
+      opts.exam
         ? null
         : ngraphEl({
             theme,

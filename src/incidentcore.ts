@@ -1,4 +1,4 @@
-// #204 Musique d'incident et gyrophares du Hotfix, sans navigateur (testés par node --test).
+// #204 Musique sous chrono des examens, sans navigateur (testés par node --test).
 // Tout dépend du temps restant au chrono : tempo, filtre, disques, ping, alarme, cœur, lueur.
 
 /** Tempo : 112 bpm, puis monte de 30 s à 10 s jusqu'à 140 bpm. */
@@ -69,33 +69,4 @@ export function plan(next: number, step: number, to: number, remAt: (t: number) 
     step++;
   }
   return { next, step, steps };
-}
-
-// ── Gyrophares
-
-/** Intensité de la lueur au pic d'une pulsation. */
-export function glowLevel(rem: number): number {
-  const ph = phaseOf(rem);
-  return ph === "calm" ? 0.3 : ph === "alarm" ? 0.6 : 1;
-}
-
-/** Animations réduites : pas de faisceaux, un bord fixe. */
-export function glowStatic(rem: number): number {
-  const ph = phaseOf(rem);
-  return ph === "calm" ? 0.25 : ph === "alarm" ? 0.5 : 0.8;
-}
-
-/** Rotation des faisceaux par temps, en degrés. */
-export function beamStep(rem: number): number {
-  const ph = phaseOf(rem);
-  return ph === "calm" ? 30 : ph === "alarm" ? 60 : 110;
-}
-
-/** Au plus 3 pulsations par seconde. */
-export const MIN_PULSE_MS = 1000 / 3;
-
-/** Pulsation sur un temps sur deux, chaque temps sous 10 s ; jamais plus de 3 par seconde. */
-export function shouldPulse(beat: number, rem: number, now: number, lastPulse: number): boolean {
-  if (now - lastPulse < MIN_PULSE_MS) return false;
-  return phaseOf(rem) === "critical" || beat % 2 === 0;
 }

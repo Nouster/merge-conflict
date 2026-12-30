@@ -1,4 +1,4 @@
-// #203 Bouton 🔊 / 🔇 dans la barre du haut (accueil, grille, hotfix, profil), et l'indice « son activé » la première fois.
+// #203 Bouton 🔊 / 🔇 dans la barre du haut (accueil, grille, profil), et l'indice « son activé » la première fois.
 import { sound } from "./audio";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";

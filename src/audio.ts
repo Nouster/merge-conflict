@@ -20,8 +20,8 @@ const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sou
 const MASTER = 0.5;
 
 export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold" | "drop"
-  // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
-  | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
+  // Examens : compte à rebours, battement de cœur, réussite, refus ; `hit` et `miss` : QCM des Notions
+  | "tick" | "go" | "hit" | "miss" | "beat" | "win" | "lose"
   // #203 son remis
   | "toggle" | "keyenter" | "plug"
   // #551 un point arrive au score (univers gagnés), un univers est gagné (arg = son rang)
@@ -150,7 +150,7 @@ class Sound {
     if (!this.settings.ambiance && !this.settings.effets) return;
     this.audio();
     if (first && this.wantMusic) this.startMusic(this.wantMusic);
-    // #204 Hotfix repris après un rechargement : la musique d'incident attendait ce geste
+    // #204 Examen repris après un rechargement : la musique d'incident attendait ce geste
     if (first && this.incBeat && !this.incTimer) this.startIncident(this.incRem, this.incBeat);
   }
 
@@ -589,31 +589,25 @@ class Sound {
         this.note(b, 784, t + 0.3, 0.6, "sine", 0.08, 5000);
         break;
       }
-      case "pager": // bip-bip-bip de pager, deux fois
-        [0, 0.16, 0.32, 0.7, 0.86, 1.02].forEach((d) => this.note(b, 1760, t + d, 0.1, "square", 0.05, 6000));
-        break;
       case "tick": // compte à rebours
         this.note(b, 880, t, 0.08, "square", 0.05, 5000);
         break;
-      case "go": // git checkout -b hotfix
+      case "go": // départ du chrono
         this.note(b, 1320, t, 0.12, "square", 0.06, 6000);
         this.note(b, 1760, t + 0.1, 0.18, "square", 0.06, 6000);
         break;
-      case "hit": { // mot juste : +10 s ; #562 arg = série au QCM des Notions, un ton plus haut à chaque fois
+      case "hit": { // bonne réponse ; #562 arg = série au QCM des Notions, un ton plus haut à chaque fois
         const up = 2 ** ((Math.min(Math.max(arg - 1, 0), 4) * 2) / 12);
         this.note(b, 660 * up, t, 0.12, "triangle", 0.12);
         this.note(b, 990 * up, t + 0.07, 0.16, "triangle", 0.1);
         break;
       }
-      case "miss": // erreur : −5 s, bourdonnement grave
+      case "miss": // erreur, bourdonnement grave
         this.note(b, 130, t, 0.25, "sawtooth", 0.07, 1200);
         break;
       case "beat": // battement de cœur, sous 30 s
         this.note(b, 62, t, 0.14, "sine", 0.35);
         this.note(b, 55, t + 0.16, 0.12, "sine", 0.25);
-        break;
-      case "flash":
-        this.note(b, 1046, t, 0.1, "triangle", 0.09);
         break;
       case "token": // #214 carillon montant : +1 ◆
         [784, 988, 1175, 1568, 1976].forEach((f, k) => {
@@ -804,7 +798,7 @@ class Sound {
     this.fading.delete(tr);
   }
 
-  /** Coupure immédiate de toutes les pistes (Ambiance coupée, Hotfix). */
+  /** Coupure immédiate de toutes les pistes (Ambiance coupée, examen). */
   stopMusic() {
     if (this.cur) this.kill(this.cur);
     this.fading.forEach((tr) => this.kill(tr));
@@ -885,7 +879,7 @@ class Sound {
     o.stop(t + 0.35);
   }
 
-  // ── #204 Musique d'incident (Hotfix)
+  // ── #204 Musique sous chrono (examens)
 
   private incTimer = 0;
   private incNext = 0;
@@ -894,13 +888,13 @@ class Sound {
   private incBeat: ((beat: number, ms: number) => void) | null = null;
   private beatTimers: number[] = [];
 
-  /** La musique d'incident joue (même coupée par le bouton 🔊 : les gyrophares restent sur le temps). */
+  /** La musique d'incident joue (même coupée par le bouton 🔊). */
   get incidentPlaying() {
     return this.incTimer !== 0;
   }
 
   /**
-   * Remplace le lo-fi pendant un Hotfix. `rem` donne le temps restant (lu à chaque croche) ;
+   * Remplace le lo-fi pendant un examen chronométré. `rem` donne le temps restant (lu à chaque croche) ;
    * `onBeat` est appelé sur chaque temps, calé sur le son.
    */
   startIncident(rem: () => number, onBeat: (beat: number, ms: number) => void) {
@@ -935,7 +929,7 @@ class Sound {
       const t = this.ctx.currentTime;
       this.musicBus.gain.cancelScheduledValues(t);
       this.musicBus.gain.setValueAtTime(0, t);
-      this.musicBus.gain.setValueAtTime(0.4, t + 0.35); // bus d'incident prêt pour le prochain Hotfix, après la fin des notes en cours
+      this.musicBus.gain.setValueAtTime(0.4, t + 0.35); // bus d'incident prêt pour la prochaine fois, après la fin des notes en cours
       this.musicTone.frequency.setValueAtTime(2200, t);
       this.log.music.playing = false;
       this.log.music.mode = null;

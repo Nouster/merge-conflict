@@ -2,7 +2,7 @@
 // Logique pure, sans navigateur (testée par scripts/lib/exam.test.mjs).
 import { LAST } from "./careercore.ts";
 import { composeLayout } from "./examlayout.ts";
-import { numbered, rng, shuffle, type HotfixWord } from "./hotfixcore.ts";
+import { numbered, rng, shuffle, type PlacedWord } from "./gridgen.ts";
 
 /** Ce qui change dans la partie ; "" : commit mot par mot, avec les lettres fausses en rouge. */
 export type ExamKind = "" | "blind" | "all" | "half" | "flow" | "arch" | "bug";
@@ -176,7 +176,7 @@ const CHOICE = 5;
 const STEPS = 800;
 const TRIES = 8;
 
-const cellsOf = (w: HotfixWord | ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
+const cellsOf = (w: PlacedWord | ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
 
 /**
  * Fabrique la grille d'un examen avec des notions déjà découvertes, le plus de branches et de croisements possible.

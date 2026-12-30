@@ -11,8 +11,7 @@ import { ficheExists, fichesOf } from "./fiche";
 import { reducedMotion } from "./fx";
 import { isNotionFound, unlockedNotions } from "./notions";
 import { sound } from "./audio";
-import { HOTFIX_GRADE } from "./hotfixcore";
-import { loadOnboarding, markMet, saveOnboarding } from "./onboarding";
+import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { promoBubble, refreshAvatars } from "./appbar";
 import { newSince } from "./xpcore";
 
@@ -202,7 +201,6 @@ export function passExam(i: number) {
   if (testGrade() !== null) return setTestGrade(i);
   setSeen(Math.max(i, seen() ?? -1));
   saveRefusals(pruneRefusals(currentRefusals(), i));
-  if (i === HOTFIX_GRADE) markMet("hotfix-unlock"); // #459 la bulle attend l'accueil
   announced = gradeState().exam;
 }
 
@@ -258,7 +256,6 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
   const idx = GRADES.indexOf(to);
   const tag = gradeTag(to);
   const nx = GRADES[idx + 1];
-  const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
   const goal = nx ? `Prochain : ${nx.name} à ${condAt(gradeState().progress[idx + 1].total)}` : "Tu as atteint le plus haut grade.";
   let close = () => {};
   const actions = opts.modal && opts.actions ? opts.actions(() => close()) : null;
@@ -283,7 +280,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
       "ul",
       { class: "promo-notes", id: "promo-why" },
       h("li", {}, h("b", {}, "BREAKING"), ` tu passes ${to.name}`),
-      h("li", {}, h("b", {}, "feat"), ` ${feat}`),
+      h("li", {}, h("b", {}, "feat"), ` nouveau titre sur ton profil`),
       h("li", {}, h("b", {}, "next"), ` ${goal}`),
     ),
     why ? h("p", { class: "promo-why" }, why) : null,
