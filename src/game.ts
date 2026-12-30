@@ -1781,6 +1781,7 @@ export class Game {
       if (this.frozen || this.cardPending || this.gifting.size || (this.cascade?.wait() ?? 0) > 0) return this.closeOut();
       const left = this.uncommitted();
       const next = left[0];
+      if (!next) return;
       if (this.mysteryFound && left.every((w) => w.cells.every((c) => this.isLocked(c)))) {
         this.selectWord(next.index);
         this.solve(next);
