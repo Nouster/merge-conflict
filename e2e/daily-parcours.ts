@@ -187,7 +187,9 @@ export function daily() {
     await expect(errors).toHaveText("1");
     await expect(page.locator(".cell.revealed").first()).toBeVisible();
     await page.locator(".hud .abort").click({ delay: 1500 });
-    await expect(page).toHaveURL(/#\/daily$/);
+    await expect(page.locator(".cell.revealed")).toHaveCount(0); // relancée sur place, erreur gardée
+    await expect(errors).toHaveText("1");
+    await back();
     await expect(page.locator(".dl-ci")).toHaveCount(1);
     await expect(page.locator(".dl-play")).toHaveText("Jouer ▸");
     await page.reload();

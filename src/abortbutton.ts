@@ -15,10 +15,10 @@ function toast(text: string, below: HTMLElement) {
 }
 
 /** `ready` : faux quand la saisie est bloquée (partie finie, carte ouverte). */
-export function abortButton(ready: () => boolean, abort: () => void, what = "la grille", said = "merge annulé · grille remise à zéro") {
+export function abortButton(ready: () => boolean, abort: () => void, what = "la grille", said = "merge annulé · grille remise à zéro", verb = "abandonner") {
   const btn = h(
     "button",
-    { type: "button", class: "abort", "aria-label": `Abandonner ${what} (git merge --abort) : maintenir` },
+    { type: "button", class: "abort", "aria-label": `${verb[0].toUpperCase()}${verb.slice(1)} ${what} (git merge --abort) : maintenir` },
     h("i", { class: "abort-gauge", "aria-hidden": "true" }),
     h("span", { class: "abort-prompt", "aria-hidden": "true" }, "$"),
     h("span", { class: "abort-cmd" }, h("span", { class: "wide-only" }, "git "), h("span", { class: "abort-merge" }, "merge "), h("b", {}, "--abort")),
@@ -45,7 +45,7 @@ export function abortButton(ready: () => boolean, abort: () => void, what = "la 
     window.clearTimeout(timer);
     timer = 0;
     btn.classList.remove("hold");
-    toast("Maintiens pour abandonner", btn);
+    toast(`Maintiens pour ${verb}`, btn);
   };
 
   btn.addEventListener("pointerdown", (e) => {
@@ -67,7 +67,7 @@ export function abortButton(ready: () => boolean, abort: () => void, what = "la 
     if (e.detail !== 0 || leaving || !ready()) return;
     if (Date.now() < confirmUntil) return done();
     confirmUntil = Date.now() + CONFIRM_MS;
-    toast("Active encore une fois pour abandonner", btn);
+    toast(`Active encore une fois pour ${verb}`, btn);
   });
 
   return {

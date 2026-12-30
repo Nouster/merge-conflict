@@ -54,6 +54,9 @@ import { octicon } from "./octicons";
 
 /** Après l'accroche du fantôme (3 s) et un court blanc. */
 const DUEL_NOTE_MS = 3250;
+/** Relance : balayage de la grille, puis durée de l'effacement d'une case (ms). */
+const RESTART_SWEEP_MS = 520, RESTART_CELL_MS = 260;
+const KEPT_MS = 2200;
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
 const themeShort = (id: string) => THEMES.find((t) => t.id === id)?.short ?? id;
 
@@ -137,6 +140,8 @@ export interface GameOptions {
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
+  /** « git merge --abort » relance la grille sur place : rouvre la même grille à neuf. Absent : il ramène à l'accueil. */
+  restart?: () => void;
   /** #748 Grille du jour (nom et couleur de sa techno) : mêmes règles et même barre qu'une grille normale, mais retour à la page Daily. */
   daily?: { name: string; color: string };
 }
@@ -671,6 +676,7 @@ export class Game {
     this.lock?.destroy();
     this.stopDeps();
     window.clearTimeout(this.closeOutTimer);
+    window.clearTimeout(this.restartTimer);
     this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
@@ -709,13 +715,56 @@ export class Game {
     return Boolean(this.exam) || !this.opts.branch || Boolean(this.opts.daily);
   }
 
+  /** Au moins un mot trouvé ou une lettre tapée : de quoi dire « grille gardée ». */
+  private hasProgress() {
+    return !this.finished && !this.discarded && (this.words.some((w) => w.solved) || [...this.cells.values()].some((c) => c.value && !c.given));
+  }
+
+  /** La grille se vide en diagonale sous les yeux du joueur, puis repart sans quitter l'écran. */
+  private restart() {
+    if (this.finished || this.discarded) return;
+    this.forget();
+    this.frozen = true;
+    const full = [...this.cells.values()].filter((c) => c.value && !c.given);
+    const pos = (c: Cell) => Number(c.el.dataset.r) + Number(c.el.dataset.c);
+    const far = Math.max(...full.map(pos)), near = Math.min(...full.map(pos));
+    const sweep = reducedMotion() || !full.length ? 0 : RESTART_SWEEP_MS;
+    sound.sfx("erase");
+    if (sweep) {
+      for (const c of full) {
+        window.setTimeout(() => {
+          c.el.classList.remove("locked", "correct", "wrong", "revealed", "filled");
+          c.el.classList.add("rewind");
+        }, (sweep * (far - pos(c))) / Math.max(1, far - near));
+      }
+      for (const bar of this.root.querySelectorAll<HTMLElement>(".pipe .ln i")) {
+        bar.style.transition = `width ${sweep}ms linear`;
+        bar.style.width = "0";
+      }
+      const from = this.score, t0 = performance.now();
+      const roll = () => {
+        const p = Math.min(1, (performance.now() - t0) / sweep);
+        this.stats.score.textContent = String(Math.round(from * (1 - p)));
+        if (p < 1 && this.root.isConnected) requestAnimationFrame(roll);
+      };
+      requestAnimationFrame(roll);
+    }
+    this.restartTimer = window.setTimeout(() => this.opts.restart!(), sweep ? sweep + RESTART_CELL_MS : 0);
+  }
+
+  private restartTimer = 0;
+
+  /** Jette la partie en cours. #757 Grille du jour : les erreurs restent comptées, sinon recommencer verdirait la case. */
+  private forget() {
+    this.discarded = true;
+    if (this.opts.daily && this.errors) saveGridState(this.grid.id, restarted(this.snapshot(), this.rules.tokens));
+    // Un duel ne touche pas à la partie normale en pause sur la même grille
+    else if (!this.opts.duel) clearGridSave(this.grid.id);
+  }
+
   /** #273 Abandonner est la remise à zéro voulue : rien n'est gardé. */
   private abandon() {
-    this.discarded = true;
-    // #757 Grille du jour : les erreurs restent comptées, sinon recommencer verdirait la case
-    // Un duel ne touche pas à la partie normale en pause sur la même grille
-    if (this.opts.daily && this.errors) saveGridState(this.grid.id, restarted(this.snapshot(), this.rules.tokens));
-    else if (!this.opts.duel) clearGridSave(this.grid.id);
+    this.forget();
     location.hash = this.opts.daily ? "#/daily" : "#/";
   }
 
@@ -926,21 +975,27 @@ export class Game {
       : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch && !this.opts.daily ? null : " · ", this.opts.branch && !this.opts.daily ? null : this.subCount);
     // #619 Téléphone : la barre tient sur une ligne, sans titre ni menu du profil (l'examen et le tutoriel gardent la leur)
     const compact = !this.exam && !this.opts.topExtra && matchMedia("(pointer: coarse) and (max-width: 600px)").matches;
+    // Ordinateur : la flèche dit où elle mène (ni examen, ni tutoriel)
+    const named = !this.exam && !this.opts.topExtra && !(this.opts.branch && !this.opts.daily);
     const nav = h(
       "div",
       { class: "nav-row" },
       h("a", {
         href: this.opts.daily ? "#/daily" : "#/",
-        class: "back nav-b",
-        "aria-label": this.opts.daily ? "Retour au Daily" : "Retour au git graph",
+        class: `back nav-b${named ? " back-to" : ""}`,
+        // Partie gardée en sortant : le nom du lien le dit (jamais en duel, rien n'y est enregistré)
+        "aria-label": this.opts.restart ? `${this.opts.daily ? "Daily" : "Branches"}, la grille est gardée` : this.opts.daily ? "Retour au Daily" : "Retour au git graph",
         onclick: (e: Event) => {
           // #611 En relecture, « ‹ » revient à l'écran de fin, d'où l'on vient
           const back = this.onResult ?? this.exam?.onBack;
-          if (!back) return;
+          if (!back) {
+            if (this.opts.restart && this.hasProgress()) keptNote();
+            return;
+          }
           e.preventDefault();
           back();
         },
-      }, "‹"),
+      }, "‹", named ? h("span", { class: "back-n", "aria-hidden": "true" }, this.opts.daily ? "Daily" : "Branches") : null),
       compact ? null : h("div", { class: `nav-ttl${this.exam ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
       compact ? null : capsule(muteButton(), avatarButton(() => this.menuItems())), // #304
@@ -974,7 +1029,9 @@ export class Game {
     if (this.hasAbortButton) {
       const ready = () => !this.finished && !this.frozen && !this.cardPending;
       const exam = this.exam;
-      this.abortHold = exam ? abortButton(ready, exam.abort, "l'examen", "merge annulé · examen refusé") : abortButton(ready, () => this.abandon());
+      this.abortHold = exam ? abortButton(ready, exam.abort, "l'examen", "merge annulé · examen refusé") : this.opts.restart && !this.opts.duel
+        ? abortButton(ready, () => this.restart(), "la grille", "merge annulé · grille remise à zéro", "recommencer")
+        : abortButton(ready, () => this.abandon());
       hud.append(this.abortHold.el);
     }
     this.logCount = h("span", { class: "gl-n" });
@@ -3182,4 +3239,14 @@ export class Game {
   private say(msg: string) {
     this.live.textContent = msg;
   }
+}
+
+/** « ✓ grille gardée », 2,2 s, à l'arrivée sur l'accueil ou le Daily. */
+function keptNote() {
+  window.setTimeout(() => {
+    document.querySelector(".kept-msg")?.remove();
+    const el = h("p", { class: "kept-msg", role: "status" }, h("b", { "aria-hidden": "true" }, "✓ "), "grille gardée");
+    document.body.append(el);
+    window.setTimeout(() => el.remove(), KEPT_MS);
+  }, 250);
 }
