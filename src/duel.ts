@@ -145,7 +145,7 @@ export function duelMessageScreen(status: DuelStatus, owner: string | undefined,
     { class: "duel-msg" },
     h("h2", {}, "Duel introuvable"),
     h("p", { role: "status" }, duelMessage(status, owner)),
-    h("div", { class: "actions" }, status === "offline" ? h("button", { class: "btn primary", type: "button", onclick: retry }, "Réessayer") : null, homeTile({ href: "#/" })),
+    h("div", { class: "actions" }, status === "offline" ? button({ model: "primary", text: "réessayer", onPress: retry }).el : null, homeTile({ href: "#/" })),
   );
 }
 
@@ -176,7 +176,7 @@ export function duelEnd(r: DuelResult, actions: { rematch: () => void; share: ()
   const buttons = h(
     "div",
     { class: "duel-btns" },
-    button({ model: "primary", text: "git revert", onPress: actions.rematch }).el,
+    button({ model: "primary", text: "git revert", sub: "Revanche", onPress: actions.rematch }).el,
     button({ model: "secondary", text: "Partager", onPress: actions.share }).el,
   );
   const root = h("section", { class: "duel-end", "aria-label": `Résultat du duel contre ${who}` }, h("div", { class: "diff" }, h("div", { class: "dh" }, `diff --duel ${who}..toi`), ...lines, tot), verdictEl, buttons);

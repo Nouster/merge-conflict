@@ -164,7 +164,7 @@ test("serveur injoignable : message et « Réessayer »", async ({ page }) => {
   await page.route("https://*.supabase.co/**", (r) => r.fulfill({ status: 503, body: "" }));
   await page.goto("./#/pr/K7Q2M");
   await expect(page.locator(".duel-msg p[role=status]")).toContainText("serveur");
-  await expect(page.getByRole("button", { name: "Réessayer" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /réessayer/ })).toBeVisible();
 });
 
 // #350 Écran de fin : diff, verdict, bilans, Revanche, Partager, onglet Duels

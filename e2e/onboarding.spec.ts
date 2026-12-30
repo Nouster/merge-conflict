@@ -113,7 +113,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(card).toContainText("merge-anticipe");
   await expect.poll(() => counted(server)).toEqual(["init_done"]); // #593
   await expect(bubble(page)).toContainText("8/9");
-  await card.getByRole("button", { name: "git checkout main" }).click();
+  await card.getByRole("button", { name: "Retour aux branches" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gg-init")).toContainText("git init ✓");
   // #213 la promotion passe d'abord, et attend « Continuer »

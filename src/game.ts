@@ -1004,7 +1004,7 @@ export class Game {
         href: this.opts.daily ? "#/daily" : "#/",
         class: `back nav-b${named ? " back-to" : ""}`,
         // Partie gardée en sortant : le nom du lien le dit (jamais en duel, rien n'y est enregistré)
-        "aria-label": this.opts.restart ? `${this.opts.daily ? "Daily" : "Branches"}, la grille est gardée` : this.opts.daily ? "Retour au Daily" : "Retour au git graph",
+        "aria-label": this.opts.restart ? `${this.opts.daily ? "Daily" : "Branches"}, la grille est gardée` : this.opts.daily ? "Retour au Daily" : "Retour aux branches",
         onclick: (e: Event) => {
           // #611 En relecture, « ‹ » revient à l'écran de fin, d'où l'on vient
           const back = this.onResult ?? this.exam?.onBack;

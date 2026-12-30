@@ -4,6 +4,8 @@ import { addDays, catchUpText, commitsOf, greenOf, labelStats, monday, nextGrid,
 import { logo } from "./dailylogos";
 import { choices, loadDays, previewTrio, saveChoices, today, COUNTS, dailyGrid, type Today } from "./dailystore";
 import { h } from "./dom";
+import { squares } from "./tabbar";
+import { dailyDone } from "./dailystore";
 import { reducedMotion, vibrate } from "./fx";
 import { fmt } from "./setupkit";
 import { loadGridSave } from "./storage";
@@ -217,7 +219,7 @@ export function dailyPage(): HTMLElement {
   saveChoices(chosen);
   const lit = fresh && days[fresh] ? fresh : null;
   fresh = null;
-  const page = h("main", { class: "dl" }, h("h1", {}, "Daily"), wall(v), graph(v, chosen, lit), Object.keys(days).length ? labels(days) : null);
+  const page = h("main", { class: "dl" }, h("div", { class: "np-head dl-head" }, h("div", { class: "np-title" }, h("span", { class: "np-deck", "aria-hidden": "true", html: squares(dailyDone()) }), h("h1", {}, "Daily"))), wall(v), graph(v, chosen, lit), Object.keys(days).length ? labels(days) : null);
   if (lit) light(page, v, lit);
   return page;
 }
