@@ -18,7 +18,7 @@
     {"answer": "ATOMIC", "clue": "`$ git push --___ origin main v1.0`", "alt": ["`git fetch --___ origin`"], "fact": "Toutes les références sont mises à jour, ou aucune."},
     {"answer": "INPUTS", "clue": "`on:\n  workflow_dispatch:\n    ___:\n      env: {}`", "alt": ["`run: echo ${{ ___.env }}`"], "fact": "Un lancement manuel peut demander des valeurs typées."},
     {"answer": "TOPO", "clue": "`git log --___-order --graph`", "alt": ["`git rev-list --___-order HEAD`"], "fact": "L'ordre topologique n'intercale pas les branches par date."},
-    {"answer": "SERVE", "clue": "`$ hg ___ -p 8000\nlistening at http://localhost:8000/`", "alt": ["`npx ___ ./public`"], "fact": "Côté serveur, `git http-backend` répond aux clones par HTTP."},
+    {"answer": "SERVE", "clue": "`$ hg ___ -p 8000\nlistening at http://localhost:8000/`", "alt": ["`$ hg ___ --daemon --port 8000`"], "fact": "Côté serveur, `git http-backend` répond aux clones par HTTP."},
     {"answer": "REWIND", "clue": "`First, ___ing head to replay…`", "alt": ["`git rebase main\n# ___ puis rejouer`"], "fact": "Un rebase commence par revenir à la nouvelle base, puis rejoue les commits."},
     {"answer": "PIN", "clue": "`$ gh issue ___ 12`", "alt": ["`- uses: actions/checkout@8f4b7f8…\n# ___ : SHA complet, pas un tag`"], "fact": "Fixer une action à son SHA complet la met à l'abri d'un tag déplacé."},
     {"answer": "CHERRYPICK", "clue": "`$ git log -1 --format=%B\n(___ed from commit a1b2c3d)`", "alt": ["`git config alias.cp ___`"], "fact": "Le commit copié a un nouvel identifiant."},
@@ -33,7 +33,7 @@
     {"answer": "PREPUSH", "clue": "`# .git/hooks/___\nnpm test || exit 1`", "alt": ["`# lefthook.yml\n___:\n  commands:`"], "fact": "Le hook `pre-push` s'exécute après le contrôle du distant, avant l'envoi."},
     {"answer": "ASSIGN", "clue": "`/___ @lea\n/label ~bug`", "alt": ["`gh issue edit 3 --add-___ee @me`"], "fact": "Les actions rapides de GitLab s'écrivent dans un commentaire."},
     {"answer": "ONLY", "clue": "`job:\n  ___:\n    - main`", "alt": ["`gh pr diff 12 --name-___`"], "fact": "Sur GitLab, `rules` remplace désormais `only` et `except`."},
-    {"answer": "ADMIN", "clue": "`gh pr merge 12 --___ --squash\n# protections ignorées`", "alt": ["`\"permission\": \"___\"  # rôle maximal`"], "fact": "L'option `--admin` passe outre les règles, pour qui en a le droit."},
+    {"answer": "ADMIN", "clue": "`gh pr merge 12 --___ --squash\n# protections ignorées`", "alt": ["`gh api -X PUT \\\n  repos/o/r/collaborators/lea \\\n  -f permission=___`"], "fact": "L'option `--admin` passe outre les règles, pour qui en a le droit."},
     {"answer": "OVERLAY", "clue": "`git checkout --no-___ v1 -- src`", "alt": ["`git restore --___ --source=v1 -- src`"], "fact": "En mode « no-overlay », les fichiers absents de la source sont retirés."},
     {"answer": "PACKFILE", "clue": "`error: ___ pack-a1b2.pack\n  does not match index`", "alt": ["`.git/objects/pack/*.pack # ___`"], "fact": "Un paquet regroupe des objets compressés, accompagné d'un index."},
     {"answer": "MINOR", "clue": "`$ npm version ___\nv2.4.0`", "alt": ["`releaseRules:\n  - type: feat\n    release: ___`"], "fact": "Un commit `feat:` fait monter le deuxième chiffre et remet le troisième à zéro."}

@@ -90,7 +90,7 @@
       "row": 2,
       "col": 9,
       "answer": "DONE",
-      "clue": "Colonne d'un tableau de projet où atterrissent les tickets terminés.",
+      "clue": "Sur GitHub Projects, colonne où arrivent les issues fermées.",
       "alt": [
         "Todo, In progress, ___."
       ],
@@ -116,7 +116,7 @@
       "answer": "CURL",
       "clue": "`___ -H \"Authorization: Bearer …\" https://api.github.com/user`",
       "alt": [
-        "Outil en ligne de commande qui envoie des requêtes HTTP."
+        "Outil avec lequel on appelle l'API de GitHub sans passer par `gh`."
       ],
       "fact": "`gh api` évite d'avoir à passer le jeton à la main."
     },
@@ -176,7 +176,7 @@
       "answer": "EXCLUDE",
       "clue": "`.git/info/___` : ignorer des fichiers chez soi, sans le partager.",
       "alt": [
-        "Verbe anglais : écarter des fichiers d'une opération."
+        "`git log -- . ':(___)docs'` : l'historique sans ce dossier."
       ],
       "fact": "Contrairement à `.gitignore`, ce fichier n'est jamais versionné."
     },
@@ -188,7 +188,7 @@
       "answer": "PLAN",
       "clue": "Offre d'un compte GitHub ou GitLab : Free, Team, Enterprise (mot anglais).",
       "alt": [
-        "Ce qu'on prépare avant de coder, souvent écrit dans un ticket."
+        "Sur GitHub, il décide si un dépôt privé peut avoir des branches protégées."
       ],
       "fact": "Certaines règles de protection dépendent de l'offre choisie."
     },
@@ -248,7 +248,7 @@
       "answer": "AUDIT",
       "clue": "Page « ___ log » : qui a fait quoi dans une organisation.",
       "alt": [
-        "Examen méthodique de la sécurité d'un projet (mot anglais ou français)."
+        "`gh api orgs/acme/___-log` : le journal des actions d'une organisation."
       ],
       "fact": "On y retrouve les changements de droits et de réglages."
     },
@@ -272,7 +272,7 @@
       "answer": "ANNOTATE",
       "clue": "`git ___ app.js` : l'auteur de chaque ligne, sous un nom moins accusateur.",
       "alt": [
-        "Verbe anglais : ajouter des remarques sur des lignes précises."
+        "Commande Git jumelle de `blame`, gardée pour la compatibilité."
       ],
       "fact": "Un workflow peut poser des remarques directement sur le diff d'une PR."
     },

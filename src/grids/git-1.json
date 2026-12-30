@@ -419,7 +419,7 @@
       "answer": "GREP",
       "clue": "`git ___ TODO` : chercher un texte dans les fichiers suivis.",
       "alt": [
-        "Héritée d'Unix : la commande qui cherche un motif dans le contenu des fichiers."
+        "`git log --___=panier` : ne garder que les commits dont le message contient ce mot."
       ],
       "fact": "Elle ignore les fichiers non suivis, comme node_modules."
     }

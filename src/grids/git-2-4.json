@@ -60,7 +60,7 @@
       "answer": "SKIP",
       "clue": "`git rebase --___` : laisser tomber le commit en cours.",
       "alt": [
-        "Verbe anglais : passer au suivant."
+        "`[___ ci]` dans un message de commit : ne pas lancer les workflows."
       ],
       "fact": "`[skip ci]` dans un message évite de lancer la CI."
     },
@@ -286,7 +286,7 @@
       "row": 4,
       "col": 9,
       "answer": "DEPLOYMENT",
-      "clue": "Mise en ligne d'une version dans un environnement (mot anglais).",
+      "clue": "Sur GitHub, mise en ligne d'un commit dans un environnement (mot anglais).",
       "alt": [
         "GitHub en garde l'historique à côté du dépôt : « ___ history »."
       ],

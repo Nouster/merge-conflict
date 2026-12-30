@@ -16,9 +16,9 @@
     {"answer": "SSHCOMMAND", "clue": "`git config core.___\n  'ssh -i ~/.ssh/pro'`", "alt": ["`GIT_SSH_COMMAND=\"ssh -v\" # core.___`"], "fact": "Ce réglage choisit la clé SSH à employer pour un dépôt."},
     {"answer": "TYPES", "clue": "`on:\n  pull_request:\n    ___: [opened, closed]`", "alt": ["`git diff --diff-filter=T # ___`"], "fact": "`types` précise quelles actions d'un événement déclenchent le workflow."},
     {"answer": "CODEQL", "clue": "`$ ___ database create db \\\n  --language=java`", "alt": ["`- uses: github/___-action/init@v3`"], "fact": "CodeQL interroge le code comme une base de données."},
-    {"answer": "HANDSHAKE", "clue": "`# GIT_TRACE_PACKET : version 2\n# puis capacités : le « ___ »`", "alt": ["`ssh: ___ failed`"], "fact": "Cette poignée de main fixe les capacités communes au client et au serveur."},
+    {"answer": "HANDSHAKE", "clue": "`# GIT_TRACE_PACKET : version 2\n# puis capacités : le « ___ »`", "alt": ["`fatal: unable to access 'https://…':\ngnutls____() failed`"], "fact": "Cette poignée de main fixe les capacités communes au client et au serveur."},
     {"answer": "REGEXP", "clue": "`git log --___-ignore-case --grep=x`", "alt": ["`git config --get-___ '^alias\\.'`"], "fact": "L'option longue `--get-regexp` cherche des clés par motif."},
-    {"answer": "GPG", "clue": "`git config ___.format ssh`", "alt": ["`$ ___ --list-secret-keys`"], "fact": "Le réglage `gpg.format` permet de signer avec une clé SSH."},
+    {"answer": "GPG", "clue": "`git config ___.format ssh`", "alt": ["`[___ \"ssh\"]\n  allowedSignersFile = ~/.signers`"], "fact": "Le réglage `gpg.format` permet de signer avec une clé SSH."},
     {"answer": "LFS", "clue": "`git ___ track \"*.psd\"`", "alt": ["`git ___ migrate import --include=*.z`"], "fact": "Git LFS remplace les gros fichiers par de petits pointeurs."},
     {"answer": "ECOSYSTEM", "clue": "`updates:\n  - package-___: npm`", "alt": ["`# .github/dependabot.yml\npackage-___: docker`"], "fact": "Dependabot traite chaque gestionnaire de paquets séparément."},
     {"answer": "PRERECEIVE", "clue": "`! [remote rejected] main\n  (___ hook declined)`", "alt": ["`# hooks/___ sur le serveur\nexit 1`"], "fact": "Ce hook côté serveur peut refuser tout un push."},
@@ -36,7 +36,7 @@
     {"answer": "EOL", "clue": "`# .gitattributes\n*.sh text ___=lf`", "alt": ["`git config core.___ lf`"], "fact": "`eol` fixe la fin de ligne écrite sur le disque."},
     {"answer": "OWNER", "clue": "`gh api repos/{___}/{repo}`", "alt": ["`${{ github.repository____ }}`"], "fact": "Le propriétaire est la première moitié de `propriétaire/dépôt`."},
     {"answer": "INSTEADOF", "clue": "`[url \"git@github.com:\"]\n  ___ = https://github.com/`", "alt": ["`git config url.\"ssh://\".___ git://`"], "fact": "Cette règle réécrit les adresses à la volée, sans toucher au dépôt."},
-    {"answer": "CARD", "clue": "`gh project item-add 1 --url $U\n# new ___ on board`", "alt": ["`<meta name=\"twitter:___\"/>`"], "fact": "Sur un tableau de projet, chaque élément est une carte."},
+    {"answer": "CARD", "clue": "`gh project item-add 1 --url $U\n# new ___ on board`", "alt": ["`on:\n  project____:\n    types: [created, moved]`"], "fact": "Sur un tableau de projet, chaque élément est une carte."},
     {"answer": "ONTO", "clue": "`git rebase --___ main api api-v2`", "alt": ["`git rebase --___ HEAD~5 HEAD~3 main`"], "fact": "L'option sépare le point d'arrivée de la limite à partir de laquelle les commits sont rejoués."}
   ],
   "layout": [
