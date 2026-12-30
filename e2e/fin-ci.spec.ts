@@ -34,7 +34,7 @@ const nextButton = (end: ReturnType<Page["locator"]>) => end.locator(".end-next"
 
 test("3/3 : barre, carte du run, checks, score, record, commande tapée puis focus", async ({ page }) => {
   const end = await play(page);
-  await expect(end.locator(".appnav .nav-t")).toHaveText("poo · niv. 1");
+  await expect(end.locator(".appnav .nav-t")).toHaveText("POO · niveau 1", { useInnerText: true });
   await expect(end.locator(".appnav .nav-s")).toHaveText("feature/poo");
   await expect(end.locator(".end-cmd span")).toHaveText("$ git merge feat/fondations");
   await expect(end.locator("h2")).toHaveText(g.title);

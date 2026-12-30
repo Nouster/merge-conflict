@@ -30,7 +30,7 @@ test("partie : barre ‹ titre son avatar (#300 plus de « ? »), sous-titre de 
   await open(page, g1);
   const nav = page.locator(".topbar .nav-row");
   await expect(nav.getByRole("link", { name: "Retour au git graph" })).toBeVisible();
-  await expect(nav.locator(".nav-t")).toContainText("poo · niveau 1", { useInnerText: true });
+  await expect(nav.locator(".nav-t")).toContainText("POO · niveau 1", { useInnerText: true });
   const total = g1.words.length;
   await expect(nav.locator(".nav-s")).toContainText(`0/${total} mots`);
   await expect(page.locator(".helpbtn")).toHaveCount(0); // #300 git help passe dans le menu
