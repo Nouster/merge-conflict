@@ -212,7 +212,7 @@
       "answer": "DELETE",
       "clue": "`git push origin --___ vieille-branche`",
       "alt": [
-        "Verbe anglais : supprimer."
+        "« ___ branch » : le bouton de GitHub après la fusion d'une PR."
       ],
       "fact": "GitHub peut effacer la branche dès la fusion."
     },
@@ -224,7 +224,7 @@
       "answer": "FORMAT",
       "clue": "`git log --___=\"%h %an %s\"`",
       "alt": [
-        "Mise en forme d'une sortie (mot anglais ou français)."
+        "`git ___-patch -1` : un fichier à envoyer par e-mail pour le dernier commit."
       ],
       "fact": "`git format-patch` transforme des commits en fichiers à envoyer."
     },

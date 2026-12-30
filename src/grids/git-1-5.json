@@ -416,7 +416,7 @@
       "answer": "EMOJI",
       "clue": "Petit dessin qu'on écrit `:tada:` dans un commentaire GitHub.",
       "alt": [
-        "Les réactions 👍 et 🎉 en sont."
+        "`:bug:` en tête d'un message de commit en affiche un sur GitHub."
       ],
       "fact": "Certaines équipes en mettent au début des messages de commit (« gitmoji »)."
     },

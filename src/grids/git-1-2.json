@@ -124,7 +124,7 @@
       "answer": "THREAD",
       "clue": "Fil de commentaires attaché à une ligne d'une pull request.",
       "alt": [
-        "Mot anglais pour « fil de discussion »."
+        "Sur une PR, « Resolve conversation » le referme une fois la remarque traitée."
       ],
       "fact": "Il se marque comme résolu quand le point est réglé."
     },
@@ -328,7 +328,7 @@
       "answer": "APP",
       "clue": "Programme installé sur un compte GitHub pour automatiser des tâches.",
       "alt": [
-        "Abréviation anglaise d'un programme, comme ceux qu'on installe sur un téléphone."
+        "« GitHub ___ » : intégration à qui l'on ouvre seulement certains dépôts."
       ],
       "fact": "Une GitHub App demande des droits précis, dépôt par dépôt."
     },

@@ -80,7 +80,7 @@
       "answer": "TAR",
       "clue": "`git archive --format=___ HEAD` : empaqueter les sources.",
       "alt": [
-        "Format d'archive souvent suivi de `.gz`."
+        "`git archive` produit ce format quand on ne précise rien."
       ],
       "fact": "GitHub propose ce format pour chaque release."
     },
@@ -92,7 +92,7 @@
       "answer": "FOLLOWUP",
       "clue": "Ticket ou PR qui complète plus tard un travail déjà fusionné (en un mot).",
       "alt": [
-        "Mot anglais pour « la suite à donner »."
+        "Issue ouverte à la fusion d'une PR pour ce qu'on a laissé de côté (un mot, anglais)."
       ],
       "fact": "L'ouvrir tout de suite évite d'oublier le reste à faire."
     },
@@ -140,7 +140,7 @@
       "answer": "CAT",
       "clue": "`git ___-file -p HEAD` : ouvrir un objet de Git.",
       "alt": [
-        "Commande Unix qui affiche le contenu d'un fichier."
+        "`git ___-file -t a1b2c3d` : dire si un objet est un blob, un arbre ou un commit."
       ],
       "fact": "`git cat-file -t` dit s'il s'agit d'un blob, d'un arbre ou d'un commit."
     },
@@ -150,7 +150,7 @@
       "row": 9,
       "col": 9,
       "answer": "WIP",
-      "clue": "Sigle anglais d'un travail pas encore fini.",
+      "clue": "Sigle anglais placé dans le titre d'une PR pas encore finie.",
       "alt": [
         "Préfixe d'un commit provisoire : `___: panier`."
       ],
@@ -284,7 +284,7 @@
       "answer": "YAML",
       "clue": "Format indenté des fichiers de workflow et de pipeline (nom complet).",
       "alt": [
-        "Les espaces y comptent, et les tabulations y sont interdites."
+        "Format des fichiers de `.github/workflows/`, où l'indentation compte."
       ],
       "fact": "La clé `on` peut y être lue comme un booléen par certains outils."
     },
@@ -344,7 +344,7 @@
       "answer": "NETWORK",
       "clue": "Page d'un dépôt qui dessine les branches de tous ses forks : « ___ graph ».",
       "alt": [
-        "Mot anglais pour « réseau »."
+        "« Insights › ___ » : sur GitHub, le graphe des branches et des forks."
       ],
       "fact": "Elle montre qui a avancé par rapport au dépôt d'origine."
     },

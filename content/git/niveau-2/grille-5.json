@@ -6,7 +6,7 @@
   "seed": 22,
   "mystery": {"answer": "GITFLOW", "clue": "Modèle de branches avec `develop`, `release/*` et `hotfix/*` autour de `main`.", "fact": "Proposé en 2010 par Vincent Driessen, il convient surtout aux versions planifiées."},
   "words": [
-    {"answer": "FORMAT", "clue": "`git log --___=\"%h %an %s\"`", "alt": ["Mise en forme d'une sortie (mot anglais ou français)."], "fact": "`git format-patch` transforme des commits en fichiers à envoyer."},
+    {"answer": "FORMAT", "clue": "`git log --___=\"%h %an %s\"`", "alt": ["`git ___-patch -1` : un fichier à envoyer par e-mail pour le dernier commit."], "fact": "`git format-patch` transforme des commits en fichiers à envoyer."},
     {"answer": "FASTFORWARD", "clue": "Fusion qui avance simplement le pointeur, sans créer de commit (en un mot).", "alt": ["`git merge --ff-only` n'accepte qu'elle."], "fact": "Elle n'est possible que si la branche cible n'a pas bougé."},
     {"answer": "READ", "clue": "Rôle GitHub le plus bas sur un dépôt : consulter sans écrire (mot anglais).", "alt": ["`permissions: contents: ___`"], "fact": "Il permet aussi d'ouvrir des tickets et de commenter."},
     {"answer": "MAJOR", "clue": "Numéro de version qui monte quand la compatibilité est cassée (mot anglais).", "alt": ["Dans `2.4.1`, ce que désigne le 2."], "fact": "Une action se fixe souvent sur ce numéro : `@v4`."},
@@ -14,7 +14,7 @@
     {"answer": "AUTOMERGE", "clue": "Option qui fusionne la demande dès que les conditions sont remplies (en un mot).", "alt": ["`gh pr merge --auto` active cette fonction (nom en anglais)."], "fact": "Un nouveau commit non autorisé peut la désactiver."},
     {"answer": "LGTM", "clue": "Sigle anglais d'un accord en relecture : « ça me va ».", "alt": ["Quatre lettres pour dire « looks good to me »."], "fact": "Une approbation formelle reste nécessaire pour les règles de branche."},
     {"answer": "PERM", "clue": "`git init --shared[=<___>]` : la doc note ainsi des droits comme `0660`.", "alt": ["`core.fileMode` fait suivre à Git le bit exécutable, un ___ Unix (abrégé)."], "fact": "Git ne suit que le droit d'exécution d'un fichier."},
-    {"answer": "DELETE", "clue": "`git push origin --___ vieille-branche`", "alt": ["Verbe anglais : supprimer."], "fact": "GitHub peut effacer la branche dès la fusion."},
+    {"answer": "DELETE", "clue": "`git push origin --___ vieille-branche`", "alt": ["« ___ branch » : le bouton de GitHub après la fusion d'une PR."], "fact": "GitHub peut effacer la branche dès la fusion."},
     {"answer": "ROLE", "clue": "Ensemble de droits donné à un membre d'un projet (mot anglais ou français).", "alt": ["Guest, Developer, Maintainer : des exemples chez GitLab."], "fact": "GitHub permet d'en créer sur mesure dans les grandes offres."},
     {"answer": "REPORT", "clue": "« ___ abuse » : le lien de GitHub qui permet de dénoncer un contenu.", "alt": ["Mot anglais : « Block or ___ user », sur un profil GitHub."], "fact": "Un bon signalement donne les étapes pour reproduire."},
     {"answer": "UNDO", "clue": "Ce que fait `git reset --soft HEAD~1` au dernier commit (verbe anglais).", "alt": ["VS Code : « Git: ___ Last Commit » retire le commit et garde les changements."], "fact": "Le reflog permet de revenir sur presque tout."},

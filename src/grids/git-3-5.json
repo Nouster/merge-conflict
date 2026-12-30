@@ -184,7 +184,7 @@
       "answer": "GPG",
       "clue": "`git config ___.format ssh`",
       "alt": [
-        "`$ ___ --list-secret-keys`"
+        "`[___ \"ssh\"]\n  allowedSignersFile = ~/.signers`"
       ],
       "fact": "Le réglage `gpg.format` permet de signer avec une clé SSH."
     },
@@ -280,7 +280,7 @@
       "answer": "CARD",
       "clue": "`gh project item-add 1 --url $U\n# new ___ on board`",
       "alt": [
-        "`<meta name=\"twitter:___\"/>`"
+        "`on:\n  project____:\n    types: [created, moved]`"
       ],
       "fact": "Sur un tableau de projet, chaque élément est une carte."
     },
@@ -292,7 +292,7 @@
       "answer": "HANDSHAKE",
       "clue": "`# GIT_TRACE_PACKET : version 2\n# puis capacités : le « ___ »`",
       "alt": [
-        "`ssh: ___ failed`"
+        "`fatal: unable to access 'https://…':\ngnutls____() failed`"
       ],
       "fact": "Cette poignée de main fixe les capacités communes au client et au serveur."
     },
