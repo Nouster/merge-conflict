@@ -119,6 +119,27 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
 export const worthSaving = (s: GameSave): boolean =>
   s.errors > 0 || s.score !== 0 || s.mysteryFound || s.words.some((w) => w.solved) || Object.values(s.cells).some((c) => c[0] !== "");
 
+/** #757 La grille remise à zéro qui garde ses erreurs : ni lettre, ni mot, ni score. */
+export const restarted = (s: GameSave, tokens: number): GameSave => ({
+  v: s.v,
+  score: 0,
+  streak: 0,
+  bestStreak: 0,
+  errors: s.errors,
+  tokens,
+  topRun: 0,
+  tokenEarned: false,
+  comboToken: false,
+  mysteryFound: false,
+  mysteryBonus: 0,
+  mysteryEarly: false,
+  elapsedMs: 0,
+  wordTimesMs: [],
+  current: s.current,
+  cells: Object.fromEntries(Object.keys(s.cells).map((k) => [k, ["", "empty", 0]])),
+  words: s.words.map(() => ({ solved: false, pts: 0, lastAttempt: "", wordErrors: 0, tokenUsed: false })),
+});
+
 /** Ce que le joueur a fait sur la grille (ni le curseur, ni le temps) : sert à savoir s'il a joué depuis. */
 export const progressKey = (s: GameSave): string =>
   JSON.stringify([

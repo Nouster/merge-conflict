@@ -46,7 +46,7 @@ import { DebugGauge, burst, floatText, gemIcon, gemRow, paintGems, playDisc, rep
 import { GOAL, TOKEN_CAP, TOKEN_POINTS, openingTokens, roadToToken, seriesStep, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
-import { SAVE_VERSION, parseSave, progressKey, worthSaving, type GameSave } from "./savecore";
+import { SAVE_VERSION, parseSave, progressKey, restarted, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint, saveGridState } from "./storage";
 import { checksOf } from "./checkcore";
 import { octicon } from "./octicons";
@@ -133,8 +133,8 @@ export interface GameOptions {
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
-  /** #748 Grille du jour (sa puce de techno) : mêmes règles qu'une grille normale, mais retour à la page Daily. */
-  daily?: HTMLElement;
+  /** #748 Grille du jour (nom et couleur de sa techno) : mêmes règles et même barre qu'une grille normale, mais retour à la page Daily. */
+  daily?: { name: string; color: string };
 }
 
 /** #550 Examen de promotion : la même grille, avec un chrono tenu par exam.ts, sans points ni debugs, et sa propre règle. */
@@ -677,14 +677,16 @@ export class Game {
   }
 
   private get hasAbortButton() {
-    return Boolean(this.exam) || !this.opts.branch;
+    return Boolean(this.exam) || !this.opts.branch || Boolean(this.opts.daily);
   }
 
   /** #273 Abandonner est la remise à zéro voulue : rien n'est gardé. */
   private abandon() {
     this.discarded = true;
-    clearGridSave(this.grid.id);
-    location.hash = "#/";
+    // #757 Grille du jour : les erreurs restent comptées, sinon recommencer verdirait la case
+    if (this.opts.daily && this.errors) saveGridState(this.grid.id, restarted(this.snapshot(), this.rules.tokens));
+    else clearGridSave(this.grid.id);
+    location.hash = this.opts.daily ? "#/daily" : "#/";
   }
 
   // ───────────────────────────── pilotage de la partie
@@ -876,6 +878,8 @@ export class Game {
     this.subCount = h("span", { class: "nav-count" }, `0/${total} mots`);
     const titleEl = this.exam
       ? h("span", { class: "nav-t hf-ref" }, this.exam.branch)
+      : this.opts.daily
+        ? h("span", { class: "nav-t" }, h("i", { style: `color: ${this.opts.daily.color}` }, this.opts.daily.name), " · Daily")
       : this.opts.branch
         ? h("span", { class: "nav-t" }, g.title)
         : h(
@@ -889,7 +893,7 @@ export class Game {
           );
     const subEl = this.exam
       ? this.exam.clock
-      : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch ? null : " · ", this.opts.branch ? null : this.subCount);
+      : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch && !this.opts.daily ? null : " · ", this.opts.branch && !this.opts.daily ? null : this.subCount);
     // #619 Téléphone : la barre tient sur une ligne, sans titre ni menu du profil (l'examen et le tutoriel gardent la leur)
     const compact = !this.exam && !this.opts.topExtra && matchMedia("(pointer: coarse) and (max-width: 600px)").matches;
     const nav = h(
@@ -931,7 +935,6 @@ export class Game {
       h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.setupHudTips(hud);
-    if (this.opts.daily) hud.prepend(this.opts.daily);
     if (compact) {
       hud.append(muteButton());
       nav.append(hud);

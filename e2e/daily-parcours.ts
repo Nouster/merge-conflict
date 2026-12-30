@@ -62,7 +62,7 @@ export function daily() {
     const techno = href!.split("/").pop()!;
     await page.locator(".dl-play").click();
     await expect(page.locator(".game.daily")).toBeVisible();
-    await expect(page.locator(".dl-chip img")).toBeVisible();
+    await expect(page.locator(".topbar .hud .abort")).toBeVisible();
     await expect(gems(page)).toHaveCount(3);
     await expect(page.locator(".appnav .back, .game .back")).toHaveAttribute("href", "#/daily");
 
@@ -127,7 +127,83 @@ export function daily() {
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2")!).bonus)).toBe(0);
   });
 
-  test("grille laissée avant la fin : reprise, et la techno du jour est verrouillée", async ({ page }) => {
+  test("même barre du haut qu'une grille normale", async ({ page }) => {
+    await seed(page);
+    const bar = async () => {
+      await expect(page.locator(".topbar .hud .abort")).toBeVisible();
+      await page.waitForTimeout(600); // les arrivées de la barre sont finies
+      return page.locator(".topbar .hud > *").evaluateAll((els) => els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return [e.classList[e.classList.length - 1], ...[r.x, r.y, r.width, r.height].map(Math.round)];
+      }));
+    };
+    await page.goto("./#/git/1/1");
+    await expect(page.locator(".game")).toBeVisible();
+    const normal = await bar();
+    await page.goto("./#/daily");
+    await page.locator(".dl-play").click();
+    await expect(page.locator(".game.daily")).toBeVisible();
+    expect(await bar()).toEqual(normal);
+  });
+
+  test("changer de techno, abandonner en gardant les erreurs, finir : les deux autres ferment", async ({ page }) => {
+    await seed(page);
+    await page.goto("./#/daily");
+    const radios = page.getByRole("radio");
+    const open = async (i: number) => {
+      await radios.nth(i).click();
+      const techno = (await page.locator(".dl-play").getAttribute("href"))!.split("/").pop()!;
+      await page.locator(".dl-play").click();
+      await expect(page.locator(".clue-list li").first()).toBeAttached();
+      return gridOf(techno);
+    };
+    const back = () => page.locator(".game .back").click();
+    const errors = page.locator(".hud .hc-err strong");
+    const reveal = async (g: Grid) => {
+      await selectWord(page, g, g.words[0]);
+      await joker(page, "Mot");
+      await expect(page.locator(".cell.revealed").first()).toBeVisible();
+    };
+
+    const a = await open(0);
+    await selectWord(page, a, a.words[1]);
+    const wrong = a.words[1].answer[0] === "Z" ? "Q" : "Z";
+    for (let i = 0; i < a.words[1].answer.length; i++) await page.keyboard.type(wrong);
+    await page.keyboard.press("Enter");
+    await expect(errors).toHaveText("1");
+    await reveal(a);
+    if (!(await page.locator(".topbar.compact").count())) await expect(page.locator(".topbar")).toContainText("Daily");
+    await back();
+    await expect(page.locator(".dl-ci")).toHaveCount(1);
+    await expect(radios.nth(0)).toHaveAccessibleName(/grille commencée, 1 mots sur 16/);
+    await expect(page.locator(".dl-play")).toHaveText("Reprendre ▸");
+
+    const b = await open(1); // aucun verrou
+    await reveal(b);
+    await back();
+    await expect(page.locator(".dl-ci")).toHaveCount(2);
+
+    await open(0); // A intacte
+    await expect(errors).toHaveText("1");
+    await expect(page.locator(".cell.revealed").first()).toBeVisible();
+    await page.locator(".hud .abort").click({ delay: 1500 });
+    await expect(page).toHaveURL(/#\/daily$/);
+    await expect(page.locator(".dl-ci")).toHaveCount(1);
+    await expect(page.locator(".dl-play")).toHaveText("Jouer ▸");
+    await page.reload();
+    await open(0); // A repart vide, avec son erreur
+    await expect(errors).toHaveText("1");
+    await expect(page.locator(".cell.revealed")).toHaveCount(0);
+    await back();
+
+    await open(1);
+    await finish(page, b);
+    await expect(page).toHaveURL(/#\/daily$/);
+    await expect(radios).toHaveCount(0);
+    await expect(page.locator(".dl-ci")).toHaveCount(0);
+  });
+
+  test("grille pas finie : gardée, reprise le jour où sa techno est reproposée", async ({ page }) => {
     await seed(page);
     await page.goto("./#/daily");
     const techno = (await page.locator(".dl-play").getAttribute("href"))!.split("/").pop()!;
@@ -137,9 +213,11 @@ export function daily() {
     await joker(page, "Mot");
     await expect(page.locator(".cell.revealed").first()).toBeVisible();
     await page.locator(".game .back").click();
-    await expect(page.locator("button.dl-opt[aria-disabled=true]")).toHaveCount(2);
+    await page.clock.setFixedTime(new Date(2027, 0, 5, 12));
+    await page.evaluate((t) => localStorage.setItem("merge-conflict:daily-today:v1", JSON.stringify({ date: "2027-01-05", ids: [t, ...["js", "php", "css"].filter((x) => x !== t)].slice(0, 3), pick: t })), techno);
+    await page.reload();
+    await expect(page.locator(".dl-play")).toHaveText("Reprendre ▸");
     await page.locator(".dl-play").click();
-    await expect(gems(page)).toHaveCount(1);
     await expect(page.locator(".cell.revealed").first()).toBeVisible();
   });
 
@@ -163,7 +241,7 @@ export function daily() {
     await expect(page.locator(".dl-tags img, .dl-n img").first()).toBeVisible();
     await noSideScroll(page);
     await page.locator(".dl-play").click();
-    await expect(page.locator(".dl-chip img")).toBeVisible();
+    await page.locator(".hud .hc-score strong").evaluate((e) => (e.textContent = "99\u202f999"));
     await noSideScroll(page);
   });
 

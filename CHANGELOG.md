@@ -8,7 +8,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 - fix: Debugs ◆ from your reserve are no longer lost when you open a grid and leave without playing: they are only spent from your first letter or first help
 - feat: The Hotfix mode is gone: no more incidents on your home graph or incident notifications, so the game now focuses on grids and promotion exams
-- feat: A new Daily tab: pick one of three technos, play a short grid with new words under the usual rules and light up your week, one square a day, with the weekend to catch up. Its points buy Setup chips too
+- feat: A new Daily tab: pick one of three technos, switch freely between them, play a short grid with new words under the usual rules, resume it later if you leave it unfinished, and light up your week, one square a day, with the weekend to catch up. Its points buy Setup chips too
 - feat: a small "FR" badge now tells you when the expected word is French; all other answers are in English
 - feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does
 - feat: The final merge is now a fill-the-gaps puzzle: golden letters you found are already placed, you earn up to 3 000 points for guessing the rest and 1 000 for finishing the grid, and leaderboards start over

@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import test from "node:test";
-import { catchUpText, dotTab, greenOf, knownFromThemes, labelStats, mergeDaily, nextGrid, nextPlayDay, parseDaily, playedTechnos, target, TECHNOS, trio, weekNumber } from "../../src/dailycore.ts";
+import { catchUpText, commitsOf, dotTab, greenOf, knownFromThemes, labelStats, mergeDaily, nextGrid, nextPlayDay, parseDaily, playedTechnos, startedWords, target, TECHNOS, trio, weekNumber } from "../../src/dailycore.ts";
+import { restarted } from "../../src/savecore.ts";
 import { emptySave, mergeSaves, parseSaveDoc } from "../../src/synccore.ts";
 
 const counts = Object.fromEntries(Object.keys(TECHNOS).map((t) => [t, 4]));
@@ -114,4 +115,20 @@ test("sauvegarde : deux appareils, le premier résultat fini est gardé ; points
   assert.deepEqual(parseSaveDoc(merged).save.daily, merged.daily);
   assert.deepEqual(parseDaily({ nope: 1, [MER]: { t: "go" } }), {});
   assert.deepEqual(mergeDaily({}, a.daily), a.daily);
+});
+
+test("commits : un par quart de grille commencé, au moins un", () => {
+  const of = (found) => commitsOf({ found, total: 16 });
+  assert.deepEqual([0, 1, 4, 5, 8, 9, 12, 13, 16].map(of), [1, 1, 1, 2, 2, 3, 3, 4, 4]);
+  assert.equal(commitsOf(null), 0);
+});
+
+test("grille abandonnée : les erreurs restent, plus rien de commencé", () => {
+  const save = { v: 1, score: 900, errors: 2, tokens: 1, current: { word: 0, cell: "0,0" }, cells: { "0,0": ["A", "correct", 0] }, words: [{ solved: true }] };
+  assert.deepEqual(startedWords(save), { found: 1, total: 1 });
+  const again = JSON.parse(JSON.stringify(restarted(save, 3)));
+  assert.equal(again.errors, 2);
+  assert.equal(again.score, 0);
+  assert.equal(again.tokens, 3);
+  assert.equal(startedWords(again), null);
 });

@@ -53,10 +53,9 @@ import { announcement, forgetAfter, keepAfter, keepsAfter } from "./examafter";
 import { examReveal } from "./examnext";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
-import { celebrate, dailyPage, gridFor as dailyGridFor, lockedTechno } from "./daily";
+import { celebrate, dailyPage, gridFor as dailyGridFor } from "./daily";
 import { choices, loadDays, markDailySeen, recordDay, saveChoices, today } from "./dailystore";
 import { target as dailyTarget, TECHNOS } from "./dailycore";
-import { logo } from "./dailylogos";
 import { initSound } from "./mute";
 import { loadRunQueue, queueResult } from "./runqueue";
 import { rebaseMessage } from "./runcore";
@@ -349,16 +348,14 @@ function daily() {
 /** #748 La grille du jour d'une des 3 technos proposées : elle compte pour le jour où elle a été ouverte. */
 function playDaily(techno: string) {
   const days = loadDays(), now = today(), day = dailyTarget(days, now), chosen = choices(now);
-  const lock = lockedTechno(days, chosen);
-  const grid = day && chosen.ids.includes(techno) && (!lock || lock === techno) ? dailyGridFor(days, techno) : undefined;
+  const grid = day && chosen.ids.includes(techno) ? dailyGridFor(days, techno) : undefined;
   if (!grid || !day) {
     history.replaceState(null, "", "#/daily");
     return daily();
   }
-  saveChoices({ ...chosen, pick: techno, open: techno });
+  saveChoices({ ...chosen, pick: techno });
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Daily · Merge Conflict`;
   const { name, color } = TECHNOS[techno];
-  const chip = h("span", { class: "stat hc dl-chip", role: "img", "aria-label": name, style: `--t: ${color}` }, h("span", { class: "dl-tile" }, logo(techno)), h("span", { class: "dl-nm", "aria-hidden": "true" }, name));
   const tips = gameTips(() => game);
   game = new Game(grid, (r) => {
     clearGridSave(grid.id);
@@ -367,7 +364,7 @@ function playDaily(techno: string) {
     void requestSync(false);
     location.hash = "#/daily";
     // La grille du jour ne débloque pas de notion : la bulle qui en montre une n'a pas lieu d'être
-  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, branch: `daily/${techno}`, daily: chip });
+  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, branch: `daily/${techno}`, daily: { name, color } });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   seedCells(app);
