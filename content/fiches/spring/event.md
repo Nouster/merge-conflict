@@ -1,8 +1,8 @@
 ---
 mot: EVENT
 titre: Événement
-niveau: 3
-voir_aussi: [LISTENER, ASYNC, SCHEDULED]
+niveau: 2
+voir_aussi: [SCHEDULED]
 docs:
   - titre: Spring Framework – Standard and Custom Events
     url: https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html#context-functionality-events

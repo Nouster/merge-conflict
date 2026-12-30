@@ -1,46 +1,44 @@
 ---
 mot: LAG
 titre: LAG
-niveau: 3
-voir_aussi: [LEAD, OVER, FENETRE]
+niveau: 1
+voir_aussi: []
 docs:
-  - titre: Documentation SQLite – Fonctions de fenêtre intégrées
-    url: https://www.sqlite.org/windowfunctions.html#built_in_window_functions
+- titre: www.postgresql.org
+  url: https://www.postgresql.org/docs/current/functions-window.html
 defis:
-  - affirmation: "`LAG` renvoie 0 sur la première ligne."
-    reponse: faux
-    explication: "Elle renvoie `NULL`, ou la valeur par défaut donnée en troisième argument."
-    phrase: "Sur la première ligne, `LAG` renvoie `NULL` ou la valeur par défaut donnée."
-  - affirmation: "`LAG` évite une auto-jointure pour comparer une ligne à la précédente."
-    reponse: vrai
-    explication: "Une seule lecture de la table."
-    phrase: "`LAG` évite une auto-jointure pour comparer une ligne à la précédente."
+- affirmation: Ligne précédente.
+  reponse: vrai
+  explication: LAG lit la valeur d'une ligne précédente dans la fenêtre, sans auto-jointure..
+  phrase: Ligne précédente.
+- affirmation: 'Bonne idée : oublier ORDER BY dans OVER.'
+  reponse: faux
+  explication: La ligne précédente n'a pas de sens.
+  phrase: 'Oublier ORDER BY dans OVER : la ligne précédente n''a pas de sens.'
 ---
 
 ## Définition
 
-**`LAG(colonne)`** lit la valeur de la **ligne précédente** dans l'ordre de la fenêtre. On s'en sert pour calculer une variation d'un jour à l'autre.
+`LAG` lit la valeur d'une **ligne précédente** dans la fenêtre, sans auto-jointure.
 
 ## Analogie
 
-Comparer le relevé du compteur d'eau avec celui du mois dernier.
+Regarder la personne juste devant dans la file.
 
 ## En pratique
 
 ```sql
-CREATE TABLE cours (jour TEXT, prix REAL);
-INSERT INTO cours VALUES ('2026-12-01', 100), ('2026-12-02', 104), ('2026-12-03', 101);
-SELECT jour, prix,
-  prix - LAG(prix) OVER (ORDER BY jour) AS variation   -- NULL, 4, -3
-FROM cours;
+CREATE TABLE ventes (mois INTEGER, total INTEGER);
+SELECT mois, total - LAG(total) OVER (ORDER BY mois) AS ecart -- ligne précédente
+FROM ventes;
 ```
 
 ## Pièges courants
 
-- Oublier l'`ORDER BY` de la fenêtre : « précédente » ne veut plus rien dire.
-- Oublier la première ligne, qui n'a pas de précédente.
+- Oublier ORDER BY dans OVER : la ligne précédente n'a pas de sens.
+- Ignorer la première ligne : le résultat y vaut NULL.
 
 ## À retenir
 
-- `LAG` évite une auto-jointure pour comparer une ligne à la précédente.
-- Sur la première ligne, `LAG` renvoie `NULL` ou la valeur par défaut donnée.
+- Ligne précédente.
+- `LEAD` pour la suivante.

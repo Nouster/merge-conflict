@@ -4,205 +4,436 @@
   "level": 1,
   "grid": 3,
   "title": "Créer ses tables",
-  "branch": "feat/schema",
-  "dense": true,
-  "width": 10,
-  "height": 13,
+  "branch": "feat/tables",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "TABLE",
-    "clue": "Ensemble de lignes qui partagent les mêmes colonnes, comme un tableau.",
-    "fact": "On la crée une fois, puis on y ajoute autant de lignes qu'on veut.",
+    "answer": "SCHEMA",
+    "clue": "Plan d'une base : ses tables, ses colonnes et leurs liens.",
+    "fact": "Le mot vient du grec et désigne une forme, une figure.",
     "cells": [
       [
-        12,
-        4
+        17,
+        2
       ],
       [
-        1,
+        5,
+        9
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        10,
         7
       ],
       [
-        0,
-        4
-      ],
-      [
-        8,
+        12,
         0
-      ],
-      [
-        9,
-        8
       ]
     ]
   },
   "words": [
     {
-      "number": 5,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 6,
-      "answer": "DATE",
-      "clue": "Type pour un jour du calendrier, écrit `'2026-12-10'` au format ISO.",
+      "row": 0,
+      "col": 0,
+      "answer": "USER",
+      "clue": "Compte avec lequel on se connecte à la base.",
       "alt": [
-        "Valeur comme `'2026-01-31'` : année, mois puis jour, pour que le tri marche."
+        "`SELECT current____;`"
       ],
-      "fact": "Écrite année-mois-jour, elle se trie bien même rangée comme du texte."
+      "fact": "Dans PostgreSQL, c'est un rôle qui a le droit d'ouvrir une session."
     },
     {
-      "number": 6,
+      "number": 4,
       "dir": "across",
       "row": 2,
-      "col": 2,
-      "answer": "DROP",
-      "clue": "`___ TABLE client` : supprime la table entière, structure et données.",
+      "col": 0,
+      "answer": "KEYWORD",
+      "clue": "`SELECT`, `FROM` ou `WHERE` : un mot réservé par SQL (nom anglais).",
       "alt": [
-        "Mot-clé qui détruit un objet de la base : la table disparaît, pas seulement ses lignes."
+        "Une table nommée `order` casse la requête : ce nom est un ___ SQL."
       ],
-      "fact": "Sans sauvegarde, il n'y a pas de retour : tout le contenu part avec."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 3,
-      "col": 7,
-      "answer": "CLE",
-      "clue": "Colonne déclarée `PRIMARY KEY` : sa valeur désigne une seule ligne.",
-      "alt": [
-        "Identifiant unique d'une ligne, souvent un nombre : `id INTEGER PRIMARY ___`."
-      ],
-      "fact": "Deux lignes ne peuvent jamais partager la même valeur dans cette colonne."
+      "fact": "SQL les accepte en majuscules ou en minuscules."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "ENTIER",
-      "clue": "Type `INTEGER` : un nombre sans virgule, comme un âge ou un identifiant.",
+      "row": 3,
+      "col": 6,
+      "answer": "ALIAS",
+      "clue": "Nom court et temporaire donné à une table ou une colonne.",
       "alt": [
-        "Nombre sans partie décimale : 42 en est un, 4,2 n'en est pas un."
+        "`FROM client AS c` : `c` est un ___."
       ],
-      "fact": "En SQL, `7 / 2` entre deux de ces nombres donne 3 : la division les tronque."
+      "fact": "Celui d'une colonne n'est pas utilisable dans le WHERE de la même requête."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "INSERT",
-      "clue": "`___ INTO client (nom) VALUES ('Ada')` : remplit la table qu'on vient de créer.",
+      "row": 5,
+      "col": 0,
+      "answer": "WHERE",
+      "clue": "Clause qui choisit les lignes à garder.",
       "alt": [
-        "Instruction qui ajoute une ligne : sans elle, une table neuve reste vide."
+        "`SELECT * FROM t ___ age > 30;`"
       ],
-      "fact": "Les colonnes non citées reçoivent leur valeur par défaut, ou `NULL`."
+      "fact": "Elle s'applique avant le regroupement, contrairement à HAVING.",
+      "confusion": {
+        "with": "HAVING",
+        "hint": "Ici, on filtre les lignes une à une, avant tout regroupement."
+      }
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "EXECUTE",
+      "clue": "En anglais, faire tourner une requête ou une procédure.",
+      "alt": [
+        "`PREPARE p AS …; ___ p;`"
+      ],
+      "fact": "La base doit d'abord analyser la requête puis choisir un plan."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "CREATE",
-      "clue": "`___ TABLE client (id INTEGER, nom TEXT)` : fabrique une nouvelle table.",
+      "row": 7,
+      "col": 2,
+      "answer": "INT",
+      "clue": "Alias court du type entier sur 4 octets : `id ___ PRIMARY KEY`.",
       "alt": [
-        "Mot-clé qui fabrique une table, une vue ou un index qui n'existait pas."
+        "`CAST('42' AS ___)` : obtenir un nombre entier en PostgreSQL."
       ],
-      "fact": "`IF NOT EXISTS` évite l'erreur quand la table est déjà là."
+      "fact": "PostgreSQL le traite exactement comme le mot écrit en entier."
     },
     {
       "number": 14,
       "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "FIELD",
+      "clue": "En anglais, un champ : une case précise d'un enregistrement.",
+      "alt": [
+        "`csv.____size_limit`"
+      ],
+      "fact": "On confond souvent ce mot avec celui de colonne."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "CLAUSE",
+      "clue": "Partie d'une requête introduite par un mot-clé, comme `FROM`.",
+      "alt": [
+        "`WHERE`, `LIMIT` : chacun ouvre une ___."
+      ],
+      "fact": "Leur ordre d'écriture est imposé, et diffère de l'ordre d'exécution."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "REMOVE",
+      "clue": "Méthode MongoDB dépréciée, remplacée par `deleteOne` et `deleteMany`.",
+      "alt": [
+        "Cypher (Neo4j) : la clause `___` ôte une propriété ou un label d'un nœud."
+      ],
+      "fact": "SQL a choisi DELETE pour les lignes et DROP pour les objets."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 11,
+      "col": 10,
+      "answer": "TOP",
+      "clue": "Mot de SQL Server qui ne garde que les premières lignes.",
+      "alt": [
+        "`SELECT ___ 10 * FROM client;`"
+      ],
+      "fact": "PostgreSQL et MySQL utilisent LIMIT pour le même besoin."
+    },
+    {
+      "number": 24,
+      "dir": "across",
       "row": 12,
       "col": 2,
-      "answer": "ALTER",
-      "clue": "`___ TABLE client ADD COLUMN email TEXT` : change une table existante.",
+      "answer": "SEPARATOR",
+      "clue": "Mot-clé MySQL de `GROUP_CONCAT` qui choisit ce qui s'intercale entre les valeurs.",
       "alt": [
-        "Mot-clé qui modifie la structure d'une table sans la recréer."
+        "`GROUP_CONCAT(nom ___ ';')`"
       ],
-      "fact": "Les lignes déjà présentes reçoivent `NULL` (ou la valeur par défaut) dans la nouvelle colonne."
+      "fact": "Dans un fichier CSV français, c'est souvent le point-virgule."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 6,
+      "answer": "BOOLEAN",
+      "clue": "Type d'une colonne qui vaut `TRUE`, `FALSE` ou `NULL`.",
+      "alt": [
+        "`actif ___ DEFAULT TRUE`"
+      ],
+      "fact": "Il peut aussi être NULL, ce qui fait trois états possibles."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "GROUP",
+      "clue": "Mot qui précède `BY` pour réunir les lignes de même valeur.",
+      "alt": [
+        "`SELECT ville, COUNT(*) FROM c ___ BY ville;`"
+      ],
+      "fact": "Toute colonne affichée hors d'une fonction de calcul doit y figurer."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "DELETE",
+      "clue": "Mot-clé qui supprime des lignes, en gardant la table.",
+      "alt": [
+        "`___ FROM panier WHERE id = 7;`"
+      ],
+      "fact": "Oublier sa condition vide toute la table : beaucoup lancent d'abord un SELECT avec la même."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "INSTANCE",
+      "clue": "Serveur de base de données en cours d'exécution, avec sa mémoire.",
+      "alt": [
+        "Cloud SQL : `gcloud sql ___s create db1`"
+      ],
+      "fact": "Une même machine peut en faire tourner plusieurs, sur des ports différents."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 7,
+      "answer": "RESULT",
+      "clue": "En anglais, ce que renvoie une requête.",
+      "alt": [
+        "Java : `___Set rs = st.executeQuery(sql);`"
+      ],
+      "fact": "Il a la forme d'une table, avec des colonnes et des lignes, parfois aucune."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "UPDATE",
-      "clue": "`___ client SET email = 'ada@ex.fr' WHERE id = 1` : change une ligne existante.",
+      "col": 0,
+      "answer": "UNKNOWN",
+      "clue": "En anglais, le troisième résultat logique, à côté de vrai et faux.",
       "alt": [
-        "Instruction qui modifie des valeurs déjà enregistrées."
+        "`SELECT NULL = NULL; -- logique : ___`"
       ],
-      "fact": "Sans `WHERE`, elle modifie toutes les lignes de la table."
+      "fact": "Comparer quoi que ce soit à NULL donne ce résultat."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "BOOLEEN",
-      "clue": "Type pour une valeur vrai ou faux, comme `actif` ou `paye`.",
+      "col": 3,
+      "answer": "ROW",
+      "clue": "En anglais, une ligne de table.",
       "alt": [
-        "Valeur qui ne connaît que deux états : vrai ou faux."
+        "`SELECT ____NUMBER() OVER () FROM t;`"
       ],
-      "fact": "SQLite le range comme un entier : 1 pour vrai, 0 pour faux."
+      "fact": "Chaque ligne décrit un élément : un client, une commande."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 0,
-      "col": 7,
-      "answer": "VARCHAR",
-      "clue": "`___(100)` : type texte de longueur variable, avec une taille maximale.",
+      "row": 1,
+      "col": 12,
+      "answer": "QUOTE",
+      "clue": "En anglais, le signe qui entoure un texte dans une requête.",
       "alt": [
-        "Type de chaîne qui ne prend que la place utilisée, jusqu'à la limite donnée."
+        "`'L''été'` : doubler la ___ l'échappe."
       ],
-      "fact": "SQLite accepte ce type mais ne vérifie pas la longueur ; PostgreSQL la vérifie."
+      "fact": "En SQL, l'apostrophe entoure les textes ; les guillemets doubles désignent des noms."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "DELETE",
-      "clue": "`___ FROM client WHERE id = 3` : retire une ligne mais garde la table.",
+      "row": 2,
+      "col": 4,
+      "answer": "OBJECT",
+      "clue": "Tout élément créé dans la base : table, vue, index…",
       "alt": [
-        "Instruction qui efface des lignes, sans toucher à la structure de la table."
+        "`DROP VIEW`, `DROP INDEX` : chaque commande détruit un ___ de la base."
       ],
-      "fact": "Contrairement à `DROP`, la table vide reste là, prête à recevoir des lignes."
+      "fact": "Chacun a un propriétaire, qui peut en donner l'accès."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "DATE",
+      "clue": "Type qui garde un jour, sans heure.",
+      "alt": [
+        "`naissance ___ -- '1815-12-10'`"
+      ],
+      "fact": "Le format année-mois-jour évite toute ambiguïté entre pays."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "DEFAULT",
-      "clue": "`statut TEXT ___ 'actif'` : la valeur mise si l'on n'en donne aucune.",
-      "alt": [
-        "Mot-clé qui fixe la valeur d'une colonne quand un `INSERT` ne la précise pas."
-      ],
-      "fact": "`CURRENT_TIMESTAMP` en est un choix courant pour une date de création."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 6,
+      "row": 2,
       "col": 8,
-      "answer": "TYPE",
-      "clue": "`INTEGER`, `TEXT`, `REAL` : ce qu'on écrit après le nom de chaque colonne.",
+      "answer": "FILE",
+      "clue": "`psql --___=schema.sql` : exécuter les requêtes d'un script.",
       "alt": [
-        "Dans `prix REAL`, le mot `REAL` est celui de la colonne."
+        "MySQL : `SELECT … INTO OUT___` écrit le résultat côté serveur."
       ],
-      "fact": "Il dit quelles valeurs la colonne accepte et comment elles se trient."
+      "fact": "SQLite range toute une base dans un seul d'entre eux."
     },
     {
-      "number": 12,
+      "number": 8,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "ISNULL",
+      "clue": "Fonction SQL Server qui remplace une valeur absente par une autre.",
+      "alt": [
+        "T-SQL : `SELECT ___(ville, '?') FROM c;`"
+      ],
+      "fact": "La version portable de ce besoin s'appelle COALESCE."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "DECIMAL",
+      "clue": "Type à virgule exact, synonyme de `NUMERIC`.",
+      "alt": [
+        "`NUMERIC(10, 2)` peut aussi s'écrire `___(10, 2)`."
+      ],
+      "fact": "C'est le bon choix pour les montants d'argent."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "IMPORT",
+      "clue": "Charger dans la base des données venues d'un fichier.",
+      "alt": [
+        "SQLite : `.___ --csv data.csv client`"
+      ],
+      "fact": "Vérifiez l'encodage du fichier, sinon les accents arrivent abîmés."
+    },
+    {
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 5,
-      "answer": "TEXTE",
-      "clue": "Type `TEXT` : une chaîne de caractères, comme un nom ou une adresse.",
+      "answer": "SERIAL",
+      "clue": "Type PostgreSQL qui numérote tout seul les nouvelles lignes.",
       "alt": [
-        "Valeur écrite entre apostrophes, comme `'Lyon'`."
+        "`id ___ PRIMARY KEY`"
       ],
-      "fact": "Un numéro de téléphone se range dans ce type : on ne calcule pas avec, et le 0 initial compte."
+      "fact": "Il crée une séquence en coulisses ; le standard préfère GENERATED AS IDENTITY."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "DUMP",
+      "clue": "Export complet d'une base sous forme de fichier.",
+      "alt": [
+        "`pg____ mydb > base.sql`"
+      ],
+      "fact": "Il contient les commandes pour recréer les tables et leurs données."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 10,
+      "answer": "RETRIEVE",
+      "clue": "Rôle d'un `SELECT` : « ___ data », aller chercher sans rien changer.",
+      "alt": [
+        "Doc MySQL : « SELECT is used to ___ rows » d'une ou plusieurs tables."
+      ],
+      "fact": "La documentation de PostgreSQL résume `SELECT` par ces mots : « retrieve rows »."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "DATAGRIP",
+      "clue": "Éditeur de bases de données vendu par JetBrains.",
+      "alt": [
+        "Le cousin d'IntelliJ dédié au SQL : `___`."
+      ],
+      "fact": "Il se connecte à de nombreuses bases et complète les noms de colonnes."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 3,
+      "answer": "DEFAULT",
+      "clue": "Clause d'une colonne qui fournit sa valeur quand l'`INSERT` l'omet.",
+      "alt": [
+        "`statut TEXT ___ 'nouveau'`"
+      ],
+      "fact": "Elle ne s'applique pas si l'on écrit explicitement NULL."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 12,
+      "answer": "INSERT",
+      "clue": "Mot-clé qui ajoute des lignes dans une table.",
+      "alt": [
+        "`___ INTO client (nom) VALUES ('Ada');`"
+      ],
+      "fact": "La commande accepte aussi le résultat d'un SELECT à la place des valeurs."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 7,
+      "answer": "ORDER",
+      "clue": "Mot qui précède `BY` pour trier un résultat.",
+      "alt": [
+        "`___ BY prix DESC`"
+      ],
+      "fact": "Sans lui, l'ordre des lignes n'est jamais garanti."
     }
-  ]
+  ],
+  "lock": {
+    "word": 7,
+    "keys": [
+      23,
+      25
+    ]
+  }
 }

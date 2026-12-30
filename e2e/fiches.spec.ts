@@ -9,21 +9,21 @@ const byAnswer = (a: string) => g1.words.find((w) => w.answer === a)!;
 test("lien « git show » seulement pour les mots trouvés, qui ouvre la bonne fiche", async ({ page }) => {
   await open(page, g1);
   await expect(page.locator(".gitshow")).toHaveCount(0);
-  await solveWord(page, g1, byAnswer("HERITAGE"));
+  await solveWord(page, g1, byAnswer("INTERFACE"));
   const link = page.locator(".log .gitshow");
   await expect(link).toHaveCount(1);
-  await expect(link).toHaveText(/^git show [0-9a-f]{7}$/);
+  await expect(link).toHaveText("git show");
   await link.click();
   const fiche = page.locator(".fiche-panel");
   await expect(fiche).toBeVisible();
-  await expect(fiche.locator("h2")).toHaveText("Héritage");
+  await expect(fiche.locator("h2")).toHaveText("Interface");
   for (const s of ["Définition", "Analogie", "En Java", "Pièges courants", "À retenir"]) await expect(fiche.getByRole("heading", { name: s })).toBeVisible();
   await expect(fiche.locator('pre.code[data-lang="java"] .tk-k').first()).toBeVisible();
 });
 
 test("la croix, Échap et un clic dehors ferment la fiche", async ({ page }) => {
   await open(page, g1);
-  await solveWord(page, g1, byAnswer("HERITAGE"));
+  await solveWord(page, g1, byAnswer("INTERFACE"));
   const link = page.locator(".log .gitshow");
   await link.click();
   await page.getByRole("button", { name: "Fermer la fiche" }).click();
@@ -39,7 +39,7 @@ test("la croix, Échap et un clic dehors ferment la fiche", async ({ page }) => 
 test("« Voir la fiche » depuis la carte Le savais-tu ? (mot et merge final)", async ({ page }) => {
   await open(page, g1);
   await expect(page.locator(".fact-more")).toBeHidden();
-  await solveWord(page, g1, byAnswer("CLASSE"));
+  await solveWord(page, g1, byAnswer("CLASS"));
   await page.locator(".fact-more").click();
   await expect(page.locator(".fiche-panel h2")).toHaveText("Classe");
   await page.keyboard.press("Escape");
@@ -50,20 +50,21 @@ test("« Voir la fiche » depuis la carte Le savais-tu ? (mot et merge final)", 
 
 test("notions voisines : verrouillées sans spoiler, puis débloquées (#255)", async ({ page }) => {
   await open(page, g1);
-  await solveWord(page, g1, byAnswer("CLASSE"));
+  await solveWord(page, g1, byAnswer("CLASS"));
   await page.locator(".log .gitshow").click();
   const graph = page.locator(".ngraph");
-  // OBJET, ATTRIBUT, METHODE, CONSTRUCTEUR : rien de trouvé → tout verrouillé, aucun mot ni titre affiché
+  // OBJECT, ATTRIBUTE, METHOD, CONSTRUCTOR : rien de trouvé → tout verrouillé, aucun mot ni titre affiché
   await expect(graph.locator(".nv-row.locked")).toHaveCount(4);
-  await expect(graph).not.toContainText(/OBJET|ATTRIBUT|METHODE|CONSTRUCTEUR|Objet|Attribut|Méthode|Constructeur/);
+  await expect(graph).not.toContainText(/OBJECT|ATTRIBUTE|METHOD|CONSTRUCTOR|Object|Attribut|Méthode|Constructeur/);
   await page.keyboard.press("Escape");
-  await solveWord(page, g1, byAnswer("OBJET"));
-  await page.locator(".log li").last().locator(".gitshow").click(); // commit de CLASSE (le plus ancien)
+  await solveWord(page, g1, byAnswer("ATTRIBUTE"));
+  await page.locator(".log .commit").last().click();
+  await page.locator(".log li").last().locator(".gitshow").click(); // commit de CLASS (le plus ancien)
   await expect(page.locator(".fiche-panel h2")).toHaveText("Classe");
-  await graph.locator('.nv-row[data-mot="OBJET"]').click();
-  await expect(page.locator(".fiche-panel h2")).toHaveText("Objet");
-  await expect(page.locator(".nv-cmd")).toHaveText("$ git checkout OBJET");
-  await expect(graph.locator(".nv-row.locked")).toHaveCount(3); // CLASSE trouvé, INSTANCE, NEW, ATTRIBUT non
+  await graph.locator('.nv-row[data-mot="ATTRIBUTE"]').click();
+  await expect(page.locator(".fiche-panel h2")).toHaveText("Attribut");
+  await expect(page.locator(".nv-cmd")).toHaveText("$ git checkout ATTRIBUTE");
+  await expect(graph.locator(".nv-row.locked")).toHaveCount(4); // CLASS trouvé, les autres voisines non
 });
 
 test("pendant la fiche, le clavier ne touche pas la grille ; la partie reprend à l'identique", async ({ page }) => {
@@ -86,11 +87,12 @@ test("pendant la fiche, le clavier ne touche pas la grille ; la partie reprend �
   await expect(cell(page, target.row, target.col).locator(".letter")).toHaveText(target.answer[0]);
 });
 
-test("toutes les fiches de la grille s'ouvrent une fois la grille finie", async ({ page }) => {
+test("toutes les fiches des mots trouvés s'ouvrent depuis le git log", async ({ page }) => {
   await open(page, g1);
-  for (const w of W) await solveWord(page, g1, w);
-  await expect(page.locator(".log .gitshow")).toHaveCount(g1.words.length);
-  for (let i = 0; i < g1.words.length; i++) {
+  for (const w of W.slice(0, -1)) await solveWord(page, g1, w); // #723 grille finie, la pull request couvre le git log
+  await expect(page.locator(".log .gitshow")).toHaveCount(g1.words.length - 1);
+  for (let i = 0; i < g1.words.length - 1; i++) {
+    if (i) await page.locator(".log .commit").nth(i).click(); // #711 une seule carte ouverte, la première au départ
     await page.locator(".log .gitshow").nth(i).click();
     await expect(page.locator(".fiche-panel h2")).not.toBeEmpty();
     await expect(page.locator(".fiche-panel pre.code")).toBeVisible();

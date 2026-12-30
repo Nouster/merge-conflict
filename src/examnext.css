@@ -1,0 +1,41 @@
+/* #690 Examen débloqué : la carte passe en or sans changer de taille, le score ne bouge pas */
+.xp-card.ready { border-color: #f0b429; transition: border-color .4s; }
+.xp-card.ready .xp-head span { font-size: .94rem; font-weight: 700; color: #f0b429; }
+.xp-card.ready .xp-bar { margin-right: -10px; background: #f0b429; }
+.xp-card.ready .xp-bar i { background: linear-gradient(90deg, var(--c), #f0b429); box-shadow: 0 0 10px #f0b429; }
+.xp-card.ready .xp-bar em { display: none; }
+.xp-card.ready .xp-boss { --fill: #f0b429; --ico: #010409; position: relative; z-index: 1; transform: scale(1.3); }
+.xp-card.weld { animation: exam-flash 1s ease-out .4s; }
+.xp-card.weld .xp-bar { animation: exam-rail .5s; }
+.xp-card.weld .xp-bar i { animation: exam-run .5s cubic-bezier(.5, 0, .2, 1); }
+.xp-card.weld .xp-boss { animation: exam-hit .6s cubic-bezier(.2, 1.4, .4, 1) .4s both; }
+.xp-card.weld .xp-head span { animation: exam-tag .4s cubic-bezier(.2, 1.5, .4, 1) .45s both; }
+@keyframes exam-rail { 0%, 99% { background: #30363d; } }
+@keyframes exam-run { from { clip-path: inset(-8px 100% -8px 0); } to { clip-path: inset(-8px 0 -8px 0); } }
+@keyframes exam-hit { 0% { transform: none; } 40% { transform: scale(1.75) rotate(8deg); filter: drop-shadow(0 0 22px #f0b429) brightness(1.5); } 100% { transform: scale(1.3); } }
+@keyframes exam-tag { from { opacity: 0; transform: translateX(14px); } }
+@keyframes exam-flash { 0% { box-shadow: 0 0 0 0 rgba(240, 180, 41, .7); } 100% { box-shadow: 0 0 0 16px rgba(240, 180, 41, 0); } }
+
+/* La commande attend le score, puis reçoit l'étincelle */
+.end-next.exam-next.wait { border-color: #484f58; box-shadow: none; cursor: default; }
+.exam-next.wait .np-ent { background: var(--bg3); border-color: #484f58; color: #8b949e; }
+.exam-next.wait .end-next-sub { visibility: hidden; }
+.exam-next.lit { animation: exam-lit .9s ease-out; }
+.exam-next.lit .end-next-sub { animation: exam-in .3s ease-out .35s both; }
+@keyframes exam-lit { 0% { border-color: #f0b429; box-shadow: 0 0 0 0 rgba(240, 180, 41, .9), inset 0 0 40px rgba(240, 180, 41, .55); } 100% { box-shadow: 0 0 0 14px rgba(240, 180, 41, 0), inset 0 0 0 rgba(240, 180, 41, 0); } }
+@keyframes exam-in { from { opacity: 0; } }
+.exam-spark { position: fixed; left: -7px; top: -7px; z-index: 50; width: 14px; height: 14px; border-radius: 50%; background: #ffd866; box-shadow: 0 0 14px 4px #f0b429; pointer-events: none; }
+.mcb.end-other { margin: 8px auto 0; }
+
+/* La grille qui attend : promotion, refus, univers gagné et Setup */
+.promo.modal .mcb, .hf-pr .mcb { max-width: 360px; margin: .9rem auto 0; }
+.promo.modal .mcb-quiet, .hf-pr .mcb-quiet { margin-top: 8px; }
+.won-act { display: flex; flex-direction: column; gap: 8px; }
+.su-next { position: sticky; bottom: 0; z-index: 31; margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.su-next .mcb { max-width: 360px; margin: 0 auto; }
+.setup:has(.su-next) .su-all:not(:empty) { bottom: calc(68px + env(safe-area-inset-bottom)); margin-bottom: 0; padding-bottom: 8px; }
+/* #693 au-dessus de la barre d'onglets */
+@media (max-width: 899.98px) { .setup:has(.su-next) .su-all:not(:empty) { bottom: calc(130px + env(safe-area-inset-bottom)); } }
+
+.reduce-motion .xp-card.ready, .reduce-motion .xp-card.ready *, .reduce-motion .exam-next, .reduce-motion .exam-next * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .xp-card.ready, .xp-card.ready *, .exam-next, .exam-next * { animation: none !important; transition: none !important; } }

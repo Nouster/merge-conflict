@@ -2,7 +2,7 @@
 mot: JDBC
 titre: JDBC
 niveau: 3
-voir_aussi: [INJECTION, CURSEUR, TRANSACTION]
+voir_aussi: [INJECTION]
 docs:
   - titre: The Java Tutorials (JDBC) – JDBC Basics
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html

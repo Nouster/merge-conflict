@@ -2,7 +2,7 @@
 mot: UPCAST
 titre: Upcast
 niveau: 2
-voir_aussi: [DOWNCAST, CAST, POLYMORPHISME, SOUSCLASSE]
+voir_aussi: [CAST]
 docs:
   - titre: The Java Tutorials – Polymorphisme
     url: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html

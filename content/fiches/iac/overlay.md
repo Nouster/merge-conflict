@@ -2,7 +2,7 @@
 mot: OVERLAY
 titre: Overlay
 niveau: 3
-voir_aussi: [DOSSIER, STAGING, SURCHARGER]
+voir_aussi: [DOSSIER, STAGING]
 docs:
   - titre: Documentation de Kustomize – Bases et overlays
     url: https://kubectl.docs.kubernetes.io/references/kustomize/glossary/#overlay

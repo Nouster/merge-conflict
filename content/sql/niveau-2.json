@@ -4,110 +4,71 @@
   "title": "Relier les tables",
   "branch": "feat/relier",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "CONTRAINTE",
-    "clue": "Règle imposée aux données, comme NOT NULL ou CHECK.",
-    "fact": "Une contrainte est vérifiée par la base elle-même : même un script mal écrit ne peut pas la contourner."
-  },
+  "mystery": {"answer": "CONSTRAINT", "clue": "En anglais, la règle que la base fait respecter à chaque écriture.", "fact": "Clé primaire, unicité ou condition : la base la vérifie pour toutes les applications à la fois."},
   "words": [
-    {
-      "answer": "JOINTURE",
-      "clue": "Opération qui combine les lignes de deux tables.",
-      "alt": ["`… JOIN commande ON commande.client_id = client.id`"],
-      "fact": "INNER, LEFT, RIGHT, FULL : le type choisi décide du sort des lignes qui n'ont pas de correspondance."
-    },
-    {
-      "answer": "INDEX",
-      "confusion": {"with": "CLE", "hint": "Ici, rien n'est garanti : c'est un raccourci pour chercher plus vite."},
-      "clue": "Structure qui accélère les recherches, comme celui d'un livre.",
-      "alt": ["`CREATE ___ idx_nom ON client(nom);`"],
-      "fact": "La plupart des bases utilisent des arbres B (B-tree) pour leurs index."
-    },
-    {
-      "answer": "HAVING",
-      "confusion": {"with": "WHERE", "hint": "Ici, on filtre des groupes, après GROUP BY, souvent sur un COUNT ou une SUM."},
-      "clue": "Clause qui filtre les groupes après GROUP BY.",
-      "alt": ["`GROUP BY ville ___ COUNT(*) > 10`"],
-      "fact": "WHERE filtre les lignes avant le regroupement, l'autre filtre les groupes après."
-    },
-    {
-      "answer": "VUE",
-      "clue": "Requête enregistrée qu'on interroge comme une table.",
-      "alt": ["`CREATE VIEW` en crée une."],
-      "fact": "Une vue ne stocke pas de données, sauf la vue matérialisée, qui garde le résultat."
-    },
-    {
-      "answer": "UNION",
-      "clue": "Mot-clé qui empile les résultats de deux requêtes.",
-      "alt": ["Empile deux SELECT aux mêmes colonnes et retire les doublons."],
-      "fact": "Il supprime les doublons ; sa variante ALL les garde, et elle est plus rapide."
-    },
-    {
-      "answer": "ETRANGERE",
-      "clue": "Une clé ___ référence une ligne d'une autre table.",
-      "alt": ["`REFERENCES client(id)` : clé ___."],
-      "fact": "Elle garantit qu'une commande ne référence jamais un client qui n'existe pas."
-    },
-    {
-      "answer": "NULL",
-      "clue": "Marque une valeur absente ou inconnue.",
-      "alt": ["`WHERE email IS ___` : la valeur manque."],
-      "fact": "x = NULL n'est jamais vrai : il faut écrire x IS NULL."
-    },
-    {
-      "answer": "AGREGAT",
-      "clue": "COUNT, SUM, AVG, MIN ou MAX : une fonction qui résume plusieurs lignes.",
-      "alt": ["`SUM(montant)` en est un."],
-      "fact": "COUNT(*) compte toutes les lignes, COUNT(colonne) ignore les NULL."
-    },
-    {
-      "answer": "TRI",
-      "clue": "Ce que fait ORDER BY.",
-      "alt": ["`ORDER BY prix DESC` en fait un."],
-      "fact": "Sans cette clause, l'ordre des résultats n'est pas garanti, même s'il semble stable."
-    },
-    {
-      "answer": "SCHEMA",
-      "clue": "Description de la structure : tables, colonnes, types, contraintes.",
-      "alt": ["Le plan de la base : ses tables, leurs colonnes et leurs contraintes."],
-      "fact": "Des outils comme Flyway ou Liquibase versionnent les changements de structure, comme Git le fait pour le code."
-    },
-    {
-      "answer": "INNER",
-      "clue": "Jointure qui ne garde que les lignes ayant une correspondance des deux côtés.",
-      "alt": ["`client ___ JOIN commande` : un client sans commande disparaît."],
-      "fact": "C'est la jointure par défaut : écrire JOIN tout court revient au même."
-    },
-    {
-      "answer": "LEFT",
-      "clue": "Jointure qui garde toutes les lignes de la première table, même sans correspondance.",
-      "alt": ["`client ___ JOIN commande` : un client sans commande reste, avec des NULL."],
-      "fact": "Piège : un WHERE sur la table de droite annule son effet, car il élimine les lignes complétées par NULL."
-    },
-    {
-      "answer": "UNIQUE",
-      "clue": "Règle qui interdit deux fois la même valeur dans une colonne.",
-      "alt": ["`email TEXT ___` : un seul compte par adresse."],
-      "fact": "Elle crée un index en coulisse ; la plupart des bases y acceptent pourtant plusieurs NULL."
-    },
-    {
-      "answer": "PRIMAIRE",
-      "clue": "La clé ___ identifie chaque ligne : jamais NULL, jamais en double.",
-      "alt": ["Celle de la table client est souvent sa colonne id."],
-      "fact": "Une table n'en a qu'une, mais elle peut porter sur plusieurs colonnes à la fois (clé composée)."
-    },
-    {
-      "answer": "ALIAS",
-      "clue": "Nom court donné à une table ou une colonne le temps d'une requête.",
-      "alt": ["`SELECT c.nom FROM client AS c` : c en est un."],
-      "fact": "Indispensable pour joindre une table avec elle-même, par exemple un employé et son manager."
-    },
-    {
-      "answer": "EXISTS",
-      "clue": "Teste si une sous-requête renvoie au moins une ligne.",
-      "alt": ["`WHERE ___ (SELECT 1 FROM commande WHERE …)`"],
-      "fact": "Souvent plus rapide que IN sur une grosse sous-requête : la base s'arrête à la première ligne trouvée."
-    }
+    {"answer": "UPSERT", "clue": "Insère la ligne ou, si sa clé existe déjà, la met à jour.", "alt": ["`INSERT … ON CONFLICT (id) DO UPDATE …`"], "fact": "Le mot fond ensemble « update » et « insert » ; le standard SQL propose plutôt MERGE."},
+    {"answer": "VIOLATION", "clue": "Ce que la base signale quand une règle d'intégrité n'est pas respectée.", "alt": ["En anglais, un doublon refusé est une « unique constraint ___ »."], "fact": "La commande fautive est annulée en entier, pas seulement la ligne en cause."},
+    {"answer": "LITERAL", "clue": "Valeur écrite directement dans la requête, et non lue dans une colonne.", "alt": ["Dans `WHERE ville = 'Lyon'`, `'Lyon'` en est un."], "fact": "Coller des saisies d'utilisateur sous cette forme ouvre la porte aux injections."},
+    {"answer": "AGE", "clue": "Fonction PostgreSQL qui donne l'écart entre deux dates en années, mois et jours.", "alt": ["`SELECT ___(DATE '2026-03-01', DATE '2000-01-01');`"], "fact": "Avec un seul argument, elle compare à la date du jour à minuit."},
+    {"answer": "BINARY", "clue": "Type MySQL d'octets bruts de longueur fixe, à la différence de `CHAR`.", "alt": ["MySQL : `___(16)` range un UUID en 16 octets plutôt qu'en texte."], "fact": "PostgreSQL nomme son type pour ces données bytea."},
+    {"answer": "ELASTIC", "clue": "Surnom du moteur de recherche JSON bâti sur Lucene.", "alt": ["`docker pull ___search:9.5.5`"], "fact": "On le place souvent à côté d'une base SQL pour la recherche en texte libre."},
+    {"answer": "ELSE", "clue": "Branche de `CASE` choisie quand aucune condition n'est vraie.", "alt": ["`CASE WHEN x > 0 THEN 'oui' ___ 'non' END`"], "fact": "Si on l'omet, le résultat de ce cas est NULL."},
+    {"answer": "MINUS", "clue": "Nom Oracle de l'opérateur qui retire les lignes d'un second résultat.", "alt": ["Oracle : `SELECT a FROM t ___ SELECT a FROM u`"], "fact": "PostgreSQL et le standard appellent ce même opérateur EXCEPT."},
+    {"answer": "STAR", "clue": "En anglais, l'étoile : raccourci qui désigne toutes les colonnes.", "alt": ["`SELECT *` se lit « select ___ »."], "fact": "Pratique pour explorer, risqué dans une application : la table peut changer."},
+    {"answer": "ALL", "clue": "Après `UNION`, il conserve les doublons.", "alt": ["`UNION ___`"], "fact": "Sans lui, la base doit dédoublonner, ce qui coûte un tri ou un hachage."},
+    {"answer": "EPOCH", "clue": "`EXTRACT(___ FROM now())` : les secondes écoulées depuis 1970.", "alt": ["Champ à extraire d'un `timestamp` pour l'obtenir en secondes depuis 1970."], "fact": "Compté sur 32 bits, ce compteur déborde en janvier 2038."},
+    {"answer": "RANDOM", "clue": "Fonction PostgreSQL : un nombre entre 0 et 1, différent à chaque ligne.", "alt": ["`ORDER BY ___() LIMIT 1` : une ligne prise au hasard."], "fact": "Trier une grande table ainsi oblige à la lire en entier."},
+    {"answer": "USING", "clue": "Raccourci d'une jointure quand la colonne a le même nom des deux côtés.", "alt": ["`JOIN commande ___ (client_id)`"], "fact": "La colonne commune n'apparaît alors qu'une fois dans le résultat."},
+    {"answer": "UUID", "clue": "Type de clé primaire sur 128 bits, générable sans séquence centrale.", "alt": ["Type PostgreSQL de `550e8400-e29b-41d4-a716-446655440000`."], "fact": "La version 7 commence par l'horodatage, ce qui ménage les index."},
+    {"answer": "PARAMETER", "clue": "En anglais, la valeur passée à part à une requête préparée.", "alt": ["En anglais, `ps.setString(1, nom)` remplit le premier « ___ »."], "fact": "Envoyé séparément du texte SQL, il ne peut pas être pris pour du code."},
+    {"answer": "EAGER", "clue": "Stratégie d'un ORM qui charge d'emblée les objets liés, à l'inverse de lazy.", "alt": ["`FetchType.___`"], "fact": "Charger trop tôt ramène souvent des données dont personne ne se sert."},
+    {"answer": "TEMPLATE", "clue": "`CREATE DATABASE app ___ base_vierge;` : cloner une base existante.", "alt": ["PostgreSQL copie `___1` par défaut pour créer chaque nouvelle base."], "fact": "PostgreSQL crée toute nouvelle base en copiant une base modèle."},
+    {"answer": "HAVING", "clue": "Filtre les groupes après regroupement, là où WHERE filtre les lignes.", "alt": ["`GROUP BY ville ___ COUNT(*) > 10`"], "fact": "Il peut tester une fonction de calcul, ce que WHERE ne peut pas.", "confusion": {"with": "WHERE", "hint": "Ici, on filtre des groupes, après GROUP BY, souvent sur un COUNT ou une SUM."}},
+    {"answer": "NVL", "clue": "Fonction Oracle à deux arguments qui remplace un NULL.", "alt": ["`SELECT ___(remise, 0) FROM vente;`"], "fact": "COALESCE fait la même chose partout et accepte plus de deux valeurs."},
+    {"answer": "REDIS", "clue": "Base clé-valeur en mémoire, souvent utilisée comme cache.", "alt": ["`___-cli SET user:1 Ada`"], "fact": "Elle peut aussi écrire sur disque pour survivre à un redémarrage."},
+    {"answer": "SSL", "clue": "Chiffrement de la connexion au serveur, exigé par `___mode=require`.", "alt": ["`postgresql.conf` : `___ = on` autorise les connexions chiffrées."], "fact": "Le protocole réellement utilisé aujourd'hui s'appelle TLS."},
+    {"answer": "EXPLICIT", "clue": "Se dit d'une conversion écrite avec `CAST`, pas faite toute seule (en anglais).", "alt": ["Ouverte par `BEGIN`, pas en autocommit : une « ___ transaction »."], "fact": "Elle évite les surprises des conversions que la base ferait toute seule."},
+    {"answer": "CONFLICT", "clue": "Mot qui suit `ON` pour réagir à une clé déjà prise, dans PostgreSQL.", "alt": ["`ON ___ DO NOTHING`"], "fact": "MySQL obtient un effet voisin avec ON DUPLICATE KEY UPDATE."},
+    {"answer": "REPLACE", "clue": "Fonction SQL qui substitue un morceau de texte par un autre dans une colonne.", "alt": ["`CREATE OR ___ VIEW v AS …` : redéfinir une vue sans la supprimer."], "fact": "MySQL a aussi une instruction du même nom, qui supprime puis réinsère la ligne."},
+    {"answer": "EXISTS", "clue": "Vrai dès que la sous-requête renvoie au moins une ligne.", "alt": ["`WHERE ___ (SELECT 1 FROM c WHERE …)`"], "fact": "La base peut s'arrêter à la première ligne trouvée."},
+    {"answer": "UNIQUE", "clue": "Contrainte contre les doublons qui, contrairement à la clé, tolère NULL.", "alt": ["`email TEXT ___`"], "fact": "Plusieurs NULL sont permis par défaut, car deux inconnus ne sont pas égaux."},
+    {"answer": "STDDEV", "clue": "Agrégat qui mesure la dispersion autour de la moyenne : l'écart type.", "alt": ["`SELECT ___(salaire) FROM employe;`"], "fact": "Une moyenne identique peut cacher des écarts très différents."},
+    {"answer": "CARTESIAN", "clue": "En anglais, qualifie le produit de toutes les lignes par toutes les autres.", "alt": ["En anglais, un `CROSS JOIN` donne un « ___ product »."], "fact": "Deux tables de mille lignes donnent alors un million de lignes."},
+    {"answer": "TIMEZONE", "clue": "Paramètre PostgreSQL qui décide de l'heure locale affichée d'un `timestamptz`.", "alt": ["`SET ___ = 'Europe/Paris';`"], "fact": "Le type timestamptz range l'instant en UTC, sans garder le fuseau d'origine."},
+    {"answer": "TRIM", "clue": "Fonction SQL qui ôte les espaces au début et à la fin d'une valeur.", "alt": ["`UPDATE client SET nom = ___(nom);` nettoie les blancs saisis en trop."], "fact": "Elle sait aussi retirer d'autres caractères qu'on lui désigne."},
+    {"answer": "UNION", "clue": "Empile les résultats de deux requêtes et retire les doublons.", "alt": ["`SELECT a FROM t ___ SELECT a FROM u`"], "fact": "Les deux requêtes doivent avoir le même nombre de colonnes."}
+  ],
+  "layout": [
+    "11 7 down UPSERT",
+    "16 0 across CONFLICT",
+    "13 5 down HAVING",
+    "18 1 across USING",
+    "10 0 down ELASTIC",
+    "12 0 across ALL",
+    "10 2 down SSL",
+    "10 0 across ELSE",
+    "8 3 down AGE",
+    "8 0 across BINARY",
+    "5 4 down STAR",
+    "6 0 across EXISTS",
+    "1 0 down UNIQUE",
+    "1 0 across UUID",
+    "0 2 down VIOLATION",
+    "3 2 across LITERAL",
+    "0 5 down EAGER",
+    "0 5 across EXPLICIT",
+    "0 12 down TIMEZONE",
+    "7 6 across REPLACE",
+    "2 9 across TRIM",
+    "0 10 down CARTESIAN",
+    "5 6 across REDIS",
+    "0 7 down PARAMETER",
+    "14 2 down MINUS",
+    "13 7 across STDDEV",
+    "15 7 across RANDOM",
+    "15 9 down NVL",
+    "14 0 across TEMPLATE",
+    "11 7 across UNION",
+    "13 11 down EPOCH"
   ]
 }

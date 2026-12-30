@@ -2,7 +2,7 @@
 mot: INJECTION
 titre: Injection de dépendances
 niveau: 3
-voir_aussi: [SOLID, REPOSITORY, SINGLETON]
+voir_aussi: ["SOLID", "SINGLETON"]
 docs:
   - titre: Martin Fowler – Inversion of Control Containers and the Dependency Injection pattern
     url: https://martinfowler.com/articles/injection.html

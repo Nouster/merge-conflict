@@ -1,7 +1,7 @@
 ---
 mot: HOOK
 titre: Hook Git
-niveau: 3
+niveau: 1
 voir_aussi: [COMMIT, PUSH, BLAME]
 docs:
   - titre: Pro Git – Crochets Git

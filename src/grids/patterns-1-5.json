@@ -5,228 +5,440 @@
   "grid": 5,
   "title": "Garder le code simple",
   "branch": "refactor/net",
-  "dense": true,
-  "width": 12,
-  "height": 16,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "ANTIPATTERN",
-    "clue": "Solution courante mais nuisible : elle a l'air d'aider et crée plus de problèmes.",
-    "fact": "Le mot est né en 1995 ; on lui donne un nom, comme aux patrons, pour mieux le repérer.",
+    "answer": "SIMPLICITY",
+    "clue": "Qualité d'un code sans détours ni pièces inutiles, en anglais.",
+    "fact": "KISS et YAGNI la défendent tous les deux : moins de code, moins de choses à casser.",
     "cells": [
       [
-        14,
-        7
-      ],
-      [
-        3,
-        4
-      ],
-      [
-        1,
+        8,
         11
       ],
       [
-        8,
-        0
+        17,
+        1
       ],
       [
-        1,
-        0
-      ],
-      [
-        7,
-        7
-      ],
-      [
-        12,
+        2,
         3
       ],
       [
-        5,
-        9
+        6,
+        7
       ],
       [
-        8,
+        9,
+        0
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        16,
         11
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        14,
+        0
       ],
       [
         12,
         10
-      ],
-      [
-        14,
-        11
       ]
     ]
   },
   "words": [
     {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "CLASS",
+      "clue": "Selon le SRP, elle ne doit avoir qu'une seule raison de changer (anglais).",
+      "alt": [
+        "Refactoring « Extract ___ » : scinder ce qui porte deux responsabilités."
+      ],
+      "fact": "En Java, un record en est une forme abrégée."
+    },
+    {
       "number": 4,
       "dir": "across",
       "row": 1,
       "col": 0,
-      "answer": "PREMATURE",
-      "clue": "Optimisation ___ : rendre rapide un code dont on ne sait pas encore s'il est lent.",
+      "answer": "ATTACH",
+      "clue": "Nom classique de la méthode qui inscrit un observateur, en anglais.",
       "alt": [
-        "Se dit d'une optimisation faite trop tôt, avant toute mesure."
+        "`subject.___(observer);` et son contraire `detach`."
       ],
-      "fact": "Donald Knuth l'a qualifiée de « racine de tous les maux »."
+      "fact": "Oublier de se désabonner provoque des fuites de mémoire."
     },
     {
       "number": 6,
       "dir": "across",
+      "row": 2,
+      "col": 7,
+      "answer": "YAGNI",
+      "clue": "Sigle : refuser d'ajouter une option « au cas où » que personne ne demande.",
+      "alt": [
+        "Un système de plugins pour un seul format d'export : rappelez-vous ___."
+      ],
+      "fact": "Ce principe vient de l'Extreme Programming : You Aren't Gonna Need It."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "TREE",
+      "clue": "La structure que le Composite permet de manipuler comme un seul objet (anglais).",
+      "alt": [
+        "« Abstract Syntax ___ » : ce que le patron Interprète évalue."
+      ],
+      "fact": "Le DOM d'une page web en est un."
+    },
+    {
+      "number": 9,
+      "dir": "across",
       "row": 4,
-      "col": 3,
-      "answer": "LISIBLE",
-      "clue": "Se dit d'un code que l'on comprend vite, même six mois après l'avoir écrit.",
+      "col": 5,
+      "answer": "DEMETER",
+      "clue": "« Loi de ___ » : ne parler qu'à ses voisins immédiats.",
       "alt": [
-        "Qualité d'un code facile à lire : bons noms, petites méthodes, peu de surprises."
+        "`a.getB().getC().run()` viole la loi de ___."
       ],
-      "fact": "On lit le code bien plus souvent qu'on ne l'écrit : c'est elle qu'on soigne."
+      "fact": "Elle vient d'un projet de recherche du même nom, à la fin des années 1980."
     },
     {
-      "number": 8,
+      "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "ADAPTATEUR",
-      "clue": "Il isole un vieux code bancal derrière une interface propre.",
+      "row": 5,
+      "col": 1,
+      "answer": "VIEW",
+      "clue": "Partie de MVC chargée d'afficher les données, en anglais.",
       "alt": [
-        "Patron qui enveloppe une classe pour lui donner l'interface attendue."
+        "Le « V » de MVC."
       ],
-      "fact": "Pratique pour remplacer peu à peu un code ancien sans tout réécrire."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 9,
-      "col": 6,
-      "answer": "UML",
-      "clue": "Un diagramme dans ce langage aide à voir une classe qui dépend de toutes les autres.",
-      "alt": [
-        "Langage graphique standard pour dessiner classes, objets et échanges."
-      ],
-      "fact": "Normalisé par l'OMG en 1997 : on n'en dessine souvent qu'une petite partie."
+      "fact": "Elle ne devrait contenir aucune règle métier."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "ITERATEUR",
-      "clue": "Il cache si la collection est une liste, un arbre ou une table : on avance, c'est tout.",
+      "row": 6,
+      "col": 7,
+      "answer": "PORT",
+      "clue": "En architecture hexagonale, interface par laquelle le cœur parle au dehors.",
       "alt": [
-        "Patron qui offre une façon uniforme de parcourir une collection."
+        "Les adaptateurs se branchent dessus."
       ],
-      "fact": "Il évite de recopier la même boucle d'accès pour chaque structure."
+      "fact": "L'idée est d'Alistair Cockburn."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 14,
-      "col": 1,
-      "answer": "DUPLICATION",
-      "clue": "Le même bloc de code copié à trois endroits : un bug corrigé ici reste là-bas.",
+      "row": 7,
+      "col": 0,
+      "answer": "MOVE",
+      "clue": "Refactoring : mettre une méthode dans la classe qui lui convient.",
       "alt": [
-        "Répétition d'une même logique à plusieurs endroits du code."
+        "« ___ Method », contre le « feature envy »."
       ],
-      "fact": "La règle de trois : au troisième copier-coller, on factorise."
+      "fact": "Rapprocher le code des données réduit le couplage."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 9,
+      "answer": "CQS",
+      "clue": "Sigle : une méthode modifie l'état ou répond, jamais les deux.",
+      "alt": [
+        "`int pop()` viole ce principe de Meyer (sigle)."
+      ],
+      "fact": "Bertrand Meyer l'a formulé avec le langage Eiffel."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "LISTENER",
+      "clue": "Objet inscrit pour réagir aux événements d'une source, en anglais.",
+      "alt": [
+        "Un bouton Swing reçoit `e -> save()` pour réagir au clic : la lambda est son ___."
+      ],
+      "fact": "C'est le nom Java le plus courant d'un observateur."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "CONTAINER",
+      "clue": "Objet du framework qui crée les composants et les relie, en anglais.",
+      "alt": [
+        "Le « IoC ___ » de Spring."
+      ],
+      "fact": "Vous déclarez les pièces, il les assemble."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 12,
+      "col": 8,
+      "answer": "ASYNC",
+      "clue": "Qualifie un appel dont on n'attend pas la réponse, en abrégé.",
+      "alt": [
+        "`___ function load() { await fetch(url); }`"
+      ],
+      "fact": "Les événements découplent aussi dans le temps."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "TIER",
+      "clue": "« Three-___ » : architecture répartie en trois niveaux de machines.",
+      "alt": [
+        "Client, serveur, base : chacun est un ___."
+      ],
+      "fact": "Une couche est logique, celui-ci est souvent une machine distincte."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "ACCESSOR",
+      "clue": "« Tell, don't ask » : ne pas abuser de ce genre de méthode qui lit l'état (anglais).",
+      "alt": [
+        "`o.getTotal()` : un modèle qui n'a que cela est dit anémique (nom anglais)."
+      ],
+      "fact": "Exposer tous les champs ainsi affaiblit l'encapsulation."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 6,
+      "answer": "PRODUCT",
+      "clue": "Objet que construit une fabrique ou un monteur, en anglais.",
+      "alt": [
+        "`abstract ___ factoryMethod();`"
+      ],
+      "fact": "Le client ne voit souvent que son interface."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "LIBRARY",
+      "clue": "Code réutilisable que votre programme appelle quand il veut.",
+      "alt": [
+        "Contrairement à un framework, c'est vous qui gardez la main."
+      ],
+      "fact": "Guava et Jackson en sont, côté Java."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "SPAGHETTI",
-      "clue": "Anti-patron de code emmêlé, plein de sauts et de dépendances croisées.",
+      "col": 3,
+      "answer": "NAME",
+      "clue": "Élément d'un patron qui crée un vocabulaire commun : « mettons un Proxy ».",
       "alt": [
-        "Code dont le chemin ressemble à une assiette de pâtes."
+        "Le GoF décrit chaque patron par quatre éléments : ___, problème, solution, conséquences."
       ],
-      "fact": "Le terme date des années 1970, contre l'usage abusif de `goto`."
+      "fact": "Un bon intitulé de patron remplace un long paragraphe d'explication en revue de code."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "YAGNI",
-      "clue": "« You aren't gonna need it » : ne code pas aujourd'hui l'option de demain.",
+      "col": 5,
+      "answer": "CHILD",
+      "clue": "Dans le Composite, élément rangé sous un autre, ajouté avec `add` (anglais).",
       "alt": [
-        "Principe contre les fonctions ajoutées « au cas où »."
+        "`composite.add(___); composite.remove(___);`"
       ],
-      "fact": "Le code jamais utilisé coûte quand même : il faut le lire, le tester, le maintenir."
+      "fact": "Un composite en garde une liste."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 11,
-      "answer": "STRUCTURE",
-      "clue": "Façade et Adaptateur, patrons de cette famille, aident à ranger un code désordonné.",
+      "col": 8,
+      "answer": "STATE",
+      "clue": "Patron où un objet change de comportement selon sa situation interne.",
       "alt": [
-        "Famille de patrons qui organise les liens entre objets."
+        "Un feu tricolore : chaque couleur est un objet, pas un `if`."
       ],
-      "fact": "Ses patrons servent souvent à remettre de l'ordre dans un code existant."
+      "fact": "Il ressemble à Strategy, mais les objets se remplacent eux-mêmes."
     },
     {
       "number": 5,
       "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "INJECT",
+      "clue": "Verbe anglais : fournir à un objet ses dépendances depuis l'extérieur.",
+      "alt": [
+        "`new OrderService(repository)` : on ___ le dépôt."
+      ],
+      "fact": "L'objet ne fabrique plus ce dont il a besoin."
+    },
+    {
+      "number": 8,
+      "dir": "down",
       "row": 3,
-      "col": 9,
-      "answer": "DETTE",
-      "clue": "___ technique : les raccourcis d'aujourd'hui qu'on paiera en temps demain.",
+      "col": 1,
+      "answer": "RAVIOLI",
+      "clue": "« ___ code » : une multitude de petits objets isolés, dur à suivre.",
       "alt": [
-        "Coût futur d'un code bâclé, qui grossit comme des intérêts tant qu'on ne le rembourse pas."
+        "Autre métaphore de pâtes, après spaghetti et lasagnes."
       ],
-      "fact": "Ward Cunningham a inventé l'image en 1992 ; on la rembourse en refactorisant."
+      "fact": "Trop découper peut nuire autant que ne pas découper."
     },
     {
-      "number": 7,
+      "number": 10,
       "dir": "down",
-      "row": 6,
-      "col": 4,
-      "answer": "LASAGNE",
-      "clue": "Code en ___ : tant de couches empilées qu'un simple changement les traverse toutes.",
-      "alt": [
-        "Plat qui a donné son nom au code découpé en trop de couches."
-      ],
-      "fact": "C'est l'excès inverse du spaghetti : trop d'organisation plutôt que pas assez."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 9,
-      "col": 2,
-      "answer": "MAGIQUE",
-      "clue": "Nombre ___ : un `0.196` perdu dans le code, sans nom ni explication.",
-      "alt": [
-        "Se dit d'une valeur écrite en dur dont personne ne sait d'où elle vient."
-      ],
-      "fact": "Une constante nommée, comme `TAUX_TVA`, la rend lisible et modifiable en un seul endroit."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 9,
+      "row": 4,
       "col": 7,
-      "answer": "MARTEAU",
-      "clue": "Anti-patron du ___ doré : utiliser le même outil pour tout, même quand il ne convient pas.",
+      "answer": "MAPPER",
+      "clue": "Objet qui convertit un modèle en un autre, en anglais.",
       "alt": [
-        "« Quand on n'a que cet outil, tout ressemble à un clou. »"
+        "`UserDto toDto(User u)` vit dans un ___."
       ],
-      "fact": "On le voit chez celui qui vient de découvrir un patron et en met partout."
+      "fact": "Il évite que l'entité et le DTO se connaissent."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 10,
-      "col": 10,
-      "answer": "CARGO",
-      "clue": "Programmation ___ : copier un code ou un rituel sans comprendre pourquoi il marche.",
+      "row": 5,
+      "col": 3,
+      "answer": "EVENT",
+      "clue": "Fait survenu, qu'on annonce aux abonnés, en anglais.",
       "alt": [
-        "Culte du ___ : reproduire les gestes sans en saisir la raison."
+        "`record OrderPaid(long id) {}` en est un."
       ],
-      "fact": "Le nom vient d'îles du Pacifique où l'on imitait des pistes d'avion pour faire revenir les cargaisons."
+      "fact": "On les nomme au passé, car ils ont déjà eu lieu."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "CONFIG",
+      "clue": "Réglages sortis du code et centralisés pour tous les microservices (abrégé anglais).",
+      "alt": [
+        "« ___ Server » : le service qui distribue leurs réglages aux microservices."
+      ],
+      "fact": "Un singleton est souvent utilisé pour la lire une fois."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "QUERY",
+      "clue": "Dans CQRS, demande qui lit sans rien modifier, en anglais.",
+      "alt": [
+        "Son contraire dans CQRS est la « command »."
+      ],
+      "fact": "`SELECT` en SQL en est l'exemple type."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "SINGLE",
+      "clue": "« ___ Responsibility Principle » : une seule raison de changer.",
+      "alt": [
+        "Le « S » de SOLID commence par ce mot."
+      ],
+      "fact": "C'est le principe SOLID le plus cité."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 8,
+      "answer": "FRAMEWORK",
+      "clue": "Socle qui impose sa structure et appelle votre code.",
+      "alt": [
+        "Spring en est un : c'est lui qui mène la danse."
+      ],
+      "fact": "Une bibliothèque, on l'appelle ; lui, il vous appelle."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "DECORATOR",
+      "clue": "Patron qui ajoute un comportement en enveloppant l'objet.",
+      "alt": [
+        "`new BufferedReader(new FileReader(f))`"
+      ],
+      "fact": "Les flux de `java.io` l'empilent.",
+      "confusion": {
+        "with": "PROXY",
+        "hint": "Ici, on ajoute un comportement : l’objet enveloppé fait plus que l’original."
+      }
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "CONTROL",
+      "clue": "« Inversion of ___ » : le framework appelle votre code, pas l'inverse.",
+      "alt": [
+        "Ce qui est « inversé » dans IoC."
+      ],
+      "fact": "On résume parfois par le principe d'Hollywood."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 6,
+      "answer": "COPY",
+      "clue": "Ce que le Prototype fabrique à partir d'un objet modèle (anglais).",
+      "alt": [
+        "`___OnWriteArrayList` : itérer sans risque pendant que d'autres écrivent."
+      ],
+      "fact": "Une copie défensive protège l'état interne."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 4,
+      "answer": "FLAG",
+      "clue": "Booléen qui fait changer le comportement d'une méthode, en anglais.",
+      "alt": [
+        "`render(true)` : ce paramètre est un « ___ argument »."
+      ],
+      "fact": "Deux méthodes bien nommées valent souvent mieux."
     }
-  ]
+  ],
+  "lock": {
+    "word": 15,
+    "keys": [
+      28,
+      30,
+      29
+    ]
+  }
 }

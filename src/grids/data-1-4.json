@@ -1,0 +1,443 @@
+{
+  "id": "data-1-4",
+  "theme": "data",
+  "level": 1,
+  "grid": 4,
+  "title": "Clustering",
+  "branch": "feat/groupes",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "CENTROID",
+    "clue": "Point moyen d'un groupe, que k-means recalcule à chaque itération",
+    "fact": "Il ne correspond souvent à aucune observation réelle : le « client moyen » d'un segment peut ne pas exister.",
+    "cells": [
+      [
+        14,
+        9
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "FDR",
+      "clue": "Part de fausses alertes parmi les résultats déclarés positifs (sigle)",
+      "alt": [
+        "`FP / (FP + TP)`, en trois lettres"
+      ],
+      "fact": "Sans correction des tests multiples, des chercheurs ont « détecté » une activité cérébrale chez un saumon mort."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "POISSON",
+      "clue": "Loi qui compte des événements rares sur un intervalle : la loi de ___",
+      "alt": [
+        "Elle modélise le nombre d'appels reçus par heure"
+      ],
+      "fact": "En 1898, Bortkiewicz l'a illustrée avec les soldats prussiens tués par des coups de sabot."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "RMSLE",
+      "clue": "Racine de la moyenne des carrés des écarts entre logarithmes (sigle)",
+      "alt": [
+        "La RMSE calculée sur `log1p` des valeurs"
+      ],
+      "fact": "À écart égal, elle punit plus une sous-estimation qu'une surestimation : utile à savoir avant de gérer un stock."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "DEGREE",
+      "clue": "Puissance maximale des variables polynomiales ajoutées à un modèle (en anglais).",
+      "alt": [
+        "`SVC(kernel='poly', ___=3)` règle la puissance du noyau polynomial."
+      ],
+      "fact": "Monter trop haut fait coller la courbe aux points connus, puis partir dans le décor juste après le dernier."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 3,
+      "col": 10,
+      "answer": "DET",
+      "clue": "Courbe qui oppose le taux de faux négatifs au taux de faux positifs (sigle)",
+      "alt": [
+        "`___CurveDisplay` trace les deux taux d'erreur l'un contre l'autre"
+      ],
+      "fact": "Popularisée en 1997 pour la reconnaissance du locuteur, elle étire les axes pour rendre les courbes presque droites."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "TPR",
+      "clue": "Part des positifs réels que le modèle retrouve (sigle)",
+      "alt": [
+        "`TP / (TP + FN)`, en trois lettres"
+      ],
+      "fact": "Répondre « positif » à tout le monde donne un score parfait : ne le lisez jamais sans les fausses alarmes."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "XVAR",
+      "clue": "Nom court en code de la variable explicative, celle de l'axe horizontal",
+      "alt": [
+        "`plt.scatter(df[___], df[yvar])`"
+      ],
+      "fact": "La coutume veut un X majuscule pour le tableau d'entrées et un y minuscule pour la cible : une matrice et un vecteur."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "AMI",
+      "clue": "Information mutuelle entre deux partitions, corrigée du hasard (sigle anglais)",
+      "alt": [
+        "`adjusted_mutual_info_score` en abrégé"
+      ],
+      "fact": "Sans correction, l'information mutuelle tend à monter avec le nombre de groupes, même tirés au sort."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "LASSO",
+      "clue": "Régression linéaire pénalisée qui peut mettre des coefficients à zéro",
+      "alt": [
+        "Sa pénalité L1 fait le tri parmi les variables"
+      ],
+      "fact": "Le nom, proposé par Robert Tibshirani en 1996, est un acronyme qui évoque aussi la corde qui attrape les variables utiles."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "SLOPE",
+      "clue": "Coefficient qui dit de combien y monte quand x augmente d'une unité (en anglais)",
+      "alt": [
+        "Dans `y = a * x + b`, nom anglais de `a`"
+      ],
+      "fact": "Passez x des mètres aux centimètres et ce coefficient est divisé par cent : sa taille seule ne dit pas son importance."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "HINGE",
+      "clue": "Fonction de perte des SVM, nulle dès que la marge est respectée (en anglais)",
+      "alt": [
+        "`max(0, 1 - y * score)` est la perte ___"
+      ],
+      "fact": "Son nom veut dire charnière : la courbe est plate d'un côté, puis se plie et monte en ligne droite."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "TWEEDIE",
+      "clue": "Famille de lois dont un paramètre `power` mène de la courbe en cloche à la gamma",
+      "alt": [
+        "`___Regressor(power=1.5)` : beaucoup de zéros, puis des montants"
+      ],
+      "fact": "Les assureurs l'aiment : la plupart des contrats coûtent zéro, et quelques-uns très cher."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "MLR",
+      "clue": "Régression linéaire multiple, à plusieurs variables d'entrée (sigle anglais)",
+      "alt": [
+        "`y = b0 + b1*x1 + b2*x2`, en trois lettres"
+      ],
+      "fact": "Deux variables presque jumelles rendent ses coefficients instables : ils peuvent même changer de signe."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "SVC",
+      "clue": "Classe scikit-learn du classifieur à vecteurs de support",
+      "alt": [
+        "`from sklearn.svm import ___` pour classer avec une marge"
+      ],
+      "fact": "Son temps d'entraînement croît au moins comme le carré du nombre d'exemples : sur des millions de lignes, prévoyez large."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "MAE",
+      "clue": "Moyenne des écarts, sans leur signe, entre prédictions et réalité (sigle)",
+      "alt": [
+        "`mean(abs(y - y_pred))`, en trois lettres"
+      ],
+      "fact": "La constante qui minimise cette erreur est la médiane, pas la moyenne : les valeurs extrêmes la bousculent donc moins."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "ICA",
+      "clue": "Méthode qui sépare des signaux mélangés en sources indépendantes (sigle anglais)",
+      "alt": [
+        "Démêler les voix d'un brouhaha enregistré par plusieurs micros (sigle)"
+      ],
+      "fact": "Son exemple fétiche est le cocktail : plusieurs micros, plusieurs voix superposées, et il faut isoler chacune."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 15,
+      "col": 4,
+      "answer": "MANHATTAN",
+      "clue": "Distance qui additionne les écarts sur chaque axe, comme un taxi dans un quadrillage",
+      "alt": [
+        "`abs(x1 - x2) + abs(y1 - y2)` calcule la distance de ___"
+      ],
+      "fact": "Son surnom est « distance du taxi » : dans une ville en damier, personne ne coupe à travers les immeubles."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 3,
+      "answer": "CLUSTER",
+      "clue": "Groupe de points qui se ressemblent, découvert sans étiquettes",
+      "alt": [
+        "Paquet de données proches entre elles et éloignées des autres"
+      ],
+      "fact": "k-means rend toujours des groupes, même sur du bruit pur : qu'il réponde ne prouve pas qu'ils existent."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "RIDGECV",
+      "clue": "Classe scikit-learn : régression L2 qui choisit `alpha` par validation croisée",
+      "alt": [
+        "`from sklearn.linear_model import ___` règle seul sa pénalité L2"
+      ],
+      "fact": "Par défaut, elle utilise une astuce de calcul pour tester chaque exemple à part sans réentraîner autant de fois."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "FNR",
+      "clue": "Part des positifs réels que le modèle rate (sigle)",
+      "alt": [
+        "`FN / (FN + TP)`, en trois lettres"
+      ],
+      "fact": "En dépistage, c'est le malade renvoyé chez lui rassuré : souvent l'erreur la plus coûteuse."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "RESIDUAL",
+      "clue": "Écart entre la valeur observée et la valeur prédite, pour un exemple (en anglais)",
+      "alt": [
+        "`y - y_pred`, pris ligne par ligne"
+      ],
+      "fact": "Le quartet d'Anscombe réunit quatre jeux de données à la même droite : seuls les graphiques, écarts compris, les trahissent."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "KMEDOIDS",
+      "clue": "Comme k-means, mais chaque groupe est représenté par un vrai point des données",
+      "alt": [
+        "Partitionnement robuste dont les représentants sont des exemples existants"
+      ],
+      "fact": "Son algorithme classique, PAM, de Kaufman et Rousseeuw, accepte n'importe quelle mesure de dissemblance."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SPECTRAL",
+      "clue": "Regroupement fondé sur les vecteurs propres d'un graphe de similarité (mot anglais)",
+      "alt": [
+        "Qualificatif anglais de la méthode qui sépare deux anneaux emboîtés par un graphe"
+      ],
+      "fact": "Le nom vient du spectre d'une matrice, ses valeurs propres : aucun fantôme là-dedans."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "INTERPOLATE",
+      "clue": "Estimer une valeur entre deux points connus (verbe anglais)",
+      "alt": [
+        "`df['temp'].___()` bouche les trous entre deux mesures"
+      ],
+      "fact": "Runge a montré en 1901 qu'un polynôme passant par des points régulièrement espacés peut osciller follement aux bords."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "TRAINSET",
+      "clue": "Partie des données sur laquelle le modèle apprend (en un mot anglais)",
+      "alt": [
+        "Ce que reçoit `fit`, par opposition aux données gardées pour l'examen final"
+      ],
+      "fact": "Évaluer un modèle sur ces mêmes données récompense le par cœur : un arbre sans limite y frôle souvent le sans-faute."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "BAG",
+      "clue": "Tirage avec remise qui nourrit un modèle : on parle d'échantillon out-of-___",
+      "alt": [
+        "Lot bootstrap donné à un arbre ; en anglais, un sac"
+      ],
+      "fact": "Un tirage avec remise de la même taille que les données en laisse environ 37 % de côté, de quoi tester gratuitement."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "PREDICTOR",
+      "clue": "Variable d'entrée qui sert à estimer la cible (en anglais)",
+      "alt": [
+        "Une colonne de `X`, vue par un statisticien"
+      ],
+      "fact": "Les ventes de glaces aident à anticiper les noyades sans les causer : l'été fait les deux."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "HAMMING",
+      "clue": "Distance égale au nombre de positions où deux suites de même longueur diffèrent",
+      "alt": [
+        "`sum(a != b for a, b in zip(s, t))` donne la distance de ___"
+      ],
+      "fact": "Richard Hamming, lassé de voir ses calculs du week-end échouer sur une erreur, a inventé des codes qui la corrigent."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "NORMAL",
+      "clue": "Loi en cloche, symétrique autour de sa moyenne : « ___ distribution »",
+      "alt": [
+        "`np.random.___(0, 1)` tire des valeurs autour de 0, en cloche"
+      ],
+      "fact": "Abraham de Moivre a obtenu cette courbe dès 1733, en approchant des lancers de pièce, bien avant Gauss."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 4,
+      "answer": "ENSEMBLE",
+      "clue": "Méthode qui combine plusieurs modèles pour mieux prédire qu'un seul",
+      "alt": [
+        "Une forêt aléatoire en est un : beaucoup d'arbres, une seule réponse"
+      ],
+      "fact": "Le prix Netflix de 2009 a été gagné en mélangeant plus de cent modèles, un assemblage jamais mis en production tel quel."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "ISOMAP",
+      "clue": "Réduction de dimension qui préserve les distances mesurées le long de la variété",
+      "alt": [
+        "`sklearn.manifold.___` suit le graphe des voisins pour déplier"
+      ],
+      "fact": "Publiée dans Science en 2000, elle mesure le chemin en suivant la surface, comme une fourmi qui ne peut pas voler."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 7,
+      "answer": "YHAT",
+      "clue": "Nom en code du `ŷ`, la sortie estimée par le modèle",
+      "alt": [
+        "`___ = model.predict(X)`"
+      ],
+      "fact": "Le chapeau signale une estimation : confondre y et ŷ, c'est prendre la réponse de l'élève pour le corrigé."
+    }
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      19,
+      20
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 mot: SCRAPE
 titre: Scrape
 niveau: 3
-voir_aussi: [PROMETHEUS, EXPORTER, TELEMETRIE]
+voir_aussi: [PROMETHEUS, EXPORTER]
 docs:
   - titre: "Prometheus – Configuration : scrape_config"
     url: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config

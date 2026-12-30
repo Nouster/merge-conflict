@@ -22,7 +22,6 @@
 .exam-event { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; box-sizing: border-box; margin: 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); color: var(--text); font: 600 1rem/1.25 var(--sans); text-align: center; cursor: pointer; }
 .exam-event:active { transform: scale(.98); filter: brightness(1.35); }
 .exam-star { flex: none; color: var(--c); font-size: 1.1em; }
-.exam-event.on-home { margin: 0 0 1rem; }
 .exam-event.pop { animation: exam-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
 .exam-event.pop .exam-star { animation: exam-star .7s cubic-bezier(.3, 1.6, .5, 1) .45s both; }
 @keyframes exam-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
@@ -36,8 +35,8 @@
 }
 
 /* Accueil et fin de grille */
-.exam-card { max-width: 760px; margin: 0 0 1rem; padding: 14px 16px 16px; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); }
-.exam-card h2 { margin: 0 0 10px; font: 700 1.25rem/1.25 var(--sans); }
+.exam-card { box-sizing: border-box; padding: 10px 4px 4px 0; border-top: 1px solid var(--line); }
+.exam-card h2 { margin: 0 0 6px; font: 600 .82rem var(--mono); }
 :is(.exam-card, .exam-rule) h2::before { content: none; }
 .exam-card h2 span { color: var(--c); }
 .exam-left { margin: 0 0 8px; font: 600 .95rem/1.3 var(--sans); color: var(--muted); }
@@ -61,7 +60,10 @@
 .exam-ic svg { width: 26px; height: 26px; }
 .exam-w { flex: none; width: 100%; min-height: 48px; align-items: center; padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
 .exam-w .hf-pmc { flex: 1; }
+.exam-wt { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.exam-wt .gitshow { flex: none; margin: 0; }
 .exam-w:hover b { text-decoration: underline; }
+.exam-w:hover .gitshow { border-color: var(--info); }
 .exam-w code, .exam-code :is(.clue-list, .hf-clue) code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Partie : l'écran du jeu, sans score, combo, jetons, anecdote ni git log */
@@ -84,10 +86,6 @@
 /* extraits de code : sur plusieurs lignes, alignés comme dans un éditeur */
 .game.exam.exam-code .clue-text { max-height: none; }
 .game.exam.exam-code .hf-clue code { display: block; margin-top: 3px; padding: 6px 9px; font-size: .8125rem; line-height: 1.45; text-align: left; }
-
-/* Profil */
-.career-step.ready { background: rgba(255, 255, 255, .03); border-radius: 8px; padding: .5rem .4rem .6rem; }
-.career-step :is(.exam-event, .wx) { flex-basis: 100%; }
 
 /* carte en attente : le pipeline des grilles à terminer */
 .wx { position: relative; }
@@ -113,7 +111,6 @@
 .wx-small { display: block; width: 100%; }
 .wx-small .wx-n { width: 20px; height: 20px; }
 .wx-small .wx-n svg { width: 11px; height: 11px; }
-.career-step .wx { flex-basis: 100%; }
 @media (prefers-reduced-motion: reduce) { .wx-n::after { animation: none !important; } }
 .reduce-motion .exam-ov *, .reduce-motion :is(.cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring), .reduce-motion .wx-n::after { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .exam-ov *, .cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring { animation: none !important; } }

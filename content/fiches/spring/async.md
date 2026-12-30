@@ -1,46 +1,46 @@
 ---
 mot: ASYNC
-titre: "@Async"
+titre: '@Async'
 niveau: 3
-voir_aussi: [EXECUTOR, THREAD, PROXY]
+voir_aussi: []
 docs:
-  - titre: Spring Framework – Task Execution and Scheduling
-    url: https://docs.spring.io/spring-framework/reference/integration/scheduling.html
+- titre: Documentation @Async
+  url: https://docs.spring.io/spring-framework/reference/integration/scheduling.html
 defis:
-  - affirmation: "`@Async` fonctionne même sans `@EnableAsync`."
-    reponse: faux
-    explication: "L'annotation reste sans effet tant qu'on ne l'active pas."
-    phrase: "Oublier `@EnableAsync` : la méthode tourne dans le thread de l'appelant."
-  - affirmation: "Appeler une méthode `@Async` depuis la même classe reste synchrone."
-    reponse: vrai
-    explication: "L'appel contourne le proxy."
-    phrase: "L'appeler depuis la même classe : le proxy est contourné, l'appel reste synchrone."
+- affirmation: L'appelant continue sans attendre la fin de la méthode.
+  reponse: vrai
+  explication: L'appel doit passer par le proxy Spring pour être asynchrone.
+  phrase: L'appel doit passer par le proxy Spring pour être asynchrone.
+- affirmation: Un appel depuis la même classe est exécuté en asynchrone.
+  reponse: faux
+  explication: Passer par un autre bean pour traverser le proxy.
+  phrase: 'Appeler la méthode depuis la même classe : passer par un autre bean pour traverser le proxy.'
 ---
 
 ## Définition
 
-**`@Async`** **fait exécuter une méthode dans un autre thread** : l'appelant récupère la main tout de suite. Elle exige `@EnableAsync` et un appel depuis une autre classe, car elle agit par un proxy.
+L'annotation @Async **fait exécuter une méthode sur un autre thread**, sans bloquer l'appelant. Spring l'obtient avec un proxy, activé par @EnableAsync.
 
 ## Analogie
 
-Déposer un colis au guichet : on repart tout de suite, l'envoi se fait en arrière-plan.
+Déposer son linge au pressing et repartir aussitôt avec un ticket.
 
 ## En Java
 
 ```java
-@Service
-class Mails {
-    @Async                                 // tourne dans un autre thread
-    void envoie(String a) { /* long */ }
+@Async // exécutée sur un thread du pool
+public CompletableFuture<String> rapport() {
+    String contenu = generer();
+    return CompletableFuture.completedFuture(contenu);
 }
 ```
 
 ## Pièges courants
 
-- Oublier `@EnableAsync` : la méthode tourne dans le thread de l'appelant.
-- L'appeler depuis la même classe : le proxy est contourné, l'appel reste synchrone.
+- Appeler la méthode depuis la même classe : passer par un autre bean pour traverser le proxy.
+- Oublier @EnableAsync : sans lui la méthode s'exécute comme une autre.
 
 ## À retenir
 
-- Autre thread, mais seulement via le proxy.
-- À activer avec `@EnableAsync`.
+- L'appel doit passer par le proxy Spring pour être asynchrone.
+- Un type de retour CompletableFuture permet de récupérer le résultat.

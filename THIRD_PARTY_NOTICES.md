@@ -34,7 +34,7 @@ The branch logos of Git, PostgreSQL, Selenium, Docker (version 13.21.0), Postman
 
 ## Phosphor Icons
 
-The puzzle piece in `src/branchlogos.ts` is `puzzle-piece` (fill) from [Phosphor Icons](https://github.com/phosphor-icons/core).
+The puzzle piece and the ML/Data logo in `src/branchlogos.ts` are `puzzle-piece` (fill) and `head-circuit` (fill, fitted to 24×24) from [Phosphor Icons](https://github.com/phosphor-icons/core).
 
 ```
 MIT License

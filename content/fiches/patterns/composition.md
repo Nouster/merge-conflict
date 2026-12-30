@@ -2,7 +2,7 @@
 mot: COMPOSITION
 titre: Composition plutôt qu'héritage
 niveau: 2
-voir_aussi: [DELEGATION, DECORATEUR, STRATEGIE]
+voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Patrons de conception
     url: https://refactoring.guru/fr/design-patterns

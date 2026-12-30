@@ -4,106 +4,190 @@
   "level": 2,
   "title": "Rôles et état voulu",
   "branch": "feat/cible",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 14,
+  "height": 19,
   "mystery": {
     "answer": "IDEMPOTENCE",
     "clue": "Rejouer l'opération donne le même résultat : la deuxième fois, rien ne change.",
     "fact": "Le mot vient des maths : f(f(x)) = f(x). `state: present` y obéit, mais `echo … >>` ajoute une ligne à chaque passage.",
     "cells": [
       [
-        9,
-        9
-      ],
-      [
-        2,
-        1
-      ],
-      [
-        12,
-        3
-      ],
-      [
-        3,
-        9
-      ],
-      [
-        6,
-        4
-      ],
-      [
-        4,
-        3
-      ],
-      [
-        0,
+        16,
         6
       ],
       [
-        9,
+        1,
         0
       ],
       [
-        4,
+        9,
         12
       ],
       [
-        9,
-        5
+        14,
+        0
       ],
       [
-        12,
-        7
+        2,
+        9
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        5,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 3,
-      "answer": "FACTS",
-      "clue": "Infos relevées sur chaque machine avant d'agir : système, IP, mémoire…",
-      "alt": [
-        "`ansible_os_family` vaut `Debian` ou `RedHat` : valeurs relevées au début du play."
-      ],
-      "fact": "Désactiver leur collecte avec `gather_facts: false` accélère un play qui n'en a pas besoin."
-    },
-    {
       "number": 3,
       "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "DECLARATIF",
-      "clue": "Décrire l'état final voulu : l'outil trouve seul les étapes pour y arriver.",
+      "row": 0,
+      "col": 7,
+      "answer": "VAULT",
+      "clue": "Chiffre des fichiers ou des valeurs d'un playbook, pour les commiter sans risque.",
       "alt": [
-        "`state: present` dit ce qu'on veut, pas comment l'obtenir."
+        "`ansible-___ encrypt group_vars/all/secrets.yml` : chiffrer un fichier de mots de passe."
       ],
-      "fact": "Ansible mélange les deux styles : ses modules sont déclaratifs, mais un playbook s'exécute de haut en bas.",
-      "confusion": {
-        "with": "IMPERATIF",
-        "hint": "Ici, on décrit l'état final voulu, pas la suite d'étapes."
-      }
+      "fact": "Il chiffre en AES-256 ; sans le mot de passe du coffre, le fichier est illisible."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "DELAY",
+      "clue": "Réglage Ansible : secondes d'attente entre deux essais d'une boucle `until`.",
+      "alt": [
+        "`retries: 10` puis `___: 3` : souffler entre les tentatives."
+      ],
+      "fact": "Sa valeur par défaut est de 5 secondes."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 2,
-      "answer": "BOUCLE",
-      "clue": "Répéter une tâche pour chaque élément d'une liste, avec le mot-clé `loop`.",
+      "row": 2,
+      "col": 6,
+      "answer": "SUSPEND",
+      "clue": "Commande Vagrant qui met la VM en veille en sauvegardant sa mémoire sur disque.",
       "alt": [
-        "Installer `git`, `curl` et `vim` avec une seule tâche et `{{ item }}`."
+        "`vagrant ___`, puis `vagrant resume` reprend exactement où on en était."
       ],
-      "fact": "`loop` a remplacé les anciens `with_items`, `with_dict`… (encore acceptés)."
+      "fact": "Contrairement à `halt`, qui éteint la machine, elle occupe du disque pour la RAM sauvegardée."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "FARGATE",
+      "clue": "`requires_compatibilities = [\"___\"]` : tâche ECS sans instance EC2 à déclarer.",
+      "alt": [
+        "`aws_eks_____profile` : lancer des pods EKS sans groupe de nœuds à gérer."
+      ],
+      "fact": "On paie le CPU et la mémoire réservés par la tâche, même si le conteneur reste inactif."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 9,
+      "row": 5,
+      "col": 8,
+      "answer": "LIST",
+      "clue": "Type HCL d'une suite ordonnée de valeurs de même type, repérées par leur numéro.",
+      "alt": [
+        "`___(string)` : `[\"a\", \"b\", \"a\"]` garde l'ordre et les doublons."
+      ],
+      "fact": "Passée à `for_each`, elle est refusée : il faut un ensemble ou une map, par exemple via `toset()`.",
+      "confusion": {
+        "with": "TUPLE",
+        "hint": "Ici, tous les éléments ont le même type."
+      }
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "LIFECYCLE",
+      "clue": "Bloc `___ { prevent_destroy = true }` : régler la vie d'une ressource.",
+      "alt": [
+        "Bloc qui contient `create_before_destroy` ou `ignore_changes`."
+      ],
+      "fact": "`prevent_destroy` bloque la destruction, tant que le bloc de la ressource reste dans le code."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 7,
+      "col": 10,
+      "answer": "ARM",
+      "clue": "Sigle du format JSON natif des modèles de déploiement Azure.",
+      "alt": [
+        "Un fichier Bicep est traduit en modèle JSON `___` avant le déploiement."
+      ],
+      "fact": "Bicep existe parce que ces modèles JSON sont très verbeux à écrire à la main."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "STICKY",
+      "clue": "Sessions « ___ » : un bloc d'`aws_lb_target_group` colle le client à une cible.",
+      "alt": [
+        "Qualifie ces sessions d'ALB qu'un cookie renvoie toujours vers la même cible."
+      ],
+      "fact": "C'est commode pour une session en mémoire, mais la charge peut alors se répartir inégalement."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 7,
+      "answer": "TEST",
+      "clue": "Commande Terraform qui joue les blocs `run` d'un module et vérifie ses `assert`.",
+      "alt": [
+        "`terraform ___` affiche `Success! 2 passed, 0 failed.`"
+      ],
+      "fact": "Par défaut, ses blocs `run` créent de vraies ressources, détruites à la fin : attention à la facture."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "HOSTS",
+      "clue": "La première ligne d'un jeu : `- ___: web` dit où agir.",
+      "alt": [
+        "Clé YAML d'un playbook qui désigne les machines cibles."
+      ],
+      "fact": "Elle accepte un groupe, une machine ou un motif."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
       "answer": "PLAN",
       "clue": "Étape Terraform qui montre ce qui serait créé, modifié ou supprimé, sans rien faire.",
       "alt": [
@@ -116,26 +200,34 @@
       }
     },
     {
-      "number": 10,
+      "number": 23,
       "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "APPLY",
-      "clue": "Étape Terraform qui crée, modifie ou supprime pour de bon les ressources décrites.",
+      "row": 12,
+      "col": 5,
+      "answer": "ALWAYS",
+      "clue": "Section d'un `block` Ansible exécutée que les tâches réussissent ou échouent.",
       "alt": [
-        "`terraform ___ -auto-approve` : lancer sans demander confirmation."
+        "`block:` … `rescue:` … `___:` pour le nettoyage final."
       ],
-      "fact": "Sans `-auto-approve`, il réaffiche le plan et attend que l'on tape `yes`.",
-      "confusion": {
-        "with": "PLAN",
-        "hint": "Ici, on exécute pour de bon les changements."
-      }
+      "fact": "Elle ressemble au `finally` des langages de programmation : idéale pour nettoyer."
     },
     {
-      "number": 12,
+      "number": 25,
       "dir": "across",
-      "row": 8,
-      "col": 2,
+      "row": 13,
+      "col": 0,
+      "answer": "ENDIF",
+      "clue": "Balise Jinja qui ferme une condition.",
+      "alt": [
+        "`{% if debug %} … {% ___ %}`"
+      ],
+      "fact": "Jinja n'utilise pas l'indentation pour délimiter les blocs : chaque condition doit être fermée."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 8,
       "answer": "ROLE",
       "clue": "Dossier standard de tâches, modèles et variables, réutilisable d'un playbook à l'autre.",
       "alt": [
@@ -144,46 +236,118 @@
       "fact": "Sa structure est imposée : `tasks/`, `handlers/`, `templates/`, `defaults/`… Ansible les trouve seul."
     },
     {
-      "number": 14,
+      "number": 28,
       "dir": "across",
-      "row": 9,
-      "col": 8,
-      "answer": "JINJA",
-      "clue": "Moteur de modèles qui remplace les `{{ variables }}` dans les fichiers.",
-      "alt": [
-        "`{{ port }}` dans un fichier `.j2` : ce moteur le remplace par la valeur."
-      ],
-      "fact": "Son nom vient du mot japonais pour « temple », qui ressemble à « template »."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 10,
-      "col": 0,
-      "answer": "REGISTER",
-      "clue": "Mot-clé qui garde le résultat d'une tâche dans une variable pour le réutiliser.",
-      "alt": [
-        "`___: resultat` : capture la sortie, le code retour et l'état `changed` d'une tâche."
-      ],
-      "fact": "La variable est un dictionnaire : `resultat.stdout`, `resultat.rc`, `resultat.changed`…"
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 12,
+      "row": 16,
       "col": 2,
-      "answer": "BECOME",
-      "clue": "Mot-clé qui exécute une tâche avec les droits d'un autre utilisateur, root par défaut.",
+      "answer": "RETRIES",
+      "clue": "Avec `until`, réglage Ansible du nombre de nouvelles tentatives d'une tâche.",
       "alt": [
-        "`___: true` devant `apt` : l'équivalent de `sudo` dans un playbook."
+        "`___: 5` à côté d'`until: resultat.rc == 0`."
       ],
-      "fact": "Il remplace les anciens `sudo:` et `su:` ; la méthode se règle avec `become_method`."
+      "fact": "Sa valeur par défaut est 3 : un service lent à démarrer en demande souvent davantage."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 10,
+      "answer": "RAW",
+      "clue": "Module Ansible qui envoie une commande SSH brute, sans Python sur la cible.",
+      "alt": [
+        "`ansible.builtin.___: apt-get install -y python3` pour amorcer une machine nue."
+      ],
+      "fact": "Il ne sait pas si quelque chose a changé : réservez-le à l'amorçage, avant les modules normaux."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "CRONTAB",
+      "clue": "Table planifiée que le module `ansible.builtin.cron` modifie pour toi.",
+      "alt": [
+        "`___ -e` : éditer à la main ce qu'un playbook gère avec le module `cron`."
+      ],
+      "fact": "Les tâches y tournent avec un environnement réduit : préférez les chemins absolus."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "SLURP",
+      "clue": "Module Ansible qui lit un fichier distant et le renvoie encodé en base64.",
+      "alt": [
+        "`ansible.builtin.___: { src: /etc/hostname }` puis `| b64decode`."
+      ],
+      "fact": "Le contenu arrive dans `content` : oublier `b64decode` affiche une suite de caractères illisible."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 7,
+      "col": 4,
+      "answer": "DYNAMIC",
+      "clue": "Bloc Terraform qui génère des blocs imbriqués répétés à partir d'une collection.",
+      "alt": [
+        "`___ \"ingress\" { for_each = var.ports  content { … } }`"
+      ],
+      "fact": "Trop utilisé, il rend le code illisible : quelques blocs écrits à la main restent plus clairs."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "ANSIBLE",
+      "clue": "Là où Terraform crée les serveurs, lui les configure, sans agent.",
+      "alt": [
+        "On écrit ses playbooks en YAML : quel outil les exécute par SSH ?"
+      ],
+      "fact": "Créé par Michael DeHaan en 2012 ; Red Hat a racheté l'entreprise en 2015."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "TENANT",
+      "clue": "`____id` du provider `azurerm` : il désigne l'annuaire Entra ID visé.",
+      "alt": [
+        "`ARM_____ID` : variable qui dit à Terraform quel annuaire Azure utiliser."
+      ],
+      "fact": "Un abonnement Azure fait confiance à un seul annuaire, mais un annuaire peut en regrouper plusieurs."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "DEFAULTS",
+      "clue": "Dossier d'un rôle avec les valeurs les plus faibles, faites pour être remplacées.",
+      "alt": [
+        "`roles/web/___/main.yml` : des réglages que presque tout autre niveau peut écraser."
+      ],
+      "fact": "Presque au bas de l'échelle : inventaire, variables de play et `-e` l'emportent tous."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "SELECT",
+      "clue": "Sous-commande de `terraform workspace` qui bascule vers un autre espace.",
+      "alt": [
+        "`terraform workspace ___ prod` : travailler sur l'état de prod."
+      ],
+      "fact": "Vérifiez l'espace courant avant `apply` : le même code peut viser un tout autre état."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
       "answer": "STATE",
       "clue": "Fichier où Terraform note les ressources qu'il a créées, pour les retrouver.",
       "alt": [
@@ -192,38 +356,70 @@
       "fact": "Il peut contenir des mots de passe en clair : on ne le commite jamais dans Git."
     },
     {
-      "number": 4,
+      "number": 12,
       "dir": "down",
-      "row": 2,
-      "col": 9,
+      "row": 6,
+      "col": 3,
+      "answer": "EACH",
+      "clue": "Objet Terraform qui donne la clé et la valeur courantes d'une ressource répétée.",
+      "alt": [
+        "`name = ___.key` dans une ressource créée à partir d'une map."
+      ],
+      "fact": "Avec un ensemble de chaînes, la clé et la valeur sont identiques."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 12,
       "answer": "IMPERATIF",
-      "clue": "Décrire les étapes à suivre une à une : l'état final n'en est que la conséquence.",
+      "clue": "Adjectif : approche qui dicte les étapes une à une, sans décrire l'état final voulu.",
       "alt": [
-        "`useradd ada` puis `mkdir /srv/app` : des commandes à exécuter dans l'ordre."
+        "Adjectif : style où l'on dicte chaque commande, comme `useradd ada` puis `mkdir /srv/app`."
       ],
-      "fact": "Un script shell est impératif : lancé deux fois, il refait tout, et peut échouer la seconde fois.",
-      "confusion": {
-        "with": "DECLARATIF",
-        "hint": "Ici, on décrit les étapes une à une, pas l'état voulu."
-      }
+      "fact": "Un script shell est impératif : lancé deux fois, il refait tout, et peut échouer la seconde fois."
     },
     {
-      "number": 5,
+      "number": 17,
       "dir": "down",
-      "row": 3,
-      "col": 11,
-      "answer": "VAULT",
-      "clue": "Chiffre des fichiers ou des valeurs d'un playbook, pour les commiter sans risque.",
+      "row": 8,
+      "col": 8,
+      "answer": "EXTRAVARS",
+      "clue": "`-e version=2.4` : ce qu'on passe ainsi en ligne de commande gagne toujours.",
       "alt": [
-        "`ansible-___ encrypt group_vars/all/secrets.yml` : chiffrer un fichier de mots de passe."
+        "Les valeurs passées avec `-e`, au sommet des priorités."
       ],
-      "fact": "Il chiffre en AES-256 ; sans le mot de passe du coffre, le fichier est illisible."
+      "fact": "Pratiques pour un essai, dangereuses si elles deviennent la norme."
     },
     {
-      "number": 6,
+      "number": 18,
       "dir": "down",
-      "row": 4,
+      "row": 9,
+      "col": 6,
+      "answer": "COLLECTION",
+      "clue": "Paquet distribuable de modules et plugins, nommé `espace.nom` : `community.general`.",
+      "alt": [
+        "Dans `ansible.builtin.copy`, ce qu'est `ansible.builtin` : un lot de modules livré d'office."
+      ],
+      "fact": "Depuis Ansible 2.10 (2020), la plupart des modules ont quitté le cœur pour des paquets mis à jour séparément."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
       "col": 0,
+      "answer": "EPHEMERAL",
+      "clue": "Bloc Terraform dont les valeurs ne sont écrites ni dans l'état ni dans le plan.",
+      "alt": [
+        "`___ \"random_password\" \"db\" { length = 16 }` : un secret qui ne laisse pas de trace."
+      ],
+      "fact": "`sensitive` masque l'affichage mais garde la valeur dans l'état ; ici, rien n'y est enregistré."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
       "answer": "HANDLER",
       "clue": "Tâche spéciale qui ne s'exécute que si une autre a signalé un changement.",
       "alt": [
@@ -232,40 +428,28 @@
       "fact": "Notifié dix fois, il ne s'exécute qu'une fois, à la fin du play (sauf `meta: flush_handlers`)."
     },
     {
-      "number": 8,
+      "number": 24,
       "dir": "down",
-      "row": 4,
-      "col": 5,
-      "answer": "COLLECTION",
-      "clue": "Paquet distribuable de modules et plugins, nommé `espace.nom` : `community.general`.",
+      "row": 12,
+      "col": 10,
+      "answer": "SCALAR",
+      "clue": "En YAML, une valeur simple : ni liste, ni dictionnaire.",
       "alt": [
-        "Dans `ansible.builtin.copy`, `ansible.builtin` est celle livrée avec Ansible."
+        "Dans `port: 80`, ce qu'est `80` pour YAML : une valeur atomique."
       ],
-      "fact": "Depuis Ansible 2.10 (2020), la plupart des modules ont quitté le cœur pour des paquets mis à jour séparément."
+      "fact": "Sans guillemets, `yes` peut être lu comme un booléen : mettre le texte entre guillemets."
     },
     {
-      "number": 11,
+      "number": 26,
       "dir": "down",
-      "row": 6,
-      "col": 3,
-      "answer": "PROVIDER",
-      "clue": "Plugin Terraform qui sait parler à un service précis : AWS, Azure, GitHub…",
+      "row": 13,
+      "col": 4,
+      "answer": "FILTER",
+      "clue": "Bloc d'une source de données AWS qui restreint la recherche par nom et valeurs.",
       "alt": [
-        "`required____s { aws = … }` : ce que Terraform télécharge au `init`."
+        "`___ { name = \"tag:Name\" values = [\"web\"] }` dans un `data`."
       ],
-      "fact": "Le registre Terraform en compte des milliers, pour AWS comme pour GitHub, Datadog ou Kubernetes."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 8,
-      "col": 12,
-      "answer": "GALAXY",
-      "clue": "Dépôt public où l'on télécharge des contenus Ansible partagés par la communauté.",
-      "alt": [
-        "`ansible-___ role install geerlingguy.nginx` : récupérer un contenu communautaire."
-      ],
-      "fact": "Le nom suit le schéma `auteur.nom` : `geerlingguy.nginx` est publié par Jeff Geerling."
+      "fact": "Sans `most_recent = true`, `aws_ami` s'arrête en erreur si plusieurs images correspondent."
     }
   ]
 }

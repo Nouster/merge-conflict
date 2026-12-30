@@ -1,8 +1,8 @@
 ---
 mot: JSON
 titre: JSON
-niveau: 1
-voir_aussi: [CORPS, REST, ENDPOINT]
+niveau: 3
+voir_aussi: [REST, ENDPOINT]
 docs:
   - titre: MDN – Working with JSON
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting/JSON

@@ -1,0 +1,8 @@
+/* Chevron déplier / replier, composant partagé (src/chevron.ts) */
+.chev { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--info); background: rgba(88, 166, 255, .18); }
+.chev svg { display: block; width: 16px; height: 16px; transform: rotate(90deg); transition: transform .24s ease-out; }
+[aria-expanded="true"] > .chev, details[open] > summary > .chev { color: var(--gold); background: rgba(240, 180, 41, .18); }
+[aria-expanded="true"] > .chev svg, details[open] > summary > .chev svg, .chev.up svg { transform: rotate(-90deg); }
+.chev.bare { width: 20px; height: 20px; color: inherit; background: none; }
+@media (prefers-reduced-motion: reduce) { .chev svg { transition: none; } }
+.reduce-motion .chev svg { transition: none; }

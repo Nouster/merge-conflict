@@ -9,23 +9,29 @@ import { refreshBarLooks } from "./appbar";
 import { requestSync } from "./saveui";
 import { cascadePoints } from "./scorecore";
 import { cmdButton } from "./cmdbutton";
+import { nextBar } from "./examnext";
 import { keyFx } from "./wonfx";
 import { burst, flash, rise, solderButton, type Solder } from "./solder";
 import { comboIcon } from "./combofx";
 import { applyUni, boot, deco, decrypt, seedCells } from "./univers";
-import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, currentLook, dress, eq, fmt, install, itemOf, kit, owns, plugAllIn, plugIn, slotOf, tray as trayItems, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
+import { SLOTS, UNI_COLOR, art, currentLook, dress, eq, fmt, install, itemOf, itemBySlug, kit, markChipsSeen, newChips, ownedIn, owns, plugAllIn, plugIn, plugged, slotOf, tray as trayItems, uniOf, wallet, type Item, type Slot, type Uni } from "./setupkit";
+import { band, logo, markSocket, nPuces, toPlug, trayTabs, worldNote, worldTiles } from "./setupworlds";
 import { wonById } from "./setupcore";
 import { GRADE_DEFS } from "./careercore";
 
 /** Trois emplacements à gauche, trois à droite, la cascade sous le processeur ; le décor est au centre. */
 const SOCK = SLOTS.filter((s) => s.id !== "decor");
 const SIDE = 3;
+/** Trois passages du reflet sur une puce nouvelle (setup.css). */
+const GLINT_MS = 3600;
+/** La barre du haut sur téléphone, avec un peu d'air. */
+const BAR_PX = 60;
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const again = (el: HTMLElement, cls: string, ms = 0) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); if (ms) window.setTimeout(() => el.classList.remove(cls), ms); };
 /** Le cadenas d'une puce verrouillée : l'anse s'ouvre au déblocage. */
 const padlock = () => h("span", { class: "su-lock", "aria-hidden": "true", html: `<svg viewBox="0 0 16 16"><path class="sh" d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><rect x="3" y="7" width="10" height="7" rx="1.500" fill="currentColor"/></svg>` });
-const CPU = `<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M9 1.500v3M15 1.500v3M9 19.500v3M15 19.500v3M1.500 9h3M1.500 15h3M19.500 9h3M19.500 15h3" stroke="#8b949e" stroke-width="1.700"/><rect x="4.500" y="4.500" width="15" height="15" rx="2.500" fill="#21262d" stroke="#e6edf3" stroke-width="1.700"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="#3fb950" stroke-width="1.700"/></svg>`;
+export const CPU = `<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M9 1.500v3M15 1.500v3M9 19.500v3M15 19.500v3M1.500 9h3M1.500 15h3M19.500 9h3M19.500 15h3" stroke="#8b949e" stroke-width="1.700"/><rect x="4.500" y="4.500" width="15" height="15" rx="2.500" fill="#21262d" stroke="#e6edf3" stroke-width="1.700"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="#3fb950" stroke-width="1.700"/></svg>`;
 
 // ───────── L'aperçu : une vraie petite grille
 const GRID: [number, number, string, string][] = [
@@ -217,6 +223,42 @@ function pageA(): HTMLElement {
   const top = head(), scr = screen();
   let slot: Slot = "decor", pick: Item = itemOf("decor", eq("decor")), lock = false, cur: Animation | null = null, queued: (() => void) | null = null;
   let solder: Solder | null = null, told = "";
+  // #702 « Par univers » : le tiroir montre les univers, la carte mère les 8 puces de celui qu'on a choisi (`view`).
+  // `worldCard` : la carte d'aperçu parle de l'univers, pas d'une de ses puces.
+  let byWorld = false, view: Uni | null = null, worldCard = false;
+  /** Un univers choisi se porte en entier à l'essai. */
+  const wear = (): typeof kit.trial => (view ? Object.fromEntries(SLOTS.map((s) => [s.id, view!])) : {});
+  const show = (worlds: boolean, u: Uni | null) => {
+    if (lock) { queued = () => show(worlds, u); hurry?.(); cur?.finish(); return; }
+    if (worlds === byWorld && !u) return;
+    sound.sfx("tab");
+    scr.stop();
+    const turn = worlds !== byWorld;
+    byWorld = worlds;
+    view = u;
+    worldCard = Boolean(u);
+    pick = itemOf(slot, u ?? eq(slot));
+    kit.trial = wear();
+    applyUni(cpu, paint);
+    scr.rest(slot);
+    if (!reducedMotion()) {
+      if (turn) again(tray, "deal", 500);
+      if (u) [...sockets, cpu].forEach((e, i) => { e.style.animationDelay = `${i * 28}ms`; again(e, "su-pop", 700); window.setTimeout(() => (e.style.animationDelay = ""), 700); });
+    }
+    // Le bouton est dans la carte d'aperçu : sur un petit écran, on y remonte
+    if (u) window.setTimeout(() => {
+      const top = card.getBoundingClientRect().top - BAR_PX;
+      if (innerWidth < 900 && top < 0) window.scrollBy({ top, behavior: reducedMotion() ? "auto" : "smooth" });
+    }, 140);
+  };
+  const tabs = trayTabs((worlds) => show(worlds, null));
+  /** Toucher un emplacement : sa puce quand on regarde un univers, sinon son tiroir. */
+  const touch = (s: Slot, note?: number) => {
+    if (view) return void tap(itemOf(s, view));
+    sound.sfx("tab", 0, note);
+    byWorld = false;
+    open(s);
+  };
   /** Un toucher pendant la fête n'attend pas : la puce file tout de suite. */
   let hurry: (() => void) | null = null;
   const card = h("section", { class: "np-card su-side", "aria-label": "Aperçu" });
@@ -227,7 +269,7 @@ function pageA(): HTMLElement {
   let plugging = false;
   const offer = (it: Item) => {
     if (plugging) return;
-    const id = it.won && owns(it) && whole() !== it.id ? it.id : "";
+    const id = !byWorld && it.won && owns(it) && plugged() !== it.id ? it.id : "";
     if ((all.dataset.u ?? "") === id) return;
     all.dataset.u = id;
     all.classList.remove("go");
@@ -236,8 +278,8 @@ function pageA(): HTMLElement {
   };
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "su-tr");
-  const cpu = h("button", { class: "su-cpu", type: "button", onclick: () => { sound.sfx("tab"); open("decor"); } }, h("span", { class: "su-uni" }));
-  const sockets = SOCK.map((s, i) => h("button", { class: `notion su-s${i}`, type: "button", style: `--c: ${s.color}`, onclick: () => { sound.sfx("tab", 0, i); open(s.id); } }));
+  const cpu = h("button", { class: "su-cpu", type: "button", onclick: () => touch("decor") }, h("span", { class: "su-uni" }));
+  const sockets = SOCK.map((s, i) => h("button", { class: `notion su-s${i}`, type: "button", style: `--c: ${s.color}`, onclick: () => touch(s.id, i) }));
   const mobo = h("section", { class: "su-mobo", "aria-label": "Carte mère" }, ...sockets, cpu);
   mobo.prepend(svg);
   const tray = h("ul", { class: "su-tray" });
@@ -261,12 +303,16 @@ function pageA(): HTMLElement {
     const names = [...tray.querySelectorAll<HTMLElement>(".np-name")];
     names.forEach((n) => (n.style.transform = ""));
     const ratios = names.map((n) => n.clientWidth / n.scrollWidth);
+    const bands = [...tray.querySelectorAll<HTMLElement>(".su-band > span")];
+    bands.forEach((n) => (n.style.transform = ""));
+    const room = bands.map((n) => (n.parentElement!.clientWidth - 4) / n.offsetWidth);
+    bands.forEach((n, i) => { if (room[i] < 1) n.style.transform = `scaleX(${room[i].toFixed(3)})`; });
     names.forEach((n, i) => { if (ratios[i] < 1) n.style.transform = `scaleX(${ratios[i].toFixed(3)})`; });
   };
   const lay = () => {
     if (!mobo.clientWidth) return;
     fit();
-    svg.innerHTML = SOCK.map((s, i) => `<g class="${eq(s.id) !== "git" ? "lit" : ""}" style="--c:${s.color}">${[-10, 0, 10].map((o) => `<path d="${route(i, o)}"/>`).join("")}</g>`).join("");
+    svg.innerHTML = SOCK.map((s, i) => `<g class="${(view ? owns(itemOf(s.id, view)) : eq(s.id) !== "git") ? "lit" : ""}" style="--c:${UNI_COLOR[view ?? eq(s.id)]}">${[-10, 0, 10].map((o) => `<path d="${route(i, o)}"/>`).join("")}</g>`).join("");
   };
   /** Une impulsion part de l'emplacement, traverse le processeur et réveille les autres. */
   const pulse = (i: number) => {
@@ -284,6 +330,17 @@ function pageA(): HTMLElement {
     run(i, false, 60, c);
     window.setTimeout(() => { cpu.style.setProperty("--c", c); again(cpu, "hot", 700); SOCK.map((_, k) => k).filter((k) => k !== i).forEach((k) => run(k, true, 0, c)); }, 380);
   };
+  // #693 Les puces devenues abordables depuis la dernière visite : l'emplacement fermé brille, puis la puce dans le tiroir
+  const fresh = newChips().map((slug) => itemBySlug(slug)!);
+  markChipsSeen();
+  const glints = new Map<string, number>();
+  const glow = (el: HTMLElement, key: string, on: boolean) => {
+    el.classList.toggle("su-new", on);
+    if (on && !glints.has(key)) glints.set(key, performance.now());
+    // Le reflet passe à la première vue ; ensuite le contour suffit
+    el.classList.toggle("glint", on && performance.now() - glints.get(key)! < GLINT_MS);
+  };
+  const isNew = (it: Item) => fresh.includes(it) && !owns(it) && it.price <= wallet();
   const paint = () => {
     // #552 un univers branché peut donner son look à l'avatar : la barre du haut le suit
     const look = currentLook()?.id ?? "";
@@ -291,28 +348,39 @@ function pageA(): HTMLElement {
       cpu.dataset.look = look;
       refreshBarLooks();
     }
-    const deco = itemOf("decor", eq("decor"));
+    const mark = (el: HTMLElement, it: Item) => {
+      const locked = Boolean(view) && !owns(it);
+      const badge = locked ? padlock() : view ? (eq(it.slot) === it.id ? h("span", { class: "su-in", "aria-hidden": "true" }, "✓") : null) : it.id === "git" ? null : logo(it.id, "su-mark");
+      markSocket(el, it, badge, locked, !it.won && it.price <= wallet());
+      const state = !view ? "" : locked ? ", verrouillée" : eq(it.slot) === it.id ? ", branchée" : ", débloquée";
+      el.setAttribute("aria-label", `${slotOf(it.slot).label} : ${it.name}, univers ${uniOf(it.id).name}${state}`);
+      el.setAttribute("aria-pressed", String(slot === it.slot && !worldCard));
+    };
+    tabs.paint(byWorld);
+    tray.classList.toggle("worlds", byWorld);
+    const deco = itemOf("decor", view ?? eq("decor"));
     cpu.querySelector(".su-uni")!.replaceChildren(art(deco), slotOf("decor").label);
-    cpu.setAttribute("aria-label", `Décor : ${deco.name}`);
-    cpu.setAttribute("aria-pressed", String(slot === "decor"));
+    mark(cpu, deco);
     SOCK.forEach((s, i) => {
-      const it = itemOf(s.id, eq(s.id)), el = sockets[i];
+      const it = itemOf(s.id, view ?? eq(s.id)), el = sockets[i];
       chip(el, it);
       el.classList.toggle("ok", it.id !== "git");
-      el.setAttribute("aria-pressed", String(s.id === slot));
-      el.setAttribute("aria-label", `${s.label} : ${it.name}`);
+      mark(el, it);
     });
     const w = wallet();
-    tray.replaceChildren(...trayItems(slot).map((it) => {
+    if (byWorld) tray.replaceChildren(...worldTiles(view, (u) => show(true, u), (el, u) => glow(el, u, u !== view && fresh.some((it) => it.id === u && isNew(it)))));
+    else tray.replaceChildren(...trayItems(slot).map((it) => {
       const on = eq(slot) === it.id, own = owns(it);
       const need = it.won ? `verrouillée, se débloque avec l'examen ${examOf(it)}` : `verrouillée, ${fmt(it.price)} points`;
-      const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : need}`, onclick: () => tap(it) },
-        h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${own ? "" : it.won ? " exam" : it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : it.won ? "grille d'examen" : fmt(it.price)));
+      const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}; --u: ${UNI_COLOR[it.id]}`, "data-id": it.id, "aria-label": `${it.name}, univers ${uniOf(it.id).name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : need}`, onclick: () => tap(it) },
+        band(it), h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${own ? "" : it.won ? " exam" : it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : it.won ? "grille d'examen" : fmt(it.price)));
+      glow(b, it.slug, isNew(it));
       return h("li", {}, b);
     }));
+    for (const s of SLOTS) glow(spot(itemOf(s.id, "git")), s.id, view ? isNew(itemOf(s.id, view)) : s.id !== slot && fresh.some((it) => it.slot === s.id && isNew(it)));
     card.style.setProperty("--c", slotOf(slot).color);
     tray.style.setProperty("--c", slotOf(slot).color);
-    tray.setAttribute("aria-label", `Puces ${slotOf(slot).label}`);
+    tray.setAttribute("aria-label", byWorld ? "Univers" : `Puces ${slotOf(slot).label}`);
     tell(pick);
     offer(pick);
     dress(scr.el);
@@ -325,13 +393,22 @@ function pageA(): HTMLElement {
   const tell = (it: Item) => {
     const far = it.price > wallet(), on = eq(it.slot) === it.id;
     // rien ne change : on garde le bouton, sinon un nouveau dessin couperait la soudure sous le doigt
-    const key = [it.slot, it.id, owns(it), on, far, it === pick].join();
+    const u = worldCard ? view : null;
+    const key = [it.slot, it.id, owns(it), on, far, it === pick, u, u && ownedIn(u).length, u && toPlug(u)].join();
     if (key === told) return;
     told = key;
     solder?.cancel();
     solder = null;
+    if (u) {
+      const n = nPuces(ownedIn(u).length), name = uniOf(u).name;
+      const run = () => void plugAll(u);
+      info.replaceChildren(
+        h("div", { class: "su-head", style: `--u: ${UNI_COLOR[u]}` }, logo(u), h("h2", {}, name)),
+        toPlug(u) ? h("div", { class: "np-foot" }, cmdButton({ cmd: "brancher", sub: n, label: `Brancher ${n} de l'univers ${name}`, run })) : worldNote(u));
+      return;
+    }
     info.replaceChildren(
-      h("p", { class: "su-world" }, uniOf(it.id).name),
+      h("p", { class: "su-world", style: `--u: ${UNI_COLOR[it.id]}` }, logo(it.id), uniOf(it.id).name),
       h("div", { class: "su-name" }, h("h2", {}, it.name), on ? h("span", { class: "su-on" }, "✓ branchée") : owns(it) ? h("span", { class: "su-on", style: "color: var(--muted)" }, "débloquée") : it.won ? "" : h("span", { class: `su-price${far ? " far" : ""}` }, `${fmt(it.price)} pts`)),
       it.won && !owns(it) ? h("p", { class: "su-exam" }, "Récompense : grille d'examen") : "");
     // pendant la revue des puces (`it` n'est pas la puce choisie), pas de bouton : il souderait une autre puce
@@ -360,10 +437,12 @@ function pageA(): HTMLElement {
   };
   /** La puce quitte le tiroir et vole jusqu'à son emplacement. Verrouillée, elle le touche, puis revient. */
   const spot = (it: Item): HTMLElement => sockets[SOCK.findIndex((s) => s.id === it.slot)] ?? cpu;
-  const inTray = (it: Item) => tray.querySelector<HTMLElement>(`[data-id="${it.id}"]`)!;
+  /** Sa puce dans le tiroir ; aucune quand il montre les univers. */
+  const inTray = (it: Item) => tray.querySelector<HTMLElement>(`[data-id="${it.id}"]`);
   const fly = async (it: Item, ghosts = 0) => {
-    if (reducedMotion()) return null;
-    const from = inTray(it), a = from.getBoundingClientRect(), b = spot(it).getBoundingClientRect();
+    const from = inTray(it);
+    if (reducedMotion() || !from) return null;
+    const a = from.getBoundingClientRect(), b = spot(it).getBoundingClientRect();
     const el = from.cloneNode(true) as HTMLElement;
     el.className = `notion su-fly ${owns(it) ? "ok" : "off"}`;
     el.querySelector(".su-tag")?.remove();
@@ -389,11 +468,11 @@ function pageA(): HTMLElement {
   /** Elle se branche : claquement, puis l'impulsion. */
   const plug = async (it: Item, ghosts = 0) => {
     kit.trial = {};
-    const before = whole();
+    const before = plugged();
     const i = SOCK.findIndex((s) => s.id === it.slot), to = spot(it);
     (await fly(it, ghosts))?.el.remove();
     plugIn(it);
-    kit.trial = {};
+    kit.trial = wear();
     void requestSync(false);
     applyUni(cpu, paint);
     paint();
@@ -402,17 +481,17 @@ function pageA(): HTMLElement {
     vibrate(18);
     if (i >= 0) pulse(i);
     else if (!reducedMotion()) { cpu.style.setProperty("--c", "#f0b429"); again(cpu, "hot", 700); }
-    const now = whole();
+    const now = plugged();
     if (now && now !== before) window.setTimeout(() => boot(now), 450);
   };
   /** Verrouillée : elle touche l'emplacement (l'aperçu s'allume), puis elle est renvoyée dans le tiroir. */
   const refuse = async (it: Item) => {
     const f = await fly(it), to = spot(it);
-    kit.trial = { [it.slot]: it.id };
+    kit.trial = view ? wear() : { [it.slot]: it.id };
     applyUni(to, paint);
     sound.sfx("erase");
+    if (!reducedMotion()) again(to, "deny", 500);
     if (!f) return;
-    again(to, "deny", 500);
     // le retour n'empêche pas de toucher une autre puce
     void f.back().then(() => { const l = inTray(it)?.querySelector<HTMLElement>(".su-lock"); if (l) again(l, "shake", 400); });
   };
@@ -422,7 +501,12 @@ function pageA(): HTMLElement {
     lock = true;
     scr.stop();
     pick = it;
-    tray.querySelectorAll<HTMLElement>(".notion").forEach((b) => b.classList.toggle("on", b.dataset.id === it.id));
+    if (view) {
+      worldCard = false;
+      slot = it.slot;
+      scr.rest(slot);
+      paint();
+    } else tray.querySelectorAll<HTMLElement>(".notion").forEach((b) => b.classList.toggle("on", b.dataset.id === it.id));
     tell(it);
     offer(it);
     await (owns(it) ? plug(it) : refuse(it));
@@ -432,18 +516,21 @@ function pageA(): HTMLElement {
     if (pick === it && !lock) void scr.play(it.slot);
   };
   const next = () => { const q = queued; queued = null; q?.(); return Boolean(q); };
-  /** Les 8 puces partent du bouton, une par emplacement ; le décor en dernier : la page change alors d'univers. */
+  /** Les puces possédées de l'univers partent du bouton, une par emplacement ; le décor en dernier : la page change alors d'univers. */
   const plugAll = async (id: Uni) => {
     if (lock) { queued = () => void plugAll(id); hurry?.(); cur?.finish(); return; }
     lock = plugging = true;
     scr.stop();
-    const from = all.getBoundingClientRect(), x = from.left + from.width / 2, y = from.top + from.height / 2, still = reducedMotion();
+    const btn = view ? info.querySelector<HTMLElement>(".cmd-p") : null, mine = ownedIn(id).map((it) => it.slot);
+    const from = (btn ?? all).getBoundingClientRect(), x = from.left + from.width / 2, y = from.top + from.height / 2, still = reducedMotion();
     const before = Object.fromEntries(SLOTS.map((s) => [s.id, eq(s.id)]));
     plugAllIn(id); // enregistré dès l'appui : quitter pendant l'animation ne perd rien
     void requestSync(false);
-    kit.trial = still ? {} : before; // l'écran garde l'ancien setup, chaque puce le change en arrivant
-    all.classList.add("go");
+    kit.trial = still ? wear() : before; // l'écran garde l'ancien setup, chaque puce le change en arrivant
+    if (btn) btn.style.visibility = "hidden";
+    else all.classList.add("go");
     for (const [i, s] of (still ? [] : [...SOCK, slotOf("decor")]).entries()) {
+      if (!mine.includes(s.id)) continue;
       const it = itemOf(s.id, id), to = spot(it), b = to.getBoundingClientRect();
       const dx = b.left + b.width / 2 - x, dy = b.top + b.height / 2 - y;
       const el = h("span", { class: "su-flychip", "aria-hidden": "true", style: `left:${x}px;top:${y}px` }, art(it));
@@ -462,7 +549,7 @@ function pageA(): HTMLElement {
       dress(scr.el);
       lay();
     }
-    kit.trial = {};
+    kit.trial = wear(); // l'univers choisi reste à l'écran
     plugging = false;
     slot = "decor";
     pick = itemOf("decor", id);
@@ -471,7 +558,7 @@ function pageA(): HTMLElement {
     if (still) sound.sfx("plug");
     else { flash(); again(mobo, "quake", 400); again(cpu, "hot", 700); vibrate([20, 40, 90]); }
     lock = false;
-    window.setTimeout(() => mobo.isConnected && boot(id), still ? 0 : 650);
+    if (plugged() === id) window.setTimeout(() => mobo.isConnected && boot(id), still ? 0 : 650);
     next();
   };
   /** La soudure a pris : la fête sur le bouton et l'aperçu, puis la puce file se brancher. */
@@ -481,7 +568,7 @@ function pageA(): HTMLElement {
     if (!install(it)) return paint();
     lock = true;
     scr.stop();
-    const b = inTray(it), still = reducedMotion();
+    const b = inTray(it) ?? spot(it), still = reducedMotion();
     b.classList.add("open");
     top.settle();
     info.querySelector(".su-price")?.replaceWith(h("span", { class: "su-on" }, "✓ branchée"));
@@ -523,15 +610,7 @@ function pageA(): HTMLElement {
     kit.trial = {};
   }
   new ResizeObserver(lay).observe(mobo);
-  return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tray)), all);
+  return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tabs.el, tray)), all, nextBar(all));
 }
 
 export const setupPage = () => { kit.trial = {}; return pageA(); };
-
-/** Le bouton de l'accueil, à côté de Notions. */
-export function setupButton(): HTMLElement {
-  const n = countOwned(), can = canAfford();
-  return h("a", { class: "btn nbtn", href: "#/setup" },
-    h("span", { class: "nbtn-icon", "aria-hidden": "true", html: `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - (n / CHIP_COUNT) * 100}" transform="rotate(-90 18 18)" style="stroke:#3fb950"/></svg>${CPU.replace("<svg", '<svg class="nbtn-deck"')}` }),
-    "Setup ", h("small", { class: "muted nbtn-count" }, `${n}/${CHIP_COUNT}`), can ? h("span", { class: "sr-only" }, ", une puce à ta portée") : null, can ? h("span", { class: "ab-dot", "aria-hidden": "true" }) : null);
-}

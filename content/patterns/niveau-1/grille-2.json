@@ -4,96 +4,73 @@
   "title": "Anatomie d'un patron",
   "branch": "docs/anatomie",
   "seed": 78,
-  "dense": true,
-  "mystery": {
-    "answer": "PATRON",
-    "clue": "Solution éprouvée et nommée à un problème de conception qui revient souvent.",
-    "fact": "En anglais, on dit « design pattern » ; le mot français vient du patron de couture."
-  },
+  "mystery": {"answer": "TEMPLATE", "clue": "Gabarit à trous : le squelette est fixe, les détails changent.", "fact": "La « méthode patron » fixe les étapes d'un algorithme et laisse les sous-classes en remplir certaines."},
   "words": [
-    {
-      "answer": "INTENTION",
-      "clue": "Première rubrique d'un patron dans le livre du GoF : en une phrase, ce qu'il permet.",
-      "alt": ["Le « à quoi ça sert » d'un patron, résumé en une phrase."],
-      "fact": "Deux patrons au code presque identique peuvent différer seulement par elle : Proxy et Décorateur."
-    },
-    {
-      "answer": "PROBLEME",
-      "clue": "Ce qu'un patron résout : une difficulté de conception qui revient d'un projet à l'autre.",
-      "alt": ["Sans lui, appliquer un patron n'a pas de sens : on cherche d'abord ce qui coince."],
-      "fact": "Partir de lui, et pas du patron, évite d'en mettre partout « pour faire propre »."
-    },
-    {
-      "answer": "SOLUTION",
-      "clue": "Dans un patron, la partie qui décrit les classes, leurs rôles et leurs liens.",
-      "alt": ["La réponse générique d'un patron, à adapter à chaque projet."],
-      "fact": "Ce n'est pas du code à copier : c'est un plan qu'on adapte au contexte."
-    },
-    {
-      "answer": "CONSEQUENCE",
-      "clue": "Avantages et inconvénients d'un patron, listés pour décider s'il vaut le coup.",
-      "alt": ["Rubrique qui dit ce qu'un patron coûte : plus de classes, plus d'indirection…"],
-      "fact": "Tout patron en a : souplesse gagnée contre complexité ajoutée."
-    },
-    {
-      "answer": "CONTEXTE",
-      "clue": "La situation dans laquelle un patron s'applique, et celle où il ne s'applique pas.",
-      "alt": ["Les conditions d'usage d'un patron : taille du projet, besoins de changement…"],
-      "fact": "Un bon patron dans un mauvais contexte devient un anti-patron."
-    },
-    {
-      "answer": "CATALOGUE",
-      "clue": "Le livre du GoF en est un : 23 patrons rangés par famille, chacun décrit pareil.",
-      "alt": ["Recueil de patrons classés, où l'on cherche celui qui convient à son problème."],
-      "fact": "Le site Refactoring.Guru en propose un en français, avec des exemples en Java."
-    },
-    {
-      "answer": "JARGON",
-      "clue": "« On met un Observateur » : les patrons donnent aux équipes ce vocabulaire commun.",
-      "alt": ["Ensemble de noms partagés qui permet de décrire une conception en deux mots."],
-      "fact": "C'est un de leurs grands apports : on se comprend plus vite en revue de code."
-    },
-    {
-      "answer": "IDIOME",
-      "clue": "Tournure propre à un langage, plus petite qu'un patron, comme try-with-resources en Java.",
-      "alt": ["Façon habituelle d'écrire une chose dans un langage donné."],
-      "fact": "Un patron se transpose d'un langage à l'autre ; lui reste attaché au sien."
-    },
-    {
-      "answer": "GOF",
-      "clue": "Gamma, Helm, Johnson et Vlissides : la « bande des quatre », en sigle anglais.",
-      "alt": ["Sigle du « Gang of Four », les quatre auteurs du livre de référence de 1994."],
-      "fact": "Leur livre est l'un des plus cités de l'informatique."
-    },
-    {
-      "answer": "KISS",
-      "clue": "« Keep it simple » : face à deux solutions, on garde la plus simple qui marche.",
-      "alt": ["Principe qui rappelle qu'un patron n'a de valeur que s'il simplifie."],
-      "fact": "Il met en garde contre l'excès de patrons autant que contre le code brouillon."
-    },
-    {
-      "answer": "SINGLETON",
-      "clue": "Le patron le plus connu, et le plus critiqué : une seule instance pour toute l'appli.",
-      "alt": ["Patron de création souvent cité comme anti-patron quand il sert de variable globale."],
-      "fact": "Il complique les tests : on ne peut pas facilement remplacer l'instance unique."
-    },
-    {
-      "answer": "FABRIQUE",
-      "clue": "Patron de création : une méthode décide quelle classe instancier.",
-      "alt": ["Patron qui sépare le code qui crée les objets du code qui les utilise."],
-      "fact": "Le livre du GoF en distingue deux : la méthode de fabrique et la fabrique abstraite."
-    },
-    {
-      "answer": "STRATEGIE",
-      "clue": "Patron de comportement : un algorithme qu'on remplace par un autre sans toucher au code.",
-      "alt": ["Patron où plusieurs façons de faire partagent une interface et s'échangent."],
-      "fact": "En Java moderne, une simple lambda suffit souvent à l'écrire."
-    },
-    {
-      "answer": "CREATION",
-      "clue": "Une des trois familles du GoF, avec structure et comportement.",
-      "alt": ["Famille des patrons qui s'occupent de fabriquer les objets."],
-      "fact": "Singleton, Fabrique, Monteur et Prototype en font partie."
-    }
+    {"answer": "CACHE", "clue": "Ce qu'un Proxy garde sous la main pour ne pas rappeler l'objet réel à chaque fois.", "alt": ["Patron « ___-aside » : lire la copie, sinon la base, puis remplir la copie."], "fact": "Le difficile n'est pas de le remplir mais de savoir quand le vider."},
+    {"answer": "MEDIATOR", "clue": "Patron où un objet central fait communiquer les autres entre eux.", "alt": ["Une tour de contrôle : les avions ne se parlent pas directement."], "fact": "Il remplace un réseau de liens entre objets par une étoile."},
+    {"answer": "LAYER", "clue": "Niveau d'une application qui ne parle qu'à ses voisins, en anglais.", "alt": ["Présentation, métier, données : chacun est une ___."], "fact": "Une couche haute dépend de la couche basse, jamais l'inverse."},
+    {"answer": "SOLUTION", "clue": "Partie d'un patron qui répond au problème posé.", "alt": ["Problème, contexte, puis ___ : la trame d'un patron."], "fact": "Un patron décrit l'idée, jamais un code à copier tel quel."},
+    {"answer": "KISS", "clue": "Sigle de quatre lettres : préférer toujours la solution la plus simple.", "alt": ["Un `if` suffit ? Alors pas de patron : ce principe le rappelle."], "fact": "La formule est attribuée à l'ingénieur aéronautique Kelly Johnson."},
+    {"answer": "VISITOR", "clue": "Patron qui ajoute une opération à des classes sans les modifier.", "alt": ["`node.accept(exporter);` : `exporter` est un ___."], "fact": "Il repose sur le « double dispatch »."},
+    {"answer": "SWITCH", "clue": "Instruction à plusieurs branches, souvent remplaçable par le polymorphisme.", "alt": ["`___ (type) { case A -> a(); case B -> b(); }`"], "fact": "Répété à plusieurs endroits, il oblige à tout modifier pour un nouveau cas."},
+    {"answer": "IDIOM", "clue": "Tournure propre à un langage, plus petite qu'un patron de conception.", "alt": ["`try (var r = open()) {}` est un ___ de Java."], "fact": "Il ne se transpose pas forcément dans un autre langage."},
+    {"answer": "ROUTE", "clue": "Ce que suit un Front Controller pour confier une adresse au bon contrôleur (anglais).", "alt": ["`app.get(\"/users/:id\", show);` : on vient d'y déclarer une ___."], "fact": "Le contrôleur frontal s'en sert pour aiguiller les requêtes."},
+    {"answer": "PROBLEM", "clue": "Ce qu'un patron résout, décrit avant la solution, en anglais.", "alt": ["« Quand l'utiliser ? » : la question renvoie au ___ que le patron résout."], "fact": "Sans le problème, un patron n'est que de la complexité en plus."},
+    {"answer": "LOOSE", "clue": "Qualifie un couplage où les classes se connaissent le moins possible.", "alt": ["« ___ coupling » : on change l'un sans toucher l'autre."], "fact": "Les interfaces et l'injection de dépendances y mènent."},
+    {"answer": "INTENT", "clue": "Phrase courte qui dit ce qu'un patron cherche à obtenir, en anglais.", "alt": ["La première rubrique d'un patron dans le livre du GoF."], "fact": "Deux patrons au code identique se distinguent par elle."},
+    {"answer": "API", "clue": "Ce qu'une Façade simplifie : les opérations qu'un sous-système offre, en 3 lettres.", "alt": ["Patron « ___ Gateway » : une porte d'entrée unique devant les microservices."], "fact": "Une fois publiée et utilisée, elle devient difficile à changer."},
+    {"answer": "CLONING", "clue": "Action de copier un objet existant au lieu d'en construire un neuf, en anglais.", "alt": ["La technique du patron Prototype, en anglais."], "fact": "Copie superficielle ou profonde : le piège classique."},
+    {"answer": "UPDATE", "clue": "Méthode qu'un sujet appelle sur ses abonnés quand il change, en anglais.", "alt": ["`void ___(Event e);` dans l'interface de l'abonné."], "fact": "Le sujet peut pousser les données ou laisser l'abonné les chercher."},
+    {"answer": "STORE", "clue": "Objet central qui garde l'état d'une application côté interface, en anglais.", "alt": ["`___.dispatch(action)` : l'idée de Redux."], "fact": "Un seul endroit détient l'état : les vues ne font que le lire."},
+    {"answer": "PUSH", "clue": "Mode où le sujet envoie lui-même les données à ses abonnés, en anglais.", "alt": ["L'inverse du mode « pull »."], "fact": "Les notifications d'un téléphone portent ce nom."},
+    {"answer": "RECIPE", "clue": "Le Template Method la fige : des étapes suivies dans l'ordre, comme en cuisine (anglais).", "alt": ["Dans un « cookbook », chaque solution de conception prête à suivre."], "fact": "Un patron n'en est pas une : il s'adapte au contexte."},
+    {"answer": "SHIM", "clue": "Petite couche qui comble un écart entre deux versions d'une interface.", "alt": ["Le mot désigne une cale en menuiserie ; en code, un petit adaptateur."], "fact": "Elle est censée disparaître une fois la migration faite."},
+    {"answer": "INIT", "clue": "« Lazy ___ » : ne créer le Singleton qu'à son premier usage.", "alt": ["`static Db get() { if (db == null) ___(); return db; }`"], "fact": "En Java, le constructeur joue ce rôle."},
+    {"answer": "DATA", "clue": "« ___ Transfer Object » : le patron qui transporte des champs entre deux couches.", "alt": ["« ___ Mapper » : patron de Fowler qui sépare les objets métier de la base."], "fact": "Séparer les données de leur affichage est le point de départ de MVC."},
+    {"answer": "PARENT", "clue": "Dans un arbre d'objets, le nœud qui contient les autres.", "alt": ["`<ul><li>A</li></ul>` : pour le `li`, le `ul` est son ___."], "fact": "Garder ce lien facilite la remontée dans un composite."},
+    {"answer": "INSTANCE", "clue": "Ce que le Singleton limite à un seul exemplaire pour toute l'application.", "alt": ["`static Db get___()` : la méthode d'accès classique au Singleton."], "fact": "Le singleton en interdit une deuxième."},
+    {"answer": "GODCLASS", "clue": "Surnom anglais, en un mot, du monstre qui sait tout et fait tout dans le code.", "alt": ["3 000 lignes, 40 champs, tout passe par elle : une ___."], "fact": "Le remède : extraire des classes, une responsabilité à la fois."},
+    {"answer": "DEPEND", "clue": "Verbe anglais : avoir besoin d'une autre classe pour fonctionner.", "alt": ["« ___ on abstractions, not on concretions. »"], "fact": "C'est la phrase qui résume l'inversion des dépendances."},
+    {"answer": "QUEUE", "clue": "File où un Producteur dépose ses tâches pour le Consommateur (anglais).", "alt": ["`Blocking___<Task> tasks` relie les producteurs aux consommateurs."], "fact": "Une file de commandes permet de les exécuter plus tard."},
+    {"answer": "PROMISE", "clue": "Objet qu'on complète plus tard avec un résultat ou un échec, côté producteur.", "alt": ["`CompletableFuture` : version Java de la « ___ », qu'on peut compléter soi-même."], "fact": "En JavaScript, une fois tenue ou rompue, cette valeur ne change plus jamais d'état."},
+    {"answer": "WET", "clue": "Sigle moqueur d'un code où la même règle est écrite à plusieurs endroits.", "alt": ["La même formule de TVA collée dans trois classes : un code ___, à l'opposé de DRY."], "fact": "On le lit souvent « Write Everything Twice », soit « tout écrire deux fois »."},
+    {"answer": "CLEAN", "clue": "« ___ Architecture » : le domaine au centre, les dépendances pointent vers lui.", "alt": ["« ___ Code », le livre de Robert C. Martin sur les noms clairs et les petites fonctions."], "fact": "Dans cette architecture, la base de données et le web sont traités comme des détails remplaçables."},
+    {"answer": "COUPLING", "clue": "Degré de dépendance entre deux modules, qu'un bon design cherche à réduire.", "alt": ["Modifier `Invoice` oblige à retoucher `Mailer` et `Report` : signe d'un fort « ___ »."], "fact": "Un couplage nul est impossible : des modules qui ne se connaissent pas du tout ne coopèrent pas."},
+    {"answer": "FANIN", "clue": "Métrique : nombre de modules qui appellent ou utilisent un module donné.", "alt": ["30 classes importent `Money` et `Money` n'en importe aucune : son ___ vaut 30."], "fact": "Une valeur élevée signale une brique très réutilisée, mais aussi risquée à modifier."},
+    {"answer": "MOVE", "clue": "« ___ Method » : déplacer un comportement près des données qu'il manipule.", "alt": ["Remède au « Feature Envy » : `___ Method` vers la classe tant convoitée."], "fact": "Une méthode qui lit surtout les champs d'une autre classe est souvent mal rangée."}
+  ],
+  "layout": [
+    "2 2 across PROMISE",
+    "1 2 down UPDATE",
+    "4 2 across API",
+    "5 0 across WET",
+    "4 0 down SWITCH",
+    "8 0 across CLEAN",
+    "7 3 down CACHE",
+    "11 0 across LAYER",
+    "10 1 down PARENT",
+    "15 0 across STORE",
+    "15 0 down SHIM",
+    "17 0 across INSTANCE",
+    "11 4 down ROUTE",
+    "0 7 down PUSH",
+    "0 4 across COUPLING",
+    "0 4 down CLONING",
+    "6 4 across GODCLASS",
+    "6 10 down SOLUTION",
+    "13 9 across INIT",
+    "8 12 down MEDIATOR",
+    "15 6 across VISITOR",
+    "8 6 across PROBLEM",
+    "10 5 across INTENT",
+    "6 8 down LOOSE",
+    "6 6 down DEPEND",
+    "3 9 down DATA",
+    "4 8 across FANIN",
+    "3 11 down KISS",
+    "12 7 down RECIPE",
+    "13 9 down IDIOM",
+    "13 3 across QUEUE",
+    "17 9 across MOVE"
   ]
 }

@@ -1,54 +1,54 @@
 ---
 mot: SOURCE
-titre: Event Sourcing
-niveau: 3
-voir_aussi: [REJOUER, FLUX, CQRS, HISTORIQUE]
+titre: "Source d'un événement"
+niveau: 2
+voir_aussi: [CQRS]
 docs:
-  - titre: Martin Fowler – Event Sourcing
-    url: https://martinfowler.com/eaaDev/EventSourcing.html
+  - titre: "Documentation Java – EventObject"
+    url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/EventObject.html
 defis:
-  - affirmation: "En Event Sourcing, on corrige une erreur en modifiant l'événement fautif."
-    reponse: faux
-    explication: "On ajoute un événement de correction."
-    phrase: "On corrige par un nouvel événement, jamais en modifiant l'ancien."
-  - affirmation: "En Event Sourcing, l'état se déduit des événements stockés."
+  - affirmation: "La source d'un événement est l'objet qui l'émet."
     reponse: vrai
-    explication: "On ne stocke pas l'état lui-même."
-    phrase: "En Event Sourcing, l'état se déduit des événements stockés."
+    explication: "`getSource()` permet de le retrouver."
+    phrase: "La source émet, les abonnés réagissent."
+  - affirmation: "Une source doit connaître la classe de chaque abonné."
+    reponse: faux
+    explication: "Elle ne connaît que l'interface d'écoute."
+    phrase: "Faire dépendre la source d'une classe d'abonné précise."
 ---
 
 ## Définition
 
-Avec l'**Event Sourcing**, on ne stocke pas l'état d'un objet mais **la suite de ses événements** (déposé 50 €, retiré 20 €). L'état se **déduit** en les rejouant. On garde tout l'historique : on peut l'auditer ou bâtir de nouvelles vues.
+La **source** d'un événement est l'**objet qui l'émet** : les abonnés s'y inscrivent, puis elle les prévient. À ne pas confondre avec l'**Event Sourcing**, qui stocke la suite des événements au lieu de l'état.
 
 ## Analogie
 
-Un relevé bancaire : le solde n'est que la somme de toutes les opérations listées.
+La station de radio : elle émet, chacun choisit de l'écouter.
 
 ## En Java
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
+import java.util.EventObject;
 
-record Operation(String type, long montant) {}
+class Bouton {
+    EventObject clic() {
+        return new EventObject(this);   // this est la source
+    }
+}
 
-class JournalCompte {
-    private final List<Operation> evenements = new ArrayList<>();   // seule chose stockée
-    void ajouter(Operation o) { evenements.add(o); }                 // on n'efface jamais
-
-    long solde() {   // l'état se déduit
-        return evenements.stream().mapToLong(o -> o.type().equals("depot") ? o.montant() : -o.montant()).sum();
+class Demo {
+    boolean vientDe(Bouton b, EventObject e) {
+        return e.getSource() == b;
     }
 }
 ```
 
 ## Pièges courants
 
-- Modifier ou supprimer un événement stocké : on ajoute plutôt une correction.
-- Utiliser l'Event Sourcing pour une simple liste de contacts : le coût dépasse le gain.
+- Faire dépendre la source d'une classe d'abonné précise.
+- Oublier de se désabonner : la source garde une référence vers l'abonné.
 
 ## À retenir
 
-- En Event Sourcing, l'état se déduit des événements stockés.
-- On corrige par un nouvel événement, jamais en modifiant l'ancien.
+- La source émet, les abonnés réagissent.
+- `event.getSource()` dit qui a envoyé.

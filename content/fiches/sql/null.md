@@ -1,8 +1,8 @@
 ---
 mot: "NULL"
 titre: "NULL"
-niveau: 2
-voir_aussi: [WHERE, AGREGAT, CONTRAINTE]
+niveau: 1
+voir_aussi: [WHERE]
 docs:
   - titre: Documentation PostgreSQL – Comparison Functions and Operators
     url: https://www.postgresql.org/docs/current/functions-comparison.html

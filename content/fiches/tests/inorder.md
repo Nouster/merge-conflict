@@ -1,8 +1,8 @@
 ---
 mot: INORDER
 titre: InOrder
-niveau: 2
-voir_aussi: [VERIFY, MOCKITO, TIMES]
+niveau: 3
+voir_aussi: [MOCKITO, TIMES]
 docs:
   - titre: Mockito – Vérification dans l'ordre
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#in_order_verification

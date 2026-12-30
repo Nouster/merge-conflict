@@ -2,7 +2,7 @@
 mot: READINESS
 titre: Readiness
 niveau: 3
-voir_aussi: [HEALTH, LIVENESS, GRACEFUL]
+voir_aussi: [HEALTH]
 docs:
   - titre: Spring Boot – Kubernetes Probes
     url: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes

@@ -2,7 +2,7 @@
 mot: CRUD
 titre: CRUD
 niveau: 1
-voir_aussi: [REPOSITORY, REST, TABLE]
+voir_aussi: [REST, TABLE]
 docs:
   - titre: Spring Data JPA – CrudRepository
     url: https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html

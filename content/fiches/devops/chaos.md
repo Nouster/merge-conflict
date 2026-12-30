@@ -2,7 +2,7 @@
 mot: CHAOS
 titre: Chaos engineering
 niveau: 3
-voir_aussi: [RESILIENCE, POSTMORTEM, ALERTE]
+voir_aussi: [RESILIENCE, POSTMORTEM]
 docs:
   - titre: Principles of Chaos Engineering
     url: https://principlesofchaos.org/fr/

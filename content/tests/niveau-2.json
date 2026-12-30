@@ -4,110 +4,73 @@
   "title": "Doublures et couverture",
   "branch": "test/imiter",
   "seed": 10,
-  "dense": true,
-  "mystery": {
-    "answer": "ISOLATION",
-    "clue": "Ce que les doublures apportent à un test : il ne dépend plus du reste du système.",
-    "fact": "Un test isolé ne touche ni base de données, ni réseau, ni horloge : il donne le même résultat partout, à chaque fois."
-  },
+  "mystery": {"answer": "ISOLATION", "clue": "Qualité d'un test dont ni ses voisins ni le monde extérieur ne changent le résultat", "fact": "Sans elle, un test peut passer seul et échouer dans la suite complète."},
   "words": [
-    {
-      "answer": "MOCK",
-      "confusion": {"with": "STUB", "hint": "Celle-ci vérifie comment on l'a appelée."},
-      "clue": "Fausse dépendance qui vérifie comment on l'a appelée.",
-      "alt": ["Après le test, on lui demande : « as-tu bien été appelé avec ce client ? »"],
-      "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000."
-    },
-    {
-      "answer": "STUB",
-      "confusion": {"with": "MOCK", "hint": "Celle-ci répond, mais ne vérifie rien."},
-      "clue": "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier.",
-      "alt": ["`findById(1)` renvoie toujours le même client, préparé à l'avance."],
-      "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake."
-    },
-    {
-      "answer": "SPY",
-      "clue": "Fausse dépendance qui enveloppe un vrai objet pour observer ses appels.",
-      "alt": ["Avec Mockito, `___(new ArrayList<>())` : un vrai objet qu'on observe."],
-      "fact": "Avec Mockito, un spy appelle les vraies méthodes, sauf celles qu'on a explicitement remplacées."
-    },
-    {
-      "answer": "MOCKITO",
-      "clue": "La bibliothèque de doublures la plus utilisée en Java.",
-      "alt": ["La bibliothèque qu'on ajoute à JUnit pour créer de fausses dépendances en une ligne."],
-      "fact": "Son nom est un jeu de mots sur le mojito. Son logo montre d'ailleurs un verre de cocktail."
-    },
-    {
-      "answer": "BOUCHON",
-      "clue": "Nom français du stub.",
-      "alt": ["Fausse dépendance qui renvoie toujours la même réponse : nom français du stub."],
-      "fact": "On parle aussi de simulacre pour le mock. Dans la pratique, les équipes françaises gardent souvent les mots anglais."
-    },
-    {
-      "answer": "COUVERTURE",
-      "clue": "Part du code exécutée par les tests, en pourcentage.",
-      "alt": ["80 % ne veut pas dire 80 % de bugs en moins, mais 80 % du code exécuté."],
-      "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : un test sans assertion couvre du code sans rien vérifier."
-    },
-    {
-      "answer": "FIXTURE",
-      "clue": "État de départ préparé avant chaque test.",
-      "alt": ["Ce que prépare `@BeforeEach` avant chaque test."],
-      "fact": "En JUnit 5, @BeforeEach prépare la fixture avant chaque test et @AfterEach la nettoie après."
-    },
-    {
-      "answer": "PARAMETRE",
-      "clue": "Un test ___ tourne plusieurs fois avec des données différentes.",
-      "alt": ["Un test ___ reçoit ses données d'un `@CsvSource` ou d'un `@ValueSource`."],
-      "fact": "Avec @ParameterizedTest et @CsvSource, une seule méthode peut vérifier des dizaines de cas."
-    },
-    {
-      "answer": "REGRESSION",
-      "clue": "Ce qui marchait hier et ne marche plus aujourd'hui.",
-      "alt": ["Les tests automatiques la détectent quand un changement casse l'existant."],
-      "fact": "Les tests de non-régression sont la raison principale d'automatiser : on les relance à chaque modification."
-    },
-    {
-      "answer": "TDD",
-      "clue": "On écrit le test avant le code.",
-      "alt": ["Rouge, vert, refactor : la boucle de ce développement piloté par les tests."],
-      "fact": "Kent Beck dit avoir « redécouvert » le TDD : un vieux livre de programmation conseillait déjà d'écrire la sortie attendue avant le programme."
-    },
-    {
-      "answer": "DOUBLURE",
-      "clue": "Objet qui remplace une vraie dépendance pendant un test.",
-      "alt": ["Le terme générique pour toutes les fausses dépendances d'un test."],
-      "fact": "Le terme vient du cinéma : la doublure (stunt double) remplace l'acteur pour les scènes dangereuses."
-    },
-    {
-      "answer": "FAKE",
-      "clue": "Fausse dépendance avec une vraie implémentation simplifiée, comme une base en mémoire.",
-      "alt": ["Un `HashMap` qui joue le rôle du dépôt pendant les tests."],
-      "fact": "Une base H2 en mémoire à la place de PostgreSQL en est un exemple classique : rapide, mais son SQL n'est pas toujours identique."
-    },
-    {
-      "answer": "DUMMY",
-      "clue": "Fausse dépendance passée seulement pour remplir un argument, jamais utilisée.",
-      "alt": ["Un objet donné au constructeur pour que le code compile, que le test n'appelle jamais."],
-      "fact": "Gerard Meszaros a nommé cinq doublures en 2007 : dummy, stub, spy, mock et fake."
-    },
-    {
-      "answer": "VERIFY",
-      "clue": "Méthode qui contrôle, après le test, qu'une fausse dépendance a bien été appelée.",
-      "alt": ["`___(depot).save(client);`"],
-      "fact": "Avec never(), elle vérifie au contraire qu'un appel n'a jamais eu lieu : utile pour « ne pas envoyer d'email »."
-    },
-    {
-      "answer": "WHEN",
-      "clue": "`___(…).thenReturn(…)` : programmer la réponse d'une fausse dépendance.",
-      "alt": ["Elle ouvre la phrase « quand on t'appelle ainsi, renvoie ceci »."],
-      "fact": "Pour une méthode void, la syntaxe s'inverse : doThrow(…).when(objet).methode()."
-    },
-    {
-      "answer": "CAPTOR",
-      "clue": "Objet qui attrape l'argument reçu par une fausse dépendance, pour l'examiner.",
-      "alt": ["Il récupère l'objet passé à `save()` pour en contrôler les champs."],
-      "fact": "Avec l'extension JUnit 5 de Mockito, l'annotation @Captor le crée sans écrire forClass."
-    }
+    {"answer": "OUTCOME", "clue": "Ce qu'une exécution de test donne au final : réussie, échouée ou interrompue", "alt": ["Test fini : SUCCESSFUL, FAILED ou ABORTED en sont les trois valeurs possibles chez JUnit"], "fact": "JUnit distingue un test interrompu par une hypothèse non remplie d'un test en échec."},
+    {"answer": "MOCKITO", "clue": "Bibliothèque Java qui fabrique des doublures à la volée et vérifie leurs appels", "alt": ["`import org.___.ArgumentCaptor;`"], "fact": "Son nom et son logo font un clin d'œil au cocktail mojito."},
+    {"answer": "ANSWER", "clue": "Interface Mockito qui calcule la valeur renvoyée à l'appel, selon les arguments", "alt": ["Face à `thenReturn`, figé : `then___(inv -> inv.getArgument(0))`"], "fact": "Le code reçoit l'invocation complète : arguments, méthode appelée et doublure visée."},
+    {"answer": "ISOLATE", "clue": "Couper une classe de ses dépendances réelles pour qu'un échec n'accuse qu'elle", "alt": ["Débrancher base et réseau afin que seul le code visé puisse faire rougir le test"], "fact": "En débogage, réduire un bug au plus petit cas qui échoue suffit souvent à trouver sa cause."},
+    {"answer": "TICK", "clue": "Node : `mock.timers.___(1000)` fait avancer l'horloge simulée d'une seconde", "alt": ["Sinon : `clock.___(500)` déclenche les minuteries dues dans la demi-seconde"], "fact": "Avec une horloge simulée, une heure d'attente se teste en quelques millisecondes."},
+    {"answer": "SAMPLE", "clue": "jqwik : `arbitraire.___()` tire une valeur au hasard, pour voir ce qui est généré", "alt": ["Petit sous-ensemble représentatif d'un volume de données trop grand à tester en entier"], "fact": "Un extrait mal choisi cache des bugs : les cas rares y sont souvent absents."},
+    {"answer": "GOTO", "clue": "Playwright : `await page.___('/panier')` charge une adresse, sans aucun clic", "alt": ["Navigation directe vers une URL, souvent la première ligne d'un test de bout en bout"], "fact": "En Playwright, une réponse 404 ou 500 ne fait pas échouer cette navigation à elle seule."},
+    {"answer": "RESET", "clue": "Mockito : `___(depot)` efface les comportements et les appels d'une doublure", "alt": ["Remise à zéro d'une doublure en plein test, souvent signe d'un test trop long"], "fact": "La documentation de Mockito la déconseille : mieux vaut une doublure neuve par test."},
+    {"answer": "COOKIE", "clue": "Jeton de connexion que `storageState` sauvegarde pour les tests Playwright.", "alt": ["`await context.clear___s();` : repartir pour un test sans session mémorisée."], "fact": "Chaque contexte Playwright a les siens : deux tests ne partagent pas leur connexion."},
+    {"answer": "TIMES", "clue": "`verify(depot, ___(2)).save(any());` exige exactement deux appels", "alt": ["Mockito : fixe le nombre exact d'appels attendus, contrairement à `atLeast`"], "fact": "Un appel à `verify` sans précision équivaut à exiger un seul appel."},
+    {"answer": "SPECS", "clue": "Descriptions exécutables du comportement attendu (abréviation, au pluriel)", "alt": ["Surnom au pluriel des fichiers qu'un outil comme Jest ou Playwright exécute"], "fact": "Jest reconnaît par défaut les fichiers en `.test.js` comme ceux en `.spec.js`."},
+    {"answer": "TOGGLE", "clue": "Interrupteur qui active une fonction sans redéployer : on teste ses deux positions", "alt": ["Bascule d'un état à l'autre : une case à cocher cliquée deux fois le fait deux fois"], "fact": "Chaque interrupteur oublié double les chemins possibles : on le retire une fois stabilisé."},
+    {"answer": "DROP", "clue": "`ddl-auto=create-___` : Hibernate détruit le schéma à la fin des tests.", "alt": ["`___ TABLE commandes;` : script de nettoyage qui supprime la table d'essai."], "fact": "Sous MySQL, cet ordre valide la transaction : le rollback du test ne ramène rien."},
+    {"answer": "PARSE", "clue": "`Date.___('abc')` rend `NaN` : un cas d'entrée mal formée à tester.", "alt": ["`expect(() => JSON.___('{x')).toThrow(SyntaxError);`"], "fact": "En JSON, une clé sans guillemets doubles ou une virgule finale sont refusées."},
+    {"answer": "CAPTOR", "clue": "Objet Mockito qui retient l'argument reçu, pour l'examiner après le `verify`", "alt": ["`Argument___<Commande> c;` sert à relire ce que le collaborateur a reçu"], "fact": "Il s'utilise dans la vérification plutôt que dans la préparation des réponses."},
+    {"answer": "FORKS", "clue": "Vitest : `pool: '___'` lance les fichiers de test dans des processus fils", "alt": ["Processus enfants multiples, au lieu de threads partageant la même mémoire"], "fact": "Depuis Vitest 2, c'est le mode d'exécution par défaut."},
+    {"answer": "ROLE", "clue": "Playwright : `page.getBy___('button')` cible un élément par sa fonction ARIA", "alt": ["Ce qu'un lecteur d'écran annonce (bouton, lien, titre), base de sélecteurs stables"], "fact": "Un `<button>` en a un d'office ; une `<div>` cliquable n'en a aucun d'utile."},
+    {"answer": "LIMIT", "clue": "Seuil à ne pas dépasser, en anglais : testez juste avant, pile et juste après", "alt": ["SQL : `___ 1` ne garde qu'une ligne dans le résultat vérifié par le test"], "fact": "Beaucoup de bugs viennent d'un `<` écrit à la place d'un `<=`."},
+    {"answer": "PLUGIN", "clue": "Greffon ajouté à Maven ou Gradle pour brancher un outil au build, tel JaCoCo", "alt": ["`pytest-cov` en est un : il ajoute des options à l'outil sans modifier son code"], "fact": "pytest est lui-même en grande partie construit avec ses propres greffons."},
+    {"answer": "DYNAMIC", "clue": "Tests créés à l'exécution par `@TestFactory`, à l'opposé des méthodes `@Test`", "alt": ["`@TestFactory Stream<___Test> cas()` : la liste des cas naît à l'exécution"], "fact": "Les `@BeforeEach` entourent la fabrique, pas chacun des cas qu'elle produit."},
+    {"answer": "PARAMETER", "clue": "Variable déclarée par la méthode de test, remplie à chaque cas par `@CsvSource`", "alt": ["Dans la signature, il reçoit la valeur ; l'argument, lui, est ce qu'on transmet"], "fact": "JUnit convertit tout seul le texte d'un CSV en `int`, en énumération ou en date."},
+    {"answer": "BROWSER", "clue": "Playwright : fixture du programme lancé (Chromium, Firefox), hôte des contextes", "alt": ["`await ___.newContext();` crée une session vierge dans l'instance partagée"], "fact": "Ouvrir un contexte coûte bien moins cher que relancer le programme entier."},
+    {"answer": "CAPTURE", "clue": "`verify(depot).save(c.___());` attrape l'objet passé au collaborateur", "alt": ["Action de saisir au vol pour garder une trace : écran, trafic réseau, argument"], "fact": "Playwright peut photographier la page entière, même la partie hors de l'écran."},
+    {"answer": "BUDGET", "clue": "Plafond de poids ou de durée fixé d'avance : le pipeline échoue s'il est dépassé", "alt": ["Marge de pannes tolérée par un objectif de fiabilité : « error ___ »"], "fact": "Tant qu'il reste de la marge d'erreur, une équipe SRE peut continuer à livrer vite."},
+    {"answer": "STUBS", "clue": "Doublures aux réponses préparées, qui ne jugent pas les appels reçus (pluriel)", "alt": ["Ce que forment les `when(...).thenReturn(...)` : des réponses toutes prêtes"], "fact": "Mockito en mode strict signale ceux qui ne servent jamais."},
+    {"answer": "RUNNER", "clue": "Programme qui découvre les tests, les exécute et rapporte les résultats", "alt": ["Machine qui prend en charge les jobs d'un pipeline, hébergée ou chez vous"], "fact": "En JUnit 4, `@RunWith` le choisissait ; JUnit 5 l'a remplacé par des extensions."},
+    {"answer": "RATIO", "clue": "`<value>COVERED___</value>` : règle JaCoCo exprimée en proportion", "alt": ["Rapport entre deux quantités, comme lignes couvertes sur lignes totales"], "fact": "Un score de 90 % sur dix lignes et sur dix mille ne pèse pas le même risque."},
+    {"answer": "SHRINK", "clue": "Après un échec, réduire la donnée générée jusqu'au plus petit contre-exemple", "alt": ["jqwik, Hypothesis : passer d'une énorme liste fautive à `[0]`, quel verbe ?"], "fact": "Cette réduction transforme un échec illisible en un cas qu'on débogue à la main."},
+    {"answer": "SLO", "clue": "Cible de fiabilité qu'un test de charge vérifie, à distinguer du contrat SLA.", "alt": ["Visée interne comme « p95 < 200 ms », que les `thresholds` de k6 font respecter."], "fact": "Viser 100 % est presque toujours une erreur : plus rien ne pourrait changer."},
+    {"answer": "MODULE", "clue": "Fichier de code importable avec ses exports, que Jest peut doubler en bloc", "alt": ["`package.json` : `\"type\": \"___\"` fait lire les `.js` en syntaxe `import`"], "fact": "Jest remonte les appels à `jest.mock` au-dessus des `require` du fichier."},
+    {"answer": "ASSERTFALSE", "clue": "JUnit : `___(panier.estVide());` passe si le panier contient un article", "alt": ["Vérification JUnit qui échoue dès que la condition vaut `true`"], "fact": "Son message d'échec reste pauvre : une comparaison de valeurs en dit souvent plus."},
+    {"answer": "ROOT", "clue": "Sommet de l'arbre JUnit Platform ou du DOM, d'où descendent tous les nœuds", "alt": ["Cause première d'une panne : « ___ cause », à trouver avant de corriger"], "fact": "Dans un arbre informatique, on la dessine tout en haut, à l'envers d'une vraie plante."}
+  ],
+  "layout": [
+    "0 12 down OUTCOME",
+    "1 2 across MOCKITO",
+    "6 10 down ANSWER",
+    "6 6 across ISOLATE",
+    "17 7 across TICK",
+    "15 7 across SAMPLE",
+    "5 1 across GOTO",
+    "13 7 down RESET",
+    "3 2 down COOKIE",
+    "0 10 down TIMES",
+    "8 0 across SPECS",
+    "16 2 across TOGGLE",
+    "11 9 across DROP",
+    "11 12 down PARSE",
+    "1 4 down CAPTOR",
+    "12 0 across FORKS",
+    "0 8 down ROLE",
+    "2 8 across LIMIT",
+    "10 2 across PLUGIN",
+    "11 9 down DYNAMIC",
+    "10 2 down PARAMETER",
+    "8 6 across BROWSER",
+    "3 2 across CAPTURE",
+    "13 5 down BUDGET",
+    "8 4 down STUBS",
+    "13 7 across RUNNER",
+    "0 8 across RATIO",
+    "6 7 down SHRINK",
+    "4 10 across SLO",
+    "14 2 across MODULE",
+    "6 0 down ASSERTFALSE",
+    "18 2 across ROOT"
   ]
 }

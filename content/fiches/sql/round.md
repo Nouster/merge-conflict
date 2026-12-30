@@ -1,44 +1,46 @@
 ---
 mot: ROUND
 titre: ROUND
-niveau: 1
-voir_aussi: [AVG, ENTIER]
+niveau: 3
+voir_aussi: [CEIL, FLOOR]
 docs:
-  - titre: Documentation SQLite – Fonctions de base
-    url: https://www.sqlite.org/lang_corefunc.html#round
+  - titre: PostgreSQL – Fonctions mathématiques
+    url: https://www.postgresql.org/docs/current/functions-math.html
 defis:
-  - affirmation: "`ROUND(2.567)` vaut 2,57."
-    reponse: faux
-    explication: "Sans second argument, elle arrondit à l'entier : 3."
-    phrase: "Sans second argument, elle arrondit à l'entier."
-  - affirmation: "`ROUND(x, 2)` garde deux décimales."
+  - affirmation: "En PostgreSQL, `round` sur numeric départage les cas médians en s'éloignant de zéro."
     reponse: vrai
-    explication: "Pratique pour des montants en euros."
-    phrase: "`ROUND(x, 2)` garde deux décimales."
+    explication: "Pour numeric, 2.5 donne 3 : le .5 part vers l'extérieur de zéro."
+    phrase: "Pour numeric, un .5 part vers l'extérieur de zéro : `round(2.5)` donne 3."
+  - affirmation: "`ROUND` coupe simplement les décimales sans arrondir."
+    reponse: faux
+    explication: "`ROUND` arrondit au plus proche ; c'est `TRUNC` qui coupe sans arrondir."
+    phrase: "`TRUNC` coupe sans arrondir ; `ROUND` arrondit au plus proche."
 ---
 
 ## Définition
 
-**`ROUND(x, n)`** arrondit un nombre à `n` décimales. Sans `n`, elle arrondit à l'entier le plus proche.
+**`ROUND`** arrondit un nombre au nombre de décimales demandé, en prenant la valeur la plus proche. Le traitement des cas médians (un nombre qui finit par ,5) dépend du type de données et du moteur.
 
 ## Analogie
 
-Rendre la monnaie : on ne rend pas un millième d'euro, on arrondit au centime.
+Le caissier qui arrondit la monnaie au centime le plus proche : il ne tronque pas, il choisit le voisin le plus proche.
 
 ## En pratique
 
-```sql
-SELECT ROUND(2.567, 2);   -- 2.57
-SELECT ROUND(2.567);      -- 3.0
-SELECT ROUND(10 / 3.0, 1);  -- 3.3
+```text
+-- PostgreSQL
+SELECT round(2.5::numeric);        -- 3
+SELECT round(2.5::double precision); -- dépend de la plateforme (souvent 2)
 ```
 
 ## Pièges courants
 
-- Arrondir chaque ligne avant de faire un total : les petites erreurs s'additionnent.
-- Croire que l'arrondi change la valeur rangée : il ne change que le résultat affiché.
+- Pour numeric, un .5 part vers l'extérieur de zéro : `round(2.5)` donne 3.
+- Pour double precision, le cas médian dépend de la plateforme : ne pas s'y fier pour de l'argent, utiliser numeric.
 
 ## À retenir
 
-- `ROUND(x, 2)` garde deux décimales.
-- Sans second argument, elle arrondit à l'entier.
+- `ROUND` arrondit au plus proche ; `TRUNC` coupe sans arrondir.
+- Pour les montants, utiliser un type `numeric`.
+- Le mode d'arrondi des cas médians dépend du moteur.
+- `TRUNC` coupe sans arrondir ; `ROUND` arrondit au plus proche.

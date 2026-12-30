@@ -51,8 +51,20 @@ export function resetNotions() {
   }
 }
 
-// #435 Compteur vu à la dernière visite de l'accueil (carte « +N »).
-export const HOME_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-home:v1" : "merge-conflict:notions-home:v1";
+// #435 #692 Compteur vu à la dernière visite de l'accueil : la barre vers l'examen monte à partir de là.
+const HOME_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-home:v1" : "merge-conflict:notions-home:v1";
+
+/** Notions trouvées à la dernière visite de l'accueil (null : première visite) ; `now` les remplace. */
+export function takeNotionsShown(now: number): number | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HOME_KEY) ?? "null") as number | { n?: unknown } | null;
+    localStorage.setItem(HOME_KEY, JSON.stringify(now));
+    const n = raw && typeof raw === "object" ? raw.n : raw; // un objet avant #692
+    return typeof n === "number" ? n : null;
+  } catch {
+    return null;
+  }
+}
 
 // #169 Fiches lues : une notion débloquée mais jamais ouverte garde un point vert sur la page Notions.
 const READ_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-read:v1" : "merge-conflict:notions-read:v1";

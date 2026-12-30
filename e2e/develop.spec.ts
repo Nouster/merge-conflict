@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { exam, holdAbort, playable } from "./examen-helpers";
-import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, pressMerge } from "./helpers";
 
 // Site de test (build develop) : bandeau visible et progression séparée de la production.
 test("site develop : bandeau, titre et progression à part", async ({ page }) => {
@@ -63,13 +63,13 @@ test("site develop : le mode test débloque les niveaux et les puces sans rien e
   const sw = page.getByRole("switch", { name: "Tout débloquer" });
   await expect(sw).toHaveAttribute("aria-checked", "false");
   await page.goto("./");
-  await expect(page.locator("[data-locked=true]").first()).toBeVisible();
+  await expect(page.locator(".gg-lv.locked").first()).toBeVisible();
   await page.goto("./#/reglages");
   await sw.click();
   await expect(sw).toHaveAttribute("aria-checked", "true");
   await page.goto("./");
-  await expect(page.locator(".gg-row").first()).toBeVisible();
-  await expect(page.locator("[data-locked=true]")).toHaveCount(0);
+  await expect(page.locator(".gg-lv").first()).toBeVisible();
+  await expect(page.locator(".gg-lv.locked")).toHaveCount(0);
   await page.goto("./#/setup");
   await expect(page.locator(".su-lock")).toHaveCount(0);
   const owned = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:setup:v1"));
@@ -79,13 +79,14 @@ test("site develop : le mode test débloque les niveaux et les puces sans rien e
 test("site develop : grade imposé, outils en partie et Hotfix à la demande", async ({ page }) => {
   await page.goto("./#/reglages");
   await page.getByRole("switch", { name: "Outils en partie" }).click();
-  await page.getByRole("switch", { name: "Jetons à volonté" }).click();
+  await page.getByRole("switch", { name: "Debugs à volonté" }).click();
   await page.getByRole("switch", { name: "Points à volonté" }).click();
   await page.getByRole("combobox", { name: "Grade imposé" }).selectOption("3");
 
   await page.goto("./#/poo/1");
   await page.getByLabel("Outils de test").click();
   await page.getByRole("button", { name: "Finir" }).click();
+  await pressMerge(page);
   await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20000 });
   const seen = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:grade-seen:v2"));
   expect(seen).not.toBe("3");
@@ -116,7 +117,7 @@ test("#567 mode test : choisir un grade rouvre son examen, même refusé avant",
   await page.getByRole("button", { name: "Commencer l'examen Développeur·se" }).click();
   await playable(page);
   await holdAbort(page);
-  await page.getByRole("button", { name: "Revenir aux grilles" }).click();
+  await page.getByRole("button", { name: "Retour aux branches" }).click(); // #718
   await expect(page.getByRole("region", { name: "Examen Développeur·se" })).toBeVisible(); // refusé : l'attente
 
   await impose("Développeur·se");
@@ -125,4 +126,15 @@ test("#567 mode test : choisir un grade rouvre son examen, même refusé avant",
   await expect(exam.star(page, 3)).toBeVisible();
   // la vraie progression n'a rien vu
   expect(await page.evaluate(() => localStorage.getItem("merge-conflict:develop:exams:v1"))).toBe("{}");
+});
+
+test("#599 la barre de test se cache pendant la saisie du merge final, le ✕ reste accessible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:develop:game-tools:v1", "1"));
+  await page.goto("./#/git/1");
+  await expect(page.locator(".testbar")).toBeVisible();
+  await page.locator(".merge-chip").click();
+  await expect(page.locator(".testbar")).toBeHidden();
+  await page.getByRole("button", { name: "Retour à la grille" }).click();
+  await expect(page.locator(".testbar")).toBeVisible();
 });

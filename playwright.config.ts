@@ -9,8 +9,8 @@ const folds = JSON.stringify(
 const onboarded = {
   cookies: [],
   origins: [
-    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:folds:v1", value: folds }] },
-    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:folds:v1", value: folds }] },
+    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:xp-screen:v1", value: "off" }, { name: "merge-conflict:folds:v1", value: folds }, { name: "merge-conflict:points-scale:v1", value: "5" }] },
+    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:xp-screen:v1", value: "off" }, { name: "merge-conflict:develop:folds:v1", value: folds }, { name: "merge-conflict:develop:points-scale:v1", value: "5" }] },
   ],
 };
 
@@ -21,8 +21,8 @@ const sweep = (name: string, use: object) => [{ name: `balayage-${name}`, use, t
 // Tests de bout en bout : on joue vraiment les grilles sur le site construit (vite preview).
 export default defineConfig({
   testDir: "e2e",
-  timeout: 60_000,
-  expect: { timeout: 10_000 }, // les animations (pipeline, pull request) durent quelques secondes
+  timeout: 120_000, // #615 les grilles font 32 mots : une partie entière dépasse 60 s sur une machine de CI chargée
+  expect: { timeout: 15_000 }, // les animations (pipeline, pull request, ◆ gardés en fin de grille #671) durent quelques secondes
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -34,6 +34,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   // #174 Les tests partent d'un joueur qui a déjà passé git init, sans bulles « hint: » (onboarding.spec les teste)
+  // #633 … et déjà au barème v5 (bareme-passage.spec teste le passage)
   projects: [
     { name: "ordinateur", use: { ...devices["Desktop Chrome"] }, testIgnore: /(mobile|develop)\.spec/ },
     { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /mobile\.spec/ },

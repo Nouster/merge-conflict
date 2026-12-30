@@ -2,49 +2,46 @@
 mot: PMD
 titre: PMD
 niveau: 3
-voir_aussi: [SPOTBUGS, CHECKSTYLE, ANALYSE]
+voir_aussi: []
 docs:
-  - titre: PMD – Documentation
-    url: https://pmd.github.io/
+- titre: Documentation PMD
+  url: https://pmd.github.io/
 defis:
-  - affirmation: "PMD ne sert qu'à Java."
-    reponse: faux
-    explication: "Il analyse aussi d'autres langages, comme Apex ou JavaScript."
-    phrase: "PMD analyse aussi d'autres langages que Java."
-  - affirmation: "Son module CPD détecte le code copié-collé."
-    reponse: vrai
-    explication: "Copy/Paste Detector."
-    phrase: "Le module CPD de PMD détecte le code copié-collé."
+- affirmation: Le jeu de règles se configure selon le projet.
+  reponse: vrai
+  explication: L'analyse statique examine le code sans l'exécuter.
+  phrase: L'analyse statique examine le code sans l'exécuter.
+- affirmation: Un code sans alerte PMD est forcément correct.
+  reponse: faux
+  explication: L'analyse statique ne remplace pas les tests.
+  phrase: 'Croire qu''un rapport vide prouve que le code est juste : l''analyse statique ne remplace pas les tests.'
 ---
 
 ## Définition
 
-**PMD** est un analyseur de code source qui repère les **mauvaises pratiques** : variables inutilisées, `catch` vides, code trop complexe. Son module **CPD** (*Copy/Paste Detector*) trouve le **code dupliqué**.
+PMD est **un analyseur statique qui inspecte le code source** à la recherche de mauvaises pratiques. Il signale des défauts avant toute exécution.
 
 ## Analogie
 
-Un inspecteur qui fait le tour du chantier avec sa liste : fil qui dépasse, outil oublié, mur en double.
+Un correcteur qui relit le manuscrit sans attendre que la pièce soit jouée.
 
-## En Java
+## En pratique
 
-```java
-class Import {
-    void charger() {
-        try {
-            System.out.println("chargement");
-        } catch (Exception e) {
-            // PMD : bloc catch vide, l'erreur est avalée sans trace
-        }
+```text
+public class Panier {
+    int total(int prix) {
+        int remise = 10; // variable locale jamais lue, signalée par PMD
+        return prix;
     }
 }
 ```
 
 ## Pièges courants
 
-- Laisser un `catch` vide : l'erreur disparaît sans laisser de trace.
-- Ignorer le code dupliqué signalé par CPD.
+- Croire qu'un rapport vide prouve que le code est juste : l'analyse statique ne remplace pas les tests.
+- Activer toutes les règles d'un coup : choisir un jeu de règles utile à l'équipe.
 
 ## À retenir
 
-- Le module CPD de PMD détecte le code copié-collé.
-- PMD analyse aussi d'autres langages que Java.
+- L'analyse statique examine le code sans l'exécuter.
+- Il se branche dans le build Maven ou Gradle.

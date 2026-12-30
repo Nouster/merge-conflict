@@ -2,7 +2,7 @@
 mot: JAR
 titre: Fichier JAR
 niveau: 1
-voir_aussi: [ARCHIVE, LIVRABLE, TARGET]
+voir_aussi: [ARCHIVE, TARGET]
 docs:
   - titre: Oracle – JAR File Overview
     url: https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html

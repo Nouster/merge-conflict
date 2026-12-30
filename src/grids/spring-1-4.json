@@ -5,182 +5,146 @@
   "grid": 4,
   "title": "Configurer et surveiller",
   "branch": "chore/config",
-  "dense": true,
-  "width": 11,
-  "height": 16,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "PORT",
     "clue": "`server.___=8081` : le numéro qui dit sur quelle porte l'appli écoute.",
     "fact": "En dessous de 1024, ces numéros sont réservés : écouter dessus demande des droits d'administrateur sous Linux.",
     "cells": [
       [
-        9,
+        12,
         0
       ],
       [
-        0,
-        5
+        1,
+        6
       ],
       [
-        14,
+        18,
         8
       ],
       [
         6,
-        8
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 2,
-      "answer": "AUTOWIRED",
-      "clue": "`@___ private Horloge horloge;` : le conteneur remplit ce champ.",
+      "col": 6,
+      "answer": "MAPPING",
+      "clue": "Lien posé entre une URL et la méthode Java qui la traite : `@Get___(\"/chats\")`.",
       "alt": [
-        "`@___ public Chat(Gamelle g)` : annotation d'un constructeur d'injection."
+        "`@Request___(\"/api\")` sur la classe : préfixe commun à toutes ses URL."
       ],
-      "fact": "Sur un champ privé, Spring utilise la réflexion : en test, il vaut mieux passer par le constructeur."
+      "fact": "`@GetMapping` n'est qu'un raccourci de `@RequestMapping(method = GET)`."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 7,
-      "answer": "SCAN",
-      "clue": "`NoSuchBeanDefinitionException` : la classe est hors des paquets que le ___ explore.",
+      "row": 2,
+      "col": 0,
+      "answer": "SESSION",
+      "clue": "`spring-___-data-redis` : partage entre instances l'état d'un utilisateur connecté",
       "alt": [
-        "Classe annotée oubliée : son paquet n'est pas sous celui du `main`, donc non détectée."
+        "`___CreationPolicy.STATELESS` : Spring Security ne crée alors aucun état serveur"
       ],
-      "fact": "On peut l'élargir avec `scanBasePackages` dans `@SpringBootApplication`."
+      "fact": "C'est l'opposé d'une API sans état, qui ne garde rien."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "BANNER",
-      "clue": "`spring.main.___-mode=off` : coupe le dessin de démarrage dans la console.",
+      "row": 2,
+      "col": 8,
+      "answer": "CLEAN",
+      "clue": "Commande Maven qui supprime le dossier target des builds précédents",
       "alt": [
-        "Le premier bloc affiché à chaque lancement, avant les lignes de log."
+        "Action qui vide le répertoire de build avant une nouvelle compilation"
       ],
-      "fact": "On le coupe souvent dans les tests pour garder des sorties lisibles."
+      "fact": "Une commande Maven de nettoyage supprime en général le dossier target."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "STARTER",
-      "clue": "« package ...web.bind does not exist » : il manque `spring-boot-___-web` dans le pom.",
+      "row": 4,
+      "col": 1,
+      "answer": "INDENT",
+      "clue": "Retrait qui, dans `application.yml`, place `port` sous `server` pour Spring",
       "alt": [
-        "Il manque ce lot de dépendances « tout-en-un » : les classes web sont introuvables."
+        "`spring.jackson.serialization.___-output` : met en forme le JSON renvoyé"
       ],
-      "fact": "Un seul oubli peut faire échouer toute la compilation : c'est la première chose à vérifier."
+      "fact": "En YAML, les tabulations sont interdites pour décaler les lignes."
     },
     {
-      "number": 9,
+      "number": 11,
       "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "PROFIL",
-      "clue": "Jeu de réglages nommé (`dev`, `prod`) qu'on active selon l'endroit où tourne l'appli.",
+      "row": 6,
+      "col": 6,
+      "answer": "RESTART",
+      "clue": "Relancer l'application automatiquement quand une classe change, en développement",
       "alt": [
-        "`application-prod.yml` ne s'applique que si celui-ci est actif."
+        "Fonction de DevTools qui recrée le contexte Spring à chaud, sans relancer à la main"
       ],
-      "fact": "On l'active avec `spring.profiles.active=prod`, ou la variable `SPRING_PROFILES_ACTIVE`."
+      "fact": "Spring Boot DevTools désactive le redémarrage automatique dans les jars de production."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 12,
-      "col": 6,
-      "answer": "VALUE",
-      "clue": "Annotation qui lit une clé du fichier de config et la place dans un champ.",
+      "row": 7,
+      "col": 0,
+      "answer": "ROOT",
+      "clue": "Logger parent de tous les autres, qui fixe le niveau par défaut des logs",
       "alt": [
-        "`@___(\"${app.nom}\") String nom;` lit la clé `app.nom`."
+        "Logger de niveau général, utilisé quand aucun logger plus précis ne s'applique"
       ],
-      "fact": "On peut donner un défaut : `${app.nom:Inconnu}` s'utilise si la clé est absente."
+      "fact": "Spring Boot règle le niveau de ce logger sur INFO par défaut."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "LOGGER",
-      "clue": "Objet qui écrit les messages du programme avec un niveau : INFO, WARN, ERROR…",
+      "row": 8,
+      "col": 9,
+      "answer": "SEED",
+      "clue": "Donnée initiale chargée dans la base au démarrage, par exemple via data.sql",
       "alt": [
-        "`log.info(\"Commande {} reçue\", id)` : `log` est de ce type."
+        "Ensemble de lignes insérées au lancement pour que l'application ait des données de test"
       ],
-      "fact": "Préfère-le à `System.out.println` : on filtre par niveau, on horodate, on envoie vers un fichier."
+      "fact": "Spring Boot peut exécuter un fichier data.sql au démarrage pour insérer des données."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 2,
-      "answer": "ACTUATOR",
-      "clue": "Module qui expose l'état de l'appli (santé, métriques) via des URL comme `/health`.",
-      "alt": [
-        "`/___/health` répond `{\"status\":\"UP\"}` si l'appli va bien."
-      ],
-      "fact": "Par défaut seul `health` est exposé sur le web : les autres endpoints se déclarent exprès."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 2,
-      "col": 10,
-      "answer": "ENVIRONNEMENT",
-      "clue": "Lieu où tourne l'appli (poste, test, production) et qui donne ses variables.",
-      "alt": [
-        "`DB_PASSWORD` : une de ses variables, lue sans toucher au fichier de config."
-      ],
-      "fact": "Une variable `SERVER_PORT` remplace la clé `server.port` du fichier : l'environnement prime."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "DEVTOOLS",
-      "clue": "Dépendance de confort qui redémarre l'appli dès qu'une classe change.",
-      "alt": [
-        "`spring-boot-___` : actif en développement, retiré du jar final."
-      ],
-      "fact": "Il ne relance que les classes de ton projet, pas celles des bibliothèques : le redémarrage est rapide."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 8,
-      "answer": "CONTEXTE",
-      "clue": "`ctx.getBean(Chat.class)` : `ctx` est ce registre, qu'on réclame à la main.",
-      "alt": [
-        "On peut y lire la liste des beans : utile pour déboguer un bean introuvable."
-      ],
-      "fact": "Dans les tests Spring, il est mis en cache et réutilisé : démarrer le contexte coûte cher."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 6,
+      "number": 14,
+      "dir": "across",
+      "row": 9,
       "col": 0,
-      "answer": "PROPERTIES",
-      "clue": "Format de config à clés plates, face au YAML indenté.",
+      "answer": "SELECT",
+      "clue": "Instruction SQL qu'Hibernate émet quand `findById` va lire en base",
       "alt": [
-        "On y répète `spring.datasource.` sur chaque ligne, sans indentation."
+        "Avec `show-sql`, un N+1 répète cette instruction pour chaque entité liée"
       ],
-      "fact": "Si les deux fichiers existent, le `.properties` l'emporte sur le `.yml`."
+      "fact": "Une requête de lecture ne modifie jamais les données de la table."
     },
     {
-      "number": 10,
-      "dir": "down",
+      "number": 18,
+      "dir": "across",
       "row": 11,
-      "col": 3,
+      "col": 0,
+      "answer": "JVM",
+      "clue": "Machine virtuelle qui exécute le bytecode Java sur un système donné",
+      "alt": [
+        "Programme qui interprète le bytecode Java, distinct du compilateur javac"
+      ],
+      "fact": "Un même bytecode Java s'exécute sur toute plateforme disposant d'une machine virtuelle compatible."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
       "answer": "YAML",
       "clue": "Format de fichier de config à indentation, lu comme `application.yml`.",
       "alt": [
@@ -189,16 +153,275 @@
       "fact": "Son nom signifie « YAML Ain't Markup Language » ; une tabulation à la place des espaces casse le fichier."
     },
     {
-      "number": 11,
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "ACTIVE",
+      "clue": "Qualificatif d'un profil chargé au démarrage de l'application",
+      "alt": [
+        "Qualificatif d'un profil dont la configuration s'applique en ce moment"
+      ],
+      "fact": "Un profil inactif n'apporte aucune propriété à l'application."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "SECRET",
+      "clue": "`client-___` : en OAuth2 avec Spring Security, le mot de passe de l'application",
+      "alt": [
+        "`___KeySpec` : enveloppe Java de la clé HMAC donnée au `JwtDecoder` de Spring"
+      ],
+      "fact": "Une variable d'environnement permet de fournir un mot de passe sans le versionner."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "RECORD",
+      "clue": "Type Java immuable qui regroupe des données, avec constructeur et accesseurs générés",
+      "alt": [
+        "Classe concise pour transporter des données, par exemple un DTO de réponse"
+      ],
+      "fact": "Les champs d'un type de ce genre sont automatiquement private final."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "EXTERNAL",
+      "clue": "Configuration fournie hors du jar, par argument ou variable d'environnement",
+      "alt": [
+        "Mot qui désigne tout réglage qu'on peut changer sans recompiler l'application"
+      ],
+      "fact": "Spring Boot définit un ordre de priorité entre toutes ses sources de configuration."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "PREFIX",
+      "clue": "`@ConfigurationProperties(___ = \"app.mail\")` : regroupe des clés Spring",
+      "alt": [
+        "`spring.thymeleaf.___` : vaut `classpath:/templates/` par défaut"
+      ],
+      "fact": "Spring peut lier toutes les propriétés d'un même préfixe à une seule classe."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "MONITOR",
+      "clue": "Ce qu'Actuator aide à faire : suivre en continu santé et métriques de Spring",
+      "alt": [
+        "Rôle de Spring Boot Admin : garder l'œil sur tes instances grâce à leur Actuator"
+      ],
+      "fact": "Spring Boot Actuator expose des endpoints comme /actuator/health pour le suivi."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "IDE",
+      "clue": "Spring Tools s'installe dans VS Code ou Eclipse : quel type de logiciel (sigle) ?",
+      "alt": [
+        "DevTools : un Build dans cet environnement suffit à redémarrer l'appli (sigle)"
+      ],
+      "fact": "IntelliJ ne compile pas à chaque enregistrement : DevTools attend alors un Build."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "GENERATED",
+      "clue": "`@___Value` : la base ou JPA fournit l'identifiant d'une entité Spring",
+      "alt": [
+        "`___KeyHolder` : récupère avec `JdbcTemplate` l'identifiant créé par la base"
+      ],
+      "fact": "Avec IDENTITY, la base attribue l'identifiant au moment de l'insertion."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "STDOUT",
+      "clue": "Flux où Spring Boot écrit par défaut ses messages, repris par `docker logs`",
+      "alt": [
+        "Le `ConsoleAppender` de Logback, utilisé par Spring Boot, vise ce flux par défaut"
+      ],
+      "fact": "Spring Boot écrit ses logs sur la sortie standard par défaut."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "CLASS",
+      "clue": "Modèle Java décrivant les champs et méthodes d'un type d'objet",
+      "alt": [
+        "Bloc de code qui définit un type, dont les instances sont créées avec new"
+      ],
+      "fact": "Chaque fichier source Java ne peut contenir qu'un seul type public."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 10,
+      "answer": "PLACEHOLDER",
+      "clue": "Marqueur de la forme ${...} remplacé par une valeur de configuration",
+      "alt": [
+        "Espace réservé dans un fichier de configuration, résolu au démarrage"
+      ],
+      "fact": "Une valeur par défaut peut suivre deux-points dans ${...}."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "ARGS",
+      "clue": "`SpringApplication.run(App.class, ___)` : transmet la ligne de commande",
+      "alt": [
+        "`run(String... ___)` : ce que reçoit un `CommandLineRunner` de Spring Boot"
+      ],
+      "fact": "Spring Boot lit les paramètres de ligne de commande de la forme --cle=valeur."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "LIMIT",
+      "clue": "`___.of(10)` : borne le nombre de résultats d'une requête Spring Data",
+      "alt": [
+        "`findTop10By...` : Spring Data ajoute ce plafond à la requête SQL"
+      ],
+      "fact": "Borner un résultat évite de charger des milliers de lignes d'un coup."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "TRACE",
+      "clue": "Niveau de log le plus détaillé de Spring Boot, sous DEBUG",
+      "alt": [
+        "`java -jar app.jar --___` : Spring Boot affiche alors ses détails les plus fins"
+      ],
+      "fact": "Avec Micrometer Tracing, un identifiant `traceId` suit une requête d'un service Spring à l'autre."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "KEY",
+      "clue": "`@Cacheable(___ = \"#id\")` : choisit sous quel nom Spring range le résultat",
+      "alt": [
+        "`@Map___Column` : colonne JPA qui indexe une `Map` dans une entité"
+      ],
+      "fact": "En properties, la clé et la valeur sont séparées par = ou par :."
+    },
+    {
+      "number": 18,
       "dir": "down",
       "row": 11,
-      "col": 7,
-      "answer": "MAVEN",
-      "clue": "`<dependency>` dans le `pom.xml` : cet outil la télécharge depuis un dépôt central.",
+      "col": 0,
+      "answer": "JPA",
+      "clue": "Spécification Java qui décrit comment ranger des objets dans une base relationnelle.",
       "alt": [
-        "`./mvnw spring-boot:run` : démarre l'appli via cet outil."
+        "Sigle de la norme Java de persistance, devenue Jakarta Persistence."
       ],
-      "fact": "Son dépôt central héberge des millions d'artefacts, dont tous les starters de Boot."
+      "fact": "Depuis Jakarta EE 9, ses classes sont dans `jakarta.persistence` et plus `javax.persistence`."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "APPENDER",
+      "clue": "Composant de Logback qui décide où les messages de log sont écrits",
+      "alt": [
+        "Destination d'un log : console, fichier ou service distant"
+      ],
+      "fact": "Une même ligne de log peut être envoyée vers plusieurs destinations."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "DEVTOOLS",
+      "clue": "Dépendance de confort qui redémarre l'appli dès qu'une classe change.",
+      "alt": [
+        "`spring-boot-___` : actif en développement, retiré du jar final."
+      ],
+      "fact": "Il ne relance que les classes de ton projet, pas celles des bibliothèques : le redémarrage est rapide."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "CODE",
+      "clue": "`authorization____` : flux OAuth2 de Spring Security avec redirection",
+      "alt": [
+        "`getStatus___()` : donne le 404 ou le 200 porté par une `ResponseEntity`"
+      ],
+      "fact": "En OAuth2, ce code à usage unique est échangé contre un jeton, côté serveur."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "INFO",
+      "clue": "Niveau de log par défaut de Spring Boot, entre DEBUG et WARN",
+      "alt": [
+        "`/actuator/___` : expose la version ou le commit de ton application Spring"
+      ],
+      "fact": "Par défaut, le logger racine de Spring Boot affiche les étapes normales du démarrage."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 0,
+      "answer": "ROW",
+      "clue": "`___Mapper` : interface Spring JDBC qui transforme chaque ligne en objet",
+      "alt": [
+        "`BeanProperty___Mapper` : remplit un objet Java depuis un résultat SQL"
+      ],
+      "fact": "Une ligne correspond souvent à une entité JPA."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 5,
+      "answer": "DEV",
+      "clue": "Profil Spring type pour travailler en local, avant la production",
+      "alt": [
+        "Profil choisi sur son poste pour tester sans toucher aux vraies données"
+      ],
+      "fact": "Sans profil déclaré, Spring Boot utilise le profil default."
     }
-  ]
+  ],
+  "lock": {
+    "word": 14,
+    "keys": [
+      1,
+      3
+    ]
+  }
 }

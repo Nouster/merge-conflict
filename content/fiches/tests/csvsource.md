@@ -1,8 +1,8 @@
 ---
 mot: CSVSOURCE
 titre: "@CsvSource"
-niveau: 2
-voir_aussi: [PARAMETRE, LIMITE, EQUIVALENCE]
+niveau: 3
+voir_aussi: [EQUIVALENCE]
 docs:
   - titre: JUnit 5 – @CsvSource
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-parameterized-tests-sources-CsvSource

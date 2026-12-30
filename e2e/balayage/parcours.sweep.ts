@@ -63,11 +63,12 @@ test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) =>
   await typeText(page, info, "EAD");
   await submit(page, info);
   await expect(bubble).toContainText("6/9");
+  await checkScreen(page, info, "init-merge", { shot: true });
+  await ok();
+  await expect(bubble).toContainText("7/9");
   await checkScreen(page, info, "init-cascade", { shot: true });
   await typeText(page, info, "EG");
   await submit(page, info);
-  await expect(bubble).toContainText("7/9");
-  await checkScreen(page, info, "init-6", { shot: true });
   await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
   await expect(card).toBeVisible({ timeout: 20_000 });
@@ -92,6 +93,12 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   expect(close.x + close.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   await page.keyboard.press("Escape");
   await page.goto("./#/poo/1");
+  await expect(page.locator(".grid")).toBeVisible();
+  // #619 Sur téléphone, la barre d'une partie n'a plus de menu du profil : git help s'ouvre depuis l'accueil
+  if (await page.locator(".topbar.compact").count()) {
+    await expect(page.locator(".topbar .ab-av")).toHaveCount(0);
+    return;
+  }
   await page.locator(".topbar .ab-av").click();
   await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(term).toBeVisible();
@@ -111,12 +118,10 @@ test("examen de promotion : bouton, consigne, partie, refus et attente", async (
   await go.click();
   await playable(page);
   await checkScreen(page, info, "examen-partie", { shot: true });
-  expect((await examGrid(page, 8)).words).toHaveLength(16);
+  expect((await examGrid(page, 8)).words).toHaveLength(28);
   await expect(exam.card(page)).toBeVisible({ timeout: 20_000 }); // 12 secondes sans un mot
   await checkScreen(page, info, "examen-refuse", { shot: true });
-  const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });
-  await expect(back).not.toHaveAttribute("aria-disabled", "true");
-  await back.click();
+  await exam.card(page).getByRole("button", { name: "Retour aux branches" }).click(); // #718
   await expect(page.getByRole("region", { name: /^Examen/ })).toBeVisible();
   await checkScreen(page, info, "examen-attente", { shot: true });
 });

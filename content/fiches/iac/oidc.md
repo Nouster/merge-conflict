@@ -2,7 +2,7 @@
 mot: OIDC
 titre: OIDC
 niveau: 3
-voir_aussi: [ASSUMEROLE, IAM, VAULT]
+voir_aussi: [IAM, VAULT]
 docs:
   - titre: GitHub – Durcissement avec OpenID Connect
     url: https://docs.github.com/fr/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect

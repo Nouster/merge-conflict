@@ -1,8 +1,8 @@
 ---
 mot: IGNORE
-titre: INSERT OR IGNORE
+titre: "INSERT IGNORE"
 niveau: 2
-voir_aussi: [UPSERT, UNIQUE, DOUBLON]
+voir_aussi: [UPSERT, UNIQUE]
 docs:
   - titre: Documentation SQLite – ON CONFLICT
     url: https://www.sqlite.org/lang_conflict.html
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`INSERT OR IGNORE`** (SQLite) saute **en silence** une ligne qui viole une contrainte, au lieu d'échouer. PostgreSQL écrit `ON CONFLICT DO NOTHING`.
+**`INSERT IGNORE`** (MySQL) saute une ligne en erreur, comme un doublon, et ne laisse qu'un avertissement. SQLite écrit `INSERT OR IGNORE`, PostgreSQL `ON CONFLICT DO NOTHING`.
 
 ## Analogie
 

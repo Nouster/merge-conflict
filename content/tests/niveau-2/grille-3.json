@@ -4,108 +4,73 @@
   "title": "Mesurer la couverture",
   "branch": "ci/mesure",
   "seed": 3,
-  "dense": true,
-  "mystery": {
-    "answer": "COUVERTURE",
-    "clue": "Part du code exécutée pendant les tests, mesurée en pourcentage.",
-    "fact": "Elle dit ce qui a tourné, pas ce qui a été vérifié : un test sans assertion la fait monter."
-  },
+  "mystery": {"answer": "COVERAGE", "clue": "Part du code exécutée par les tests ; élevée, elle ne prouve pas leur qualité.", "fact": "Un test sans aucune assertion fait aussi monter ce chiffre : des lignes exécutées ne sont pas des lignes vérifiées."},
   "words": [
-    {
-      "answer": "SEUIL",
-      "clue": "Minimum de couverture sous lequel la construction échoue, par exemple 80 %.",
-      "alt": ["Limite fixée dans l'outil de mesure : en dessous, la CI refuse le code."],
-      "fact": "Le monter d'un coup pousse à écrire des tests vides : on l'augmente doucement."
-    },
-    {
-      "answer": "TAUX",
-      "clue": "Le ___ de couverture : 73 % des lignes exécutées par les tests.",
-      "alt": ["Pourcentage affiché en tête des résultats de couverture."],
-      "fact": "Un même code peut afficher 90 % pour les lignes et 60 % pour les branches."
-    },
-    {
-      "answer": "MORT",
-      "clue": "Code ___ : du code que rien n'appelle jamais, ni l'appli ni les tests.",
-      "alt": ["Se dit d'un code inutile que la mesure de couverture aide à repérer."],
-      "fact": "Plutôt que de le tester, on le supprime : Git le garde de toute façon."
-    },
-    {
-      "answer": "PARTIELLE",
-      "clue": "Couverture ___ : un `if` dont on n'a testé que le cas vrai, en jaune.",
-      "alt": ["Se dit d'un `if` dont un seul des deux chemins a été exécuté."],
-      "fact": "Les rapports la colorent en jaune, entre le vert (couvert) et le rouge (jamais exécuté)."
-    },
-    {
-      "answer": "METRIQUE",
-      "clue": "Mesure chiffrée du code ou des tests, comme la couverture ou la complexité.",
-      "alt": ["Nombre qui sert d'indicateur de qualité, à lire avec prudence."],
-      "fact": "Loi de Goodhart : quand elle devient un objectif, elle cesse d'être une bonne mesure."
-    },
-    {
-      "answer": "CIBLE",
-      "clue": "80 % est une ___ courante : un objectif, pas une garantie de qualité.",
-      "alt": ["Objectif de couverture qu'une équipe se fixe."],
-      "fact": "Google conseille de viser haut sur le code critique, sans chercher le même chiffre partout."
-    },
-    {
-      "answer": "EXCLURE",
-      "clue": "Retirer du calcul de couverture le code généré ou les classes de configuration.",
-      "alt": ["Ce qu'on fait des getters générés pour ne pas fausser la mesure."],
-      "fact": "En abuser gonfle le chiffre sans rien améliorer."
-    },
-    {
-      "answer": "DECISION",
-      "clue": "Couverture de ___ : chaque `if` a été vrai au moins une fois et faux au moins une fois.",
-      "alt": ["Plus exigeant que les lignes : chaque embranchement parcouru dans les deux sens."],
-      "fact": "Dans l'aviation, la norme DO-178C l'exige pour les logiciels les plus critiques."
-    },
-    {
-      "answer": "CONDITION",
-      "clue": "Dans `if (a && b)`, `a` et `b` en sont deux, chacune à tester vraie et fausse.",
-      "alt": ["Expression booléenne élémentaire, à l'intérieur d'un test `if`."],
-      "fact": "Couvrir chacune séparément demande plus de cas que couvrir la décision entière."
-    },
-    {
-      "answer": "CENT",
-      "clue": "Viser ___ % de couverture coûte cher et ne prouve pas l'absence de bug.",
-      "alt": ["Couverture totale, que peu d'équipes visent pour tout le code."],
-      "fact": "Un code couvert à ce chiffre peut contenir des bugs : rien n'oblige les tests à bien vérifier."
-    },
-    {
-      "answer": "TDD",
-      "clue": "Avec lui, la couverture vient toute seule : aucun code n'est écrit sans test.",
-      "alt": ["Méthode où chaque ligne naît pour faire passer un test qui échouait."],
-      "fact": "Les équipes qui le pratiquent dépassent souvent 90 % sans le chercher."
-    },
-    {
-      "answer": "REGRESSION",
-      "clue": "Les tests la repèrent seulement dans le code qu'ils couvrent.",
-      "alt": ["Un ancien comportement qui casse après un changement."],
-      "fact": "Une zone non couverte est une zone où elle passera inaperçue."
-    },
-    {
-      "answer": "PARAMETRE",
-      "clue": "Un test ___ couvre vite plusieurs branches avec un jeu de valeurs.",
-      "alt": ["Se dit d'un test lancé plusieurs fois avec des données différentes."],
-      "fact": "`@ValueSource(ints = {-1, 0, 1})` lance le même test trois fois."
-    },
-    {
-      "answer": "VALIDATION",
-      "clue": "La couverture ne la remplace pas : du code exécuté n'est pas du code juste.",
-      "alt": ["Vérifier que le logiciel répond bien au besoin réel."],
-      "fact": "Un test peut exécuter une ligne sans rien vérifier : il ne prouve rien."
-    },
-    {
-      "answer": "BUG",
-      "clue": "Une ligne en rouge, jamais exécutée par les tests, peut en cacher un.",
-      "alt": ["Défaut du programme, qu'une zone non testée laisse passer."],
-      "fact": "Les bugs se concentrent souvent dans le code le plus complexe : à couvrir en priorité."
-    },
-    {
-      "answer": "RAPPORT",
-      "clue": "Celui de JaCoCo colore chaque ligne : vert couverte, rouge jamais exécutée.",
-      "alt": ["Page HTML produite après les tests, ligne par ligne."],
-      "fact": "On l'ouvre souvent dans `target/site/jacoco/index.html`."
-    }
+    {"answer": "CONFIG", "clue": "Réglages du lanceur (`testDir`, `retries`), rangés à part du code des tests.", "alt": ["`playwright.___.ts` : fichier qui fixe projets, rapports et délais."], "fact": "Playwright peut rejouer la même suite sur plusieurs navigateurs grâce aux projets déclarés dans ce fichier."},
+    {"answer": "INJECT", "clue": "Fournir une dépendance de l'extérieur, pour qu'un test y glisse sa doublure.", "alt": ["Mockito : `@___Mocks` place les doublures dans l'objet testé."], "fact": "Avec une injection par constructeur, un test unitaire passe la doublure sans démarrer de framework."},
+    {"answer": "SESSION", "clue": "`scope=\"___\"` : la fixture pytest vit pendant toute l'exécution des tests.", "alt": ["Portée pytest la plus large : la fixture n'est créée qu'une fois pour la suite."], "fact": "pytest propose les portées `function`, `class`, `module`, `package` et `session`."},
+    {"answer": "BROKER", "clue": "Serveur de messages que Testcontainers démarre pour un test d'intégration.", "alt": ["`@EmbeddedKafka` en démarre un en mémoire pour les tests Spring."], "fact": "Testcontainers propose des modules prêts à l'emploi pour Kafka et RabbitMQ."},
+    {"answer": "EQUIVALENCE", "clue": "Complète « classe d'___ » : ses valeurs sont traitées pareil, une seule suffit", "alt": ["Âges trop bas, valides, trop hauts : quelles classes de test forme-t-on ainsi ?"], "fact": "On l'associe à l'analyse des valeurs limites, car les erreurs se nichent souvent aux frontières."},
+    {"answer": "AVG", "clue": "`SELECT ___(duree_ms) FROM executions;` : durée moyenne des tests.", "alt": ["k6 affiche `___=120ms` pour la durée moyenne des requêtes d'un test de charge."], "fact": "Sur zéro ligne, `AVG` renvoie `NULL` et non 0."},
+    {"answer": "FUTURE", "clue": "Résultat asynchrone qu'un test attend avec `get(1, SECONDS)` sans bloquer à vie.", "alt": ["`Completable___` : type chaînable dont le test attend la valeur avec `join()`."], "fact": "Dans un test, préférez `get(1, TimeUnit.SECONDS)` : sans délai, un calcul bloqué fige l'exécution."},
+    {"answer": "TARGET", "clue": "Dossier Maven des classes et rapports Surefire, effacé par `mvn clean`.", "alt": ["`___/surefire-reports` : où lire le détail d'un test en échec."], "fact": "`mvn clean` supprime ce dossier pour repartir d'une compilation propre."},
+    {"answer": "SERVICE", "clue": "Couche métier testée seule, en remplaçant son dépôt de données par un mock.", "alt": ["`@___` : stéréotype Spring d'une classe métier, entre contrôleur et dépôt."], "fact": "Pour tester cette couche seule, l'injection par constructeur évite de charger tout le contexte Spring."},
+    {"answer": "BUILD", "clue": "Chaîne qui compile, teste et emballe le projet ; un test rouge l'interrompt.", "alt": ["`./gradlew ___` : compile, lance les vérifications et produit les archives."], "fact": "Avec Maven, les tests unitaires s'exécutent à la phase `test`, donc avant l'empaquetage."},
+    {"answer": "ARGUMENT", "clue": "`___Captor` : récupère la valeur passée à un mock pour l'examiner.", "alt": ["`___Matchers.anyString()` : accepte toute chaîne reçue par la doublure."], "fact": "`verify(repo).save(captor.capture())` permet ensuite d'inspecter l'objet réellement transmis."},
+    {"answer": "VIEWPORT", "clue": "Zone d'affichage qu'un test Playwright réduit pour imiter un mobile.", "alt": ["`page.set___Size({ width: 390, height: 844 })`"], "fact": "Les profils d'appareils de Playwright fixent aussi l'agent utilisateur et la densité de pixels."},
+    {"answer": "EVENT", "clue": "`page.waitFor___('download')` : le test attend le signal émis par la page.", "alt": ["`fire___.click(bouton)` : Testing Library simule l'action de l'utilisateur."], "fact": "Avec Playwright, on commence à attendre avant l'action déclenchante, sinon on risque de tout manquer."},
+    {"answer": "POLLING", "clue": "Dans un test, revérifier à intervalle régulier au lieu d'un `sleep` fixe.", "alt": ["Technique d'Awaitility et de `toPass()` : retenter la vérification en boucle."], "fact": "Revérifier à intervalle court évite les pauses fixes, trop longues ou trop courtes selon la machine."},
+    {"answer": "URL", "clue": "`await expect(page).toHave___(/panier/);` : vérifie la navigation.", "alt": ["Adresse que `page.goto()` ouvre au début d'un test de bout en bout."], "fact": "Avec `baseURL` dans les réglages, `page.goto('/panier')` suffit, sans répéter l'hôte."},
+    {"answer": "POLL", "clue": "En Playwright, `expect.___` réévalue une fonction jusqu'à ce que l'assertion passe.", "alt": ["`file.___(1, SECONDS)` : retire la tête d'une file en attendant au plus une seconde."], "fact": "Sur une `BlockingQueue`, cette méthode avec délai renvoie `null` si rien n'arrive à temps."},
+    {"answer": "PARTIAL", "clue": "Qualifie un mock qui garde le vrai code, sauf quelques méthodes remplacées.", "alt": ["`toMatchObject` tolère des champs en plus : quelle sorte de correspondance ?"], "fact": "Avec Mockito, `spy()` crée ce genre de doublure : les méthodes non remplacées font le vrai travail."},
+    {"answer": "PROFILE", "clue": "`@Active___s(\"test\")` : charge les réglages Spring réservés aux tests.", "alt": ["Jeu de réglages Maven activé par `-P`, par exemple pour les tests lents."], "fact": "Spring ne charge `application-test.properties` que si `test` est activé."},
+    {"answer": "SMOKE", "clue": "Tests rapides et larges qui vérifient que l'essentiel démarre, avant le reste.", "alt": ["`npx playwright test --grep @___` : le mini-lot lancé juste après un déploiement."], "fact": "L'image viendrait de l'électronique : on met sous tension et on guette la fumée."},
+    {"answer": "SPLIT", "clue": "`\"a;b\".___(\";\")` : découper une ligne d'un jeu de données CSV dans un test.", "alt": ["`circleci tests ___` : répartit les fichiers de test entre plusieurs machines."], "fact": "En Java, `\"a,b,,\".split(\",\")` renvoie deux éléments : les chaînes vides de fin sont retirées."},
+    {"answer": "SIGNAL", "clue": "`process.on('SIGINT', fermer)` : le serveur de test réagit à ce message système.", "alt": ["`SIGKILL` en est un : en test de robustesse, il coupe le processus sans préavis."], "fact": "`SIGKILL` ne peut pas être intercepté : aucun nettoyage n'a alors lieu."},
+    {"answer": "DECISION", "clue": "Expression booléenne entière d'un `if` ; MC/DC la distingue de ses conditions.", "alt": ["Test par table croisant conditions et actions : en anglais, `___ table`."], "fact": "MC/DC, exigé en avionique au niveau A, montre que chaque condition peut à elle seule changer l'issue."},
+    {"answer": "EXCLUDE", "clue": "Écarter des fichiers ou des tags de l'exécution, à l'inverse d'une inclusion.", "alt": ["JUnit Platform : `@___Tags(\"lent\")` retire ces tests d'une suite."], "fact": "Dans Jest, `testPathIgnorePatterns` écarte des fichiers de tests de l'exécution."},
+    {"answer": "MEMORY", "clue": "Une fuite l'épuise peu à peu : un test d'endurance la surveille.", "alt": ["`jest --logHeapUsage` : affiche la consommation de quelle ressource ?"], "fact": "En Java aussi, une collection statique peut empêcher le ramasse-miettes de libérer ses objets."},
+    {"answer": "BUGS", "clue": "Défauts du code, que les tests révèlent sans jamais prouver leur absence.", "alt": ["Anomalies du suivi de projet, chacune corrigée de préférence avec un test."], "fact": "L'insecte collé dans le journal du Harvard Mark II date de 1947, mais Edison employait déjà ce mot."},
+    {"answer": "CLICK", "clue": "Geste de souris avant lequel Playwright attend un élément actionnable.", "alt": ["`locator.___({ button: 'right' })` : ouvre le menu contextuel."], "fact": "Avant ce geste, Playwright vérifie que l'élément est visible, stable, activé et non recouvert."},
+    {"answer": "STRING", "clue": "Type de la valeur attendue dans `assertEquals(\"ok\", statut)`.", "alt": ["`assertThat(statut).isInstanceOf(___.class);` : vérifier qu'on reçoit du texte."], "fact": "`assertEquals` compare le contenu avec `equals`, alors que `assertSame` compare les références."},
+    {"answer": "DEAD", "clue": "Qualifie en anglais un code qu'aucune exécution ne peut atteindre.", "alt": ["`return 1; x++;` : en anglais, comment qualifier l'instruction après `return` ?"], "fact": "Les outils d'analyse statique en repèrent une partie sans exécuter le programme."},
+    {"answer": "FEEDBACK", "clue": "Retour d'information ; plus un test est rapide, plus il arrive tôt au développeur.", "alt": ["Raccourcir la boucle de ___ : voilà l'intérêt de `jest --watch`."], "fact": "La pyramide des tests place beaucoup de tests unitaires à la base, car ils répondent vite."},
+    {"answer": "RESTCLIENT", "clue": "Client HTTP de Spring 6.1 qu'un test simule avec `MockRestServiceServer`.", "alt": ["`@___Test(MeteoService.class)` : tranche Spring Boot pour tester un appel sortant."], "fact": "`@RestClientTest` fournit un `MockRestServiceServer` qui simule le serveur distant."},
+    {"answer": "TAIL", "clue": "Commande qui affiche la fin d'un journal, utile après un test en échec.", "alt": ["`___ -f app.log` : suit les lignes ajoutées pendant que le test tourne."], "fact": "`tail -n 50` n'affiche que les cinquante dernières lignes."},
+    {"answer": "CLIENT", "clue": "Côté qui émet la requête ; un test d'API joue ce rôle face au serveur.", "alt": ["Avec WireMock, on simule le serveur pour tester ce côté de l'échange."], "fact": "La fixture `request` de Playwright appelle une API sans ouvrir de page."}
+  ],
+  "layout": [
+    "13 3 across CONFIG",
+    "13 7 down INJECT",
+    "1 8 down SESSION",
+    "0 4 down BROKER",
+    "5 5 down EQUIVALENCE",
+    "11 8 down AVG",
+    "5 0 across FUTURE",
+    "18 7 across TARGET",
+    "16 6 across SERVICE",
+    "7 0 down BUILD",
+    "7 2 across ARGUMENT",
+    "9 5 across VIEWPORT",
+    "7 7 down EVENT",
+    "0 10 down POLLING",
+    "8 0 across URL",
+    "8 10 down POLL",
+    "2 2 down PARTIAL",
+    "2 2 across PROFILE",
+    "1 8 across SMOKE",
+    "3 8 across SPLIT",
+    "5 7 across SIGNAL",
+    "11 3 down DECISION",
+    "11 1 down EXCLUDE",
+    "17 0 across MEMORY",
+    "15 0 across BUGS",
+    "0 6 down CLICK",
+    "13 10 down STRING",
+    "11 0 across DEAD",
+    "0 0 across FEEDBACK",
+    "0 12 down RESTCLIENT",
+    "11 7 across TAIL",
+    "13 12 down CLIENT"
   ]
 }

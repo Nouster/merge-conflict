@@ -4,268 +4,440 @@
   "level": 2,
   "title": "Conteneurs et livrables",
   "branch": "build/paquet",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
     "answer": "ORCHESTRATION",
-    "clue": "Placer, relancer et répartir automatiquement des conteneurs sur plusieurs machines.",
-    "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg.",
+    "clue": "Piloter de nombreux conteneurs : où les lancer, combien, et les relancer en cas de panne.",
+    "fact": "Kubernetes est devenu l'outil le plus répandu pour cela.",
     "cells": [
       [
-        11,
-        1
-      ],
-      [
-        0,
-        12
-      ],
-      [
-        9,
-        7
-      ],
-      [
-        12,
-        0
-      ],
-      [
         14,
-        11
-      ],
-      [
-        3,
-        6
-      ],
-      [
-        15,
         3
-      ],
-      [
-        6,
-        12
       ],
       [
         1,
-        1
-      ],
-      [
-        4,
-        3
-      ],
-      [
-        5,
         10
       ],
       [
-        13,
+        10,
+        7
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        17,
+        9
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        18,
         5
       ],
       [
         15,
-        5
+        10
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        16,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 7,
-      "answer": "DOCKER",
-      "clue": "`___ build -t api .` puis `___ run -p 8080:8080 api`",
+      "col": 2,
+      "answer": "PROMOTE",
+      "clue": "Faire passer le même artefact de la recette à la production, sans le reconstruire.",
       "alt": [
-        "La baleine bleue des conteneurs : `run`, `build` et `ps` sont ses commandes."
+        "`kubectl argo rollouts ___ web` : fait avancer un canari en pause."
       ],
-      "fact": "Le logo de Docker est une baleine qui porte des conteneurs : Moby Dock."
+      "fact": "Reconstruire entre deux environnements, c'est livrer autre chose que ce qui fut testé."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "LIVRAISON",
-      "clue": "Le D de CD : chaque changement validé est prêt à partir en production.",
+      "row": 1,
+      "col": 9,
+      "answer": "PROD",
+      "clue": "Raccourci pour l'environnement qui sert les vrais clients, pas la recette.",
       "alt": [
-        "Prête à partir à tout moment, mais un humain appuie sur le bouton."
+        "Secrets de ___ : les plus protégés de tous."
       ],
-      "fact": "Dans le déploiement continu (l'autre sens de CD), il part même en production automatiquement, sans intervention humaine."
+      "fact": "Un accès direct y est souvent réservé à quelques personnes."
     },
     {
-      "number": 7,
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "PROVISION",
+      "clue": "Créer les machines et les réseaux avant d'y installer l'application.",
+      "alt": [
+        "Terraform sert surtout à cette étape, Ansible à configurer ensuite."
+      ],
+      "fact": "Le verbe anglais vient de l'idée d'approvisionner un stock."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 9,
+      "answer": "PORT",
+      "clue": "Numéro qu'un conteneur doit publier pour être joint de l'extérieur.",
+      "alt": [
+        "`EXPOSE 8080` documente ce numéro sans l'ouvrir."
+      ],
+      "fact": "Deux conteneurs peuvent utiliser le même en interne, pas sur l'hôte."
+    },
+    {
+      "number": 11,
       "dir": "across",
       "row": 5,
-      "col": 3,
-      "answer": "ENTRYPOINT",
-      "clue": "Instruction du Dockerfile qui fixe la commande lancée au démarrage.",
-      "alt": [
-        "`___ [\"java\", \"-jar\", \"app.jar\"]`"
-      ],
-      "fact": "CMD donne des arguments par défaut, remplaçables au docker run ; elle ne se remplace qu'avec --entrypoint."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 9,
-      "col": 5,
-      "answer": "CACHE",
-      "clue": "Garde des fichiers d'un build à l'autre pour aller plus vite.",
-      "alt": [
-        "Garder `~/.m2` d'un run à l'autre pour ne pas tout retélécharger."
-      ],
-      "fact": "Ce projet met en cache les navigateurs de Playwright et les bibliothèques Java entre deux exécutions de la CI."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 11,
       "col": 0,
-      "answer": "COMPOSE",
-      "clue": "Docker ___ démarre plusieurs conteneurs ensemble à partir d'un seul fichier.",
+      "answer": "HOSTED",
+      "clue": "Qui est fourni par le service, à l'opposé de « self-managed ».",
       "alt": [
-        "Le fichier `docker-___.yml` décrit l'appli, sa base et leurs liens."
+        "GitHub-___ runners : machines jetables après chaque job."
       ],
-      "fact": "Un seul fichier compose.yaml suffit à lancer l'application, sa base de données et son cache d'une commande : docker compose up."
+      "fact": "La machine jetable évite que les traces d'un job polluent le suivant."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "PAGES",
+      "clue": "Service de GitHub qui héberge un site sans serveur à gérer.",
+      "alt": [
+        "`configure-___` puis `deploy-___` : publier la doc."
+      ],
+      "fact": "Il ne sert que des fichiers statiques."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 13,
+      "row": 7,
       "col": 0,
-      "answer": "ENVIRONNEMENT",
-      "clue": "Développement, recette, production : chacun en est un.",
+      "answer": "MEMORY",
+      "clue": "Ressource dont la limite dépassée fait tuer un conteneur.",
       "alt": [
-        "La recette en est un, la production aussi : chacun a sa config et ses données."
+        "`--___=512m`"
       ],
-      "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
+      "fact": "Un conteneur tué pour ce motif affiche le code de sortie 137."
     },
     {
-      "number": 16,
+      "number": 17,
+      "dir": "across",
+      "row": 8,
+      "col": 7,
+      "answer": "STDERR",
+      "clue": "Flux d'erreurs d'un conteneur, que `docker logs` restitue avec la sortie normale.",
+      "alt": [
+        "`2>&1` dans une étape CI envoie ce flux avec la sortie standard."
+      ],
+      "fact": "Docker capture les deux flux et `docker logs` les affiche."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "NEVER",
+      "clue": "Politique de redémarrage d'un pod ou d'un conteneur : ne pas relancer.",
+      "alt": [
+        "`restartPolicy: ___` convient à un job unique."
+      ],
+      "fact": "`docker run` applique `no` par défaut, l'équivalent."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "CACHE",
+      "clue": "Copie gardée d'un résultat pour ne pas le recalculer d'un run à l'autre.",
+      "alt": [
+        "Contrairement à l'artefact, on peut le perdre sans rien casser."
+      ],
+      "fact": "Sa clé contient souvent l'empreinte du lockfile pour l'invalider au bon moment."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "RUN",
+      "clue": "Instruction Dockerfile exécutée au build, pas au démarrage.",
+      "alt": [
+        "`___ apt-get update && apt-get install -y curl`"
+      ],
+      "fact": "Chacune ajoute une couche à l'image."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "SEMVER",
+      "clue": "Convention où seul le premier chiffre annonce une rupture.",
+      "alt": [
+        "`~1.4.2` n'accepte que les correctifs, selon quelle convention ?"
+      ],
+      "fact": "Avant 1.0.0, même une version mineure peut casser."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "DOCKER",
+      "clue": "Outil qui construit et lance des conteneurs, à partir d'images.",
+      "alt": [
+        "`___ compose up` démarre toute la pile."
+      ],
+      "fact": "Il s'appuie sur des fonctions du noyau Linux : namespaces et cgroups."
+    },
+    {
+      "number": 26,
       "dir": "across",
       "row": 15,
-      "col": 0,
-      "answer": "CONTENEUR",
-      "clue": "Application isolée avec tout ce dont elle a besoin, qui démarre en une seconde.",
+      "col": 7,
+      "answer": "AUDIT",
+      "clue": "Étape CI qui cherche les failles connues des dépendances : `npm ___`.",
       "alt": [
-        "Il partage le noyau de la machine hôte, contrairement à une machine virtuelle."
+        "`pip-___` : le scanner de paquets Python à placer dans le pipeline."
       ],
-      "fact": "Contrairement à une machine virtuelle, il partage le noyau du système hôte : il est beaucoup plus léger.",
-      "confusion": {
-        "with": "IMAGE",
-        "hint": "Ici, c'est ce qui tourne : une instance lancée à partir d'un modèle."
-      }
+      "fact": "Toutes les failles signalées ne sont pas exploitables dans votre code."
     },
     {
-      "number": 1,
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "ROLLING",
+      "clue": "Mise à jour qui remplace les pods petit à petit, à l'opposé de tout recréer.",
+      "alt": [
+        "`___Update` : la stratégie par défaut d'un Deployment Kubernetes."
+      ],
+      "fact": "Pendant la bascule, deux versions servent le trafic : elles doivent rester compatibles."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "EVENT",
+      "clue": "Fait qui déclenche un workflow, décrit par son type et ses filtres.",
+      "alt": [
+        "`on.pull_request.types` affine ce déclencheur."
+      ],
+      "fact": "Un même déclencheur peut lancer plusieurs workflows."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "HOST",
+      "clue": "La machine qui porte les conteneurs, par opposition à eux.",
+      "alt": [
+        "`--network ___` partage son réseau."
+      ],
+      "fact": "Ce mode de réseau supprime l'isolation des ports."
+    },
+    {
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "VARIABLE",
-      "clue": "Valeur de configuration passée à l'application ou à la pipeline, comme `DATABASE_URL`.",
+      "col": 3,
+      "answer": "REVERT",
+      "clue": "Annuler par un nouveau commit, au lieu de réécrire l'historique.",
       "alt": [
-        "La config change sans toucher au code : on la fixe au lancement."
+        "Retour arrière d'un déploiement GitOps : `git ___`."
       ],
-      "fact": "La méthode « 12-factor app » recommande de mettre toute la configuration dans des variables d'environnement."
+      "fact": "En GitOps, annuler le commit ramène l'ancienne version en production."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 12,
-      "answer": "REGISTRE",
-      "clue": "Serveur qui stocke et distribue les images de conteneurs, comme Docker Hub.",
+      "col": 5,
+      "answer": "MASKED",
+      "clue": "Se dit d'un secret remplacé par des astérisques dans les logs.",
       "alt": [
-        "`docker push ghcr.io/acme/api:1.4` l'envoie vers celui de GitHub."
+        "Les secrets d'Actions sont ___ à l'affichage."
       ],
-      "fact": "Une image sans adresse explicite vient de Docker Hub : postgres veut dire docker.io/library/postgres."
+      "fact": "Réécrit à l'envers ou lettre par lettre, un secret échappe au masquage et s'affiche."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "ARTEFACT",
-      "clue": "Fichier produit par le build : un .jar, une image, un site.",
+      "row": 0,
+      "col": 10,
+      "answer": "CRIO",
+      "clue": "Runtime de conteneurs léger, créé pour Kubernetes et son interface CRI.",
       "alt": [
-        "Ce que le build laisse derrière lui et que le déploiement récupère."
+        "Alternative à containerd, utilisée par défaut par OpenShift."
       ],
-      "fact": "On construit l'artefact une seule fois, puis on déploie le même dans chaque environnement."
+      "fact": "Son nom réunit l'interface CRI et la norme OCI qu'il met en œuvre."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "VOLUME",
-      "clue": "Stockage qui survit à l'arrêt d'un conteneur.",
+      "row": 2,
+      "col": 1,
+      "answer": "REMOVE",
+      "clue": "Ce que fait `docker rm` : supprimer, là où `stop` ne fait qu'arrêter.",
       "alt": [
-        "Sans lui, les données d'une base dans un conteneur disparaissent à sa suppression."
+        "`docker run --rm` demande de ___ le conteneur à la sortie."
       ],
-      "fact": "Sans lui, les données d'une base qui tourne en conteneur disparaissent quand on le supprime."
+      "fact": "Les volumes nommés survivent à la suppression du conteneur."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 7,
-      "col": 6,
-      "answer": "IMAGE",
-      "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
+      "row": 2,
+      "col": 7,
+      "answer": "OUTPUTS",
+      "clue": "Clé d'un job qui publie des valeurs lues par les jobs suivants via `needs`.",
       "alt": [
-        "On la construit avec un Dockerfile, puis on la partage pour la déployer ailleurs."
+        "`needs.build.___.tag` : ce que le job précédent a transmis."
       ],
-      "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre.",
-      "confusion": {
-        "with": "CONTENEUR",
-        "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."
-      }
+      "fact": "Contrairement aux artefacts, elles ne portent que de petits textes."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
-      "row": 8,
-      "col": 0,
-      "answer": "COUCHE",
-      "clue": "Chaque RUN ou COPY d'un Dockerfile en empile une nouvelle, réutilisable.",
-      "alt": [
-        "`docker history api` les liste, de la plus récente à la plus ancienne."
-      ],
-      "fact": "Copier pom.xml et télécharger les dépendances avant de copier le code évite de tout refaire à chaque modification."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 10,
+      "row": 3,
       "col": 11,
-      "answer": "RUNNER",
-      "clue": "Machine qui exécute les jobs d'une pipeline.",
+      "answer": "RESTART",
+      "clue": "Politique Docker qui relance un conteneur tombé ou après un redémarrage.",
       "alt": [
-        "Sur GitHub Actions, `runs-on: ubuntu-latest` choisit lequel exécute le job."
+        "`--___ unless-stopped`"
       ],
-      "fact": "GitHub fournit des machines Ubuntu, Windows et macOS, et chacun peut aussi brancher les siennes."
+      "fact": "Sans elle, un conteneur arrêté par un crash reste arrêté."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
-      "row": 11,
-      "col": 2,
-      "answer": "MAVEN",
-      "clue": "Outil de build Java qui gère aussi les dépendances.",
+      "row": 5,
+      "col": 4,
+      "answer": "ERROR",
+      "clue": "Niveau de log d'un échec réel, au-dessus de `warn`.",
       "alt": [
-        "Il lit le `pom.xml` et télécharge les dépendances du projet Java."
+        "`log.___(\"paiement refusé\", e)`"
       ],
-      "fact": "Son fichier de configuration s'appelle pom.xml : Project Object Model."
+      "fact": "Un service qui journalise tout à ce niveau ne sait plus alerter."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 11,
+      "row": 5,
       "col": 9,
-      "answer": "YAML",
-      "clue": "Format de fichier des pipelines GitHub Actions et de Kubernetes.",
+      "answer": "GRADLE",
+      "clue": "Outil de build à scripts Kotlin ou Groovy, là où Maven décrit en XML.",
       "alt": [
-        "Format où l'indentation compte : une espace en trop et la pipeline casse."
+        "`build.___.kts` : le fichier qui le configure."
       ],
-      "fact": "Le sigle se lit « YAML Ain't Markup Language » : un acronyme récursif."
+      "fact": "Son démon reste en mémoire pour accélérer les builds suivants."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "MINOR",
+      "clue": "Numéro qui monte pour un ajout sans rupture, à ne pas confondre avec patch.",
+      "alt": [
+        "`npm version ___` : 2.4.1 devient 2.5.0."
+      ],
+      "fact": "Il remet le troisième chiffre à zéro."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "MAVEN",
+      "clue": "Outil de build Java à fichier XML, là où Gradle écrit des scripts.",
+      "alt": [
+        "`settings.xml` configure ses dépôts."
+      ],
+      "fact": "Ses dépôts locaux sont rangés dans `~/.m2`."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 5,
+      "answer": "CHECKLIST",
+      "clue": "Liste de points à vérifier avant et après une livraison.",
+      "alt": [
+        "Elle évite d'oublier la sauvegarde avant la migration."
+      ],
+      "fact": "Les pilotes d'avion en utilisent depuis les années 1930."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 7,
+      "answer": "COVERAGE",
+      "clue": "Seuil imposé par un pipeline : part du code exécutée par les tests, pas leur qualité.",
+      "alt": [
+        "Clé `___:` de GitLab CI : lire ce pourcentage dans le log du job."
+      ],
+      "fact": "On peut atteindre 100 % sans vérifier quoi que ce soit."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "README",
+      "clue": "Il explique comment lancer le projet, là où le CHANGELOG raconte les versions.",
+      "alt": [
+        "Docker Hub l'affiche comme présentation ; le Dockerfile, lui, construit l'image."
+      ],
+      "fact": "Un README à jour évite des heures de questions."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 11,
+      "answer": "STATS",
+      "clue": "Commande Docker qui montre CPU et mémoire en direct.",
+      "alt": [
+        "`docker ___ web`"
+      ],
+      "fact": "La colonne mémoire montre aussi la limite fixée."
     }
   ]
 }

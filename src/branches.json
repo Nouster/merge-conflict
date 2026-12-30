@@ -1,19 +1,19 @@
 [
   {
-    "id": "poo",
-    "name": "Programmation orientée objet",
-    "short": "POO",
-    "branch": "feature/poo",
-    "available": true,
-    "color": "#f2c618"
-  },
-  {
     "id": "git",
     "name": "Git & versioning",
     "short": "Git",
     "branch": "feature/git",
     "available": true,
     "color": "#ff7a33"
+  },
+  {
+    "id": "poo",
+    "name": "Programmation orientée objet",
+    "short": "POO",
+    "branch": "feature/poo",
+    "available": true,
+    "color": "#f2c618"
   },
   {
     "id": "sql",
@@ -78,5 +78,15 @@
     "branch": "feature/spring",
     "available": true,
     "color": "#86c81e"
+  },
+  {
+    "id": "data",
+    "name": "ML/Data",
+    "short": "ML/Data",
+    "branch": "feature/data",
+    "available": false,
+    "preview": true,
+    "color": "#9d8cff",
+    "color2": "#5ef2d6"
   }
 ]

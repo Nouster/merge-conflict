@@ -2,7 +2,7 @@
 mot: TREEMAP
 titre: TreeMap
 niveau: 2
-voir_aussi: [MAP, HASHMAP, COMPARABLE, COMPARATOR]
+voir_aussi: [MAP, HASHMAP, COMPARABLE]
 docs:
   - titre: The Java Tutorials – Implémentations de Map
     url: https://docs.oracle.com/javase/tutorial/collections/implementations/map.html

@@ -1,8 +1,8 @@
 ---
 mot: FICHIER
 titre: Module file
-niveau: 1
-voir_aussi: [LINEINFILE, ABSENT, MODULE]
+niveau: 2
+voir_aussi: [ABSENT, MODULE]
 docs:
   - titre: Documentation d'Ansible – ansible.builtin.file
     url: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/file_module.html

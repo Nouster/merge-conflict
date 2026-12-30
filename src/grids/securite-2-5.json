@@ -5,65 +5,61 @@
   "grid": 5,
   "title": "Cryptographie appliquée",
   "branch": "feat/secrets",
-  "dense": true,
-  "width": 12,
-  "height": 14,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "CRYPTOGRAPHIE",
+    "answer": "CRYPTOGRAPHY",
     "clue": "Science des codes secrets : chiffrer, signer, vérifier l'intégrité.",
     "fact": "Règle d'or : ne jamais inventer son propre algorithme, utiliser une bibliothèque éprouvée.",
     "cells": [
       [
-        2,
-        11
+        11,
+        1
       ],
       [
-        11,
-        3
+        0,
+        10
+      ],
+      [
+        18,
+        12
       ],
       [
         3,
         0
       ],
       [
-        0,
-        6
-      ],
-      [
-        13,
-        0
-      ],
-      [
-        7,
-        7
-      ],
-      [
-        12,
-        9
-      ],
-      [
-        5,
-        3
-      ],
-      [
         10,
-        9
-      ],
-      [
-        5,
         11
       ],
       [
-        1,
-        3
+        4,
+        12
       ],
       [
-        8,
+        15,
+        6
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        17,
         0
       ],
       [
+        18,
+        8
+      ],
+      [
+        12,
+        7
+      ],
+      [
         0,
-        10
+        5
       ]
     ]
   },
@@ -72,128 +68,8 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 3,
-      "answer": "CLEPRIVEE",
-      "clue": "Celle qu'on ne donne jamais : elle déchiffre et signe.",
-      "alt": [
-        "La moitié secrète d'une paire de clés."
-      ],
-      "fact": "La perdre, c'est permettre à quelqu'un de signer à ta place."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 2,
-      "col": 8,
-      "answer": "HMAC",
-      "clue": "Empreinte calculée avec une clé secrète : prouve qu'un message n'a pas été modifié.",
-      "alt": [
-        "Code d'authentification de message par hachage, en sigle."
-      ],
-      "fact": "Les webhooks de GitHub ou Stripe en ajoutent un dans un en-tête pour être vérifiés."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 6,
-      "col": 6,
-      "answer": "GCM",
-      "clue": "Mode de chiffrement qui protège à la fois le secret et l'intégrité : AES-___.",
-      "alt": [
-        "Galois/Counter Mode, en sigle."
-      ],
-      "fact": "Réutiliser deux fois le même vecteur d'initialisation avec la même clé le casse."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 7,
-      "col": 9,
-      "answer": "ECB",
-      "clue": "Mode de chiffrement à éviter : deux blocs identiques donnent le même résultat.",
-      "alt": [
-        "Le mode qui laisse voir la silhouette d'une image chiffrée."
-      ],
-      "fact": "L'image du manchot Tux chiffrée dans ce mode reste parfaitement reconnaissable."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 10,
-      "col": 7,
-      "answer": "RSA",
-      "clue": "Algorithme à deux clés de 1977, du nom de ses trois inventeurs.",
-      "alt": [
-        "Rivest, Shamir et Adleman, en sigle."
-      ],
-      "fact": "Sa sûreté repose sur la difficulté de factoriser un très grand nombre."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "ENTROPIE",
-      "clue": "Une clé de 128 bits en a besoin d'autant, tirée par un générateur sûr.",
-      "alt": [
-        "Quantité de hasard réel derrière une clé."
-      ],
-      "fact": "`Math.random()` n'en fournit pas assez : on utilise `SecureRandom`."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "TLS",
-      "clue": "Il combine échange de clés, chiffrement symétrique et certificats.",
-      "alt": [
-        "Protocole qui sécurise les connexions web."
-      ],
-      "fact": "La version 1.3, de 2018, a retiré les algorithmes faibles."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 13,
-      "col": 8,
-      "answer": "AES",
-      "clue": "Le chiffrement symétrique standard, choisi par le NIST en 2001.",
-      "alt": [
-        "Advanced Encryption Standard, en sigle."
-      ],
-      "fact": "Il vient de l'algorithme Rijndael, conçu par deux Belges."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "CHIFFRER",
-      "clue": "Transformer un message pour qu'il soit illisible sans la clé.",
-      "alt": [
-        "Ce que fait AES à un fichier."
-      ],
-      "fact": "On dit chiffrer : « crypter » sans clé n'a pas de sens en français."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 6,
-      "answer": "PADDING",
-      "clue": "Octets ajoutés pour compléter le dernier bloc d'un message.",
-      "alt": [
-        "Remplissage : PKCS#7 en est un."
-      ],
-      "fact": "Des messages d'erreur différents sur lui ont permis de déchiffrer des données entières."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "SYMETRIQUE",
+      "col": 4,
+      "answer": "SYMMETRIC",
       "clue": "Chiffrement où la même clé sert dans les deux sens.",
       "alt": [
         "Rapide, mais il faut partager la clé à l'avance."
@@ -202,63 +78,379 @@
     },
     {
       "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "ECC",
+      "clue": "Sigle : sécurité comparable à RSA avec des clés bien plus courtes.",
+      "alt": [
+        "Elliptic Curve Cryptography."
+      ],
+      "fact": "Une clé de 256 bits de ce type vaut environ une clé RSA de 3072 bits."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "PARAM",
+      "clue": "Query ___ : la partie `?id=7` d'une URL, à traiter comme hostile.",
+      "alt": [
+        "La valeur passée à part d'une requête, en abrégé."
+      ],
+      "fact": "Un secret placé dans l'URL finit souvent dans les journaux du serveur et l'historique."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "BLIND",
+      "clue": "___ SQL injection : on déduit les données par oui ou non, sans les voir.",
+      "alt": [
+        "Mot anglais pour « aveugle »."
+      ],
+      "fact": "Un simple `SLEEP(5)` suffit à répondre à une question : la page tarde, ou non."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "ABAC",
+      "clue": "Accès calculé par règles sur des propriétés, et non par une liste de rôles.",
+      "alt": [
+        "« Le manager, depuis le bureau, aux heures ouvrées » : quel modèle ?"
+      ],
+      "fact": "Les conditions des politiques IAM d'AWS permettent ce style de règles à partir de tags."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "LINK",
+      "clue": "Avant de cliquer, survole-le : son texte peut mentir sur la destination.",
+      "alt": [
+        "Lien, en anglais."
+      ],
+      "fact": "Des lettres d'autres alphabets imitent les nôtres et forment des adresses quasi identiques."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 5,
+      "col": 10,
+      "answer": "AES",
+      "clue": "Le chiffrement symétrique standard, choisi par le NIST en 2001.",
+      "alt": [
+        "Advanced Encryption Standard, en sigle."
+      ],
+      "fact": "Il vient de l'algorithme Rijndael, conçu par deux Belges."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "PRIVATEKEY",
+      "clue": "Celle qu'on ne donne jamais : elle déchiffre et signe.",
+      "alt": [
+        "La moitié secrète d'une paire de clés."
+      ],
+      "fact": "La laisser fuiter, c'est permettre à quelqu'un de signer à ta place."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ENCODE",
+      "clue": "Base64 permet de le faire, sans clé ni secret : ce n'est pas chiffrer (verbe anglais).",
+      "alt": [
+        "`___URIComponent()` neutralise `<` avant de placer une saisie dans une URL."
+      ],
+      "fact": "Encoder deux fois est un classique pour tromper un filtre qui ne décode qu'une fois."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 10,
+      "col": 7,
+      "answer": "LENGTH",
+      "clue": "Password ___ : ce qui renforce le plus un secret, avant les symboles.",
+      "alt": [
+        "Le nombre de caractères d'un mot de passe."
+      ],
+      "fact": "Les recommandations du NIST préfèrent des mots de passe longs aux règles de caractères imposés."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "ACCOUNT",
+      "clue": "Identité enregistrée dans un service, avec ses droits et ses preuves.",
+      "alt": [
+        "Compte utilisateur, en anglais."
+      ],
+      "fact": "Les comptes oubliés d'anciens salariés sont une porte d'entrée classique."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "HEADER",
+      "clue": "HSTS, CSP ou `X-Frame-Options` : une protection envoyée sous cette forme (anglais).",
+      "alt": [
+        "La ligne `Authorization: Bearer …` porte le jeton : un ___ à ne jamais journaliser."
+      ],
+      "fact": "`Referer` est mal orthographié depuis les débuts du protocole, et la faute est restée."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "PERMISSION",
+      "clue": "L'unité de droit ; un rôle n'en est qu'un paquet.",
+      "alt": [
+        "Droit d'exécuter une action précise sur une ressource."
+      ],
+      "fact": "Sur Android, on peut retirer après coup l'accès à la caméra, mais pas l'accès à Internet."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "DENYLIST",
+      "clue": "Elle laisse passer tout ce qu'elle n'a pas prévu, à l'inverse d'une liste blanche.",
+      "alt": [
+        "Liste des valeurs interdites."
+      ],
+      "fact": "Bloquer `<script>` ne suffit pas : `<img onerror=...>` exécute aussi du code."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "AUTHZ",
+      "clue": "Abréviation de la vérification des droits, celle qui suit l'identification.",
+      "alt": [
+        "Le contrôle qui manque dans une faille IDOR."
+      ],
+      "fact": "Les deux mots anglais commencent pareil : une dernière lettre suffit à les distinguer.",
+      "confusion": {
+        "with": "AUTHENTICATE",
+        "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."
+      }
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 5,
+      "answer": "HTTPONLY",
+      "clue": "Il protège du vol de cookie par script, mais pas de l'envoi forgé par CSRF.",
+      "alt": [
+        "`Set-Cookie: sid=1; ___`"
+      ],
+      "fact": "Un XSS peut encore agir avec la session, même sans lire le cookie."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "MAC",
+      "clue": "Modèle où des étiquettes de sécurité priment sur la volonté du propriétaire.",
+      "alt": [
+        "Sigle anglais du contrôle d'accès obligatoire."
+      ],
+      "fact": "Ce modèle vient des systèmes militaires et de leurs niveaux « secret défense »."
+    },
+    {
+      "number": 3,
       "dir": "down",
       "row": 2,
-      "col": 11,
-      "answer": "CLEPUBLIQUE",
-      "clue": "Celle qu'on peut donner à tout le monde, pour recevoir des messages chiffrés.",
+      "col": 1,
+      "answer": "VALIDATE",
+      "clue": "Verbe : refuser une entrée non conforme, au lieu de la transformer.",
       "alt": [
-        "Elle sert à vérifier une signature, ou à envoyer un secret à son propriétaire."
+        "`@Email` et `@Size` servent à le faire dans un formulaire Java."
       ],
-      "fact": "Elle est souvent publiée dans un certificat."
+      "fact": "Le contrôle côté navigateur sert au confort : `curl` le contourne."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "BACKUP",
+      "clue": "Copie permettant de restaurer après une perte ; la réplication copie aussi les erreurs.",
+      "alt": [
+        "Sauvegarde, en anglais."
+      ],
+      "fact": "La règle 3-2-1 : trois copies, deux supports, une hors site."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "ECB",
+      "clue": "Mode de chiffrement à éviter : deux blocs identiques donnent le même résultat.",
+      "alt": [
+        "Le mode qui laisse voir la silhouette d'une image chiffrée."
+      ],
+      "fact": "En Java, `Cipher.getInstance(\"AES\")` choisit ce mode par défaut : précisez toujours le mode."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "CBC",
+      "clue": "Chaque bloc clair est combiné par XOR avec le bloc chiffré précédent.",
+      "alt": [
+        "Le mode « à chaînage de blocs », souvent remplacé par GCM."
+      ],
+      "fact": "Son vecteur initial doit être imprévisible, pas seulement unique."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "COFFRE",
-      "clue": "Où garder les clés de chiffrement d'une appli : pas dans le code source.",
+      "row": 2,
+      "col": 10,
+      "answer": "HIJACK",
+      "clue": "Session ___ : s'emparer d'une session déjà ouverte, sans connaître le mot de passe.",
       "alt": [
-        "Service chiffré qui garde clés et secrets."
+        "Verbe anglais : détourner, comme un avion."
       ],
-      "fact": "Les clouds en proposent un, souvent appuyé sur un boîtier matériel."
+      "fact": "En 2010, l'extension Firesheep volait des sessions sur les Wi-Fi publics en un clic."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 7,
-      "col": 5,
-      "answer": "BCRYPT",
-      "clue": "Fonction lente pour stocker les secrets de connexion, sans retour possible.",
+      "row": 2,
+      "col": 12,
+      "answer": "DDOS",
+      "clue": "Déni de service distribué : la source est multiple, donc difficile à bloquer.",
       "alt": [
-        "Hachage lent à facteur de coût, né en 1999."
+        "Attaque qui vise la disponibilité, pas le vol de données."
       ],
-      "fact": "Son facteur de coût s'augmente quand les machines deviennent plus rapides."
+      "fact": "Le botnet Mirai, en 2016, était surtout fait de caméras et de routeurs mal protégés."
     },
     {
-      "number": 9,
+      "number": 14,
       "dir": "down",
-      "row": 7,
-      "col": 9,
-      "answer": "ECHANGE",
-      "clue": "___ de clés Diffie-Hellman : s'accorder sur un secret sans jamais l'envoyer.",
+      "row": 6,
+      "col": 5,
+      "answer": "BINDING",
+      "clue": "Parameter ___ : rattacher les valeurs aux marqueurs d'une requête préparée.",
       "alt": [
-        "La première étape d'une connexion chiffrée : se mettre d'accord sur une clé."
+        "Mot anglais pour liaison d'une variable à une requête."
       ],
-      "fact": "Deux inconnus peuvent ainsi partager un secret sous les yeux d'un espion."
+      "fact": "Avec la liaison de paramètres, une apostrophe dans un nom reste un simple caractère."
     },
     {
-      "number": 10,
+      "number": 15,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "STATELESS",
+      "clue": "Qualifie une auth par JWT sans session au serveur, difficile à révoquer (anglais).",
+      "alt": [
+        "Pare-feu ___ : il juge chaque paquet sans suivre les connexions."
+      ],
+      "fact": "Le revers : déconnecter immédiatement un utilisateur devient plus difficile."
+    },
+    {
+      "number": 18,
       "dir": "down",
       "row": 9,
-      "col": 2,
-      "answer": "HTTPS",
-      "clue": "Ouvrir ce cadenas fait jouer RSA ou ECDHE, AES et un certificat.",
+      "col": 3,
+      "answer": "COOKIE",
+      "clue": "Contrairement à localStorage, il part seul avec la requête, d'où le risque CSRF.",
       "alt": [
-        "HTTP protégé par chiffrement."
+        "`SameSite=Strict` l'empêche d'accompagner une requête venue d'un autre site."
       ],
-      "fact": "Il protège aussi l'intégrité : un intermédiaire ne peut pas modifier la page."
+      "fact": "Lou Montulli l'a inventé en 1994 chez Netscape pour un panier d'achat."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 10,
+      "answer": "RGPD",
+      "clue": "Il protège les personnes, pas les entreprises : toute donnée qui identifie compte.",
+      "alt": [
+        "Sigle du texte européen que la CNIL fait appliquer."
+      ],
+      "fact": "Une amende peut atteindre 20 millions d'euros ou 4 % du chiffre d'affaires mondial."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "SHARE",
+      "clue": "Donner à d'autres l'accès à un fichier ou un dossier, souvent par un lien.",
+      "alt": [
+        "Verbe anglais : partager."
+      ],
+      "fact": "Un lien « toute personne disposant du lien » se transmet sans aucun contrôle."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "CANONICAL",
+      "clue": "___ path : le chemin une fois les `..` et les liens résolus.",
+      "alt": [
+        "Adjectif anglais : la forme de référence, unique, d'une donnée."
+      ],
+      "fact": "En Java, `getCanonicalPath()` révèle qu'un chemin sort du dossier prévu."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "DIGEST",
+      "clue": "Empreinte calculée sans aucune clé, à la différence d'un HMAC.",
+      "alt": [
+        "L'empreinte d'un fichier."
+      ],
+      "fact": "Les images Docker peuvent être désignées par `@sha256:...`, immuable contrairement à un tag."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "PORT",
+      "clue": "Changer celui de SSH (22) réduit le bruit, sans remplacer une vraie défense.",
+      "alt": [
+        "`nmap -p 1-1024` teste chacun de ces numéros pour trouver les services exposés."
+      ],
+      "fact": "Les numéros vont de 0 à 65535 ; ceux sous 1024 sont dits bien connus."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 11,
+      "answer": "NOSQL",
+      "clue": "___ injection : des opérateurs comme `$gt` glissés dans un JSON.",
+      "alt": [
+        "Famille de bases non relationnelles, comme MongoDB."
+      ],
+      "fact": "Sans SQL, pas d'immunité : un objet envoyé à la place d'un texte peut changer le filtre."
     }
   ]
 }

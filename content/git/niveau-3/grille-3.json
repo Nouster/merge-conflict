@@ -4,156 +4,73 @@
   "title": "Réécrire l'histoire proprement",
   "branch": "refactor/logs",
   "seed": 2,
-  "dense": true,
-  "mystery": {
-    "answer": "REECRITURE",
-    "clue": "Modifier des commits déjà faits : leur message, leur contenu, leur ordre ou leur auteur.",
-    "fact": "Tout commit réécrit reçoit un nouveau hash : plus c'est ancien, plus la réécriture touche de monde."
-  },
+  "mystery": {"answer": "REFACTOR", "clue": "Type Conventional Commits d'un commit qui réorganise le code sans corriger ni ajouter.", "fact": "Le préfixe `refactor:` signale un tel commit dans la convention des messages."},
   "words": [
-    {
-      "answer": "AUTOSQUASH",
-      "clue": "`git rebase -i --___ main`",
-      "alt": [
-        "`git config rebase.___ true`"
-      ],
-      "fact": "Active par défaut avec `rebase.autoSquash true` : on n'a plus à taper l'option."
-    },
-    {
-      "answer": "ONTO",
-      "clue": "`git rebase --___ main A B`",
-      "alt": [
-        "`git rebase --___ v2 v1 feature`"
-      ],
-      "fact": "Sans elle, un rebase rejoue tout ce qui diffère de la nouvelle base."
-    },
-    {
-      "answer": "REWORD",
-      "clue": "`git commit --fixup=___:a1b2c3`",
-      "alt": [
-        "`pick a1b2 Panier\n___ 9f8e Ajoutte le totl`"
-      ],
-      "fact": "Le contenu ne change pas, mais le hash change quand même, puisque le message en fait partie."
-    },
-    {
-      "answer": "DROP",
-      "clue": "`git stash ___ stash@{1}`",
-      "alt": [
-        "`pick a1b2 Panier\n___ 9f8e console.log oublié`"
-      ],
-      "fact": "Supprimer une ligne par erreur supprime le commit : `reflog` permet de le retrouver."
-    },
-    {
-      "answer": "ORPHAN",
-      "clue": "`git checkout --___ gh-pages\ngit rm -rf .`",
-      "alt": [
-        "`git switch --___ docs`"
-      ],
-      "fact": "Elle repart de zéro : aucun lien avec l'historique du reste du dépôt."
-    },
-    {
-      "answer": "FILTER",
-      "clue": "`git ___-branch\n  --subdirectory-___ api`",
-      "alt": [
-        "`git ___-repo --path .env\n  --invert-paths`"
-      ],
-      "fact": "Réécrit tous les commits concernés : toute l'équipe doit recloner ensuite."
-    },
-    {
-      "answer": "NOTES",
-      "clue": "`git ___ add -m \"Testé\" a1b2c3`",
-      "alt": [
-        "`git log --show-___`"
-      ],
-      "fact": "Elles ne sont pas poussées par défaut : il faut le demander avec une refspec."
-    },
-    {
-      "answer": "TRAILER",
-      "clue": "`git commit --___ \"Refs: #12\" -m Fix`",
-      "alt": [
-        "`git log --format=\"%(___s)\"`"
-      ],
-      "fact": "GitHub s'en sert pour afficher les co-auteurs d'un commit."
-    },
-    {
-      "answer": "SIGNOFF",
-      "clue": "`git commit --___ -m \"Fix\"`",
-      "alt": [
-        "`git rebase --___ main`"
-      ],
-      "fact": "Ce n'est pas une signature cryptographique, juste une mention dans le message."
-    },
-    {
-      "answer": "MAILMAP",
-      "clue": "`$ cat .___\nAda <ada@ex.fr> <old@ex.fr>`",
-      "alt": [
-        "`git config ___.file .authors`"
-      ],
-      "fact": "Pratique quand quelqu'un a commité avec plusieurs e-mails au fil du temps."
-    },
-    {
-      "answer": "SQUASH",
-      "clue": "`$ git merge --___ feature\n___ commit -- not updating HEAD`",
-      "alt": [
-        "`pick a1b2 Panier\n___ 9f8e Panier : suite`"
-      ],
-      "fact": "Sur GitHub, « Squash and merge » fait la même chose en une seule étape."
-    },
-    {
-      "answer": "AMEND",
-      "clue": "`git commit --___\n  --reset-author --no-edit`",
-      "alt": [
-        "`git add .\ngit commit --___`"
-      ],
-      "fact": "Change le hash du commit : le pousser ensuite demande un push forcé."
-    },
-    {
-      "answer": "FIXUP",
-      "clue": "`pick a1b2 Panier\n___ -C 9f8e Panier revu`",
-      "alt": [
-        "`git log --grep=\"^___!\"`"
-      ],
-      "fact": "Un correctif de relecture reste ainsi invisible dans l'historique final."
-    },
-    {
-      "answer": "REFLOG",
-      "clue": "`git ___ show main`",
-      "alt": [
-        "`git reset --hard main@{1}\ngit ___ -1`"
-      ],
-      "fact": "Il est local et expire : les entrées disparaissent après 90 jours."
-    },
-    {
-      "answer": "RESET",
-      "clue": "`git ___ --soft HEAD~1`",
-      "alt": [
-        "`git ___ --keep ORIG_HEAD`"
-      ],
-      "fact": "`--soft` garde les changements dans l'index, `--mixed` les laisse dans les fichiers."
-    },
-    {
-      "answer": "REVERT",
-      "clue": "`git ___ --no-commit a1b2..9f8e`",
-      "alt": [
-        "`git ___ --abort`"
-      ],
-      "fact": "Annuler une fusion demande `-m 1` pour indiquer quel parent garder."
-    },
-    {
-      "answer": "CHERRYPICK",
-      "clue": "`git ___ -x a1b2c3`",
-      "alt": [
-        "`git ___ a1b2..9f8e`"
-      ],
-      "fact": "Sert pour un backport, mais un excès brouille l'historique : on ne sait plus d'où vient quoi."
-    },
-    {
-      "answer": "CLEAN",
-      "clue": "`git ___ -fdx`",
-      "alt": [
-        "`git ___ -i`"
-      ],
-      "fact": "Les fichiers supprimés ne passent pas par une corbeille : ils sont perdus."
-    }
+    {"answer": "TIMEOUT", "clue": "`___-minutes: 10`", "alt": ["`git config http.lowSpeedTime 30\ncurl --connect-___ 5 $URL`"], "fact": "Par défaut, un job GitHub Actions est coupé au bout de 6 heures."},
+    {"answer": "CACHE", "clue": "`- uses: actions/___@v4\n  with:\n    path: ~/.npm`", "alt": ["`git config credential.helper ___`"], "fact": "La clé d'un cache inclut souvent l'empreinte du fichier de verrouillage."},
+    {"answer": "REWORD", "clue": "`pick a1b2 Panier\n___ 9f8e Ajoute le total`", "alt": ["`# git rebase -i\n___ = garder, changer le titre`"], "fact": "Ce verbe arrête le rebase juste le temps de réécrire un message."},
+    {"answer": "READTREE", "clue": "`git ___ --prefix=lib/ lib/main`", "alt": ["`git ___ -m base ours theirs`"], "fact": "`git read-tree` charge un arbre dans l'index sans toucher à HEAD."},
+    {"answer": "MOVE", "clue": "`$ git branch --___ vieux neuf\n$ git branch\n* neuf`", "alt": ["`git worktree ___ ../a ../b`"], "fact": "`git branch -m` est la forme courte du renommage."},
+    {"answer": "NOTES", "clue": "`git ___ add -m \"recette ok\" a1b2`", "alt": ["`git push origin refs/___/*`"], "fact": "Les notes vivent sous `refs/notes`, à part des commits."},
+    {"answer": "WANT", "clue": "`# protocole fetch : objet demandé\n___ a1b2c3d…\nhave 9f8e…`", "alt": ["`0032___ 0a53e9dd…\n0032have 74730d41…`"], "fact": "Le client demande les pointes qui l'intéressent, le serveur calcule le reste."},
+    {"answer": "DAEMON", "clue": "`git ___ --reuseaddr --export-all`", "alt": ["`/lib/systemd/system/git-___.service`"], "fact": "`git daemon` sert des dépôts en lecture sur le protocole `git://`."},
+    {"answer": "ONTO", "clue": "`git rebase --___ main dev panier`", "alt": ["`git rebase -i --___ v2 v1`"], "fact": "Cette option déplace seulement une portion de branche."},
+    {"answer": "DAST", "clue": "`include:\n  - template: ___.gitlab-ci.yml\nvariables:\n  ____FULL_SCAN: \"true\"`", "alt": ["`___:\n  variables:\n    ____TARGET_URL: https://recette`"], "fact": "Le DAST attaque l'application en marche, de l'extérieur."},
+    {"answer": "CONE", "clue": "`$ git sparse-checkout init --___`", "alt": ["`git config core.sparseCheckout___ on`"], "fact": "Le mode « cone » limite le checkout partiel à des dossiers entiers."},
+    {"answer": "WORKTREE", "clue": "`git ___ add ../fix hotfix`", "alt": ["`$ git ___ list\n/srv/app  a1b2c3d [main]`"], "fact": "Un worktree permet de travailler sur deux branches sans remiser."},
+    {"answer": "DELTA", "clue": "`Resolving ___s: 100% (12/12)`", "alt": ["`git repack -a -d -f --___-islands`"], "fact": "Un delta ne garde que la différence avec un autre objet."},
+    {"answer": "PICKAXE", "clue": "`git log -S total --___-all`", "alt": ["`git log -S 'total\\(' --___-regex`"], "fact": "La « pioche » retrouve le commit où une chaîne apparaît ou disparaît."},
+    {"answer": "PORCELAIN", "clue": "`$ git status --___=v2`", "alt": ["`git worktree list --___`"], "fact": "Ce format stable est fait pour les scripts."},
+    {"answer": "SERIES", "clue": "`git quiltimport \\\n  --___ debian/patches/___`", "alt": ["`$ cat debian/patches/___\nfix-a.patch\nfix-b.patch`"], "fact": "Une série de correctifs s'applique dans l'ordre des numéros."},
+    {"answer": "LSTREE", "clue": "`$ git ___ HEAD src/`", "alt": ["`git ___ -r --name-only HEAD`"], "fact": "`git ls-tree` liste le contenu d'un arbre sans le déplier sur disque."},
+    {"answer": "USES", "clue": "`steps:\n  - ___: actions/checkout@v4`", "alt": ["`jobs:\n  ci:\n    ___: ./.github/workflows/t.yml`"], "fact": "La clé `uses` appelle une action ou un workflow réutilisable."},
+    {"answer": "PRETTY", "clue": "`$ git log --___=format:\"%h %s\"`", "alt": ["`[___]\n  court = %h %an %s`"], "fact": "On peut nommer ses formats dans la configuration."},
+    {"answer": "RERERE", "clue": "`$ git config ___.enabled true`", "alt": ["`$ git ___ status\napp.js`"], "fact": "Git rejoue une résolution de conflit qu'il a déjà vue."},
+    {"answer": "ANNOTATED", "clue": "`git tag -l --format='%(tag)' # ___`", "alt": ["`$ git describe\n# seulement les tags « ___ »`"], "fact": "`git describe` ignore les tags légers sans `--tags`."},
+    {"answer": "BAD", "clue": "`$ git bisect start\n$ git bisect ___\n$ git bisect good v1.0`", "alt": ["`git bisect ___ HEAD~2`"], "fact": "On peut remplacer good et bad par ses propres termes."},
+    {"answer": "SMUDGE", "clue": "`[filter \"indent\"]\n  clean = indent\n  ___ = cat`", "alt": ["`git lfs ___ < pointeur > logo.psd`"], "fact": "Le filtre « smudge » transforme un fichier au moment du checkout."},
+    {"answer": "CODE", "clue": "`gh search ___ total --repo o/r`", "alt": ["`# .github/___OWNERS\necho ___`"], "fact": "`CODEOWNERS` désigne les relecteurs attendus, chemin par chemin."},
+    {"answer": "REDIRECT", "clue": "`warning: ___ing to\nhttps://github.com/o/r2.git/`", "alt": ["`[http]\n  follow___s = initial`"], "fact": "Après un renommage, GitHub renvoie l'ancienne adresse vers la nouvelle."},
+    {"answer": "ORT", "clue": "`$ git merge panier\nMerge made by the '___' strategy.`", "alt": ["`git merge -s ___ -X patience dev`"], "fact": "« ort » a remplacé « recursive » comme stratégie par défaut."},
+    {"answer": "EXEC", "clue": "`pick a1b2c3d Ajoute le panier\n___ npm test`", "alt": ["`git rebase -i --___ \"make test\" main`"], "fact": "La commande est lancée après chaque commit rejoué."},
+    {"answer": "FETCHSPEC", "clue": "`fetch = +refs/pull/*/head:\n  refs/pr/*  # ___`", "alt": ["`git config remote.o.fetch # ___`"], "fact": "Un refspec de fetch dit quoi télécharger et où le ranger."},
+    {"answer": "EMPTY", "clue": "`$ git commit --allow-___ -m \"ci\"`", "alt": ["`git rebase --___=drop main`"], "fact": "Un commit vide ne change aucun fichier mais peut relancer une CI."},
+    {"answer": "POP", "clue": "`$ git stash ___\nDropped refs/stash@{0}`", "alt": ["`git stash ___ --index`"], "fact": "En cas de conflit, la remise n'est pas supprimée."},
+    {"answer": "FREEZE", "clue": "`deploy:\n  rules:\n    - if: $CI_DEPLOY____`", "alt": ["`POST /projects/1/____periods`"], "fact": "GitLab permet de définir des périodes de gel des déploiements."},
+    {"answer": "PATH", "clue": "`echo \"$HOME/bin\" >> $GITHUB____`", "alt": ["`on:\n  push:\n    ___s: ['src/**']`"], "fact": "Le fichier `GITHUB_PATH` ajoute un dossier aux étapes suivantes."}
+  ],
+  "layout": [
+    "12 3 down TIMEOUT",
+    "13 8 down CACHE",
+    "0 3 down REWORD",
+    "5 1 down READTREE",
+    "7 3 down MOVE",
+    "7 5 down NOTES",
+    "2 8 down WANT",
+    "7 0 across DAEMON",
+    "16 3 across ONTO",
+    "14 10 down DAST",
+    "15 0 across CONE",
+    "0 1 across WORKTREE",
+    "12 0 across DELTA",
+    "15 6 across PICKAXE",
+    "3 2 across PORCELAIN",
+    "11 5 across SERIES",
+    "8 7 down LSTREE",
+    "9 9 down USES",
+    "17 6 across PRETTY",
+    "0 6 down RERERE",
+    "1 10 down ANNOTATED",
+    "1 9 across BAD",
+    "9 7 across SMUDGE",
+    "15 0 down CODE",
+    "5 1 across REDIRECT",
+    "4 10 across ORT",
+    "13 5 across EXEC",
+    "2 12 down FETCHSPEC",
+    "18 0 across EMPTY",
+    "15 6 down POP",
+    "10 0 across FREEZE",
+    "6 9 across PATH"
   ]
 }

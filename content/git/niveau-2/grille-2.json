@@ -4,108 +4,73 @@
   "title": "Fusionner et résoudre",
   "branch": "fix/fusion",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "CONFLIT",
-    "clue": "Deux branches ont changé les mêmes lignes : Git ne choisit pas, c'est à toi de trancher.",
-    "fact": "Un conflit n'est pas un bug : c'est Git qui refuse de deviner entre deux versions."
-  },
+  "mystery": {"answer": "CONFLICT", "clue": "Ce que Git signale quand deux branches ont modifié les mêmes lignes et qu'il ne sait pas choisir.", "fact": "Ce n'est pas une panne : Git s'arrête et te laisse trancher."},
   "words": [
-    {
-      "answer": "FASTFORWARD",
-      "clue": "Fusion sans commit de fusion : la branche avance simplement jusqu'au bout de l'autre.",
-      "alt": ["Possible seulement si `main` n'a pas avancé depuis la création de la branche."],
-      "fact": "`git merge --no-ff` la refuse, pour garder une trace visible de la branche."
-    },
-    {
-      "answer": "ANCETRE",
-      "clue": "Dernier commit que deux branches ont en commun : le point où elles se sont séparées.",
-      "alt": ["`git merge-base a b` l'affiche : c'est le point de départ d'une fusion à trois voies."],
-      "fact": "Sans lui, Git ne saurait pas quel côté a changé : il compare chaque branche avec lui."
-    },
-    {
-      "answer": "OURS",
-      "clue": "Dans un conflit, `git checkout --___ fichier` garde la version de la branche où tu es.",
-      "alt": ["Stratégie de fusion qui garde ton côté et ignore l'autre : `git merge -s ___`."],
-      "fact": "Dans un `rebase`, le sens s'inverse : « ours » désigne la branche sur laquelle on rejoue."
-    },
-    {
-      "answer": "THEIRS",
-      "clue": "Dans un conflit, `git checkout --___ fichier` prend la version de l'autre branche.",
-      "alt": ["Elle désigne le côté qu'on est en train d'intégrer dans le sien."],
-      "fact": "Dans un `rebase`, elle correspond à tes propres commits : le sens est inversé."
-    },
-    {
-      "answer": "MARQUEUR",
-      "clue": "Lignes `<<<<<<<`, `=======` et `>>>>>>>` ajoutées par Git dans un fichier en conflit.",
-      "alt": ["Il faut les retirer à la main avant de valider : sinon elles partent dans le dépôt."],
-      "fact": "Un commit qui en contient encore casse souvent la compilation."
-    },
-    {
-      "answer": "MERGETOOL",
-      "clue": "`git ___` : ouvre un outil graphique à trois colonnes pour régler un conflit.",
-      "alt": ["Montre ta version, celle de l'autre et l'ancêtre, pour construire le résultat."],
-      "fact": "Il laisse des fichiers `.orig` : on peut s'en passer avec `mergetool.keepBackup false`."
-    },
-    {
-      "answer": "ABORT",
-      "clue": "`git merge --___` : annule une fusion en cours de conflit et revient à l'état d'avant.",
-      "alt": ["Le bon réflexe quand le conflit paraît trop gros pour être réglé tout de suite."],
-      "fact": "Existe aussi pour `rebase` et `cherry-pick` : on peut toujours revenir en arrière."
-    },
-    {
-      "answer": "BASE",
-      "clue": "Point de départ d'une branche : le commit sur lequel on rejoue ses commits.",
-      "alt": ["Version d'origine d'un fichier, avant que chaque branche ne le modifie."],
-      "fact": "Le rebase change la ___ de ta branche, la fusion ne la change pas."
-    },
-    {
-      "answer": "DIVERGENCE",
-      "clue": "Situation où deux branches ont chacune des commits que l'autre n'a pas.",
-      "alt": ["`git status` annonce : « have diverged, and have 2 and 3 different commits each »."],
-      "fact": "Elle ne se règle ni par `push` seul ni par `pull` simple : il faut fusionner ou rebaser."
-    },
-    {
-      "answer": "STAGED",
-      "clue": "`git restore --___ fichier` : retire un fichier de l'index sans perdre ses changements.",
-      "alt": ["Après un `merge` réussi sans commit, tout ce qui est résolu est dans cet état."],
-      "fact": "Un fichier de conflit résolu doit passer par `git add` pour être dans cet état."
-    },
-    {
-      "answer": "PARENT",
-      "clue": "Un commit de fusion en a deux : `HEAD^1` désigne le premier, `HEAD^2` le second.",
-      "alt": ["Le premier est la branche où tu étais, le second celle que tu as fusionnée."],
-      "fact": "Un `fast-forward` n'en crée aucun nouveau : il avance seulement le pointeur."
-    },
-    {
-      "answer": "GRAPHE",
-      "clue": "`git log --oneline --graph` le dessine : une fusion y fait se rejoindre deux traits.",
-      "alt": ["Un `rebase` le rend linéaire, une fusion y garde la forme d'un losange."],
-      "fact": "Les deux manières de rejoindre des branches donnent le même code, mais pas le même ___."
-    },
-    {
-      "answer": "ACTIVE",
-      "clue": "`git merge idee` fusionne `idee` dans cette branche : celle où tu te trouves.",
-      "alt": ["Le sens compte : on se place sur celle qui reçoit, puis on fusionne l'autre dedans."],
-      "fact": "Se tromper de sens donne le même contenu, mais pas le même historique."
-    },
-    {
-      "answer": "MAIN",
-      "clue": "`git merge ___` : met ta branche à jour avec les derniers changements de la principale.",
-      "alt": ["Nom de la branche principale : sa fusion dans la tienne évite les gros conflits à la fin."],
-      "fact": "Ses commits récents peuvent causer des conflits quand ta branche a trop traîné."
-    },
-    {
-      "answer": "LOCAL",
-      "clue": "`git merge origin/main` fusionne la copie ___ de la branche distante, pas la branche.",
-      "alt": ["Après un `fetch`, la branche distante existe sur ta machine, mais n'a pas bougé du tout."],
-      "fact": "Avant de fusionner, un `fetch` met à jour cette copie : sans lui, on fusionne du vieux."
-    },
-    {
-      "answer": "DISTANT",
-      "clue": "`git fetch` le consulte sans toucher à ton travail : la fusion se décide ensuite.",
-      "alt": ["Quand ce dépôt a des commits que tu n'as pas, `push` est refusé."],
-      "fact": "`git pull` = `fetch` + `merge`, ce qui peut créer un conflit sans prévenir."
-    }
+    {"answer": "COLLABORATION", "clue": "Travail à plusieurs sur le même code, avec branches et relectures.", "alt": ["Ce que facilitent forks, tickets et demandes de fusion."], "fact": "Le fichier `CONTRIBUTING.md` en fixe les règles."},
+    {"answer": "STAT", "clue": "`git diff --___` : fichiers touchés et nombre de lignes, sans le détail.", "alt": ["Option qui résume chaque commit de `git log` en chiffres."], "fact": "`--shortstat` se limite à la ligne de totaux."},
+    {"answer": "SPARSE", "clue": "`git ___-checkout set src` : n'avoir sur le disque que certains dossiers.", "alt": ["Mot anglais « clairsemé », pour un checkout partiel des dossiers."], "fact": "Utile dans un monorepo dont on ne touche qu'une partie."},
+    {"answer": "ANNOTATE", "clue": "`git ___ app.js` : l'auteur de chaque ligne, sous un nom moins accusateur.", "alt": ["Commande Git jumelle de `blame`, gardée pour la compatibilité."], "fact": "Un workflow peut poser des remarques directement sur le diff d'une PR."},
+    {"answer": "EXTENSION", "clue": "`gh ___ install` : ajouter une commande à la CLI de GitHub.", "alt": ["Module qui ajoute des fonctions à `gh` ou à un éditeur."], "fact": "N'importe qui peut en publier : un dépôt `gh-…` avec un exécutable du même nom."},
+    {"answer": "MERGETRAIN", "clue": "File de GitLab qui teste chaque demande avec celles qui la précèdent (en un mot).", "alt": ["Nom GitLab, en un mot, de la file où les demandes se suivent comme des wagons."], "fact": "Chaque pipeline inclut les demandes qui sont devant dans la file."},
+    {"answer": "REFS", "clue": "Nom du dossier de `.git` où vivent les pointeurs de branches et de tags.", "alt": ["`git push origin HEAD:___/heads/main`"], "fact": "`git pack-refs` les regroupe dans un seul fichier."},
+    {"answer": "HUNK", "clue": "Bloc de lignes modifiées voisines dans un diff, que l'on peut ajouter seul.", "alt": ["`git add -p` te propose le code un ___ à la fois."], "fact": "Chacun commence par une ligne `@@ -1,3 +1,4 @@`."},
+    {"answer": "EXCLUDE", "clue": "`.git/info/___` : ignorer des fichiers chez soi, sans le partager.", "alt": ["`git log -- . ':(___)docs'` : l'historique sans ce dossier."], "fact": "Contrairement à `.gitignore`, ce fichier n'est jamais versionné."},
+    {"answer": "PATHS", "clue": "Filtre d'un workflow : ne le lancer que si certains fichiers changent.", "alt": ["`on: push: ___: ['src/**']`"], "fact": "`paths-ignore` fait l'inverse."},
+    {"answer": "CHANNEL", "clue": "Une branche `beta` ou `next` alimente un flux de versions à part : un release ___.", "alt": ["semantic-release : `{name: 'beta', ___: 'beta'}` choisit où la version est diffusée."], "fact": "Chaque canal peut suivre sa propre branche."},
+    {"answer": "DAG", "clue": "Sigle de la forme d'un historique Git : un graphe orienté sans cycle.", "alt": ["Ce que dessine `git log --graph`, en trois lettres."], "fact": "Chaque commit pointe vers ses parents, jamais l'inverse."},
+    {"answer": "DONE", "clue": "Sur GitHub Projects, colonne où arrivent les issues fermées.", "alt": ["Todo, In progress, ___."], "fact": "GitHub Projects peut y déplacer un ticket dès sa fermeture."},
+    {"answer": "PRERELEASE", "clue": "Version publiée mais signalée comme pas encore prête pour la production (en un mot).", "alt": ["`gh release create v2.0.0-rc.1 --___`"], "fact": "Elle n'est pas marquée comme la dernière version du dépôt."},
+    {"answer": "LEASE", "clue": "`git push --force-with-___` : forcer, sauf si le serveur a bougé entre-temps.", "alt": ["Mot anglais « bail », dans l'option de push forcé la plus prudente."], "fact": "Un `git fetch` automatique peut fausser cette protection."},
+    {"answer": "LINEAR", "clue": "Se dit d'un historique sans commit de fusion, en ligne droite (en anglais).", "alt": ["Règle de protection « Require ___ history »."], "fact": "Rebase et squash permettent de garder cette forme."},
+    {"answer": "CURL", "clue": "`___ -H \"Authorization: Bearer …\" https://api.github.com/user`", "alt": ["Outil avec lequel on appelle l'API de GitHub sans passer par `gh`."], "fact": "`gh api` évite d'avoir à passer le jeton à la main."},
+    {"answer": "SUB", "clue": "`git ___module add <url>` : loger un dépôt dans un autre.", "alt": ["En Markdown GitHub, la balise `<___>` met un texte en indice."], "fact": "Un sous-module fige un commit précis d'un autre dépôt."},
+    {"answer": "DETACH", "clue": "`git switch --___ v2.0` : se placer sur un commit, hors de toute branche.", "alt": ["Verbe anglais : séparer `HEAD` de sa branche."], "fact": "Créer une branche avant de repartir évite de perdre ses commits."},
+    {"answer": "TARGET", "clue": "« Cible » d'une demande de fusion, telle que GitLab la nomme en anglais.", "alt": ["GitLab affiche « source branch » et « ___ branch »."], "fact": "On peut la modifier après avoir ouvert la demande."},
+    {"answer": "MARKER", "clue": "Une ligne `<<<<<<<` ou `>>>>>>>` dans un fichier en conflit (mot anglais).", "alt": ["`git diff --check` signale un « leftover conflict ___ »."], "fact": "Le style `diff3` en ajoute un pour montrer la version d'origine."},
+    {"answer": "AUDIT", "clue": "Page « ___ log » : qui a fait quoi dans une organisation.", "alt": ["`gh api orgs/acme/___-log` : le journal des actions d'une organisation."], "fact": "On y retrouve les changements de droits et de réglages."},
+    {"answer": "ASSET", "clue": "Fichier joint à une release, comme un exécutable à télécharger.", "alt": ["`gh release upload v1.0 app.zip` en ajoute un."], "fact": "GitHub ajoute de lui-même les archives du code source."},
+    {"answer": "SET", "clue": "`gh secret ___ TOKEN`", "alt": ["`git sparse-checkout ___ docs`"], "fact": "`git remote set-url` change l'adresse d'un dépôt distant."},
+    {"answer": "PLAN", "clue": "Offre d'un compte GitHub ou GitLab : Free, Team, Enterprise (mot anglais).", "alt": ["Sur GitHub, il décide si un dépôt privé peut avoir des branches protégées."], "fact": "Certaines règles de protection dépendent de l'offre choisie."},
+    {"answer": "AGENT", "clue": "`eval \"$(ssh-___ -s)\"` : lancer le gardien des clés avant un `git push` en SSH.", "alt": ["Il garde ta clé SSH déverrouillée : `git fetch` ne redemande plus la phrase secrète."], "fact": "`ssh-add` lui confie une clé, la phrase secrète n'est tapée qu'une fois."},
+    {"answer": "BARE", "clue": "`git init --___` : un dépôt sans fichiers de travail, fait pour recevoir des push.", "alt": ["Se dit du dépôt d'un serveur, réduit au contenu de `.git`."], "fact": "Par convention, son dossier se termine par `.git`."},
+    {"answer": "RULESET", "clue": "Ensemble nommé de règles appliqué à des branches ou des tags, sur GitHub (en un mot).", "alt": ["Le successeur plus souple des protections de branche (en anglais)."], "fact": "Plusieurs peuvent s'appliquer à la même branche : la plus stricte gagne."},
+    {"answer": "GRAPHQL", "clue": "Langage de requête de l'API de GitHub où l'on choisit les champs voulus.", "alt": ["`gh api ___ -f query='…'`"], "fact": "GitLab propose lui aussi ce type d'API."},
+    {"answer": "SPLIT", "clue": "Vue d'un diff côte à côte, par opposition à « unified » (mot anglais).", "alt": ["`git subtree ___` extrait un dossier en historique à part."], "fact": "Une PR trop grosse gagne à être découpée en plusieurs."},
+    {"answer": "WIKI", "clue": "Espace de pages GitHub qui a son propre dépôt Git, séparé du code.", "alt": ["Documentation collaborative d'un projet, clonable à l'adresse `projet.___.git`."], "fact": "Ses modifications ne passent pas par des pull requests, contrairement au dossier `docs`."},
+    {"answer": "GITLINK", "clue": "Entrée d'arbre en mode 160000 qui fige le commit d'un sous-module.", "alt": ["Ce que le dépôt parent enregistre d'un sous-module : un SHA, pas ses fichiers."], "fact": "C'est pourquoi mettre à jour un sous-module exige aussi un commit dans le dépôt parent."}
+  ],
+  "layout": [
+    "7 4 across BARE",
+    "2 4 down COLLABORATION",
+    "5 1 across CURL",
+    "4 2 down SUB",
+    "2 0 across DETACH",
+    "0 2 down SET",
+    "0 0 across ASSET",
+    "0 0 down AUDIT",
+    "9 1 across PRERELEASE",
+    "6 9 down LEASE",
+    "6 7 across SPLIT",
+    "0 11 down ANNOTATE",
+    "4 6 across TARGET",
+    "2 9 down DAG",
+    "0 7 across LINEAR",
+    "2 9 across DONE",
+    "8 2 down GRAPHQL",
+    "14 1 across PLAN",
+    "14 3 down AGENT",
+    "18 0 across STAT",
+    "15 0 down REFS",
+    "16 0 across EXTENSION",
+    "12 8 down CHANNEL",
+    "12 6 across EXCLUDE",
+    "8 12 down MERGETRAIN",
+    "11 10 down HUNK",
+    "14 7 across MARKER",
+    "11 2 across PATHS",
+    "2 7 down SPARSE",
+    "7 6 down RULESET",
+    "15 6 down WIKI",
+    "18 5 across GITLINK"
   ]
 }

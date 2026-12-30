@@ -4,53 +4,53 @@
   "level": 1,
   "title": "Premiers tests",
   "branch": "test/premiers",
-  "dense": true,
-  "width": 9,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "VALIDATION",
-    "clue": "Vérifier que le programme fait bien ce qu'on attend de lui.",
-    "fact": "En génie logiciel, on distingue la validation (« construit-on le bon produit ? ») de la vérification (« construit-on le produit correctement ? »).",
+    "clue": "Confirmer que le produit répond bien au besoin de ses utilisateurs.",
+    "fact": "La vérification demande « construit-on correctement le produit ? », l'autre démarche « construit-on le bon produit ? ».",
     "cells": [
       [
-        11,
-        0
+        1,
+        3
       ],
       [
-        1,
+        16,
+        9
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        5,
         4
       ],
       [
         14,
-        6
-      ],
-      [
-        13,
-        8
-      ],
-      [
-        5,
         3
-      ],
-      [
-        7,
-        8
-      ],
-      [
-        11,
-        5
-      ],
-      [
-        16,
-        6
-      ],
-      [
-        8,
-        1
-      ],
-      [
-        8,
-        5
       ]
     ]
   },
@@ -59,169 +59,389 @@
       "number": 3,
       "dir": "across",
       "row": 1,
-      "col": 0,
-      "answer": "UNITAIRE",
-      "clue": "Se dit d'un test qui vérifie une petite partie du code, isolée du reste.",
+      "col": 1,
+      "answer": "REVIEW",
+      "clue": "Relecture du code par un collègue avant de le fusionner.",
       "alt": [
-        "Test rapide d'une seule classe ou d'une seule méthode."
+        "Sur une pull request, un pair lit les changements et laisse des commentaires."
       ],
-      "fact": "Un bon test unitaire tourne en quelques millisecondes : on peut en lancer des milliers à chaque modification."
+      "fact": "Relire un changement, c'est aussi relire ses tests : un test qui ne peut jamais échouer ne protège rien."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
-      "row": 6,
-      "col": 0,
-      "answer": "DEBUG",
-      "clue": "Chercher et corriger la cause d'un défaut.",
+      "row": 2,
+      "col": 6,
+      "answer": "ASSERT",
+      "clue": "Mot-clé de Python et de Java qui lève une erreur si une condition est fausse.",
       "alt": [
-        "Point d'arrêt, pas à pas, inspection des variables : on ___."
+        "`___ total == 42, \"total faux\"` avec pytest."
       ],
-      "fact": "Les points d'arrêt existent depuis les années 1940 : on modifiait physiquement des câbles pour arrêter la machine."
+      "fact": "En Python, l'option -O supprime ces instructions : elles ne doivent jamais contrôler la saisie d'un utilisateur."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "STUB",
+      "clue": "Doublure qui renvoie des réponses préparées, sans rien vérifier.",
+      "alt": [
+        "Doublure de dépôt qui répond toujours par une liste vide préparée, sans aucune logique."
+      ],
+      "fact": "En anglais, ce mot désigne aussi un talon ou un moignon : un petit bout qui tient la place du tout.",
+      "confusion": {
+        "with": "MOCK",
+        "hint": "Celle-ci répond, mais ne vérifie rien."
+      }
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 8,
-      "col": 1,
-      "answer": "OBTENU",
-      "clue": "Le résultat que le code a vraiment produit pendant le test.",
+      "row": 4,
+      "col": 5,
+      "answer": "INSPECT",
+      "clue": "Examiner, sur un test en pause, variables et éléments de page sans rien modifier.",
       "alt": [
-        "Dans `expected: <4> but was: <5>`, c'est le 5."
+        "`node --___-brk node_modules/.bin/jest -i` : déboguer les tests pas à pas."
       ],
-      "fact": "Dans assertEquals, inverser les deux arguments ne change pas le verdict, mais rend le message d'échec trompeur."
+      "fact": "Dans la console d'un navigateur, $0 désigne l'élément sélectionné dans l'onglet des éléments."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 10,
-      "col": 4,
-      "answer": "ROUGE",
-      "clue": "Couleur d'un test qui échoue, première étape du TDD.",
-      "alt": [
-        "Première couleur du cycle TDD : le test vient d'être écrit et il échoue."
-      ],
-      "fact": "En TDD, on commence volontairement par un test rouge : il prouve que le test sait détecter l'absence de la fonctionnalité."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 11,
+      "row": 5,
       "col": 0,
-      "answer": "VERT",
-      "clue": "Couleur d'un test qui passe.",
+      "answer": "BUTTON",
+      "clue": "Élément qu'un test d'interface clique, trouvé par son rôle et son libellé.",
       "alt": [
-        "Couleur du TDD qui suit l'échec : le test passe enfin."
+        "`await page.getByRole('___').click();` : action d'un test Playwright."
       ],
-      "fact": "Le cycle du TDD se résume en trois mots : rouge, vert, refactor."
+      "fact": "Dans un formulaire HTML, un bouton sans attribut type envoie le formulaire par défaut."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 12,
-      "col": 4,
-      "answer": "CAS",
-      "clue": "Un ___ de test : une situation précise à vérifier, avec ses données d'entrée.",
+      "row": 6,
+      "col": 7,
+      "answer": "PRESS",
+      "clue": "Action Playwright qui simule l'appui sur une touche, comme Entrée.",
       "alt": [
-        "Panier vide, panier plein, code promo expiré : trois ___ à tester."
+        "`await champ.___('Enter');`"
       ],
-      "fact": "Un bon test ne vérifie qu'un seul cas, et son nom le décrit : panierVideCouteZero plutôt que test1."
+      "fact": "Cette action accepte aussi les combinaisons de touches, comme Control+A."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "FAIL",
-      "clue": "Méthode de JUnit qui fait échouer le test à coup sûr.",
+      "row": 8,
+      "col": 2,
+      "answer": "BOOLEAN",
+      "clue": "Type de la condition attendue par `assertTrue` : vrai ou faux.",
       "alt": [
-        "`___(\"ne devrait pas arriver\");`"
+        "`___ ok = panier.estVide(); assertTrue(ok);`"
       ],
-      "fact": "fail() sert par exemple à marquer une branche de code qui ne devrait jamais être atteinte pendant le test."
+      "fact": "Le nom du type rend hommage à George Boole, logicien du XIXe siècle."
     },
     {
-      "number": 14,
+      "number": 16,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "PASS",
+      "clue": "Verdict d'un test qui réussit.",
+      "alt": [
+        "Mot sur fond vert que Jest affiche devant un fichier dont tous les tests réussissent."
+      ],
+      "fact": "Un test qu'on n'a jamais vu échouer peut réussir pour de mauvaises raisons : le TDD commence par le rouge."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "DISABLED",
+      "clue": "État d'un bouton grisé qu'un test Playwright vérifie avec `toBe___()`.",
+      "alt": [
+        "`@___(\"bug #12\")` : JUnit 5 ignore ce test et le signale dans le rapport."
+      ],
+      "fact": "Playwright ne clique pas sur un élément désactivé : click() attend qu'il redevienne actif."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "LOCATOR",
+      "clue": "Objet Playwright qui désigne un élément de la page et sait le retrouver.",
+      "alt": [
+        "`const menu = page.___('#menu');`"
+      ],
+      "fact": "Il est recherché de nouveau à chaque action : il reste utilisable même si la page redessine l'élément."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 7,
+      "answer": "TOBE",
+      "clue": "Matcher Jest qui compare deux valeurs avec une égalité stricte.",
+      "alt": [
+        "`expect(2 + 2).___(4);`"
+      ],
+      "fact": "Deux objets au contenu identique ne passent pas ce matcher : pour comparer le contenu, il faut toEqual."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "RUN",
+      "clue": "Lancer des tests ou un programme.",
+      "alt": [
+        "`npx vitest ___` : exécuter la suite une seule fois, sans mode surveillance."
+      ],
+      "fact": "La commande npm test est un raccourci de npm run test."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 10,
+      "answer": "LOG",
+      "clue": "Trace écrite à l'exécution, qu'on relit pour comprendre l'échec d'un test.",
+      "alt": [
+        "`cy.___('panier rempli');` : Cypress inscrit un message dans le journal du test."
+      ],
+      "fact": "Le mot vient du « log book », le journal de bord des marins."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "HOOKS",
+      "clue": "Fonctions lancées avant ou après les tests, comme `beforeEach`.",
+      "alt": [
+        "Cucumber : `@Before` et `@After` sont des ___."
+      ],
+      "fact": "Jest exécute les plus internes après les externes avant chaque test."
+    },
+    {
+      "number": 28,
       "dir": "across",
       "row": 16,
-      "col": 3,
-      "answer": "JUNIT",
-      "clue": "`import org.___.jupiter.api.Test;`",
+      "col": 9,
+      "answer": "AXE",
+      "clue": "Moteur d'analyse d'accessibilité utilisé dans les tests d'interface.",
       "alt": [
-        "`@Test` et `assertEquals` viennent de ce framework Java."
+        "`new ___Builder({ page }).analyze()`"
       ],
-      "fact": "JUnit a été écrit en 1997 par Kent Beck et Erich Gamma pendant un vol entre Zurich et Atlanta."
+      "fact": "Un outil automatique ne détecte qu'une partie des défauts d'accessibilité."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "FAIL",
+      "clue": "`___(\"on ne devrait pas arriver ici\");` avec JUnit.",
+      "alt": [
+        "Méthode de JUnit qui fait tomber le test à coup sûr."
+      ],
+      "fact": "Placée après un appel qui devait lever une exception, cette méthode signale qu'elle n'est pas venue."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "EXPECTED",
+      "clue": "Valeur que le test annonce à l'avance, avant de regarder ce que fait le code.",
+      "alt": [
+        "`assertEquals(___, actual);`"
+      ],
+      "fact": "Recalculer cette valeur avec la même formule que le code ne prouve rien : mieux vaut l'écrire en dur."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "BUG",
-      "clue": "Défaut dans un programme.",
+      "col": 2,
+      "answer": "RESULT",
+      "clue": "Ce que le code testé produit, et que l'on compare à la valeur prévue.",
       "alt": [
-        "Erreur dans le code qui produit un mauvais comportement."
+        "`const ___ = add(2, 3);` puis `expect(___).toBe(5);`"
       ],
-      "fact": "En 1947, l'équipe de Grace Hopper a retrouvé un vrai papillon de nuit coincé dans un relais du Mark II, et l'a collé dans le journal de bord."
+      "fact": "Avec assertEquals, en JUnit, la valeur produite par le code se place en second, après la valeur attendue."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "ATTENDU",
-      "clue": "Le résultat que le test espère obtenir.",
+      "col": 4,
+      "answer": "FIX",
+      "clue": "Correctif qui répare un bug.",
       "alt": [
-        "Dans `assertEquals(a, b)`, le premier argument est la valeur ___."
+        "`git commit -m \"___: total négatif\"`"
       ],
-      "fact": "Dans assertEquals(attendu, obtenu), l'ordre compte : l'inverser rend les messages d'échec trompeurs."
+      "fact": "Avec la convention Conventional Commits, ce type de commit annonce une version corrective (PATCH)."
     },
     {
       "number": 4,
       "dir": "down",
       "row": 1,
-      "col": 7,
-      "answer": "ECHEC",
-      "clue": "Ce que signale un test dont l'assertion est fausse.",
+      "col": 6,
+      "answer": "WARN",
+      "clue": "Niveau de journal d'un souci non bloquant, qu'un test peut surveiller avec un espion.",
       "alt": [
-        "`expected: <4> but was: <5>` : le test signale un ___."
+        "`jest.spyOn(console, '___')` : guetter les alertes émises pendant un test."
       ],
-      "fact": "JUnit distingue l'échec (une assertion fausse) de l'erreur (une exception inattendue)."
+      "fact": "La bibliothèque java.util.logging nomme ce niveau WARNING, alors que SLF4J propose la méthode warn()."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 5,
-      "col": 1,
-      "answer": "BEFOREEACH",
-      "clue": "`@___` : méthode lancée avant chaque test pour préparer les données.",
+      "row": 1,
+      "col": 9,
+      "answer": "DELETE",
+      "clue": "Méthode HTTP qu'un test d'API envoie pour effacer le compte créé pour l'essai.",
       "alt": [
-        "Elle remplace le `@Before` de la version 4 du framework."
+        "`await request.___('/users/7');` : nettoyage après un test Playwright."
       ],
-      "fact": "Son pendant @AfterEach nettoie après chaque test ; @BeforeAll ne s'exécute qu'une fois pour toute la classe."
+      "fact": "Cette méthode est idempotente : la répéter laisse le serveur dans le même état, même si la réponse change."
     },
     {
-      "number": 7,
+      "number": 6,
       "dir": "down",
-      "row": 7,
-      "col": 5,
-      "answer": "ANNOTATION",
-      "clue": "@Test en est une : elle marque une méthode de test.",
+      "row": 1,
+      "col": 11,
+      "answer": "STATUS",
+      "clue": "Verdict d'un test dans un rapport : réussi, échoué ou ignoré.",
       "alt": [
-        "`@Disabled` en est une : elle met un test de côté."
+        "`expect(response.___()).toBe(200);` : vérifier le code renvoyé à un test d'API."
       ],
-      "fact": "JUnit 3 reconnaissait les tests à leur nom, qui devait commencer par « test ». Les annotations sont arrivées avec JUnit 4, en 2006."
+      "fact": "Le rapport HTML de Playwright permet de filtrer les tests selon leur verdict."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 7,
-      "col": 8,
+      "row": 3,
+      "col": 0,
+      "answer": "SUBMIT",
+      "clue": "Action qu'un test d'interface déclenche pour envoyer un formulaire rempli.",
+      "alt": [
+        "`cy.get('form').___();` : Cypress envoie le formulaire testé."
+      ],
+      "fact": "Appuyer sur Entrée dans un champ de texte peut envoyer un formulaire sans aucun clic."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "INVALID",
+      "clue": "Se dit d'une donnée que le programme doit refuser, comme un âge de -5.",
+      "alt": [
+        "`const ___Email = 'ada.fr';` : une adresse sans arobase, à rejeter."
+      ],
+      "fact": "Tester les données à refuser est essentiel : beaucoup de bugs se cachent hors du chemin prévu."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "THROWS",
+      "clue": "Mot-clé qui laisse une méthode de test propager une exception vérifiée, sans `catch`.",
+      "alt": [
+        "`@Test void lire() ___ IOException { lecteur.lire(); }`"
+      ],
+      "fact": "Une exception qui sort d'une méthode de test fait échouer ce test dans JUnit."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
       "answer": "ASSERTION",
       "clue": "Affirmation vérifiée par le test : si elle est fausse, le test échoue.",
       "alt": [
-        "Sans elle, un test exécute du code mais ne vérifie rien."
+        "Sans elle, un test exécute le code mais ne contrôle rien."
       ],
-      "fact": "En Java, le mot-clé assert existe aussi, mais il est désactivé par défaut : il faut lancer la JVM avec -ea."
+      "fact": "Avec Jest, un test sans aucune vérification réussit ; expect.hasAssertions() permet de l'interdire."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "FAILURE",
+      "clue": "Nom anglais de l'échec d'un test dont une vérification est fausse.",
+      "alt": [
+        "`<___ message=\"expected 4\"/>` dans un rapport XML de JUnit."
+      ],
+      "fact": "Les rapports XML au format JUnit séparent l'assertion fausse (failure) de l'exception inattendue (error)."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "LABEL",
+      "clue": "Texte affiché à côté d'un champ, que Playwright peut utiliser pour le retrouver.",
+      "alt": [
+        "`<___ for=\"email\">Adresse</___>`"
+      ],
+      "fact": "Cliquer sur un texte relié à son champ y place le curseur : c'est utile à tous, et pas seulement aux tests."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "DEBUG",
+      "clue": "Chercher la cause d'un défaut et la corriger, souvent pas à pas.",
+      "alt": [
+        "`npx playwright test --___` : avancer dans le test pas à pas."
+      ],
+      "fact": "Écrire d'abord un test qui reproduit le problème évite qu'il revienne sans qu'on le voie."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 3,
+      "answer": "CONSOLE",
+      "clue": "Sortie où le lanceur de tests affiche ses résultats et les messages du code testé.",
+      "alt": [
+        "`page.on('___', m => logs.push(m.text()))` : un test capte les messages de la page."
+      ],
+      "fact": "Par défaut, pytest capture ce qu'affiche un test et ne le montre que s'il échoue ; l'option -s le laisse passer."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 11,
+      "answer": "OPEN",
+      "clue": "`npx cypress ___` : lancer l'interface interactive des tests.",
+      "alt": [
+        "`npx playwright ___` suivi d'une adresse."
+      ],
+      "fact": "La commande Playwright du même nom permet d'explorer une page sans écrire de test."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "SAVE",
+      "clue": "`repo.___(user);` puis relire : un test d'intégration classique.",
+      "alt": [
+        "`verify(repo).___(any());`"
+      ],
+      "fact": "Avec un mock du dépôt, on vérifie la demande d'enregistrement sans toucher à une vraie base."
     }
   ]
 }

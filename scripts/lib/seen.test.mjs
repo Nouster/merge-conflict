@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rollAt, rollFrom, unseenStickers } from "../../src/seencore.ts";
+import { rollAt, rollFrom } from "../../src/seencore.ts";
 
 // #300 Stats et jauge de grade : on défile depuis les valeurs vues à la dernière visite
 test("première visite : rien ne défile", () => {
@@ -29,14 +29,4 @@ test("rollAt : bornes et monotonie", () => {
     assert.ok(v >= prev);
     prev = v;
   }
-});
-
-// #300 « +1 » sur Stickers dans le menu de l'avatar
-test("stickers non vus : ceux gagnés depuis la dernière visite", () => {
-  assert.deepEqual(unseenStickers(["poo:contrib"], ["poo:contrib", "git:reviewer"]), ["git:reviewer"]);
-  assert.deepEqual(unseenStickers(["poo:contrib"], ["poo:contrib"]), []);
-});
-
-test("stickers : jamais rien vu, rien n'est compté comme nouveau", () => {
-  assert.deepEqual(unseenStickers(null, ["poo:contrib"]), []);
 });

@@ -1,7 +1,7 @@
 ---
 mot: GREP
 titre: Git grep
-niveau: 3
+niveau: 1
 voir_aussi: [LOG, SHOW, GITIGNORE]
 docs:
   - titre: Documentation Git – git grep

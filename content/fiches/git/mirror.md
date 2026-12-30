@@ -2,7 +2,7 @@
 mot: MIRROR
 titre: Miroir
 niveau: 2
-voir_aussi: [BARE, CLONE, PUSH, HOTE]
+voir_aussi: [BARE, CLONE, PUSH, HOST]
 docs:
   - titre: Documentation Git – git clone
     url: https://git-scm.com/docs/git-clone

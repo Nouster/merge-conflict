@@ -3,7 +3,7 @@ import { answerQuestion } from "./defis-helpers";
 
 // #482 Son de la page Notions : la musique de l'accueil continue et suit la page, joué à l'identique sur ordinateur et téléphone
 
-const POO = ["ABSTRACTION", "ATTRIBUT", "BOUCLE", "CLASSE", "CONSTANTE"];
+const POO = ["ABSTRACTION", "ATTRIBUTE", "LOOP", "CLASS", "CONSTANT"];
 type Log = { events: string[]; music: { playing: boolean; track: string | null; mood: string } };
 const log = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: Log }).__mcSound);
 const mood = (page: Page) => expect.poll(async () => (await log(page)).music.mood);
@@ -62,7 +62,9 @@ export function notionsSoundTests() {
     expect((await log(page)).music.track).toBe("home");
     expect((await heard(page)).loops).toBe(1); // jamais relancée
     await page.evaluate(() => (location.hash = "#/profil"));
-    await expect.poll(async () => (await log(page)).music.playing).toBe(false);
+    await mood(page).toBe("page"); // les menus du profil la gardent, étouffée
+    expect((await log(page)).music.track).toBe("home");
+    expect((await heard(page)).loops).toBe(1);
   });
 
   test("la musique suit la fiche, les questions et le git push", async ({ page }) => {

@@ -2,7 +2,7 @@
 mot: WAL
 titre: WAL
 niveau: 3
-voir_aussi: [JOURNAL, DURABILITE, VERROU]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation SQLite – Write-Ahead Logging
     url: https://www.sqlite.org/wal.html
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Le **WAL** (*write-ahead log*) est un mode de SQLite où les écritures vont d'abord dans un **fichier à part**. Les **lecteurs continuent** pendant qu'un écrivain travaille ; les changements rejoignent la base plus tard (*checkpoint*).
+Le **WAL** (*write-ahead log*) est un journal où chaque changement est écrit **avant** les fichiers de données. PostgreSQL s'en sert après un crash et pour la réplication. SQLite en propose un mode : les **lecteurs continuent** pendant qu'un écrivain travaille.
 
 ## Analogie
 

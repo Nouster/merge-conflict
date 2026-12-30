@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { openMerge, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { openMerge, pressMerge, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
+  test.slow(); // 32 mots tapés touche par touche : plus de 60 s sur une machine de CI chargée
+  test.setTimeout(120_000); // 32 mots tapés touche par touche : environ 45 s
   const g = loadGrid("poo", 2);
   await open(page, g);
   await expect(page.locator(".keyboard")).toBeVisible();
@@ -53,7 +55,8 @@ test("intro sur téléphone : la grille du logo et la PR tiennent dans l'écran"
 test("fiche notion en plein écran sur mobile, croix accessible", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await solveWord(page, g, g.words.find((w) => w.answer === "HERITAGE")!);
+  await solveWord(page, g, g.words.find((w) => w.answer === "INTERFACE")!);
+  await page.locator(".typing .gl-btn").tap();
   await page.locator(".log .gitshow").click();
   const panel = page.locator(".fiche-panel");
   const box = (await panel.boundingBox())!;
@@ -126,6 +129,7 @@ test("#47 clavier fixé en bas : la case active et la définition restent visibl
 });
 
 test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
+  test.slow(); // #615 32 mots tapés touche par touche
   const g = loadGrid("poo", 1);
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
@@ -139,6 +143,7 @@ test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
 });
 
 test("#58 grille validée : la saisie du merge final s'ouvre avec le clavier du jeu", async ({ page }) => {
+  test.slow(); // #615 32 mots tapés touche par touche
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".typing")).toBeVisible();
@@ -147,32 +152,10 @@ test("#58 grille validée : la saisie du merge final s'ouvre avec le clavier du 
     for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
     await page.locator(".key.enter").tap();
   }
-  await expect(page.locator(".mystery .fx-pill")).toHaveText("Open");
-  await expect(page.locator(".typing .merge-bar")).toBeInViewport();
-  await expect(page.locator(".typing .keyboard")).toBeVisible();
-  await expect(page.locator(".mystery input")).toHaveCount(0); // pas de clavier du téléphone
+  await expect(page.locator(".pr-card .fx-pill")).toHaveText("Open");
+  await expect(page.locator(".pr-card")).toBeInViewport();
   await guessMystery(page, g.mystery.answer);
   await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20_000 });
-});
-
-test("#80 accueil en git graph lisible sur téléphone", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
-  await page.goto("./#/");
-  await expect(page.locator(".gitgraph a.level").first()).toBeVisible();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
-  await expect(page.locator(".gitgraph a.level.next .gg-msg")).toHaveText(/^(niveau|grille) 1 · Les fondations$/, { useInnerText: true }); // préfixe masqué
-  await page.locator(".gitgraph a.level.next").tap();
-  await expect(page.locator(".grid")).toBeVisible();
-});
-
-test("#81 téléphone : pas de panneau, un appui lance directement le niveau", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
-  await page.goto("./#/");
-  await expect(page.locator(".gg-detail")).toBeHidden();
-  await page.locator('.gitgraph a.level[href="#/poo/1/2"]').tap(); // #288 la grille 2 du premier niveau, dépliée par défaut
-  await expect(page).toHaveURL(/#\/poo\/1\/2$/);
-  await expect(page.locator(".grid")).toBeVisible();
 });
 
 test("#85 page Patch notes lisible sur téléphone", async ({ page }) => {
@@ -222,14 +205,45 @@ test("#99 téléphone : pastille de profil et page de profil sans débordement",
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test("#127 téléphone : la jauge du combo tient sous la définition, sans débordement", async ({ page }) => {
-  const g = loadGrid("poo", 2);
+test("#605 téléphone : « git log » remplace la jauge et ouvre le panneau des commits", async ({ page }) => {
+  const g = loadGrid("poo", 1);
   await open(page, g);
-  const gauge = page.locator(".typing .combo-gauge");
-  await expect(gauge).toBeVisible();
-  const box = (await gauge.boundingBox())!;
-  expect(box.x + box.width).toBeLessThanOrEqual((page.viewportSize()?.width ?? 0) + 1);
+  await expect(page.locator(".combo-gauge")).toHaveCount(0);
+  await expect(page.locator(".factcard")).toBeHidden();
+  const btn = page.locator(".typing .gl-btn");
+  const sheet = page.getByRole("dialog", { name: "git log" });
+  await expect(sheet).toBeHidden();
+  const [w1, w2] = ordered(g);
+  await solveWord(page, g, w1);
+  await expect(btn).toHaveClass(/glow/);
+  await expect(btn).not.toHaveClass(/glow/);
+  await solveWord(page, g, w2);
+  await expect(btn).toHaveText("$ git log2");
+  // l'anneau de la flamme suit la série : 2 mots sur 5
+  await expect(page.locator(".hud .stat.combo")).toHaveAttribute("style", /--fill: ?0\.4/);
+  await expect(page.locator(".hud-msg .cg-msg.show")).toHaveText("combo ×1.5");
+  await btn.tap();
+  await expect(sheet).toContainText(w2.fact);
+  await sheet.locator(".gitshow").first().tap();
+  await expect(page.locator(".fiche-panel")).toBeInViewport();
+  await page.getByRole("button", { name: "Fermer la fiche" }).tap();
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Fermer le git log" }).tap();
+  await expect(sheet).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("#605 téléphone : l'anneau prend la couleur de la puce Combo", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  const chip = page.locator(".hud .stat.combo");
+  const ring = () => chip.evaluate((el) => getComputedStyle(el).getPropertyValue("--ring").trim());
+  const gold = await ring();
+  const colors = new Set([gold]);
+  for (const uni of ["prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"]) {
+    await chip.evaluate((el, u) => el.closest<HTMLElement>("[data-combo]")!.setAttribute("data-combo", u), uni);
+    colors.add(await ring());
+  }
+  expect(colors.size).toBe(9);
 });
 
 test("#149 pas de défilement horizontal sur les téléphones de 360 et 320 px", async ({ page }) => {
@@ -244,9 +258,6 @@ test("#149 pas de défilement horizontal sur les téléphones de 360 et 320 px",
       expect(scrollWidth, `${path} à ${width} px`).toBeLessThanOrEqual(width);
     }
   }
-  await page.goto("./#/");
-  const msg = page.locator(".gitgraph a.level .gg-msg").first();
-  expect(await msg.evaluate((el) => getComputedStyle(el).textOverflow)).toBe("ellipsis");
 });
 
 test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({ page }) => {
@@ -268,14 +279,15 @@ test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({
   }
 });
 
-test("#141 téléphone : merge final trouvé tôt, le terminal et la PR mergée restent au-dessus du clavier", async ({ page }) => {
+test("#723 téléphone : merge final trouvé tôt, la carte attend au-dessus, puis le clavier revient", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await guessMystery(page, g.mystery.answer, { wait: false });
-  const pr = page.locator(".mystery.as-overlay .pr-head");
-  await expect(pr.locator(".fx-pill")).toHaveText("Merged");
-  await expect(pr).toBeInViewport();
-  await expect(page.locator(".mystery.as-overlay")).toHaveCount(0); // la carte se referme seule
+  await openMerge(page);
+  await page.keyboard.type(g.mystery.answer);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".pr-card .pr-go")).toBeInViewport();
+  await pressMerge(page);
+  await expect(page.locator(".pr-card")).toHaveCount(0);
   await expect(page.locator(".typing")).toBeVisible(); // la grille n'est pas finie : le clavier reste
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
@@ -289,80 +301,22 @@ test("#143 téléphone : le push refusé se lit dans la saisie du merge final, s
   await page.keyboard.press("Enter");
   await expect(page.locator(".merge-err")).toContainText("! [rejected]");
   await expect(page.locator(".merge-err")).toBeInViewport();
-  await page.waitForTimeout(1200); // le terminal de la carte finit de s'écrire
+  await page.waitForTimeout(1200);
   expect(await page.evaluate(() => document.querySelector(".game")!.scrollTop)).toBe(y);
 });
 
 test("#142 téléphone : le bandeau Deployed to production est visible avant l'écran de fin", async ({ page }) => {
   const g = loadGrid("poo", 1);
+  test.setTimeout(Math.max(60_000, g.words.length * 4_000)); // #615 32 mots tapés un à un sur téléphone
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
-  await expect(page.locator(".deploy-wait")).toBeVisible();
   for (const w of ordered(g)) {
     await selectWord(page, g, w);
     for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
     await page.locator(".key.enter").tap();
   }
-  await expect(page.locator(".mystery .deploy")).toBeInViewport();
+  await expect(page.locator(".deploy-dock .deploy")).toBeInViewport();
   await expect(page.locator("dialog.end")).toBeVisible();
-});
-
-test("#146 téléphone : les checks du git graph tiennent sur la ligne", async ({ page }) => {
-  const T = "poo"; // #288 le test ne dépend plus du nombre de grilles par niveau d'une branche
-  await page.addInitScript((id) => {
-    sessionStorage.setItem("merge-conflict:intro-seen", "1");
-    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ [id]: { best: 1240, stars: 2, plays: 1 } }));
-  }, `${T}-1`);
-  await page.goto("./#/");
-  await page.locator(".gg-sum").click(); // la grille déjà jouée est repliée
-  const checks = page.locator(`.gitgraph a.level[href="#/${T}/1"] .checks`);
-  await expect(checks.locator(".mck.on")).toHaveCount(2);
-  const row = (await page.locator(`.gitgraph a.level[href="#/${T}/1"]`).boundingBox())!;
-  const box = (await checks.boundingBox())!;
-  expect(box.x + box.width).toBeLessThanOrEqual(row.x + row.width);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-});
-
-test("#148 téléphone : le niveau qui vient de changer est amené à l'écran", async ({ page }) => {
-  // #288 POO : le niveau 1 est fini ; il manquait une grille au niveau 2, terminée depuis la dernière visite (merge du niveau)
-  const done = (ids: string[], best: number, stars: number) => Object.fromEntries(ids.map((id) => [id, { best, stars, plays: 1 }]));
-  const l2 = levelIds("poo", 2);
-  const before = { ...done(levelIds("poo", 1), 1240, 3), ...done(l2.slice(0, -1), 980, 2) };
-  const now = { ...before, ...done(l2.slice(-1), 1120, 2) };
-  await page.addInitScript(([b, n]) => {
-    sessionStorage.setItem("merge-conflict:intro-seen", "1");
-    sessionStorage.setItem("merge-conflict:graph-drawn", "1");
-    if (!sessionStorage.getItem("seeded")) {
-      localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(b));
-      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(n));
-      sessionStorage.setItem("seeded", "1");
-    }
-  }, [before, now] as const);
-  await page.goto("./#/");
-  await expect(page.locator(".gg-just")).toBeInViewport();
-  await expect(page.locator(".gg-toast")).toBeInViewport();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-});
-
-// #262 Accueil d'un niveau à plusieurs grilles sur téléphone : la sous-branche se déplie dans la liste, sans débordement
-test("accueil : niveau à plusieurs grilles, la grille suivante se lance d'un toucher", async ({ page }) => {
-  const ids = levelIds("poo", 1);
-  await page.addInitScript((p) => {
-    sessionStorage.setItem("merge-conflict:intro-seen", "1");
-    sessionStorage.setItem("merge-conflict:graph-drawn", "1");
-    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p));
-  }, Object.fromEntries(ids.slice(0, 2).map((id) => [id, { best: 900, stars: 2, plays: 1 }])));
-  await page.goto("./#/");
-  const l1 = page.locator('.gg-lvl[data-theme="poo"][data-level="1"]');
-  await expect(l1).toContainText("2/5 grilles");
-  await expect(page.locator(".gg-sum")).toContainText("✓ 2 grilles jouées");
-  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 3 grilles");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  const box = await page.locator(".gitgraph a.level.next").boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(44); // zone tactile
-  await page.locator(".gitgraph a.level.next").tap();
-  await expect(page).toHaveURL(/#\/poo\/1\/3$/);
-  await expect(page.locator(".grid")).toBeVisible();
 });
 
 // #273 Téléphone : une grille quittée est reprise
@@ -421,4 +375,36 @@ test("#505 sur téléphone, l'annonce de la réserve de ◆ est sous la pastille
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8);
+});
+
+test("#599 toucher la grille abandonne la saisie du merge final", async ({ page }) => {
+  const g = loadGrid("git", 1);
+  await open(page, g);
+  await page.locator(".merge-chip").tap();
+  await expect(page.locator(".merge-bar")).toBeVisible();
+  await page.locator(".cell:not(.block)").first().tap();
+  await expect(page.locator(".merge-bar")).toBeHidden();
+  await expect(page.locator(".cluebar")).toBeVisible();
+});
+
+test("#607 toucher hors de la saisie du merge final la ferme, pas le clavier", async ({ page }) => {
+  const g = loadGrid("git", 1);
+  await open(page, g);
+  const bar = page.locator(".merge-bar");
+  await page.locator(".merge-chip").tap();
+  await page.locator(".typing .key", { hasText: /^A$/ }).tap();
+  await expect(bar).toBeVisible();
+  await page.locator(".hud").tap({ position: { x: 5, y: 5 } });
+  await expect(bar).toBeHidden();
+  await page.locator(".merge-chip").tap();
+  await expect(page.locator(".merge-bar .slot").first()).toHaveText("A"); // lettres gardées à la réouverture
+  await page.locator(".grid").tap({ position: { x: 2, y: 2 } });
+  await expect(bar).toBeHidden();
+});
+
+test("au doigt, ni règles ni listes de définitions sous la grille", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  await expect(page.locator(".side .rules")).toHaveCount(0);
+  for (const list of await page.locator(".clue-list").all()) await expect(list).toBeHidden();
+  await expect(page.locator(".log-wrap")).toBeHidden(); // #605 il s'ouvre par le bouton « git log »
 });

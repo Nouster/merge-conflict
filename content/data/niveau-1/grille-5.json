@@ -1,0 +1,304 @@
+{
+  "theme": "data",
+  "level": 1,
+  "title": "Mesurer ses erreurs",
+  "branch": "fix/ecarts",
+  "seed": 5,
+  "mystery": {
+    "answer": "RESIDUAL",
+    "clue": "Ce que le modèle n'explique pas d'un exemple : la vraie valeur moins son estimation.",
+    "fact": "Les tracer est un réflexe précieux : une forme visible dans le nuage trahit ce que le modèle n'a pas compris."
+  },
+  "words": [
+    {
+      "answer": "DATA",
+      "clue": "La matière première d'un modèle : exemples, mesures, observations",
+      "alt": [
+        "Le mot anglais placé avant « scientist » dans un métier qui fait parler les mesures"
+      ],
+      "fact": "« Garbage in, garbage out » : dès les débuts de l'informatique, on savait que de mauvaises entrées donnent de mauvaises sorties."
+    },
+    {
+      "answer": "SPAM",
+      "clue": "Courrier indésirable, cible classique d'un premier classifieur de textes",
+      "alt": [
+        "Le contraire du « ham » dans les jeux d'exemples d'e-mails"
+      ],
+      "fact": "Le nom vient d'un sketch des Monty Python, où une conserve de viande envahit tout le menu."
+    },
+    {
+      "answer": "LEAVES",
+      "clue": "Nœuds terminaux d'un arbre de décision, là où tombe la réponse",
+      "alt": [
+        "Extrémités d'un arbre : elles ne posent plus de question et rendent le verdict"
+      ],
+      "fact": "Piège : un arbre qui isole chaque exemple tout au bout a surtout appris par cœur."
+    },
+    {
+      "answer": "PARAMETER",
+      "clue": "Valeur que le modèle apprend seul pendant l'entraînement, comme un poids",
+      "alt": [
+        "Coefficient d'une droite ajusté par `fit`, et non choisi à la main"
+      ],
+      "fact": "Piège : ne pas le confondre avec l'hyperparamètre, que l'on règle avant l'entraînement."
+    },
+    {
+      "answer": "RECALL",
+      "clue": "Part des positifs réels que le modèle a réussi à retrouver",
+      "alt": [
+        "Métrique à soigner quand rater un malade coûte plus cher qu'une fausse alerte"
+      ],
+      "fact": "Le terme vient de la recherche documentaire : quelle part des documents utiles la requête a-t-elle ramenée ?"
+    },
+    {
+      "answer": "SGD",
+      "clue": "Descente de gradient qui ajuste les poids sur des exemples tirés au hasard (sigle)",
+      "alt": [
+        "Optimiseur « stochastique » de base, ancêtre d'Adam (sigle)"
+      ],
+      "fact": "L'idée remonte à 1951, avec les travaux de Robbins et Monro sur l'approximation stochastique."
+    },
+    {
+      "answer": "VOTES",
+      "clue": "Ce que chaque arbre d'une forêt dépose pour élire la classe majoritaire",
+      "alt": [
+        "Bulletins que l'on compte quand plusieurs modèles décident ensemble"
+      ],
+      "fact": "La forêt aléatoire de scikit-learn ne compte pas des bulletins : elle moyenne les probabilités de ses arbres."
+    },
+    {
+      "answer": "ONLINE",
+      "clue": "« ___ learning » : le modèle se met à jour au fil des données qui arrivent",
+      "alt": [
+        "Apprentissage par petits morceaux avec `partial_fit`, sans tout relire depuis le début"
+      ],
+      "fact": "Piège : un modèle qui apprend en continu peut aussi apprendre en continu de mauvaises habitudes."
+    },
+    {
+      "answer": "OLS",
+      "clue": "Méthode des moindres carrés ordinaires, en trois lettres",
+      "alt": [
+        "Ajustement de `LinearRegression` : la somme des erreurs au carré est minimale (sigle)"
+      ],
+      "fact": "Legendre a publié la méthode en 1805, et Gauss a affirmé l'utiliser depuis des années : belle dispute."
+    },
+    {
+      "answer": "UNSUPERVISED",
+      "clue": "« ___ learning » : sans étiquettes, l'algorithme cherche seul la structure",
+      "alt": [
+        "Famille du clustering : aucune bonne réponse n'est fournie à l'entraînement"
+      ],
+      "fact": "Piège : sans bonne réponse fournie, rien ne garantit que les groupes trouvés aient un sens métier."
+    },
+    {
+      "answer": "MEDOID",
+      "clue": "Point réel d'un groupe, le plus proche de tous les autres en moyenne",
+      "alt": [
+        "Représentant d'un cluster qui, contrairement au centre moyen, existe dans les données"
+      ],
+      "fact": "Il sert quand une moyenne n'aurait aucun sens : on ne fabrique pas un client « moyen » à partir de catégories."
+    },
+    {
+      "answer": "TESTSET",
+      "clue": "Jeu d'examen final, jamais montré pendant l'apprentissage (en un mot anglais)",
+      "alt": [
+        "Exemples gardés sous clé pour juger le modèle final : `X_train` a son jumeau"
+      ],
+      "fact": "En 2015, une équipe de Baidu a été sanctionnée pour avoir soumis trop souvent ses modèles au serveur d'évaluation d'ImageNet."
+    },
+    {
+      "answer": "MAPE",
+      "clue": "Erreur absolue moyenne exprimée en pourcentage de la vraie valeur (sigle)",
+      "alt": [
+        "Métrique de régression qui permet de dire « on se trompe de 8 % en moyenne » (sigle)"
+      ],
+      "fact": "Piège : dès qu'une vraie valeur approche de zéro, le pourcentage explose."
+    },
+    {
+      "answer": "ESTIMATOR",
+      "clue": "Nom scikit-learn de tout objet qui apprend avec `fit`, qu'il prédise ou transforme",
+      "alt": [
+        "Scaler, régression ou forêt : le nom commun de ces objets à méthode `fit`"
+      ],
+      "fact": "Cette interface commune permet de remplacer un modèle par un autre en changeant à peine une ligne."
+    },
+    {
+      "answer": "DBSCAN",
+      "clue": "Clustering par densité réglé par `eps` et `min_samples`, qui isole le bruit (sigle)",
+      "alt": [
+        "Regroupe les points serrés sans qu'on annonce le nombre de clusters (sigle en 6 lettres)"
+      ],
+      "fact": "Publié en 1996, il a reçu en 2014 le prix « Test of Time » de la conférence KDD."
+    },
+    {
+      "answer": "HAT",
+      "clue": "Chapeau, en anglais : le signe posé sur le y d'une valeur estimée",
+      "alt": [
+        "Petit accent circonflexe sur le y : en anglais, on lit « y ___ »"
+      ],
+      "fact": "En statistique, ce chapeau signale une estimation : la valeur calculée, pas la vraie."
+    },
+    {
+      "answer": "XGBOOST",
+      "clue": "Bibliothèque d'arbres en série, vedette de Kaggle, au X signifiant « eXtreme »",
+      "alt": [
+        "`import ___ as xgb`"
+      ],
+      "fact": "Elle s'est fait connaître en 2014 lors d'un concours Kaggle sur la détection du boson de Higgs."
+    },
+    {
+      "answer": "DENDROGRAM",
+      "clue": "Schéma en arbre montrant dans quel ordre les groupes fusionnent",
+      "alt": [
+        "Dessin du clustering hiérarchique, que l'on coupe à la hauteur voulue"
+      ],
+      "fact": "Du grec « dendron », arbre. La hauteur d'une jonction indique à quel point les groupes étaient éloignés."
+    },
+    {
+      "answer": "SSE",
+      "clue": "Somme des carrés des erreurs, en sigle anglais où le E signifie « errors »",
+      "alt": [
+        "L'inertie de KMeans : distances au centre, au carré, additionnées (sigle en E)"
+      ],
+      "fact": "Piège : elle grossit avec le nombre de points, on ne compare donc pas deux jeux de tailles différentes."
+    },
+    {
+      "answer": "TOPK",
+      "clue": "Métrique : réussi si la bonne classe figure parmi les k premières propositions",
+      "alt": [
+        "Score indulgent : la bonne réponse peut n'être que troisième sur la liste des paris"
+      ],
+      "fact": "Sur ImageNet, on a longtemps cité l'erreur « top 5 » : cinq essais parmi mille classes."
+    },
+    {
+      "answer": "GAMMA",
+      "clue": "Réglage du noyau RBF : plus il est grand, plus l'influence d'un point reste locale",
+      "alt": [
+        "Dans `SVC(kernel='rbf', C=1, ___=10)`, il rend la frontière tortueuse s'il est élevé"
+      ],
+      "fact": "Trop grand, chaque exemple se crée sa petite île : surapprentissage assuré."
+    },
+    {
+      "answer": "AUTOML",
+      "clue": "Outils qui choisissent seuls modèle et réglages à la place du développeur",
+      "alt": [
+        "Un budget de temps, des dizaines de pipelines essayés, le meilleur gardé : c'est l'___"
+      ],
+      "fact": "Piège : il automatise les essais, pas la réflexion. Une fuite de données le trompera très bien."
+    },
+    {
+      "answer": "HDBSCAN",
+      "clue": "Clustering par densité hiérarchique, à l'aise avec des densités variées (sigle)",
+      "alt": [
+        "Version hiérarchique d'un clustering par densité : plus de rayon `eps` à deviner (sigle)"
+      ],
+      "fact": "Il a rejoint scikit-learn en 2023, après des années passées dans une bibliothèque à part."
+    },
+    {
+      "answer": "KAPPA",
+      "clue": "Accord entre deux annotateurs, corrigé de la part due au hasard (Cohen)",
+      "alt": [
+        "Lettre grecque d'un score qui vaut 0 quand on ne fait pas mieux que la chance"
+      ],
+      "fact": "Jacob Cohen l'a proposé en 1960, pour des psychologues qui classaient les mêmes cas."
+    },
+    {
+      "answer": "TSNE",
+      "clue": "Projection 2D qui préserve les voisinages, liée à la loi de Student (sigle)",
+      "alt": [
+        "Nuages colorés en 2D, réglés par la `perplexity` (sigle sans tiret)"
+      ],
+      "fact": "Piège : la distance entre deux îlots sur le dessin ne veut souvent rien dire."
+    },
+    {
+      "answer": "MANIFOLD",
+      "clue": "Surface courbe de faible dimension sur laquelle reposent des données complexes",
+      "alt": [
+        "`sklearn.___` : le module qui déplie les données, avec Isomap"
+      ],
+      "fact": "L'exemple classique est le « swiss roll » : une feuille enroulée qu'il faut dérouler, pas écraser."
+    },
+    {
+      "answer": "MEDAE",
+      "clue": "Métrique abrégée : la valeur centrale des erreurs absolues",
+      "alt": [
+        "`median_absolute_error` en abrégé : quelques prédictions folles ne la bougent pas"
+      ],
+      "fact": "Piège : elle ignore les pires cas, qui sont parfois justement ceux qui coûtent cher."
+    },
+    {
+      "answer": "MCC",
+      "clue": "Corrélation entre vraies classes et prédictions, de -1 à 1 (sigle)",
+      "alt": [
+        "Score qui utilise les quatre cases de la matrice de confusion binaire (sigle)"
+      ],
+      "fact": "Le biochimiste Brian Matthews l'a utilisé en 1975 pour juger des prédictions sur la structure des protéines."
+    },
+    {
+      "answer": "UMAP",
+      "clue": "Projection 2D rapide fondée sur un graphe de voisins, réglée par `min_dist`",
+      "alt": [
+        "Rivale moderne des projections à perplexité : `n_neighbors` règle le voisinage"
+      ],
+      "fact": "Publiée en 2018 par McInnes et Healy, elle s'appuie sur des idées de topologie."
+    },
+    {
+      "answer": "THEILSEN",
+      "clue": "Régression robuste qui prend la médiane des pentes entre paires de points",
+      "alt": [
+        "`___Regressor` : une droite qui ne se laisse pas tordre par les valeurs aberrantes"
+      ],
+      "fact": "Elle porte deux noms : Theil l'a proposée en 1950, Sen l'a étendue en 1968."
+    },
+    {
+      "answer": "PINBALL",
+      "clue": "« ___ loss » : la perte utilisée pour la régression par quantiles",
+      "alt": [
+        "Le flipper, en anglais, et une perte asymétrique réglée par un quantile `alpha`"
+      ],
+      "fact": "Avec un quantile de 0,5, elle vaut la moitié de l'erreur absolue : on vise alors la médiane."
+    },
+    {
+      "answer": "OMP",
+      "clue": "Algorithme glouton qui ajoute les variables une à une, par poursuite orthogonale",
+      "alt": [
+        "`OrthogonalMatchingPursuit` en abrégé"
+      ],
+      "fact": "La méthode vient du traitement du signal : reconstruire un signal avec très peu de briques."
+    }
+  ],
+  "layout": [
+    "8 8 down XGBOOST",
+    "14 2 across TESTSET",
+    "4 7 down DATA",
+    "14 2 down TOPK",
+    "14 4 down SPAM",
+    "4 5 across SGD",
+    "6 5 down HDBSCAN",
+    "0 3 down ESTIMATOR",
+    "6 5 across HAT",
+    "8 12 down PARAMETER",
+    "0 5 down VOTES",
+    "5 7 across AUTOML",
+    "17 4 across MANIFOLD",
+    "10 3 across MCC",
+    "10 3 down MEDAE",
+    "7 0 across MEDOID",
+    "0 10 across OMP",
+    "12 3 across DENDROGRAM",
+    "12 6 down DBSCAN",
+    "2 1 down UNSUPERVISED",
+    "5 1 across UMAP",
+    "12 10 down RECALL",
+    "0 10 down OLS",
+    "16 0 across KAPPA",
+    "2 5 across THEILSEN",
+    "0 2 across LEAVES",
+    "0 7 down SSE",
+    "0 12 down PINBALL",
+    "11 0 across TSNE",
+    "9 8 across GAMMA",
+    "15 9 across MAPE",
+    "3 0 across ONLINE"
+  ]
+}

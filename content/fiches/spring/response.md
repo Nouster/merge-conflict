@@ -2,7 +2,7 @@
 mot: RESPONSE
 titre: ResponseEntity
 niveau: 2
-voir_aussi: [STATUT, CORPS, HEADER]
+voir_aussi: [HEADER]
 docs:
   - titre: Spring Framework – ResponseEntity
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html

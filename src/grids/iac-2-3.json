@@ -3,63 +3,63 @@
   "theme": "iac",
   "level": 2,
   "grid": 3,
-  "title": "Organiser un rôle",
+  "title": "Rôles, types et fonctions",
   "branch": "refactor/tri",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
     "answer": "REUTILISABLE",
     "clue": "Se dit d'un rôle bien écrit : le même code installe nginx dans dix projets.",
     "fact": "Un rôle qui ne dépend que de ses variables se partage sans retouche.",
     "cells": [
       [
-        9,
-        8
-      ],
-      [
-        1,
-        12
-      ],
-      [
-        15,
-        5
-      ],
-      [
-        2,
-        5
-      ],
-      [
-        7,
-        2
-      ],
-      [
         12,
-        3
-      ],
-      [
-        7,
-        10
-      ],
-      [
-        11,
-        12
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        8,
-        7
-      ],
-      [
-        9,
         4
       ],
       [
-        13,
-        9
+        3,
+        12
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        18,
+        5
       ]
     ]
   },
@@ -68,193 +68,385 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 0,
-      "answer": "ARGSPEC",
-      "clue": "`argument_specs.yml` : décrire et valider les variables attendues par un rôle.",
+      "col": 2,
+      "answer": "ZIPMAP",
+      "clue": "`___([\"a\", \"b\"], [1, 2])` renvoie `{a = 1, b = 2}`.",
       "alt": [
-        "Spécification des arguments d'un rôle : types, obligatoires, valeurs par défaut."
+        "Fonction Terraform qui marie une liste de clés et une liste de valeurs en une map."
       ],
-      "fact": "Le rôle échoue tout de suite si une variable obligatoire manque."
+      "fact": "Les deux listes doivent avoir la même longueur, sinon l'appel échoue."
     },
     {
-      "number": 5,
+      "number": 7,
       "dir": "across",
       "row": 1,
-      "col": 9,
-      "answer": "ROLE",
-      "clue": "`geerlingguy.nginx` en est un, téléchargé depuis le catalogue public.",
+      "col": 7,
+      "answer": "REGION",
+      "clue": "Zone géographique d'un fournisseur cloud, comme `eu-west-3`.",
       "alt": [
-        "Paquet de tâches, gabarits et variables rangés selon des dossiers standard."
+        "`provider \"aws\" { ___ = \"eu-west-1\" }` : où créer les ressources."
       ],
-      "fact": "Il se partage sur Galaxy comme une bibliothèque."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 2,
-      "col": 2,
-      "answer": "LINTER",
-      "clue": "`ansible-lint` en est un : il signale les mauvaises pratiques d'un playbook.",
-      "alt": [
-        "Outil d'analyse qui refuse `command` là où un module existe."
-      ],
-      "fact": "On le lance en intégration continue, avant tout test plus lent."
+      "fact": "Elle regroupe plusieurs zones de disponibilité : à ne pas confondre avec elles."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 5,
-      "answer": "META",
-      "clue": "Dossier `___/main.yml` d'un rôle : auteur, plateformes et dépendances.",
+      "row": 3,
+      "col": 0,
+      "answer": "POLL",
+      "clue": "`async: 600` avec `___: 10` : Ansible vérifie la tâche toutes les 10 secondes.",
       "alt": [
-        "Ses données décrivent le paquet et listent ce qu'il faut jouer avant lui."
+        "Réglé à `0`, il lance la tâche asynchrone sans attendre sa fin."
       ],
-      "fact": "Ses dépendances sont jouées avant le rôle lui-même."
+      "fact": "Avec la valeur 0, un échec de la tâche passe inaperçu sans vérification ultérieure."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "JINJA",
-      "clue": "Moteur de gabarits des fichiers `.j2` : `{{ port }}`, `{% for %}`.",
+      "row": 3,
+      "col": 5,
+      "answer": "ENDFOR",
+      "clue": "`{% for h in hosts %} … {% ___ %}` : la balise qui ferme la boucle.",
       "alt": [
-        "Langage des doubles accolades dans un fichier `.j2`."
+        "Balise Jinja sans laquelle une boucle ouverte provoque une erreur de syntaxe."
       ],
-      "fact": "Il vient du monde Python, où Flask l'utilise aussi."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "BECOME",
-      "clue": "`___: true` : exécuter la tâche avec les droits d'administrateur.",
-      "alt": [
-        "Mot clé qui fait passer par sudo."
-      ],
-      "fact": "On le pose au plus près des tâches qui en ont besoin."
+      "fact": "Jinja ignore l'indentation : seules les balises de fin délimitent un bloc."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 9,
-      "col": 2,
+      "row": 4,
+      "col": 3,
+      "answer": "UID",
+      "clue": "Paramètre du module `user` d'Ansible qui fixe le numéro du compte : `___:`.",
+      "alt": [
+        "`ansible_user____` : fait Ansible du numéro de compte, qui vaut `0` pour root."
+      ],
+      "fact": "Le noyau contrôle les droits avec ce numéro, pas avec le nom du compte."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 4,
+      "col": 10,
+      "answer": "MAX",
+      "clue": "`___(5, 12, 9)` renvoie `12` en Terraform.",
+      "alt": [
+        "Fonction Terraform qui garde le plus grand des nombres donnés."
+      ],
+      "fact": "Pour passer une liste à cette fonction, on ajoute `...` après l'argument."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "FQCN",
+      "clue": "Nom complet d'un module, comme `ansible.builtin.copy` : le sigle anglais.",
+      "alt": [
+        "Sigle de l'écriture `namespace.collection.module`, sans ambiguïté."
+      ],
+      "fact": "Deux collections peuvent fournir un module de même nom : le nom complet tranche."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
       "answer": "FILES",
       "clue": "Dossier d'un rôle pour les fichiers copiés tels quels, sans variable.",
       "alt": [
         "`copy: src=logo.png` le cherche dans ce dossier du rôle."
       ],
-      "fact": "Pour un fichier qui contient des variables, on utilise l'autre dossier."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 8,
-      "answer": "TASKS",
-      "clue": "Dossier principal d'un rôle : `___/main.yml` est lu en premier.",
-      "alt": [
-        "Clé d'un jeu qui ouvre la liste des étapes à exécuter."
-      ],
-      "fact": "Un rôle peut se passer de tous les dossiers sauf celui-ci, en pratique."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 13,
-      "col": 1,
-      "answer": "SQUELETTE",
-      "clue": "`init web` crée ce ___ : tous les dossiers vides d'un rôle.",
-      "alt": [
-        "L'arborescence de départ d'un rôle, générée par une commande."
-      ],
-      "fact": "On supprime ensuite les dossiers dont on n'a pas besoin."
+      "fact": "Un fichier qui contient des variables passe par Jinja : on le range ailleurs."
     },
     {
       "number": 16,
       "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "CHILD",
+      "clue": "Module ___ : appelé par un bloc `module` depuis un autre module.",
+      "alt": [
+        "En anglais, module appelé par la racine : il ne reçoit que les variables passées."
+      ],
+      "fact": "Ses ressources restent invisibles de l'appelant : seuls ses `output` en sortent."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "SUBSTR",
+      "clue": "`___(\"terraform\", 0, 5)` renvoie `\"terra\"`.",
+      "alt": [
+        "Fonction Terraform qui découpe un morceau de texte : position de départ et longueur."
+      ],
+      "fact": "Le troisième argument est une longueur, pas la position de fin."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 9,
+      "col": 10,
+      "answer": "SET",
+      "clue": "`___(string)` : collection sans doublon ni ordre, contrairement à `list`.",
+      "alt": [
+        "Type que `for_each` accepte à côté de `map`, rempli de chaînes."
+      ],
+      "fact": "Ses éléments n'ont pas d'index : on ne peut pas écrire `[0]` dessus."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "BOOTCMD",
+      "clue": "Clé cloud-init : commandes lancées très tôt, à chaque démarrage.",
+      "alt": [
+        "Contrairement à `runcmd`, cette clé cloud-init rejoue à chaque démarrage."
+      ],
+      "fact": "Comme elle rejoue souvent, ses commandes doivent supporter la répétition."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "ARGSPEC",
+      "clue": "Abrégé de la description, dans `meta/`, qui valide les variables attendues par un rôle.",
+      "alt": [
+        "En abrégé : ce qui déclare types, valeurs permises et variables obligatoires d'un rôle."
+      ],
+      "fact": "Le rôle échoue tout de suite si une variable obligatoire manque."
+    },
+    {
+      "number": 28,
+      "dir": "across",
       "row": 15,
       "col": 0,
-      "answer": "MOLECULE",
-      "clue": "Outil qui teste un rôle dans un conteneur jetable : créer, jouer, vérifier, détruire.",
+      "answer": "METADATA",
+      "clue": "Données sur l'instance (identifiant, nom d'hôte) que la plateforme lui fournit.",
       "alt": [
-        "`___ test` : la commande de cet outil qui rejoue le rôle deux fois."
+        "Sur AWS, cloud-init les lit à l'adresse `169.254.169.254`."
       ],
-      "fact": "Le second passage doit ne rien changer : c'est le test d'idempotence."
+      "fact": "cloud-init s'en sert pour reconnaître une nouvelle instance et se rejouer."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "MAPPINGS",
+      "clue": "Section CloudFormation de tables fixes, lues avec `Fn::FindInMap`.",
+      "alt": [
+        "En CloudFormation, section qui associe par exemple une AMI à chaque région."
+      ],
+      "fact": "Ses valeurs sont écrites en dur : ce qui change au lancement va dans `Parameters`."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "BECOME",
+      "clue": "`___: true` : exécuter la tâche avec les droits d'administrateur.",
+      "alt": [
+        "Mot-clé Ansible qui fait passer par `sudo`."
+      ],
+      "fact": "On le pose au plus près des tâches qui en ont besoin."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "GALAXY",
-      "clue": "Site public où l'on partage rôles et collections Ansible.",
+      "col": 3,
+      "answer": "INCLUDE",
+      "clue": "`____tasks: debian.yml` : charger une liste de tâches pendant l'exécution.",
       "alt": [
-        "`ansible-___ install geerlingguy.nginx` : télécharger un rôle."
+        "Version dynamique de l'import : décidée au moment de jouer, possible dans une boucle."
       ],
-      "fact": "Avant d'utiliser un rôle trouvé là, on lit son code."
+      "fact": "Ses tags ne s'appliquent pas d'eux-mêmes aux tâches qu'il charge."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 10,
-      "answer": "COLLECTION",
-      "clue": "Paquet qui réunit rôles, modules et plugins sous un espace de noms.",
+      "col": 5,
+      "answer": "MOVED",
+      "clue": "Bloc `___ { from = … to = … }` : renommer une ressource sans la recréer.",
       "alt": [
-        "`community.general` en est une."
+        "Bloc qui remplace un `terraform state mv` par une trace écrite dans le code."
       ],
-      "fact": "Depuis Ansible 2.10, la plupart des modules sont distribués ainsi."
+      "fact": "Sans lui, renommer une ressource fait prévoir une destruction puis une création."
     },
     {
       "number": 4,
       "dir": "down",
       "row": 0,
-      "col": 12,
-      "answer": "REQUIREMENTS",
-      "clue": "`___.yml` : liste des rôles et collections à installer pour un projet.",
+      "col": 7,
+      "answer": "PROD",
+      "clue": "`envs/___/` : le dossier Terraform qu'on applique en dernier, après le staging.",
       "alt": [
-        "`install -r ___.yml` installe toutes les dépendances d'un projet."
+        "`apply -var-file=___.tfvars` : viser l'environnement réel des utilisateurs."
       ],
-      "fact": "On y fixe des versions pour que chacun installe la même chose."
+      "fact": "Lui donner son propre état limite les dégâts d'une erreur faite ailleurs."
     },
     {
-      "number": 7,
+      "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "TEMPLATES",
-      "clue": "Dossier des fichiers `.j2`, remplis avec les variables avant d'être copiés.",
+      "row": 0,
+      "col": 10,
+      "answer": "WINRM",
+      "clue": "Protocole par lequel Ansible ou Packer pilotent une machine Windows, à la place de SSH.",
       "alt": [
-        "`template: src=nginx.conf.j2` les cherche ici."
+        "`ansible_connection: ___` pour administrer un serveur Windows."
       ],
-      "fact": "On ajoute souvent en tête un commentaire « géré par Ansible, ne pas modifier »."
+      "fact": "En HTTP, il écoute sur le port 5985 ; en HTTPS, sur le 5986."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "INDEX",
+      "clue": "`___([\"a\", \"b\", \"c\"], \"b\")` renvoie `1` en Terraform.",
+      "alt": [
+        "Fonction Terraform qui donne la position d'une valeur dans une liste."
+      ],
+      "fact": "La numérotation part de 0, et une valeur absente provoque une erreur."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 3,
-      "col": 8,
-      "answer": "HANDLER",
-      "clue": "Tâche spéciale déclenchée par `notify`, jouée une seule fois en fin de jeu.",
+      "row": 2,
+      "col": 1,
+      "answer": "COMBINE",
+      "clue": "`{{ defauts | ___(perso) }}` : fusionner deux dictionnaires.",
       "alt": [
-        "`restart nginx`, lancé seulement si la configuration a changé."
+        "Filtre Ansible où, pour une clé commune, le second dictionnaire l'emporte."
       ],
-      "fact": "Plusieurs notifications ne la lancent qu'une fois."
+      "fact": "Sans `recursive=True`, un sous-dictionnaire est remplacé, pas fusionné."
     },
     {
-      "number": 13,
+      "number": 11,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "FICHIER",
+      "clue": "`ansible.builtin.file` crée ou supprime ce genre d'objet, avec ses droits.",
+      "alt": [
+        "Ce que `touch notes.txt` crée, vide, s'il n'existe pas encore."
+      ],
+      "fact": "Pour écrire son contenu, on passe plutôt par `copy` ou `template`."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "FACTS",
+      "clue": "Infos relevées sur chaque machine avant d'agir : système, IP, mémoire…",
+      "alt": [
+        "`gather____: false` : sauter la collecte au début du jeu."
+      ],
+      "fact": "Désactiver leur collecte accélère un play qui ne s'en sert pas."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "DISTINCT",
+      "clue": "`___([\"a\", \"b\", \"a\"])` renvoie `[\"a\", \"b\"]`.",
+      "alt": [
+        "Fonction Terraform qui ne garde que la première occurrence de chaque élément."
+      ],
+      "fact": "Contrairement à `toset`, elle conserve une liste et son ordre."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "AURORA",
+      "clue": "`engine = \"___-postgresql\"` dans la ressource `aws_rds_cluster`.",
+      "alt": [
+        "`engine = \"___-mysql\"` : déclarer le moteur maison d'AWS compatible MySQL."
+      ],
+      "fact": "Son stockage est répliqué sur plusieurs zones de disponibilité."
+    },
+    {
+      "number": 20,
       "dir": "down",
       "row": 9,
-      "col": 3,
-      "answer": "INCLUDE",
-      "clue": "`___tasks: debian.yml` : charger une liste de tâches pendant l'exécution.",
+      "col": 7,
+      "answer": "TIMESTAMP",
+      "clue": "`___()` : la date et l'heure courantes, au format RFC 3339, en Terraform.",
       "alt": [
-        "Version dynamique de l'import : décidée au moment de jouer, possible dans une boucle."
+        "Fonction Terraform dont la valeur change à chaque exécution : l'heure qu'il est."
       ],
-      "fact": "Ses tags et ses conditions ne s'appliquent pas aux tâches qu'il charge."
+      "fact": "Placée dans un argument de ressource, elle provoque un changement à chaque plan."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "TEMPLATES",
+      "clue": "Dossier des fichiers `.j2`, remplis avec les variables avant d'être copiés.",
+      "alt": [
+        "`src: nginx.conf.j2` est cherché d'office dans ce dossier du rôle."
+      ],
+      "fact": "On ajoute souvent en tête un commentaire « géré par Ansible, ne pas modifier »."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "OBJECT",
+      "clue": "`___({ nom = string, age = number })` : chaque attribut a son propre type.",
+      "alt": [
+        "Type HCL à attributs nommés et variés, là où `map` impose un seul type."
+      ],
+      "fact": "Lors d'une conversion vers ce type, les attributs non déclarés sont écartés."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "HELM",
+      "clue": "`resource \"____release\"` : Terraform installe un chart dans le cluster.",
+      "alt": [
+        "Module `kubernetes.core.___` : Ansible déploie un chart."
+      ],
+      "fact": "Il garde l'historique des versions déployées, ce qui permet de revenir en arrière."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "README",
+      "clue": "`___.md` : ce qu'on lit d'abord pour savoir à quoi sert un module et comment l'appeler.",
+      "alt": [
+        "Présentation en Markdown, à la racine d'un module Terraform."
+      ],
+      "fact": "Le registre Terraform l'affiche sur la page du module."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 15,
+      "col": 1,
+      "answer": "ELSE",
+      "clue": "`{% if x %} a {% ___ %} b {% endif %}` : la branche si la condition est fausse.",
+      "alt": [
+        "Balise Jinja sans condition, placée après `if` et les éventuels `elif`."
+      ],
+      "fact": "Jinja l'accepte aussi dans une boucle `for`, jouée quand la liste est vide."
     }
   ]
 }

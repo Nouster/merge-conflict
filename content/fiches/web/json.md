@@ -2,7 +2,7 @@
 mot: JSON
 titre: JSON
 niveau: 1
-voir_aussi: [CORPS, API, ENTETE]
+voir_aussi: []
 docs:
   - titre: MDN – Utiliser JSON
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting/JSON

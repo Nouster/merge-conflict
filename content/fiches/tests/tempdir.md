@@ -1,8 +1,8 @@
 ---
 mot: TEMPDIR
 titre: "@TempDir"
-niveau: 2
-voir_aussi: [FIXTURE, AFTEREACH, NETTOYAGE]
+niveau: 3
+voir_aussi: [FIXTURE, AFTEREACH]
 docs:
   - titre: JUnit 5 – @TempDir
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-built-in-extensions-TempDirectory

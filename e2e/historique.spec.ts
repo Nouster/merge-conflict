@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { joker, loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { joker, loadGrid, open, ordered, selectWord, solveWord, typeWord, unaided } from "./helpers";
 import type { Word } from "../src/types";
 
 // #176 Historique par mot, enregistré sans rien afficher
@@ -13,10 +13,10 @@ test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erre
   await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 1, hinted: false, failNoted: false })));
   const g = loadGrid("poo", 2);
   const words = ordered(g);
-  const tok = words[0];
+  const tok = unaided(g); // aucune lettre donnée au départ
   const first = cellsOf(tok)[0];
   // Les autres mots ne passent pas par la case révélée
-  const [solo, err, rev] = words.slice(1).filter((w) => !cellsOf(w).includes(first));
+  const [solo, err, rev] = words.filter((w) => w !== tok && !cellsOf(w).includes(first));
   await open(page, g);
 
   // Lettre révélée sur la 1re case, puis le reste tapé
@@ -33,6 +33,7 @@ test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erre
 
   await selectWord(page, g, rev);
   await joker(page, "Mot");
+  await expect(page.locator(".clue-list li.done")).toHaveCount(4); // #671 les ◆ volent jusqu'au mot, puis il se remplit
 
   const h = await history(page);
   expect(h[`poo:${tok.answer}`]).toMatchObject({ how: "token", seen: 1, errors: 0 });
@@ -49,11 +50,11 @@ test("reprise : les mots déjà débloqués entrent dans l'historique au résult
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     if (sessionStorage.getItem("seeded")) return;
     sessionStorage.setItem("seeded", "1");
-    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["CLASSE", "HERITAGE"] }));
+    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["CLASS", "INHERITANCE"] }));
   });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
   const h = await history(page);
-  expect(h["poo:CLASSE"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
-  expect(h["poo:HERITAGE"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
+  expect(h["poo:CLASS"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
+  expect(h["poo:INHERITANCE"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
 });

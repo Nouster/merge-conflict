@@ -2,7 +2,7 @@
 mot: QUEUE
 titre: File d'attente
 niveau: 3
-voir_aussi: [BROKER, TOPIC, LECTEUR]
+voir_aussi: [TOPIC]
 docs:
   - titre: RabbitMQ – Files
     url: https://www.rabbitmq.com/docs/queues

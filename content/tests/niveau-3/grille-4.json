@@ -4,120 +4,73 @@
   "title": "Analyser sans exécuter",
   "branch": "ci/controle",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "ANALYSE",
-    "clue": "___ statique : examiner le code sans l'exécuter, pour y repérer des bugs.",
-    "fact": "Le compilateur en fait déjà une petite : il refuse un type incompatible avant toute exécution."
-  },
+  "mystery": {"answer": "ANALYSIS", "clue": "Examen du code par un outil, sans l'exécuter, pour repérer défauts et doublons.", "fact": "Le premier « lint », écrit dans les années 1970, traquait les constructions suspectes du langage C."},
   "words": [
-    {
-      "answer": "COMPLEXITE",
-      "clue": "___ cyclomatique : le nombre de chemins dans une méthode ; au-delà de 10, on découpe.",
-      "alt": ["Mesure de la difficulté d'un code : plus de `if` et de boucles, plus elle monte."],
-      "fact": "Elle donne aussi le nombre minimal de tests pour passer par chaque chemin."
-    },
-    {
-      "answer": "CHECKSTYLE",
-      "clue": "Outil Java qui vérifie la forme : indentation, noms, longueur des lignes.",
-      "alt": ["Plugin Maven qui fait échouer la construction si le code ne suit pas les règles de forme."],
-      "fact": "Il fournit les règles de Google et de Sun prêtes à l'emploi."
-    },
-    {
-      "answer": "SPOTBUGS",
-      "clue": "Outil qui cherche des bugs probables dans le bytecode Java, comme un `null` oublié.",
-      "alt": ["Successeur de FindBugs : il lit les `.class` et signale les erreurs classiques."],
-      "fact": "Il repère par exemple un `equals` redéfini sans `hashCode`."
-    },
-    {
-      "answer": "PMD",
-      "clue": "Analyseur Java de trois lettres : variables inutiles, blocs `catch` vides, copier-coller.",
-      "alt": ["Outil qui repère le code inutilisé, les `catch` vides et les duplications."],
-      "fact": "Son module CPD (Copy/Paste Detector) détecte le code dupliqué."
-    },
-    {
-      "answer": "FORMATAGE",
-      "clue": "Indentation, espaces, retours à la ligne : un outil l'applique tout seul.",
-      "alt": ["Mise en forme du code, à confier à un outil plutôt qu'à des débats en relecture."],
-      "fact": "Un format automatique supprime les différences de style des diffs."
-    },
-    {
-      "answer": "REVUE",
-      "clue": "___ de code : un collègue relit la modification avant qu'elle soit fusionnée.",
-      "alt": ["Relecture humaine d'une pull request, complément des outils automatiques."],
-      "fact": "Les outils traitent la forme : elle peut alors se concentrer sur le fond."
-    },
-    {
-      "answer": "GATE",
-      "clue": "Quality ___ : la barrière qui bloque une PR si les critères de qualité ne sont pas tenus.",
-      "alt": ["Mot anglais de la « porte » de qualité : nouveaux bugs, duplication, tests manquants."],
-      "fact": "Elle juge surtout le nouveau code, pour ne pas bloquer à cause de l'ancien."
-    },
-    {
-      "answer": "HOTSPOT",
-      "clue": "Security ___ : code sensible à relire par un humain, sans être forcément une faille.",
-      "alt": ["Zone de code signalée comme sensible pour la sécurité, à vérifier à la main."],
-      "fact": "Un mot de passe dans le code ou une regex trop gourmande en sont des exemples."
-    },
-    {
-      "answer": "SPOTLESS",
-      "clue": "Plugin Maven et Gradle qui reformate le code : `mvn ___:apply`.",
-      "alt": ["Outil qui applique le format choisi et fait échouer la CI s'il n'est pas respecté."],
-      "fact": "Il peut utiliser google-java-format, Prettier ou d'autres moteurs."
-    },
-    {
-      "answer": "SEVERITE",
-      "clue": "Bloquant, critique, majeur, mineur : la ___ d'un problème signalé par l'analyse.",
-      "alt": ["Niveau de gravité d'une alerte, pour traiter d'abord le plus urgent."],
-      "fact": "Trop d'alertes mineures noient les importantes : on règle les outils."
-    },
-    {
-      "answer": "STYLE",
-      "clue": "Guide de ___ : règles communes de nommage et de mise en forme pour toute l'équipe.",
-      "alt": ["Manière d'écrire le code ; un outil vérifie qu'elle est la même partout."],
-      "fact": "Google publie le sien pour Java, souvent repris tel quel par les équipes."
-    },
-    {
-      "answer": "SONAR",
-      "clue": "Plateforme qui réunit bugs, failles, duplication et tests sur un tableau de bord.",
-      "alt": ["Plateforme d'analyse branchée sur chaque pull request, qui note le code de A à E."],
-      "fact": "Elle note le code de A à E sur la fiabilité, la sécurité et la maintenabilité."
-    },
-    {
-      "answer": "LINT",
-      "clue": "Outil d'analyse qui signale les erreurs probables et les écarts de forme.",
-      "alt": ["Le nom vient d'un outil Unix de 1978 qui « épluchait » le code C."],
-      "fact": "ESLint pour JavaScript et Checkstyle pour Java en sont des descendants."
-    },
-    {
-      "answer": "COUVERTURE",
-      "clue": "La plateforme de qualité l'affiche, mais ne la calcule pas : elle lit le rapport.",
-      "alt": ["Pourcentage de code exécuté par les tests, souvent exigé sur le nouveau code."],
-      "fact": "La Quality Gate par défaut de SonarQube demande 80 % sur le code nouveau."
-    },
-    {
-      "answer": "SEUIL",
-      "clue": "Valeur limite d'une règle : au-delà de 15 en complexité cognitive, alerte.",
-      "alt": ["Limite chiffrée qui déclenche une alerte ou bloque la PR."],
-      "fact": "Trop strict, il pousse à contourner la règle ; trop lâche, il ne sert à rien."
-    },
-    {
-      "answer": "MORT",
-      "clue": "Code ___ : un analyseur repère la méthode privée que rien n'appelle.",
-      "alt": ["Se dit d'un code jamais appelé, que l'analyse statique sait détecter."],
-      "fact": "Le supprimer réduit le code à lire, à tester et à maintenir."
-    },
-    {
-      "answer": "JACOCO",
-      "clue": "Il compte les lignes exécutées par les tests ; la plateforme de qualité lit son rapport.",
-      "alt": ["Agent Java qui instrumente le bytecode pour compter les lignes exécutées."],
-      "fact": "Son nom vient de « Java Code Coverage »."
-    },
-    {
-      "answer": "METRIQUE",
-      "clue": "Duplication, complexité, dette : chaque indicateur suivi par l'analyse en est une.",
-      "alt": ["Valeur mesurée sur le code, à suivre dans le temps plutôt qu'à un instant."],
-      "fact": "La tendance compte plus que le chiffre : une dette qui baisse est une bonne nouvelle."
-    }
+    {"answer": "RELEASE", "clue": "`mvn ___:prepare` : relance les tests avant de poser le tag de version.", "alt": ["`javac --___ 17 AppTest.java` : compiler un test contre l'API de Java 17."], "fact": "Avec `--release`, javac refuse une méthode absente de la version visée, contrairement à `-source` et `-target` seuls."},
+    {"answer": "METRICS", "clue": "`GET /api/___/search` : SonarQube liste couverture, doublons et autres mesures.", "alt": ["`import { Trend } from 'k6/___';` : mesures personnalisées d'un test de charge."], "fact": "Spring Boot n'expose pas cet endpoint sur le web par défaut : il faut l'ajouter à la liste d'exposition."},
+    {"answer": "PEEK", "clue": "`.___(vus::add)` : observer en test les éléments qui traversent un stream.", "alt": ["`assertNull(new ArrayDeque<>().___());` : file vide, rien n'est retiré."], "fact": "Un flux peut sauter cet appel s'il connaît déjà le résultat, par exemple avant `count()`."},
+    {"answer": "TOKEN", "clue": "`mvn sonar:sonar -Dsonar.___=$SECRET` : s'authentifier sans mot de passe", "alt": ["`401 Unauthorized` chez SonarQube : ce jeton d'accès a expiré"], "fact": "Un jeton se révoque seul, sans changer le mot de passe du compte."},
+    {"answer": "JOIN", "clue": "`t.start(); t.___(); assertEquals(100, total);` : attendre le thread", "alt": ["`CompletableFuture.supplyAsync(() -> 42).___()` bloque puis rend `42`"], "fact": "Sans cette attente, un test peut finir avant le thread qu'il a lancé et passer par chance."},
+    {"answer": "TEMPDIR", "clue": "`@___ Path dossier;` : JUnit le crée puis le supprime", "alt": ["`@___(cleanup = CleanupMode.NEVER) Path out;` : garder les fichiers"], "fact": "Par défaut, JUnit supprime récursivement ce répertoire à la fin du test."},
+    {"answer": "THROW", "clue": "`test('x', () => { ___ new Error('boom'); });` : Jest passe au rouge.", "alt": ["`assert___s(IllegalArgumentException.class, () -> payer(-1));`"], "fact": "En JavaScript, on peut lancer n'importe quelle valeur, même une chaîne, mais on y perd la pile d'appels."},
+    {"answer": "PULL", "clue": "`docker ___ postgres:16` : précharger l'image avant les tests Testcontainers.", "alt": ["`toomanyrequests` au `docker ___` : les tests n'obtiennent pas leur image."], "fact": "Un tag comme `latest` peut désigner une autre image d'un téléchargement à l'autre."},
+    {"answer": "SMELL", "clue": "SonarQube `CODE____` : nuit à la maintenance, sans être un bug", "alt": ["Setup de 80 lignes pour un seul `assert` : odeur d'un défaut de conception"], "fact": "Le terme est attribué à Kent Beck ; le livre « Refactoring » de Martin Fowler l'a diffusé."},
+    {"answer": "HOTSPOT", "clue": "Sonar signale `new Random()` : « Security ___ » à relire à la main", "alt": ["`java -version` affiche `Java ___(TM) 64-Bit Server VM`"], "fact": "La machine virtuelle d'Oracle doit son nom aux « points chauds » du code qu'elle compile à la volée."},
+    {"answer": "BETA", "clue": "`npm publish --tag ___` : livrer aux testeurs volontaires avant tous", "alt": ["`1.4.0-___.2` : préversion ouverte à des utilisateurs, après l'alpha"], "fact": "Depuis npm 11, publier une préversion sans `--tag` échoue : il faut choisir son étiquette."},
+    {"answer": "LEAKS", "clue": "`jest --detect___` : traquer la mémoire jamais libérée", "alt": ["`==42==ERROR: …: detected memory ___` : AddressSanitizer à la fin du processus"], "fact": "En Java aussi la mémoire peut fuir : un objet encore référencé n'est jamais ramassé."},
+    {"answer": "CONTAINERS", "clue": "`<groupId>org.test___</groupId>` : vraies bases jetables en test", "alt": ["`docker system df` : lignes `Images`, `___`, `Local Volumes`"], "fact": "Ils partagent le noyau de l'hôte, d'où un démarrage bien plus rapide que celui d'une machine virtuelle."},
+    {"answer": "RYUK", "clue": "`docker ps` montre `…/___:0.11.0` qui purge les ressources orphelines", "alt": ["`Could not start ___` : le « reaper » des tests est bloqué en CI"], "fact": "Ce nettoyeur tourne lui-même dans un petit conteneur, lancé avant ceux des tests."},
+    {"answer": "MIN", "clue": "`assertEquals(2, Math.___(2, 7));`", "alt": ["`IntStream.of(4, 9, 2).___().getAsInt()` vaut `2`"], "fact": "`Double.MIN_VALUE` est positif : ce n'est pas le plus petit des nombres `double`."},
+    {"answer": "PIPELINE", "clue": "`___ { agent any; stages { stage('Test') {} } }` : racine d'un Jenkinsfile.", "alt": ["GitLab : `$CI_____ID` numérote la chaîne complète de jobs, tests compris."], "fact": "Placer les vérifications rapides en premier donne un retour plus tôt quand une étape échoue."},
+    {"answer": "GOLDEN", "clue": "`assertEquals(read(\"facture.___.txt\"), rendu)` : sortie de référence", "alt": ["Convention Go : le drapeau maison `-update` réécrit les fichiers `testdata/*.___`"], "fact": "Un fichier de référence mis à jour sans relecture valide aussi les bugs."},
+    {"answer": "GIVEN", "clue": "`___(repo.find(1)).willReturn(ada);` : style BDDMockito", "alt": ["`___ an empty cart`, puis `When` et `Then` : le contexte en Gherkin"], "fact": "BDDMockito existe parce que `when` tombait mal dans la partie contexte d'un test."},
+    {"answer": "THRESHOLD", "clue": "`coverage___: { global: { lines: 80 } }` : Jest échoue en dessous", "alt": ["`toHaveScreenshot({ ___: 0.2 })` : tolérance de couleur par pixel"], "fact": "Un minimum global peut rester atteint alors qu'un fichier critique n'est pas testé."},
+    {"answer": "SCANNER", "clue": "`sonar-___ -Dsonar.projectKey=api` : envoyer le code à SonarQube", "alt": ["`new ___(\"3 4\").nextInt()` vaut `3`"], "fact": "En Java, `nextInt()` laisse le saut de ligne dans le tampon : un piège classique avant `nextLine()`."},
+    {"answer": "MAPPING", "clue": "WireMock charge ses stubs JSON depuis le dossier `___s/`", "alt": ["`@___(source = \"name\", target = \"nom\")` : MapStruct relie deux champs"], "fact": "WireMock sépare la règle de correspondance des gros corps de réponse, rangés dans `__files`."},
+    {"answer": "RESOLVER", "clue": "`implements Parameter___` : extension JUnit qui injecte un argument", "alt": ["`___: './tests/paths.cjs'` : config Jest qui trouve les modules"], "fact": "JUnit s'en sert lui-même pour fournir `TestInfo` aux méthodes de test."},
+    {"answer": "VINTAGE", "clue": "`junit-___-engine` : exécuter les tests JUnit 4 sur la plateforme", "alt": ["`[engine:junit-___]` : ID des vieux tests `@RunWith` dans le rapport"], "fact": "Ce moteur sert de pont pendant une migration : JUnit 4 doit rester présent à côté."},
+    {"answer": "ESCAPE", "clue": "`await page.keyboard.press('___')` : fermer la modale au clavier", "alt": ["`CSS.___('a.b')` renvoie `a\\.b` : sélecteur sans ambiguïté"], "fact": "Une modale ouverte avec `showModal()` se ferme avec cette touche sans code supplémentaire."},
+    {"answer": "PUSH", "clue": "`on: { ___: { branches: [main] } }` : relancer les tests à chaque envoi.", "alt": ["`const a = []; a.___(1); expect(a).toHaveLength(1);`"], "fact": "En JavaScript, cette méthode renvoie la nouvelle longueur, pas le tableau."},
+    {"answer": "FREEZE", "clue": "`@____time(\"2024-01-01\")` : en pytest, l'horloge ne bouge plus", "alt": ["`Object.___(config)` : toute écriture lève en mode strict"], "fact": "`Object.freeze` est superficiel : les objets imbriqués restent modifiables."},
+    {"answer": "METRIC", "clue": "`create_condition?gateName=x&___=coverage` : règle d'un Quality Gate", "alt": ["`{\"___\":\"coverage\",\"value\":\"81.2\"}` : réponse de l'API Sonar"], "fact": "Une mesure devenue objectif est vite contournée : c'est la loi de Goodhart."},
+    {"answer": "OUTLIER", "clue": "`Warning: Statistical ___s were detected.` : hyperfine se méfie", "alt": ["`[12, 11, 13, 980, 12]` ms : comment nomme-t-on la valeur `980` ?"], "fact": "Une seule valeur extrême déplace beaucoup la moyenne, mais à peine la médiane."},
+    {"answer": "ORDER", "clue": "`@___(1) @Test void first() {}` : fixer le rang d'exécution", "alt": ["`SELECT id FROM t ___ BY id;` : sans cela, le test devient instable"], "fact": "Des tests qui ne passent que dans un certain ordre partagent un état caché."},
+    {"answer": "ARCHITECTURE", "clue": "`layered___().consideringAllDependencies()` : ArchUnit, les couches", "alt": ["`onion___()` : ArchUnit protège le domaine des adaptateurs"], "fact": "En « oignon », le domaine est au centre et les dépendances pointent vers lui."},
+    {"answer": "COLD", "clue": "Premier tir de charge lent (`Init Duration`), puis rapide : un « ___ start ».", "alt": ["JMeter : sans montée en charge, on mesure un « ___ cache » encore vide."], "fact": "En Java, les premiers appels sont lents : classes à charger et code pas encore compilé."},
+    {"answer": "LOAD", "clue": "« ___ test » : mesurer le comportement sous un trafic simulé.", "alt": ["`k6 run --vus 100 script.js` : un test de ___."], "fact": "L'événement du même nom ne garantit pas que les données chargées par JavaScript sont arrivées."}
+  ],
+  "layout": [
+    "16 0 across RELEASE",
+    "1 5 down METRICS",
+    "0 0 down PEEK",
+    "10 8 across TOKEN",
+    "15 8 down JOIN",
+    "12 10 down TEMPDIR",
+    "11 0 across THROW",
+    "0 0 across PULL",
+    "3 7 across SMELL",
+    "9 0 across HOTSPOT",
+    "15 6 down BETA",
+    "14 4 down LEAKS",
+    "8 12 down CONTAINERS",
+    "7 10 down RYUK",
+    "14 10 across MIN",
+    "0 9 down PIPELINE",
+    "1 11 down GOLDEN",
+    "5 8 across GIVEN",
+    "5 3 down THRESHOLD",
+    "18 4 across SCANNER",
+    "1 5 across MAPPING",
+    "7 3 across RESOLVER",
+    "7 8 down VINTAGE",
+    "2 0 across ESCAPE",
+    "1 7 down PUSH",
+    "13 5 across FREEZE",
+    "5 1 across METRIC",
+    "7 6 down OUTLIER",
+    "16 8 across ORDER",
+    "6 0 down ARCHITECTURE",
+    "13 0 across COLD",
+    "0 3 down LOAD"
   ]
 }

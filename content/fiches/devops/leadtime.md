@@ -2,7 +2,7 @@
 mot: LEADTIME
 titre: Lead time des changements
 niveau: 2
-voir_aussi: [DORA, FREQUENCE, PIPELINE]
+voir_aussi: [DORA, PIPELINE]
 docs:
   - titre: DORA – The four keys
     url: https://dora.dev/guides/dora-metrics-four-keys/

@@ -2,7 +2,7 @@
 mot: SEMVER
 titre: Versionnage sémantique
 niveau: 2
-voir_aussi: [TAG, RELEASE, CHANGELOG, HOTFIX]
+voir_aussi: [TAG, RELEASE, HOTFIX]
 docs:
   - titre: Semantic Versioning
     url: https://semver.org/lang/fr/

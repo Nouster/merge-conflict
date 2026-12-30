@@ -1,48 +1,50 @@
 ---
 mot: TEST
-titre: "@SpringBootTest"
-niveau: 3
-voir_aussi: [INTEGRATION, TRANCHE, DEMARRAGE]
+titre: "Test automatisé"
+niveau: 1
+voir_aussi: [INTEGRATION]
 docs:
-  - titre: Spring Boot – Testing
-    url: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+  - titre: "JUnit – Guide utilisateur"
+    url: https://docs.junit.org/current/user-guide/
 defis:
-  - affirmation: "`@SpringBootTest` démarre seulement la couche testée."
-    reponse: faux
-    explication: "Il démarre toute l'application."
-    phrase: "`@SpringBootTest` démarre toute l'application."
-  - affirmation: "Spring met en cache le contexte démarré et le réutilise entre classes de même configuration."
+  - affirmation: "JUnit exécute les méthodes marquées `@Test`."
     reponse: vrai
-    explication: "Le deuxième démarrage est gratuit."
-    phrase: "Spring met en cache le contexte et le réutilise entre classes de même configuration."
+    explication: "L'annotation désigne la méthode à lancer."
+    phrase: "`@Test` marque la méthode à lancer."
+  - affirmation: "Un test sans vérification prouve que le résultat est bon."
+    reponse: faux
+    explication: "Il montre seulement que le code ne plante pas."
+    phrase: "Oublier l'assertion : le test passe sans rien vérifier."
 ---
 
 ## Définition
 
-`@SpringBootTest` démarre **toute l'application Spring** (contexte, beans, configuration) avant les tests de la classe. C'est l'outil du test d'intégration complet, puissant mais **lent** : on le réserve aux parcours qui en ont besoin.
+Un **test** est **du code qui vérifie automatiquement** qu'un autre code fait ce qu'on attend. Il prépare une situation, exécute le code, puis compare le résultat à l'attendu.
 
 ## Analogie
 
-Allumer toute l'usine pour vérifier une chaîne de montage : réaliste, mais long à démarrer.
+Goûter la sauce avant de servir, à chaque fois et sans oublier.
 
-## En pratique
+## En Java
 
-```bash
-# Classe de test typique (Spring Boot) :
-#   @SpringBootTest
-#   class CommandeIntegrationTest {
-#       @Autowired ServiceCommande service;   // un vrai bean du contexte
-#       @Test void passer() { … }
-#   }
-mvn test -Dtest=CommandeIntegrationTest
+```java
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class SommeTest {
+    @Test   // JUnit lance cette méthode
+    void additionne() {
+        assertEquals(5, 2 + 3);
+    }
+}
 ```
 
 ## Pièges courants
 
-- Utiliser `@SpringBootTest` pour tout : la suite devient très lente.
-- Changer la configuration d'une classe à l'autre : le cache du contexte ne sert plus.
+- Oublier l'assertion : le test passe sans rien vérifier.
+- N'avoir jamais vu le test échouer : il ne vérifie peut-être rien.
 
 ## À retenir
 
-- `@SpringBootTest` démarre toute l'application.
-- Spring met en cache le contexte et le réutilise entre classes de même configuration.
+- Préparer, exécuter, comparer.
+- `@Test` marque la méthode à lancer.

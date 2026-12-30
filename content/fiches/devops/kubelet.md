@@ -1,43 +1,45 @@
 ---
 mot: KUBELET
 titre: kubelet
-niveau: 3
-voir_aussi: [WORKER, POD, PROBE]
+niveau: 1
+voir_aussi: []
 docs:
-  - titre: Kubernetes – kubelet
-    url: https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/
+- titre: Documentation kubelet
+  url: https://kubernetes.io/docs/concepts/architecture/
 defis:
-  - affirmation: "Le kubelet tourne seulement sur le plan de contrôle."
-    reponse: faux
-    explication: "Il tourne sur chaque nœud."
-    phrase: "Le kubelet tourne sur chaque nœud."
-  - affirmation: "Le kubelet lance les sondes de santé des pods."
-    reponse: vrai
-    explication: "Et redémarre ceux qui échouent."
-    phrase: "Il lance les sondes de santé des pods."
+- affirmation: Le kubelet lance et surveille les conteneurs sur son nœud.
+  reponse: vrai
+  explication: Il exécute, le scheduler place.
+  phrase: Il exécute, le scheduler place
+- affirmation: Le kubelet décide sur quel nœud placer chaque pod.
+  reponse: faux
+  explication: C'est le rôle du scheduler.
+  phrase: 'Croire que le kubelet choisit le nœud d''un pod : c''est le rôle du scheduler.'
 ---
 
 ## Définition
 
-Le **kubelet** est l'**agent** présent **sur chaque nœud**. Il reçoit la liste des pods à faire tourner, les démarre via le moteur de conteneurs, lance leurs sondes et remonte leur état.
+Le kubelet est **l'agent qui tourne sur chaque nœud Kubernetes**. Il veille à ce que les conteneurs des pods qui lui sont confiés tournent et restent sains.
 
 ## Analogie
 
-Le contremaître de chaque atelier : il reçoit les ordres et fait tourner les machines.
+Le chef d'étage qui applique le planning et signale les absents.
 
 ## En pratique
 
 ```bash
-systemctl status kubelet          # sur un nœud
-journalctl -u kubelet --since "10 min ago"
+# état de l'agent sur le nœud
+systemctl status kubelet
+journalctl -u kubelet -n 50   # ses logs
+kubectl describe node node-1
 ```
 
 ## Pièges courants
 
-- Chercher dans les logs du pod un problème que seul le kubelet signale.
-- Oublier qu'un kubelet arrêté rend le nœud « NotReady ».
+- Croire que le kubelet choisit le nœud d'un pod : c'est le rôle du scheduler.
+- Le chercher parmi les pods : avec kubeadm, c'est un service du système.
 
 ## À retenir
 
-- Le kubelet tourne sur chaque nœud.
-- Il lance les sondes de santé des pods.
+- Il exécute, le scheduler place
+- Ses logs expliquent un nœud NotReady

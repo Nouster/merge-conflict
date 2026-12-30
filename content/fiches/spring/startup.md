@@ -1,8 +1,8 @@
 ---
 mot: STARTUP
 titre: Démarrage
-niveau: 3
-voir_aussi: [EAGER, RUNNER, LISTENER]
+niveau: 2
+voir_aussi: [EAGER, RUNNER]
 docs:
   - titre: Spring Boot – SpringApplication
     url: https://docs.spring.io/spring-boot/reference/features/spring-application.html

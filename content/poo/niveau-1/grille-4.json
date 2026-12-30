@@ -4,96 +4,73 @@
   "title": "Données en série",
   "branch": "feat/serie",
   "seed": 6,
-  "dense": true,
-  "mystery": {
-    "answer": "CLASSE",
-    "clue": "Le plan à partir duquel `new` fabrique des objets, avec ses attributs et ses méthodes.",
-    "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`."
-  },
+  "mystery": {"answer": "CLASS", "clue": "Elle réunit attributs et méthodes, et sert de gabarit à `new` (mot anglais).", "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`."},
   "words": [
-    {
-      "answer": "TABLEAU",
-      "clue": "Suite de cases de même type, de taille fixée à la création : `new int[5]`.",
-      "alt": ["`int[] notes = new int[5];` : cinq entiers rangés côte à côte."],
-      "fact": "Sa taille ne change jamais ; pour une collection qui grandit, on prend une ArrayList."
-    },
-    {
-      "answer": "LISTE",
-      "clue": "Collection ordonnée qui accepte les doublons, comme `List<String>`.",
-      "alt": ["Les éléments y ont une position : le premier, le deuxième…"],
-      "fact": "En Java, `List` est une interface : ArrayList en est l'implémentation la plus courante."
-    },
-    {
-      "answer": "ARRAYLIST",
-      "clue": "Liste Java qui s'agrandit toute seule quand on y ajoute des éléments.",
-      "alt": ["`new ___<>()` : la liste que l'on crée presque toujours."],
-      "fact": "Quand elle est pleine, elle recopie ses éléments dans un espace d'environ 1,5 fois plus grand."
-    },
-    {
-      "answer": "INDEX",
-      "clue": "Position d'un élément dans un tableau ou une liste, en commençant à 0.",
-      "alt": ["Dans `notes[0]`, le 0 désigne le premier élément."],
-      "fact": "En sortir lève `ArrayIndexOutOfBoundsException`, l'une des erreurs les plus courantes."
-    },
-    {
-      "answer": "BOUCLE",
-      "clue": "Structure qui répète des instructions : `for`, `while`.",
-      "alt": ["`for (int i = 0; i < 5; i++) { … }` en est une."],
-      "fact": "Oublier d'incrémenter `i` en fabrique une infinie : le programme ne s'arrête plus."
-    },
-    {
-      "answer": "BOOLEEN",
-      "clue": "Type qui ne vaut que `true` ou `false`.",
-      "alt": ["Résultat d'une comparaison comme `age >= 18`."],
-      "fact": "Le mot vient du mathématicien George Boole, qui a formalisé la logique au XIXe siècle."
-    },
-    {
-      "answer": "CONSTANTE",
-      "clue": "Valeur qui ne change plus après son initialisation, déclarée avec `final`.",
-      "alt": ["`static final double TVA = 0.2;` : par convention, nom tout en majuscules."],
-      "fact": "Écrire `final` devant une variable fait refuser tout changement par le compilateur."
-    },
-    {
-      "answer": "VARIABLE",
-      "clue": "`int total = 0; total = total + 5;` : `total` est une ___ dont la valeur évolue.",
-      "alt": ["Elle a un nom, un type, et une valeur qui peut changer."],
-      "fact": "Java exige une valeur avant lecture, sinon : « variable might not have been initialized »."
-    },
-    {
-      "answer": "TYPE",
-      "clue": "Le compilateur refuse `int age = \"trente\";` : la valeur n'a pas le bon ___.",
-      "alt": ["`String` ou `int`, placés devant le nom d'une variable."],
-      "fact": "Depuis Java 10, `var` laisse le compilateur le deviner ; il reste ensuite fixé."
-    },
-    {
-      "answer": "STRING",
-      "clue": "Pour afficher un nom ou un message, on a besoin de ce type : `\"Bonjour\"`.",
-      "alt": ["On en assemble avec `+` : `\"Bonjour \" + nom`."],
-      "fact": "Les comparer avec `==` est un piège : on utilise `equals`."
-    },
-    {
-      "answer": "INT",
-      "clue": "Pour compter 12 ou 37, on prend ce type plutôt que `double`, qui garde les décimales.",
-      "alt": ["`7 / 2` donne 3 avec ce type : la partie décimale est coupée."],
-      "fact": "Java ne convertit pas un `double` en `int` sans cast explicite."
-    },
-    {
-      "answer": "PARAMETRE",
-      "clue": "`void saluer(String nom)` : `nom` reçoit la valeur donnée à l'appel `saluer(\"Ada\")`.",
-      "alt": ["Ce qu'on écrit entre parenthèses à la déclaration d'une méthode."],
-      "fact": "À l'appel, la valeur passée s'appelle plutôt « argument » ; on emploie souvent les deux mots l'un pour l'autre."
-    },
-    {
-      "answer": "NULL",
-      "clue": "Le programme plante quand on appelle une méthode sur une référence qui ne pointe sur rien.",
-      "alt": ["Valeur par défaut d'un attribut de type objet qu'on n'a pas initialisé."],
-      "fact": "Depuis Java 14, le message d'erreur précise quelle variable vaut cette valeur."
-    },
-    {
-      "answer": "SETTER",
-      "clue": "Pour changer le nom d'un `Compte` sans toucher à l'attribut privé, on appelle celui-ci.",
-      "alt": ["`compte.setNom(\"Ada\")` : un appel typique."],
-      "fact": "Un objet immuable n'en a aucun : tout est fixé par le constructeur."
-    }
+    {"answer": "HIDE", "clue": "Cacher les détails internes d'une classe (verbe anglais).", "alt": ["`private` sert à ___ un champ aux autres classes."], "fact": "Ce qui est caché peut changer sans casser le reste du code."},
+    {"answer": "FIELD", "clue": "`private String nom;` dans une classe déclare un tel membre (mot anglais).", "alt": ["En anglais, `this.x` désigne le ___ x, pas le paramètre."], "fact": "On le nomme aussi variable d'instance quand il n'est pas `static`."},
+    {"answer": "SHORT", "clue": "Entier de deux octets.", "alt": ["Il se place entre `byte` et `int` par la taille."], "fact": "Une addition de deux valeurs de ce type donne un `int`."},
+    {"answer": "PARENT", "clue": "`super` donne accès à ce qui vient de lui (mot anglais).", "alt": ["Dans un arbre d'héritage, le nœud juste au-dessus."], "fact": "`Object` n'en a aucun."},
+    {"answer": "EXPRESSION", "clue": "Morceau de code qui produit une valeur (mot anglais).", "alt": ["`a + b * 2` en est une."], "fact": "`i++` en est une qui modifie aussi la variable."},
+    {"answer": "KEYWORD", "clue": "Mot réservé du langage, interdit comme nom (mot anglais).", "alt": ["`class`, `if` et `new` en sont chacun un."], "fact": "`goto` est réservé en Java mais ne sert à rien."},
+    {"answer": "CODE", "clue": "L'encapsulation empêche le reste du ___ de toucher directement aux champs.", "alt": ["Placé dans une classe mère, il n'est plus dupliqué dans les classes filles."], "fact": "Un code mort n'est jamais exécuté, mais il faut quand même le relire."},
+    {"answer": "GET", "clue": "Méthode qui lit l'élément à une position d'une liste.", "alt": ["`noms.___(0)` renvoie le premier."], "fact": "Sur une `Map`, elle renvoie `null` si la clé est absente."},
+    {"answer": "BUG", "clue": "Une `NullPointerException` imprévue, sur un objet jamais créé, en révèle un.", "alt": ["`==` au lieu de `equals` entre deux `String` : un ___ classique en Java."], "fact": "Grace Hopper a popularisé l'anecdote de l'insecte dans la machine."},
+    {"answer": "COMPILE", "clue": "Ce que Java fait avant d'exécuter : vérifier les types des classes (verbe anglais).", "alt": ["Oublier une méthode de son interface provoque une « ___ error »."], "fact": "Une erreur de type l'empêche : aucun `.class` n'est produit."},
+    {"answer": "TRY", "clue": "Mot-clé du bloc qui surveille du code pouvant échouer.", "alt": ["`___ { lire(); } finally { fermer(); }`"], "fact": "Depuis Java 7, il peut fermer les ressources tout seul."},
+    {"answer": "DERIVED", "clue": "Classe fille, avec le mot anglais venu du C++.", "alt": ["En C++, `class B : public A` fait de B une classe ___."], "fact": "Java dit plutôt sous-classe."},
+    {"answer": "SORT", "clue": "Trier une liste ou un tableau (verbe anglais).", "alt": ["`Arrays.___(notes);`"], "fact": "Sur des objets, le tri garde l'ordre des éléments égaux."},
+    {"answer": "TOSTRING", "clue": "Méthode qui donne la version texte d'un objet.", "alt": ["`println(obj)` l'appelle tout seul."], "fact": "Sans la redéfinir, on lit le nom de la classe suivi d'un code."},
+    {"answer": "NAME", "clue": "Identifiant choisi pour une classe, un champ ou une méthode (mot anglais).", "alt": ["En anglais, `nom` se dit ___."], "fact": "Un bon choix évite bien des commentaires."},
+    {"answer": "LONG", "clue": "Type entier sur 64 bits.", "alt": ["`___ population = 8_000_000_000L;`"], "fact": "Sans le `L` final, un grand nombre ne compile pas."},
+    {"answer": "NULL", "clue": "Une référence non initialisée dans un champ vaut cela.", "alt": ["Pour tester qu'une référence est vide : `if (s == ___)`."], "fact": "`instanceof` répond toujours `false` pour cette valeur."},
+    {"answer": "BOOLEAN", "clue": "C'est le type d'une condition de `if`.", "alt": ["`___ fini = false;`"], "fact": "Contrairement au C, Java refuse un nombre à la place."},
+    {"answer": "SUPER", "clue": "Mot-clé qui appelle le constructeur ou la version de la classe mère.", "alt": ["`___(nom);` en tête du constructeur fils."], "fact": "Sans appel explicite, Java insère celui sans paramètre."},
+    {"answer": "PUBLIC", "clue": "Le mot-clé d'une méthode que tout le monde peut appeler.", "alt": ["`___ class Main`"], "fact": "Les méthodes d'une interface le sont par défaut."},
+    {"answer": "LIST", "clue": "Contrairement à un `Set`, elle garde les doublons et l’ordre (mot anglais).", "alt": ["Ses éléments ont une position et peuvent se répéter."], "fact": "`ArrayList` en est l'implémentation la plus utilisée."},
+    {"answer": "FIND", "clue": "`stream().filter(…).___First()` rend le premier objet qui convient.", "alt": ["`matcher.___()` avance à l'occurrence suivante d'un motif dans un `String`."], "fact": "Dans une liste non triée, il faut parcourir élément par élément."},
+    {"answer": "SWITCH", "clue": "Instruction qui choisit une branche selon la valeur d'une expression.", "alt": ["`___ (jour) { case 1 -> lundi(); }`"], "fact": "Depuis Java 14, il peut aussi produire une valeur."},
+    {"answer": "INPUT", "clue": "`System.in` est un `___Stream`, classe abstraite des flux d'octets lus.", "alt": ["`new ___StreamReader(System.in)` : transformer les octets lus en caractères."], "fact": "Une donnée reçue de l'extérieur se vérifie toujours."},
+    {"answer": "BLOCK", "clue": "Instructions regroupées entre accolades (mot anglais).", "alt": ["Le corps d'un `if` entre `{ }` en est un."], "fact": "Une variable déclarée dedans disparaît à la fin."},
+    {"answer": "STRING", "clue": "Type des chaînes de caractères.", "alt": ["`___ nom = \"Ada\";`"], "fact": "Ses objets sont immuables : chaque modification en crée un autre."},
+    {"answer": "CONSTANT", "clue": "Valeur nommée qui ne change jamais, déclarée `static final`.", "alt": ["`MAX_JOUEURS` en est une, écrite en majuscules."], "fact": "La convention des majuscules la repère au premier coup d'œil."},
+    {"answer": "THROW", "clue": "Mot-clé qui lance une exception.", "alt": ["`___ new IllegalStateException();`"], "fact": "`throws`, avec un s, se met dans l'en-tête de la méthode."},
+    {"answer": "EXTENDS", "clue": "Mot-clé de l'héritage entre classes.", "alt": ["`class Chat ___ Animal`"], "fact": "Java n'autorise qu'une seule classe après lui."},
+    {"answer": "ERROR", "clue": "Sorte de `Throwable` levée quand la pile d'appels déborde (mot anglais).", "alt": ["Famille de `Throwable` qui regroupe les pannes graves de la JVM."], "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."},
+    {"answer": "CONTRACT", "clue": "Ce qu'une classe promet : préconditions, résultats et invariants.", "alt": ["`equals` et `hashCode` doivent respecter le même engagement."], "fact": "Bertrand Meyer a fait de cette idée une méthode de conception."},
+    {"answer": "VOID", "clue": "Devant une méthode, indique qu'elle n'a aucune valeur à rendre.", "alt": ["`public static ___ main(String[] a)`"], "fact": "Le mot veut dire « vide » en anglais."}
+  ],
+  "layout": [
+    "10 5 down HIDE",
+    "9 0 across FIELD",
+    "10 4 across SHORT",
+    "9 10 down PARENT",
+    "2 3 across EXPRESSION",
+    "18 0 across KEYWORD",
+    "6 11 down CODE",
+    "14 8 across GET",
+    "14 0 across BUG",
+    "3 2 down COMPILE",
+    "16 2 down TRY",
+    "12 5 across DERIVED",
+    "1 11 down SORT",
+    "7 8 down TOSTRING",
+    "13 2 across NAME",
+    "11 2 down LONG",
+    "11 0 across NULL",
+    "4 0 across BOOLEAN",
+    "9 8 across SUPER",
+    "2 0 down PUBLIC",
+    "4 8 across LIST",
+    "9 0 down FIND",
+    "2 9 down SWITCH",
+    "6 0 across INPUT",
+    "14 0 down BLOCK",
+    "0 6 down STRING",
+    "0 3 across CONSTANT",
+    "7 8 across THROW",
+    "4 4 down EXTENDS",
+    "14 9 down ERROR",
+    "16 5 across CONTRACT",
+    "15 6 down VOID"
   ]
 }

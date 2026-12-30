@@ -1,8 +1,8 @@
 ---
 mot: STUFFING
 titre: Credential stuffing
-niveau: 1
-voir_aussi: [REUTILISER, BRUTEFORCE, MFA]
+niveau: 3
+voir_aussi: [REUSE, BRUTEFORCE, MFA]
 docs:
   - titre: OWASP – Credential Stuffing Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html

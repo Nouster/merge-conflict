@@ -1,0 +1,440 @@
+{
+  "id": "data-2-5",
+  "theme": "data",
+  "level": 2,
+  "grid": 5,
+  "title": "Valider et comparer ses modèles",
+  "branch": "test/modeles",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "BENCHMARK",
+    "clue": "Épreuve commune, mêmes données et même mesure, pour départager des modèles",
+    "fact": "Les géomètres gravaient ce repère dans la pierre pour y rapporter leurs mesures d'altitude.",
+    "cells": [
+      [
+        2,
+        5
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        14,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "MAD",
+      "clue": "Médiane des écarts absolus à la médiane, bien plus robuste que l'écart-type",
+      "alt": [
+        "Dispersion robuste mesurée depuis la médiane, là où l'IQR part des quartiles (sigle)"
+      ],
+      "fact": "Le même sigle désigne parfois l'écart absolu moyen : l'ancien `.mad()` de pandas calculait celui-là."
+    },
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "BARPLOT",
+      "clue": "`sns.___` résume chaque groupe par une moyenne, là où countplot compte les lignes",
+      "alt": [
+        "`sns.___(data=df, x='jour', y='note')` : moyenne et intervalle par groupe"
+      ],
+      "fact": "Une seule hauteur par groupe cache la distribution : deux nuages très différents se ressemblent."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "TRIM",
+      "clue": "Écarter les valeurs extrêmes, là où la winsorisation les ramène à un seuil",
+      "alt": [
+        "Couper 10 % des données à chaque bout avant de calculer la moyenne (verbe anglais)"
+      ],
+      "fact": "En plongeon, les notes les plus hautes et les plus basses des juges sont écartées."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "BIPLOT",
+      "clue": "Graphique de PCA superposant les individus en points et les variables en flèches",
+      "alt": [
+        "Une seule figure pour les observations et les axes d'origine projetés sur deux composantes"
+      ],
+      "fact": "Gabriel le formalise en 1971 ; l'échelle des flèches est libre, leur longueur brute trompe."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "SCREE",
+      "clue": "___ plot : valeurs propres décroissantes, on coupe au coude pour choisir les composantes",
+      "alt": [
+        "Graphique en éboulis d'une PCA : variance apportée par chaque axe, dans l'ordre"
+      ],
+      "fact": "Raymond Cattell l'a nommé en 1966 d'après les éboulis au pied d'une falaise."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 10,
+      "answer": "PIE",
+      "clue": "Des parts d'un tout en secteurs d'angle, sans le trou central d'un donut",
+      "alt": [
+        "`plt.___(parts)` : un disque découpé en secteurs proportionnels"
+      ],
+      "fact": "William Playfair en publie dès 1801 ; l'œil compare pourtant mal des angles voisins."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "ECE",
+      "clue": "Écart moyen entre confiance annoncée et réussite observée, par tranches (sigle)",
+      "alt": [
+        "Sigle du score de calibration qui pondère chaque tranche de confiance par son effectif"
+      ],
+      "fact": "Il dépend du découpage en tranches, et un modèle sans pouvoir discriminant peut obtenir 0."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "CONTOUR",
+      "clue": "Lignes d'égale valeur sur un plan, là où une heatmap colore des cases",
+      "alt": [
+        "`plt.___(X, Y, Z)` : courbes de niveau d'une fonction à deux variables"
+      ],
+      "fact": "En 1701, Edmond Halley cartographie ainsi la déclinaison magnétique de l'Atlantique."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "BAR",
+      "clue": "`plt.___(noms, totaux)` : des catégories séparées, pas des intervalles continus",
+      "alt": [
+        "`ax.___(x, height)` : un rectangle par catégorie, à la hauteur fournie"
+      ],
+      "fact": "La longueur encode la valeur : faire partir l'axe ailleurs qu'à zéro exagère les écarts."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "EDA",
+      "clue": "Explorer les données avant de modéliser : distributions, trous, liens, anomalies",
+      "alt": [
+        "Étape où l'on interroge le jeu avec graphiques et résumés, sans rien prédire encore"
+      ],
+      "fact": "Fouiller aussi le jeu de test à ce stade oriente vos choix et fausse le score final."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 8,
+      "answer": "RADAR",
+      "clue": "Graphique en toile d'araignée : un axe par critère, disposés en étoile",
+      "alt": [
+        "Profils comparés sur des axes rayonnant d'un même centre, reliés en polygone"
+      ],
+      "fact": "La surface du polygone change avec l'ordre des axes, à données strictement identiques."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "KENDALL",
+      "clue": "Corrélation de rang fondée sur les paires concordantes, et non sur les écarts de rangs",
+      "alt": [
+        "`df.corr(method='___')` : tau calculé en comparant les observations deux à deux"
+      ],
+      "fact": "Maurice Kendall publie son tau en 1938 ; Spearman avait déjà proposé sa corrélation de rang."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "ATTRIBUTE",
+      "clue": "Caractéristique décrivant chaque individu : une colonne, qu'elle serve à prédire ou non",
+      "alt": [
+        "Propriété d'un objet observé, par exemple sa couleur ; les valeurs varient par ligne"
+      ],
+      "fact": "Un identifiant client en est un, mais un piètre indice : le modèle l'apprend par cœur."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "TOKEN",
+      "clue": "Morceau de texte issu du découpage, parfois plus petit qu'un mot",
+      "alt": [
+        "Unité élémentaire qu'un modèle de langue lit, et non le caractère ou la phrase entière"
+      ],
+      "fact": "Un mot rare est souvent coupé en plusieurs morceaux : compter les mots sous-estime la note."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 15,
+      "col": 6,
+      "answer": "ONEHOT",
+      "clue": "Une colonne 0/1 par catégorie, là où le codage ordinal invente un ordre",
+      "alt": [
+        "Encodage où un seul 1 s'allume par ligne parmi toutes les colonnes d'une même variable"
+      ],
+      "fact": "Le nom vient de l'électronique : un seul fil « chaud », à 1, tous les autres à 0."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "SMOTE",
+      "clue": "Fabrique des exemples minoritaires par interpolation entre voisins, sans les copier",
+      "alt": [
+        "`___(k_neighbors=5).fit_resample(X, y)`"
+      ],
+      "fact": "Publiée en 2002 par Chawla et ses coauteurs, elle peut semer des points en pleine classe majoritaire."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "DUPLICATE",
+      "clue": "Ligne répétée à l'identique, qui peut se retrouver à la fois en train et en test",
+      "alt": [
+        "`df.___d()` : un booléen par ligne, vrai si elle a déjà été vue plus haut"
+      ],
+      "fact": "Un même exemple des deux côtés du découpage récompense la mémoire, pas la généralisation."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "MAR",
+      "clue": "Manque qui dépend de colonnes observées, pas de la valeur absente elle-même (sigle)",
+      "alt": [
+        "Cas intermédiaire entre MCAR et MNAR : le trou s'explique par ce qu'on voit déjà"
+      ],
+      "fact": "« At random » est trompeur : les trous ne tombent pas au hasard, ils sont explicables."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "BUBBLE",
+      "clue": "___ chart : un nuage de points dont la taille code une troisième variable",
+      "alt": [
+        "Graphique où chaque disque dit x, y et, par sa surface, une grandeur de plus"
+      ],
+      "fact": "Dans Matplotlib, `s` règle une surface : doubler le rayon quadruple l'encre."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "PYPLOT",
+      "clue": "Module à état de Matplotlib : il dessine sur la figure courante, sans objet à passer",
+      "alt": [
+        "`import matplotlib.___ as plt`"
+      ],
+      "fact": "Ouvrir des figures en boucle sans `plt.close()` les garde en mémoire : un avertissement tombe après la vingtième."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "TRADEOFF",
+      "clue": "Bias-variance ___ : gagner sur une source d'erreur coûte souvent sur l'autre",
+      "alt": [
+        "Compromis où l'on cède d'un côté pour obtenir de l'autre : precision-recall ___"
+      ],
+      "fact": "L'erreur de test remonte d'ordinaire quand le modèle grossit trop ; certains modèles géants la font redescendre."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "MCMC",
+      "clue": "Échantillonner une loi par une chaîne de Markov, sans calculer sa constante (sigle)",
+      "alt": [
+        "Famille d'algorithmes dont Metropolis-Hastings et Gibbs font partie, en quatre lettres"
+      ],
+      "fact": "L'algorithme de Metropolis naît en 1953 à Los Alamos, sur l'ordinateur MANIAC."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "STOPWORD",
+      "clue": "Terme très fréquent et peu informatif, qu'on filtre avant de compter, comme « le »",
+      "alt": [
+        "Mot écarté d'un sac de mots parce qu'il apparaît presque partout, comme « the »"
+      ],
+      "fact": "Filtrer aveuglément « not » peut transformer une critique négative en compliment."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 12,
+      "answer": "MAXERROR",
+      "clue": "Métrique qui ne retient que le pire écart de prédiction, pas leur moyenne",
+      "alt": [
+        "Score de régression fixé par la seule prédiction la plus éloignée de la vérité"
+      ],
+      "fact": "Une unique ligne aberrante suffit à fixer le score, quel que soit le reste."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "SEABORN",
+      "clue": "Surcouche statistique de Matplotlib, qui lit directement les colonnes d'un DataFrame",
+      "alt": [
+        "`import ___ as sns`"
+      ],
+      "fact": "Ses fonctions de niveau figure, comme `relplot`, créent leur propre figure et refusent `ax=`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "NORMALIZE",
+      "clue": "Ramener chaque ligne à une longueur 1, là où StandardScaler agit par colonne",
+      "alt": [
+        "`sklearn.preprocessing.___(X)` : chaque échantillon devient un vecteur unitaire"
+      ],
+      "fact": "Le mot désigne aussi, selon les auteurs, la mise à l'échelle entre 0 et 1 : précisez toujours."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "REBALANCE",
+      "clue": "Modifier la proportion des classes par ajout ou retrait, là où `class_weight` pondère",
+      "alt": [
+        "Agir sur les données quand 1 % de fraudes se noie dans 99 % de cas normaux"
+      ],
+      "fact": "Entraîné sur 50 % de fraudes, un modèle en voit trop en production : ses probabilités sont gonflées."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "ABLATION",
+      "clue": "Retirer une brique d'un système et mesurer la perte, pour prouver son utilité",
+      "alt": [
+        "___ study : réentraîner sans un module, puis comparer au modèle complet"
+      ],
+      "fact": "Le terme vient de la médecine, où il désigne le retrait d'un tissu."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 11,
+      "answer": "ANNOTATE",
+      "clue": "`ax.___()` peut relier un texte à un point par une flèche, ce que `ax.text` ne fait pas",
+      "alt": [
+        "`ax.___('pic', xy=(3, 9), xytext=(5, 8))`"
+      ],
+      "fact": "`xy` désigne le point visé et `xytext` l'emplacement du texte : les confondre renverse la flèche."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "KURTOSIS",
+      "clue": "Mesure le poids des queues d'une distribution, et non son asymétrie",
+      "alt": [
+        "Moment d'ordre 4 : élevé quand des valeurs extrêmes surviennent souvent"
+      ],
+      "fact": "Par défaut, pandas et SciPy retranchent 3 : une loi normale affiche alors 0."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "KFOLD",
+      "clue": "Découpe en k blocs testés chacun leur tour, sans stratifier les classes",
+      "alt": [
+        "`___(n_splits=5)` : cinq entraînements, chaque ligne testée exactement une fois"
+      ],
+      "fact": "Sur une série temporelle, ce découpage laisse le modèle apprendre le futur pour prédire le passé."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "HIST",
+      "clue": "`plt.___(ages, bins=20)` : répartir des valeurs continues en intervalles",
+      "alt": [
+        "`df['prix'].___()` : effectifs par tranche, et non par catégorie"
+      ],
+      "fact": "Avec les mêmes données, changer le nombre d'intervalles peut faire apparaître deux bosses."
+    }
+  ]
+}

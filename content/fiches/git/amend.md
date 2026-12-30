@@ -1,7 +1,7 @@
 ---
 mot: AMEND
 titre: git commit --amend
-niveau: 3
+niveau: 1
 voir_aussi: [COMMIT, SQUASH, REFLOG]
 docs:
   - titre: Documentation Git – git commit

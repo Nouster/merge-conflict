@@ -2,7 +2,7 @@
 mot: OVER
 titre: Fonctions de fenêtre (OVER)
 niveau: 3
-voir_aussi: [AGREGAT, TRI, HAVING]
+voir_aussi: [HAVING]
 docs:
   - titre: Documentation PostgreSQL – Window Functions
     url: https://www.postgresql.org/docs/current/tutorial-window.html

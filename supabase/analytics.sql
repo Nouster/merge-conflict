@@ -51,3 +51,14 @@ from joueurs
 group by 1
 order by 1 desc;
 -- Les semaines de moins de 7 jours d'ancienneté sont encore incomplètes.
+
+-- 3. Après git init, combien lancent une grille ? Totaux anonymes (table funnel_daily), par semaine du tutoriel.
+--    Une grille lancée « plus tard » compte dans la semaine où elle est lancée : lire surtout le cumul.
+select coalesce(date_trunc('week', day)::date::text, 'total') as semaine,
+       coalesce(sum(total) filter (where step = 'init_done'), 0) as tutos_finis,
+       coalesce(sum(total) filter (where step = 'grid_same_visit'), 0) as grille_tout_de_suite,
+       coalesce(sum(total) filter (where step = 'grid_later'), 0) as grille_plus_tard,
+       round(100.0 * sum(total) filter (where step <> 'init_done') / nullif(sum(total) filter (where step = 'init_done'), 0)) as pct_lancent_une_grille
+from public.funnel_daily
+group by rollup (date_trunc('week', day))
+order by date_trunc('week', day) desc nulls first;

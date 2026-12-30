@@ -1,8 +1,8 @@
 ---
 mot: SETFACT
 titre: set_fact
-niveau: 2
-voir_aussi: [REGISTER, VARS, PRECEDENCE]
+niveau: 3
+voir_aussi: [VARS, PRECEDENCE]
 docs:
   - titre: Documentation d'Ansible – ansible.builtin.set_fact
     url: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/set_fact_module.html

@@ -4,120 +4,301 @@
   "title": "Réagir à une intrusion",
   "branch": "fix/intrusion",
   "seed": 2,
-  "dense": true,
   "mystery": {
-    "answer": "FORENSIQUE",
+    "answer": "FORENSICS",
     "clue": "Enquête technique après une attaque : collecter et analyser les traces sans les abîmer.",
     "fact": "On travaille sur une copie, jamais sur la machine d'origine, pour préserver les preuves."
   },
   "words": [
     {
-      "answer": "CONFINER",
-      "clue": "Première étape après détection : empêcher l'attaque de s'étendre.",
-      "alt": ["Couper le réseau d'un serveur touché sans l'éteindre : on cherche à ___."],
-      "fact": "Éteindre trop vite efface la mémoire vive, et des indices avec."
+      "answer": "HONEYPOT",
+      "clue": "Faux serveur appât, fait pour attirer et observer les attaquants.",
+      "alt": [
+        "Pot de miel : personne n'a de raison légitime d'y toucher."
+      ],
+      "fact": "Toute connexion dessus est donc suspecte : les fausses alertes sont rares."
     },
     {
-      "answer": "SIEM",
-      "clue": "Alerte : connexion réussie après 200 échecs, vue en croisant tous les journaux.",
-      "alt": ["Security Information and Event Management, en sigle."],
-      "fact": "Splunk, Elastic ou Wazuh en proposent."
-    },
-    {
-      "answer": "ROOTKIT",
-      "clue": "Programme qui se cache dans le système et masque la présence de l'attaquant.",
-      "alt": ["Il trafique les commandes du système pour devenir invisible."],
-      "fact": "Le plus sûr après en avoir trouvé un : réinstaller la machine de zéro."
-    },
-    {
-      "answer": "EXFILTRER",
-      "clue": "Sortir des données volées du réseau de la victime.",
-      "alt": ["L'attaquant envoie la base clients vers son serveur : il l'___."],
-      "fact": "Un gros envoi nocturne vers un pays inhabituel est un signal classique."
-    },
-    {
-      "answer": "ISOLER",
-      "clue": "`nmcli networking off` sur le poste infecté, laissé allumé : on veut l'___.",
-      "alt": ["Débrancher un poste infecté, sans l'éteindre."],
-      "fact": "Les outils de détection modernes le font en un clic, à distance."
-    },
-    {
-      "answer": "REVOQUER",
-      "clue": "Clé retirée de `authorized_keys` après l'incident : on vient de la ___.",
-      "alt": ["Annuler un certificat ou un jeton avant sa date de fin."],
-      "fact": "On le fait pour tous les secrets que l'attaquant a pu voir, même sans preuve."
+      "answer": "PRIVILEGE",
+      "clue": "Chaque ___ en plus rapproche l'attaquant du compte administrateur du domaine.",
+      "alt": [
+        "Droit particulier accordé à un compte."
+      ],
+      "fact": "Les comptes à hauts droits doivent être les plus surveillés."
     },
     {
       "answer": "EDR",
       "clue": "Alerte sur un poste : Word vient de lancer PowerShell. Cet agent l'a vu, en sigle.",
-      "alt": ["Endpoint Detection and Response, en sigle."],
+      "alt": [
+        "La console signale « WINWORD.EXE → powershell.exe » et isole le poste : quel agent ?"
+      ],
       "fact": "Il garde un historique des processus, précieux pour l'enquête."
-    },
-    {
-      "answer": "HONEYPOT",
-      "clue": "Faux serveur appât, fait pour attirer et observer les attaquants.",
-      "alt": ["Pot de miel : personne n'a de raison légitime d'y toucher."],
-      "fact": "Toute connexion dessus est donc suspecte, sans faux positif."
-    },
-    {
-      "answer": "SCELLER",
-      "clue": "Calculer l'empreinte d'une copie de disque pour prouver qu'elle n'a pas bougé.",
-      "alt": ["Figer un élément numérique pour qu'il reste recevable devant un juge."],
-      "fact": "On note aussi qui l'a manipulée, et quand : la chaîne de possession."
-    },
-    {
-      "answer": "LATERAL",
-      "clue": "Mouvement ___ : passer d'une machine compromise à ses voisines.",
-      "alt": ["Après le premier poste, l'attaquant rebondit de serveur en serveur."],
-      "fact": "Cloisonner le réseau le ralentit fortement."
-    },
-    {
-      "answer": "TEMOIN",
-      "clue": "Fichier ou trace laissé par l'attaquant : une adresse IP, une empreinte de fichier.",
-      "alt": ["Ce qui atteste le passage de l'intrus, comme une signature laissée sur place."],
-      "fact": "On les partage entre entreprises pour que les autres puissent les chercher chez eux."
-    },
-    {
-      "answer": "PREUVE",
-      "clue": "Ce que l'enquête doit conserver intact pour une éventuelle plainte.",
-      "alt": ["Élément qui établit les faits devant un juge."],
-      "fact": "Modifiée par erreur, elle peut être écartée."
-    },
-    {
-      "answer": "ROTATION",
-      "clue": "Après l'incident, tous les secrets passent par là : on les remplace.",
-      "alt": ["Remplacer régulièrement une clé ou un secret."],
-      "fact": "Automatisée, elle se fait sans interruption de service."
-    },
-    {
-      "answer": "SPYWARE",
-      "clue": "Logiciel espion retrouvé sur le poste du comptable.",
-      "alt": ["Programme qui observe en cachette."],
-      "fact": "Certains capturent l'écran à intervalles réguliers."
-    },
-    {
-      "answer": "CNIL",
-      "clue": "Elle doit être prévenue sous 72 heures si des données personnelles ont fuité.",
-      "alt": ["Autorité française de protection des données."],
-      "fact": "Les personnes touchées doivent aussi être informées si le risque est élevé."
     },
     {
       "answer": "DDOS",
       "clue": "Parfois lancé en diversion, pendant que la vraie intrusion se passe ailleurs.",
-      "alt": ["Déni de service distribué, en sigle."],
+      "alt": [
+        "Déni de service distribué, en sigle."
+      ],
       "fact": "Il occupe l'équipe sécurité pendant qu'on vole les données."
     },
     {
-      "answer": "MALWARE",
-      "clue": "Échantillon analysé en bac à sable pour comprendre ce qu'il fait.",
-      "alt": ["Logiciel malveillant."],
-      "fact": "VirusTotal compare un fichier à des dizaines de moteurs de détection."
+      "answer": "DEBUG",
+      "clue": "`app.run(___=True)` en production : console Python offerte aux visiteurs.",
+      "alt": [
+        "`___=true` dans Spring Boot affiche des détails de démarrage à couper en prod."
+      ],
+      "fact": "Le débogueur interactif de certains frameworks permet d'exécuter du code depuis la page d'erreur."
     },
     {
-      "answer": "PRIVILEGE",
-      "clue": "Le compte administrateur du domaine : celui que l'attaquant cherche à obtenir.",
-      "alt": ["Droit particulier accordé à un compte."],
-      "fact": "Les comptes à hauts droits doivent être les plus surveillés."
+      "answer": "REDIRECT",
+      "clue": "OAuth : la « ___ URI » dit où renvoyer le code, ici `https://appli.fr/callback`.",
+      "alt": [
+        "`HTTP/1.1 302 Found` avec `Location:` : quelle sorte de réponse ?"
+      ],
+      "fact": "Un serveur OAuth doit comparer cette adresse à la lettre près avec celle enregistrée."
+    },
+    {
+      "answer": "PURPOSE",
+      "clue": "`consent: {___: \"newsletter\", date: …}` : la finalité de la collecte.",
+      "alt": [
+        "`{\"sub\":\"42\",\"___\":\"reset-password\"}` : jeton limité à un seul usage prévu."
+      ],
+      "fact": "Le RGPD interdit de réutiliser librement des données pour une finalité incompatible avec la première."
+    },
+    {
+      "answer": "APPARMOR",
+      "clue": "`aa-status` liste les profils en mode enforce : quel module Linux ?",
+      "alt": [
+        "`/etc/___.d/usr.sbin.nginx` limite les fichiers que nginx peut lire."
+      ],
+      "fact": "Ubuntu l'active par défaut, tandis que Red Hat préfère SELinux."
+    },
+    {
+      "answer": "POSTINSTALL",
+      "clue": "`\"scripts\": {\"___\": \"node steal.js\"}` dans un package.json suspect.",
+      "alt": [
+        "`npm ci --ignore-scripts` empêche le script ___ d'un paquet de tourner."
+      ],
+      "fact": "Beaucoup de paquets piégés volent les variables d'environnement dès l'installation."
+    },
+    {
+      "answer": "HSTS",
+      "clue": "`curl -I` montre `max-age=63072000; includeSubDomains; preload` : quelle règle ?",
+      "alt": [
+        "`headers.httpStrictTransportSecurity(h -> …)` configure quelle politique ?"
+      ],
+      "fact": "La toute première visite reste vulnérable, sauf si le domaine est dans la liste de préchargement."
+    },
+    {
+      "answer": "VECTOR",
+      "clue": "Rapport : `initial access ___ : e-mail avec pièce jointe`.",
+      "alt": [
+        "`CVSS:3.1/AV:N/AC:L/…` : la chaîne qui détaille le score s'appelle le ___ string."
+      ],
+      "fact": "Une chaîne de score permet à chacun de recalculer la note et de contester un critère."
+    },
+    {
+      "answer": "SUBJECT",
+      "clue": "`openssl x509 -in c.pem -noout -___` affiche `CN=api.exemple.fr`.",
+      "alt": [
+        "Jeton : `\"sub\": \"42\"` est l'abréviation de quel mot ?"
+      ],
+      "fact": "Les navigateurs ignorent désormais le CN du certificat et lisent les noms alternatifs."
+    },
+    {
+      "answer": "ATTEST",
+      "clue": "CI : `actions/___-build-provenance` signe l'origine de l'artefact.",
+      "alt": [
+        "`___ation: \"direct\"` en WebAuthn : prouver quel appareil."
+      ],
+      "fact": "La vérification ne sert à rien si le déploiement accepte aussi les artefacts non prouvés."
+    },
+    {
+      "answer": "MIME",
+      "clue": "`file --___-type photo.png` répond `text/x-php` : le fichier ment.",
+      "alt": [
+        "`Content-Type: application/pdf` : ce champ annonce le type ___."
+      ],
+      "fact": "Ces types ont été inventés pour les e-mails avant de servir au Web."
+    },
+    {
+      "answer": "ALG",
+      "clue": "`{\"___\":\"none\"}` en tête du JWT : la signature n'est plus vérifiée.",
+      "alt": [
+        "`{\"???\":\"RS256\",\"typ\":\"JWT\"}` : quel champ d'en-tête manque ?"
+      ],
+      "fact": "Le serveur doit imposer la liste des algorithmes acceptés, sans croire celui annoncé par le jeton."
+    },
+    {
+      "answer": "NONCE",
+      "clue": "`___=n-0S6_WzA2Mj` dans la demande OpenID : protège l'ID token du rejeu.",
+      "alt": [
+        "`Content-Security-Policy: script-src '___-Ab3x9'` : valeur tirée à chaque réponse."
+      ],
+      "fact": "Le mot désigne en anglais une valeur créée pour une seule occasion."
+    },
+    {
+      "answer": "SAST",
+      "clue": "`codeql database analyze` : quelle famille d'analyse, en sigle ?",
+      "alt": [
+        "Alerte en revue : « concaténation SQL ligne 42 », sans avoir lancé l'appli."
+      ],
+      "fact": "Ces outils trouvent tôt, mais signalent aussi des fausses alertes qu'il faut trier."
+    },
+    {
+      "answer": "DEVICE",
+      "clue": "OAuth « ___ flow » : connecter une TV sans clavier à son compte.",
+      "alt": [
+        "Mail : « nouvelle connexion depuis un ___ inconnu : iPhone, Lyon »."
+      ],
+      "fact": "Ce flux de saisie d'un code sur un autre écran est aussi détourné par des hameçonneurs."
+    },
+    {
+      "answer": "IMPACT",
+      "clue": "`CVSS C:H/I:H/A:H` : les trois lettres mesurent l'___ sur la cible.",
+      "alt": [
+        "Fiche risque : `___ : 5 (fuite de toute la clientèle)`."
+      ],
+      "fact": "Une faille facile mais sans conséquence passe après une faille difficile mais grave."
+    },
+    {
+      "answer": "TIMING",
+      "clue": "`MessageDigest.isEqual(a, b)` remplace `Arrays.equals` contre les ___ attacks.",
+      "alt": [
+        "Réponse en 2 ms si le compte est inconnu, 300 ms sinon : fuite par ___."
+      ],
+      "fact": "Même à travers Internet, des mesures répétées peuvent révéler de très petits écarts."
+    },
+    {
+      "answer": "JWT",
+      "clue": "`base64url(header).base64url(payload).signature` : quel format de jeton ?",
+      "alt": [
+        "`Authorization: Bearer eyJ…` avec deux `.` dans la valeur : quel format ?"
+      ],
+      "fact": "Le RFC propose de le prononcer comme le mot anglais « jot »."
+    },
+    {
+      "answer": "DPOP",
+      "clue": "`Authorization: ___ Kz~8mXK…` au lieu de `Bearer`, avec une preuve signée.",
+      "alt": [
+        "En-tête `___: eyJ0eXAiOi…` : le jeton est lié à la clé du client."
+      ],
+      "fact": "Avec elle, un jeton volé seul ne suffit plus : il faut aussi la clé privée."
+    },
+    {
+      "answer": "DFD",
+      "clue": "Threat modeling : `Navigateur → API → Base`, flèches et stockages. Un ___.",
+      "alt": [
+        "Diagramme des flux de données, en sigle, sur lequel on cherche les menaces."
+      ],
+      "fact": "La modélisation STRIDE part souvent de ce dessin, élément par élément."
+    },
+    {
+      "answer": "NOSNIFF",
+      "clue": "`headers.contentTypeOptions()` de Spring ajoute quelle valeur ?",
+      "alt": [
+        "Console : « script bloqué, type text/plain et ___ actif »."
+      ],
+      "fact": "Les navigateurs devinaient jadis le type d'après le contenu, au bénéfice des attaquants."
+    },
+    {
+      "answer": "HMAC",
+      "clue": "`X-Hub-Signature-256: sha256=…` : le webhook est signé par quel procédé ?",
+      "alt": [
+        "`Mac.getInstance(\"___SHA256\")` avec un secret partagé."
+      ],
+      "fact": "Il prouve qu'un détenteur de la clé a écrit le message, sans dire lequel des deux."
+    },
+    {
+      "answer": "GADGET",
+      "clue": "`ysoserial CommonsCollections6 \"id\"` fabrique une ___ chain.",
+      "alt": [
+        "Classe déjà présente, détournée pendant la désérialisation : un ___."
+      ],
+      "fact": "L'attaquant n'apporte aucun code : il enchaîne des classes déjà dans l'application."
+    },
+    {
+      "answer": "SAML",
+      "clue": "`<___p:Response>` avec une assertion XML signée envoyée après le SSO.",
+      "alt": [
+        "Protocole de connexion d'entreprise à base d'assertions XML."
+      ],
+      "fact": "Des failles de signature XML ont permis de modifier l'identité sans casser la signature."
+    },
+    {
+      "answer": "SIGSTORE",
+      "clue": "`rekor-cli search --sha sha256:…` : journal public de quel projet ?",
+      "alt": [
+        "Projet qui réunit Cosign, Fulcio et Rekor."
+      ],
+      "fact": "Ses certificats ne vivent que quelques minutes, liés à l'identité du signataire."
+    },
+    {
+      "answer": "OAUTH",
+      "clue": "`spring.security.___2.client.registration.github.client-id=…`",
+      "alt": [
+        "« Autoriser cette appli à lire vos dépôts ? » : quel protocole, sans la version ?"
+      ],
+      "fact": "Sa version 2.0 est un cadre très souple, d'où des guides de bonnes pratiques à part."
+    },
+    {
+      "answer": "RECOVER",
+      "clue": "NIST CSF : après Respond vient ___, qui remet les services en état.",
+      "alt": [
+        "Plan NIST : Detect, Respond, puis ___."
+      ],
+      "fact": "Restaurer sans avoir fermé la porte d'entrée revient souvent à se faire attaquer de nouveau."
+    },
+    {
+      "answer": "TAMPERING",
+      "clue": "Cookie `prix=100` renvoyé avec `prix=1` : quelle menace STRIDE ?",
+      "alt": [
+        "`sha256sum -c` signale `FAILED` : on soupçonne du ___."
+      ],
+      "fact": "C'est la lettre T de STRIDE, contrée par les signatures et les contrôles d'accès."
+    },
+    {
+      "answer": "SCAN",
+      "clue": "`nmap -sV 10.0.0.5` : un ___ des ports et des services.",
+      "alt": [
+        "`trivy image app:1.4` lance un ___ de vulnérabilités."
+      ],
+      "fact": "Sonder des machines sans autorisation peut être illégal, même sans rien casser."
     }
+  ],
+  "layout": [
+    "6 6 across DEBUG",
+    "1 3 down REDIRECT",
+    "0 7 down PURPOSE",
+    "0 5 across APPARMOR",
+    "18 0 across POSTINSTALL",
+    "15 4 across HSTS",
+    "2 2 across VECTOR",
+    "13 3 across SUBJECT",
+    "0 5 down ATTEST",
+    "0 10 down MIME",
+    "16 10 across ALG",
+    "7 0 across NONCE",
+    "15 7 down SAST",
+    "6 6 down DEVICE",
+    "11 3 across HONEYPOT",
+    "9 8 down IMPACT",
+    "9 5 across TIMING",
+    "13 6 down JWT",
+    "15 0 down DPOP",
+    "15 0 across DFD",
+    "9 1 down NOSNIFF",
+    "2 9 across HMAC",
+    "9 12 down PRIVILEGE",
+    "6 10 down GADGET",
+    "10 10 across EDR",
+    "15 10 down SAML",
+    "15 2 down DDOS",
+    "4 2 across SIGSTORE",
+    "11 4 down OAUTH",
+    "0 12 down RECOVER",
+    "0 0 down TAMPERING",
+    "15 5 down SCAN"
   ]
 }

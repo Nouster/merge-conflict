@@ -2,7 +2,7 @@
 mot: SERVICE
 titre: "@Service"
 niveau: 1
-voir_aussi: [COMPONENT, CONTROLLER, REPOSITORY, STEREOTYPE]
+voir_aussi: [CONTROLLER, STEREOTYPE]
 docs:
   - titre: Spring Framework – Stereotype Annotations
     url: https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html

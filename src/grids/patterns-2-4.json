@@ -5,240 +5,440 @@
   "grid": 4,
   "title": "Actions et annulation",
   "branch": "feat/actions",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "COMMANDE",
-    "clue": "Patron qui transforme une action en objet : on peut la lancer, la stocker ou l'annuler.",
-    "fact": "C'est lui qui rend possibles les menus « Annuler » et « Refaire » des éditeurs.",
+    "answer": "REVERSIBLE",
+    "clue": "Qualifie une Commande qui sait défaire son effet avec `undo()` (anglais).",
+    "fact": "Le patron Commande rend des actions de ce genre en gardant de quoi les annuler.",
     "cells": [
       [
-        14,
-        3
-      ],
-      [
-        3,
-        12
-      ],
-      [
-        7,
-        3
-      ],
-      [
-        11,
-        6
-      ],
-      [
-        3,
-        6
-      ],
-      [
-        3,
+        6,
         0
       ],
       [
-        12,
+        18,
         8
       ],
       [
-        9,
+        14,
+        4
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        2,
         10
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        10,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 4,
+      "number": 2,
       "dir": "across",
       "row": 1,
-      "col": 6,
-      "answer": "REFAIRE",
-      "clue": "Ctrl+Y : rejouer une action qu'on vient d'annuler.",
+      "col": 3,
+      "answer": "PATCH",
+      "clue": "« Monkey ___ » : modifier une classe ou une fonction à l'exécution.",
       "alt": [
-        "Le contraire d'annuler : la commande défaite est exécutée à nouveau."
+        "`datetime.now = fake_now` sur un module tiers : on parle de monkey ___."
       ],
-      "fact": "Une nouvelle action après une annulation vide en général cette pile."
+      "fact": "Pratique en test, cette technique surprend en production : le code lu n'est plus celui exécuté."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "VARIANTE",
-      "clue": "Pizza fine ou épaisse, avec ou sans fromage : le Monteur fabrique chaque ___.",
+      "row": 2,
+      "col": 7,
+      "answer": "OSGI",
+      "clue": "Plateforme Java à plugins, exemple type de l'architecture Microkernel (sigle).",
       "alt": [
-        "Version d'un même objet qui diffère par ses options."
+        "Sigle : des « bundles » Java y publient et trouvent des services à chaud."
       ],
-      "fact": "Sans Monteur, chacune demanderait son constructeur."
+      "fact": "Ses modules s'appellent des bundles."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 6,
-      "col": 9,
-      "answer": "FILE",
-      "clue": "Les commandes peuvent y attendre leur tour, pour être exécutées plus tard ou ailleurs.",
+      "row": 3,
+      "col": 0,
+      "answer": "TOGGLE",
+      "clue": "« Feature ___ » : interrupteur qui active du code déployé, sans redéployer.",
       "alt": [
-        "Actions mises en attente et traitées dans leur ordre d'arrivée."
+        "`if (flags.isOn(\"new-cart\"))` : ce test lit un « feature ___ »."
       ],
-      "fact": "Une commande étant un objet, on peut la stocker, l'envoyer ou la différer."
+      "fact": "Un interrupteur jamais retiré devient une dette : deux chemins de code à maintenir."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "MACRO",
-      "clue": "Commande faite d'autres commandes, exécutées d'un coup : « mettre en forme le titre ».",
+      "row": 4,
+      "col": 5,
+      "answer": "ROLLBACK",
+      "clue": "Retour en arrière qu'une Saga remplace par des actions de compensation.",
       "alt": [
-        "Suite d'actions enregistrées et rejouées en une seule fois."
+        "Unit of Work : une écriture échoue, tout le lot est annulé par un ___."
       ],
-      "fact": "C'est un Composite de commandes : elle s'exécute comme une seule."
+      "fact": "Spring le fait sur exception non vérifiée par défaut."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "ROOTS",
+      "clue": "Au pluriel : les « aggregate ___ », seules portes d'entrée de leurs agrégats.",
+      "alt": [
+        "Les points de départ du ramasse-miettes : « GC ___ »."
+      ],
+      "fact": "On ne crée un dépôt que pour ces entités, jamais pour leurs objets internes."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 9,
+      "answer": "MODE",
+      "clue": "Quand le Circuit Breaker s'ouvre, le service passe en ___ dégradé.",
+      "alt": [
+        "Patron State : lecture ou édition, chaque ___ d'un éditeur a sa classe."
+      ],
+      "fact": "Un booléen de mode est souvent un drapeau déguisé."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 9,
-      "col": 4,
-      "answer": "EXECUTER",
-      "clue": "`commande.___()` : la seule méthode qu'une commande montre à celui qui la lance.",
+      "row": 7,
+      "col": 6,
+      "answer": "YOYO",
+      "clue": "Anti-patron ___ : suivre un appel fait monter et descendre l'arbre des classes.",
       "alt": [
-        "Méthode qui déclenche l'action rangée dans l'objet Commande."
+        "Sept niveaux d'héritage où chaque méthode renvoie au parent : problème du ___."
       ],
-      "fact": "Celui qui l'appelle ne sait pas ce qu'elle fait : imprimer, enregistrer, envoyer…"
+      "fact": "Préférer la composition à l'héritage profond est le remède le plus courant."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 11,
-      "col": 4,
-      "answer": "FAMILLE",
-      "clue": "Couper, copier, coller : une ___ de commandes qui partagent la même interface.",
-      "alt": [
-        "Groupe d'objets de même nature, interchangeables pour celui qui les utilise."
-      ],
-      "fact": "Ajouter une commande à la ___ ne change ni les boutons ni les menus."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 14,
+      "row": 8,
       "col": 1,
-      "answer": "RECEVEUR",
-      "clue": "Dans le patron Commande, l'objet qui fait le vrai travail, comme le document à imprimer.",
+      "answer": "EMIT",
+      "clue": "Envoyer un événement ou une valeur dans un flux, en anglais.",
       "alt": [
-        "Objet sur lequel la commande agit quand on l'exécute."
+        "`sink.try___Next(\"a\");`"
       ],
-      "fact": "La commande le garde en champ et lui délègue l'action."
+      "fact": "Le sujet produit, les abonnés reçoivent."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 16,
-      "col": 0,
-      "answer": "OPTIONNEL",
-      "clue": "Se dit d'un paramètre qu'on peut omettre : le Monteur les rend faciles à gérer.",
+      "row": 8,
+      "col": 9,
+      "answer": "CRUD",
+      "clue": "Les quatre opérations qu'un Repository couvre et que CQRS répartit, en sigle.",
       "alt": [
-        "Qui n'est pas obligatoire : on le donne seulement si on en a besoin."
+        "`interface UserRepo extends ___Repository<User, Long>`"
       ],
-      "fact": "Avec un Monteur, chaque option a sa méthode : on n'appelle que celles qu'on veut."
+      "fact": "Une API peut vouloir plus que ces quatre verbes."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "REMOTE",
+      "clue": "« ___ proxy » : représente un objet situé dans un autre processus.",
+      "alt": [
+        "`git ___ -v` liste les dépôts liés."
+      ],
+      "fact": "Le réseau peut échouer : le proxy distant ne peut pas le cacher."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 9,
+      "answer": "SAFE",
+      "clue": "« Thread-___ » : un Singleton paresseux doit l'être, sinon il peut naître deux fois.",
+      "alt": [
+        "« Fail-___ » : en cas de panne, le système retombe dans un état sans danger."
+      ],
+      "fact": "« Thread-safe » ne veut pas dire rapide : un verrou global protège le code mais le ralentit."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "ACK",
+      "clue": "Message qui confirme qu'un autre a bien été reçu (abrégé).",
+      "alt": [
+        "`channel.basic___(tag, false);`"
+      ],
+      "fact": "Sans lui, le courtier peut redonner le message."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "ROBUST",
+      "clue": "« ___ness principle » de Postel : tolérant en entrée, strict en sortie.",
+      "alt": [
+        "Qualifie un système que ses disjoncteurs protègent des pannes en cascade (anglais)."
+      ],
+      "fact": "La robustesse ne veut pas dire avaler les erreurs."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 10,
+      "answer": "UML",
+      "clue": "`A <|-- B` en PlantUML : une notation ___.",
+      "alt": [
+        "Diagrammes de classes et de séquence : notation ___."
+      ],
+      "fact": "Il est normalisé par l'OMG."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 6,
+      "answer": "UNDO",
+      "clue": "Défaire la dernière commande exécutée, en anglais.",
+      "alt": [
+        "`history.pop().___();`"
+      ],
+      "fact": "Il suppose que chaque commande sache s'inverser."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "DESIGN",
+      "clue": "« ___ pattern » : solution réutilisable à un problème de conception récurrent.",
+      "alt": [
+        "« Big ___ Up Front » : tout concevoir en détail avant d'écrire du code."
+      ],
+      "fact": "Le livre du GoF, paru en 1994, a popularisé l'idée de patrons en logiciel."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "LOCK",
+      "clue": "Objet qu'un thread prend avant une section critique, puis rend.",
+      "alt": [
+        "`private final ___ guard = new ReentrantLock();`"
+      ],
+      "fact": "Deux verrous pris dans un ordre différent mènent à l'interblocage."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "MIDDLEMAN",
+      "clue": "Smell : classe dont presque toutes les méthodes ne font que relayer.",
+      "alt": [
+        "« Remove ___ » : on parle alors directement à l'objet réel."
+      ],
+      "fact": "Un proxy utile ajoute au moins un contrôle."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "CONCRET",
-      "clue": "`ImprimerCommande` est une commande ___ : elle implémente `executer()` pour de vrai.",
+      "col": 3,
+      "answer": "SPAGHETTI",
+      "clue": "Anti-patron : des `goto` et des drapeaux globaux, un flux impossible à suivre.",
       "alt": [
-        "Se dit de la classe réelle qui implémente l'interface Commande."
+        "« ___ code » : tout est enchevêtré, tirer un fil remue tout le plat."
       ],
-      "fact": "Il en existe une par action : imprimer, enregistrer, envoyer."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 6,
-      "answer": "CREATEUR",
-      "clue": "Le Monteur en est un : il assemble un objet complexe étape par étape.",
-      "alt": [
-        "Rôle de l'objet chargé de fabriquer un autre objet."
-      ],
-      "fact": "Séparer la fabrication de l'objet final évite un constructeur géant."
+      "fact": "La critique du `goto` par Dijkstra en 1968 a aidé à imposer la programmation structurée."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 0,
-      "col": 10,
-      "answer": "HISTORIQUE",
-      "clue": "Pile des commandes exécutées, que l'on remonte pour tout défaire pas à pas.",
+      "row": 1,
+      "col": 5,
+      "answer": "TIER",
+      "clue": "« Three-___ » : client, serveur d'application et base sur des machines séparées.",
       "alt": [
-        "Liste des actions passées qui permet l'annulation sur plusieurs niveaux."
+        "Niveau physique de déploiement, à distinguer de « layer », découpage logique."
       ],
-      "fact": "On le borne souvent : garder un million d'actions coûte de la mémoire."
+      "fact": "Trois couches logiques peuvent très bien tourner sur une seule machine."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "HOLLYWOOD",
+      "clue": "« Ne nous appelez pas, on vous appellera » : le nom de ce principe.",
+      "alt": [
+        "« ___ principle » : le framework rappelle votre code."
+      ],
+      "fact": "La formule vient des castings de cinéma."
     },
     {
       "number": 5,
       "dir": "down",
       "row": 1,
-      "col": 12,
-      "answer": "ECOUTEUR",
-      "clue": "En Swing, un `ActionListener` sur un bouton joue souvent le rôle d'invoqueur.",
+      "col": 10,
+      "answer": "MIKADO",
+      "clue": "Méthode : tenter le changement, noter ce qui bloque, annuler, traiter les feuilles.",
       "alt": [
-        "Objet averti d'un clic et qui réagit en lançant une action."
+        "Son nom vient d'un jeu de baguettes à retirer sans faire bouger les autres."
       ],
-      "fact": "Un même écouteur peut lancer des commandes différentes selon le bouton."
+      "fact": "Annuler après chaque essai garde le code toujours compilable et livrable."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "INVOQUEUR",
-      "clue": "Le bouton ou le menu qui déclenche une commande sans savoir ce qu'elle fait.",
+      "row": 1,
+      "col": 12,
+      "answer": "BULKHEAD",
+      "clue": "Isoler les ressources par dépendance pour qu'une panne ne noie pas tout.",
       "alt": [
-        "Rôle de l'objet qui lance les commandes, comme une télécommande."
+        "Un pool de threads par service distant : patron « ___ »."
       ],
-      "fact": "On peut lui donner n'importe quelle commande : il n'en connaît que l'interface."
+      "fact": "Le nom vient des cloisons étanches des navires."
     },
     {
       "number": 7,
       "dir": "down",
       "row": 2,
-      "col": 4,
-      "answer": "CHAINAGE",
-      "clue": "`monteur.taille(30).fromage().cuire()` : des appels mis bout à bout.",
+      "col": 1,
+      "answer": "COMPOSE",
+      "clue": "Enchaîner deux fonctions en une seule, en anglais.",
       "alt": [
-        "Style où chaque méthode renvoie l'objet lui-même pour appeler la suivante."
+        "`f.___(g)` applique `g` puis `f`."
       ],
-      "fact": "Il suffit que chaque méthode se termine par `return this`."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "EVENEMENT",
-      "clue": "Un clic sur « Enregistrer » est un ___ qui déclenche une commande.",
-      "alt": [
-        "Ce qui se produit dans l'interface et lance une action."
-      ],
-      "fact": "Plusieurs peuvent mener à la même commande : un bouton, un raccourci, un menu."
+      "fact": "`andThen` fait l'ordre inverse."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 8,
-      "col": 8,
-      "answer": "BUILDER",
-      "clue": "`Pizza.___` : la classe imbriquée qui sert de monteur, idiome d'« Effective Java ».",
+      "row": 6,
+      "col": 9,
+      "answer": "MOCKIST",
+      "clue": "Style de TDD qui vérifie les appels entre objets à l'aide de doublures.",
       "alt": [
-        "Nom anglais du Monteur, souvent donné à sa classe imbriquée : `Pizza.___`."
+        "L'école de Londres, opposée au style « classicist » qui vérifie l'état final."
       ],
-      "fact": "Lombok le génère avec une simple annotation `@___`."
+      "fact": "Martin Fowler a détaillé cette opposition dans « Mocks Aren't Stubs »."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "TWO",
+      "clue": "« ___-phase commit » : protocole de validation répartie en deux temps.",
+      "alt": [
+        "`___-way binding` : l'écran et le modèle se suivent."
+      ],
+      "fact": "Le commit en deux phases bloque si le coordinateur tombe."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "RECORD",
+      "clue": "« Active ___ » : patron où l'objet sait lui-même se sauvegarder en base.",
+      "alt": [
+        "`___ Money(BigDecimal amount) {}` : un Value Object immuable en Java."
+      ],
+      "fact": "Disponible depuis Java 16."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "TELL",
+      "clue": "« ___, don't ask » : demander à l'objet d'agir au lieu d'interroger ses données.",
+      "alt": [
+        "`account.withdraw(10)` plutôt que lire puis modifier le solde."
+      ],
+      "fact": "Le principe rapproche comportement et données."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 4,
+      "answer": "RAVIOLI",
+      "clue": "Excès inverse du plat emmêlé : des classes minuscules éparpillées, « ___ code ».",
+      "alt": [
+        "Trente mini-classes pour additionner deux prix : chaque pâte est bien fermée, et seule."
+      ],
+      "fact": "Le découpage a un coût : il faut ensuite reconstituer le fil entre tous les morceaux."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "BOUNDED",
+      "clue": "« ___ Context » : frontière à l'intérieur de laquelle un terme a un seul sens.",
+      "alt": [
+        "« Client » ne veut pas dire la même chose en vente et en facturation."
+      ],
+      "fact": "C'est un concept central du DDD stratégique."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 8,
+      "answer": "DAL",
+      "clue": "Sigle : la couche qui regroupe tous les accès à la base de données.",
+      "alt": [
+        "Présentation, métier, puis cette couche en 3 lettres, seule à parler SQL."
+      ],
+      "fact": "Isoler le SQL permet de changer de stockage sans réécrire les règles métier."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "ORM",
+      "clue": "Sigle : outil qui fait correspondre objets et tables.",
+      "alt": [
+        "Hibernate en est un."
+      ],
+      "fact": "Il évite du SQL répétitif mais peut le cacher."
     }
   ]
 }

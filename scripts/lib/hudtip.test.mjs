@@ -13,12 +13,17 @@ test("combo : palier courant, passés", () => {
   assert.equal(comboTip(1.5).title, "Combo ×1,5");
 });
 
-test("jetons 0 / 2 / 5", () => {
-  assert.equal(tokensTip(0).title, "0 jeton ◆");
-  assert.equal(tokensTip(0).text, "Plus de jeton. Gagne-en en enchaînant ×3.");
-  assert.deepEqual(tokensTip(1).rows.map((r) => r.dim), [false, false, true]);
-  assert.deepEqual(tokensTip(2).rows.map((r) => r.dim), [false, false, false]);
-  assert.equal(tokensTip(5).title, "5 jetons ◆");
+test("#671 debugs : comment en gagner, avec la série en cours", () => {
+  const t = tokensTip(2, 2, false);
+  assert.equal(t.title, "2 debugs ◆ sur 5");
+  assert.deepEqual(t.rows, [
+    { text: "+1 ◆ : 5 mots d'affilée (2/5)", dim: false },
+    { text: "+1 ◆ : 5 bonnes réponses dans Notions", dim: false },
+  ]);
+  assert.equal(t.label, "2 debugs sur 5, 2 mots d'affilée sur 5 pour le prochain");
+  assert.equal(tokensTip(0, 0, false).title, "0 debug ◆ sur 5");
+  assert.deepEqual(tokensTip(3, 6, true).rows[0], { text: "5 mots d'affilée ✓", dim: true });
+  assert.equal(tokensTip(5, 1, false).rows[0].dim, true, "main pleine");
 });
 
 test("erreurs 0 / 1 / 2 / 3", () => {

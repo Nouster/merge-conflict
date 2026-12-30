@@ -36,10 +36,8 @@ test("pseudo : 20 caractères au plus, gardé, affiché dans le header, le rappe
   const input = page.getByLabel("name =");
   await expect(input).toHaveAttribute("placeholder", "ghost");
   await input.fill("Nouster");
-  await expect(page.locator(".pf-count")).toHaveText("7/20");
   await input.fill("abcdefghijklmnopqrstuvwxyz");
   await expect(input).toHaveValue("abcdefghijklmnopqrst");
-  await expect(page.locator(".pf-count")).toHaveText("20/20");
   await input.fill(" Nouster   le dev ");
   await input.blur();
   await expect(input).toHaveValue("Nouster le dev");

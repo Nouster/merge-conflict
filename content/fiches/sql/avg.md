@@ -1,8 +1,8 @@
 ---
 mot: AVG
 titre: AVG
-niveau: 1
-voir_aussi: [SUM, COUNT, ROUND]
+niveau: 2
+voir_aussi: [SUM, COUNT]
 docs:
   - titre: Documentation SQLite – Fonctions d'agrégat
     url: https://www.sqlite.org/lang_aggfunc.html

@@ -1,8 +1,8 @@
 ---
 mot: COMPOSITE
 titre: Composite
-niveau: 2
-voir_aussi: [ITERATEUR, VISITEUR, DECORATEUR]
+niveau: 3
+voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite

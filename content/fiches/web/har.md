@@ -2,7 +2,7 @@
 mot: HAR
 titre: Fichier HAR
 niveau: 3
-voir_aussi: [DEVTOOLS, DIAGNOSTIC, CAPTURE]
+voir_aussi: [DIAGNOSTIC]
 docs:
   - titre: Chrome – Enregistrer un fichier HAR
     url: https://developer.chrome.com/docs/devtools/network/reference?hl=fr#save-as-har

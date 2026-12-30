@@ -4,53 +4,45 @@
   "level": 1,
   "title": "Les incontournables",
   "branch": "feat/bases",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 15,
+  "height": 19,
   "mystery": {
-    "answer": "CONCEPTION",
-    "clue": "Un design pattern est un patron de ___ : une solution éprouvée à un problème récurrent.",
-    "fact": "L'idée vient de l'architecte Christopher Alexander, qui décrivait en 1977 des « patterns » pour concevoir des villes et des maisons.",
+    "answer": "REUSABLE",
+    "clue": "Qualité d'une solution qu'on peut appliquer à nouveau ailleurs, sans la réécrire.",
+    "fact": "Un patron décrit une solution qu'on adapte d'un projet à l'autre, pas une bibliothèque à copier.",
     "cells": [
       [
-        9,
-        5
+        1,
+        6
       ],
       [
-        2,
-        9
+        17,
+        0
       ],
       [
-        9,
-        12
+        14,
+        11
       ],
       [
-        0,
+        4,
         4
       ],
       [
-        5,
-        0
-      ],
-      [
-        5,
-        7
-      ],
-      [
         11,
+        6
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        9,
         3
       ],
       [
-        12,
-        7
-      ],
-      [
-        13,
-        0
-      ],
-      [
         6,
-        11
+        12
       ]
     ]
   },
@@ -60,168 +52,372 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "STRUCTURE",
-      "clue": "Famille de patrons qui assemble classes et objets.",
+      "answer": "WRAP",
+      "clue": "Verbe anglais : envelopper un objet dans un autre pour l'enrichir ou l'adapter.",
       "alt": [
-        "Adaptateur, Façade et Décorateur appartiennent à cette famille."
+        "`new BufferedReader(reader)` : on ___ le lecteur."
       ],
-      "fact": "Les sept patrons de structure du GoF : Adaptateur, Pont, Composite, Décorateur, Façade, Poids-mouche et Proxy."
+      "fact": "Décorateur, adaptateur et proxy utilisent tous ce geste avec un but différent."
     },
     {
-      "number": 3,
+      "number": 7,
       "dir": "across",
-      "row": 2,
-      "col": 2,
+      "row": 1,
+      "col": 3,
+      "answer": "ITERATOR",
+      "clue": "Patron qui parcourt une collection sans montrer comment elle est rangée.",
+      "alt": [
+        "`while (it.hasNext()) print(it.next());` : `it` est un ___."
+      ],
+      "fact": "Le for-each de Java appelle ce patron à votre place sur toute `Iterable`."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "ROLE",
+      "clue": "Responsabilité tenue par une classe dans un patron, en anglais.",
+      "alt": [
+        "Sujet, observateur, contexte : chacun est un ___ dans un patron."
+      ],
+      "fact": "Une même classe peut tenir plusieurs rôles dans des patrons différents."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
       "answer": "SINGLETON",
       "clue": "Patron qui garantit qu'une classe n'a qu'une seule instance.",
       "alt": [
         "`Config.getInstance()` renvoie toujours le même objet."
       ],
-      "fact": "C'est le patron le plus connu… et le plus critiqué : il cache des dépendances et complique les tests."
+      "fact": "C'est le patron le plus connu et l'un des plus critiqués : il cache des dépendances."
     },
     {
-      "number": 6,
-      "dir": "across",
-      "row": 4,
-      "col": 4,
-      "answer": "KISS",
-      "clue": "Principe : garder la solution la plus simple possible.",
-      "alt": [
-        "Keep It Simple, Stupid."
-      ],
-      "fact": "Il vient de l'aéronautique américaine des années 1960 : un avion devait se réparer avec des outils de base."
-    },
-    {
-      "number": 9,
+      "number": 12,
       "dir": "across",
       "row": 6,
-      "col": 6,
-      "answer": "PATRON",
-      "clue": "Solution éprouvée et nommée à un problème de conception récurrent.",
-      "alt": [
-        "Singleton, Stratégie ou Façade : chacun en est un, de conception."
-      ],
-      "fact": "Le livre du Gang of Four décrit 23 patrons, classés en trois familles."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 9,
-      "col": 5,
-      "answer": "CREATION",
-      "clue": "Famille de patrons qui s'occupe de fabriquer les objets.",
-      "alt": [
-        "Singleton, Fabrique et Monteur appartiennent à cette famille."
-      ],
-      "fact": "Les cinq patrons de création du GoF : Fabrique abstraite, Monteur, Méthode de fabrique, Prototype et Singleton."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 11,
       "col": 2,
-      "answer": "ITERATEUR",
-      "clue": "Patron qui parcourt une collection sans exposer sa structure.",
+      "answer": "GATEWAY",
+      "clue": "Point d'entrée unique qui relaie les appels vers d'autres systèmes, en anglais.",
       "alt": [
-        "`while (it.hasNext()) it.next();` : parcourir sans connaître la structure."
+        "`API ___` : la porte devant des microservices."
       ],
-      "fact": "La boucle for-each de Java fonctionne sur tout objet qui fournit un Iterator."
+      "fact": "Elle centralise souvent l'authentification et la limitation de débit."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "FABRIQUE",
-      "clue": "Méthode ou classe chargée de créer des objets à la place de new.",
+      "row": 8,
+      "col": 9,
+      "answer": "OPEN",
+      "clue": "Selon le « O » de SOLID, un module doit l'être à l'extension.",
       "alt": [
-        "`Forme f = Formes.creer(\"cercle\");` : le code appelant ne fait plus de new."
+        "Contraire de « closed » : ce qu'un module est face aux ajouts de comportement."
       ],
-      "fact": "En Java, List.of(...) et Integer.valueOf(...) sont des méthodes de fabrique statiques."
+      "fact": "Le principe ouvert/fermé a été formulé par Bertrand Meyer en 1988."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 0,
-      "answer": "STRATEGIE",
-      "clue": "Patron qui rend un algorithme interchangeable.",
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "LEGACY",
+      "clue": "Code ancien, toujours en service, qu'on hésite à modifier, en anglais.",
       "alt": [
-        "`panier.setCalculRemise(new RemiseNoel());` : on change d'algorithme à la volée."
+        "Qualifie un système vieux, sans tests, mais indispensable."
       ],
-      "fact": "Un Comparator passé à list.sort(...) est une stratégie de tri."
+      "fact": "Michael Feathers le définit comme du code sans tests."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "RULE",
+      "clue": "Ce que le patron Specification emballe dans un objet : une condition métier (anglais).",
+      "alt": [
+        "`interface Discount___ { Money apply(Order o); }` : une Strategy par condition."
+      ],
+      "fact": "Sortir chaque condition métier dans son objet rend le code plus facile à tester."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 8,
+      "answer": "ACTOR",
+      "clue": "En UML, rôle joué par une personne ou un système extérieur, en anglais.",
+      "alt": [
+        "Le petit bonhomme d'un diagramme de cas d'utilisation."
+      ],
+      "fact": "Un même utilisateur peut tenir plusieurs rôles sur un diagramme."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "SPAGHETTI",
+      "clue": "Code emmêlé, où le flux saute partout et où l'on ne suit plus rien.",
+      "alt": [
+        "Surnom culinaire d'un code sans structure, impossible à démêler."
+      ],
+      "fact": "Le terme désignait à l'origine les programmes remplis de `goto`."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 9,
+      "answer": "ENUM",
+      "clue": "Type à instances fixes : la façon la plus sûre d'écrire un Singleton en Java.",
+      "alt": [
+        "`___ Registry { INSTANCE; }` : un Singleton en trois mots."
+      ],
+      "fact": "Une enum à une seule valeur est une façon simple d'écrire un singleton."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "OBSERVER",
+      "clue": "Patron où des abonnés sont prévenus quand l'objet suivi change.",
+      "alt": [
+        "`subject.subscribe(chart);` puis `chart.update()` à chaque changement."
+      ],
+      "fact": "Les écouteurs d'événements des interfaces graphiques reposent sur ce patron."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 9,
+      "answer": "GOF",
+      "clue": "Sigle du surnom des quatre auteurs du livre « Design Patterns ».",
+      "alt": [
+        "Gamma, Helm, Johnson et Vlissides, en 3 lettres."
+      ],
+      "fact": "Leur livre, paru en 1994, reste la référence du vocabulaire des patrons."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "PREMATURE",
+      "clue": "« ___ optimization is the root of all evil » : optimiser avant d'avoir mesuré.",
+      "alt": [
+        "Qualifie une optimisation faite trop tôt, en anglais."
+      ],
+      "fact": "La formule est attribuée à Donald Knuth, dans un article de 1974."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 6,
-      "answer": "UML",
-      "clue": "Langage de diagrammes pour dessiner les classes et leurs relations.",
+      "col": 1,
+      "answer": "REDO",
+      "clue": "Action qui rejoue une commande qu'on venait d'annuler, en anglais.",
       "alt": [
-        "Ses diagrammes de classes montrent les patrons en boîtes et en flèches."
+        "Le bouton à côté de « undo »."
       ],
-      "fact": "Ses trois auteurs, Booch, Rumbaugh et Jacobson, étaient surnommés « les trois amigos »."
+      "fact": "Il faut une deuxième pile : les commandes annulées."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "PIPE",
+      "clue": "Canal où la sortie d'une étape devient l'entrée de la suivante, en anglais.",
+      "alt": [
+        "En shell, le caractère `|` porte ce nom."
+      ],
+      "fact": "L'architecture « pipes and filters » reprend l'idée des commandes Unix."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "OBSERVATEUR",
-      "clue": "Patron où des abonnés sont prévenus quand un sujet change.",
+      "row": 0,
+      "col": 5,
+      "answer": "SERVICE",
+      "clue": "Classe qui porte la logique métier entre le contrôleur et les données.",
       "alt": [
-        "Un sujet garde une liste d'abonnés et les prévient à chaque changement."
+        "`@___ class Checkout { void pay(Cart c) {} }` : la logique métier, avec Spring."
       ],
-      "fact": "Les écouteurs d'événements (listeners) de Swing et de JavaFX reposent sur ce patron."
+      "fact": "Un contrôleur mince délègue le travail à cette couche."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 3,
-      "col": 11,
-      "answer": "YAGNI",
-      "clue": "Principe : ne pas coder une fonction tant qu'on n'en a pas besoin.",
+      "row": 0,
+      "col": 7,
+      "answer": "LASAGNA",
+      "clue": "Anti-patron : un appel traverse dix couches qui ne font que le relayer.",
       "alt": [
-        "You Aren't Gonna Need It."
+        "« ___ architecture » : trop de couches d'abstraction superposées."
       ],
-      "fact": "Il vient de l'Extreme Programming : chaque ligne écrite « au cas où » doit être testée et maintenue pour rien."
+      "fact": "C'est le pendant du code spaghetti : ici le désordre ne vient pas des sauts, mais de l'empilement."
     },
     {
-      "number": 7,
+      "number": 6,
       "dir": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "SPAGHETTI",
-      "clue": "Code emmêlé où tout dépend de tout, sans organisation claire.",
+      "row": 0,
+      "col": 10,
+      "answer": "CREATOR",
+      "clue": "Dans la méthode de fabrique, la classe qui déclare la méthode créant les objets.",
       "alt": [
-        "Le code ___ : tirer un fil fait bouger toute l'assiette."
+        "`abstract class ___ { abstract Product factoryMethod(); }`"
       ],
-      "fact": "C'est un anti-patron : une mauvaise solution récurrente, qu'on apprend à reconnaître comme les bonnes."
+      "fact": "Ses sous-classes décident quel objet concret est construit."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 5,
-      "col": 3,
-      "answer": "ADAPTATEUR",
-      "clue": "Patron qui fait communiquer deux interfaces incompatibles.",
+      "row": 2,
+      "col": 12,
+      "answer": "CONCERN",
+      "clue": "« Separation of ___s » : confier chaque sujet à une partie distincte.",
       "alt": [
-        "Comme une prise de voyage : il branche une interface sur une autre."
+        "Au singulier : un sujet précis dont un module s'occupe, comme la sécurité."
       ],
-      "fact": "Arrays.asList(...) adapte un tableau pour qu'il se comporte comme une List."
+      "fact": "L'expression remonte à Edsger Dijkstra, en 1974."
     },
     {
-      "number": 12,
+      "number": 9,
       "dir": "down",
-      "row": 12,
+      "row": 3,
       "col": 0,
-      "answer": "GOF",
-      "clue": "Les 23 patrons « classiques » viennent du livre de ce quatuor, en sigle anglais.",
+      "answer": "RECEIVER",
+      "clue": "Dans le patron commande, l'objet qui fait réellement le travail.",
       "alt": [
-        "Gamma, Helm, Johnson et Vlissides, en trois lettres."
+        "`new SaveCommand(document)` : `document` est le ___."
       ],
-      "fact": "Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides : le « Gang of Four ». Erich Gamma a aussi co-écrit JUnit."
+      "fact": "La commande ne sait rien faire : elle appelle le bon objet au bon moment."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "HANDLER",
+      "clue": "Maillon d'une chaîne de responsabilité : il traite la demande ou la passe au suivant.",
+      "alt": [
+        "`abstract class ___ { ___ next; }` : la base d'une chaîne de responsabilité."
+      ],
+      "fact": "Dans la chaîne de responsabilité, chacun traite la demande ou la passe au suivant."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "PATTERN",
+      "clue": "Mot anglais : solution type, nommée, à un problème de conception récurrent.",
+      "alt": [
+        "On dit « design ___ » : un schéma éprouvé à adapter."
+      ],
+      "fact": "Le livre du Gang of Four en catalogue 23, publiés en 1994."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "ADAPT",
+      "clue": "Verbe anglais : rendre compatible une interface qui ne l'était pas.",
+      "alt": [
+        "Ce que fait une prise de voyage à un chargeur, en anglais."
+      ],
+      "fact": "Envelopper coûte souvent moins cher que modifier un code qu'on ne maîtrise pas."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "YAGNI",
+      "clue": "Sigle : ne pas coder une fonctionnalité tant qu'elle n'est pas nécessaire.",
+      "alt": [
+        "`// on en aura peut-être besoin un jour` : ce principe dit non."
+      ],
+      "fact": "Il vient de l'Extreme Programming."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "RENAME",
+      "clue": "Refactoring le plus courant : changer un nom pour qu'il dise l'intention.",
+      "alt": [
+        "`int d;` devient `int elapsedDays;` : c'est un ___."
+      ],
+      "fact": "Les IDE le font sans risque en mettant à jour toutes les références."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 0,
+      "answer": "SCOPE",
+      "clue": "Portée d'un bean injecté : unique (Singleton) ou neuf à chaque demande (anglais).",
+      "alt": [
+        "`@___(\"prototype\")` : une nouvelle instance à chaque injection, pas un Singleton."
+      ],
+      "fact": "Une portée réduite limite le nombre d'endroits qui peuvent casser une variable."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "ENVY",
+      "clue": "« Feature ___ » : une méthode qui s'intéresse surtout aux données d'une autre classe.",
+      "alt": [
+        "`o.getPrice() * o.getQty() - o.getDiscount()` : « feature ___ »."
+      ],
+      "fact": "Le remède habituel : déplacer la méthode vers la classe qui détient les données."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 7,
+      "answer": "TARGET",
+      "clue": "Dans l'adaptateur, l'interface que le code appelant attend.",
+      "alt": [
+        "`class Plug implements ___` : la forme que veut le client."
+      ],
+      "fact": "L'adaptateur implémente la cible et traduit les appels vers l'objet existant."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 9,
+      "answer": "EAGER",
+      "clue": "Qualifie une instance créée tout de suite, même si personne ne la demande.",
+      "alt": [
+        "`static final X INSTANCE = new X();` : initialisation « ___ »."
+      ],
+      "fact": "C'est le contraire de la création paresseuse, et elle évite les problèmes de threads."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 2,
+      "answer": "STEP",
+      "clue": "Une étape, en anglais, comme celles qu'une méthode patron laisse redéfinir.",
+      "alt": [
+        "`abstract void parseRows();` : une ___ de l'algorithme, en anglais."
+      ],
+      "fact": "Le patron de méthode fixe l'ordre, les sous-classes remplissent les blancs."
     }
   ]
 }

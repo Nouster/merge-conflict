@@ -4,96 +4,73 @@
   "title": "Traquer un bug",
   "branch": "fix/enquete",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "DEBUG",
-    "clue": "Chercher pas à pas la cause d'un défaut, puis la corriger.",
-    "fact": "Le mot vient de « bug » : on retire la bestiole du programme."
-  },
+  "mystery": {"answer": "DEBUG", "clue": "Traquer puis éliminer l'origine d'un comportement anormal du programme.", "fact": "En 1947, l'équipe de Grace Hopper a collé un vrai papillon de nuit trouvé dans un relais sur son journal."},
   "words": [
-    {
-      "answer": "BREAKPOINT",
-      "clue": "Point d'arrêt posé sur une ligne : le programme s'y fige dans le débogueur.",
-      "alt": ["Clic dans la marge de l'éditeur : l'exécution s'arrêtera ici, variables visibles."],
-      "fact": "On peut le rendre conditionnel : il ne s'arrête que si `i == 42`, par exemple."
-    },
-    {
-      "answer": "HYPOTHESE",
-      "clue": "« Le prix est faux parce que la remise s'applique deux fois » : on la teste.",
-      "alt": ["Idée sur l'origine d'un bug, que l'on confirme ou rejette par une expérience."],
-      "fact": "Déboguer, c'est un peu la méthode scientifique : on en fait une, on la vérifie, on recommence."
-    },
-    {
-      "answer": "SYMPTOME",
-      "clue": "Ce qu'on voit d'un bug, comme un total faux, et non son origine.",
-      "alt": ["Signe visible d'un défaut : un message d'erreur, un écran vide, un chiffre bizarre."],
-      "fact": "Corriger seulement lui, par un `if` de rattrapage, laisse le vrai défaut en place."
-    },
-    {
-      "answer": "CAUSE",
-      "clue": "L'origine réelle d'un bug, souvent loin de l'endroit où il se voit.",
-      "alt": ["Ce qu'on cherche à trouver derrière le symptôme, pour corriger au bon endroit."],
-      "fact": "La technique des « cinq pourquoi » remonte pas à pas jusqu'à elle."
-    },
-    {
-      "answer": "CORRECTIF",
-      "clue": "Modification du code qui répare un bug.",
-      "alt": ["Le changement que l'on livre une fois l'origine du défaut trouvée."],
-      "fact": "Bonne pratique : écrire d'abord un test qui échoue à cause du bug, puis lui."
-    },
-    {
-      "answer": "CANARD",
-      "clue": "Expliquer son code ligne à ligne à un ___ en plastique : on trouve souvent le bug.",
-      "alt": ["Méthode de débogage : raconter son code à un jouet de bain, à voix haute."],
-      "fact": "L'idée vient du livre « The Pragmatic Programmer » (1999)."
-    },
-    {
-      "answer": "PRINTLN",
-      "clue": "`System.out.___(x)` : afficher une variable pour voir ce qui se passe.",
-      "alt": ["Le débogage le plus simple en Java : écrire une valeur dans la console."],
-      "fact": "Pratique pour un coup d'œil, mais à retirer avant de livrer le code."
-    },
-    {
-      "answer": "MINIMAL",
-      "clue": "Exemple ___ : le plus petit code qui reproduit encore le bug.",
-      "alt": ["Se dit d'un cas réduit à l'essentiel, sans rien d'inutile autour du défaut."],
-      "fact": "En le construisant, on trouve souvent la cause avant d'avoir fini."
-    },
-    {
-      "answer": "REPRODUCTIBLE",
-      "clue": "Se dit d'un bug qui se produit à chaque fois avec les mêmes étapes.",
-      "alt": ["Un bug l'est quand on sait le faire réapparaître sur demande."],
-      "fact": "Un bug qui ne l'est pas est le pire à corriger : on ne sait jamais s'il a vraiment disparu."
-    },
-    {
-      "answer": "BUG",
-      "clue": "Défaut dans le code : le programme ne fait pas ce qu'on attend.",
-      "alt": ["On le signale dans un ticket avec les étapes, le résultat attendu et le résultat obtenu."],
-      "fact": "Un bug corrigé sans test qui le couvre a de bonnes chances de revenir."
-    },
-    {
-      "answer": "ECHEC",
-      "clue": "Un test en ___ : son assertion était fausse, il signale un problème.",
-      "alt": ["Résultat d'un test dont la vérification ne tient pas."],
-      "fact": "Le message de JUnit donne la valeur attendue, la valeur obtenue et la ligne fautive."
-    },
-    {
-      "answer": "ROUGE",
-      "clue": "Couleur d'un test qui ne passe pas dans l'éditeur ou la CI.",
-      "alt": ["Couleur de la barre de tests quand au moins un test échoue."],
-      "fact": "Une barre de cette couleur n'est pas une mauvaise nouvelle : le test a fait son travail."
-    },
-    {
-      "answer": "VERT",
-      "clue": "Couleur d'un test qui passe : le bug est corrigé, et rien d'autre n'a cassé.",
-      "alt": ["Couleur de la barre de tests quand tout passe."],
-      "fact": "Après un correctif, on relance tous les tests, pas seulement le nouveau."
-    },
-    {
-      "answer": "FAIL",
-      "clue": "`___(\"ne doit pas arriver\")` : fait échouer le test à coup sûr.",
-      "alt": ["Méthode de JUnit qui marque le test en échec, avec un message."],
-      "fact": "On la place souvent dans une branche de code qui ne devrait jamais être atteinte."
-    }
+    {"answer": "EMPTY", "clue": "Se dit d'une liste ou d'un texte sans aucun élément : un cas limite à tester.", "alt": ["`assertTrue(\"\".is___());` : la chaîne ne contient aucun caractère."], "fact": "Une liste vide et `null` sont deux cas différents : un bon test vérifie les deux."},
+    {"answer": "CLOSE", "clue": "Fermer un navigateur ou un fichier à la fin d'un test pour libérer ses ressources.", "alt": ["`await browser.___();` : dernière ligne d'un script Playwright."], "fact": "En Java, un bloc try-with-resources ferme la ressource même si le test échoue."},
+    {"answer": "BREAKPOINT", "clue": "Marque posée sur une ligne pour suspendre le programme et observer ses variables.", "alt": ["Point rouge dans la marge de l'IDE : l'exécution s'arrête juste avant cette ligne."], "fact": "La plupart des IDE permettent d'ajouter une condition : la pause n'a lieu que si elle est vraie."},
+    {"answer": "ERROR", "clue": "Compteur Maven des exceptions imprévues : `Failures: 0, ___s: 1`", "alt": ["En pytest, statut d'un test dont la préparation (fixture) a levé une exception."], "fact": "Les rapports de style JUnit séparent l'assertion fausse (failure) de l'exception imprévue."},
+    {"answer": "OUTPUT", "clue": "Ce qu'un programme produit en sortie : le test le compare à la valeur attendue.", "alt": ["Texte affiché dans la console pendant un test : en anglais, la « sortie »."], "fact": "pytest capture ce texte par défaut et ne le montre que si le test échoue ; `-s` l'affiche."},
+    {"answer": "VERBOSE", "clue": "Mode bavard : le lanceur détaille chaque test et son résultat.", "alt": ["`npx jest --___` affiche le nom de chaque test exécuté."], "fact": "Avec pytest, l'option courte `-v` produit le même genre d'affichage détaillé."},
+    {"answer": "NODE", "clue": "Moteur JavaScript hors navigateur qui exécute les tests Jest.", "alt": ["`testEnvironment: '___'` : réglage Jest sans DOM simulé."], "fact": "Depuis Jest 27, l'environnement par défaut n'est plus jsdom : il faut le demander."},
+    {"answer": "RESUME", "clue": "Bouton qui relance l'exécution suspendue jusqu'à la prochaine pause.", "alt": ["Après `await page.pause()`, ce bouton de l'Inspector laisse le test continuer."], "fact": "Dans IntelliJ IDEA, le raccourci par défaut est F9 sous Windows et Linux."},
+    {"answer": "SCRIPT", "clue": "Commande nommée dans `package.json`, comme `test`, que lance `npm test`.", "alt": ["`\"___s\": { \"test\": \"jest\" }` : bloc qui déclare comment lancer les tests."], "fact": "`npm test` est un raccourci : il lance la commande nommée `test` du projet."},
+    {"answer": "TITLE", "clue": "Texte affiché sur l'onglet du navigateur, qu'un test de bout en bout peut vérifier.", "alt": ["`await page.___()` renvoie le texte de l'onglet."], "fact": "L'assertion `toHaveTitle` de Playwright réessaie jusqu'à obtenir la valeur attendue."},
+    {"answer": "RED", "clue": "En TDD, couleur d'un test tout juste écrit qui échoue encore.", "alt": ["Première étape du cycle TDD, avant le vert puis le refactoring."], "fact": "Voir le test échouer d'abord prouve qu'il est capable de détecter l'absence du code."},
+    {"answer": "CHECK", "clue": "Action Playwright qui coche à coup sûr une case ou un bouton radio.", "alt": ["`await page.getByLabel('CGU').___();` : la case devient cochée."], "fact": "Si la case est déjà cochée, Playwright ne clique pas : l'action ne la décoche jamais."},
+    {"answer": "SIZE", "clue": "Nombre d'éléments d'une collection Java, souvent vérifié après un ajout.", "alt": ["`assertEquals(2, liste.___());`"], "fact": "En Java, un tableau utilise `length`, une chaîne `length()` et une liste `size()`."},
+    {"answer": "STOP", "clue": "`await context.tracing.___({ path: 'trace.zip' });` : clôt la trace d'un test.", "alt": ["Méthode de `Tracing` qui termine l'enregistrement Playwright et écrit le fichier."], "fact": "Un test interrompu de force peut laisser un serveur ou un navigateur encore ouvert."},
+    {"answer": "TASK", "clue": "Unité Gradle comme `test`, que `check` déclenche avec ses dépendances.", "alt": ["`___s.register<Test>(\"smoke\")` : ajoute à Gradle un second lot de tests."], "fact": "Demander `build` exécute aussi les tests : les unités dont il dépend passent avant."},
+    {"answer": "ARRAY", "clue": "Suite d'éléments rangés par index, comparée en Jest avec `toEqual`.", "alt": ["`[1, 2, 3]` : type de cette valeur en JavaScript (mot anglais)."], "fact": "`toBe` échoue sur deux listes identiques mais distinctes : il compare les références."},
+    {"answer": "CRASH", "clue": "Plantage d'un onglet ou du programme testé, qui interrompt net le scénario.", "alt": ["`page.on('___', () => echec());` : réagir quand l'onglet testé plante."], "fact": "Après un tel incident, la page Playwright ne répond plus : il faut en ouvrir une autre."},
+    {"answer": "ARGS", "clue": "`chromium.launch({ ___: ['--lang=fr'] })` : options du navigateur de test.", "alt": ["`main(String[] ___)` : un test l'appelle avec `new String[]{}`."], "fact": "En Java, le nom est libre : seul le type `String[]` (ou `String...`) compte."},
+    {"answer": "OPEN", "clue": "Ouvrir, en anglais : `npx playwright ___` lance un navigateur sur une adresse.", "alt": ["`npx cypress ___` affiche l'interface graphique pour choisir les tests."], "fact": "La commande Playwright du même nom permet d'explorer une page sans écrire de test."},
+    {"answer": "SERVER", "clue": "Programme qui attend les requêtes ; Playwright peut le démarrer avant les tests.", "alt": ["`web___` : clé de `playwright.config` qui lance l'application à tester."], "fact": "L'option `reuseExistingServer` évite d'en relancer un quand il tourne déjà en local."},
+    {"answer": "STATIC", "clue": "Mot-clé Java exigé par défaut sur une méthode `@BeforeAll` de JUnit 5.", "alt": ["Analyse qui lit le code sans l'exécuter : on la dit « ___ » (même mot en anglais)."], "fact": "Avec `@TestInstance(Lifecycle.PER_CLASS)`, JUnit n'exige plus ce mot-clé."},
+    {"answer": "SETUP", "clue": "Préparation exécutée avant un test pour partir d'un état connu.", "alt": ["En `unittest`, méthode `___` appelée avant chaque test."], "fact": "JUnit 3 imposait ce nom de méthode ; depuis JUnit 4, une annotation suffit."},
+    {"answer": "EXPECT", "clue": "Fonction de Jest et Playwright qui reçoit la valeur obtenue avant le matcher.", "alt": ["`___(somme(1, 2)).toBe(3);`"], "fact": "Sans matcher après les parenthèses, la ligne ne vérifie rien du tout."},
+    {"answer": "TIMEOUT", "clue": "Durée maximale accordée à un test avant qu'il soit déclaré en échec.", "alt": ["`@___(5)` : en JUnit 5, le test échoue au-delà de 5 secondes."], "fact": "Par défaut, un test Jest dispose de 5 secondes et un test Playwright de 30."},
+    {"answer": "MODEL", "clue": "En test MockMvc, données passées par le contrôleur à la page.", "alt": ["`andExpect(___().attributeExists(\"user\"))`"], "fact": "MockMvc permet de vérifier ces données sans analyser le HTML produit."},
+    {"answer": "LOOP", "clue": "Boucle, en anglais : elle peut générer un test par jeu de données.", "alt": ["Structure `for` ou `while` qui répète des instructions (mot anglais)."], "fact": "Jest propose `test.each` pour obtenir un test par ligne de données sans l'écrire soi-même."},
+    {"answer": "WAIT", "clue": "Attendre, en anglais : Playwright le fait seul avant de cliquer.", "alt": ["`locator.___For()` : patiente jusqu'à ce que l'élément soit visible."], "fact": "Une pause fixe ralentit les tests et les rend instables : mieux vaut attendre une condition."},
+    {"answer": "LINTER", "clue": "Outil qui signale variables inutilisées et maladresses sans exécuter le code.", "alt": ["Ruff pour Python et RuboCop pour Ruby appartiennent à cette famille d'outils."], "fact": "Certains de ces outils corrigent seuls une partie des problèmes, comme ESLint avec `--fix`."},
+    {"answer": "PERCENT", "clue": "Le « % » écrit en anglais : un seuil de couverture s'exprime ainsi.", "alt": ["`80 ___` : en anglais, ce que représentent 80 lignes couvertes sur 100."], "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : une ligne exécutée peut rester non vérifiée."},
+    {"answer": "REQUEST", "clue": "Appel qu'un test d'API envoie au serveur avant d'en vérifier la réponse.", "alt": ["`async ({ ___ }) => { await ___.get('/api'); }` : test d'API Playwright."], "fact": "La fixture Playwright de ce nom appelle une API sans ouvrir de page."},
+    {"answer": "JMETER", "clue": "Outil d'Apache pour les tests de charge, avec une interface graphique.", "alt": ["`___ -n -t plan.jmx` lance un tir en ligne de commande."], "fact": "Son interface sert à préparer les tirs, pas à les exécuter."},
+    {"answer": "READ", "clue": "`fs.___FileSync('rapport.json')` : relire un rapport de test avec Node.", "alt": ["`jest.spyOn(fs, '___FileSync')` : remplacer la lecture par une doublure."], "fact": "Vérifier par une relecture prouve que l'écriture a vraiment eu lieu."}
+  ],
+  "layout": [
+    "11 4 down EMPTY",
+    "12 8 down CLOSE",
+    "6 0 across BREAKPOINT",
+    "16 8 across ERROR",
+    "6 6 down OUTPUT",
+    "0 2 down VERBOSE",
+    "15 11 down NODE",
+    "6 1 down RESUME",
+    "8 1 across SCRIPT",
+    "4 5 across TITLE",
+    "16 9 down RED",
+    "12 8 across CHECK",
+    "1 9 down SIZE",
+    "13 1 across STOP",
+    "9 12 down TASK",
+    "15 0 across ARRAY",
+    "18 0 across CRASH",
+    "15 3 down ARGS",
+    "1 0 across OPEN",
+    "13 1 down SERVER",
+    "2 5 across STATIC",
+    "2 5 down SETUP",
+    "11 1 across EXPECT",
+    "14 4 across TIMEOUT",
+    "0 0 down MODEL",
+    "4 0 across LOOP",
+    "1 7 down WAIT",
+    "4 8 down LINTER",
+    "9 6 across PERCENT",
+    "8 10 down REQUEST",
+    "13 6 down JMETER",
+    "18 6 across READ"
   ]
 }

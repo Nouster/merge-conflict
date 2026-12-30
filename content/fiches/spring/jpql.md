@@ -2,7 +2,7 @@
 mot: JPQL
 titre: JPQL
 niveau: 2
-voir_aussi: [ENTITY, REPOSITORY, TABLE]
+voir_aussi: [ENTITY, TABLE]
 docs:
   - titre: Jakarta Persistence – Query Language
     url: https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a4665

@@ -2,7 +2,7 @@
 mot: INFRACOST
 titre: Infracost
 niveau: 3
-voir_aussi: [FINOPS, FACTURE, PLAN]
+voir_aussi: [PLAN]
 docs:
   - titre: Documentation d'Infracost
     url: https://www.infracost.io/docs/

@@ -4,120 +4,73 @@
   "title": "Organiser une application",
   "branch": "refactor/plan",
   "seed": 2,
-  "dense": true,
-  "mystery": {
-    "answer": "HEXAGONALE",
-    "clue": "Architecture « ports et adaptateurs » : le métier au centre, la technique autour.",
-    "fact": "Alistair Cockburn l'a proposée en 2005 ; l'hexagone n'est qu'un dessin, six côtés n'ont rien d'obligatoire."
-  },
+  "mystery": {"answer": "HEXAGONAL", "clue": "Architecture dont le cœur ne parle au dehors que par des ports.", "fact": "Aussi appelée « ports et adaptateurs », proposée par Alistair Cockburn."},
   "words": [
-    {
-      "answer": "OIGNON",
-      "clue": "Architecture en ___ : des cercles autour du domaine, et tout dépend du centre.",
-      "alt": ["Architecture en couches concentriques proposée par Jeffrey Palermo en 2008."],
-      "fact": "Comme l'hexagonale, elle protège le métier des détails techniques."
-    },
-    {
-      "answer": "MONOLITHE",
-      "clue": "Application déployée d'un seul bloc, avec tout son code dans un même processus.",
-      "alt": ["Le contraire des microservices : un seul programme qui fait tout."],
-      "fact": "Bien découpé en modules, il reste souvent le meilleur choix pour commencer."
-    },
-    {
-      "answer": "MODULAIRE",
-      "clue": "Monolithe ___ : un seul déploiement, mais des modules aux frontières nettes.",
-      "alt": ["Découpé en parties indépendantes qui ne communiquent que par des interfaces."],
-      "fact": "C'est souvent l'étape avant les microservices, et parfois la bonne destination."
-    },
-    {
-      "answer": "FRONTIERE",
-      "clue": "Limite entre deux parties d'un système, qu'on ne traverse que par une interface.",
-      "alt": ["Ligne qui sépare le métier de la technique, ou deux modules entre eux."],
-      "fact": "Bien placée, elle permet de changer un côté sans toucher à l'autre."
-    },
-    {
-      "answer": "MICROSERVICE",
-      "clue": "Petit service déployé seul, avec ses propres données, qui parle aux autres par le réseau.",
-      "alt": ["Architecture où l'application est découpée en services indépendants."],
-      "fact": "Chacun garde sa base de données : partager les tables recrée un monolithe déguisé."
-    },
-    {
-      "answer": "BUS",
-      "clue": "___ d'événements : les services y publient des messages sans connaître les lecteurs.",
-      "alt": ["Canal partagé par lequel transitent les messages entre composants."],
-      "fact": "C'est l'Observateur à l'échelle d'un système entier."
-    },
-    {
-      "answer": "SAGA",
-      "clue": "Transactions locales enchaînées entre services, chacune compensée si une étape échoue.",
-      "alt": ["Patron qui remplace une transaction répartie par des étapes annulables."],
-      "fact": "Il n'y a pas de rollback global : chaque étape prévoit comment se défaire."
-    },
-    {
-      "answer": "METIER",
-      "clue": "Les règles de l'entreprise : ce que l'architecture hexagonale place au centre.",
-      "alt": ["Logique propre au domaine, indépendante de la base de données ou du web."],
-      "fact": "Il ne devrait importer aucune classe de framework."
-    },
-    {
-      "answer": "ENTRANT",
-      "clue": "Port ___ : ce que l'extérieur appelle pour utiliser le métier, comme `PasserCommande`.",
-      "alt": ["Se dit d'un port par lequel une requête entre dans l'hexagone."],
-      "fact": "Un contrôleur web ou un test l'appellent de la même façon."
-    },
-    {
-      "answer": "SORTANT",
-      "clue": "Port ___ : l'interface dont le métier a besoin, comme `DepotCommandes`.",
-      "alt": ["Se dit d'un port par lequel le métier appelle l'extérieur : base, mail, paiement."],
-      "fact": "Le métier le déclare, l'infrastructure l'implémente : c'est l'inversion de dépendance."
-    },
-    {
-      "answer": "COEUR",
-      "clue": "Le ___ de l'hexagone : le domaine, qui ne dépend de rien d'extérieur.",
-      "alt": ["Centre d'une architecture propre, où vivent les règles métier."],
-      "fact": "On doit pouvoir le tester sans base de données ni serveur web."
-    },
-    {
-      "answer": "CLIENT",
-      "clue": "L'extérieur de l'hexagone : un navigateur, une autre appli, un test.",
-      "alt": ["Ce qui appelle l'application par un port entrant."],
-      "fact": "Le métier ne sait pas qui il est : web, ligne de commande ou test, c'est pareil."
-    },
-    {
-      "answer": "EXTERNE",
-      "clue": "Base de données, service de paiement, envoi d'e-mails : tout ce qui est ___ au domaine.",
-      "alt": ["Se dit d'un système en dehors du cœur métier, branché par un adaptateur."],
-      "fact": "Le remplacer ne demande qu'un nouvel adaptateur."
-    },
-    {
-      "answer": "MASQUER",
-      "clue": "L'adaptateur de sortie le fait avec la base : le métier ne voit que le port.",
-      "alt": ["Cacher les détails techniques derrière une interface."],
-      "fact": "Une exception SQL qui remonte jusqu'au métier est une fuite de ce qui devait être caché."
-    },
-    {
-      "answer": "ACCES",
-      "clue": "Couche d'___ aux données : là où vivent les dépôts et les requêtes SQL.",
-      "alt": ["Partie du code chargée de lire et d'écrire dans la base."],
-      "fact": "Dans l'hexagonale, c'est un adaptateur de sortie comme un autre."
-    },
-    {
-      "answer": "FILE",
-      "clue": "Les microservices s'envoient souvent des messages par une ___ d'attente comme RabbitMQ.",
-      "alt": ["Tampon où les messages attendent d'être traités, même si le destinataire est occupé."],
-      "fact": "Elle découple dans le temps : l'émetteur n'attend pas la réponse."
-    },
-    {
-      "answer": "PUBLIER",
-      "clue": "Un service annonce `CommandePayee` sur le bus sans savoir qui écoute.",
-      "alt": ["Émettre un événement à destination de tous les intéressés."],
-      "fact": "Ajouter un abonné ne demande aucun changement chez celui qui émet."
-    },
-    {
-      "answer": "ABONNE",
-      "clue": "Le service de facturation en est un : il écoute les commandes payées sur le bus.",
-      "alt": ["Composant inscrit pour recevoir certains messages."],
-      "fact": "S'il tombe, la file garde les messages jusqu'à son retour."
-    }
+    {"answer": "MESSAGE", "clue": "`channel.basicPublish(ex, key, null, bytes);` envoie un ___.", "alt": ["Unité échangée entre services par une file."], "fact": "Il doit se comprendre seul."},
+    {"answer": "DEADLOCK", "clue": "`jstack` : « Found one Java-level ___ ».", "alt": ["T1 tient A et veut B, T2 tient B et veut A."], "fact": "Prendre les verrous dans le même ordre l'évite."},
+    {"answer": "TOKEN", "clue": "`if (!bucket.take()) return 429;` : limiteur de débit « ___ bucket ».", "alt": ["« Fencing ___ » : numéro croissant qui écarte l'ancien détenteur d'un verrou."], "fact": "Le seau autorise de courtes rafales : les jetons gagnés au calme se dépensent d'un coup."},
+    {"answer": "AGGREGATE", "clue": "`@___Root class Order` : frontière de cohérence en DDD.", "alt": ["Grappe d'objets modifiée par une seule entrée."], "fact": "Une transaction n'en modifie qu'un, idéalement."},
+    {"answer": "CDC", "clue": "Debezium lit le journal de la base : `___` (sigle).", "alt": ["Capture des changements d'une base pour les publier."], "fact": "Il évite la double écriture."},
+    {"answer": "EXPERT", "clue": "`order.total()` plutôt que dans un service : patron « ___ » (GRASP).", "alt": ["Donner la tâche à la classe qui a les données."], "fact": "C'est l'un des principes GRASP de Craig Larman."},
+    {"answer": "POLICY", "clue": "`RejectedExecutionHandler` applique une « saturation ___ » remplaçable.", "alt": ["Règle de décision rangée dans son propre objet."], "fact": "C'est Strategy sous un autre nom."},
+    {"answer": "SCHEMA", "clue": "Le registre Avro refuse un ___ incompatible avec l'ancien.", "alt": ["Description de la forme des données."], "fact": "Les versions doivent rester compatibles."},
+    {"answer": "JITTER", "clue": "`delay = base * 2^n + random()` : le terme aléatoire.", "alt": ["Hasard ajouté aux reprises pour désynchroniser les clients."], "fact": "Sans ce hasard, tous réessaient au même instant."},
+    {"answer": "PROVIDER", "clue": "`ServiceLoader` charge des « service ___s ».", "alt": ["`Object___<T>` : en Spring, fournit un bean à la demande."], "fact": "Le SPI est son contrat."},
+    {"answer": "BOUNDARY", "clue": "`@RestController` et `@Repository` marquent la ___ du système.", "alt": ["Limite où l'on traduit et valide."], "fact": "La Clean Architecture y place des interfaces."},
+    {"answer": "PAXOS", "clue": "Consensus de Leslie Lamport, réputé ardu.", "alt": ["Algorithme à proposants, accepteurs et apprenants."], "fact": "Raft est né pour être plus lisible."},
+    {"answer": "FLUSH", "clue": "Unit of Work : `entityManager.___();` envoie le SQL en attente, sans valider.", "alt": ["Write-behind : `batch.___();` envoie d'un coup les écritures accumulées."], "fact": "Il ne remplace pas le commit."},
+    {"answer": "ROUTER", "clue": "`switch (msg.type()) { … -> send(queue) }` : un ___ de messages.", "alt": ["Composant qui choisit la destination."], "fact": "Spring Cloud Gateway aiguille ainsi chaque requête vers le bon service."},
+    {"answer": "ROW", "clue": "`___DataGateway p = finder.find(id); p.update();`", "alt": ["`class UserMapper implements ___Mapper<User>` : une ligne SQL devient un objet."], "fact": "Spring JDBC en fait un usage central."},
+    {"answer": "REGISTRY", "clue": "`Eureka`, `Consul` : un ___ de services.", "alt": ["Annuaire où les instances s'inscrivent."], "fact": "Sans battement, l'entrée est retirée."},
+    {"answer": "RETRY", "clue": "`@___able(maxAttempts = 3)`", "alt": ["Nouvelle tentative après un échec passager."], "fact": "Sur une opération non idempotente, elle duplique les effets."},
+    {"answer": "ATOMIC", "clue": "`___Reference.compareAndSet(null, s)` : un Singleton paresseux sans verrou.", "alt": ["« ___ commit » : le but du 2PC, tous les nœuds valident ou aucun."], "fact": "Une suite d'opérations atomiques ne l'est pas."},
+    {"answer": "GATHER", "clue": "Scatter-___ : la phase qui réunit les réponses.", "alt": ["En anglais, réunir les réponses : `allOf(f1, f2, f3).thenApply(…)`."], "fact": "Il faut décider quoi faire des réponses manquantes."},
+    {"answer": "PROCESSOR", "clue": "`reader | ___ | writer` : le filtre du milieu, qui transforme chaque message.", "alt": ["`class Dedup implements ___<K,V,K,V>` : une étape d'une topologie Kafka."], "fact": "Un filtre de pipeline sans état se duplique facilement pour absorber plus de messages."},
+    {"answer": "EDA", "clue": "Sigle : architecture où les services réagissent à des événements.", "alt": ["`OrderPaid` publié, trois consommateurs réagissent (sigle)."], "fact": "L'émetteur ne connaît pas ceux qui écoutent : on en ajoute sans le toucher."},
+    {"answer": "TEE", "clue": "`orders | ___ audit.log | bill` : copier au passage sans couper le pipeline.", "alt": ["`Collectors.___ing(counting(), toList(), Page::new)` : un flux, deux collectes."], "fact": "Le nom vient du raccord en T de plomberie."},
+    {"answer": "REDO", "clue": "Après un undo, rejoue la commande annulée.", "alt": ["`history.___()` réapplique le dernier Command annulé."], "fact": "Il faut une deuxième pile : les commandes annulées."},
+    {"answer": "FLUENT", "clue": "Interface où chaque méthode renvoie un objet, pour enchaîner les appels.", "alt": ["`query.select(\"a\").from(\"t\").limit(5)` : style d'API dit « ___ »."], "fact": "Le nom a été proposé par Eric Evans et Martin Fowler en 2005."},
+    {"answer": "ACK", "clue": "Sans cet accusé, le courtier relivre le message au consommateur (abrégé).", "alt": ["`channel.basicAck(tag, false)` : le consommateur envoie son ___."], "fact": "Envoyé avant le traitement, il fait perdre le message si le consommateur plante."},
+    {"answer": "BALKING", "clue": "Patron : si l'objet n'est pas dans le bon état, l'appel repart sans rien faire.", "alt": ["`if (!dirty) return;` dans `save()` synchronisée : contraire de l'attente gardée."], "fact": "Le mot anglais décrit un cheval qui refuse l'obstacle."},
+    {"answer": "FORKJOIN", "clue": "Découper une tâche en sous-tâches parallèles, puis réunir leurs résultats.", "alt": ["`RecursiveTask` : `left.fork()`, on calcule la droite, puis `left.join()`."], "fact": "Les threads inactifs de ce pool volent des tâches dans la file des autres."},
+    {"answer": "ROOT", "clue": "`order.addLine(sku)` : la commande est la « ___ » qui garde les règles de ses lignes.", "alt": ["« Aggregate ___ » : seule entité de l'agrégat visible de l'extérieur."], "fact": "Un dépôt ne charge et n'enregistre que des agrégats entiers, via leur racine."},
+    {"answer": "VISITOR", "clue": "`accept(v)` sur chaque nœud : une nouvelle opération sans toucher aux classes.", "alt": ["Double dispatch : `shape.accept(exporter)` rappelle l'exporteur avec le bon type."], "fact": "Il facilite les nouvelles opérations, mais chaque nouveau type oblige à tous les modifier."},
+    {"answer": "HUB", "clue": "« ___ and spoke » : topologie en étoile où tout échange passe par le centre.", "alt": ["Point central par lequel transitent tous les messages, comme le moyeu d'une roue."], "fact": "Ce centre évite les liaisons deux à deux, mais devient un point de panne unique."},
+    {"answer": "COMPOSITE", "clue": "Patron en arbre : un dossier et un fichier répondent au même `size()`.", "alt": ["Une `Box` contient des `Item` ou d'autres `Box`, tous avec `price()`."], "fact": "Les menus et les arbres de composants graphiques en sont des exemples classiques."},
+    {"answer": "SAVE", "clue": "`repository.___(order)` : confier l'agrégat au dépôt pour le persister.", "alt": ["Dans Active Record, l'objet se persiste seul : `user.___()`."], "fact": "Dans Spring Data JPA, cette méthode insère ou fusionne selon que l'entité est jugée nouvelle."}
+  ],
+  "layout": [
+    "6 5 down AGGREGATE",
+    "13 0 across FLUENT",
+    "13 0 down FLUSH",
+    "16 0 across SCHEMA",
+    "16 5 down ACK",
+    "18 2 across BALKING",
+    "11 7 down FORKJOIN",
+    "15 7 across JITTER",
+    "14 11 down REDO",
+    "17 9 across ROOT",
+    "11 9 down VISITOR",
+    "16 2 down HUB",
+    "10 3 down TOKEN",
+    "12 5 across ATOMIC",
+    "7 3 across REGISTRY",
+    "0 3 down PROVIDER",
+    "4 0 across POLICY",
+    "0 5 down RETRY",
+    "1 0 down COMPOSITE",
+    "8 0 across TEE",
+    "8 2 down EDA",
+    "2 2 across ROUTER",
+    "0 1 across EXPERT",
+    "6 0 across SAVE",
+    "10 1 across GATHER",
+    "1 7 down PROCESSOR",
+    "0 10 down BOUNDARY",
+    "1 7 across PAXOS",
+    "5 6 across MESSAGE",
+    "4 12 down DEADLOCK",
+    "10 10 across CDC",
+    "9 7 across ROW"
   ]
 }

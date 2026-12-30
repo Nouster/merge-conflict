@@ -15,7 +15,7 @@ Résous les conflits, trouve le merge final.
 
 Chaque thème (une « branche ») propose 3 niveaux de difficulté croissante, de 5 grilles chacun. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
 
-| Niveau | Définitions | Vérification | Jetons |
+| Niveau | Définitions | Vérification | Debugs ◆ |
 |---|---|---|---|
 | 1 | directes | quand le joueur valide le mot ; les lettres fausses s'affichent | 3 |
 | 2 | détournées | quand le joueur valide le mot ; les lettres fausses s'affichent | 2 |
@@ -24,12 +24,12 @@ Chaque thème (une « branche ») propose 3 niveaux de difficulté croissante, d
 Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est comptée qu'à la validation (bouton « Valider » ou touche Entrée), et revalider la même proposition fausse ne compte pas deux fois.
 
 **Points**
-- Mot trouvé : 50, 80 ou 110 selon le niveau, + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
-- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 20, 60, 120, 200, 300 ou 420 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
+- Mot trouvé : 25, 50 ou 75 selon le niveau, + 5 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
+- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10, 30, 60, 100, 150 ou 210 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 2 500 + jusqu'à 1 500 de bonus selon la part de la grille encore vide : toujours plus que n'importe quel mot. Mauvaise proposition : −200. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1, ou 200 points × le combo en cours sans jeton ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 200 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +200 points) ; 5 jetons au maximum, les ◆ des Notions en trop restent en réserve pour la grille suivante.
-- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −100 en plus.
-- Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
+- Debugs ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1 ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Une aide se paie seulement en ◆ et ne casse pas le combo. Chaque ◆ gardé vaut 100 points. On part avec 3, 2 ou 1 ◆ selon le niveau ; 5 mots d'affilée en rapportent un par grille (puis +100 points aux 12e, 16e, 20e… mots ; aux 8e, 12e… si le ◆ est déjà gagné) ; 5 ◆ au maximum, les ◆ des Notions en trop restent en réserve pour la grille suivante.
+- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −50 en plus.
+- Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus (3 sur une grille de plus de 20 mots) · ✓ merge final trouvé avant la fin de la grille.
 
 La progression (records, checks) reste dans le navigateur du joueur.
 
@@ -56,8 +56,8 @@ Sur iPhone, le mode silencieux est respecté.
 
 ## Ajouter une grille
 
-1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
-2. Lance `npm run grids` : le script place les mots, choisit les cases du mot mystère et écrit `src/grids/<thème>-<N>.json`. Si les mots ne s'emboîtent pas, change le `seed` ou ajoute un mot.
+1. Écris `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, merge final, mots avec définition, variante et « Le savais-tu ? ». Réponses en majuscules sans accent. Les mots sont choisis et placés avec `npm run grids:plan` ([`docs/grilles-croisees.md`](docs/grilles-croisees.md)).
+2. Lance `npm run grids` : le script choisit les cases du merge final et écrit `src/grids/<thème>-<N>.json`.
 3. Si c'est une nouvelle branche, suis [`docs/nouvelle-branche.md`](docs/nouvelle-branche.md).
 4. Commite le contenu **et** la grille générée.
 
@@ -97,6 +97,7 @@ Les exemples ne déclarent pas de classe `public` (chaque bloc est compilé seul
 npm install
 npm run dev        # serveur local
 npm run grids      # régénère les grilles depuis content/
+npm run grids:plan -- <branche>   # propose des grilles très croisées, sans rien changer (docs/grilles-croisees.md)
 npm run validate   # vérifie les grilles et les fiches
 npm run test:unit  # tests du validateur de fiches
 npm run build      # validation + typage + build dans dist/

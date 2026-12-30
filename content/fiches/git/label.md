@@ -1,8 +1,8 @@
 ---
 mot: LABEL
 titre: Label
-niveau: 2
-voir_aussi: [MILESTONE, MENTION, REVIEWER, TEMPLATE]
+niveau: 1
+voir_aussi: [ITERATION, MENTION, APPROVER, TEMPLATE]
 docs:
   - titre: GitHub – Gérer les labels
     url: https://docs.github.com/fr/issues/using-labels-and-milestones-to-track-work/managing-labels

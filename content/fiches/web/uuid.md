@@ -2,7 +2,7 @@
 mot: UUID
 titre: UUID
 niveau: 2
-voir_aussi: [IDENTIFIANT, SLUG, URL]
+voir_aussi: []
 docs:
   - titre: "MDN – Glossaire : UUID"
     url: https://developer.mozilla.org/fr/docs/Glossary/UUID
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **UUID** (identifiant universel unique) est un nombre de 128 bits écrit en hexadécimal : `550e8400-e29b-41d4-a716-446655440000`. Chacun peut en **générer un seul**, sans demander à personne : les collisions sont si improbables qu'on les ignore.
+Un **UUID** (identifiant universel unique) est un nombre de 128 bits écrit en hexadécimal : `550e8400-e29b-41d4-a716-446655440000`. Chacun peut en **générer de son côté**, sans demander à personne : les collisions sont si improbables qu'on les ignore.
 
 ## Analogie
 

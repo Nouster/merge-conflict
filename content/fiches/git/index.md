@@ -2,43 +2,45 @@
 mot: INDEX
 titre: Index
 niveau: 1
-voir_aussi: [ADD, STAGED, COMMIT, STATUS]
+voir_aussi: []
 docs:
-  - titre: Documentation Git – git add
-    url: https://git-scm.com/docs/git-add
+- titre: Documentation Index
+  url: https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified
 defis:
-  - affirmation: "`git commit` enregistre tous les fichiers modifiés, même ceux qu'on n'a pas ajoutés."
-    reponse: faux
-    explication: "Il n'enregistre que ce qui est dans l'index."
-    phrase: "Modifier un fichier après `git add` : c'est l'ancienne version qui part au commit, il faut relancer `git add`."
-  - affirmation: "`git add` copie l'état d'un fichier dans l'index."
-    reponse: vrai
-    explication: "C'est une photo du fichier à cet instant."
-    phrase: "`git status` montre où l'on en est."
+- affirmation: git commit enregistre ce qui se trouve dans l'index.
+  reponse: vrai
+  explication: Le commit est la photo de l'index.
+  phrase: Le commit est la photo de l'index
+- affirmation: Après git add, les modifications suivantes du fichier entrent toutes seules dans l'index.
+  reponse: faux
+  explication: L'index garde le contenu au moment de l'ajout.
+  phrase: 'Croire que git add suit les modifications suivantes : l''index garde le contenu au moment de l''ajout.'
 ---
 
 ## Définition
 
-L'**index** (ou *staging area*) est la **zone de préparation** du prochain commit : on y range, avec `git add`, exactement ce qu'on veut enregistrer.
+L'index est la **zone de préparation du prochain commit**. Il permet de choisir exactement quels changements enregistrer.
 
 ## Analogie
 
-Une valise qu'on fait avant le départ : on y met ce qu'on emporte, le reste reste à la maison.
+Le carton qu'on remplit avant de le fermer et de l'expédier.
 
 ## En pratique
 
 ```bash
-git add index.html        # ce fichier entre dans l'index
-git status                # « Changes to be committed »
-git commit -m "Ajoute la page d'accueil"
+echo "a" > a.txt
+git add a.txt      # copie l'état actuel dans l'index
+echo "b" >> a.txt
+git diff --cached  # ce qui partira
+git diff           # ce qui reste hors index
 ```
 
 ## Pièges courants
 
-- Modifier un fichier après `git add` : c'est l'ancienne version qui part au commit, il faut relancer `git add`.
-- Croire que `git add` enregistre : seul le commit le fait.
+- Croire que git add suit les modifications suivantes : l'index garde le contenu au moment de l'ajout.
+- Penser que git commit prend tout le disque : il n'enregistre que le contenu de l'index.
 
 ## À retenir
 
-- Le commit prend ce qui est dans l'index.
-- `git status` montre où l'on en est.
+- Le commit est la photo de l'index
+- Refaire git add après une nouvelle modification

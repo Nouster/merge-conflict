@@ -2,7 +2,7 @@
 mot: CNIL
 titre: CNIL
 niveau: 1
-voir_aussi: [RGPD, CONSENTEMENT, EFFACEMENT]
+voir_aussi: [RGPD, CONSENT, ERASURE]
 docs:
   - titre: CNIL
     url: https://www.cnil.fr/fr

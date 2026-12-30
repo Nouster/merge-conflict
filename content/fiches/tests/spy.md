@@ -1,8 +1,8 @@
 ---
 mot: SPY
 titre: Spy
-niveau: 2
-voir_aussi: [MOCK, MOCKITO, DOUBLURE]
+niveau: 3
+voir_aussi: [MOCK, MOCKITO]
 docs:
   - titre: Javadoc – Mockito
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html

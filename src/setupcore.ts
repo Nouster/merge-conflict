@@ -34,16 +34,16 @@ export interface Item {
 }
 
 /** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day, Kernel. Git est offert.
- *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 5 grilles à un joueur moyen (barème v4). */
+ *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 60 mots trouvés à un joueur moyen (barème v5, #633 : prix divisés par 2). */
 export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number, number] }[] = [
-  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144, 327680] },
-  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072, 163840] },
-  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072, 163840] },
-  { id: "combo", label: "Combo", color: "#ff6b3d", prices: [32768, 49152, 65536, 81920] },
-  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536, 81920] },
-  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536, 81920] },
-  { id: "merge", label: "Merge", color: "#ffd866", prices: [65536, 98304, 131072, 163840] },
-  { id: "cascade", label: "Cascade", color: "#d2a8ff", prices: [32768, 49152, 65536, 81920] },
+  { id: "decor", label: "Décor", color: "#f0b429", prices: [65536, 98304, 131072, 163840] },
+  { id: "theme", label: "Grille", color: "#58a6ff", prices: [32768, 49152, 65536, 81920] },
+  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [32768, 49152, 65536, 81920] },
+  { id: "combo", label: "Combo", color: "#ff6b3d", prices: [16384, 24576, 32768, 40960] },
+  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [16384, 24576, 32768, 40960] },
+  { id: "push", label: "Push", color: "#a371f7", prices: [16384, 24576, 32768, 40960] },
+  { id: "merge", label: "Merge", color: "#ffd866", prices: [32768, 49152, 65536, 81920] },
+  { id: "cascade", label: "Cascade", color: "#d2a8ff", prices: [16384, 24576, 32768, 40960] },
 ];
 
 export const UNIS: { id: Uni; name: string }[] = [
@@ -117,6 +117,10 @@ export const itemOf = (slot: Slot, id: string): Item => ITEMS.find((i) => i.slot
 export const itemBySlug = (slug: string) => ITEMS.find((i) => i.slug === slug);
 export const itemsOf = (s: Slot) => SHOP.filter((i) => i.slot === s);
 export const slotOf = (s: Slot) => SLOTS.find((x) => x.id === s)!;
+/** #702 La couleur de chaque univers dans le Setup ; jamais seule : le nom ou le logo est toujours à côté. */
+export const UNI_COLOR: Record<Uni, string> = { git: "#ff7a33", prod: "#38bdf8", os98: "#c0c0c0", zero: "#c6ff3d", kernel: "#00e05a", silicium: "#5dffd0", reseau: "#4fd8ff", ia: "#c58bff", quantique: "#ff8fbd" };
+/** Tous les univers : ceux de la boutique, puis ceux des examens. */
+export const ALL_UNIS: Uni[] = [...UNIS, ...WON].map((u) => u.id);
 export const uniOf = (id: Uni): { id: Uni; name: string } => [...UNIS, ...WON].find((u) => u.id === id)!;
 
 export const emptySetup = (): SetupState => ({ owned: {}, plugged: {} });
@@ -132,9 +136,13 @@ export function trayOf(s: SetupState, slot: Slot): Item[] {
 /** #551 Les puces des univers gagnés avec ce grade. Elles se déduisent du grade : rien à enregistrer, et les joueurs déjà gradés les ont d'office. */
 export const wonSlugs = (grade: number) => ITEMS.filter((i) => i.won && wonById(i.id)!.grade <= grade).map((i) => i.slug);
 
-/** Branche les 8 puces d'un univers d'un coup ; refusé (null) s'il en manque une. */
+/** #702 Les puces d'un univers que le joueur possède, dans l'ordre des emplacements. */
+export const ownedIn = (s: SetupState, id: Uni): Item[] => SLOTS.map((x) => itemOf(x.id, id)).filter((it) => owns(s, it));
+
+/** Branche d'un coup toutes les puces possédées d'un univers, les autres emplacements ne bougent pas ; null s'il n'y en a aucune. */
 export function plugWorld(s: SetupState, id: Uni, at: number): SetupState | null {
-  return SLOTS.reduce<SetupState | null>((n, x) => n && plug(n, itemOf(x.id, id), at), s);
+  const mine = ownedIn(s, id);
+  return mine.length ? mine.reduce((n, it) => plug(n, it, at) ?? n, s) : null;
 }
 
 /** Points dépensés : seulement les puces connues (une puce d'un jeu plus récent ne coûte rien ici). */
@@ -158,10 +166,10 @@ export function complete(eq: Record<Slot, Uni>): Uni | null {
   return SLOTS.every((x) => eq[x.id] === u) ? u : null;
 }
 
-export const countOwned = (s: SetupState) => SHOP.filter((i) => owns(s, i)).length;
-
-/** Une puce verrouillée est à portée. */
-export const affordable = (total: number, s: SetupState) => SHOP.some((i) => !owns(s, i) && i.price <= balance(total, s));
+/** Les puces verrouillées à portée. */
+export const affordable = (total: number, s: SetupState): string[] => SHOP.filter((i) => !owns(s, i) && i.price <= balance(total, s)).map((i) => i.slug);
+/** #693 Les puces devenues abordables depuis la dernière visite du Setup ; première fois (`seen` null) : rien n'est nouveau. */
+export const newlyAffordable = (now: string[], seen: readonly string[] | null) => (seen ? now.filter((slug) => !seen.includes(slug)) : []);
 
 /** Débloque une puce ; refusé (null) si elle l'est déjà ou si les points manquent. */
 export function unlock(s: SetupState, it: Item, total: number, at: number): SetupState | null {

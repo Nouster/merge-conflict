@@ -2,7 +2,7 @@
 mot: ETCD
 titre: etcd
 niveau: 3
-voir_aussi: [CLUSTER, KUBERNETES, SECRET]
+voir_aussi: [CLUSTER, SECRET]
 docs:
   - titre: Kubernetes – Operating etcd clusters
     url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/

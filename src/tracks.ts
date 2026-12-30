@@ -197,7 +197,7 @@ const spring: Track = (y, m, s, t, sp, L) => {
   }
 };
 
-export const TRACK_FNS: Record<TrackId, Track> = { home, git, sql, poo, patterns, tests, devops, web, securite, iac, spring };
+export const TRACK_FNS: Record<TrackId, Track> = { home, git, sql, poo, patterns, tests, devops, web, securite, iac, spring, data: git };
 
 /** Écho (delay) des pistes qui en ont un : durée en secondes. */
 export const ECHO: Partial<Record<TrackId, number>> = { home: 0.48, patterns: 0.36, iac: 0.36, spring: 0.36 };

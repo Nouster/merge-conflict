@@ -1,10 +1,8 @@
 // #475 Page Notions : la logique du pipeline et de la collection, sans navigateur (testée par node --test).
-import { PER_TOKEN, canAnswer, statusOf, type CardStatus, type DefisState } from "./defiscore.ts";
+import { PER_TOKEN, isNew, statusOf, type CardStatus, type DefisState } from "./defiscore.ts";
 
 /** Questions d'un pipeline. */
 export const PIPE_SIZE = 5;
-const MAX_NEW = 3;
-const MAX_RETRY = 2;
 
 /** Une notion trouvée qu'on peut tester (elle a une définition dans les grilles). */
 export interface Candidate {
@@ -14,17 +12,18 @@ export interface Candidate {
 }
 
 /**
- * Les notions du prochain pipeline : 3 jamais ouvertes au plus, puis 2 ratées à retenter au plus,
- * complétées par les fiches ouvertes jamais testées, puis par ce qui reste. Jamais une notion testée ou en attente.
+ * #684 Les notions du prochain pipeline, prises dans une seule file : les jamais posées (celles jamais ouvertes d'abord),
+ * puis les autres, de la plus anciennement posée à la plus récente. Juste ou ratée, une notion posée repart au fond.
  */
 export function pickPipeline(found: readonly Candidate[], s: DefisState): string[] {
-  const open = found.filter((c) => canAnswer(s, c.key));
-  const failed = (c: Candidate) => (s.cards[c.key]?.seen.length ?? 0) > 0;
-  const retry = open.filter(failed);
-  const fresh = open.filter((c) => !failed(c) && !c.read);
-  const opened = open.filter((c) => !failed(c) && c.read);
-  return [...fresh.slice(0, MAX_NEW), ...retry.slice(0, MAX_RETRY), ...opened, ...fresh.slice(MAX_NEW), ...retry.slice(MAX_RETRY)].slice(0, PIPE_SIZE).map((c) => c.key);
+  const at = (c: Candidate) => s.cards[c.key]?.at ?? 0;
+  const fresh = found.filter((c) => isNew(s, c.key));
+  const asked = found.filter((c) => !isNew(s, c.key)).sort((a, b) => at(a) - at(b));
+  return [...fresh.filter((c) => !c.read), ...fresh.filter((c) => c.read), ...asked].slice(0, PIPE_SIZE).map((c) => c.key);
 }
+
+/** #684 La formulation d'une question : `defs` (une ou deux) à tour de rôle, une notion qui n'en a qu'une la garde. */
+export const wordingAt = (defs: readonly string[], asks: number): string => defs[asks % defs.length];
 
 /** #562 Durée de la barre bonus (ms). */
 export const BONUS_MS = 10_000;
@@ -59,13 +58,13 @@ export function quizChoices(me: QuizCard & { voirAussi: readonly string[] }, car
   return shuffled([me.mot, ...wrong], rand);
 }
 
-/** Points allumés de la jauge ◆ (0 à 4). `pending` : notions testées dont le git push n'a pas encore été joué. */
-export const gaugeDots = (tested: number, pending = 0) => Math.max(0, tested - pending) % PER_TOKEN;
+/** Points allumés de la jauge ◆ (0 à 4). `pending` : bonnes réponses dont le git push n'a pas encore été joué. */
+export const gaugeDots = (good: number, pending = 0) => Math.max(0, good - pending) % PER_TOKEN;
 
-/** Combien de notions testées remplissent la jauge jusqu'à la ◆ (0 : pas de ◆ pendant ce push). */
+/** Combien de bonnes réponses remplissent la jauge jusqu'à la ◆ (0 : pas de ◆ pendant ce push). */
 export const winsToToken = (before: number, wins: number) => (before + wins >= PER_TOKEN ? PER_TOKEN - before : 0);
 
-/** L'état d'une puce : une bonne réponse pas encore poussée garde sa puce éteinte, une erreur aussi. */
+/** L'état d'une puce : une première réponse pas encore poussée la laisse éteinte. Une puce déjà allumée le reste. */
 export const chipStatus = (s: DefisState, key: string, unpushed: ReadonlySet<string>): CardStatus => (unpushed.has(key) ? "todo" : statusOf(s, key));
 
 /** Ordre des puces d'un niveau : celles du pipeline, puis celles à tester, puis les testées. */

@@ -1,8 +1,8 @@
 ---
 mot: CSP
 titre: Content Security Policy
-niveau: 2
-voir_aussi: [XSS, ECHAPPER, ALLOWLIST]
+niveau: 3
+voir_aussi: [XSS, ESCAPE, ALLOWLIST]
 docs:
   - titre: MDN – Content Security Policy (CSP)
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CSP

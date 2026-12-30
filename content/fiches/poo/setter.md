@@ -2,7 +2,7 @@
 mot: SETTER
 titre: Setter
 niveau: 1
-voir_aussi: [ATTRIBUT, ACCESSEUR, PRIVE]
+voir_aussi: [ATTRIBUTE, ACCESSOR, PRIVATE]
 docs:
   - titre: The Java Tutorials – Contrôler l'accès aux membres d'une classe
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

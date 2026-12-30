@@ -2,7 +2,7 @@
 mot: CHECKOV
 titre: Checkov
 niveau: 3
-voir_aussi: [POLICY, TFLINT, CONFORMITE]
+voir_aussi: [POLICY, TFLINT]
 docs:
   - titre: Documentation de Checkov
     url: https://www.checkov.io/1.Welcome/What%20is%20Checkov.html

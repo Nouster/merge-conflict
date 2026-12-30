@@ -2,7 +2,7 @@
 mot: BATCH
 titre: Batch
 niveau: 3
-voir_aussi: [PAGINATION, TRANSACTION, FETCH]
+voir_aussi: []
 docs:
   - titre: Hibernate – Batching
     url: https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html#batch

@@ -8,7 +8,7 @@ const seeded = (page: Page) =>
     sessionStorage.setItem("seeded", "1");
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 1240, stars: 3, plays: 2 }, "git-1": { best: 900, stars: 1, plays: 1 } }));
-    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["HERITAGE", "CLASSE"] }));
+    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["INHERITANCE", "CLASS"] }));
     localStorage.setItem("merge-conflict:head:v1", "poo-1");
     localStorage.setItem("merge-conflict:profile:v1", JSON.stringify({ name: "Nouster" }));
     localStorage.setItem("merge-conflict:settings:v1", JSON.stringify({ vibrations: false, reducedMotion: true }));
@@ -57,9 +57,9 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await page.reload();
   await expect(page.locator(".st-count")).toHaveText(`0/${n} grilles · 0/${n * 3} checks`);
   await page.goto("./#/");
-  await expect(page.locator(".gitgraph a.level.done")).toHaveCount(0);
-  await expect(page.locator(".gg-headrow")).toHaveCount(1); // HEAD revient sur le premier niveau
-  await expect(page.locator(".homenav")).toContainText("0/5 → Stagiaire");
+  await expect(page.locator(".gg-dot.done")).toHaveCount(0);
+  await expect(page.locator(".gg-dot.head")).toHaveCount(1); // HEAD revient sur le premier niveau
+  await expect(page.locator(".gg-exam")).toHaveText("Grade Stagiaire0/5");
   await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster");
 });
 

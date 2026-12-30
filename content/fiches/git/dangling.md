@@ -1,44 +1,45 @@
 ---
 mot: DANGLING
-titre: Objet orphelin
-niveau: 3
-voir_aussi: [REFLOG, FSCK, BRANCHE, HEAD]
+titre: Objet dangling
+niveau: 1
+voir_aussi: []
 docs:
-  - titre: Documentation Git – git fsck
-    url: https://git-scm.com/docs/git-fsck
+- titre: Documentation Objet dangling
+  url: https://git-scm.com/docs/git-fsck
 defis:
-  - affirmation: "Un commit « dangling » est supprimé immédiatement."
-    reponse: faux
-    explication: "Il reste dans la base jusqu'au prochain nettoyage, souvent des semaines après."
-    phrase: "Attendre trop longtemps : `gc` finit par les supprimer."
-  - affirmation: "`git fsck --lost-found` retrouve les objets orphelins."
-    reponse: vrai
-    explication: "Il les liste pour qu'on puisse les récupérer."
-    phrase: "`gc` les efface un jour."
+- affirmation: Créer une branche sur un commit orphelin le protège du ménage.
+  reponse: vrai
+  explication: Git fsck retrouve les objets orphelins.
+  phrase: Git fsck retrouve les objets orphelins
+- affirmation: Un commit orphelin est détruit dès que plus aucune branche ne le désigne.
+  reponse: faux
+  explication: Git le garde un certain temps.
+  phrase: 'Croire qu''un commit orphelin est effacé aussitôt : Git le garde un certain temps.'
 ---
 
 ## Définition
 
-Un objet **dangling** (orphelin) est un objet **que plus aucune branche, aucun tag ni `reflog` n'atteint**. Il reste en base un temps, jusqu'à ce que `git gc` le supprime, ce qui permet encore de le **récupérer**.
+Un objet dangling n'est **désigné par aucune référence ni aucun autre objet**. Il reste dans la base jusqu'au ménage, ce qui permet souvent de le récupérer.
 
 ## Analogie
 
-Un document tombé de la corbeille : il est toujours sur le disque, jusqu'à ce qu'on vide tout.
+Un papier tombé sous le bureau, introuvable dans les classeurs mais pas encore jeté.
 
 ## En pratique
 
 ```bash
-git fsck --lost-found                 # liste les commits orphelins
-git show 9fa3c21                      # regarde le contenu
-git branch rescue 9fa3c21             # le rattache à une branche pour le sauver
+# lister les objets orphelins
+git fsck --lost-found   # affiche dangling commit ...
+git show HASH
+git branch sauvetage HASH
 ```
 
 ## Pièges courants
 
-- Attendre trop longtemps : `gc` finit par les supprimer.
-- Croire que `reflog` est la seule piste : `fsck` en trouve d'autres.
+- Croire qu'un commit orphelin est effacé aussitôt : Git le garde un certain temps.
+- Lancer git gc --prune=now avant de récupérer : l'objet peut alors être détruit.
 
 ## À retenir
 
-- Rattacher à une branche pour le sauver.
-- `gc` les efface un jour.
+- Git fsck retrouve les objets orphelins
+- Créer une branche dessus le sauve

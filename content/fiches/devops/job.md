@@ -2,7 +2,7 @@
 mot: JOB
 titre: Job
 niveau: 1
-voir_aussi: [PIPELINE, ETAPE, RUNNER]
+voir_aussi: [PIPELINE]
 docs:
   - titre: GitHub Docs – GitHub Actions
     url: https://docs.github.com/en/actions

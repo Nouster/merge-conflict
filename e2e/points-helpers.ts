@@ -50,7 +50,7 @@ export function pointsInStats() {
     await expect(page.locator(".st-plus")).toHaveCount(0);
     await history(page);
     await expect(lines(page)).toHaveCount(2);
-    await expect(lines(page).first()).toContainText("POO · Niveau 1 · grille 1");
+    await expect(lines(page).first()).toContainText("Git · Niveau 1 · grille 1");
     await expect(lines(page).first()).toContainText("record déjà gagné");
     await page.reload();
     await history(page);
@@ -104,7 +104,8 @@ export function pointsInStats() {
     await page.goto("./#/stats");
     await expect(page.locator(".st-plus")).toHaveCount(0);
     const end = await playToEnd(page);
-    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
+    await end.getByRole("link", { name: "Retour aux branches" }).click();
+    await expect(page.locator(".grid")).toHaveCount(0); // l'accueil est affiché : sinon Stats s'affiche deux fois et le gain est déjà vu
     const { best } = (await stored(page, "progress:v1"))[grid.id];
     const log = await stored(page, "points-history:v1");
     expect(log).toHaveLength(2);
@@ -145,7 +146,7 @@ export function pointsInStats() {
     await playDuel(page);
     await expect(page.locator(".grid")).toBeVisible();
     const end = await finishGrid(page);
-    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
+    await end.getByRole("link", { name: "Retour aux branches" }).click();
     await page.goto("./#/stats");
     await history(page);
     await expect(lines(page)).toHaveCount(2);

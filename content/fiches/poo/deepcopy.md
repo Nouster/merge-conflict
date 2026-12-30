@@ -1,59 +1,42 @@
 ---
 mot: DEEPCOPY
-titre: Copie profonde
+titre: "Copie profonde"
 niveau: 3
-voir_aussi: [CLONE, ALIAS, DEFENSIVE, SERIALISATION]
+voir_aussi: [SHALLOW, CLONE]
 docs:
-  - titre: Wikipédia – Copie d'objet
-    url: https://en.wikipedia.org/wiki/Object_copying
+  - titre: "The Java Tutorials – What Is an Object?"
+    url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
 defis:
-  - affirmation: "Après une copie profonde, modifier la copie modifie aussi l'original."
-    reponse: faux
-    explication: "Elle duplique tout le contenu : les deux objets sont indépendants."
-    phrase: "S'arrêter au premier niveau : une liste copiée contient encore les mêmes éléments."
-  - affirmation: "Une copie profonde est plus coûteuse qu'une copie de surface."
+  - affirmation: "Après une copie profonde, modifier la copie ne change pas l'original."
     reponse: vrai
-    explication: "Il faut parcourir et dupliquer tout le graphe d'objets."
-    phrase: "Tous les niveaux sont dupliqués."
+    explication: "C'est le but."
+    phrase: "Aucun objet mutable partagé."
+  - affirmation: "La copie profonde partage les listes."
+    reponse: faux
+    explication: "Elle les duplique."
+    phrase: "Copier seulement le premier niveau en croyant tout copier."
 ---
 
 ## Définition
 
-Une **copie profonde** (*deep copy*) **duplique l'objet et tous les objets qu'il contient**, à tous les niveaux. L'original et la copie sont **totalement indépendants**, contrairement à une copie de surface.
+La copie profonde **duplique tout le graphe d'objets**, sans partage.
 
 ## Analogie
 
-Recopier tout un dossier avec ses sous-dossiers, au lieu de créer seulement des raccourcis.
+Construire une réplique complète d'une maison, meubles compris.
 
 ## En Java
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
-
-class Adresse {
-    String ville;
-    Adresse(String ville) { this.ville = ville; }
-    Adresse copie() { return new Adresse(ville); }
-}
-
-class Client {
-    List<Adresse> adresses = new ArrayList<>();
-
-    Client copieProfonde() {
-        Client c = new Client();
-        for (Adresse a : adresses) c.adresses.add(a.copie());   // chaque élément est dupliqué
-        return c;
-    }
-}
+class Boite { java.util.List<String> t; Boite(Boite o) { t = new java.util.ArrayList<>(o.t); } }
 ```
 
 ## Pièges courants
 
-- S'arrêter au premier niveau : une liste copiée contient encore les mêmes éléments.
-- Boucler sur des références circulaires : la copie ne se termine pas.
+- Copier seulement le premier niveau en croyant tout copier.
+- Oublier les cycles de références.
 
 ## À retenir
 
-- Tous les niveaux sont dupliqués.
-- Plus coûteuse, mais sûre.
+- Aucun objet mutable partagé.
+- Les immuables peuvent se partager.

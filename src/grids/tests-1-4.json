@@ -5,33 +5,33 @@
   "grid": 4,
   "title": "Organiser ses tests",
   "branch": "refactor/tri",
-  "dense": true,
-  "width": 11,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "SUITE",
-    "clue": "Ensemble de tests lancés ensemble, comme tous ceux d'un projet ou d'une classe.",
-    "fact": "Dans JUnit 5, `@Suite` regroupe plusieurs classes de test en une seule exécution.",
+    "clue": "Lot de tests, parfois tout un projet, qu'une seule commande exécute.",
+    "fact": "Jest appelle ainsi chaque fichier de tests dans son bilan final.",
     "cells": [
       [
-        6,
-        9
+        9,
+        7
       ],
       [
-        8,
-        4
+        15,
+        12
       ],
       [
-        2,
+        5,
         1
       ],
       [
-        16,
-        2
+        2,
+        11
       ],
       [
-        11,
-        7
+        18,
+        2
       ]
     ]
   },
@@ -40,169 +40,392 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "ANNOTATION",
-      "clue": "`@Tag`, `@Timeout`, `@Order` : chacune règle comment les tests sont lancés.",
+      "col": 5,
+      "answer": "TRACE",
+      "clue": "Archive Playwright qui rejoue un test : actions, instantanés du DOM, réseau.",
       "alt": [
-        "Marque commençant par @ qui donne une consigne au framework."
+        "`use: { ___: 'on-first-retry' }` : option Playwright pour enquêter sur un échec."
       ],
-      "fact": "Java les a ajoutées en 2004, avec la version 5 du langage."
+      "fact": "La visionneuse permet de remonter le temps et d'inspecter la page à chaque action."
     },
     {
-      "number": 3,
+      "number": 6,
       "dir": "across",
       "row": 2,
-      "col": 0,
-      "answer": "DISPLAYNAME",
-      "clue": "`@___(\"Un panier vide coûte 0 €\")` : le titre affiché à l'exécution.",
+      "col": 8,
+      "answer": "DELTA",
+      "clue": "Tolérance passée à `assertEquals` pour comparer deux `double`.",
       "alt": [
-        "Donne à un test un titre en français, espaces compris."
+        "`assertEquals(0.3, 0.1 + 0.2, 1e-9);` : nom du 3ᵉ argument."
       ],
-      "fact": "Le titre peut contenir des emojis : JUnit l'affiche tel quel dans l'éditeur."
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "BEFOREEACH",
-      "clue": "`@___` : prépare un objet neuf avant chaque test, pour qu'aucun ne gêne l'autre.",
-      "alt": [
-        "Méthode lancée avant chacun des tests de la classe."
-      ],
-      "fact": "Avec elle, chaque test part d'un état propre, même s'ils tournent dans le désordre."
+      "fact": "En Java, `0.1 + 0.2` vaut `0.30000000000000004` : d'où la marge."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "JUNIT",
-      "clue": "Dans ce framework, une classe de test n'a pas besoin d'être publique depuis la version 5.",
+      "row": 3,
+      "col": 1,
+      "answer": "COVERAGE",
+      "clue": "Part des lignes exécutées pendant les tests, souvent en pourcentage.",
       "alt": [
-        "Framework de test Java dont la version 5 s'appelle aussi « Jupiter »."
+        "`npx jest --___` : mesurer ce que les tests ont traversé."
       ],
-      "fact": "JUnit 5 sait aussi lancer les anciens tests JUnit 4 grâce au moteur « Vintage »."
+      "fact": "On peut atteindre 100 % sans une seule assertion : la mesure dit ce qui a tourné, pas vérifié."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "ETIQUETTE",
-      "clue": "`@Tag(\"lent\")` lui en colle une : on lance ensuite seulement certains tests.",
+      "row": 5,
+      "col": 1,
+      "answer": "IMPORT",
+      "clue": "Ligne en tête d'un test Java qui rend `assertEquals` utilisable sans préfixe.",
       "alt": [
-        "Marque posée sur un test pour le ranger dans une catégorie : rapide, lent, réseau…"
+        "`___ static org.junit.jupiter.api.Assertions.assertEquals;`"
       ],
-      "fact": "Maven peut lancer ou exclure une catégorie : `mvn test -Dgroups=rapide`."
+      "fact": "La variante `static` permet d'écrire `assertEquals` sans le préfixe `Assertions`."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 10,
+      "answer": "TAG",
+      "clue": "Étiquette posée sur un test pour choisir lesquels lancer, comme « lent ».",
+      "alt": [
+        "`@___(\"slow\")` : annotation JUnit 5 pour filtrer les tests."
+      ],
+      "fact": "Playwright permet aussi d'écrire `@smoke` dans un titre et de filtrer avec `--grep`."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 11,
+      "row": 7,
       "col": 2,
-      "answer": "BEFOREALL",
-      "clue": "`@___` : méthode lancée une seule fois, avant tous les tests de la classe.",
+      "answer": "AFTEREACH",
+      "clue": "Annotation JUnit 5 d'une méthode de nettoyage lancée après chaque test.",
       "alt": [
-        "Préparation coûteuse faite une fois pour toute la classe, comme ouvrir une connexion."
+        "`___(() => jest.restoreAllMocks());` : ménage Jest répété."
       ],
-      "fact": "Par défaut, la méthode doit être `static` : elle tourne avant qu'aucun objet de test n'existe."
+      "fact": "Ce nettoyage s'exécute même si le test échoue."
     },
     {
-      "number": 13,
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "VISIBLE",
+      "clue": "`toBe___()` : l'assertion Playwright qu'un élément se voit à l'écran.",
+      "alt": [
+        "`await expect(page.getByText('Merci')).toBe___();`"
+      ],
+      "fact": "Pour Playwright, un élément à `opacity: 0` est quand même considéré comme affiché."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "FILE",
+      "clue": "`java.io.___` : type que JUnit 5 peut injecter avec `@TempDir`.",
+      "alt": [
+        "`___.createTempFile(\"essai\", \".csv\")` : préparer des données de test jetables."
+      ],
+      "fact": "En Java, une classe `public` doit se trouver dans un `.java` qui porte exactement son nom."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 11,
+      "col": 10,
+      "answer": "KEY",
+      "clue": "Nom de propriété que `toHaveProperty` cherche dans un objet testé.",
+      "alt": [
+        "`assertThat(map).containsOnly___s(\"id\");` : assertion AssertJ sur une `Map`."
+      ],
+      "fact": "Dans une `HashMap` Java, `get` renvoie `null` quand l'identifiant est absent, sans erreur."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "RANDOM",
+      "clue": "Source de hasard à fixer par une graine, sinon le test devient instable.",
+      "alt": [
+        "`jest.spyOn(Math, '___').mockReturnValue(0.5);`"
+      ],
+      "fact": "Avec la même graine, `java.util.Random` redonne la même série de nombres."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 9,
+      "answer": "HTTP",
+      "clue": "Protocole des appels qu'un test d'API envoie et que WireMock simule.",
+      "alt": [
+        "`___/1.1 404 Not Found` : ligne lue dans la réponse reçue par un test d'API."
+      ],
+      "fact": "Ce protocole est sans état : les cookies servent à reconnaître un visiteur d'une requête à l'autre."
+    },
+    {
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 4,
-      "answer": "RAPPORT",
-      "clue": "Après `mvn test`, il liste les tests passés, échoués et ignorés.",
+      "answer": "CREATE",
+      "clue": "`Files.___TempDirectory(\"essai\")` : dossier jetable pour un test.",
       "alt": [
-        "Document produit après les tests : combien ont réussi, lesquels ont échoué, et pourquoi."
+        "`jest.___MockFromModule('fs')` : fabriquer la doublure d'un module."
       ],
-      "fact": "Maven les écrit dans `target/surefire-reports`, en XML et en texte."
+      "fact": "En REST, une ressource ajoutée avec succès renvoie généralement le statut `201`."
     },
     {
-      "number": 14,
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "THEN",
+      "clue": "`Given`, `When`, `___` : l'étape qui vérifie le résultat.",
+      "alt": [
+        "`fetchUser().___(u => expect(u.id).toBe(1));` : agir quand la promesse aboutit."
+      ],
+      "fact": "Dans Jest, oublier de retourner cette promesse peut laisser passer un test avant ses vérifications."
+    },
+    {
+      "number": 28,
       "dir": "across",
       "row": 16,
-      "col": 0,
-      "answer": "AFTEREACH",
-      "clue": "`@___` : méthode lancée après chaque test, pour nettoyer.",
+      "col": 3,
+      "answer": "UNCHECK",
+      "clue": "Action Playwright qui décoche une case.",
       "alt": [
-        "Méthode qui remet les choses en ordre à la fin de chaque test."
+        "`await page.getByLabel('Newsletter').___();` : la case redevient vide."
       ],
-      "fact": "Elle tourne même si le test a échoué : c'est l'endroit pour effacer un fichier temporaire."
+      "fact": "Si la case est déjà décochée, Playwright ne fait rien : l'action est sans risque à répéter."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 9,
+      "answer": "EDGE",
+      "clue": "`___ case` : situation limite, comme une liste vide ou la valeur maximale.",
+      "alt": [
+        "Cas « au bord » : zéro, liste vide, maximum (`___ case`)."
+      ],
+      "fact": "Les erreurs de type « à un près » se cachent souvent aux bornes : teste 17, 18 et 19 ans."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "RELOAD",
+      "clue": "`await page.___();` : recharger la page courante avec Playwright.",
+      "alt": [
+        "L'action de la touche F5 dans un navigateur, en anglais."
+      ],
+      "fact": "Recharger vide la mémoire JavaScript de la page, mais conserve cookies et `localStorage`."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "NESTED",
-      "clue": "`@___` : une classe de test dans une autre, pour grouper les cas d'une situation.",
+      "col": 6,
+      "answer": "REFACTOR",
+      "clue": "Améliorer la structure du code sans changer ce qu'il fait.",
       "alt": [
-        "Range les tests en sous-groupes : « quand le panier est vide »…"
+        "`red → green → ___` : la dernière étape du cycle TDD."
       ],
-      "fact": "Chaque sous-groupe peut avoir sa propre préparation, en plus de celle de la classe parente."
+      "fact": "Sans tests au vert, rien ne prouve que le comportement est resté le même."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "CODE",
+      "clue": "Ce que le développeur écrit et que les tests exécutent pour le contrôler.",
+      "alt": [
+        "Instructions écrites d'un programme : les tests en sont eux aussi."
+      ],
+      "fact": "Un test est lui aussi un programme : il peut contenir des bugs et mérite une relecture."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "ARRANGE",
-      "clue": "Partie de test souvent déplacée dans une méthode commune quand elle se répète.",
+      "row": 1,
+      "col": 12,
+      "answer": "PACKAGE",
+      "clue": "Espace de noms Java qu'une classe de test partage avec la classe testée.",
       "alt": [
-        "Première étape d'un test : on met en place les objets et les données."
+        "`___ com.shop.cart;` : même ligne en tête d'une classe et de son test."
       ],
-      "fact": "Quand elle devient très longue, c'est souvent que la classe testée a trop de dépendances."
+      "fact": "Par convention, les tests Java reprennent le même nom de groupe que la classe testée."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "CAS",
-      "clue": "Une classe imbriquée regroupe ceux d'une même situation de départ.",
+      "row": 2,
+      "col": 4,
+      "answer": "REPORT",
+      "clue": "Bilan produit après l'exécution : tests réussis, échoués et ignorés.",
       "alt": [
-        "Une entrée et son résultat attendu : l'unité que vérifie un test."
+        "`npx playwright show-___` : ouvrir le bilan HTML dans le navigateur."
       ],
-      "fact": "Un test vérifie un seul de ceux-ci : s'il échoue, on sait tout de suite lequel."
+      "fact": "Beaucoup d'outils de CI savent lire le format XML popularisé par JUnit, même hors de Java."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 5,
-      "col": 0,
-      "answer": "AFTERALL",
-      "clue": "`@___` : méthode lancée une seule fois, à la fin de tous les tests de la classe.",
+      "row": 2,
+      "col": 10,
+      "answer": "LENGTH",
+      "clue": "`expect(panier.___).toBe(3);` : vérifier combien d'articles contient le tableau.",
       "alt": [
-        "Méthode finale qui ferme ce qui a été ouvert une seule fois au départ."
+        "`assertEquals(3, noms.___);` : test sur la taille d'un tableau Java."
       ],
-      "fact": "Elle fait la paire avec l'annotation qui prépare une fois pour toutes, au début."
+      "fact": "En Java, un tableau a `length`, une `String` a `length()` et une `List` a `size()`."
     },
     {
-      "number": 9,
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "CLI",
+      "clue": "Interface où l'on tape des commandes, comme `npx jest` dans un terminal.",
+      "alt": [
+        "Sigle : l'interface d'un outil qu'on pilote au clavier, sans fenêtre ni bouton."
+      ],
+      "fact": "La CI lance les tests en ligne de commande, car personne n'est là pour cliquer."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "QUALITY",
+      "clue": "Aptitude d'un logiciel à répondre aux attentes : le « Q » de QA.",
+      "alt": [
+        "Ce que tests, revues et analyse statique cherchent à améliorer (en anglais)."
+      ],
+      "fact": "Les tests ne l'ajoutent pas à eux seuls : ils révèlent des problèmes qu'il reste à corriger."
+    },
+    {
+      "number": 13,
       "dir": "down",
       "row": 7,
-      "col": 2,
-      "answer": "DISABLED",
-      "clue": "`@___(\"en attente du correctif #42\")` : ce test ne sera pas lancé.",
+      "col": 5,
+      "answer": "ENV",
+      "clue": "`process.___.CI` : ce que lit la config Playwright pour activer les reprises.",
       "alt": [
-        "Marque qui met un test de côté, avec la raison."
+        "Fichier `.___.test` : réglages propres aux tests, comme l'adresse visée."
       ],
-      "fact": "Un test mis de côté sans raison ni ticket est souvent oublié pour toujours."
+      "fact": "Dans Node.js, ces variables sont toujours des chaînes : `'false'` est donc considéré comme vrai."
     },
     {
-      "number": 11,
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 11,
+      "answer": "DEFECT",
+      "clue": "Anomalie d'un produit, consignée dans un ticket : synonyme formel de bug.",
+      "alt": [
+        "Écart entre l'exigence et le logiciel livré, à corriger."
+      ],
+      "fact": "Plus une anomalie est découverte tard, plus elle coûte en général cher à corriger."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "READ",
+      "clue": "`Files.___String(path)` : charger le résultat attendu d'un test en Java.",
+      "alt": [
+        "Le « R » d'un test CRUD : vérifier qu'on retrouve la donnée créée."
+      ],
+      "fact": "`Files.readString` existe depuis Java 11 et lit en UTF-8 par défaut."
+    },
+    {
+      "number": 17,
       "dir": "down",
       "row": 10,
-      "col": 5,
-      "answer": "NOMMAGE",
-      "clue": "`quand…_alors…` : une convention de ___ que l'équipe suit pour tous ses tests.",
+      "col": 0,
+      "answer": "FORMAT",
+      "clue": "Présentation du code (indentation, espaces) que Prettier harmonise.",
       "alt": [
-        "Règle commune pour donner un nom aux méthodes et classes de test."
+        "`String.___(\"%d tests\", 3)` : bâtir un texte à partir d'un modèle."
       ],
-      "fact": "La classe de test porte souvent le nom de la classe testée suivi de « Test »."
+      "fact": "Automatiser la mise en page évite d'en débattre à chaque revue."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "NAME",
+      "clue": "Ce qu'on choisit pour qu'un test annonce le comportement qu'il vérifie.",
+      "alt": [
+        "`page.getByRole('button', { ___: 'Valider' })` : cibler par libellé accessible."
+      ],
+      "fact": "Un titre comme `test1` n'aide personne quand il passe au rouge en CI."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "CHECKED",
+      "clue": "État d'une case à cocher sélectionnée, que Playwright vérifie par `toBe___()`.",
+      "alt": [
+        "`<input type=\"checkbox\" ___>` : la case est cochée dès le chargement."
+      ],
+      "fact": "En HTML, `checked=\"false\"` coche quand même la case : seule la présence de l'attribut compte."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "METHOD",
+      "clue": "Fonction déclarée dans une classe : avec `@Test`, elle devient un test.",
+      "alt": [
+        "`@___Source(\"cases\")` : fournir des arguments à un test paramétré."
+      ],
+      "fact": "Depuis JUnit 5, un test n'a plus besoin d'être `public`."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 12,
+      "answer": "PAUSE",
+      "clue": "`await page.___();` : suspendre le test et ouvrir l'inspecteur Playwright.",
+      "alt": [
+        "Arrêt momentané d'un programme, avant de reprendre au même endroit."
+      ],
+      "fact": "Cet appel Playwright est prévu pour le débogage avec navigateur visible, pas pour la CI."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "NULL",
+      "clue": "Réponse par défaut d'un mock Mockito pour un type objet comme `User`, sans réglage.",
+      "alt": [
+        "`User u = ___;` puis `u.getId()` : le test échoue avec une NPE."
+      ],
+      "fact": "Tony Hoare a qualifié son invention de la référence nulle d'« erreur à un milliard de dollars »."
     }
-  ]
+  ],
+  "lock": {
+    "word": 15,
+    "keys": [
+      31,
+      29
+    ]
+  }
 }

@@ -2,7 +2,7 @@
 mot: WORKTREE
 titre: Worktree
 niveau: 3
-voir_aussi: [BRANCHE, STASH, SWITCH]
+voir_aussi: [BRANCH, STASH, SWITCH]
 docs:
   - titre: Documentation Git – git worktree
     url: https://git-scm.com/docs/git-worktree

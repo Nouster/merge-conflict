@@ -2,7 +2,7 @@
 mot: VOLATILE
 titre: volatile
 niveau: 3
-voir_aussi: [SYNCHRONIZED, ATOMIC, RACE, MONITEUR]
+voir_aussi: [ATOMIC, RACE, MONITOR]
 docs:
   - titre: The Java Tutorials – Atomicité et visibilité
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/atomic.html

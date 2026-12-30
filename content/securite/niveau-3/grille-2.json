@@ -4,120 +4,73 @@
   "title": "Sécuriser ses dépendances",
   "branch": "chore/paquets",
   "seed": 63,
-  "dense": true,
-  "mystery": {
-    "answer": "PROVENANCE",
-    "clue": "Preuve vérifiable de l'origine d'un paquet : quel code, quelle machine, quelle recette.",
-    "fact": "Le registre npm affiche un badge quand un paquet publie cette preuve, signée à la construction."
-  },
+  "mystery": {"answer": "PROVENANCE", "clue": "Preuve vérifiable de l'origine d'un paquet : quel code, quelle machine, quelle recette.", "fact": "Le registre npm affiche un badge quand un paquet publie cette preuve, signée à la construction."},
   "words": [
-    {
-      "answer": "TYPOSQUAT",
-      "clue": "Paquet `reqeusts` publié pour piéger ceux qui tapent mal `requests`.",
-      "alt": ["Nom presque identique à un paquet connu, pour profiter d'une faute de frappe."],
-      "fact": "Des centaines sont retirés chaque mois des registres publics."
-    },
-    {
-      "answer": "LOCKFILE",
-      "clue": "`package-lock.json` ou `poetry.lock` : il fige la version exacte de chaque paquet.",
-      "alt": ["Fichier qui garantit que tout le monde installe exactement les mêmes versions."],
-      "fact": "Il contient aussi l'empreinte de chaque archive, vérifiée à l'installation."
-    },
-    {
-      "answer": "SIGSTORE",
-      "clue": "`cosign sign` vient de ce projet : signer une image sans garder de clé privée.",
-      "alt": ["Projet ouvert pour signer des artefacts sans gérer de clé à long terme."],
-      "fact": "Chaque signature est inscrite dans un journal public consultable."
-    },
-    {
-      "answer": "SLSA",
-      "clue": "Cadre en quatre niveaux pour sécuriser la chaîne de fabrication logicielle.",
-      "alt": ["Supply-chain Levels for Software Artifacts, en sigle."],
-      "fact": "On le prononce « salsa »."
-    },
-    {
-      "answer": "SCA",
-      "clue": "`trivy fs .` liste les failles connues de tes paquets tiers : cette analyse, en sigle.",
-      "alt": ["Software Composition Analysis, en sigle."],
-      "fact": "Snyk, OWASP Dependency-Check ou Trivy en font."
-    },
-    {
-      "answer": "BACKDOOR",
-      "clue": "Accès caché glissé dans un logiciel pour y revenir plus tard.",
-      "alt": ["Porte dérobée, en anglais."],
-      "fact": "Celle de xz-utils, en 2024, a été trouvée par hasard à cause d'une demi-seconde de lenteur."
-    },
-    {
-      "answer": "CONFUSION",
-      "clue": "Dependency ___ : un paquet public prend la place d'un paquet interne du même nom.",
-      "alt": ["Attaque où le gestionnaire de paquets préfère la version publique au paquet privé."],
-      "fact": "En 2021, un chercheur l'a utilisée pour entrer chez Apple, Microsoft et PayPal."
-    },
-    {
-      "answer": "EPINGLER",
-      "clue": "Fixer une version exacte ou une empreinte, plutôt que « la dernière ».",
-      "alt": ["`uses: actions/checkout@8f4b7f8…` : ___ une action à son commit."],
-      "fact": "Une étiquette comme `v4` peut être déplacée ; une empreinte, non."
-    },
-    {
-      "answer": "MIROIR",
-      "clue": "Copie interne d'un registre de paquets, filtrée et contrôlée par l'entreprise.",
-      "alt": ["Dépôt local qui reflète le registre public, avec seulement les paquets approuvés."],
-      "fact": "Il garde aussi les builds possibles si le registre public tombe."
-    },
-    {
-      "answer": "CVE",
-      "clue": "Log4Shell y porte le numéro 2021-44228 : ce catalogue public de failles.",
-      "alt": ["Identifiant public unique d'une faille connue."],
-      "fact": "Le catalogue est tenu par l'organisme MITRE depuis 1999."
-    },
-    {
-      "answer": "ZERODAY",
-      "clue": "Dans une dépendance, personne n'a encore de correctif à installer.",
-      "alt": ["Faille exploitée avant toute correction."],
-      "fact": "Seule la défense en profondeur limite alors les dégâts."
-    },
-    {
-      "answer": "EXPLOIT",
-      "clue": "Publié pour Log4Shell en quelques heures, il visait des millions de serveurs.",
-      "alt": ["Code qui tire parti d'une faille."],
-      "fact": "Son arrivée publique transforme une faille théorique en urgence."
-    },
-    {
-      "answer": "TROJAN",
-      "clue": "Paquet utile en apparence, qui vole en douce les variables d'environnement.",
-      "alt": ["Cheval de Troie."],
-      "fact": "Les jetons de cloud dans les variables d'environnement sont sa cible favorite."
-    },
-    {
-      "answer": "VER",
-      "clue": "En 2025, Shai-Hulud se recopiait de paquet npm en paquet npm.",
-      "alt": ["Programme qui se propage tout seul."],
-      "fact": "Il volait les jetons des mainteneurs pour publier de nouvelles versions infectées."
-    },
-    {
-      "answer": "RSA",
-      "clue": "Algorithme à deux clés possible pour signer une archive de paquet.",
-      "alt": ["Chiffrement à clé publique de 1977."],
-      "fact": "Les clés de signature modernes utilisent plutôt des courbes elliptiques, plus courtes."
-    },
-    {
-      "answer": "DEPENDABOT",
-      "clue": "Robot de GitHub qui ouvre des pull requests pour mettre à jour les paquets.",
-      "alt": ["Il signale les failles connues dans tes paquets et propose la version corrigée."],
-      "fact": "Renovate fait le même travail, sur plus de plateformes."
-    },
-    {
-      "answer": "MAINTENEUR",
-      "clue": "Celui qui publie un paquet : son compte volé infecte tous les utilisateurs.",
-      "alt": ["Personne qui entretient un projet libre, souvent bénévole."],
-      "fact": "La double authentification est désormais imposée à ceux des paquets les plus utilisés."
-    },
-    {
-      "answer": "POSTINSTALL",
-      "clue": "Script npm lancé tout seul après l'installation d'un paquet.",
-      "alt": ["`npm install --ignore-scripts` empêche ce script de s'exécuter."],
-      "fact": "C'est la porte d'entrée de la plupart des paquets malveillants."
-    }
+    {"answer": "DEPENDABOT", "clue": "Robot de GitHub qui ouvre des pull requests pour mettre à jour les paquets.", "alt": ["Il signale les failles connues dans tes paquets et propose la version corrigée."], "fact": "Renovate fait le même travail, sur plus de plateformes."},
+    {"answer": "TYPOSQUAT", "clue": "Paquet `reqeusts` publié pour piéger ceux qui tapent mal `requests`.", "alt": ["Nom presque identique à un paquet connu, pour profiter d'une faute de frappe."], "fact": "Les registres publics retirent régulièrement de tels paquets piégés."},
+    {"answer": "PIN", "clue": "Fixer une version exacte ou une empreinte, plutôt que « la dernière ».", "alt": ["`requests==2.32.3` dans `requirements.txt` : on a choisi de « ___ » la version."], "fact": "Épingler fige aussi les correctifs : il faut un robot ou une routine pour mettre à jour."},
+    {"answer": "SCA", "clue": "`trivy fs .` liste les failles connues de tes paquets tiers : cette analyse, en sigle.", "alt": ["`log4j-core` arrive par une dépendance indirecte : quelle analyse le repère, en sigle ?"], "fact": "Snyk, OWASP Dependency-Check ou Trivy en font."},
+    {"answer": "CONFUSION", "clue": "Dependency ___ : un paquet public prend la place d'un paquet interne du même nom.", "alt": ["Attaque où le gestionnaire de paquets préfère la version publique au paquet privé."], "fact": "En 2021, un chercheur l'a utilisée pour entrer chez Apple, Microsoft et PayPal."},
+    {"answer": "SLSA", "clue": "Cadre en quatre niveaux pour sécuriser la chaîne de fabrication logicielle.", "alt": ["Provenance signée, build isolé : quel cadre gradue ces exigences, en sigle ?"], "fact": "On le prononce « salsa »."},
+    {"answer": "LOCKFILE", "clue": "`package-lock.json` ou `poetry.lock` : il fige la version exacte de chaque paquet.", "alt": ["Fichier qui garantit que tout le monde installe exactement les mêmes versions."], "fact": "Il contient aussi l'empreinte de chaque archive, vérifiée à l'installation."},
+    {"answer": "BOUNDARY", "clue": "`// requête du navigateur : on revalide ici` marque une trust ___.", "alt": ["Schéma : un trait sépare Internet du réseau interne. C'est une trust ___."], "fact": "Les menaces se cherchent surtout là où une donnée change de niveau de confiance."},
+    {"answer": "OTP", "clue": "Appli d'authentification : `492 039`, valable 30 s. C'est un ___.", "alt": ["Code à 6 chiffres qui expire en 30 secondes et ne sert qu'une fois."], "fact": "La version basée sur le temps (TOTP) fonctionne sans réseau : seule l'horloge compte."},
+    {"answer": "PKCE", "clue": "`code_verifier=dBjftJeZ4CVP…` envoyé avec le code lors de l'échange du jeton.", "alt": ["`invalid_grant: code_verifier mismatch` : quelle extension OAuth proteste ?"], "fact": "Conçue pour les applis mobiles, incapables de garder un secret, elle est désormais conseillée à tous."},
+    {"answer": "PEPPER", "clue": "`bcrypt(hmac(mdp, env.___))` : une clé commune gardée hors de la base.", "alt": ["La base a fuité, pas la variable d'environnement : ce secret bloque le cassage."], "fact": "Contrairement au sel, il est le même pour tous et doit rester secret."},
+    {"answer": "MTLS", "clue": "`curl --cert client.pem --key client.key https://api` : quel mode de TLS ?", "alt": ["Log : `peer did not return a certificate` entre deux microservices."], "fact": "Dans un service mesh, des proxys le mettent en place sans modifier le code des applications."},
+    {"answer": "AUDIT", "clue": "`npm ___` : liste les failles connues des paquets installés.", "alt": ["`___ log : user=42 action=DELETE_USER` conservé pour les contrôles."], "fact": "Un journal de ce type ne vaut que s'il ne peut pas être modifié par ceux qu'il surveille."},
+    {"answer": "VISHING", "clue": "« Ici le support, lisez-moi le code reçu » : appel entrant inconnu. Du ___.", "alt": ["Voix clonée d'un directeur au téléphone qui exige un virement urgent."], "fact": "Quelques secondes d'enregistrement suffisent aujourd'hui à imiter une voix de façon convaincante."},
+    {"answer": "LISTING", "clue": "`Index of /backup/` avec `dump.sql` cliquable : directory ___ activé.", "alt": ["`autoindex off;` dans nginx désactive ce ___ de dossiers."], "fact": "Des moteurs de recherche indexent ces pages, et des requêtes toutes faites les retrouvent."},
+    {"answer": "REFRESH", "clue": "OAuth : `POST /token` avec un jeton longue durée, c'est le flux « ___ ».", "alt": ["Jeton d'accès expiré : le client envoie son ___ token pour en avoir un neuf."], "fact": "Le faire changer à chaque usage permet de détecter un vol : l'ancien réutilisé sonne l'alarme."},
+    {"answer": "PBKDF", "clue": "`SecretKeyFactory.getInstance(\"___2WithHmacSHA256\")` pour hacher un secret.", "alt": ["`new PBEKeySpec(mdp, sel, 600_000, 256)` : quelle famille de dérivation ?"], "fact": "Le nombre d'itérations recommandé par l'OWASP a été multiplié au fil des progrès matériels."},
+    {"answer": "RISK", "clue": "`probabilité=4, impact=5, score=20` : ligne d'un ___ register.", "alt": ["Ticket : « faille acceptée, coût du correctif trop élevé » : ___ acceptance."], "fact": "On peut le réduire, l'éviter, le transférer à un assureur ou l'accepter, mais rarement le supprimer."},
+    {"answer": "OPENREDIRECT", "clue": "`response.sendRedirect(request.getParameter(\"next\"));` : quelle faille ?", "alt": ["Mail avec un lien vers votre vrai site qui atterrit pourtant chez un pirate."], "fact": "Les hameçonneurs l'aiment car le début du lien affiche un domaine de confiance."},
+    {"answer": "XXE", "clue": "`setFeature(\".../disallow-doctype-decl\", true)` : quelle faille bloque-t-on ?", "alt": ["Une réponse d'API XML contient soudain les lignes de `/etc/passwd`."], "fact": "Beaucoup de parseurs Java résolvent les entités externes tant qu'on ne les désactive pas."},
+    {"answer": "WEBAUTHN", "clue": "`navigator.credentials.create({ publicKey: … })` : quelle norme du W3C ?", "alt": ["API qui inscrit une clé USB ou une empreinte, liée au domaine du site."], "fact": "La signature est liée au domaine : une page imitant le site n'obtient rien d'utilisable."},
+    {"answer": "SBOM", "clue": "`syft image:latest -o cyclonedx-json` produit quel inventaire, en sigle ?", "alt": ["Fichier listant chaque composant d'une livraison, avec sa version."], "fact": "Lors de Log4Shell, beaucoup d'équipes ont passé des jours à chercher où la bibliothèque se cachait."},
+    {"answer": "ISOLATE", "clue": "`aws ec2 modify-instance-attribute --instance-id i-0abc --groups sg-vide` # ___ the server", "alt": ["Microsoft Defender : bouton `___ device`, seule la console reste jointe."], "fact": "On débranche le réseau plutôt que l'alimentation : la mémoire garde des indices précieux."},
+    {"answer": "UPLOAD", "clue": "Un fichier `photo.jsp` accepté puis exécuté : faille du formulaire d'___.", "alt": ["`spring.servlet.multipart.max-file-size=2MB` borne chaque ___."], "fact": "L'extension et le type annoncés par le client se falsifient : il faut vérifier le contenu."},
+    {"answer": "CNIL", "clue": "`Fuite de 10 000 e-mails` : notification à la ___ dans les 72 heures.", "alt": ["Registre RGPD contrôlé : quelle autorité française vient vérifier ?"], "fact": "Elle a été créée en 1978, après le scandale d'un projet de fichage nommé SAFARI."},
+    {"answer": "URL", "clue": "`?token=abc123` dans l'___ : il finit dans l'historique et les journaux.", "alt": ["`https://banque.fr@pirate.net` : dans cette ___, le vrai hôte est pirate.net."], "fact": "Des caractères d'autres alphabets peuvent imiter un nom de domaine connu à l'œil nu."},
+    {"answer": "LATERAL", "clue": "`psexec \\\\SRV02 cmd` lancé depuis le poste piraté : ___ movement.", "alt": ["Un compte admin local identique partout facilite le ___ movement."], "fact": "Le réseau cloisonné le freine : sans lui, un seul poste infecté ouvre tout le reste."},
+    {"answer": "SEAL", "clue": "`vault operator ___` referme le coffre : plus aucun secret n'est lisible.", "alt": ["`kube___ --format yaml < secret.yaml` chiffre un Secret pour le versionner."], "fact": "Au redémarrage, Vault reste fermé tant qu'assez de parts de clé n'ont pas été réunies."},
+    {"answer": "EVAL", "clue": "`___(\"__import__('os').system('id')\")` en Python : exécution de code.", "alt": ["`script-src 'unsafe-___'` : la CSP autorise à exécuter des chaînes comme du code."], "fact": "`JSON.parse` a remplacé cette fonction pour lire des données sans rien exécuter."},
+    {"answer": "SURFACE", "clue": "`nmap` révèle 14 ports ouverts : une attack ___ à réduire.", "alt": ["`FROM distroless` : sans shell ni outils, la ___ exposée rétrécit."], "fact": "Les vieux sous-domaines oubliés l'agrandissent souvent à l'insu de l'équipe."},
+    {"answer": "ALERT", "clue": "`___ FailedLoginsHigh firing` : la supervision signale une force brute.", "alt": ["« Dependabot ___ » : une dépendance du dépôt a une faille connue."], "fact": "Une bonne alerte dit quoi faire ; sinon, ce n'est qu'un bruit de plus."},
+    {"answer": "ATTEST", "clue": "`gh ___ation verify app.tar.gz --owner org` : prouver l'origine du fichier.", "alt": ["`cosign ___ --predicate sbom.json image` : signer une déclaration sur l'image."], "fact": "Une signature dit qui a signé ; une attestation ajoute une affirmation sur la manière de construire."}
+  ],
+  "layout": [
+    "0 8 down BOUNDARY",
+    "5 10 down DEPENDABOT",
+    "13 10 across OTP",
+    "5 0 across PKCE",
+    "13 8 down PEPPER",
+    "0 10 down MTLS",
+    "5 8 across AUDIT",
+    "7 0 across VISHING",
+    "11 3 across TYPOSQUAT",
+    "9 5 across LISTING",
+    "7 10 across PIN",
+    "3 10 across SCA",
+    "1 3 down REFRESH",
+    "13 12 down PBKDF",
+    "3 0 across CONFUSION",
+    "1 5 down SLSA",
+    "1 3 across RISK",
+    "18 0 across OPENREDIRECT",
+    "16 5 down XXE",
+    "0 12 down WEBAUTHN",
+    "0 7 across SBOM",
+    "9 6 down ISOLATE",
+    "16 7 across UPLOAD",
+    "6 5 down CNIL",
+    "2 8 across URL",
+    "2 1 down LOCKFILE",
+    "9 3 down LATERAL",
+    "9 0 across SEAL",
+    "15 0 across EVAL",
+    "9 0 down SURFACE",
+    "13 0 across ALERT",
+    "14 5 across ATTEST"
   ]
 }

@@ -1,8 +1,8 @@
 ---
 mot: TEMPLATE
 titre: Modèle de PR
-niveau: 2
-voir_aussi: [REVIEWER, DRAFT, LABEL, CHECKS]
+niveau: 1
+voir_aussi: [APPROVER, DRAFT, LABEL, CHECKS]
 docs:
   - titre: GitHub – Modèle de pull request
     url: https://docs.github.com/fr/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository

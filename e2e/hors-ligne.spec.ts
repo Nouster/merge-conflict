@@ -30,7 +30,7 @@ test("la page de confidentialité s'ouvre hors ligne après une première visite
 
   await context.setOffline(true);
   await page.goto("./confidentialite.html");
-  await expect(page.locator("body")).toContainText("Merge Conflict est un jeu de mots fléchés");
+  await expect(page.locator("body")).toContainText("Merge Conflict est un jeu de mots croisés");
   await context.setOffline(false);
 });
 

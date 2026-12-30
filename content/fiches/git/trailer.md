@@ -1,43 +1,44 @@
 ---
 mot: TRAILER
-titre: Trailer
-niveau: 3
-voir_aussi: [MESSAGE, SIGNOFF, AUTEUR, COMMIT]
+titre: Trailer de commit
+niveau: 2
+voir_aussi: []
 docs:
-  - titre: Documentation Git – git interpret-trailers
-    url: https://git-scm.com/docs/git-interpret-trailers
+- titre: Documentation Trailer de commit
+  url: https://git-scm.com/docs/git-interpret-trailers
 defis:
-  - affirmation: "Un trailer est écrit n'importe où dans le message de commit."
-    reponse: faux
-    explication: "Il se place à la fin du message, après une ligne vide, sous la forme `Clé: valeur`."
-    phrase: "Les mettre avant la ligne vide qui précède : ils ne sont plus reconnus."
-  - affirmation: "`Co-authored-by` permet de nommer un second auteur."
-    reponse: vrai
-    explication: "GitHub l'utilise pour afficher les deux personnes sur le commit."
-    phrase: "`Clé: valeur`."
+- affirmation: Les trailers forment le dernier bloc d'un message de commit.
+  reponse: vrai
+  explication: Les trailers terminent le message.
+  phrase: Les trailers terminent le message
+- affirmation: Un trailer peut se placer n'importe où dans le corps du message.
+  reponse: faux
+  explication: Il doit former le dernier bloc du message.
+  phrase: 'Insérer le trailer au milieu du corps : il doit former le dernier bloc du message.'
 ---
 
 ## Définition
 
-Un **trailer** est une **ligne « Clé: valeur » à la fin du message d'un commit** : `Co-authored-by`, `Reviewed-by`, `Signed-off-by`. Les outils (GitHub, scripts) les **lisent** pour retrouver des informations structurées.
+Un trailer est **une ligne clé et valeur à la fin d'un message de commit**. Il porte des métadonnées que des outils peuvent lire sans deviner.
 
 ## Analogie
 
-Les mentions légales en bas d'une page : toujours au même endroit, toujours au même format.
+L'étiquette collée au bas d'un colis, lue par les machines de tri.
 
 ## En pratique
 
 ```bash
-git commit -m "Ajoute le panier" -m "Co-authored-by: Ada <ada@exemple.fr>"
-git log -1 --format='%(trailers:key=Co-authored-by)'
+git commit -m "Corrige le total" --trailer "Refs: #42"   # ligne ajoutée en pied
+git log -1 --format="%(trailers)"
+git log --grep="Refs: #42" --oneline
 ```
 
 ## Pièges courants
 
-- Les mettre avant la ligne vide qui précède : ils ne sont plus reconnus.
-- Se tromper de casse : `co-authored-by` n'est pas toujours reconnu.
+- Insérer le trailer au milieu du corps : il doit former le dernier bloc du message.
+- Oublier la ligne vide avant le bloc : Git peut le prendre pour du texte ordinaire.
 
 ## À retenir
 
-- À la fin du message, après une ligne vide.
-- `Clé: valeur`.
+- Les trailers terminent le message
+- Format clé puis valeur

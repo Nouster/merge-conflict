@@ -1,8 +1,8 @@
 ---
 mot: REMOTE
 titre: Dépôt distant
-niveau: 2
-voir_aussi: [ORIGIN, FETCH, PUSH, FORK, UPSTREAM]
+niveau: 1
+voir_aussi: [ORIGIN, FETCH, PUSH, FORK]
 docs:
   - titre: Documentation Git – git remote
     url: https://git-scm.com/docs/git-remote

@@ -1,8 +1,8 @@
 ---
 mot: PREAUTHORIZE
 titre: "@PreAuthorize"
-niveau: 2
-voir_aussi: [HASROLE, PERMISSION, DETENTEUR]
+niveau: 3
+voir_aussi: [HASROLE, PERMISSION, OWNER]
 docs:
   - titre: Spring Security – Method Security
     url: https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html

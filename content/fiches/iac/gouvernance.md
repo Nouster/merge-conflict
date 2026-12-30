@@ -2,7 +2,7 @@
 mot: GOUVERNANCE
 titre: Gouvernance du cloud
 niveau: 3
-voir_aussi: [POLICY, FINOPS, CONFORMITE]
+voir_aussi: [POLICY]
 docs:
   - titre: "AWS – Cadre d'adoption du cloud : gouvernance"
     url: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/governance-perspective.html

@@ -104,10 +104,10 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await expect(me.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
   await me.click();
   const menu = page.getByRole("menu");
-  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
+  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
   // #254 des Octicons, sans glyphe Unicode
-  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(6);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
   await expect(page).toHaveURL(/#\/reglages$/);
   await expect(page.locator("#pf-son")).toBeInViewport();
@@ -115,11 +115,11 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await page.locator(".pf-apropos").getByRole("link", { name: /Patch notes/ }).click();
   await expect(page).toHaveURL(/#\/patch-notes$/);
   await expect(page.locator(".appnav .nav-t")).toHaveText("Patch notes");
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
+  await page.getByRole("link", { name: "Retour aux branches" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
-test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur après un mot casse le combo", async ({ page }) => {
+test("HUD : score, combo, debugs et erreurs se mettent à jour ; une erreur après un mot casse le combo", async ({ page }) => {
   await open(page, g1);
   const hud = page.locator(".topbar .hud");
   await expect(hud).toHaveAttribute("role", "status");
@@ -130,7 +130,7 @@ test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur apr�
   await expect(hud.locator(".hc-score")).toHaveClass(/bump/);
   await expect(hud.locator(".hc-score strong")).not.toHaveText("0", { timeout: 4000 });
   await expect(hud.locator(".combo")).toBeVisible();
-  await expect(hud.locator(".hc-tok strong")).not.toHaveText("");
+  await expect(hud.locator(".hc-tok .gems i")).toHaveCount(5);
   await typeWord(page, g1, b, "Z".repeat(b.answer.length));
   await page.keyboard.press("Enter");
   await expect(hud.locator(".hc-err strong")).toHaveText("1");
@@ -140,9 +140,9 @@ test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur apr�
 
 test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » sous l'avatar 4 s, une seule fois, le grade attend l'examen", async ({ page }) => {
   const first = ordered(g1)[0];
-  // 24 notions : la 25e (le mot résolu) ouvre l'examen Alternant·e
+  // #633 59 notions : la 60e (le mot résolu) ouvre l'examen Alternant·e (seuil selon le catalogue)
   const unlocked: Record<string, string[]> = {};
-  let left = 24;
+  let left = 59;
   for (const theme of ["poo", "sql", "git"]) {
     const list = motsOf(theme, 1).filter((m) => m !== first.answer).slice(0, left);
     unlocked[theme] = list;
@@ -152,7 +152,7 @@ test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » so
   await seed(page, unlocked, 0);
   await open(page, g1);
   const av = page.locator(".topbar .ab-av");
-  await expect(av.locator(".ab-gt")).toHaveText("v1.1.9");
+  await expect(av.locator(".ab-gt")).toHaveText("v1.5.4");
   await solveWord(page, g1, first);
   const bub = page.locator(".ab-bub");
   await expect(bub).toHaveAttribute("role", "status");

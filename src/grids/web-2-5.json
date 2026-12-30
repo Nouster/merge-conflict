@@ -5,260 +5,464 @@
   "grid": 5,
   "title": "Documenter son API",
   "branch": "docs/api",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
     "answer": "DOCUMENTATION",
-    "clue": "Ce qui permet d'utiliser une API sans lire son code : adresses, exemples, erreurs.",
-    "fact": "Stripe est souvent cité en modèle : chaque page montre un exemple prêt à copier.",
+    "clue": "Ensemble des guides, références et exemples qui expliquent comment utiliser une API",
+    "fact": "Une spécification OpenAPI décrit l'API dans un fichier JSON ou YAML, et des outils en tirent la documentation.",
     "cells": [
       [
-        8,
-        2
+        17,
+        12
       ],
       [
-        2,
-        9
-      ],
-      [
-        0,
-        2
+        1,
+        0
       ],
       [
         14,
-        10
-      ],
-      [
-        12,
-        5
-      ],
-      [
-        15,
         2
       ],
       [
         7,
-        9
+        11
       ],
       [
         5,
         5
       ],
       [
-        4,
-        2
-      ],
-      [
-        9,
-        7
-      ],
-      [
-        9,
-        11
-      ],
-      [
-        15,
+        11,
         6
       ],
       [
-        5,
-        11
+        14,
+        9
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        10
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 4,
       "dir": "across",
-      "row": 0,
-      "col": 2,
-      "answer": "CODEGEN",
-      "clue": "Générer un client Java ou TypeScript à partir du fichier de description.",
-      "alt": [
-        "Abréviation de « génération de code », à partir d'une description d'API."
-      ],
-      "fact": "Le code généré ne se modifie pas à la main : on le régénère."
-    },
-    {
-      "number": 3,
-      "dir": "across",
-      "row": 2,
-      "col": 4,
-      "answer": "SANDBOX",
-      "clue": "Environnement d'essai d'une API : de faux paiements, de fausses données.",
-      "alt": [
-        "Bac à sable, en anglais : on y teste sans risque."
-      ],
-      "fact": "Les API de paiement fournissent des numéros de carte de test pour y jouer."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 5,
+      "row": 1,
       "col": 0,
-      "answer": "SUNSET",
-      "clue": "En-tête qui annonce la date à laquelle une adresse disparaîtra.",
+      "answer": "ORDER",
+      "clue": "Sens de tri demandé à l'API, par exemple croissant ou décroissant",
       "alt": [
-        "« Coucher de soleil » : le nom de l'en-tête de fin de vie d'une adresse."
+        "Paramètre qui indique l'agencement des résultats renvoyés par une liste"
       ],
-      "fact": "Il est décrit dans la RFC 8594, publiée en 2019."
+      "fact": "En JavaScript, Array.prototype.sort modifie le tableau d'origine au lieu d'en renvoyer une copie."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "REDOC",
+      "clue": "Générateur de pages de documentation à partir d'un fichier OpenAPI",
+      "alt": [
+        "Outil qui met en page une spécification sur trois panneaux, sans édition"
+      ],
+      "fact": "Une page statique peut être produite à partir d'un fichier OpenAPI, sans serveur d'API nécessaire."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "AVRO",
+      "clue": "Sérialisation binaire dont le schéma est écrit en JSON.",
+      "alt": [
+        "`.avsc` : le fichier de schéma de ce format."
+      ],
+      "fact": "Un fichier Avro embarque son schéma : on peut le relire même si le code a changé."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "OPENAPI",
-      "clue": "Fichier YAML ou JSON qui décrit chaque adresse, paramètre et réponse.",
+      "row": 3,
+      "col": 8,
+      "answer": "DOT",
+      "clue": "`api.example.com.` : chaque ___ sépare un niveau DNS.",
       "alt": [
-        "La spécification standard pour décrire une API REST."
+        "Séparateur dans `user.address.city`, en anglais."
       ],
-      "fact": "On peut l'écrire avant le code : c'est l'approche « contract first »."
+      "fact": "Dans un nom de domaine, le plus général est à droite : on lit de droite à gauche."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 9,
-      "col": 9,
-      "answer": "UUID",
-      "clue": "La doc montre son format : 36 caractères avec des tirets.",
+      "row": 5,
+      "col": 7,
+      "answer": "CREATE",
+      "clue": "Opération CRUD qui ajoute un enregistrement, souvent envoyée en POST",
       "alt": [
-        "Identifiant aléatoire de 128 bits."
+        "Premier verbe du CRUD, avec lire, mettre à jour et supprimer"
       ],
-      "fact": "On le valide côté serveur avant de chercher en base."
+      "fact": "CRUD désigne les quatre opérations de base : Create, Read, Update, Delete."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 10,
-      "col": 2,
-      "answer": "PORTAIL",
-      "clue": "Site qui réunit la doc, les clés et les exemples d'une API publique.",
+      "row": 6,
+      "col": 0,
+      "answer": "PORTAL",
+      "clue": "Espace web qui réunit documentation, clés d'accès et tutoriels pour développeurs",
       "alt": [
-        "La vitrine d'une API pour les développeurs qui l'utilisent."
+        "Page d'accueil où un développeur s'inscrit et récupère ses identifiants"
       ],
-      "fact": "On y crée souvent sa clé d'accès en quelques clics."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "EXEMPLE",
-      "clue": "Une requête et sa réponse réelles, prêtes à copier : la partie la plus lue d'une doc.",
-      "alt": [
-        "Ce que cherchent d'abord les développeurs dans une doc, avant le texte."
-      ],
-      "fact": "OpenAPI permet d'en attacher plusieurs à chaque réponse."
+      "fact": "Beaucoup de portails proposent un bac à sable pour tester les appels avant la production."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 15,
-      "col": 1,
-      "answer": "VERSIONING",
-      "clue": "`/v1/` puis `/v2/` : faire évoluer l'API sans casser les anciens clients.",
+      "row": 7,
+      "col": 9,
+      "answer": "STUB",
+      "clue": "Réponse d'API factice et figée, pour coder l'interface avant que le serveur existe.",
       "alt": [
-        "Garder plusieurs versions d'une API en service en même temps."
+        "WireMock : `___For(get(\"/users\"))` simule une API HTTP."
       ],
-      "fact": "Certaines API le font par en-tête ou par date plutôt que dans l'adresse."
+      "fact": "Dans la terminologie de Martin Fowler, un stub renvoie des réponses figées, alors qu'un mock vérifie les appels."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "SLOT",
+      "clue": "Dans un Web Component, la place laissée au contenu fourni par la page (balise)",
+      "alt": [
+        "`<___ name=\"titre\">Sans titre</___>` : texte par défaut d'un composant web"
+      ],
+      "fact": "Le contenu projeté reste dans le DOM de la page, dont le CSS continue de le styler."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "BETA",
+      "clue": "`/v1___/models` : un chemin d'API encore à l'essai, susceptible de changer.",
+      "alt": [
+        "Canal d'un navigateur qui teste la prochaine version avant sa sortie pour tous."
+      ],
+      "fact": "Dans l'alphabet grec, alpha est suivi de bêta, d'où ces noms pour les phases de test."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "SLA",
+      "clue": "Contrat d'une API payante : disponibilité promise et pénalités si elle n'est pas tenue.",
+      "alt": [
+        "`99,9 %` d'uptime garanti par écrit au client d'une API : clause de ce contrat."
+      ],
+      "fact": "Une disponibilité de 99,9 % autorise environ 8 h 45 d'indisponibilité par an."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "BULK",
+      "clue": "Opération groupée qui envoie plusieurs enregistrements en un seul appel",
+      "alt": [
+        "Envoi d'un lot d'éléments en une requête, plutôt qu'un par un"
+      ],
+      "fact": "Les API d'import en masse peuvent renvoyer le statut 207 pour détailler le succès de chaque élément."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "SUNSET",
+      "clue": "Date annoncée à partir de laquelle une version d'API ne sera plus servie",
+      "alt": [
+        "Fin de vie programmée d'une fonctionnalité, annoncée avant sa suppression"
+      ],
+      "fact": "L'en-tête HTTP Sunset indique aux clients la date prévue de retrait d'une ressource."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 9,
+      "answer": "ENUM",
+      "clue": "`\"status\": { \"___\": [\"open\", \"closed\"] }` dans un JSON Schema.",
+      "alt": [
+        "OpenAPI : au lieu d'un `string` libre, ce mot-clé n'autorise que la liste donnée."
+      ],
+      "fact": "En Java, un enum est une classe à part entière, pas une simple constante entière."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "COMPONENT",
+      "clue": "Brique d'interface isolée, avec sa structure et son style, réutilisable",
+      "alt": [
+        "Élément d'interface encapsulé, réutilisable dans plusieurs pages"
+      ],
+      "fact": "Les Web Components reposent sur trois standards : Custom Elements, Shadow DOM et HTML Templates."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "SUMMARY",
+      "clue": "Balise `<___>` : le titre cliquable d'un bloc `<details>`.",
+      "alt": [
+        "OpenAPI : champ `___` qui décrit une opération en une ligne dans la doc."
+      ],
+      "fact": "En HTML, la balise summary s'utilise dans details pour afficher un titre cliquable."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "BRUNO",
+      "clue": "Client d'API open source dont les requêtes sont stockées dans des fichiers",
+      "alt": [
+        "Alternative à Postman qui versionne ses requêtes dans le dépôt Git"
+      ],
+      "fact": "Bruno stocke ses collections dans des fichiers texte, ce qui facilite leur versionnement avec Git."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "PACT",
+      "clue": "Contrat de test entre client et fournisseur, vérifié de chaque côté",
+      "alt": [
+        "Test où le consommateur d'une API écrit ses attentes, vérifiées côté fournisseur"
+      ],
+      "fact": "Pact existe aujourd'hui en plusieurs langages, pour vérifier les mêmes contrats entre services."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "MODEL",
+      "clue": "Description réutilisable de la forme d'un objet échangé avec l'API",
+      "alt": [
+        "Gabarit décrivant les champs et types d'un objet JSON échangé avec l'API"
+      ],
+      "fact": "Les schémas OpenAPI s'inspirent de JSON Schema, un standard de description de données."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "CASSANT",
-      "clue": "Se dit d'un changement qui oblige les clients à modifier leur code.",
+      "col": 3,
+      "answer": "DEFAULT",
+      "clue": "Valeur de repli utilisée quand le client n'en envoie aucune",
       "alt": [
-        "Breaking change, en français : renommer un champ en est un."
+        "Réglage pris en compte si l'utilisateur n'en précise pas un autre"
       ],
-      "fact": "On le réserve à une nouvelle version majeure de l'API."
+      "fact": "En JavaScript, la valeur par défaut d'un paramètre s'applique seulement si l'argument vaut undefined."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "POSTMAN",
-      "clue": "Application pour composer des requêtes, les ranger en collections et les partager.",
+      "row": 0,
+      "col": 8,
+      "answer": "READER",
+      "clue": "Logiciel d'assistance qui lit une page à voix haute",
       "alt": [
-        "Le facteur, en anglais : l'outil qui envoie vos requêtes d'essai."
+        "Outil d'accessibilité qui annonce les boutons et liens d'une page"
       ],
-      "fact": "Ses collections peuvent tourner en CI avec l'outil en ligne de commande Newman."
+      "fact": "Les lecteurs d'écran s'appuient sur l'arbre d'accessibilité, pas directement sur le rendu visuel."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "CONTRACT",
+      "clue": "`openapi.yaml` sert de ___ entre front et back.",
+      "alt": [
+        "« ___ testing » : vérifier que client et serveur s'accordent."
+      ],
+      "fact": "Dans les tests « consumer-driven », chaque client écrit les attentes que le serveur doit respecter."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "RESSOURCE",
-      "clue": "La doc la décrit avec son schéma : ses champs et leurs types.",
+      "row": 1,
+      "col": 0,
+      "answer": "OKHTTP",
+      "clue": "Bibliothèque Java de Square pour les appels réseau, très répandue sur Android",
       "alt": [
-        "Livre, commande, client : ce que nomme une adresse d'API."
+        "Client HTTP de Square, qui réutilise les connexions et gère un cache"
       ],
-      "fact": "Elle n'a pas à ressembler à une table de la base de données."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "COMPATIBLE",
-      "clue": "Ajouter un champ facultatif l'est ; en renommer un ne l'est pas.",
-      "alt": [
-        "Se dit d'un changement qui ne casse aucun client existant."
-      ],
-      "fact": "Les clients doivent ignorer les champs qu'ils ne connaissent pas pour que ça marche."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 4,
-      "col": 11,
-      "answer": "ENDPOINT",
-      "clue": "Chaque entrée de la doc en décrit un : méthode, chemin, réponses.",
-      "alt": [
-        "`GET /livres/{id}` : un ___ documenté."
-      ],
-      "fact": "Un bon titre dit ce qu'il fait, pas seulement son chemin."
+      "fact": "OkHttp est développé par Square et sert de base à Retrofit."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 5,
-      "col": 0,
-      "answer": "SWAGGER",
-      "clue": "Nom d'origine de la spécification de description d'API, et de son interface web.",
+      "row": 3,
+      "col": 5,
+      "answer": "RAML",
+      "clue": "Langage de description d'API écrit en YAML, concurrent d'OpenAPI",
       "alt": [
-        "`/___-ui.html` : la page qui liste les adresses d'une API Spring et permet de les essayer."
+        "Format YAML qui décrit ressources et méthodes d'une API"
       ],
-      "fact": "La spécification a été donnée à la Linux Foundation en 2015 et renommée OpenAPI."
+      "fact": "RAML signifie RESTful API Modeling Language."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "DEPRECIE",
-      "clue": "`deprecated: true` : encore là, mais à ne plus utiliser.",
+      "row": 3,
+      "col": 12,
+      "answer": "FEEDBACK",
+      "clue": "Retour visible d'une interface après un clic : spinner, bouton enfoncé (anglais).",
       "alt": [
-        "Se dit d'une adresse qu'on garde un temps avant de la retirer."
+        "Bootstrap : la classe `invalid-___` affiche le message d'erreur sous un champ."
       ],
-      "fact": "On l'annonce avec une date de retrait pour laisser le temps de migrer."
+      "fact": "Au-delà d'environ un dixième de seconde sans réaction, une interface semble moins directe."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "COLLECTION",
+      "clue": "Groupe de requêtes d'API sauvegardées pour les rejouer, dans Postman",
+      "alt": [
+        "Ensemble ordonné de requêtes partageable avec une équipe"
+      ],
+      "fact": "Postman peut exporter une collection au format JSON pour la partager ou la versionner."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "RELEASE",
+      "clue": "`GET /repos/{owner}/{repo}/___s/latest` : la dernière version publiée.",
+      "alt": [
+        "`element.___PointerCapture(id)` : l'élément rend la main sur le pointeur."
+      ],
+      "fact": "Dans le versionnage sémantique, incrémenter la version majeure signale un changement incompatible."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 12,
-      "col": 10,
-      "answer": "SLUG",
-      "clue": "La doc précise s'il peut changer quand le titre change.",
+      "row": 6,
+      "col": 4,
+      "answer": "ACTION",
+      "clue": "Dans Redux, objet décrivant un changement d'état, envoyé au store",
       "alt": [
-        "Morceau d'adresse lisible, tiré d'un titre."
+        "Dans Redux, message qu'un composant envoie pour déclencher une mise à jour"
       ],
-      "fact": "S'il change, on garde l'ancien en redirection pour ne pas casser les liens."
+      "fact": "Dans Redux, une action est un simple objet JavaScript qui doit contenir une propriété type."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "STABLE",
+      "clue": "Canal grand public d'un navigateur, à l'opposé des canaux Beta et Canary (anglais).",
+      "alt": [
+        "Étiquette d'une version d'API sur laquelle les clients peuvent compter (anglais)."
+      ],
+      "fact": "Le versionnage sémantique ne garantit la compatibilité qu'à partir de la version 1.0.0."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "SERVERS",
+      "clue": "Clé OpenAPI listant les URL de base où joindre l'API",
+      "alt": [
+        "Liste d'URL de base, par exemple production et test, déclarée dans le fichier"
+      ],
+      "fact": "Dans OpenAPI, un même fichier peut déclarer plusieurs serveurs, par exemple production et préproduction."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 5,
+      "answer": "SUPPORT",
+      "clue": "Assistance fournie aux clients d'une API, parfois payante, avec délais",
+      "alt": [
+        "Aide technique et canaux de contact proposés par un éditeur"
+      ],
+      "fact": "Un contrat de support peut prévoir un délai de réponse garanti selon la gravité."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "METHOD",
+      "clue": "GET ou POST dans une requête : le verbe, distinct de l'URL (terme anglais)",
+      "alt": [
+        "`fetch(url, { ___: 'DELETE' })` : l'option qui remplace le GET par défaut"
+      ],
+      "fact": "Le verbe est sensible à la casse : pour HTTP, `get` n'est pas la même chose que `GET`."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "FORMAT",
+      "clue": "Type MIME d'un corps de réponse, comme application/json, dans Content-Type",
+      "alt": [
+        "Structure textuelle d'un message échangé, déclarée par le serveur"
+      ],
+      "fact": "Un type MIME se compose d'un type et d'un sous-type séparés par une barre oblique, comme text/html."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 8,
+      "answer": "EMBED",
+      "clue": "Balise HTML qui affiche un contenu externe dans la page",
+      "alt": [
+        "Élément HTML vide, sans balise fermante, pour insérer un PDF ou un autre contenu"
+      ],
+      "fact": "La balise embed est une balise vide : elle n'accepte aucun contenu entre ses balises."
     }
   ]
 }

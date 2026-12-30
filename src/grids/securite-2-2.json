@@ -5,162 +5,78 @@
   "grid": 2,
   "title": "Les injections",
   "branch": "fix/saisie",
-  "dense": true,
-  "width": 11,
-  "height": 16,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "ASSAINIR",
+    "answer": "SANITIZE",
     "clue": "Nettoyer une entrée avant usage : retirer ou neutraliser ce qui est dangereux.",
     "fact": "On assainit pour un contexte précis : ce qui est sûr en HTML ne l'est pas forcément en SQL.",
     "cells": [
       [
-        6,
-        9
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        2,
-        7
-      ],
-      [
-        15,
-        4
-      ],
-      [
         9,
-        4
+        11
       ],
       [
-        12,
-        5
+        1,
+        1
       ],
       [
-        2,
-        3
+        17,
+        1
       ],
       [
         0,
-        9
+        8
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        4,
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 0,
-      "answer": "CONCATENER",
-      "clue": "Coller une saisie dans une chaîne SQL : la cause de presque toutes les injections.",
+      "col": 7,
+      "answer": "CIPHER",
+      "clue": "Algorithme de chiffrement : réversible avec la clé, contrairement au hachage.",
       "alt": [
-        "`\"... WHERE nom = '\" + nom + \"'\"` : ce qu'il ne faut jamais faire."
+        "`___.getInstance(...)` en Java."
       ],
-      "fact": "Un ORM n'en protège pas si l'on écrit soi-même des requêtes en assemblant des textes."
-    },
-    {
-      "number": 3,
-      "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "SQLI",
-      "clue": "`' OR 1=1 --` dans le champ identifiant : l'abréviation de cette attaque.",
-      "alt": [
-        "Injection dans une requête de base de données, en quatre lettres."
-      ],
-      "fact": "Elle figure parmi les grands risques du Web depuis le premier classement, en 2003."
+      "fact": "Le mot vient de l'arabe « sifr », qui a aussi donné « chiffre » et « zéro »."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 2,
-      "col": 6,
-      "answer": "SSTI",
-      "clue": "`{{7*7}}` affiche 49 : le moteur de modèles exécute ce que l'utilisateur a écrit.",
+      "row": 1,
+      "col": 0,
+      "answer": "PADDING",
+      "clue": "Remplissage qui porte un message à la taille d'un bloc, avant chiffrement.",
       "alt": [
-        "Injection dans un moteur de gabarits côté serveur, en sigle."
+        "___ oracle : une erreur trop bavarde aide à déchiffrer un message CBC."
       ],
-      "fact": "Dans Thymeleaf ou Jinja, elle peut aller jusqu'à exécuter des commandes."
+      "fact": "Un message dont la taille tombe juste reçoit quand même un bloc entier de remplissage."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "PLACEHOLDER",
-      "clue": "Le `?` d'une requête préparée : la valeur viendra séparément, jamais collée au SQL.",
-      "alt": [
-        "Emplacement réservé dans une requête, rempli plus tard par une valeur."
-      ],
-      "fact": "La base reçoit d'abord la structure, puis les valeurs : elles ne peuvent plus changer le sens."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 6,
-      "col": 8,
-      "answer": "WAF",
-      "clue": "Pare-feu applicatif qui filtre les requêtes HTTP suspectes devant le site.",
-      "alt": [
-        "Web Application Firewall, en sigle."
-      ],
-      "fact": "Il gagne du temps face à une faille connue, mais ne remplace pas un code correct."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "DENYLIST",
-      "clue": "Liste de motifs interdits : toujours incomplète, un attaquant trouve une variante.",
-      "alt": [
-        "Bloquer `<script>` mais oublier `<img onerror=…>` : le défaut de cette approche."
-      ],
-      "fact": "On la préfère en complément, jamais comme seule défense."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 12,
-      "col": 1,
-      "answer": "CANONIQUE",
-      "clue": "Forme ___ : décoder et normaliser une entrée avant de la vérifier.",
-      "alt": [
-        "`..%2f` et `../` doivent être ramenés à la même forme avant le contrôle."
-      ],
-      "fact": "Vérifier avant de décoder laisse passer les doubles encodages."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 15,
-      "col": 3,
-      "answer": "PAREFEU",
-      "clue": "Le réseau seul ne bloque pas une injection : elle passe sur le port 443 autorisé.",
-      "alt": [
-        "Filtre réseau qui autorise ou bloque des connexions."
-      ],
-      "fact": "Il ne lit pas le contenu applicatif d'une requête HTTPS."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 7,
-      "answer": "NOSQL",
-      "clue": "`{\"$ne\": null}` envoyé comme mot de passe à une base MongoDB : injection de ce type.",
-      "alt": [
-        "Les bases de documents ont aussi leurs injections : celles-ci."
-      ],
-      "fact": "Passer un objet là où l'on attend un texte suffit parfois à tout contourner."
-    },
-    {
-      "number": 4,
-      "dir": "down",
       "row": 2,
-      "col": 2,
+      "col": 7,
       "answer": "LDAP",
       "clue": "Annuaire d'entreprise interrogé avec des filtres comme `(uid=*)`, injectable lui aussi.",
       "alt": [
@@ -169,76 +85,356 @@
       "fact": "Un `*` mal échappé dans un filtre peut renvoyer tous les comptes de l'annuaire."
     },
     {
-      "number": 6,
-      "dir": "down",
-      "row": 3,
-      "col": 10,
-      "answer": "CRLF",
-      "clue": "`%0d%0a` dans un paramètre ajoute un faux en-tête HTTP à la réponse.",
-      "alt": [
-        "Retour chariot et saut de ligne : injectés, ils découpent une réponse HTTP."
-      ],
-      "fact": "Ces deux caractères terminent chaque ligne d'en-tête ; en glisser un permet d'en inventer."
-    },
-    {
       "number": 8,
-      "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "EXPLOIT",
-      "clue": "sqlmap en génère pour toi, une fois l'injection trouvée.",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "ISSUER",
+      "clue": "Champ `iss` d'un jeton : qui l'a émis, et non à qui il est destiné.",
       "alt": [
-        "Méthode prête à l'emploi pour tirer parti d'un défaut."
+        "Autorité de certification inscrite comme émettrice d'un certificat."
       ],
-      "fact": "En publier un sans prévenir l'éditeur met tous ses clients en danger."
+      "fact": "Une API doit comparer ce champ à une valeur attendue avant de faire confiance à la signature."
     },
     {
       "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "MIME",
+      "clue": "`X-Content-Type-Options: nosniff` interdit de deviner un autre type ___ que l'annoncé.",
+      "alt": [
+        "« ___ sniffing » : un faux `.jpg` interprété comme une page piégée."
+      ],
+      "fact": "Le sigle signifie Multipurpose Internet Mail Extensions : il vient du courrier électronique."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "TROJAN",
+      "clue": "Il compte sur la victime pour l'installer, alors que le ver se propage seul.",
+      "alt": [
+        "Malveillant déguisé en logiciel légitime, sans se répliquer."
+      ],
+      "fact": "Dans la légende grecque, ce sont les Troyens eux-mêmes qui font entrer le cheval dans la ville."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 9,
+      "answer": "GCM",
+      "clue": "Mode authentifié à compteur de Galois : le choix courant avec AES, loin devant CBC.",
+      "alt": [
+        "Sigle final de `AES/___/NoPadding`."
+      ],
+      "fact": "Réutiliser son vecteur initial avec la même clé peut permettre de forger des messages."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "CNIL",
+      "clue": "Sigle du gendarme français des données, à distinguer de l'ANSSI, chargée des attaques.",
+      "alt": [
+        "En France, c'est à elle qu'on signale une violation de données personnelles."
+      ],
+      "fact": "Elle est née en 1978, quarante ans avant le RGPD, après le scandale du fichier SAFARI."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 9,
+      "col": 10,
+      "answer": "RSA",
+      "clue": "Sigle asymétrique fondé sur la factorisation, à l'inverse d'ECC sur les courbes.",
+      "alt": [
+        "`ssh-keygen -t ___ -b 4096`"
+      ],
+      "fact": "Un ordinateur quantique assez puissant le casserait avec l'algorithme de Shor."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "SHA",
+      "clue": "Sigle de « Secure Hash Algorithm », la famille standard d'empreintes.",
+      "alt": [
+        "`___-3` repose sur une construction nommée Keccak, choisie par concours."
+      ],
+      "fact": "Git identifie historiquement chaque commit par une empreinte SHA-1."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "CONCAT",
+      "clue": "Coller une saisie dans une chaîne SQL : la cause de presque toutes les injections.",
+      "alt": [
+        "`\"... WHERE nom = '\" + nom + \"'\"` : ce qu'il ne faut jamais faire."
+      ],
+      "fact": "Un ORM n'en protège pas si l'on écrit soi-même des requêtes en assemblant des textes."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "UPLOAD",
+      "clue": "Envoi d'un fichier vers le serveur : extension et contenu sont à contrôler.",
+      "alt": [
+        "File ___ : formulaire risqué si un `.php` peut être exécuté ensuite."
+      ],
+      "fact": "L'en-tête `Content-Type` du fichier envoyé est choisi par le client : il ne prouve rien."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "GRANT",
+      "clue": "Ordre SQL qui accorde un droit, l'inverse de `REVOKE`.",
+      "alt": [
+        "`___ SELECT ON factures TO lecteur;`"
+      ],
+      "fact": "Avec `WITH GRANT OPTION`, le bénéficiaire peut à son tour transmettre le droit."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 8,
+      "answer": "TOKEN",
+      "clue": "Il est émis après la preuve d'identité, et évite de renvoyer le mot de passe.",
+      "alt": [
+        "Ce qui suit `Authorization: Bearer`."
+      ],
+      "fact": "« Bearer » veut dire porteur : quiconque le détient peut s'en servir, comme un billet de banque."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "ZERODAY",
+      "clue": "Faille exploitée avant que l'éditeur ait un correctif, et non faute de mise à jour.",
+      "alt": [
+        "Les défenseurs n'ont eu aucun délai pour la corriger avant son exploitation."
+      ],
+      "fact": "Certaines failles de ce genre visant les téléphones se revendent plus d'un million de dollars."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 4,
+      "answer": "SUBJECT",
+      "clue": "Celui qui demande l'accès (personne ou service), face à l'objet demandé.",
+      "alt": [
+        "En anglais, le `sub` d'un jeton est l'abréviation de ce mot."
+      ],
+      "fact": "Le sujet n'est pas forcément un humain : un service ou un script en est un aussi."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "TIMEOUT",
+      "clue": "Fin de session déclenchée par le temps, sans action de l'utilisateur.",
+      "alt": [
+        "Session ___ : la durée d'inactivité au-delà de laquelle il faut se reconnecter."
+      ],
+      "fact": "Il en faut souvent deux : un pour l'inactivité et un autre, absolu, même si l'on reste actif."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "PHARMING",
+      "clue": "Détourner vers un faux site même quand la victime tape la bonne adresse.",
+      "alt": [
+        "Contrairement au phishing, aucun lien piégé : la résolution de noms est faussée."
+      ],
+      "fact": "Il peut passer par le routeur de la maison : un DNS modifié trompe tous les appareils du foyer."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "REUSE",
+      "clue": "Password ___ : le même secret sur plusieurs sites, carburant du credential stuffing.",
+      "alt": [
+        "Verbe anglais : resservir un identifiant ou une clé déjà utilisé."
+      ],
+      "fact": "Une fuite chez un petit forum peut ainsi ouvrir une boîte mail, puis tous les comptes qui en dépendent."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "POISONING",
+      "clue": "Cache ___ : faire stocker une réponse piégée, servie ensuite à d'autres.",
+      "alt": [
+        "DNS ___ : glisser une fausse adresse dans la mémoire d'un résolveur."
+      ],
+      "fact": "En 2008, Dan Kaminsky a montré une faille DNS de ce type qui a mobilisé tout Internet."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "DNS",
+      "clue": "Son empoisonnement mène à un faux serveur, même avec la bonne adresse tapée.",
+      "alt": [
+        "`___SEC` signe les réponses pour empêcher qu'on les falsifie."
+      ],
+      "fact": "Par défaut, ses requêtes circulent en clair : DoH et DoT servent à les chiffrer."
+    },
+    {
+      "number": 10,
       "dir": "down",
       "row": 4,
-      "col": 6,
-      "answer": "OWASP",
-      "clue": "Communauté qui classe l'injection parmi les risques majeurs du Web.",
+      "col": 11,
+      "answer": "MITM",
+      "clue": "Sigle : l'attaquant s'intercale entre les deux parties et peut modifier les échanges.",
       "alt": [
-        "Son Top 10 est la référence des risques des applications web."
+        "Sigle anglais de « l'homme du milieu »."
       ],
-      "fact": "Elle publie aussi des aide-mémoire gratuits, les Cheat Sheets."
+      "fact": "Sur un Wi-Fi public, TLS avec certificat vérifié bloque ce scénario, sauf si l'on ignore l'alerte."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 6,
-      "col": 9,
-      "answer": "AVEUGLE",
-      "clue": "Injection ___ : rien ne s'affiche, on devine la réponse au temps ou au comportement.",
+      "row": 5,
+      "col": 6,
+      "answer": "DOWNLOAD",
+      "clue": "Transfert du serveur vers ta machine : vérifie sa source et son empreinte.",
       "alt": [
-        "`SLEEP(5)` injecté : si la page met cinq secondes, la brèche existe."
+        "Drive-by ___ : un fichier arrive rien qu'en visitant une page piégée."
       ],
-      "fact": "On extrait ainsi une base entière, un bit à la fois."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 10,
-      "col": 2,
-      "answer": "XPATH",
-      "clue": "Langage de requête sur des documents XML, injectable comme SQL.",
-      "alt": [
-        "`//user[name='...']` : ce langage interroge un fichier XML."
-      ],
-      "fact": "Il n'a pas de requêtes préparées partout : il faut encoder les valeurs à la main."
+      "fact": "Beaucoup de projets publient une empreinte SHA-256 à côté du fichier pour détecter toute altération."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 10,
-      "col": 6,
-      "answer": "FAILLE",
-      "clue": "Une injection en est une : le code mélange données et instructions.",
+      "row": 7,
+      "col": 10,
+      "answer": "CERT",
+      "clue": "Fichier signé par une autorité : il lie une clé publique à un nom de domaine.",
       "alt": [
-        "Erreur de conception ou de code qui ouvre une brèche."
+        "`openssl x509` permet d'en lire les dates et le sujet."
       ],
-      "fact": "Chaque nouvelle reçoit un identifiant public quand elle est connue."
+      "fact": "Ceux de Let's Encrypt ne vivent que quelques mois au plus : le renouvellement doit être automatisé."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "LOCKOUT",
+      "clue": "Account ___ : compte bloqué après trop d'échecs de connexion.",
+      "alt": [
+        "Blocage d'un compte, plus brutal qu'un simple ralentissement des essais."
+      ],
+      "fact": "Mal réglé, il devient une arme : un attaquant bloque exprès les comptes des autres."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "WAF",
+      "clue": "Pare-feu applicatif qui filtre les requêtes HTTP suspectes devant le site.",
+      "alt": [
+        "Web Application Firewall, en sigle."
+      ],
+      "fact": "Il gagne du temps face à une faille connue, mais ne remplace pas un code correct."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "PAYLOAD",
+      "clue": "Partie utile d'une attaque : ce qui agit une fois la faille atteinte.",
+      "alt": [
+        "`<script>alert(1)</script>` dans un champ de test XSS en est un."
+      ],
+      "fact": "La deuxième partie d'un JWT porte aussi ce nom, et elle est lisible par tous."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "SMUGGLING",
+      "clue": "Request ___ : deux serveurs découpent différemment une même requête HTTP.",
+      "alt": [
+        "Contrebande de requêtes, née d'un désaccord entre proxy et serveur."
+      ],
+      "fact": "Le conflit classique oppose `Content-Length` et `Transfer-Encoding`."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "AUTHZ",
+      "clue": "Abréviation de l'étape « as-tu le droit ? », après « qui es-tu ? ».",
+      "alt": [
+        "Son échec donne un 403, pas un 401."
+      ],
+      "fact": "Le contrôle d'accès défaillant occupe la première place du Top 10 OWASP 2021.",
+      "confusion": {
+        "with": "AUTHENTICATE",
+        "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."
+      }
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 12,
+      "col": 11,
+      "answer": "QUERY",
+      "clue": "Requête adressée à une base ; en la concaténant, on ouvre la porte à l'injection.",
+      "alt": [
+        "`SELECT * FROM users` en est une."
+      ],
+      "fact": "Le « Q » de SQL vient précisément de ce mot : Structured Query Language."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 6,
+      "answer": "ECB",
+      "clue": "Mode sans vecteur initial, qui laisse voir les motifs du message clair.",
+      "alt": [
+        "Sigle du mode le plus naïf : chaque bloc est chiffré isolément."
+      ],
+      "fact": "L'image d'un manchot chiffrée avec ce mode reste parfaitement reconnaissable."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "DAC",
+      "clue": "Modèle où le propriétaire d'un objet choisit qui y accède, à l'inverse de MAC.",
+      "alt": [
+        "Sigle anglais du contrôle d'accès discrétionnaire, comme `chmod`."
+      ],
+      "fact": "Un programme lancé par vous hérite de vos droits : un malveillant peut donc partager vos fichiers."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: NAMESPACE
 titre: Namespace
 niveau: 3
-voir_aussi: [KUBERNETES, POD, SECRET]
+voir_aussi: [POD, SECRET]
 docs:
   - titre: Documentation Kubernetes – Namespaces
     url: https://kubernetes.io/fr/docs/concepts/overview/working-with-objects/namespaces/

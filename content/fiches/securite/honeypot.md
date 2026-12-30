@@ -2,7 +2,7 @@
 mot: HONEYPOT
 titre: Pot de miel
 niveau: 3
-voir_aussi: [TEMOIN, SIEM, LATERAL]
+voir_aussi: [CANARY, SIEM, LATERAL]
 docs:
   - titre: Wikipédia – Honeypot
     url: https://fr.wikipedia.org/wiki/Honeypot

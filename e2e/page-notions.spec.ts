@@ -33,33 +33,24 @@ test("aucune notion : seulement la jauge et la prise vide, « Jouer » mène à 
   await expect(page.locator("main.notions .np-grade")).toHaveCount(0); // #562 le grade reste sur l'accueil et le profil
   await expect(page.locator(".np-card h2, .np-card button, .np-card a, button.notion")).toHaveCount(0);
   await expect(page.locator(".np-gauge")).toBeVisible();
-  await expect(page.locator(".np-socket")).toContainText(`${motsOf("poo", 1).length}à trouver`);
+  await expect(page.locator(".np-socket")).toContainText(`${motsOf("git", 1).length}à trouver`);
   await expect(page.locator("main.notions")).not.toContainText(/Héritage|Polymorphisme/);
   await page.locator("main.notions").getByRole("link", { name: /Jouer/ }).click();
-  await expect(page).toHaveURL(/#\/poo\/1$/);
+  await expect(page).toHaveURL(/#\/git\/1$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
-test("lien depuis l'accueil avec compteur", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
-  await page.goto("./#/");
-  const link = page.getByRole("link", { name: /^Notions/ });
-  await expect(link).toContainText("0/5 → Stagiaire");
-  await link.click();
-  await expect(page).toHaveURL(/#\/notions$/);
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
-  await expect(page.locator(".gitgraph")).toBeVisible();
-});
-
-test("après une partie : puces « nouvelles », fiche ouverte depuis la page, lien de fin de partie", async ({ page }) => {
+test("après une partie : puces « nouvelles », fiche ouverte depuis la page", async ({ page }) => {
   await open(page, g1);
   for (const w of ordered(g1)) await solveWord(page, g1, w);
   await guessMystery(page, g1.mystery.answer);
   const end = page.locator("dialog.end");
   await expect(end).toBeVisible();
-  await end.getByRole("link", { name: /nouvelles? notions?/ }).click();
+  await end.getByRole("link", { name: "Retour aux branches" }).click(); // #679 les Notions s'ouvrent depuis l'accueil
+  await page.getByRole("link", { name: /^Notions/ }).click();
   await expect(page).toHaveURL(/#\/notions$/);
   await expect(end).toHaveCount(0);
+  await page.locator('.np-branch[data-theme="poo"]').click();
 
   const answers = new Set([...g1.words.map((w) => w.answer), g1.mystery.answer]);
   const level1 = motsOf("poo", 1);
@@ -73,18 +64,14 @@ test("après une partie : puces « nouvelles », fiche ouverte depuis la page, l
   const fresh = page.getByRole("button", { name: /, à tester, nouvelle$/ });
   await expect(fresh).toHaveCount(inLevel1);
 
-  const heritage = page.locator('button.notion[data-title="Héritage"]');
-  await heritage.click();
-  await expect(page.locator(".fiche-panel h2")).toHaveText("Héritage");
+  const iface = page.locator('button.notion[data-title="Interface"]');
+  await iface.click();
+  await expect(page.locator(".fiche-panel h2")).toHaveText("Interface");
   await page.getByRole("button", { name: "Fermer la fiche" }).click();
   await expect(page.locator(".fiche-overlay")).toHaveCount(0);
-  await expect(heritage).toBeFocused();
-  await expect(heritage).toHaveAttribute("aria-label", "Héritage, à tester"); // lue
+  await expect(iface).toBeFocused();
+  await expect(iface).toHaveAttribute("aria-label", "Interface, à tester"); // lue
   await expect(fresh).toHaveCount(inLevel1 - 1);
-
-  // l'accueil reflète la progression
-  await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /^Notions/ })).toContainText("→");
 });
 
 test("choix de la branche : puce avec logo, branche retenue", async ({ page }) => {
@@ -107,8 +94,8 @@ test("choix de la branche : puce avec logo, branche retenue", async ({ page }) =
 });
 
 test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N autres notions »", async ({ page }) => {
-  const l1 = motsOf("poo", 1), l2 = motsOf("poo", 2);
-  await seedNotions(page, { poo: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
+  const l1 = motsOf("git", 1), l2 = motsOf("git", 2);
+  await seedNotions(page, { git: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
   await page.goto("./#/notions");
   const tabs = page.getByRole("tab");
   await expect(tabs).toHaveCount(3);
@@ -136,14 +123,14 @@ test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N aut
 
 test("notions débloquées avant la mise à jour : comptées comme lues", async ({ page }) => {
   // pas encore de liste « lues » : tout ce qui est déjà débloqué est considéré comme lu
-  await seedNotions(page, { poo: motsOf("poo", 1).slice(0, 4) });
+  await seedNotions(page, { git: motsOf("git", 1).slice(0, 4) });
   await page.goto("./#/notions");
   await expect(page.locator("button.notion")).toHaveCount(4);
   await expect(page.locator("main.notions")).not.toContainText("nouvelle");
 });
 
 test("git grep : cherche les notions trouvées de toutes les branches, sans accents", async ({ page }) => {
-  await seedNotions(page, { poo: ["HERITAGE"], git: ["COMMIT", "MERGE"] });
+  await seedNotions(page, { poo: ["INHERITANCE"], git: ["COMMIT", "MERGE"] });
   await page.goto("./#/notions");
   const input = page.getByRole("searchbox", { name: "Chercher une notion trouvée" });
   await input.fill("herit");
@@ -157,17 +144,4 @@ test("git grep : cherche les notions trouvées de toutes les branches, sans acce
   await expect(page.locator(".fiche-panel h2")).toHaveText("Commit");
   await page.keyboard.press("Escape");
   await expect(input).toBeFocused();
-});
-
-test("#435 retour à l'accueil : la carte « +N » file dans le bouton Notions, une seule fois", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
-  await seedNotions(page, { poo: motsOf("poo", 1).slice(0, 3) }, { "merge-conflict:notions-home:v1": "1" });
-  await page.goto("./#/");
-  const link = page.getByRole("link", { name: /^Notions/ });
-  await expect(page.locator(".nbtn-card").first()).toBeAttached();
-  await expect(link).toContainText("3/5 → Stagiaire");
-  await expect(page.locator(".nbtn-card")).toHaveCount(0);
-  await page.reload();
-  await expect(link).toContainText("3/5 → Stagiaire");
-  await expect(page.locator(".nbtn-card")).toHaveCount(0);
 });

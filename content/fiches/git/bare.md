@@ -2,7 +2,7 @@
 mot: BARE
 titre: Dépôt nu
 niveau: 2
-voir_aussi: [REMOTE, MIRROR, SERVEUR, DOTGIT]
+voir_aussi: [REMOTE, MIRROR]
 docs:
   - titre: Documentation Git – git init
     url: https://git-scm.com/docs/git-init

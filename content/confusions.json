@@ -4,50 +4,20 @@
     {
       "theme": "poo",
       "words": [
-        "COMPOSITION",
-        "AGREGATION"
+        "OVERLOAD",
+        "OVERRIDE"
       ],
       "def": {
-        "COMPOSITION": "Le tout **crée** sa partie et la garde pour lui : quand le tout disparaît, la partie disparaît avec lui.",
-        "AGREGATION": "Le tout **reçoit** une partie qui existe déjà : quand le tout disparaît, la partie continue sa vie ailleurs."
-      },
-      "extra": {
-        "label": "qui fait le new ?",
-        "COMPOSITION": "Qui fait le `new` ? **Le tout, à l'intérieur.** UML : losange plein ◆",
-        "AGREGATION": "Qui fait le `new` ? **Quelqu'un d'autre, avant.** UML : losange vide ◇"
+        "OVERLOAD": "Plusieurs méthodes **du même nom** avec des **paramètres différents**, choisies **à la compilation**.",
+        "OVERRIDE": "Une classe fille **réécrit** une méthode héritée avec **la même signature**, choisie **à l'exécution**."
       },
       "code": {
         "label": "en Java",
-        "COMPOSITION": [
-          "class Maison {",
-          "  private final Piece salon = new Piece();",
-          "}"
-        ],
-        "AGREGATION": [
-          "class Equipe {",
-          "  Equipe(List<Dev> devs) { this.devs = devs; }",
-          "}"
-        ]
-      },
-      "memo": "**CO**mposition = **CO**nstruit dedans, **CO**ule avec le tout. **AG**régation = **A**pporté du dehors, **G**arde sa vie."
-    },
-    {
-      "theme": "poo",
-      "words": [
-        "SURCHARGE",
-        "REDEFINITION"
-      ],
-      "def": {
-        "SURCHARGE": "Plusieurs méthodes **du même nom** avec des **paramètres différents**, choisies **à la compilation**.",
-        "REDEFINITION": "Une classe fille **réécrit** une méthode héritée avec **la même signature**, choisie **à l'exécution**."
-      },
-      "code": {
-        "label": "en Java",
-        "SURCHARGE": [
+        "OVERLOAD": [
           "int aire(int c) { … }",
           "double aire(double r) { … }"
         ],
-        "REDEFINITION": [
+        "OVERRIDE": [
           "class Chat extends Animal {",
           "  @Override String crier() { return \"Miaou\"; }",
           "}"
@@ -124,32 +94,6 @@
       "memo": "pull = fetch + merge. Fetch, c'est **regarder** ; pull, c'est **prendre**."
     },
     {
-      "theme": "poo",
-      "words": [
-        "ABSTRAITE",
-        "INTERFACE"
-      ],
-      "def": {
-        "ABSTRAITE": "Classe **qu'on ne peut pas instancier**, qui peut contenir des **attributs** et du **code partagé** ; on en hérite avec `extends`.",
-        "INTERFACE": "**Contrat** listant des méthodes à fournir, **sans attribut d'instance** ; on l'implémente avec `implements`."
-      },
-      "extra": {
-        "label": "combien ?",
-        "ABSTRAITE": "**Une seule** classe mère : « est un » (un Cercle **est une** Forme).",
-        "INTERFACE": "**Plusieurs** à la fois : « sait faire » (un Canard **sait** voler)."
-      },
-      "code": {
-        "label": "en Java",
-        "ABSTRAITE": [
-          "abstract class Forme { abstract double aire(); }"
-        ],
-        "INTERFACE": [
-          "interface Volant { void voler(); }"
-        ]
-      },
-      "memo": "abstraite = **ce qu'on est** (une famille, un seul parent) ; interface = **ce qu'on sait faire** (des capacités, autant qu'on veut)."
-    },
-    {
       "theme": "git",
       "words": [
         "MERGE",
@@ -180,35 +124,6 @@
     {
       "theme": "sql",
       "words": [
-        "INDEX",
-        "CLE"
-      ],
-      "def": {
-        "INDEX": "Structure **à côté de la table** qui accélère les recherches sur une colonne ; elle n'interdit rien, sauf si on la déclare `UNIQUE`.",
-        "CLE": "Colonne (ou groupe de colonnes) qui **identifie chaque ligne** : la base **refuse** les doublons."
-      },
-      "extra": {
-        "label": "ce qui change",
-        "INDEX": "Les lectures vont plus vite, les écritures un peu moins.",
-        "CLE": "Une contrainte : un `INSERT` en double est refusé."
-      },
-      "code": {
-        "label": "en SQL",
-        "INDEX": [
-          "CREATE INDEX idx_client_nom ON client(nom);"
-        ],
-        "CLE": [
-          "CREATE TABLE client (",
-          "  id INT PRIMARY KEY,",
-          "  nom VARCHAR(50)",
-          ");"
-        ]
-      },
-      "memo": "la clé est une **règle** (qui est qui ?), l'index un **raccourci** (où le trouver ?). Une clé primaire crée son index toute seule."
-    },
-    {
-      "theme": "sql",
-      "words": [
         "WHERE",
         "HAVING"
       ],
@@ -231,44 +146,18 @@
       "memo": "ordre d'exécution : `WHERE` → `GROUP BY` → `HAVING`. WHERE trie les **lignes**, HAVING les **paquets**."
     },
     {
-      "theme": "devops",
-      "words": [
-        "IMAGE",
-        "CONTENEUR"
-      ],
-      "def": {
-        "IMAGE": "**Modèle en lecture seule** (système, dépendances, code), construit une fois avec `docker build`.",
-        "CONTENEUR": "**Instance qui tourne**, démarrée à partir d'une image, avec sa propre couche modifiable."
-      },
-      "extra": {
-        "label": "combien ?",
-        "IMAGE": "Une image peut lancer **autant de conteneurs** qu'on veut.",
-        "CONTENEUR": "Chaque conteneur a **son propre état** ; le supprimer ne touche pas l'image."
-      },
-      "code": {
-        "label": "commande",
-        "IMAGE": [
-          "docker build -t api:1.0 ."
-        ],
-        "CONTENEUR": [
-          "docker run -d api:1.0"
-        ]
-      },
-      "memo": "image = la **classe**, conteneur = l'**objet** : `docker run` fait le `new`."
-    },
-    {
       "theme": "patterns",
       "words": [
-        "DECORATEUR",
+        "DECORATOR",
         "PROXY"
       ],
       "def": {
-        "DECORATEUR": "Enveloppe un objet pour **lui ajouter** un comportement, avec la même interface ; on peut en empiler plusieurs.",
+        "DECORATOR": "Enveloppe un objet pour **lui ajouter** un comportement, avec la même interface ; on peut en empiler plusieurs.",
         "PROXY": "Se place devant un objet pour **contrôler l'accès** (droits, chargement à la demande, cache), avec la même interface."
       },
       "code": {
         "label": "en Java",
-        "DECORATEUR": [
+        "DECORATOR": [
           "InputStream in = new BufferedInputStream(",
           "    new FileInputStream(\"log.txt\")); // + un tampon"
         ],
@@ -309,84 +198,34 @@
       "memo": "on **build** souvent, on **release** quand c'est prêt : chaque release vient d'un build, pas l'inverse."
     },
     {
-      "theme": "web",
-      "words": [
-        "PUT",
-        "PATCH"
-      ],
-      "def": {
-        "PUT": "**Remplace** toute la ressource par celle envoyée : un champ absent est effacé. Idempotent.",
-        "PATCH": "**Modifie** seulement les champs envoyés : les autres restent tels quels. Pas forcément idempotent."
-      },
-      "code": {
-        "label": "en HTTP",
-        "PUT": [
-          "PUT /profils/7",
-          "{\"nom\": \"Ada\", \"ville\": \"Lyon\"}"
-        ],
-        "PATCH": [
-          "PATCH /profils/7",
-          "{\"ville\": \"Lyon\"}"
-        ]
-      },
-      "memo": "**PUT** pose une ressource entière, **PATCH** rapièce : un *patch*, c'est une pièce cousue sur un trou."
-    },
-    {
-      "theme": "web",
-      "words": [
-        "COOKIE",
-        "SESSION"
-      ],
-      "def": {
-        "COOKIE": "Petit texte gardé **par le navigateur**, renvoyé tout seul au même site à chaque requête.",
-        "SESSION": "Données gardées **par le serveur** ; le client n'en a que l'identifiant, souvent dans un cookie."
-      },
-      "extra": {
-        "label": "qui garde les données ?",
-        "COOKIE": "**Le navigateur.** L'utilisateur peut les lire et les modifier.",
-        "SESSION": "**Le serveur.** Le client ne voit que le ticket."
-      },
-      "code": {
-        "label": "en HTTP",
-        "COOKIE": [
-          "Set-Cookie: theme=sombre",
-          "Cookie: theme=sombre"
-        ],
-        "SESSION": [
-          "Set-Cookie: JSESSIONID=8F2A41",
-          "→ panier, profil : côté serveur"
-        ]
-      },
-      "memo": "Le **cookie** est le ticket de vestiaire, la **session** est le manteau resté au comptoir."
-    },
-    {
       "theme": "iac",
       "words": [
-        "DECLARATIF",
-        "IMPERATIF"
+        "PRESENT",
+        "LATEST"
       ],
       "def": {
-        "DECLARATIF": "Décrit l'**état final voulu** : l'outil compare avec l'existant et trouve seul les étapes.",
-        "IMPERATIF": "Décrit les **étapes à suivre** une à une : c'est à toi de vérifier l'état avant d'agir."
+        "PRESENT": "S'assure que le paquet est **installé**, sans le mettre à jour.",
+        "LATEST": "Installe le paquet ou le **met à jour** vers la dernière version disponible."
       },
       "extra": {
-        "label": "que décrit-on ?",
-        "DECLARATIF": "**Le résultat.** « nginx est installé. »",
-        "IMPERATIF": "**Le chemin.** « Lance apt, puis copie le fichier, puis redémarre. »"
+        "label": "que se passe-t-il s'il est déjà là ?",
+        "PRESENT": "**Rien.** La version en place est gardée.",
+        "LATEST": "**Il est mis à jour** si une version plus récente existe."
       },
       "code": {
         "label": "en pratique",
-        "DECLARATIF": [
-          "- ansible.builtin.apt:",
-          "    name: nginx",
-          "    state: present"
+        "PRESENT": [
+          "ansible.builtin.apt:",
+          "  name: nginx",
+          "  state: present"
         ],
-        "IMPERATIF": [
-          "apt install nginx",
-          "cp nginx.conf /etc/nginx/"
+        "LATEST": [
+          "ansible.builtin.apt:",
+          "  name: nginx",
+          "  state: latest"
         ]
       },
-      "memo": "**Déclaratif** = la commande au comptoir (« un café »), **impératif** = la recette dictée au barista."
+      "memo": "**Present** : il est là. **Latest** : il est à jour."
     },
     {
       "theme": "iac",
@@ -417,28 +256,32 @@
     {
       "theme": "iac",
       "words": [
-        "COMMAND",
-        "SHELL"
+        "LIST",
+        "TUPLE"
       ],
       "def": {
-        "COMMAND": "Lance un programme **sans shell** : ni `|`, ni `>`, ni `$VAR` ne sont interprétés.",
-        "SHELL": "Lance la commande **dans un shell** : tubes, redirections et variables fonctionnent."
+        "LIST": "Suite ordonnée de valeurs **toutes du même type**.",
+        "TUPLE": "Suite ordonnée dont **chaque position a son propre type**."
       },
       "extra": {
-        "label": "un tube `|` fonctionne-t-il ?",
-        "COMMAND": "**Non.** `|` est passé tel quel au programme.",
-        "SHELL": "**Oui.** Le shell l'interprète."
+        "label": "les types peuvent-ils différer ?",
+        "LIST": "**Non.** `list(string)` ne contient que des chaînes.",
+        "TUPLE": "**Oui.** `tuple([string, number])` mêle les types."
       },
       "code": {
-        "label": "en YAML",
-        "COMMAND": [
-          "ansible.builtin.command: /opt/app/init-db.sh"
+        "label": "en pratique",
+        "LIST": [
+          "variable \"zones\" {",
+          "  type = list(string)",
+          "}"
         ],
-        "SHELL": [
-          "ansible.builtin.shell: getent passwd | wc -l"
+        "TUPLE": [
+          "variable \"regle\" {",
+          "  type = tuple([string, number])",
+          "}"
         ]
       },
-      "memo": "**Command** exécute à la lettre, **shell** interprète : plus de puissance, plus de risque d'injection."
+      "memo": "**List** : une liste de courses. **Tuple** : un formulaire à cases fixes."
     },
     {
       "theme": "securite",
@@ -471,20 +314,20 @@
     {
       "theme": "securite",
       "words": [
-        "AUTHENTIFIER",
-        "AUTORISATION"
+        "AUTHENTICATE",
+        "AUTHZ"
       ],
       "def": {
-        "AUTHENTIFIER": "Vérifier **qui** est l'utilisateur : mot de passe, MFA.",
-        "AUTORISATION": "Vérifier **ce qu'il a le droit de faire**, une fois identifié."
+        "AUTHENTICATE": "Vérifier **qui** est l'utilisateur : mot de passe, MFA.",
+        "AUTHZ": "Vérifier **ce qu'il a le droit de faire**, une fois identifié."
       },
       "code": {
         "label": "en HTTP",
-        "AUTHENTIFIER": [
+        "AUTHENTICATE": [
           "HTTP/1.1 401 Unauthorized",
           "→ on ne sait pas qui tu es"
         ],
-        "AUTORISATION": [
+        "AUTHZ": [
           "HTTP/1.1 403 Forbidden",
           "→ on le sait, mais c'est interdit"
         ]

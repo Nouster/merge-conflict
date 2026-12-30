@@ -4,6 +4,7 @@
 import { sound } from "./audio";
 import { h } from "./dom";
 import { shardNote, shardsPer, winsToToken } from "./notionscore";
+import { PRIZE } from "./notionswin";
 import { setGauge } from "./notionspanel";
 
 interface Point { x: number; y: number }
@@ -42,6 +43,8 @@ interface PushOptions {
   /** ◆ en réserve une fois le push fini. */
   bank: number;
   wins: Win[];
+  /** #684 Build parfait : le ◆ « +1 » né de la fusion, d'où part le debug. */
+  prize?: HTMLElement | null;
 }
 
 /** Joue le push ; se termine à la fin de l'animation, quand le joueur la passe, ou si la page est quittée (tout est déjà enregistré). */
@@ -208,12 +211,50 @@ export async function playPush(o: PushOptions): Promise<void> {
       "+1 ◆",
     );
     if (gone()) return;
+    banked(q, 12, 1.5);
+    await wait(260);
+  };
+  /** #684 Build parfait : le ◆ « +1 » quitte le titre, grossit au milieu du panneau, tient, puis tombe dans la réserve. */
+  const prizeFx = async (prize: HTMLElement) => {
+    const counter = gauge.querySelector<HTMLElement>(".np-bank")!;
+    if (stacked && window.scrollY > 0) await pan(0, 260); // téléphone : on revoit le titre avant que le debug en parte
+    if (gone()) return;
+    const s = center(prize), q = center(counter), p = center(card);
+    p.y = Math.min(Math.max(p.y, window.scrollY + 200), window.scrollY + window.innerHeight - 200);
+    void animate(prize.parentElement!, [{ transform: "none" }, { transform: "scale(1.12)", filter: "brightness(1.5)", offset: 0.35 }, { transform: "none" }], { duration: 420 });
+    sound.sfx("rise");
+    boom(s, 14, GOLD);
+    prize.style.visibility = "hidden";
+    void wait(420).then(() => {
+      if (gone()) return;
+      sound.sfx("gem");
+      boom(p, 44, GOLD);
+    });
+    const big = (z: Point, k: string) => at({ x: z.x - 90, y: z.y - 30 }, k);
+    await put(
+      "np-big np-prizefly",
+      "",
+      [
+        { transform: big(s, ""), easing: "cubic-bezier(.3,0,.3,1)" },
+        { transform: big(p, "scale(2.4)"), offset: 0.24, easing: "ease-out" },
+        { transform: big(p, "scale(2.05)"), offset: 0.34 },
+        { transform: big(p, "scale(2.15)"), offset: 0.72, easing: "cubic-bezier(.5,0,.8,.5)" },
+        { transform: big(q, "scale(.32)") },
+      ],
+      { duration: 1750 },
+      PRIZE,
+    );
+    if (gone()) return;
+    banked(q, 22, 2);
+    await wait(420);
+  };
+  /** Le debug est rangé : le compteur saute. */
+  const banked = (q: Point, n: number, k: number) => {
     gauge.dataset.bank = String(o.bank);
     setGauge(gauge, filled());
     sound.sfx("pt", 0, 93);
-    boom(q, 12, GOLD);
-    void animate(counter, [{ transform: "none" }, { transform: "scale(1.5)", offset: 0.4 }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.3,1.8,.5,1)" });
-    await wait(260);
+    boom(q, n, GOLD);
+    void animate(gauge.querySelector(".np-bank")!, [{ transform: "none" }, { transform: `scale(${k})`, offset: 0.4 }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.3,1.8,.5,1)" });
   };
   /** Remplissage de la jauge après la ◆, d'après les éclats déjà posés. */
   const filled = () => Math.max(0, landed - toToken * per) / per;
@@ -245,11 +286,13 @@ export async function playPush(o: PushOptions): Promise<void> {
     if (toToken && !gone()) {
       await wait(90);
       if (gone()) return;
-      const big = token();
+      const big = o.prize ? prizeFx(o.prize) : token();
       await wait(280);
       if (gone()) return;
       setGauge(gauge, 0);
       await wait(60);
+      if (o.prize) await big; // les derniers éclats attendent que le debug soit rangé
+      if (gone()) return;
       await Promise.all([big, cascade(toToken, wins.length)]);
     } else await wait(160);
     if (stacked && window.scrollY > 0) await pan(0, 300);

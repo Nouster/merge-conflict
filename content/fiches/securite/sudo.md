@@ -2,7 +2,7 @@
 mot: SUDO
 titre: sudo
 niveau: 1
-voir_aussi: [ROLE, AUTHENTIFIER]
+voir_aussi: [ROLE]
 docs:
   - titre: Documentation Ubuntu – sudo
     url: https://help.ubuntu.com/community/RootSudo

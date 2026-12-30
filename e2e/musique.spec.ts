@@ -44,8 +44,11 @@ test("chaque branche joue sa piste ; le tempo suit le combo ; l'accueil a la sie
   // 3 mots d'affilée → palier 2 : sql monte vers 102 bpm
   await expect.poll(async () => (await music(page)).level).toBe(2);
   await expect.poll(async () => (await music(page)).bpm, { timeout: 8000 }).toBe(102);
+  // montée brève : puis retour au tempo normal, le palier reste
+  await expect.poll(async () => (await music(page)).bpm, { timeout: 12000 }).toBe(84);
+  expect((await music(page)).level).toBe(2);
   await page.goto("./#/");
-  await expect(page.locator("a.level").first()).toBeVisible();
+  await expect(page.locator(".gg-dot").first()).toBeVisible();
   await expect.poll(async () => (await music(page)).track).toBe("home");
   await expect.poll(async () => (await music(page)).bpm).toBe(62);
 });
@@ -58,4 +61,19 @@ test("git reset --hard : les pistes sont à redécouvrir", async ({ page }) => {
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
   await open(page, tests1);
   await expect(toast(page)).toHaveText("♪ Nouvelle piste : feature/tests");
+});
+
+// Les menus du profil gardent la musique de l'accueil, étouffée comme sur Notions et Setup
+test("menus du profil : la musique de l'accueil continue, étouffée", async ({ page }) => {
+  await open(page, tests1);
+  await page.locator("body").click({ position: { x: 5, y: 5 } });
+  const mood = () => page.evaluate(() => (window as unknown as { __mcSound: { music: { mood: string } } }).__mcSound.music.mood);
+  for (const hash of ["profil", "stats", "reglages", "patch-notes"]) {
+    await page.goto(`./#/${hash}`);
+    await expect.poll(async () => (await music(page)).track, { message: hash }).toBe("home");
+    expect((await music(page)).playing, hash).toBe(true);
+    expect(await mood(), hash).toBe("page");
+  }
+  await page.goto("./#/");
+  await expect.poll(mood).toBe("home");
 });

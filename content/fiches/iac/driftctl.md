@@ -2,41 +2,43 @@
 mot: DRIFTCTL
 titre: driftctl
 niveau: 3
-voir_aussi: [DERIVE, REFRESHONLY, IMPORT]
+voir_aussi: []
 docs:
-  - titre: Dépôt de driftctl (archivé)
-    url: https://github.com/snyk/driftctl
+- titre: Documentation driftctl
+  url: https://github.com/snyk/driftctl
 defis:
-  - affirmation: "driftctl corrigeait automatiquement la dérive."
-    reponse: faux
-    explication: "Il la signalait."
-    phrase: "Croire qu'un `plan` sans changement prouve l'absence de dérive : il ne voit pas ce qui n'est pas dans le code."
-  - affirmation: "driftctl listait les ressources cloud qu'aucun code ne gérait."
-    reponse: vrai
-    explication: "Les ressources orphelines."
-    phrase: "Un plan vide ne voit pas ce qui est hors du code."
+- affirmation: driftctl signale des ressources cloud que Terraform ne gère pas.
+  reponse: vrai
+  explication: Il repère les ressources hors code.
+  phrase: Il repère les ressources hors code
+- affirmation: La commande terraform plan liste toutes les ressources créées à la main.
+  reponse: faux
+  explication: Il ne voit pas les ressources jamais déclarées.
+  phrase: 'Croire que terraform plan suffit : il ne voit pas les ressources jamais déclarées.'
 ---
 
 ## Définition
 
-**driftctl** était un outil libre de Snyk qui **détectait la dérive** et listait les ressources cloud **non gérées** par le code. Il a été arrêté en 2023, mais son idée reste : chercher régulièrement ce qui échappe à l'infrastructure as code.
+driftctl **compare les ressources réelles d'un compte cloud à l'état Terraform**. Il révèle ce qui a été créé ou modifié hors du code.
 
 ## Analogie
 
-Un inventaire surprise qui trouve des cartons sans étiquette dans l'entrepôt.
+Un inventaire du grenier comparé à la liste officielle.
 
 ## En pratique
 
 ```bash
-driftctl scan --from tfstate+s3://etat-exemple/prod/terraform.tfstate
+# analyser à partir d'un état local
+driftctl scan --from tfstate://terraform.tfstate
+# code de retour non nul si écart
 ```
 
 ## Pièges courants
 
-- Croire qu'un `plan` sans changement prouve l'absence de dérive : il ne voit pas ce qui n'est pas dans le code.
-- Détecter la dérive sans décider qui la corrige.
+- Croire que terraform plan suffit : il ne voit pas les ressources jamais déclarées.
+- L'adopter pour un nouveau projet : l'outil n'est plus développé, en maintenance seulement.
 
 ## À retenir
 
-- driftctl détectait la dérive et les ressources non gérées.
-- Un plan vide ne voit pas ce qui est hors du code.
+- Il repère les ressources hors code
+- Vérifier l'état du projet avant de l'adopter

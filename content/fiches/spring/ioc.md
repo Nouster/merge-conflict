@@ -2,7 +2,7 @@
 mot: IOC
 titre: IoC
 niveau: 1
-voir_aussi: [INVERSION, INJECTION, CONTEXTE]
+voir_aussi: [INVERSION, INJECTION]
 docs:
   - titre: Spring Framework – The IoC Container
     url: https://docs.spring.io/spring-framework/reference/core/beans/introduction.html

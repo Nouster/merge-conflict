@@ -2,7 +2,7 @@
 mot: AUTOMERGE
 titre: Fusion automatique
 niveau: 3
-voir_aussi: [VALIDEUR, TILDE, LINTER]
+voir_aussi: [TILDE, LINTER]
 docs:
   - titre: Documentation de Renovate – Automerge
     url: https://docs.renovatebot.com/key-concepts/automerge/

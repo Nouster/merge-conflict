@@ -28,6 +28,21 @@ export function shouldPlayIntro(): boolean {
   }
 }
 
+/** Attend la fin de l'intro plein écran (classe `intro-on`, posée juste après le premier écran). */
+export async function introClosed(): Promise<void> {
+  await new Promise(requestAnimationFrame);
+  const html = document.documentElement;
+  if (!html.classList.contains("intro-on")) return;
+  await new Promise<void>((done) => {
+    const mo = new MutationObserver(() => {
+      if (html.classList.contains("intro-on")) return;
+      mo.disconnect();
+      done();
+    });
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+  });
+}
+
 export function playIntro() {
   try {
     sessionStorage.setItem(SEEN_KEY, "1");
@@ -84,7 +99,7 @@ export function playIntro() {
   const checks = ["lint", "tests", "build"].map(check);
   const pill = h("span", { class: "ipill open" }, "Open");
   const approved = h("div", { class: "iapproved" }, "✓ Review approved · All checks have passed");
-  const play = h("button", { class: "iplay", type: "button" }, "Jouer →");
+  const play = h("button", { class: "iplay", type: "button" }, h("span", { class: "iprompt", "aria-hidden": "true" }, "$"), " jouer");
   const card = h(
     "div",
     { class: "ipr" },
@@ -134,7 +149,7 @@ export function playIntro() {
       p.cell.style.setProperty("--dy", `${Math.round(hub.top - r.top)}px`);
     }
     // Cible : le HEAD du git graph de l'accueil (déjà dessiné sous l'intro), sinon le haut du graph, sinon le coin haut gauche
-    const head = document.querySelector(".gitgraph .gg-head") ?? document.querySelector(".gitgraph");
+    const head = document.querySelector(".gitgraph .gg-dot.head") ?? document.querySelector(".gitgraph");
     const hr = head?.getBoundingClientRect();
     const tx = hr ? Math.max(16, Math.min(innerWidth - 16, hr.left + 12)) : 32;
     const ty = hr ? Math.max(16, Math.min(innerHeight - 16, hr.top + 12)) : 24;
@@ -148,6 +163,12 @@ export function playIntro() {
   const onKey = (e: KeyboardEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    // #712 Bouton affiché : Tab passe de l'un à l'autre des deux boutons et montre le contour de focus
+    if (e.key === "Tab" && !merging && play.classList.contains("show")) {
+      if (overlay.classList.contains("kb")) (document.activeElement === play ? skip : play).focus({ preventScroll: true });
+      else overlay.classList.add("kb"); // le bouton a déjà le focus : le premier Tab montre où l'on est
+      return;
+    }
     if (!merging && e.target === play && (e.key === "Enter" || e.key === " ")) return go();
     end(true);
   };

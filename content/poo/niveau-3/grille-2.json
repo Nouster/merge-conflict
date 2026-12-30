@@ -4,120 +4,69 @@
   "title": "Génériques et fonctionnel",
   "branch": "feat/moderne",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "METHODE",
-    "clue": "`T obtenir()` : bloc de code nommé, rangé dans une classe qui peut être générique.",
-    "fact": "Une méthode peut avoir son propre paramètre de type, indépendant de celui de la classe."
-  },
+  "mystery": {"answer": "METHOD", "clue": "`T obtenir()` : bloc de code nommé, rangé dans une classe qui peut être générique.", "fact": "Une méthode peut avoir son propre paramètre de type, indépendant de celui de la classe."},
   "words": [
-    {
-      "answer": "OPTIONAL",
-      "clue": "Conteneur qui dit « valeur présente ou absente » au lieu de renvoyer `null`.",
-      "alt": ["`___<String> nom = trouver(id);` : l'appelant doit traiter l'absence."],
-      "fact": "Ne le prends pas en paramètre ni en attribut : il est fait pour les valeurs de retour."
-    },
-    {
-      "answer": "PREDICATE",
-      "clue": "Fonction qui reçoit un élément et répond vrai ou faux : filtre d'un `stream`.",
-      "alt": ["`liste.removeIf(...)` en attend un : `n -> n > 10`."],
-      "fact": "Il se combine avec `and`, `or` et `negate` sans réécrire la condition."
-    },
-    {
-      "answer": "SUPPLIER",
-      "clue": "Fonction sans paramètre qui fournit une valeur, calculée seulement quand on la demande.",
-      "alt": ["`orElseGet(...)` en prend un pour ne calculer la valeur par défaut qu'au besoin."],
-      "fact": "Sa méthode s'appelle `get`, et la valeur est produite à chaque appel."
-    },
-    {
-      "answer": "CONSUMER",
-      "clue": "Fonction qui reçoit une valeur et ne renvoie rien : `forEach(System.out::println)`.",
-      "alt": ["`liste.forEach(...)` en attend un : il agit sur chaque élément."],
-      "fact": "Il sert à produire un effet (afficher, enregistrer), pas à calculer un résultat."
-    },
-    {
-      "answer": "LAMBDA",
-      "clue": "`x -> x * 2` : fonction sans nom, passée comme une valeur.",
-      "alt": ["`liste.forEach(s -> System.out.println(s))` : le `s -> ...` est elle."],
-      "fact": "Elle ne peut utiliser que des variables locales jamais modifiées après leur création."
-    },
-    {
-      "answer": "METHODREF",
-      "clue": "`String::length` : écriture courte d'une lambda qui ne fait qu'appeler une méthode.",
-      "alt": ["`System.out::println` remplace `x -> System.out.println(x)`."],
-      "fact": "Elle est plus lisible qu'une lambda, tant que l'appel est direct."
-    },
-    {
-      "answer": "WILDCARD",
-      "clue": "Le `?` dans `List<?>` : un type inconnu qu'on accepte sans le nommer.",
-      "alt": ["`List<? extends Number>` : lecture permise, ajout interdit."],
-      "fact": "On ne peut pas y ajouter d'élément, car le compilateur ignore le type exact."
-    },
-    {
-      "answer": "ERASURE",
-      "clue": "Après compilation, `List<String>` et `List<Integer>` redeviennent une simple `List`.",
-      "alt": ["Pourquoi `new T[10]` est interdit : à l'exécution, `T` n'existe plus."],
-      "fact": "C'est un choix de compatibilité avec le code d'avant Java 5."
-    },
-    {
-      "answer": "COVARIANCE",
-      "clue": "Un `Integer[]` peut être vu comme un `Number[]` : on suit le sens de l'héritage.",
-      "alt": ["Avec `Number[] t = new Integer[1]; t[0] = 2.5;`, l'erreur n'apparaît qu'à l'exécution."],
-      "fact": "Les tableaux l'acceptent, mais pas les listes génériques : c'est plus sûr."
-    },
-    {
-      "answer": "BORNE",
-      "clue": "Dans `<T extends Comparable<T>>`, elle limite les types acceptés pour `T`.",
-      "alt": ["`extends` dans un générique ne signifie pas hériter : il pose une limite haute."],
-      "fact": "Elle permet d'appeler `compareTo` sur `T`, que le compilateur ne connaîtrait pas sinon."
-    },
-    {
-      "answer": "SET",
-      "clue": "Collection sans doublons : ajouter deux fois la même valeur n'en garde qu'une.",
-      "alt": ["`add` y renvoie `false` quand l'élément était déjà là."],
-      "fact": "Pour dédoublonner une liste : `new HashSet<>(liste)`."
-    },
-    {
-      "answer": "ITERATOR",
-      "clue": "Permet de retirer un élément en parcourant une liste, sans lever d'exception.",
-      "alt": ["`while (it.hasNext()) { ... it.next() ... }` : l'objet qui avance dans la collection."],
-      "fact": "Un `for each` qui retire un élément lève `ConcurrentModificationException`."
-    },
-    {
-      "answer": "COLLECTION",
-      "clue": "`List`, `Set` et `Queue` en dérivent, mais `Map` n'en fait pas partie.",
-      "alt": ["Racine de `List` et `Set`, à ne pas confondre avec la classe d'outils `___s`."],
-      "fact": "Une `Map` range des paires, ce qui ne cadre pas avec les opérations d'un groupe d'éléments."
-    },
-    {
-      "answer": "MAP",
-      "clue": "`___<String, Integer> notes;` : associe à chaque clé une valeur.",
-      "alt": ["`compte.merge(mot, 1, Integer::sum)` : incrémente la valeur d'une clé."],
-      "fact": "`getOrDefault` évite un `null` quand la clé est absente."
-    },
-    {
-      "answer": "HASHMAP",
-      "clue": "Choix par défaut pour associer des clés à des valeurs quand l'ordre n'importe pas.",
-      "alt": ["Retrouver une valeur par clé en temps quasi constant : c'est son atout."],
-      "fact": "Elle n'est pas thread-safe : en concurrence, on prend `ConcurrentHashMap`."
-    },
-    {
-      "answer": "OBJECT",
-      "clue": "`___ o = liste.get(0);` : le type qui accepte tout, avant l'arrivée des génériques.",
-      "alt": ["Racine de toutes les classes : jadis, une liste ne contenait que ce type."],
-      "fact": "Il fallait alors un cast à chaque lecture, avec un risque de `ClassCastException`."
-    },
-    {
-      "answer": "PUBLIC",
-      "clue": "`___ <T> T premier(List<T> l)` : visible de partout, sans restriction.",
-      "alt": ["Le niveau de visibilité le plus ouvert : toute classe peut appeler la méthode."],
-      "fact": "Une classe `___` doit avoir son propre fichier, du même nom que la classe."
-    },
-    {
-      "answer": "LISTE",
-      "clue": "`List<String> noms = new ArrayList<>();` : garde l'ordre et accepte les doublons.",
-      "alt": ["`List.of(...)` en crée une qu'on ne peut plus modifier."],
-      "fact": "`add` sur `List.of(...)` lève `UnsupportedOperationException`."
-    }
+    {"answer": "THREADSAFE", "clue": "`new SimpleDateFormat() // pas ___`", "alt": ["`new AtomicInteger() // ___`"], "fact": "`DateTimeFormatter`, lui, l'est."},
+    {"answer": "TERMINAL", "clue": "`s.filter(p).toList();\n// toList() : opération ___`", "alt": ["`// sans opération ___e,\n// le flux ne fait rien`"], "fact": "Sans elle, les étapes précédentes ne s'exécutent jamais."},
+    {"answer": "WILDCARD", "clue": "`List<?> xs; // le ? : un ___`", "alt": ["`Class<? extends Number> c;\n// ___ borné`"], "fact": "Il rend une API plus souple sans perdre la sûreté."},
+    {"answer": "LOCAL", "clue": "`___ variables referenced from a\nlambda expression must be final\nor effectively final`", "alt": ["`void f() {\n  int x = 1; // portée : ___e`"], "fact": "Chaque fil a ses propres copies sur sa pile."},
+    {"answer": "THROWABLE", "clue": "`catch (___ t) {\n  // attrape aussi les Error`", "alt": ["`class Error extends ___`"], "fact": "L'attraper cache les pannes graves."},
+    {"answer": "BARRIER", "clue": "`var b = new Cyclic___(3);\nb.await(); // on s'attend`", "alt": ["`BrokenBarrierException\n// la ___ est cassée`"], "fact": "Contrairement à un verrou à décompte, elle se réutilise."},
+    {"answer": "RETHROW", "clue": "`catch (IOException e) {\n  log(e);\n  throw e; // ___`", "alt": ["`// attraper puis relancer : ___`"], "fact": "Le compilateur garde les types précis relancés depuis Java 7."},
+    {"answer": "CLOSED", "clue": "`IllegalStateException: stream\nhas already been operated upon\nor ___`", "alt": ["`IOException: Stream ___`"], "fact": "Un flux ne se rouvre pas."},
+    {"answer": "DEPENDENCY", "clue": "`new Service(new Repo());\n// Repo : une ___`", "alt": ["`<___>\n  <groupId>org.junit</groupId>`"], "fact": "L'injecter au constructeur la rend remplaçable en test."},
+    {"answer": "PUT", "clue": "`V ancienne = map.___(k, v);`", "alt": ["`map.___(\"a\", 1); // insérer`"], "fact": "Sa variante `merge` évite un `get` préalable."},
+    {"answer": "SUPPLIER", "clue": "`___<List<String>> s =\n  ArrayList::new;\ns.get();`", "alt": ["`___<Double> r = Math::random;\nr.get();`"], "fact": "`orElseGet` l'utilise pour ne calculer qu'au besoin."},
+    {"answer": "PERMITS", "clue": "`sealed class A\n  ___ B, C {}`", "alt": ["`sealed interface S ___ R {}`"], "fact": "Il peut être omis si les filles sont dans le même fichier."},
+    {"answer": "NPE", "clue": "`String s = null;\ns.length(); // lève une ___`", "alt": ["`// NullPointerException,\n// en abrégé : ___`"], "fact": "Depuis Java 15, le message dit par défaut ce qui valait `null`."},
+    {"answer": "ROOTS", "clue": "`for (File f : File.list___())\n  System.out.println(f);`", "alt": ["`var ___ = noeuds.stream()\n    .filter(n -> n.parent() == null)\n    .toList();`"], "fact": "`File.listRoots()` renvoie un élément par lecteur sous Windows, et seulement `/` sous Linux."},
+    {"answer": "JOIN", "clue": "`t.___(500); // attend 500 ms max`", "alt": ["`t.start();\nt.___(); // attend la fin de t`"], "fact": "Sur un fil jamais démarré, elle revient immédiatement."},
+    {"answer": "BOOLEAN", "clue": "`Predicate<T> // T -> ___`", "alt": ["`___ ok = a > b;`"], "fact": "Un `boolean[]` commence rempli de `false`."},
+    {"answer": "NOTIFY", "clue": "`lock.___All(); // réveille tous`", "alt": ["`synchronized (o) {\n  o.___(); // un seul fil réveillé`"], "fact": "La version « All » est souvent la plus sûre."},
+    {"answer": "LEAK", "clue": "`static List<byte[]> cache;\n// grossit sans fin : memory ___`", "alt": ["`// objets inutiles mais toujours\n// référencés : memory ___`"], "fact": "En Java, elle vient de références gardées par oubli."},
+    {"answer": "STREAM", "clue": "`list.___().collect(toSet())`", "alt": ["`Arrays.___(t).sum()`"], "fact": "`parallel` ne l'accélère pas toujours."},
+    {"answer": "ARRAY", "clue": "`int[] t = new int[3];\n// t est un ___`", "alt": ["`___IndexOutOfBoundsException`"], "fact": "Les tableaux sont covariants, pas les listes."},
+    {"answer": "KEY", "clue": "`V v = map.get(___);`", "alt": ["`for (var k : map.___Set()) {}`"], "fact": "Une clé modifiable devient introuvable."},
+    {"answer": "THROWS", "clue": "`unreported exception IOException\nvoid lire() ___ IOException {}`", "alt": ["`void f() ___ Exception {}`"], "fact": "Déclarer `Exception` partout cache l'information."},
+    {"answer": "ITERATOR", "clue": "`___<String> it = list.___();`", "alt": ["`while (it.hasNext())\n  it.next(); // it : un ___`"], "fact": "Ces parcours détectent les modifications, sans garantie."},
+    {"answer": "TRY", "clue": "`___ (var r = open()) {\n}`", "alt": ["`___ { risque(); }\nfinally { fin(); }`"], "fact": "Les ressources se ferment dans l'ordre inverse."},
+    {"answer": "HEAP", "clue": "`java.lang.OutOfMemoryError:\nJava ___ space`", "alt": ["`-Xmx512m // taille max du ___`"], "fact": "Un « heap dump » permet d'analyser une fuite."},
+    {"answer": "CAPACITY", "clue": "`new ArrayList<>(1000);\n// initial ___`", "alt": ["`list.ensure___(500);`"], "fact": "Elle n'est pas la taille."},
+    {"answer": "INPUT", "clue": "`InputMismatchException\n// ___ du mauvais type`", "alt": ["`___Stream in = System.in;`"], "fact": "Valider dès la frontière évite des états invalides."},
+    {"answer": "YIELD", "clue": "`case A -> {\n  int x = 1;\n  ___ x;\n}`", "alt": ["`int r = switch (n) {\n  default: ___ 0;\n};`"], "fact": "`Thread.yield()` existe aussi et n'est qu'un indice pour l'ordonnanceur."},
+    {"answer": "ADD", "clue": "`List.of(1).___(2);\n// UnsupportedOperationException`", "alt": ["`set.___(\"a\"); // false si présent`"], "fact": "Une collection immuable le refuse."},
+    {"answer": "COUPLING", "clue": "`class S { // new Smtp() interne\n} // fort ___`", "alt": ["`// SmtpMail -> interface Mail\n// on réduit le ___`"], "fact": "Un couplage fort rend les tests difficiles."}
+  ],
+  "layout": [
+    "0 10 down THREADSAFE",
+    "7 8 across HEAP",
+    "6 8 down THROWS",
+    "2 8 across ARRAY",
+    "0 12 down KEY",
+    "2 8 down ADD",
+    "9 6 across CLOSED",
+    "9 11 down DEPENDENCY",
+    "16 5 across COUPLING",
+    "15 6 down JOIN",
+    "18 6 across NOTIFY",
+    "4 5 across WILDCARD",
+    "0 6 down TERMINAL",
+    "7 2 across LOCAL",
+    "7 4 down CAPACITY",
+    "14 2 across TRY",
+    "12 2 down RETHROW",
+    "17 0 across ROOTS",
+    "10 0 down SUPPLIER",
+    "12 0 across PERMITS",
+    "10 0 across STREAM",
+    "8 1 down PUT",
+    "8 0 across NPE",
+    "2 0 down BOOLEAN",
+    "5 0 across LEAK",
+    "0 2 down THROWABLE",
+    "2 0 across BARRIER",
+    "0 1 across ITERATOR",
+    "14 8 down INPUT",
+    "14 7 across YIELD"
   ]
 }

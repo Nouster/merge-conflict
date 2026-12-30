@@ -1,10 +1,10 @@
 // #221 Musique par branche : une piste électro par branche, qui monte avec le combo (testé par node --test).
 
 /** Les pistes : l'accueil (git graph) et une par branche. */
-export const TRACKS = ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring"] as const;
+export const TRACKS = ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring", "data"] as const;
 export type TrackId = (typeof TRACKS)[number];
 
-/** Tempo (bpm) de chaque piste pour les 5 paliers de combo. L'accueil n'a pas de paliers. */
+/** Tempo (bpm) de chaque piste : le premier est le tempo normal, les suivants les pointes de chaque palier de combo. L'accueil n'a pas de paliers. */
 export const TEMPO: Record<TrackId, readonly number[]> = {
   home: [62, 62, 62, 62, 62],
   git: [72, 84, 98, 112, 128],
@@ -17,6 +17,8 @@ export const TEMPO: Record<TrackId, readonly number[]> = {
   securite: [84, 94, 104, 114, 124],
   iac: [80, 90, 100, 110, 122],
   spring: [96, 104, 112, 120, 130],
+  // ML/Data : musique pas encore choisie, piste et tempos de git en attendant
+  data: [72, 84, 98, 112, 128],
 };
 
 /**
@@ -38,11 +40,17 @@ export const trackFor = (theme: string): TrackId => (isTrack(theme) && theme !==
 
 const clampTier = (level: number) => Math.max(0, Math.min(TIERS - 1, Math.round(level)));
 
-/** Tempo visé pour un palier de combo. */
+/** Durée de la montée de tempo quand le combo passe un palier (s). */
+export const BURST = 3.5;
+
+/** Tempo d'un palier de combo (celui de la montée ; le palier 0 est le tempo normal). */
 export const tempoOf = (track: TrackId, level: number) => TEMPO[track][clampTier(level)];
 
-/** Le tempo glisse vers sa cible, 1,5 bpm par double-croche au plus. */
-export const glide = (bpm: number, target: number) => bpm + Math.sign(target - bpm) * Math.min(Math.abs(target - bpm), 1.5);
+/** Tempo visé à l'instant `now` : celui du palier pendant la montée, puis retour au tempo normal. */
+export const targetTempo = (track: TrackId, level: number, now: number, burstUntil: number) => tempoOf(track, now < burstUntil ? level : 0);
+
+/** Le tempo glisse vers sa cible à chaque double-croche : vite en montant (4 bpm), en douceur en redescendant (1,5 bpm). */
+export const glide = (bpm: number, target: number) => (target > bpm ? Math.min(target, bpm + 4) : Math.max(target, bpm - 1.5));
 
 /** Filtre passe-bas de la piste : il s'ouvre avec le palier ; l'accueil reste feutré. */
 export const toneOf = (track: TrackId, level: number) => (track === "home" ? 1600 : 2200 + clampTier(level) * 1500);

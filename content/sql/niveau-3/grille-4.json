@@ -4,120 +4,73 @@
   "title": "Aller plus vite",
   "branch": "perf/requetes",
   "seed": 18,
-  "dense": true,
-  "mystery": {
-    "answer": "EXPLAIN",
-    "clue": "Mot-clé qui montre le plan d'exécution d'une requête, sans la lancer.",
-    "fact": "En SQLite, `___ QUERY PLAN` dit si la base lit toute la table ou passe par un index."
-  },
+  "mystery": {"answer": "OPTIMIZER", "clue": "Composant qui choisit la façon la moins coûteuse d'exécuter une requête.", "fact": "Il se trompe surtout quand ses statistiques sont périmées."},
   "words": [
-    {
-      "answer": "SCAN",
-      "clue": "Lecture de toute la table, ligne après ligne, faute d'index utilisable.",
-      "alt": ["Parcours complet d'une table, signalé en tête de ligne dans un plan SQLite."],
-      "fact": "Sur une petite table, il est souvent plus rapide qu'un index : le planificateur le sait."
-    },
-    {
-      "answer": "BTREE",
-      "clue": "Arbre équilibré qui range les clés triées : la structure de la plupart des index.",
-      "alt": ["Structure d'index qui trouve une valeur en quelques sauts, même parmi des millions."],
-      "fact": "Comme elle est triée, elle sert aussi pour `ORDER BY`, `<` et `BETWEEN`."
-    },
-    {
-      "answer": "COUVRANT",
-      "clue": "Index ___ : il contient toutes les colonnes demandées, la table n'est même pas lue.",
-      "alt": ["Se dit d'un index qui suffit à répondre seul à la requête."],
-      "fact": "Dans un plan SQLite, on le reconnaît à « USING COVERING INDEX »."
-    },
-    {
-      "answer": "SELECTIVITE",
-      "clue": "Part des lignes qu'une condition garde : plus elle est faible, plus l'index aide.",
-      "alt": ["Mesure qui dit si un index vaut le coup : `WHERE sexe = 'F'` en a peu."],
-      "fact": "Un index sur une colonne à deux valeurs aide rarement : il en garde une moitié."
-    },
-    {
-      "answer": "ANALYZE",
-      "clue": "Commande qui collecte des statistiques sur les tables pour aider le planificateur.",
-      "alt": ["Sans elle, la base devine la taille des tables et choisit parfois un mauvais plan."],
-      "fact": "À relancer après un gros import : les chiffres d'avant ne valent plus rien."
-    },
-    {
-      "answer": "VACUUM",
-      "clue": "Commande SQLite qui reconstruit le fichier de la base et récupère la place libérée.",
-      "alt": ["Après beaucoup de `DELETE`, elle compacte la base pour qu'elle reprenne moins de place."],
-      "fact": "PostgreSQL l'a aussi : il y recycle les anciennes versions des lignes."
-    },
-    {
-      "answer": "SHARDING",
-      "clue": "Découper une très grosse base en morceaux répartis sur plusieurs serveurs.",
-      "alt": ["Partitionnement horizontal entre machines : les clients A à M ici, N à Z là."],
-      "fact": "Une requête qui touche tous les morceaux devient lente : la clé de découpe compte."
-    },
-    {
-      "answer": "REPLICA",
-      "clue": "Copie en lecture seule d'une base, tenue à jour, qui absorbe les `SELECT`.",
-      "alt": ["Serveur secondaire qui reçoit les changements du principal pour répartir les lectures."],
-      "fact": "Elle peut avoir un léger retard : ce qu'on vient d'écrire n'y est pas toujours."
-    },
-    {
-      "answer": "NPLUSUN",
-      "clue": "Problème N+1 : une requête pour la liste, puis une par élément.",
-      "alt": ["Le piège de l'ORM qui charge 100 clients puis lance 100 requêtes pour leurs commandes."],
-      "fact": "Une jointure ou un `IN (...)` le remplace par une ou deux requêtes."
-    },
-    {
-      "answer": "KEYSET",
-      "clue": "Pagination par clé : `WHERE id > 120 ORDER BY id LIMIT 20`, sans `OFFSET`.",
-      "alt": ["Pagination qui part de la dernière clé vue au lieu de sauter des lignes."],
-      "fact": "Elle reste rapide à la page 1 000, et ne saute pas de ligne si on en insère une."
-    },
-    {
-      "answer": "LOT",
-      "clue": "Insertion par ___ : 1 000 lignes dans une seule transaction plutôt qu'une à une.",
-      "alt": ["Paquet d'opérations envoyé d'un coup pour éviter un aller-retour par ligne."],
-      "fact": "En JDBC, `addBatch()` puis `executeBatch()` les envoient en une fois."
-    },
-    {
-      "answer": "INDEX",
-      "clue": "`CREATE ___ idx_client_email ON client(email)` : la recherche par e-mail devient rapide.",
-      "alt": ["Structure qui évite de lire toute la table, au prix d'écritures un peu plus lentes."],
-      "fact": "Chaque index ralentit les `INSERT` : on n'en pose que là où on cherche."
-    },
-    {
-      "answer": "COMPOSEE",
-      "clue": "Un index sur `(ville, nom)` : il sert pour `ville` seule, pas pour `nom` seul.",
-      "alt": ["Se dit d'un index ou d'une clé faits de plusieurs colonnes, dans un ordre précis."],
-      "fact": "On met en premier la colonne testée par égalité, ensuite celle triée ou comparée."
-    },
-    {
-      "answer": "ROWID",
-      "clue": "En SQLite, la recherche par ce numéro interne est la plus rapide qui soit.",
-      "alt": ["Numéro caché de chaque ligne SQLite ; une clé `INTEGER PRIMARY KEY` en est l'alias."],
-      "fact": "Une table `WITHOUT ___` range plutôt ses lignes selon la clé primaire."
-    },
-    {
-      "answer": "OFFSET",
-      "clue": "`LIMIT 20 ___ 20000` : la base lit 20 020 lignes pour en montrer 20.",
-      "alt": ["Mot-clé de pagination qui saute des lignes, de plus en plus lent au fil des pages."],
-      "fact": "La pagination par clé le remplace quand les pages deviennent nombreuses."
-    },
-    {
-      "answer": "UNIQUE",
-      "clue": "Un index ___ accélère la recherche et interdit les doublons en même temps.",
-      "alt": ["Contrainte qui crée en coulisses un index sur la colonne."],
-      "fact": "Chercher un client par e-mail profite de cet index sans en créer un autre."
-    },
-    {
-      "answer": "JOINTURE",
-      "clue": "Sans index sur la colonne commune, elle relit toute une table pour chaque ligne.",
-      "alt": ["Opération entre deux tables qu'un index sur la clé étrangère rend rapide."],
-      "fact": "Le planificateur choisit l'ordre des tables : `EXPLAIN` montre lequel."
-    },
-    {
-      "answer": "TRI",
-      "clue": "`ORDER BY` sans index adapté : la base fabrique un arbre temporaire pour le faire.",
-      "alt": ["Opération que `ORDER BY` demande, gratuite si un index donne déjà le bon ordre."],
-      "fact": "Avec `LIMIT 10`, un index dans le bon ordre évite de tout lire pour 10 lignes."
-    }
+    {"answer": "BOTTLENECK", "clue": "`slow_query_report:\n  ___: \"Seq Scan on orders\"\n  share_of_total_time: 92%`", "alt": ["`wait_event_type | wait_event\nIO              | DataFileRead\n___: disk`"], "fact": "Optimiser ailleurs ne change presque rien au temps total."},
+    {"answer": "LATENCY", "clue": "`$ pgbench -T 60 bench\n___ average = 4.213 ms\ntps = 2371.5`", "alt": ["`$ redis-cli --___\nmin: 0, max: 1, avg: 0.17`"], "fact": "Elle mesure l'attente d'une opération, pas le débit."},
+    {"answer": "SCALAR", "clue": "`ERROR: more than one row returned by\na subquery used as an expression\n-- ___ subquery`", "alt": ["`SELECT (SELECT max(x) FROM t);\n-- sous-requête ___`"], "fact": "Une telle sous-requête doit donner une seule colonne et une ligne au plus."},
+    {"answer": "NULLABLE", "clue": "`SELECT is____ FROM\ninformation_schema.columns;`", "alt": ["`@Column(___ = false)\nString email;`"], "fact": "MySQL et PostgreSQL l'indiquent dans information_schema."},
+    {"answer": "LAZY", "clue": "`FetchType.___`", "alt": ["`// could not initialize proxy\n// relation ___ lue trop tard`"], "fact": "Il repousse la requête jusqu'au premier accès."},
+    {"answer": "INLINE", "clue": "`WITH t AS NOT MATERIALIZED (…)\n-- la CTE devient ___`", "alt": ["`CREATE FUNCTION f(int) …\n-- SQL simple : corps mis ___`"], "fact": "Fondre la sous-requête dans la principale laisse l'optimiseur filtrer plus tôt."},
+    {"answer": "UNDO", "clue": "`ORA-01555: snapshot too old\n-- tablespace ___ trop petit`", "alt": ["`InnoDB : ___ log\n-- ancienne version d'une ligne`"], "fact": "Ces anciennes versions servent à annuler et à lire un état cohérent."},
+    {"answer": "CDC", "clue": "`# Debezium lit le WAL\n___: postgres -> kafka`", "alt": ["`op: \"u\", before: {…}, after: {…}\n# événement ___`"], "fact": "Il publie les changements sans interroger les tables en boucle."},
+    {"answer": "REDUCE", "clue": "`# Mongo\nmap-___`", "alt": ["`# moins de lignes lues\nindex to ___ I/O`"], "fact": "Le modèle en deux étapes a popularisé le traitement distribué."},
+    {"answer": "REPLAY", "clue": "`pg_last_xact_____timestamp()`", "alt": ["`SELECT pg_wal_____pause();`"], "fact": "L'écart avec le primaire mesure le retard d'une réplique."},
+    {"answer": "RECOVERY", "clue": "`FATAL: the database system\nis in ___ mode`", "alt": ["`SELECT pg_is_in____();`"], "fact": "Au redémarrage après un crash, les journaux sont rejoués."},
+    {"answer": "SHARED", "clue": "`-- InnoDB : lock mode S\n-- S = ___ lock`", "alt": ["`-- plusieurs lecteurs, aucun écrivain\nlock type: ___`"], "fact": "Plusieurs lecteurs peuvent le détenir ensemble, pas un écrivain."},
+    {"answer": "LEAK", "clue": "`HikariPool: connection ___\ndetection triggered`", "alt": ["`# connexion jamais fermée\nconnection ___`"], "fact": "Une connexion oubliée finit par vider le pool."},
+    {"answer": "MEDIAN", "clue": "`SELECT percentile_cont(0.5) …\n-- soit la ___`", "alt": ["`-- Oracle\nSELECT ___(salaire) FROM emp;`"], "fact": "PostgreSQL n'a pas cette fonction : il passe par un percentile."},
+    {"answer": "MATVIEW", "clue": "`SELECT * FROM pg____s;\n-- vues matérialisées`", "alt": ["`\\dm  -- psql : liste les ___s`"], "fact": "On la rafraîchit à la demande pour éviter un calcul coûteux."},
+    {"answer": "NEW", "clue": "`-- trigger BEFORE INSERT\nIF ___.prix < 0 THEN …`", "alt": ["`RETURN ___;  -- trigger BEFORE INSERT`"], "fact": "OLD désigne la ligne d'avant, ce mot celle d'après."},
+    {"answer": "VERSION", "clue": "`SELECT ___();\n-- PostgreSQL 17.2`", "alt": ["`UPDATE … SET ___ = ___ + 1\n-- verrouillage optimiste`"], "fact": "MVCC garde plusieurs états d'une même ligne."},
+    {"answer": "WINDOW", "clue": "`SELECT sum(x) OVER w FROM t\n___ w AS (ORDER BY d);`", "alt": ["`ERROR: ___ functions are not allowed\nin WHERE`"], "fact": "On filtre leur résultat dans une requête englobante."},
+    {"answer": "BTREE", "clue": "`CREATE INDEX ON c USING ___ (nom);`", "alt": ["`-- index par défaut : arbre B\n-- mot-clé : ___`"], "fact": "Il sert l'égalité, les intervalles et le tri."},
+    {"answer": "RELEASE", "clue": "`___ SAVEPOINT s1;`", "alt": ["`SELECT ____LOCK('job'); -- MySQL`"], "fact": "Libérer un point de reprise garde les changements faits."},
+    {"answer": "REFERENCES", "clue": "`cid INT ___ client(id)`", "alt": ["`ALTER TABLE cmd ADD FOREIGN KEY (c)\n  ___ client;`"], "fact": "La colonne visée doit être une clé primaire ou unique."},
+    {"answer": "SKEW", "clue": "`# 1 valeur = 90 % des lignes\ndata ___ sur ce shard`", "alt": ["`worker 1: 9M rows, worker 2: 10k\n-- ___`"], "fact": "Un déséquilibre fait attendre tout le monde sur le plus chargé."},
+    {"answer": "REFRESH", "clue": "`___ MATERIALIZED VIEW stats;`", "alt": ["`___ … VIEW CONCURRENTLY v;`"], "fact": "Avec CONCURRENTLY, il faut un index unique et les lectures continuent."},
+    {"answer": "RETRY", "clue": "`# 40P01 deadlock detected\n=> ___ the transaction`", "alt": ["`@___able(value = SQLException.class)`"], "fact": "Sans délai croissant, les nouveaux essais aggravent la surcharge."},
+    {"answer": "DECLARE", "clue": "`___ cur CURSOR FOR SELECT * FROM t;`", "alt": ["`$$ ___ n INT := 0; BEGIN … $$`"], "fact": "Elle ouvre la section des variables d'un bloc."},
+    {"answer": "QUEUE", "clue": "`SELECT … FOR UPDATE SKIP LOCKED\n-- une file (job ___)`", "alt": ["`wait: 12 clients in ___`"], "fact": "Une table peut servir de file de travail sans outil externe."},
+    {"answer": "SOURCE", "clue": "`MERGE INTO cible USING ___ s ON …`", "alt": ["`mysql> ___ schema.sql;`"], "fact": "Le mot désigne aussi le serveur d'origine d'une réplication MySQL."},
+    {"answer": "MANAGED", "clue": "`# Amazon RDS, Cloud SQL\n___ database service`", "alt": ["`sauvegardes et patchs automatiques\n-- base « ___ »`"], "fact": "On délègue l'exploitation, pas la conception du schéma."},
+    {"answer": "SEQUENCE", "clue": "`CREATE ___ num_facture;`", "alt": ["`ALTER ___ num_facture\nRESTART WITH 100;`"], "fact": "Ses numéros ne sont pas rendus après un ROLLBACK : des trous sont normaux."},
+    {"answer": "COST", "clue": "`(___=0.29..8.31 rows=1 width=40)`", "alt": ["`SET random_page____ = 1.1;`"], "fact": "Ce nombre est une unité abstraite, pas des millisecondes."},
+    {"answer": "LOCK", "clue": "`SELECT * FROM pg____s\nWHERE NOT granted;`", "alt": ["`___ TABLE t IN EXCLUSIVE MODE;`"], "fact": "La plupart sont pris automatiquement par les commandes."},
+    {"answer": "VIEW", "clue": "`CREATE ___ actifs AS\nSELECT * FROM u WHERE actif;`", "alt": ["`DROP ___ IF EXISTS v CASCADE;`"], "fact": "C'est une requête enregistrée, sans données propres."}
+  ],
+  "layout": [
+    "3 1 across BOTTLENECK",
+    "6 4 down LATENCY",
+    "0 7 across SCALAR",
+    "5 10 down NULLABLE",
+    "9 9 across LAZY",
+    "14 2 across INLINE",
+    "0 2 down UNDO",
+    "2 10 across CDC",
+    "2 8 down REDUCE",
+    "7 7 across REPLAY",
+    "0 12 down RECOVERY",
+    "12 11 down SHARED",
+    "14 9 across LEAK",
+    "7 0 across MEDIAN",
+    "10 2 down MATVIEW",
+    "16 0 across NEW",
+    "10 0 down VERSION",
+    "13 5 down WINDOW",
+    "3 1 down BTREE",
+    "12 9 down RELEASE",
+    "9 7 down REFERENCES",
+    "18 7 across SKEW",
+    "12 6 across REFRESH",
+    "12 0 across RETRY",
+    "16 5 across DECLARE",
+    "1 6 down QUEUE",
+    "0 0 across SOURCE",
+    "10 2 across MANAGED",
+    "5 5 across SEQUENCE",
+    "0 4 down COST",
+    "0 10 down LOCK",
+    "18 2 across VIEW"
   ]
 }

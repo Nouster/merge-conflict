@@ -2,7 +2,7 @@
 mot: RECORD
 titre: record
 niveau: 3
-voir_aussi: [IMMUABLE, FINAL, DELEGATION]
+voir_aussi: [IMMUTABLE, FINAL]
 docs:
   - titre: Tutoriel Java (Oracle) – Record Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/records.html

@@ -2,7 +2,7 @@
 mot: TILDE
 titre: Contrainte ~>
 niveau: 2
-voir_aussi: [REGISTRY, PROVIDER, LOCK]
+voir_aussi: [REGISTRY, PROVIDER]
 docs:
   - titre: Documentation de Terraform – Contraintes de version
     url: https://developer.hashicorp.com/terraform/language/expressions/version-constraints

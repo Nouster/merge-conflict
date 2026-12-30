@@ -5,10 +5,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { densityErrors, validateGrid } from "./lib/grid.mjs";
+import { crossedErrors } from "./lib/crossed.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
-import { branchErrors, codeOnlyErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
+import { blankErrors, branchErrors, codeOnlyErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
+import { lockErrors } from "../src/lockcore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -43,10 +45,14 @@ const notCode = codeOnlyErrors(contentGrids.filter((c) => !c.errors.length));
 for (const e of notCode) console.error(`✗ code : ${e}`);
 if (notCode.length) failed = true;
 
+const badBlanks = blankErrors(contentGrids.filter((c) => !c.errors.length));
+for (const e of badBlanks) console.error(`✗ trou : ${e}`);
+if (badBlanks.length) failed = true;
+
 const notDense = [];
 for (const f of files) {
   const grid = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
-  const errors = validateGrid(grid);
+  const errors = [...validateGrid(grid), ...lockErrors(grid)]; // mot verrouillé : docs/mot-verrouille.md, partie 3
 
   const content = contentById.get(grid.id);
   if (!content) errors.push(`fichier de contenu introuvable pour la grille « ${grid.id} »`);
@@ -58,11 +64,11 @@ for (const f of files) {
       errors.push("la grille ne correspond plus au contenu : lance « npm run grids » et commite le résultat");
   }
 
-  // #182 Densité : erreur pour une grille « dense », simple avertissement pour une grille pas encore densifiée
-  const density = densityErrors(grid);
-  if (grid.dense) errors.push(...density);
+  // #615 Grille croisée : sa propre cible. #182 Densité : erreur pour une grille « dense », simple avertissement pour une grille pas encore densifiée
+  const density = grid.crossed ? crossedErrors(grid) : densityErrors(grid);
+  if (grid.dense || grid.crossed) errors.push(...density);
   else if (density.length) notDense.push(grid.id);
-  if (content && !!content.src.dense !== !!grid.dense) errors.push("la grille ne correspond plus au contenu (dense) : lance « npm run grids »");
+  if (content && (!!content.src.layout !== !!grid.crossed || (!grid.crossed && !!content.src.dense !== !!grid.dense))) errors.push("la grille ne correspond plus au contenu (dense, layout) : lance « npm run grids »");
 
   if (errors.length) {
     failed = true;

@@ -5,268 +5,444 @@
   "grid": 3,
   "title": "Transactions et concurrence",
   "branch": "fix/parallele",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "ISOLATION",
-    "clue": "Le « I » d'ACID : des transactions simultanées ne se voient pas à moitié faites.",
-    "fact": "Elle a plusieurs niveaux, du plus permissif (`READ UNCOMMITTED`) au plus strict (`SERIALIZABLE`).",
+    "answer": "CONCURRENCY",
+    "clue": "En anglais, plusieurs transactions qui travaillent en même temps.",
+    "fact": "PostgreSQL la gère en gardant plusieurs versions des lignes.",
     "cells": [
       [
-        6,
-        10
+        0,
+        6
       ],
       [
-        16,
-        4
-      ],
-      [
-        1,
-        0
-      ],
-      [
-        16,
-        12
-      ],
-      [
-        11,
+        18,
         3
       ],
       [
-        1,
-        7
+        10,
+        11
       ],
       [
-        12,
-        8
+        9,
+        3
       ],
       [
         6,
+        9
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        3,
         1
       ],
       [
-        6,
-        6
+        12,
+        7
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        0,
+        9
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "OPTIMISTE",
-      "clue": "Verrouillage ___ : on lit sans bloquer, et on vérifie une version au moment d'écrire.",
+      "row": 0,
+      "col": 1,
+      "answer": "ATOMICITY",
+      "clue": "`ROLLBACK;\n-- A de ACID, en anglais : ___`",
       "alt": [
-        "Stratégie qui parie qu'il n'y aura pas de conflit, et le détecte au moment de valider."
+        "`# all or nothing\nACID: A = ___`"
       ],
-      "fact": "`UPDATE ... WHERE id = 1 AND version = 3` : 0 ligne touchée veut dire « quelqu'un est passé avant »."
+      "fact": "Elle empêche qu'un virement débite un compte sans créditer l'autre."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "SAVEPOINT",
-      "clue": "Point nommé dans une transaction, vers lequel on peut revenir sans tout annuler.",
+      "row": 2,
+      "col": 5,
+      "answer": "LATERAL",
+      "clue": "`FROM client c, ___ (\n  SELECT * FROM cmd\n  WHERE cid = c.id LIMIT 3) t`",
       "alt": [
-        "`___ etape1;` puis `ROLLBACK TO etape1` : défait seulement la fin de la transaction."
+        "`LEFT JOIN ___ unnest(tags) ON true`"
       ],
-      "fact": "Pratique pour un import : une ligne fautive annulée, les autres gardées."
+      "fact": "La sous-requête peut alors citer les tables placées avant elle."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "RAISE",
+      "clue": "`___ EXCEPTION 'Solde insuffisant';`",
+      "alt": [
+        "`___ NOTICE 'i = %', i;`"
+      ],
+      "fact": "En PL/pgSQL, le niveau EXCEPTION annule la transaction."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 6,
-      "col": 0,
-      "answer": "COHERENCE",
-      "clue": "Le « C » d'ACID : après la transaction, toutes les contraintes sont encore respectées.",
+      "row": 4,
+      "col": 7,
+      "answer": "CACHE",
+      "clue": "`Buffers: shared hit=9\n-- trouvé dans le ___`",
       "alt": [
-        "Propriété qui fait passer la base d'un état valide à un autre état valide."
+        "`ALTER SEQUENCE s ___ 50;`"
       ],
-      "fact": "Elle repose en partie sur toi : la base ne vérifie que les règles qu'on lui a déclarées."
+      "fact": "Un résultat mis de côté doit être invalidé quand la donnée change."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 8,
-      "col": 3,
-      "answer": "DURABILITE",
-      "clue": "Le « D » d'ACID : une fois validée, la modification survit à une panne.",
+      "row": 5,
+      "col": 2,
+      "answer": "FIND",
+      "clue": "`db.client.___({ville: \"Lyon\"})`",
       "alt": [
-        "Propriété qui garantit qu'un commit confirmé ne se perd pas, même si le courant saute."
+        "`# shell\n___ . -name \"*.sql\"`"
       ],
-      "fact": "La base écrit d'abord dans un journal sur disque avant de dire « c'est fait »."
+      "fact": "MongoDB interroge les documents avec des filtres écrits en JSON."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "ROUTER",
+      "clue": "`# envoie chaque requête au bon shard\nmongos = query ___`",
+      "alt": [
+        "`proxy: MySQL ___\nport: 6446`"
+      ],
+      "fact": "Il évite à l'application de connaître l'emplacement des données."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 11,
-      "col": 2,
-      "answer": "WAL",
-      "clue": "Mode SQLite où l'on écrit d'abord dans un fichier à part, sans bloquer les lectures.",
+      "row": 7,
+      "col": 9,
+      "answer": "SEEK",
+      "clue": "`Index ___ (SQL Server)\n-- va droit à la clé`",
       "alt": [
-        "« Write-ahead log » : `PRAGMA journal_mode = ___` l'active dans SQLite."
+        "`-- pas un Scan mais un ___\nWHERE id = 42`"
       ],
-      "fact": "Il laisse lire pendant qu'on écrit, mais crée deux fichiers de plus à côté de la base."
+      "fact": "Il ne lit que la portion utile de l'index."
     },
     {
-      "number": 15,
+      "number": 13,
       "dir": "across",
-      "row": 12,
-      "col": 7,
-      "answer": "NIVEAU",
-      "clue": "`READ COMMITTED`, `SERIALIZABLE` : chacun est un ___ d'isolation.",
+      "row": 8,
+      "col": 6,
+      "answer": "GIST",
+      "clue": "`CREATE INDEX ON s USING ___ (p);\n-- chevauchement de plages`",
       "alt": [
-        "Réglage qui dit ce qu'une transaction peut voir des autres transactions en cours."
+        "`EXCLUDE USING ___\n  (salle WITH =, p WITH &&)`"
       ],
-      "fact": "Plus il est strict, moins il y a d'anomalies, et plus les transactions s'attendent."
+      "fact": "Cette famille d'index sert la géométrie et les intervalles."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "LATCH",
+      "clue": "`# SQL Server\nwait_type: PAGE____EX`",
+      "alt": [
+        "`SELECT * FROM sys.dm_os_____stats;\n-- verrous courts en mémoire`"
+      ],
+      "fact": "Il protège une page en mémoire, le temps d'une lecture ou écriture."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 10,
+      "col": 8,
+      "answer": "BRIN",
+      "clue": "`CREATE INDEX ON log USING ___ (ts);`",
+      "alt": [
+        "`# index de 48 kB pour 10 Go\n# données ajoutées dans l'ordre : ___`"
+      ],
+      "fact": "Il ne garde que le minimum et le maximum de chaque bloc de pages."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "DEADLOCK",
-      "clue": "A attend une ligne bloquée par B, qui attend une ligne bloquée par A.",
+      "row": 11,
+      "col": 0,
+      "answer": "BEGIN",
+      "clue": "`___;\nUPDATE compte SET solde = 0;\nCOMMIT;`",
       "alt": [
-        "Interblocage : deux transactions qui s'attendent l'une l'autre pour toujours."
+        "`DO $$ ___ PERFORM 1; END $$;`"
       ],
-      "fact": "La base en tue une ; prendre les lignes toujours dans le même ordre l'évite."
+      "fact": "MySQL accepte aussi START TRANSACTION."
     },
     {
-      "number": 18,
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "TSVECTOR",
+      "clue": "`SELECT to____('french', 'chats');`",
+      "alt": [
+        "`doc ___ GENERATED ALWAYS AS (…)`"
+      ],
+      "fact": "Ce type garde les mots réduits à leur racine et leur position."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "STARSCHEMA",
+      "clue": "`# faits au centre, dimensions\n# autour : modèle ___`",
+      "alt": [
+        "`fact_vente -> dim_date, dim_client\n-- modèle ___ (collé)`"
+      ],
+      "fact": "Son cousin en flocon normalise en plus les dimensions."
+    },
+    {
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 0,
-      "answer": "TRANSACTION",
-      "clue": "Groupe d'instructions validé en bloc : tout passe, ou rien.",
+      "answer": "PLAN",
+      "clue": "`EXPLAIN affiche le ___ choisi`",
       "alt": [
-        "Ensemble d'ordres SQL entre `BEGIN` et `COMMIT`, traité comme une seule opération."
+        "`EXPLAIN QUERY ___ SELECT …;`"
       ],
-      "fact": "La garder courte évite de bloquer longtemps les autres."
+      "fact": "Deux requêtes équivalentes peuvent en obtenir de très différents."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "DIAGRAM",
+      "clue": "`CLIENT ||--o{ COMMANDE : passe\n-- Mermaid : un ER ___`",
+      "alt": [
+        "`# dbdiagram.io\nexport: ER ___`"
+      ],
+      "fact": "Le décrire en texte permet de le versionner avec le code."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "PROMOTE",
+      "clue": "`pg_ctl ___ -D $PGDATA`",
+      "alt": [
+        "`SELECT pg____();  -- sur le standby`"
+      ],
+      "fact": "La copie devient alors primaire et accepte les écritures."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 9,
+      "answer": "JDBC",
+      "clue": "`___:postgresql://localhost/shop`",
+      "alt": [
+        "`import java.sql.*;  // API ___`"
+      ],
+      "fact": "Un pool comme HikariCP s'intercale pour réutiliser les connexions."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "ROLLBACK",
-      "clue": "Après une erreur au milieu d'un virement, cette commande défait tout depuis `BEGIN`.",
+      "col": 1,
+      "answer": "ABORT",
+      "clue": "`ERROR: current transaction is\n___ed, commands ignored`",
       "alt": [
-        "Annulation de la transaction : rien de ce qu'elle a fait n'est gardé."
+        "`___;  -- synonyme PG de ROLLBACK`"
       ],
-      "fact": "Avec `TO` et un nom, elle ne défait que jusqu'à un point de sauvegarde."
+      "fact": "Héritage historique de PostgreSQL : le standard SQL ne connaît que ROLLBACK."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "OPTIMISTIC",
+      "clue": "`UPDATE t SET v=v+1\nWHERE id=1 AND v=4;  -- lock ___`",
+      "alt": [
+        "`@Version long version;\n// verrouillage ___`"
+      ],
+      "fact": "On ne bloque personne : on vérifie au moment d'écrire."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 10,
-      "answer": "ATOMICITE",
-      "clue": "Le « A » d'ACID : tout ou rien, la transaction ne s'applique jamais à moitié.",
+      "row": 0,
+      "col": 8,
+      "answer": "THETA",
+      "clue": "`# jointure avec <, >, <>\n___-join : a.prix < b.prix`",
       "alt": [
-        "Propriété qui garantit qu'un virement débite et crédite, ou ne fait aucun des deux."
+        "`R ⋈ (R.a < S.b) S  -- ___ join`"
       ],
-      "fact": "Si la base plante en plein milieu, elle défait au redémarrage ce qui était commencé."
+      "fact": "L'égalité n'en est qu'un cas particulier."
     },
     {
       "number": 4,
       "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "HASH",
+      "clue": "`___ Join\n  Cond: (a.id = b.a_id)`",
+      "alt": [
+        "`PARTITION BY ___ (client_id);\n-- WITH (MODULUS 4, REMAINDER 0)`"
+      ],
+      "fact": "Il sert l'égalité, pas les comparaisons d'ordre."
+    },
+    {
+      "number": 5,
+      "dir": "down",
       "row": 2,
-      "col": 12,
-      "answer": "FANTOME",
-      "clue": "Lecture ___ : une même requête relancée voit apparaître une nouvelle ligne.",
-      "alt": [
-        "Ligne qui surgit entre deux lectures parce qu'une autre transaction l'a insérée."
-      ],
-      "fact": "Seul le niveau d'isolation le plus strict l'empêche à coup sûr."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 5,
       "col": 5,
-      "answer": "VERROU",
-      "clue": "Ce que pose une transaction sur une ligne pour que les autres attendent leur tour.",
+      "answer": "LEADER",
+      "clue": "`patronictl list\n+ pg1  ___  running`",
       "alt": [
-        "Mécanisme qui empêche deux transactions de modifier la même donnée en même temps."
+        "`# Raft\nelection: new ___ = node2`"
       ],
-      "fact": "SQLite le pose sur toute la base pour écrire ; PostgreSQL, ligne par ligne."
+      "fact": "Un seul nœud accepte les écritures à la fois."
     },
     {
-      "number": 9,
+      "number": 7,
       "dir": "down",
-      "row": 8,
+      "row": 4,
       "col": 7,
-      "answer": "BEGIN",
-      "clue": "`___; UPDATE ...; UPDATE ...; COMMIT;` : le mot qui ouvre une transaction.",
+      "answer": "COMMIT",
+      "clue": "`BEGIN;\nINSERT INTO t VALUES (1);\n___;`",
       "alt": [
-        "Mot-clé qui démarre une transaction : ce qui suit ne sera visible qu'à la validation."
+        "`SET auto___=0;`"
       ],
-      "fact": "Sans lui, la plupart des bases valident chaque instruction toute seule."
+      "fact": "Avant lui, les autres sessions ne voient rien de vos changements."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "CLUSTER",
+      "clue": "`___ commande USING idx_date;`",
+      "alt": [
+        "`initdb crée un database ___`"
+      ],
+      "fact": "L'ordre physique obtenu n'est pas maintenu aux écritures suivantes."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "JOURNAL",
-      "clue": "Fichier où la base note chaque changement avant de l'appliquer, pour survivre à une panne.",
+      "row": 6,
+      "col": 11,
+      "answer": "DEFINER",
+      "clue": "`CREATE FUNCTION f() …\nSECURITY ___;\n-- droits du propriétaire`",
       "alt": [
-        "Registre des écritures que la base tient sur disque, à côté des données."
+        "`CREATE ___='app'@'%' VIEW v AS …`"
       ],
-      "fact": "Au redémarrage, la base le relit pour refaire ou défaire ce qui était en cours."
+      "fact": "Une telle fonction agit avec les droits de son auteur : fixez son search_path."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 11,
+      "row": 7,
       "col": 0,
-      "answer": "COMMIT",
-      "clue": "Mot-clé SQL qui valide la transaction : ses changements deviennent visibles et durables.",
+      "answer": "ROLLBACK",
+      "clue": "`BEGIN;\nDELETE FROM client;\n___;  -- ouf`",
       "alt": [
-        "Le contraire de `ROLLBACK` : on garde tout ce qui a été fait depuis `BEGIN`."
+        "`___ TO SAVEPOINT s1;`"
       ],
-      "fact": "Tant qu'il n'est pas lancé, les autres connexions ne voient pas tes changements."
+      "fact": "Après une erreur dans PostgreSQL, il faut annuler, au moins jusqu'à un point de reprise."
     },
     {
-      "number": 13,
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 4,
+      "answer": "HINT",
+      "clue": "`SELECT /*+ INDEX(c idx) */ * FROM c\n-- un ___ à l'optimiseur`",
+      "alt": [
+        "`ERROR: column \"Nom\" does not exist\n___: Perhaps you meant \"nom\".`"
+      ],
+      "fact": "Sans extension, PostgreSQL ignore ces directives, contrairement à Oracle."
+    },
+    {
+      "number": 18,
       "dir": "down",
       "row": 11,
-      "col": 3,
-      "answer": "ACID",
-      "clue": "Les quatre garanties d'une transaction : atomicité, cohérence, isolation, durabilité.",
+      "col": 7,
+      "answer": "KEYSPACE",
+      "clue": "`# Cassandra\nCREATE ___ shop WITH replication…`",
       "alt": [
-        "Sigle de quatre lettres qui résume ce qu'une base relationnelle promet."
+        "`# Redis\ninfo ___\ndb0:keys=42`"
       ],
-      "fact": "Beaucoup de bases NoSQL en relâchent une partie pour gagner en vitesse."
+      "fact": "Cassandra y fixe le nombre de copies des données."
     },
     {
-      "number": 14,
+      "number": 20,
       "dir": "down",
-      "row": 11,
-      "col": 9,
-      "answer": "MVCC",
-      "clue": "Technique où chaque transaction lit une version des lignes, sans bloquer les écritures.",
+      "row": 12,
+      "col": 5,
+      "answer": "SHARD",
+      "clue": "`sh.___Collection(\"shop.cmd\", k)`",
       "alt": [
-        "Contrôle de concurrence multiversion : les lecteurs ne bloquent pas les écrivains."
+        "`user_id % 4 => ___ 2`"
       ],
-      "fact": "PostgreSQL l'utilise : un `UPDATE` crée une nouvelle version de la ligne."
+      "fact": "Choisir la clé de répartition est la décision la plus difficile à changer."
     },
     {
-      "number": 16,
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 10,
+      "answer": "OPERAND",
+      "clue": "`ERROR 1241: ___ should contain\n1 column(s)`",
+      "alt": [
+        "`x + y : x est le premier ___`"
+      ],
+      "fact": "Cette erreur de MySQL signale souvent une sous-requête qui renvoie trop de colonnes."
+    },
+    {
+      "number": 22,
       "dir": "down",
       "row": 13,
-      "col": 6,
-      "answer": "JDBC",
-      "clue": "En Java, son `Connection.setAutoCommit(false)` ouvre une transaction à la main.",
+      "col": 3,
+      "answer": "JSON",
+      "clue": "`SELECT '{\"a\":1}'::___ ->> 'a';`",
       "alt": [
-        "API Java d'accès aux bases : `commit()` et `rollback()` y valident ou annulent."
+        "`SELECT ____object('id', 1);`"
       ],
-      "fact": "On ferme connexion et requêtes avec try-with-resources, même en cas d'erreur."
+      "fact": "Ce format texte garde les espaces et l'ordre des clés d'origine."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 15,
+      "col": 1,
+      "answer": "OLAP",
+      "clue": "`# agrégats sur 500 M de lignes\nworkload: ___ (ClickHouse)`",
+      "alt": [
+        "`GROUP BY CUBE(…) -- typique ___`"
+      ],
+      "fact": "Les bases en colonnes excellent pour ces lectures massives."
     }
   ]
 }

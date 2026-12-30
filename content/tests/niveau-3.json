@@ -4,120 +4,69 @@
   "title": "Stratégie et qualité",
   "branch": "docs/plan",
   "seed": 3,
-  "dense": true,
-  "mystery": {
-    "answer": "REFACTORING",
-    "clue": "Troisième temps du TDD, après rouge et vert : améliorer le code sans changer son effet.",
-    "fact": "Le livre « Refactoring » de Martin Fowler (1999) catalogue des dizaines de transformations, comme « Extract Method »."
-  },
+  "mystery": {"answer": "REFACTORING", "clue": "Retoucher la structure d'un code sans changer son comportement, tests au vert", "fact": "Le livre de Martin Fowler qui l'a popularisé, paru en 1999, a été réécrit en 2018 avec des exemples en JavaScript."},
   "words": [
-    {
-      "answer": "PYRAMIDE",
-      "clue": "Beaucoup de tests unitaires à la base, peu de tests de bout en bout au sommet.",
-      "alt": ["Forme idéale d'une suite de tests : large base unitaire, pointe étroite."],
-      "fact": "La pyramide des tests a été popularisée par Mike Cohn dans « Succeeding with Agile » (2009)."
-    },
-    {
-      "answer": "INTEGRATION",
-      "clue": "`@SpringBootTest` : on teste plusieurs couches ensemble, test d'___.",
-      "alt": ["Test qui vérifie que le code et la vraie base dialoguent bien : test d'___."],
-      "fact": "Un test d'intégration est plus lent qu'un test unitaire, mais il trouve les erreurs de branchement entre composants."
-    },
-    {
-      "answer": "MUTATION",
-      "clue": "`if (age > 18)` devient `if (age >= 18)` et tous les tests restent verts : test de ___.",
-      "alt": ["PIT change un `>` en `>=` : si aucun test n'échoue, ce test de ___ te le dit."],
-      "fact": "En Java, l'outil PIT change par exemple un > en >= : si aucun test ne casse, le mutant « survit »."
-    },
-    {
-      "answer": "FLAKY",
-      "clue": "`@RepeatedTest(100)` révèle ce test qui passe ou échoue au hasard.",
-      "alt": ["Test instable : vert, rouge, vert, sans changer une ligne."],
-      "fact": "Chez Google, environ 1,5 % des exécutions de tests ont donné un résultat instable, selon une étude interne publiée en 2016."
-    },
-    {
-      "answer": "CONTRAT",
-      "clue": "L'API renvoie `nom` au lieu de `name` et le front casse en prod : test de ___.",
-      "alt": ["Pact vérifie ce type de test entre un client et une API : test de ___."],
-      "fact": "Pact est un outil répandu pour les tests de contrat entre microservices."
-    },
-    {
-      "answer": "SONAR",
-      "clue": "`mvn ___:___` envoie l'analyse ; la PR est bloquée par « Quality Gate failed ».",
-      "alt": ["Analyse statique qui donne une note de A à E et parle de dette technique (___Qube)."],
-      "fact": "SonarQube attribue une note de A à E à la fiabilité, la sécurité et la maintenabilité du code."
-    },
-    {
-      "answer": "LINT",
-      "clue": "`npm run ___` : outil qui repère les erreurs de style et les pièges sans exécuter le code.",
-      "alt": ["Analyse statique qui signale une variable inutilisée avant même d'exécuter le code."],
-      "fact": "Le premier lint a été écrit en 1978 par Stephen Johnson pour le langage C, aux Bell Labs."
-    },
-    {
-      "answer": "BDD",
-      "clue": "`Given … When … Then …` : développement piloté par le comportement.",
-      "alt": ["Les scénarios Cucumber en « Étant donné, Quand, Alors » viennent de cette approche."],
-      "fact": "Dan North a créé le BDD vers 2006 pour mieux expliquer le TDD : parler de comportements plutôt que de tests."
-    },
-    {
-      "answer": "CHARGE",
-      "clue": "Le site tient à 10 utilisateurs, tombe à 5 000 : test de ___.",
-      "alt": ["Gatling ou JMeter simulent mille utilisateurs : test de ___."],
-      "fact": "JMeter et Gatling sont deux outils de test de charge très utilisés dans l'écosystème Java."
-    },
-    {
-      "answer": "ASSERTJ",
-      "clue": "`import static org.___.core.api.Assertions.assertThat;`",
-      "alt": ["Bibliothèque Java de vérifications chaînées et lisibles, souvent préférée à Hamcrest."],
-      "fact": "AssertJ est une bibliothèque d'assertions « fluides » : on enchaîne les vérifications comme une phrase."
-    },
-    {
-      "answer": "JACOCO",
-      "clue": "`mvn test ___:report` : l'outil Java qui mesure la couverture des tests.",
-      "alt": ["Il colore en vert et rouge les lignes exécutées ou non par les tests."],
-      "fact": "Il instrumente le bytecode au chargement des classes : aucun changement dans le code source."
-    },
-    {
-      "answer": "PLAYWRIGHT",
-      "clue": "`await page.getByRole('button').click()` : tests de bout en bout dans un navigateur.",
-      "alt": ["Outil de Microsoft qui pilote Chromium, Firefox et WebKit."],
-      "fact": "Ce jeu est testé avec lui sur cinq tailles d'écran à chaque pull request."
-    },
-    {
-      "answer": "SMOKE",
-      "clue": "Juste après le déploiement, `curl /health` et trois parcours vitaux : ___ test.",
-      "alt": ["Vérification rapide que rien ne prend feu avant de tester plus loin."],
-      "fact": "Le nom vient de l'électronique : on branche la carte et on regarde si de la fumée s'en échappe."
-    },
-    {
-      "answer": "PROPERTY",
-      "clue": "`@ForAll List<Integer> l` : mille entrées au hasard, une règle toujours vraie.",
-      "alt": ["Test ___-based : une règle générale plutôt que des exemples."],
-      "fact": "QuickCheck l'a popularisé en Haskell en 1999 ; jqwik fait la même chose en Java."
-    },
-    {
-      "answer": "FUZZING",
-      "clue": "Envoyer des milliers d'entrées aléatoires ou malformées pour faire planter le code.",
-      "alt": ["Technique qui a trouvé des milliers de failles dans les navigateurs."],
-      "fact": "Le projet OSS-Fuzz de Google tourne en continu sur plus de mille projets open source."
-    },
-    {
-      "answer": "ARCHUNIT",
-      "clue": "`noClasses().should()…` : une règle d'architecture testée en JUnit.",
-      "alt": ["Bibliothèque Java qui fait échouer un test si une couche dépend de la mauvaise."],
-      "fact": "Elle transforme une règle d'architecture écrite sur un wiki en test qui casse le build."
-    },
-    {
-      "answer": "GHERKIN",
-      "clue": "`Étant donné un panier vide, Quand j'ajoute un livre, Alors…` : la syntaxe des scénarios.",
-      "alt": ["Le langage des fichiers .feature lus par Cucumber."],
-      "fact": "Il existe en plus de 70 langues : en français, ses mots-clés sont « Soit », « Quand » et « Alors »."
-    },
-    {
-      "answer": "JMH",
-      "clue": "`@Benchmark` et `@Warmup` : l'outil d'OpenJDK pour mesurer un bout de code Java.",
-      "alt": ["Java Microbenchmark Harness."],
-      "fact": "Un chronométrage fait à la main mesure souvent le JIT qui chauffe, pas le code : il gère cette mise en route."
-    }
+    {"answer": "ARGUMENTS", "clue": "`return List.of(___.of(2, 4), ___.of(3, 9));`", "alt": ["`import org.junit.jupiter.params.provider.___;`"], "fact": "Un `@ParameterizedTest` lancé sans aucun cas échoue par défaut : la liste vide est souvent un oubli."},
+    {"answer": "SYSTEM", "clue": "`___.out.println(\"ici\");` oublié au milieu d'un test", "alt": ["`___.getProperty(\"env\")` lit le `-Denv=ci` passé à la JVM des tests"], "fact": "La classe System de Java ne s'instancie pas : son constructeur est privé et tous ses membres sont statiques."},
+    {"answer": "HEADED", "clue": "`npx playwright test --___` : la fenêtre du navigateur s'affiche à l'écran", "alt": ["`pytest --___` avec Playwright : on regarde les clics se faire en direct"], "fact": "Par défaut, Playwright lance les navigateurs sans interface : un test peut donc changer de comportement quand on l'affiche."},
+    {"answer": "STREAM", "clue": "`static ___<Integer> cas() { return ___.of(1, 2); }` pour `@MethodSource`", "alt": ["`java.lang…: ___ has already been operated upon or closed`"], "fact": "Une fois son opération terminale lancée, un flux Java ne se relit pas : il faut en recréer un."},
+    {"answer": "PRETTIER", "clue": "`npx ___ --check .` : CI rouge, « Code style issues found »", "alt": ["`.___rc` : le fichier qui fixe `singleQuote` et `printWidth`"], "fact": "Il se veut peu configurable exprès, pour clore les débats de style en revue de code."},
+    {"answer": "WRITE", "clue": "`Files.___String(chemin, \"ok\");` prépare un fichier dans un `@TempDir`", "alt": ["`process.stdout.___(\"ok\\n\");` affiche sans saut de ligne automatique"], "fact": "`Files.writeString` existe depuis Java 11 et encode en UTF-8 par défaut."},
+    {"answer": "TDD", "clue": "`git log` : « test rouge », « code minimal », « nettoyage »… Quelle méthode ?", "alt": ["`assertEquals` échoue, on code juste assez, puis on nettoie : quelle pratique ?"], "fact": "Kent Beck dit avoir redécouvert cette pratique plutôt que de l'avoir inventée."},
+    {"answer": "NOT", "clue": "`await expect(spinner).___.toBeVisible();`", "alt": ["`assertThat(x, ___(equalTo(0)));` avec Hamcrest"], "fact": "Avec Playwright, l'assertion inversée réessaie aussi : elle attend que la condition cesse d'être vraie."},
+    {"answer": "AGENT", "clue": "`-java___:jacoco.jar=destfile=cov.exec` ajouté à la JVM des tests", "alt": ["`Mockito is currently self-attaching` : déclarer Mockito via `-java___`"], "fact": "Depuis Java 21, charger dynamiquement cet outil dans une JVM déjà lancée déclenche un avertissement."},
+    {"answer": "FLAKY", "clue": "`1 ___` au bilan Playwright : raté, puis réussi au retry", "alt": ["Rouge à 9 h, vert à 9 h 05, même commit : comment qualifie-t-on ce test ?"], "fact": "Attendre une durée fixe est l'une des causes les plus courantes de ces échecs au hasard."},
+    {"answer": "ISEMPTY", "clue": "`assertTrue(panier.___());` juste après `panier.vider()`", "alt": ["`assertThat(liste).___();` avec AssertJ : aucun élément attendu"], "fact": "Sur un String, cette méthode renvoie false pour \"  \" : `isBlank()`, depuis Java 11, ignore les espaces."},
+    {"answer": "SUPPRESS", "clue": "`@___Warnings(\"unchecked\")` sur le mock d'une classe générique", "alt": ["`@___FBWarnings(\"EI_EXPOSE_REP\")` fait taire SpotBugs sur une méthode"], "fact": "Placer l'annotation au plus près du code évite de cacher d'autres avertissements légitimes."},
+    {"answer": "ABORTED", "clue": "Bilan du lanceur JUnit après `assumeTrue(false)` : `[ 1 tests ___ ]`", "alt": ["`TestExecutionResult.Status.___` : une hypothèse n'était pas remplie"], "fact": "Une hypothèse non remplie ne fait pas échouer le build : un test peut ainsi ne jamais vérifier quoi que ce soit."},
+    {"answer": "BLOCKER", "clue": "`severity: ___` chez Sonar : un cran au-dessus de `CRITICAL`", "alt": ["Login cassé pour tous, livraison impossible : priorité `___`"], "fact": "La sévérité mesure l'impact, la priorité dit dans quel ordre corriger : les deux ne coïncident pas toujours."},
+    {"answer": "DEVICE", "clue": "`use: { ...___s['Pixel 5'] }` dans `playwright.config.ts`", "alt": ["`npx playwright codegen --___=\"iPhone 13\"`"], "fact": "L'émulation reproduit écran, tactile et user agent, mais pas les performances d'un vrai téléphone."},
+    {"answer": "SIDEEFFECT", "clue": "Un getter incrémente un compteur : le 2e `assertEquals` rougit. Quel défaut ?", "alt": ["`.peek(x -> total += x)` : la lambda modifie l'extérieur. Comment dit-on ?"], "fact": "En Java, `assert` est désactivé sans `-ea` : un traitement caché dedans ne s'exécute alors pas."},
+    {"answer": "SOFTLY", "clue": "`assert___(s -> { s.assertThat(age).isEqualTo(30); });`", "alt": ["AssertJ : `assert___` joue tout le bloc avant de signaler les échecs"], "fact": "Sans ce mode, la première assertion fausse masque toutes les suivantes."},
+    {"answer": "OBJECT", "clue": "`expect.___Containing({ id: 7 })` ignore les autres champs", "alt": ["`typeof null` affiche `'___'` dans la console"], "fact": "Le résultat de typeof pour null est un bug historique de JavaScript, conservé pour ne pas casser le Web."},
+    {"answer": "ARTIFACT", "clue": "`actions/upload-___@v4` garde le rapport après la fin du job", "alt": ["`<___Id>junit-jupiter</___Id>` dans le `pom.xml`"], "fact": "Sur un runner hébergé, la machine disparaît après le job : un rapport non sauvegardé est perdu."},
+    {"answer": "RECORD", "clue": "`___ Point(int x, int y) {}` : `assertEquals` compare les valeurs", "alt": ["`@___ApplicationEvents` capte les événements Spring publiés pendant un test"], "fact": "Ses méthodes equals, hashCode et toString sont générées à partir de ses composants."},
+    {"answer": "STATE", "clue": "`storage___: 'auth.json'` réutilise la connexion d'un test à l'autre", "alt": ["`await page.waitForLoad___('networkidle');`"], "fact": "Le fichier de session contient cookies et jetons : il ne doit pas être commité."},
+    {"answer": "DOCKER", "clue": "`Could not find a valid ___ environment` : Testcontainers échoue", "alt": ["`___ compose up -d db` avant les tests d'intégration"], "fact": "Testcontainers démarre un petit conteneur nommé Ryuk, chargé de supprimer les autres après les tests."},
+    {"answer": "BARRIER", "clue": "`new Cyclic___(2)` fait partir deux threads de test au même instant", "alt": ["Écriture `volatile` : la JVM pose une « memory ___ » qui ordonne les accès"], "fact": "Faire démarrer les threads ensemble augmente les chances de révéler une course, sans la garantir."},
+    {"answer": "NEWCODE", "clue": "`-Dsonar.___.referenceBranch=main`", "alt": ["Gate Sonar verte malgré la vieille dette : quel périmètre juge-t-elle ?"], "fact": "Sonar appelle cette approche « Clean as You Code » : on soigne ce qu'on touche, sans tout réécrire."},
+    {"answer": "RULESET", "clue": "`<___ name=\"equipe\">` ouvre le fichier XML des règles PMD", "alt": ["`gh api repos/o/r/___s` liste les jeux de règles d'un dépôt GitHub"], "fact": "Sur GitHub, plusieurs de ces ensembles peuvent viser la même branche : leurs règles s'additionnent."},
+    {"answer": "FRAME", "clue": "`page.___Locator('#paiement')` vise un bouton dans une page embarquée", "alt": ["`StackOverflowError` : chaque appel récursif empile une « stack ___ »"], "fact": "Les formulaires de paiement sont souvent isolés ainsi, sur le domaine du prestataire."},
+    {"answer": "CONTRACT", "clue": "Pact : le consommateur écrit ses attentes, le fournisseur les rejoue. Quel test ?", "alt": ["`spring-cloud-___-verifier` génère des tests côté fournisseur"], "fact": "Il repère une rupture d'API sans déployer tous les services ensemble."},
+    {"answer": "MATRIX", "clue": "`strategy: { ___: { java: [17, 21] } }` : rejouer les tests sur deux JDK.", "alt": ["Tests sur 3 OS × 2 JDK en un seul job GitHub Actions : quelle clé ?"], "fact": "Par défaut, `fail-fast` annule les autres combinaisons dès que l'une échoue."},
+    {"answer": "ANY", "clue": "`verify(repo).save(___());` : peu importe l'objet sauvegardé", "alt": ["`createdAt: expect.___(Date)` dans un `toEqual`"], "fact": "Depuis Mockito 2, `any(Client.class)` refuse null, alors que `any()` l'accepte."},
+    {"answer": "ENTITY", "clue": "`@___ class Client` : sans `@Id`, `@DataJpaTest` ne démarre pas", "alt": ["`IllegalArgumentException: Unknown ___: com.shop.Panier`"], "fact": "JPA exige un constructeur sans argument, public ou protected, pour recréer les instances lues en base."}
+  ],
+  "layout": [
+    "7 4 across ARGUMENTS",
+    "6 7 down RULESET",
+    "11 6 across NEWCODE",
+    "11 9 down CONTRACT",
+    "18 5 across ENTITY",
+    "14 5 down FRAME",
+    "15 1 across RECORD",
+    "13 3 down DOCKER",
+    "13 2 across TDD",
+    "8 2 down OBJECT",
+    "11 0 across AGENT",
+    "9 0 down FLAKY",
+    "14 1 down WRITE",
+    "17 0 across STREAM",
+    "14 7 across MATRIX",
+    "16 7 across HEADED",
+    "11 11 down DEVICE",
+    "9 2 across BLOCKER",
+    "7 12 down STATE",
+    "0 11 down ARTIFACT",
+    "2 2 across SIDEEFFECT",
+    "0 8 down SOFTLY",
+    "0 2 across SUPPRESS",
+    "0 2 down SYSTEM",
+    "1 0 across ANY",
+    "0 0 down BARRIER",
+    "4 0 across ISEMPTY",
+    "7 4 down ABORTED",
+    "7 10 down NOT",
+    "0 5 down PRETTIER"
   ]
 }

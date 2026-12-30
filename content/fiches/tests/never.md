@@ -2,7 +2,7 @@
 mot: NEVER
 titre: never()
 niveau: 2
-voir_aussi: [VERIFY, TIMES, MOCK]
+voir_aussi: [TIMES, MOCK]
 docs:
   - titre: Mockito – Vérifier l'absence d'appel
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#never_verification

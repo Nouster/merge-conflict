@@ -4,96 +4,73 @@
   "title": "Le monde des bases",
   "branch": "docs/monde",
   "seed": 6,
-  "dense": true,
-  "mystery": {
-    "answer": "SGBD",
-    "clue": "Logiciel qui stocke les bases de données et exécute les requêtes : SQLite, PostgreSQL…",
-    "fact": "Le sigle de « système de gestion de base de données »."
-  },
+  "mystery": {"answer": "DATABASE", "clue": "En anglais, l'ensemble organisé des données, géré par un SGBD.", "fact": "Avant SQL, on parcourait souvent les données enregistrement par enregistrement."},
   "words": [
-    {
-      "answer": "BASE",
-      "clue": "Ensemble organisé de tables, rangé dans un seul fichier en SQLite : la ___ de données.",
-      "alt": ["On en crée une par application, puis on y ajoute ses tables."],
-      "fact": "En SQLite, elle tient dans un seul fichier ; ailleurs, un serveur la garde."
-    },
-    {
-      "answer": "CRUD",
-      "clue": "Créer, lire, modifier, supprimer : les quatre opérations de base sur les données.",
-      "alt": ["Sigle anglais de Create, Read, Update, Delete."],
-      "fact": "En SQL, ses quatre lettres deviennent `INSERT`, `SELECT`, `UPDATE` et `DELETE`."
-    },
-    {
-      "answer": "VALUES",
-      "clue": "`INSERT INTO client (nom) ___ ('Ada'), ('Alan')` : les lignes à ajouter.",
-      "alt": ["Mot-clé qui donne, entre parenthèses, les valeurs des lignes à insérer."],
-      "fact": "Une seule instruction peut ajouter plusieurs lignes : on sépare les parenthèses par des virgules."
-    },
-    {
-      "answer": "SQL",
-      "clue": "Langage normalisé pour interroger et modifier une base relationnelle.",
-      "alt": ["Les trois lettres du langage de `SELECT`, `INSERT` et `CREATE TABLE`."],
-      "fact": "Né chez IBM dans les années 1970, il est normalisé par l'ISO depuis 1987."
-    },
-    {
-      "answer": "ETOILE",
-      "clue": "`SELECT * FROM client` : ce signe demande toutes les colonnes.",
-      "alt": ["Le signe `*` après `SELECT`, pratique pour explorer une table."],
-      "fact": "Dans un vrai programme, on liste plutôt les colonnes : une colonne ajoutée ne casse rien."
-    },
-    {
-      "answer": "DOUBLON",
-      "clue": "Ligne identique à une autre : `DISTINCT` les fait disparaître du résultat.",
-      "alt": ["Valeur présente deux fois là où elle devrait être unique, comme un e-mail."],
-      "fact": "Une contrainte `UNIQUE` les empêche à l'insertion, au lieu de les nettoyer après."
-    },
-    {
-      "answer": "FROM",
-      "clue": "`SELECT nom ___ client` : indique la table où lire.",
-      "alt": ["Mot-clé qui suit la liste des colonnes et nomme la table interrogée."],
-      "fact": "La base l'évalue avant le `SELECT` : elle choisit d'abord la table, puis les colonnes."
-    },
-    {
-      "answer": "GUILLEMET",
-      "clue": "`\"date commande\"` : ce signe double entoure un nom de colonne, pas un texte.",
-      "alt": ["Signe double qui protège un nom de colonne contenant un espace ou un mot réservé."],
-      "fact": "Un texte s'écrit entre apostrophes : `'Lyon'` ; avec ce signe, la base cherche une colonne."
-    },
-    {
-      "answer": "TABLE",
-      "clue": "`FROM` en nomme une : c'est là que les lignes sont rangées.",
-      "alt": ["Objet de la base qui range les données en lignes et en colonnes."],
-      "fact": "Chaque ligne y a les mêmes colonnes, dans le même ordre."
-    },
-    {
-      "answer": "INSERT",
-      "clue": "Le « C » de CRUD en SQL : l'instruction qui ajoute des lignes.",
-      "alt": ["`___ INTO` : le début de l'instruction qui crée une nouvelle ligne."],
-      "fact": "Elle échoue si la ligne viole une règle de la table, comme une clé déjà prise."
-    },
-    {
-      "answer": "UPDATE",
-      "clue": "Le « U » de CRUD en SQL : l'instruction qui modifie des lignes.",
-      "alt": ["Instruction qui change des valeurs existantes, avec `SET`."],
-      "fact": "On teste d'abord son `WHERE` dans un `SELECT` pour voir quelles lignes elle touchera."
-    },
-    {
-      "answer": "DELETE",
-      "clue": "Le « D » de CRUD en SQL : l'instruction qui efface des lignes.",
-      "alt": ["Instruction qui retire des lignes ; la table, elle, reste."],
-      "fact": "Sans `WHERE`, elle vide la table entière d'un coup."
-    },
-    {
-      "answer": "CLE",
-      "clue": "`WHERE id = 42` : on retrouve un client sans risque d'erreur grâce à elle.",
-      "alt": ["Colonne dont la valeur identifie une seule ligne de la table."],
-      "fact": "Choisie une fois pour toutes, elle ne devrait jamais changer."
-    },
-    {
-      "answer": "COMMENTAIRE",
-      "clue": "Texte après `--` dans une requête : la base l'ignore, il sert au lecteur.",
-      "alt": ["`-- ceci n'est pas exécuté` : une note laissée dans le code SQL."],
-      "fact": "Sur plusieurs lignes, on l'écrit entre `/*` et `*/`."
-    }
+    {"answer": "SQL", "clue": "Langage standard pour interroger les bases de données.", "alt": ["`SELECT`, `JOIN` : deux mots de ce langage."], "fact": "Il est déclaratif : on décrit le résultat voulu, pas la manière de l'obtenir."},
+    {"answer": "DBMS", "clue": "Sigle anglais du logiciel qui gère les bases de données.", "alt": ["`PostgreSQL is an open source ___.`"], "fact": "En français, on écrit SGBD."},
+    {"answer": "MYSQL", "clue": "Base libre très répandue sur le web, propriété d'Oracle.", "alt": ["`___ -u root -p`"], "fact": "Son logo est un dauphin."},
+    {"answer": "ORACLE", "clue": "Base commerciale d'un grand éditeur, célèbre pour PL/SQL.", "alt": ["Sa table à une ligne s'appelle `DUAL` : ___."], "fact": "L'entreprise qui la vend possède aussi MySQL et Java."},
+    {"answer": "NOSQL", "clue": "Famille de bases qui ne reposent pas sur des tables reliées.", "alt": ["MongoDB et Redis en font partie : ___."], "fact": "Le sigle se lit aujourd'hui « pas seulement SQL »."},
+    {"answer": "WORKBENCH", "clue": "Outil graphique officiel de MySQL ; son nom anglais veut dire « établi ».", "alt": ["`MySQL ___` : éditeur et schémas."], "fact": "Il sait dessiner le schéma d'une base existante."},
+    {"answer": "QUERY", "clue": "En anglais, une demande adressée à la base.", "alt": ["MySQL : `___ OK, 1 row affected`"], "fact": "Le mot désigne le plus souvent une lecture, mais une écriture en est une aussi."},
+    {"answer": "SYNTAX", "clue": "`ERROR: ___ error at or near \"FORM\"` : la requête est mal écrite.", "alt": ["Une virgule juste avant `FROM` : PostgreSQL répond « ___ error »."], "fact": "Une virgule en trop avant FROM suffit à la violer."},
+    {"answer": "ERROR", "clue": "Message qui signale qu'une requête a échoué.", "alt": ["`___: relation \"x\" does not exist`"], "fact": "Dans PostgreSQL, elle bloque toute la transaction jusqu'à son annulation."},
+    {"answer": "CONNECT", "clue": "En anglais, établir le lien avec une base.", "alt": ["psql : `\\c` abrège `\\___`"], "fact": "Sans droit sur la base, la tentative est refusée."},
+    {"answer": "RESTORE", "clue": "Recharger une base à partir d'une sauvegarde.", "alt": ["`pg____ -d mydb base.dump`"], "fact": "Une sauvegarde jamais rechargée n'est pas une sauvegarde sûre."},
+    {"answer": "CSV", "clue": "`COPY … WITH (FORMAT ___)` : importer des valeurs séparées par des virgules.", "alt": ["`\\copy t TO 'f.___' WITH (FORMAT ___, HEADER)`"], "fact": "Le format ne dit rien du type des colonnes."},
+    {"answer": "BATCH", "clue": "JDBC : `ps.add___()` empile des `INSERT` pour les envoyer ensemble.", "alt": ["Cassandra : `BEGIN ___ … APPLY ___` groupe plusieurs écritures."], "fact": "Il évite un aller-retour réseau par ligne."},
+    {"answer": "VALUES", "clue": "Mot-clé qui liste les données à insérer.", "alt": ["`INSERT INTO t (a) ___ (1), (2);`"], "fact": "Il peut aussi s'employer seul pour fabriquer une petite table."},
+    {"answer": "CHECK", "clue": "Contrainte qui impose une condition à chaque valeur.", "alt": ["`age INT ___ (age >= 0)`"], "fact": "Une valeur NULL passe cette contrainte, car le résultat est inconnu."},
+    {"answer": "CASCADE", "clue": "Option qui propage une suppression aux lignes liées.", "alt": ["`ON DELETE ___`"], "fact": "Pratique mais risquée : une seule suppression peut en entraîner des milliers."},
+    {"answer": "NULL", "clue": "Marque d'une valeur absente.", "alt": ["`WHERE tel IS ___`"], "fact": "Ce n'est ni zéro ni une chaîne vide."},
+    {"answer": "TEXT", "clue": "Type pour des chaînes sans longueur maximale fixée.", "alt": ["`bio ___`"], "fact": "Dans PostgreSQL, il n'est pas plus lent que VARCHAR."},
+    {"answer": "CHAR", "clue": "Type de texte de longueur fixe.", "alt": ["`code_pays ___(2)`"], "fact": "PostgreSQL complète avec des espaces les valeurs trop courtes."},
+    {"answer": "NUMERIC", "clue": "Type à virgule exact, synonyme de `DECIMAL`.", "alt": ["`DECIMAL(5,4)` peut aussi s'écrire `___(5,4)`."], "fact": "Ses calculs sont exacts mais plus lents que ceux des nombres flottants."},
+    {"answer": "READ", "clue": "`SET TRANSACTION ___ ONLY;` interdit toute écriture.", "alt": ["`___ COMMITTED` : le niveau d'isolation par défaut de PostgreSQL."], "fact": "Des copies en lecture seule permettent de répartir la charge."},
+    {"answer": "MATCH", "clue": "MongoDB : l'étape `$___` d'un pipeline filtre les documents, comme `WHERE`.", "alt": ["`FOREIGN KEY … ___ FULL` : refuser une clé composite à moitié `NULL`."], "fact": "MySQL utilise MATCH … AGAINST pour la recherche plein texte."},
+    {"answer": "MANY", "clue": "En anglais, « plusieurs » : le côté multiple d'une relation.", "alt": ["`one-to-___`"], "fact": "Relier plusieurs à plusieurs demande une table intermédiaire."},
+    {"answer": "COMPARISON", "clue": "`=`, `<>` ou `>=` dans un `WHERE` : en anglais, des « ___ operators ».", "alt": ["`IS DISTINCT FROM` : la doc PostgreSQL le classe dans les « ___ Predicates »."], "fact": "Les comparaisons avec NULL ne donnent jamais vrai."},
+    {"answer": "FETCH", "clue": "`___ NEXT FROM curseur;`", "alt": ["`___ FIRST 10 ROWS ONLY` : la forme standard pour borner un résultat."], "fact": "La forme standard pour limiter les lignes n'est pas `LIMIT`, pourtant très répandu."},
+    {"answer": "EXTENT", "clue": "Bloc de pages contiguës qu'un SGBD réserve d'un coup à une table.", "alt": ["Dans SQL Server, groupe de 8 pages de 8 Ko, soit 64 Ko."], "fact": "Réserver plusieurs pages à la fois limite la dispersion des données sur le disque."},
+    {"answer": "STANDBY", "clue": "Serveur de secours qui suit le primaire et peut prendre sa place (en anglais).", "alt": ["Réplique PostgreSQL prête à être promue si le serveur principal tombe."], "fact": "Une réplique ne remplace pas une archive : une suppression accidentelle s'y propage."},
+    {"answer": "PHANTOM", "clue": "Lecture où une requête relancée voit surgir des lignes validées par un autre.", "alt": ["`___ read` : le même `COUNT(*)` grossit dans une seule transaction."], "fact": "Le standard l'autorise en `REPEATABLE READ`, mais PostgreSQL l'y empêche."},
+    {"answer": "BACKUP", "clue": "Copie des données conservée à part, pour les récupérer après un incident.", "alt": ["`pg_dump` en produit un sous forme logique, `pg_basebackup` sous forme physique."], "fact": "Un RAID n'en est pas un : une ligne effacée disparaît de tous les disques."},
+    {"answer": "MODE", "clue": "`___() WITHIN GROUP (ORDER BY ville)` : la valeur la plus fréquente.", "alt": ["En statistique, la valeur qui revient le plus souvent dans une colonne."], "fact": "Si plusieurs valeurs sont à égalité, PostgreSQL n'en renvoie qu'une."},
+    {"answer": "INTO", "clue": "`MERGE ___ stock USING arrivage ON …` : fusionner deux tables.", "alt": ["SQL Server : `SELECT * ___ copie FROM client;` crée une nouvelle table."], "fact": "En PostgreSQL, `SELECT INTO` crée une table, mais PL/pgSQL y remplit des variables."},
+    {"answer": "LEFT", "clue": "`FROM client ___ JOIN commande` : les clients sans achat restent affichés.", "alt": ["Jointure externe qui complète par `NULL` quand la table de droite n'a rien."], "fact": "Un filtre `WHERE` sur la table de droite peut l'annuler en jointure interne."}
+  ],
+  "layout": [
+    "13 2 across FETCH",
+    "13 3 down EXTENT",
+    "15 2 across STANDBY",
+    "15 6 down DBMS",
+    "18 6 across SQL",
+    "14 8 down MYSQL",
+    "17 8 across QUERY",
+    "14 11 down CHAR",
+    "14 8 across MATCH",
+    "10 12 down BATCH",
+    "12 6 across CONNECT",
+    "11 10 down TEXT",
+    "17 0 across PHANTOM",
+    "12 0 down BACKUP",
+    "5 6 down WORKBENCH",
+    "6 2 across RESTORE",
+    "0 3 down CASCADE",
+    "3 0 across ORACLE",
+    "1 1 down ERROR",
+    "0 5 down MODE",
+    "0 3 across COMPARISON",
+    "0 9 down INTO",
+    "3 8 across NOSQL",
+    "3 10 down SYNTAX",
+    "5 8 across MANY",
+    "7 8 across READ",
+    "0 12 down NULL",
+    "3 8 down NUMERIC",
+    "10 2 across VALUES",
+    "8 2 across CHECK",
+    "8 2 down CSV",
+    "10 4 down LEFT"
   ]
 }

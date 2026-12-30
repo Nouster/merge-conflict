@@ -5,174 +5,242 @@
   "grid": 3,
   "title": "Sessions et cookies",
   "branch": "feat/cookies",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "DECONNEXION",
+    "answer": "SIGNOUT",
     "clue": "Le bouton qui doit vraiment fermer la session côté serveur, pas seulement l'écran.",
     "fact": "Supprimer le cookie dans le navigateur ne suffit pas : le serveur doit oublier la session.",
     "cells": [
       [
-        12,
-        1
-      ],
-      [
-        0,
-        9
-      ],
-      [
-        10,
-        9
-      ],
-      [
-        4,
-        1
-      ],
-      [
-        16,
+        8,
         11
       ],
       [
-        6,
-        8
-      ],
-      [
-        4,
-        11
-      ],
-      [
-        16,
+        17,
         3
       ],
       [
-        12,
-        12
+        1,
+        2
       ],
       [
-        2,
-        7
+        15,
+        10
       ],
       [
-        12,
-        7
+        11,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        13,
+        0
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 3,
       "dir": "across",
-      "row": 0,
+      "row": 1,
       "col": 0,
-      "answer": "INACTIVITE",
-      "clue": "Sans clic depuis 15 minutes : la session se ferme d'elle-même.",
+      "answer": "SIGNATURE",
+      "clue": "Créée avec la clé privée, elle prouve l'auteur à quiconque a la publique.",
       "alt": [
-        "Délai d'___ : on ferme la session d'un poste laissé sans surveillance."
+        "Contrairement à un HMAC, elle empêche l'auteur de nier son message."
       ],
-      "fact": "On la combine avec une durée maximale absolue, même pour un utilisateur actif."
+      "fact": "Signer n'est pas chiffrer : un message signé reste lisible par tous."
     },
     {
-      "number": 2,
+      "number": 7,
       "dir": "across",
       "row": 2,
-      "col": 3,
-      "answer": "HTTPONLY",
-      "clue": "Avec cet attribut, `document.cookie` ne voit plus le cookie de session.",
+      "col": 10,
+      "answer": "CVE",
+      "clue": "Il identifie une faille précise, alors que CWE désigne une famille de défauts.",
       "alt": [
-        "Attribut qui cache un cookie au JavaScript."
+        "Sigle suivi d'une année et d'un numéro."
       ],
-      "fact": "Il limite les dégâts d'une injection de script, sans l'empêcher."
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "LOCALSTORAGE",
-      "clue": "Stockage du navigateur lu par tout script : mauvais endroit pour un secret de session.",
-      "alt": [
-        "`window.___.setItem(…)` : pratique, mais exposé à la moindre faille XSS."
-      ],
-      "fact": "Contrairement à un cookie HttpOnly, n'importe quel JavaScript de la page peut le lire."
+      "fact": "Le programme a démarré en 1999, géré par l'organisation MITRE."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "FIXATION",
-      "clue": "L'attaquant impose son identifiant de session à la victime avant qu'elle se connecte.",
+      "row": 3,
+      "col": 0,
+      "answer": "XPATH",
+      "clue": "On l'injecte dans une recherche XML, là où SQLi vise une base relationnelle.",
       "alt": [
-        "Attaque contrée en changeant l'identifiant de session à la connexion."
+        "`//user[name='admin']` est écrit dans ce langage."
       ],
-      "fact": "Si l'identifiant ne change pas, l'attaquant hérite de la session ouverte."
+      "fact": "Il n'a pas de système de droits : une injection peut souvent lire tout le document XML."
     },
     {
-      "number": 12,
+      "number": 10,
       "dir": "across",
-      "row": 9,
-      "col": 4,
-      "answer": "SSO",
-      "clue": "À la sortie, on doit aussi fermer la session centrale, sinon on reste connecté ailleurs.",
+      "row": 4,
+      "col": 7,
+      "answer": "WORM",
+      "clue": "Il se propage seul par le réseau, sans fichier hôte ni clic.",
       "alt": [
-        "Authentification unique pour plusieurs applications."
+        "Morris, en 1988, en est l'exemple fondateur."
       ],
-      "fact": "Une sortie globale prévient chaque application connectée."
+      "fact": "Le ver Samy a ajouté plus d'un million d'amis MySpace à son auteur en moins d'un jour, en 2005."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "SSTI",
+      "clue": "Injection côté serveur dans un moteur de gabarits, alors que le XSS vise le navigateur.",
+      "alt": [
+        "Sigle anglais : une saisie interprétée par Freemarker ou Jinja."
+      ],
+      "fact": "Elle peut aller jusqu'à l'exécution de commandes sur le serveur, bien au-delà d'un XSS."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 10,
+      "row": 6,
       "col": 7,
       "answer": "SECURE",
       "clue": "Attribut de cookie : il ne voyage que sur une connexion chiffrée.",
       "alt": [
         "`Set-Cookie: id=…; ___` : jamais envoyé en HTTP simple."
       ],
-      "fact": "Sans lui, un réseau Wi-Fi public peut lire le cookie en clair."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 12,
-      "col": 1,
-      "answer": "DETOURNER",
-      "clue": "Voler un cookie de session pour se faire passer pour l'utilisateur.",
-      "alt": [
-        "___ une session : l'attaquant rejoue le cookie volé."
-      ],
-      "fact": "En anglais session hijacking."
+      "fact": "Sans lui, quelqu'un sur le même Wi-Fi public peut intercepter le cookie en clair."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "EXPIRATION",
-      "clue": "Au bout de 30 minutes, la session n'est plus valable.",
+      "row": 8,
+      "col": 1,
+      "answer": "IV",
+      "clue": "Sigle de la valeur initiale, non secrète, qui varie à chaque chiffrement.",
       "alt": [
-        "Durée de vie maximale d'une session ou d'un cookie."
+        "Initialization vector, en deux lettres."
       ],
-      "fact": "Courte pour une banque, plus longue pour un réseau social : elle dépend du risque."
+      "fact": "Il peut voyager en clair à côté du message : ce qui compte est de ne pas le répéter."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "ALLOWLIST",
+      "clue": "Elle refuse par défaut : son nom, sans couleur, a remplacé « whitelist ».",
+      "alt": [
+        "Seuls les domaines ou valeurs qui y figurent passent."
+      ],
+      "fact": "Elle remplace le terme « whitelist » dans beaucoup de documentations."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "BCRYPT",
+      "clue": "Hachage lent tiré de Blowfish, à coût réglable, au contraire du rapide SHA-256.",
+      "alt": [
+        "Ses empreintes commencent souvent par `$2a$` ou `$2b$`."
+      ],
+      "fact": "Il ignore ce qui dépasse 72 octets du mot de passe."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 5,
+      "answer": "ORIGIN",
+      "clue": "Trio schéma, hôte et port ; le site, lui, est une notion plus large.",
+      "alt": [
+        "En-tête qui dit au serveur d'où vient la requête, sans le chemin."
+      ],
+      "fact": "`http://a.fr` et `https://a.fr` sont deux origines différentes."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "ISSUER",
+      "clue": "Celui qui délivre le jeton, à comparer à la valeur attendue.",
+      "alt": [
+        "Émetteur, en anglais."
+      ],
+      "fact": "En OpenID Connect, c'est une URL qui permet de retrouver les clés publiques du fournisseur."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 9,
+      "answer": "ROOT",
+      "clue": "Compte Unix d'identifiant 0, qui passe outre les permissions des fichiers.",
+      "alt": [
+        "Le superutilisateur, à ne pas employer pour le travail quotidien."
+      ],
+      "fact": "Un conteneur Docker tourne par défaut avec ce compte, sauf instruction `USER`."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "FLAG",
+      "clue": "Option d'un cookie, présente ou absente, comme `HttpOnly`.",
+      "alt": [
+        "Mot anglais pour un drapeau, ou une option en ligne de commande."
+      ],
+      "fact": "Dans les concours de sécurité, c'est aussi le texte secret à dénicher : le « capture the flag »."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "EXCHANGE",
+      "clue": "Code ___ : le serveur troque le code d'autorisation contre des jetons.",
+      "alt": [
+        "Key ___ : étape où deux machines conviennent d'un secret commun."
+      ],
+      "fact": "La RFC 8693 définit même le troc d'un jeton contre un autre."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "WHITEHAT",
+      "clue": "Hacker qui attaque avec autorisation, pour signaler et faire corriger.",
+      "alt": [
+        "Le « chapeau blanc », par opposition au pirate malveillant."
+      ],
+      "fact": "L'image vient des westerns, où le héros portait souvent un chapeau clair."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 8,
+      "answer": "PROXY",
+      "clue": "Intermédiaire d'entreprise qui filtre les sites dangereux avant qu'ils t'atteignent.",
+      "alt": [
+        "Burp Suite se place ainsi entre navigateur et serveur pour intercepter les requêtes."
+      ],
+      "fact": "Burp Suite s'intercale ainsi pour montrer et modifier chaque requête du navigateur."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "INVALIDER",
-      "clue": "Rendre une session inutilisable côté serveur, même si le cookie existe encore.",
-      "alt": [
-        "`session.invalidate()` : ce que fait une vraie sortie de compte."
-      ],
-      "fact": "Avec des jetons sans état, c'est plus dur : il faut une liste de révocation."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 2,
-      "col": 6,
+      "col": 4,
       "answer": "PATH",
       "clue": "Attribut de cookie qui limite son envoi à une partie du site.",
       "alt": [
@@ -181,76 +249,188 @@
       "fact": "Ce n'est pas une frontière de sécurité : une page du même site peut quand même le lire."
     },
     {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "PREFIXE",
+      "clue": "`__Host-` en tête du nom d'un cookie : le navigateur impose alors des règles strictes.",
+      "alt": [
+        "Ce qu'on ajoute au début du nom d'un cookie pour que le navigateur exige des garanties."
+      ],
+      "fact": "Un sous-domaine compromis ne peut plus écraser un cookie qui le porte."
+    },
+    {
       "number": 4,
       "dir": "down",
-      "row": 3,
-      "col": 11,
-      "answer": "JETON",
-      "clue": "Volé dans le stockage du navigateur, il ouvre la session à l'attaquant.",
+      "row": 1,
+      "col": 2,
+      "answer": "GRANT",
+      "clue": "En OAuth, authorization ___ : ce que le client échange contre un jeton.",
       "alt": [
-        "Petite chaîne aléatoire qui prouve qu'on est connecté."
+        "Verbe anglais : accorder un droit."
       ],
-      "fact": "Il doit être imprévisible : un compteur se devine."
+      "fact": "OAuth 2.0 définit plusieurs variantes ; l'implicite est aujourd'hui déconseillée."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "ENCODE",
+      "clue": "Verbe : changer la représentation d'une donnée, sans secret, donc sans protection.",
+      "alt": [
+        "`btoa()` le fait en Base64 : n'importe qui peut revenir en arrière."
+      ],
+      "fact": "Base64 n'est pas du chiffrement : un mot de passe en `Basic` se lit d'un seul décodage."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "CSRF",
-      "clue": "Un formulaire caché sur un autre site déclenche un virement avec ta session.",
+      "row": 1,
+      "col": 10,
+      "answer": "SCAM",
+      "clue": "Arnaque : on pousse la victime à payer d'elle-même, sans rien pirater.",
       "alt": [
-        "Requête forcée intersite, en sigle."
+        "Romance ___ : une fausse histoire d'amour finit en demandes d'argent."
       ],
-      "fact": "Une valeur secrète propre au formulaire, vérifiée par le serveur, la bloque."
+      "fact": "Les fautes grossières d'un message peuvent servir à ne retenir que les victimes les plus crédules."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
-      "row": 4,
-      "col": 8,
-      "answer": "RENOUVELER",
-      "clue": "Changer l'identifiant de session après la connexion ou un changement de droits.",
-      "alt": [
-        "Spring Security le fait seul à chaque connexion réussie."
-      ],
-      "fact": "On le fait aussi quand un utilisateur devient administrateur."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 7,
-      "col": 4,
+      "row": 3,
+      "col": 0,
       "answer": "XSS",
       "clue": "Script injecté qui lit le stockage local et envoie la session à l'attaquant.",
       "alt": [
         "Injection de script dans une page, en sigle."
       ],
-      "fact": "Une seule faille de ce type suffit à lire tout ce que JavaScript peut lire."
+      "fact": "Une seule faille de ce type suffit à lire tout ce que JavaScript peut lire.",
+      "confusion": {
+        "with": "CSRF",
+        "hint": "Ici, l'attaquant fait exécuter son script dans la page."
+      }
     },
     {
-      "number": 10,
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "LOCALSTORAGE",
+      "clue": "Stockage du navigateur lu par tout script : mauvais endroit pour un secret de session.",
+      "alt": [
+        "`window.___.setItem(…)` : pratique, mais exposé à la moindre faille XSS."
+      ],
+      "fact": "Contrairement à un cookie HttpOnly, n'importe quel JavaScript de la page peut le lire."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "SQLI",
+      "clue": "Sigle de l'injection qui détourne une requête vers la base relationnelle.",
+      "alt": [
+        "Les requêtes préparées sont la parade contre elle."
+      ],
+      "fact": "Elle est décrite dès 1998 dans le magazine Phrack, et reste exploitée aujourd'hui."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "SPOOFING",
+      "clue": "Falsifier une origine (adresse, expéditeur, numéro), et non altérer les données.",
+      "alt": [
+        "Caller ID ___ : le numéro affiché est celui de ta banque, pas l'appelant."
+      ],
+      "fact": "Le courriel permet d'écrire n'importe quel expéditeur : SPF, DKIM et DMARC limitent la triche."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "CRLF",
+      "clue": "Les deux caractères de fin de ligne, dont l'injection fabrique de faux en-têtes.",
+      "alt": [
+        "Sigle : retour chariot puis saut de ligne."
+      ],
+      "fact": "Les noms viennent de la machine à écrire : ramener le chariot, puis avancer le papier."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "VIRUS",
+      "clue": "Il a besoin d'infecter un fichier hôte pour se propager, contrairement au ver.",
+      "alt": [
+        "Code malveillant qui se greffe sur un programme et se réplique avec lui."
+      ],
+      "fact": "Elk Cloner, en 1982, passait d'un Apple II à l'autre en se logeant sur les disquettes."
+    },
+    {
+      "number": 18,
       "dir": "down",
       "row": 8,
       "col": 12,
-      "answer": "PREFIXE",
-      "clue": "`__Host-` en tête du nom d'un cookie : le navigateur impose alors des règles strictes.",
+      "answer": "THROTTLE",
+      "clue": "Ralentir les appels trop fréquents au lieu de bloquer définitivement le compte.",
       "alt": [
-        "`__Secure-` ou `__Host-` : le navigateur vérifie les règles annoncées par ce début de nom."
+        "Verbe anglais : brider le débit d'un client trop pressé."
       ],
-      "fact": "Un sous-domaine compromis ne peut plus écraser un cookie qui le porte."
+      "fact": "Le code HTTP 429, « Too Many Requests », accompagne souvent ce freinage."
     },
     {
-      "number": 11,
+      "number": 19,
       "dir": "down",
-      "row": 9,
-      "col": 2,
-      "answer": "SAMESITE",
-      "clue": "`Lax` par défaut dans Chrome : le cookie n'accompagne plus les envois venus d'ailleurs.",
+      "row": 10,
+      "col": 0,
+      "answer": "BAITING",
+      "clue": "L'appât : une clé USB trouvée ou un faux cadeau attire la victime.",
       "alt": [
-        "Attribut de cookie : Strict, Lax ou None."
+        "Il joue sur la curiosité ou l'avidité, quand le pretexting joue un rôle."
       ],
-      "fact": "`None` impose aussi l'attribut Secure."
+      "fact": "Lors d'une étude sur un campus, près de la moitié des clés USB semées ont été branchées."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "INCOGNITO",
+      "clue": "Navigation qui oublie l'historique local, sans te cacher du réseau ni des sites.",
+      "alt": [
+        "Mode de Chrome qui jette les cookies à la fermeture."
+      ],
+      "fact": "Ton fournisseur d'accès ou ton employeur voient toujours les sites contactés."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "LOGIN",
+      "clue": "Ouverture de session : on présente ses preuves d'identité.",
+      "alt": [
+        "La page qui réclame identifiant et mot de passe."
+      ],
+      "fact": "Un bon message d'échec ne précise pas si c'est l'identifiant ou le mot de passe qui est faux."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 8,
+      "answer": "HTTP",
+      "clue": "Protocole web sans chiffrement : tout y circule en clair sur le réseau.",
+      "alt": [
+        "Port 80 par défaut."
+      ],
+      "fact": "Le protocole est sans état : les cookies ont été inventés pour se souvenir de vous."
     }
   ]
 }

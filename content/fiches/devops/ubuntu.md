@@ -2,7 +2,7 @@
 mot: UBUNTU
 titre: Ubuntu (ubuntu-latest)
 niveau: 1
-voir_aussi: [RUNSON, RUNNER, JOB]
+voir_aussi: [JOB]
 docs:
   - titre: GitHub Docs – GitHub-hosted runners
     url: https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners

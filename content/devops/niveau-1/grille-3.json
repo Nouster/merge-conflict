@@ -4,96 +4,75 @@
   "title": "Construire le livrable",
   "branch": "build/java",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "LIVRABLE",
-    "clue": "Ce qu'un build produit pour le déploiement : un .jar, une archive, une image.",
-    "fact": "On le construit une seule fois, puis on déploie le même partout : recette comme prod."
-  },
+  "mystery": {"answer": "DELIVERABLE", "clue": "Le fichier produit par le build, prêt à être livré : jar, image ou archive.", "fact": "Le construire une seule fois et le promouvoir évite les surprises entre environnements."},
   "words": [
-    {
-      "answer": "JAR",
-      "clue": "Le fichier `.___` : les classes Java compilées, zippées en un seul paquet.",
-      "alt": ["Un fichier zip renommé, avec un MANIFEST qui indique la classe `main`."],
-      "fact": "Spring Boot en produit un « fat » qui embarque aussi toutes les dépendances."
-    },
-    {
-      "answer": "GRADLE",
-      "clue": "Concurrent de Maven, configuré en Groovy ou en Kotlin plutôt qu'en XML.",
-      "alt": ["`./___w test` : l'outil de construction d'Android, aussi courant en Java."],
-      "fact": "Il réutilise les résultats des tâches déjà faites : un second build peut prendre quelques secondes."
-    },
-    {
-      "answer": "POM",
-      "clue": "`___.xml` : le fichier qui décrit un projet Maven et ses dépendances.",
-      "alt": ["Project Object Model : trois lettres pour le fichier central de Maven."],
-      "fact": "Un projet peut hériter d'un parent, comme `spring-boot-starter-parent`."
-    },
-    {
-      "answer": "INSTALL",
-      "clue": "`mvn ___` : construit le projet et le copie dans le dépôt local `~/.m2`.",
-      "alt": ["Commande Maven qui range le module construit dans `~/.m2`, pour d'autres projets locaux."],
-      "fact": "Pour publier vers un dépôt partagé, c'est `mvn deploy`, pas celle-ci."
-    },
-    {
-      "answer": "PHASE",
-      "clue": "`compile`, `test`, `package` : chacune est une ___ du cycle de vie Maven.",
-      "alt": ["Étape du cycle de vie Maven : lancer la quatrième exécute les trois d'avant."],
-      "fact": "Le cycle par défaut en compte plus de vingt, dont `validate`, `verify` et `deploy`."
-    },
-    {
-      "answer": "TARGET",
-      "clue": "Dossier où Maven range ce qu'il produit : classes compilées, rapports, paquet final.",
-      "alt": ["`mvn clean` le supprime ; on l'ajoute toujours au `.gitignore`."],
-      "fact": "Gradle range les mêmes choses dans un dossier nommé `build/`."
-    },
-    {
-      "answer": "PLUGIN",
-      "clue": "`maven-surefire-___` lance les tests pendant `mvn test`.",
-      "alt": ["Maven ne sait presque rien faire seul : chaque tâche est confiée à l'un d'eux."],
-      "fact": "Même la compilation passe par l'un d'eux : maven-compiler."
-    },
-    {
-      "answer": "COMPILER",
-      "clue": "Traduire le code source en bytecode : la première étape d'une construction Java.",
-      "alt": ["Ce que fait `javac` : transformer des `.java` en `.class`."],
-      "fact": "Une erreur à ce stade arrête tout : pas de tests, pas de livraison."
-    },
-    {
-      "answer": "ARCHIVE",
-      "clue": "Fichier unique qui regroupe et compresse beaucoup d'autres, comme un zip.",
-      "alt": ["`.tar.gz`, `.zip` ou `.war` : ces formats en sont tous."],
-      "fact": "Le fichier .war est le cousin web du paquet Java : il se déploie dans Tomcat."
-    },
-    {
-      "answer": "BUILD",
-      "clue": "`mvn package` : traduire, tester et empaqueter d'un coup.",
-      "alt": ["S'il casse, on dit que la CI est rouge : il ne passe plus."],
-      "fact": "Un bon build est reproductible : même code, même résultat, sur n'importe quelle machine."
-    },
-    {
-      "answer": "VERSION",
-      "clue": "`1.4.0-SNAPSHOT` : celle d'un projet encore en cours de développement.",
-      "alt": ["Numéro écrit dans le `pom.xml` et repris dans le nom du paquet produit."],
-      "fact": "Le suffixe SNAPSHOT dit à Maven que le contenu peut encore changer."
-    },
-    {
-      "answer": "RELEASE",
-      "clue": "Paquet définitif, sans `-SNAPSHOT`, qu'on ne republiera jamais sous ce numéro.",
-      "alt": ["Publication stable : tag, paquet final et notes de changements."],
-      "fact": "Les dépôts comme Maven Central refusent d'écraser une version déjà publiée."
-    },
-    {
-      "answer": "LOG",
-      "clue": "`[ERROR] Failed to execute goal` : on le lit pour comprendre l'échec.",
-      "alt": ["Le texte affiché pendant la construction, qu'on relit en cas d'erreur."],
-      "fact": "`mvn -X` le rend très bavard, utile pour comprendre un problème de dépendance."
-    },
-    {
-      "answer": "SERVEUR",
-      "clue": "Où le paquet construit finit par tourner, pour de vrais utilisateurs.",
-      "alt": ["La machine distante qui reçoit le paquet et le lance."],
-      "fact": "Un même paquet doit tourner pareil sur le poste du développeur et sur cette machine."
-    }
+    {"answer": "NODE", "clue": "`FROM ___:22-alpine` : image de base pour construire une app JavaScript.", "alt": ["`actions/setup-___` installe l'environnement JavaScript du job."], "fact": "Créé en 2009, il repose sur le moteur V8 de Chrome."},
+    {"answer": "PHASE", "clue": "Étape du cycle de vie Maven, comme `compile` ou `test`.", "alt": ["`mvn package` : `package` en est une."], "fact": "En demander une exécute aussi toutes celles qui la précèdent."},
+    {"answer": "ANCHOR", "clue": "Repère YAML `&nom` que l'on réutilise avec `*nom`.", "alt": ["`x-defaults: &def` : ce `&def` en crée un."], "fact": "GitLab CI s'en sert pour éviter de répéter des blocs."},
+    {"answer": "MANUAL", "clue": "Qui attend un clic humain avant de s'exécuter.", "alt": ["`when: ___` dans GitLab CI."], "fact": "Le déploiement en production est souvent laissé ainsi."},
+    {"answer": "MARKETPLACE", "clue": "Catalogue GitHub où trouver des actions prêtes à l'emploi.", "alt": ["Des milliers d'actions y sont publiées."], "fact": "Une action tierce a accès à votre code : lisez-la ou figez son SHA."},
+    {"answer": "PROCESS", "clue": "Un conteneur vit tant que son ___ principal (PID 1) tourne.", "alt": ["12 facteurs, « Admin ___es » : les tâches ponctuelles comme une migration."], "fact": "Un conteneur ne vit que tant que son processus principal tourne."},
+    {"answer": "HOSTED", "clue": "Self-___ runner : votre propre machine qui exécute les jobs.", "alt": ["GitHub-___ runner : une machine neuve fournie par GitHub."], "fact": "Une machine à soi sur un dépôt public peut exécuter le code d'un inconnu."},
+    {"answer": "BADGE", "clue": "Petite image qui affiche l'état du build dans le README.", "alt": ["L'image du README qui passe au vert ou au rouge."], "fact": "Il passe au rouge dès que la branche principale casse."},
+    {"answer": "MAJOR", "clue": "Premier chiffre d'une version : changement incompatible.", "alt": ["Dans SemVer, `3.0.0` après `2.9.4` : quel numéro a changé ?"], "fact": "Avant 1.0.0, tout peut changer à tout moment."},
+    {"answer": "TAR", "clue": "`___ -czf dist.tgz dist/` : emballer l'artefact avant de le publier.", "alt": ["Format Unix du fichier que produit `docker save` et que relit `docker load`."], "fact": "Son nom vient de « tape archive », les bandes magnétiques."},
+    {"answer": "TRUST", "clue": "La confiance entre équipes, socle de la culture DevOps.", "alt": ["___ but verify : faire confiance, mais vérifier."], "fact": "Sans elle, les erreurs sont cachées au lieu d'être discutées."},
+    {"answer": "INSTALL", "clue": "Phase Maven qui copie le paquet dans le dépôt local `~/.m2`.", "alt": ["`npm ___ lodash` ajoute une dépendance."], "fact": "Les autres projets de la machine peuvent ensuite l'utiliser."},
+    {"answer": "DEV", "clue": "Environnement de travail où le code naît, avant les autres.", "alt": ["`npm run ___` lance souvent le serveur local."], "fact": "C'est aussi le début du mot DevOps."},
+    {"answer": "PACKAGE", "clue": "Phase Maven qui produit le JAR ou le WAR.", "alt": ["`npm` installe ce que décrit un fichier `___.json`."], "fact": "Les tests unitaires ont déjà tourné quand elle s'exécute."},
+    {"answer": "SCHEDULE", "clue": "Déclencheur d'un workflow à heures fixes.", "alt": ["`on.___` suivi d'un `cron`"], "fact": "Les horaires sont en UTC par défaut et un run peut être retardé si le service est chargé."},
+    {"answer": "INDENT", "clue": "Décalage en début de ligne qui structure un fichier YAML.", "alt": ["Deux espaces de plus : un niveau de plus. En anglais."], "fact": "YAML interdit les tabulations pour ce décalage."},
+    {"answer": "PASS", "clue": "Badge de pipeline vert : « ___ing ».", "alt": ["`3 ___ed, 0 failed` : le rapport qui laisse le pipeline continuer."], "fact": "Un test qui réussit toujours ne prouve peut-être rien."},
+    {"answer": "START", "clue": "Commande Docker qui relance un conteneur arrêté.", "alt": ["`npm ___` lance l'application."], "fact": "`docker run` crée un nouveau conteneur, celui-ci en reprend un existant."},
+    {"answer": "POM", "clue": "Fichier `___.xml` qui décrit un projet Maven.", "alt": ["`<dependencies>` se trouve dans ce fichier."], "fact": "Les trois lettres signifient Project Object Model."},
+    {"answer": "APACHE", "clue": "Serveur web historique, `httpd`.", "alt": ["Son nom est aussi celui d'une fondation open source."], "fact": "Il a longtemps été le serveur web le plus utilisé au monde."},
+    {"answer": "STAGE", "clue": "Grande étape d'une pipeline qui regroupe des jobs.", "alt": ["`___s: [build, test, deploy]` dans GitLab CI."], "fact": "Dans un Dockerfile, chaque `FROM` en ouvre un nouveau."},
+    {"answer": "COMMIT", "clue": "Enregistrement d'un état du projet, avec auteur et date.", "alt": ["`git ___ -m \"ci: cache\"`"], "fact": "Son empreinte change si on modifie un seul caractère."},
+    {"answer": "REVERT", "clue": "Commande Git qui crée un commit inverse pour annuler un autre.", "alt": ["`git ___ a1b2c3`"], "fact": "Contrairement à un reset, elle ne réécrit pas l'historique partagé."},
+    {"answer": "SRE", "clue": "Métier qui applique l'ingénierie logicielle à l'exploitation (sigle).", "alt": ["Chez Google, ce rôle gère les budgets d'erreur."], "fact": "Le terme est né chez Google au début des années 2000."},
+    {"answer": "ISSUE", "clue": "Fiche ouverte sur la forge pour signaler un défaut avant de le corriger.", "alt": ["`Closes #12` dans la PR la referme à la fusion."], "fact": "On peut proposer des formulaires pour la remplir correctement."},
+    {"answer": "PLAN", "clue": "Aperçu des changements que Terraform propose avant de les appliquer.", "alt": ["`terraform ___ -out=tfplan`"], "fact": "Le relire dans la pull request évite bien des suppressions surprises."},
+    {"answer": "NEEDS", "clue": "Mot-clé qui ordonne les jobs : `___: build` attend la fin de ce job.", "alt": ["Sorties d'un job précédent : `${{ ___.build.outputs.tag }}`."], "fact": "Sans cette clé, les jobs d'un workflow GitHub Actions démarrent en parallèle."},
+    {"answer": "EBPF", "clue": "Technique qui exécute des programmes vérifiés dans le noyau Linux pour l'observer.", "alt": ["Socle de Cilium et de Pixie : sonder le noyau sans écrire de module."], "fact": "Un vérificateur refuse de charger un programme qui pourrait boucler sans fin ou déborder."},
+    {"answer": "MTBF", "clue": "Sigle du temps moyen qui sépare deux pannes d'un système réparable.", "alt": ["Indicateur de fiabilité : plus il est long, plus les pannes sont rares."], "fact": "Il mesure la fréquence des pannes, pas le temps qu'il faut pour les réparer."},
+    {"answer": "ANDON", "clue": "Signal visuel, venu de Toyota, qui alerte toute l'équipe d'un problème sur la chaîne.", "alt": ["Cordon à tirer pour arrêter la chaîne ; en CI, l'écran rouge qui réclame de l'aide."], "fact": "Tirer ce signal est encouragé : mieux vaut s'arrêter que transmettre un défaut."},
+    {"answer": "DRAIN", "clue": "Vider un nœud Kubernetes de ses pods avant une maintenance.", "alt": ["`kubectl ___ node-1 --ignore-daemonsets`"], "fact": "La commande respecte les PodDisruptionBudget et peut donc rester bloquée."},
+    {"answer": "PROMQL", "clue": "Langage de requête avec lequel on interroge les métriques de Prometheus.", "alt": ["Ce qu'on écrit dans `expr:` d'une alerte, comme `rate(http_requests_total[5m])`."], "fact": "La fonction `rate` sait repérer la remise à zéro d'un compteur après un redémarrage."},
+    {"answer": "SOAK", "clue": "Test d'endurance qui maintient une charge des heures pour révéler les fuites.", "alt": ["Laisser tourner la nouvelle version longtemps avant de la promouvoir : un « ___ test »."], "fact": "Une fuite mémoire lente passe tous les tests de cinq minutes."}
+  ],
+  "layout": [
+    "11 4 down PHASE",
+    "11 4 across PACKAGE",
+    "15 0 across ISSUE",
+    "9 1 down PROCESS",
+    "11 0 across POM",
+    "9 1 across PASS",
+    "5 3 down NEEDS",
+    "7 0 across NODE",
+    "6 3 across EBPF",
+    "3 6 down MTBF",
+    "3 3 across COMMIT",
+    "0 4 down ANDON",
+    "1 0 across DRAIN",
+    "0 1 down PROMQL",
+    "0 4 across APACHE",
+    "0 8 down HOSTED",
+    "5 0 across PLAN",
+    "15 2 down SOAK",
+    "17 1 across MAJOR",
+    "16 5 down SRE",
+    "16 5 across SCHEDULE",
+    "13 12 down INDENT",
+    "18 7 across REVERT",
+    "16 9 down DEV",
+    "13 7 down ANCHOR",
+    "13 3 across MANUAL",
+    "7 8 down INSTALL",
+    "5 6 across BADGE",
+    "1 10 down MARKETPLACE",
+    "2 8 across STAGE",
+    "6 10 across TAR",
+    "9 8 across START",
+    "5 12 down TRUST"
   ]
 }

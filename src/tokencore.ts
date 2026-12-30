@@ -1,10 +1,13 @@
-// #277 Économie des jetons : stock de départ réduit, un jeton de combo par grille, plafond de 5 en main.
-// La logique pure, sans navigateur ni import (testée par node --test).
+// #277 #671 Économie des debugs ◆ : stock de départ réduit, un ◆ de série par grille, plafond de 5 en main.
+// La logique pure, sans navigateur (testée par node --test).
+import { SCORE, SERIES_WORDS } from "./scorecore.ts";
 
-/** Jetons en main au maximum, ceux des fiches testées comprises. */
+/** ◆ en main au maximum, ceux des fiches testées compris. */
 export const TOKEN_CAP = 5;
-/** #497 1 ◆ = 200 points partout : la série tenue quand la main est pleine ou le jeton déjà donné, la base du linter. */
-export const TOKEN_POINTS = 200; // = SCORE.tokenLeft (scorecore.ts), vérifié par tokens.test.mjs
+/** #497 #633 1 ◆ = 100 points partout : la série tenue quand la main est pleine ou le ◆ déjà donné. */
+export const TOKEN_POINTS = 100; // = SCORE.tokenLeft (scorecore.ts), vérifié par tokens.test.mjs
+/** #671 Mots d'affilée pour gagner le ◆ de la grille : l'arrivée au palier maximal du combo. */
+export const GOAL = SCORE.combo.length - 1;
 
 /** #497 Place libre en main pour les ◆ des fiches testées : les autres restent en réserve pour la grille suivante. */
 export const tokenRoom = (tokens: number) => Math.max(0, TOKEN_CAP - Math.max(0, tokens));
@@ -16,15 +19,36 @@ export function openingTokens(base: number, banked: number): { tokens: number; o
   return { tokens, overflow: total - tokens };
 }
 
-/** Ce que rapporte une série tenue à ×3 pendant 2 mots : le jeton de la grille (une seule fois), « plein » s'il n'y a plus de place, sinon des points. */
-export function comboReward(tokens: number, alreadyGiven: boolean): "token" | "full" | "points" {
-  if (alreadyGiven) return "points";
-  return tokens >= TOKEN_CAP ? "full" : "token";
+/** Où en est la série au palier maximal. */
+export interface Series {
+  /** Mots au palier maximal depuis la dernière récompense. */
+  run: number;
+  /** Le ◆ de la grille est tombé dans ce lot de mots : il en est la récompense. */
+  paid: boolean;
+  /** Le ◆ de la grille est déjà tombé (ou changé en points, main pleine). */
+  given: boolean;
 }
 
 /**
- * #443 Prix du linter : un jeton, ou des points quand il n'y en a plus : 200 × le combo en cours (#497), donc 200 à 600.
- * En Hotfix (`tokensOnly`), le score ne compte pas : jetons seulement.
+ * Un mot de plus au palier maximal. Le ◆ de la grille tombe dès le premier (le 5e d'affilée, #671), ou +100 si la main est pleine (« full ») ;
+ * il remplace la récompense du 8e mot. Ensuite +100 tous les 4 mots, aux mêmes mots qu'avant (12e, 16e… ; 8e, 12e… si le ◆ est tombé dans une série perdue).
  */
-export const lintPrice = (tokens: number, tokensOnly = false, mult = 1): { tokens: number; points: number } =>
-  tokens >= 1 || tokensOnly ? { tokens: 1, points: 0 } : { tokens: 0, points: Math.round(TOKEN_POINTS * mult) };
+export function seriesStep(s: Series, tokens: number): Series & { reward: "token" | "full" | "points" | null } {
+  const run = s.run + 1;
+  const first = !s.given;
+  const paid = s.paid || first;
+  const full = run >= SERIES_WORDS;
+  const reward = first ? (tokens >= TOKEN_CAP ? "full" : "token") : full && !paid ? "points" : null;
+  return { run: full ? 0 : run, paid: full ? false : paid, given: true, reward };
+}
+
+/** #671 Mots déjà enchaînés vers le ◆ de la grille ; null s'il est déjà tombé ou si la main est pleine. */
+export const roadToToken = (streak: number, given: boolean, tokens: number): number | null => (given || tokens >= TOKEN_CAP ? null : Math.min(streak, GOAL));
+
+/** #671 Hauteur de remplissage du losange, entre surface égale et hauteur égale : chaque mot fait un pas aussi visible (0,26 · 0,42 · 0,58 · 0,74 · plein). */
+export function gemLevel(words: number): number {
+  const f = words / GOAL;
+  if (f <= 0) return 0;
+  if (f >= 1) return 1;
+  return (f + (f <= 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2))) / 2;
+}

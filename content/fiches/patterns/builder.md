@@ -1,55 +1,48 @@
 ---
 mot: BUILDER
-titre: Builder (idiome Java)
+titre: Builder
 niveau: 2
-voir_aussi: [MONTEUR, CHAINAGE, OPTIONNEL]
+voir_aussi: []
 docs:
-  - titre: Refactoring.Guru – Monteur
-    url: https://refactoring.guru/fr/design-patterns/builder
+- titre: Documentation Builder
+  url: https://refactoring.guru/fr/design-patterns/builder
 defis:
-  - affirmation: "Avec le Builder, l'objet construit doit rester modifiable."
-    reponse: faux
-    explication: "Au contraire : le Builder permet de le rendre immuable."
-    phrase: "Le Builder permet d'obtenir un objet immuable."
-  - affirmation: "Le Builder évite un constructeur à dix paramètres."
-    reponse: vrai
-    explication: "On ne donne que ceux qu'on veut, par leur nom."
-    phrase: "Le Builder évite un constructeur à dix paramètres."
+- affirmation: Un Builder rend lisible la création d'un objet aux nombreux paramètres facultatifs.
+  reponse: vrai
+  explication: Construction pas à pas, résultat à la fin.
+  phrase: Construction pas à pas, résultat à la fin.
+- affirmation: La chaîne d'appels donne l'objet fini même sans appeler build.
+  reponse: faux
+  explication: Terminer la chaîne pour obtenir l'objet.
+  phrase: 'Oublier d''appeler build : terminer la chaîne pour obtenir l''objet.'
 ---
 
 ## Définition
 
-Le **Builder** est la forme Java courante du **Monteur** : une **classe imbriquée** à qui l'on donne les paramètres un par un, par leur nom, puis `build()` crée l'objet. L'idiome a été popularisé par le livre *Effective Java*.
+Le Builder **construit un objet étape par étape avant de le livrer**. Il remplace les constructeurs aux longues listes de paramètres par des appels nommés et lisibles.
 
 ## Analogie
 
-Commander un sandwich au comptoir : « pain complet, poulet, sans oignon », puis « c'est bon ».
+Au comptoir à sandwichs, on choisit le pain puis la garniture avant de recevoir le tout.
 
 ## En Java
 
 ```java
 class Pizza {
-    private final int taille;
-    private final boolean fromage;
-    private Pizza(Builder b) { taille = b.taille; fromage = b.fromage; }
-
     static class Builder {
-        private int taille = 30;          // valeur par défaut
-        private boolean fromage;
-        Builder taille(int t) { taille = t; return this; }
-        Builder fromage() { fromage = true; return this; }
-        Pizza build() { return new Pizza(this); }
+        private final StringBuilder parts = new StringBuilder("pâte");
+        Builder add(String t) { parts.append(", ").append(t); return this; }
+        String build() { return parts.toString(); } // livre le résultat fini
     }
 }
-// new Pizza.Builder().taille(40).fromage().build()
 ```
 
 ## Pièges courants
 
-- Écrire un Builder pour une classe à deux champs : un constructeur suffit.
-- Oublier de vérifier dans `build()` que les champs obligatoires sont remplis.
+- Oublier d'appeler build : terminer la chaîne pour obtenir l'objet.
+- Créer un Builder pour deux champs : garder un constructeur simple dans ce cas.
 
 ## À retenir
 
-- Le Builder évite un constructeur à dix paramètres.
-- Le Builder permet d'obtenir un objet immuable.
+- Construction pas à pas, résultat à la fin.
+- Utile avec beaucoup de paramètres facultatifs.

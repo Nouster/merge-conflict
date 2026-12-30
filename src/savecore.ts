@@ -21,15 +21,17 @@ export interface GameSave {
   bestStreak: number;
   errors: number;
   tokens: number;
-  /** Losanges du compteur (bonus compris) ; absent des anciennes sauvegardes. */
-  tokenSlots?: number;
   topRun: number;
+  /** #671 Le ◆ de la grille vient de tomber : il remplace la prochaine récompense de série. */
+  seriesPaid?: boolean;
   tokenEarned: boolean;
-  /** #277 Le jeton de combo de la grille est déjà tombé. */
+  /** #277 Le ◆ de la grille est déjà tombé. */
   comboToken?: boolean;
   mysteryFound: boolean;
   mysteryBonus: number;
   mysteryEarly: boolean;
+  /** #723 La pull request attendait l'appui du joueur. */
+  prPending?: boolean;
   /** #347 Temps de jeu écoulé (ms), l'heure du merge final et celle de chaque mot trouvé : le run envoyé garde sa vraie durée après une reprise. */
   elapsedMs?: number;
   mysteryMs?: number;
@@ -37,6 +39,10 @@ export interface GameSave {
   /** Mot et case sélectionnés. */
   current: { word: number; cell: string };
   cells: Record<string, SavedCell>;
+  /** #585 Cases dont la lettre a été offerte par un cherry-pick. À part : une version plus ancienne l'ignore. */
+  gifts?: string[];
+  /** #655 Mots signalés « plus qu'une lettre » : leur cadre revient à la reprise. */
+  almost?: number[];
   words: SavedWord[];
 }
 
@@ -87,18 +93,21 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       bestStreak: s.bestStreak as number,
       errors: s.errors as number,
       tokens: s.tokens as number,
-      ...(nat(s.tokenSlots) && (s.tokenSlots as number) <= 5 ? { tokenSlots: s.tokenSlots as number } : {}),
       topRun: s.topRun as number,
+      ...(s.seriesPaid === true ? { seriesPaid: true } : {}),
       tokenEarned: s.tokenEarned as boolean,
       comboToken: s.comboToken === true,
       mysteryFound: s.mysteryFound as boolean,
       mysteryBonus: s.mysteryBonus as number,
       mysteryEarly: s.mysteryEarly as boolean,
+      ...(s.prPending === true ? { prPending: true } : {}),
       ...(nat(s.elapsedMs) ? { elapsedMs: s.elapsedMs as number } : {}),
       ...(nat(s.mysteryMs) ? { mysteryMs: s.mysteryMs as number } : {}),
       ...(Array.isArray(s.wordTimesMs) && s.wordTimesMs.length <= 60 && s.wordTimesMs.every(nat) ? { wordTimesMs: s.wordTimesMs as number[] } : {}),
       current: { word: cur.word as number, cell: cur.cell },
       cells: outCells,
+      ...(Array.isArray(s.gifts) ? { gifts: cellKeys.filter((k) => (s.gifts as unknown[]).includes(k)) } : {}),
+      ...(Array.isArray(s.almost) ? { almost: s.almost.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < wordCount) } : {}),
       words: outWords,
     };
   } catch {

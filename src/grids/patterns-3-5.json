@@ -5,248 +5,416 @@
   "grid": 5,
   "title": "Écrire et lire séparément",
   "branch": "perf/separer",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "CQRS",
-    "clue": "Patron qui sépare le modèle qui écrit (commandes) du modèle qui lit (requêtes).",
-    "fact": "Greg Young l'a nommé vers 2010 ; il va souvent de pair avec l'Event Sourcing, sans l'imposer.",
+    "clue": "Sigle : séparer les modèles d'écriture et de lecture.",
+    "fact": "`CommandHandler` et `QueryHandler` ne partagent pas leurs modèles.",
     "cells": [
       [
-        3,
-        10
+        7,
+        9
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        17,
+        0
       ],
       [
         15,
-        10
-      ],
-      [
-        9,
-        2
-      ],
-      [
-        1,
-        4
+        11
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 6,
-      "answer": "MAPPER",
-      "clue": "Data ___ : couche qui passe les données des objets à la base, sans qu'ils se connaissent.",
-      "alt": [
-        "Objet qui convertit un objet métier en ligne de table, ou en DTO, et l'inverse."
-      ],
-      "fact": "MapStruct en génère en Java à partir d'une simple interface."
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 2,
       "col": 1,
-      "answer": "LAZY",
-      "clue": "Une projection peut être calculée de cette façon : seulement quand quelqu'un la demande.",
+      "answer": "SHALLOW",
+      "clue": "`p.clone().items.add(x)` modifie aussi le Prototype : la copie est « ___ ».",
       "alt": [
-        "Paresseux, en anglais : on ne calcule qu'au premier besoin."
+        "Prototype : copie de surface qui partage les objets contenus (anglais)."
       ],
-      "fact": "Le premier lecteur paie le calcul ; les suivants profitent du résultat."
+      "fact": "Les éléments restent les mêmes instances."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
-      "row": 2,
-      "col": 6,
-      "answer": "DTO",
-      "clue": "Objet plat renvoyé par le côté lecture, taillé pour un écran.",
+      "row": 1,
+      "col": 7,
+      "answer": "APPEND",
+      "clue": "`store.___(streamId, events, expectedVersion);`",
       "alt": [
-        "Objet de transfert de données, sans comportement."
+        "Écrire à la fin sans modifier le passé."
       ],
-      "fact": "Exposer directement l'objet métier à la place fuit des champs et lie l'API au modèle."
+      "fact": "La version attendue détecte les écritures concurrentes."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 4,
-      "answer": "COPIE",
-      "clue": "Une vue de lecture en est une, rangée autrement : on peut la jeter et la refaire.",
+      "row": 2,
+      "col": 0,
+      "answer": "ENRICHER",
+      "clue": "`msg.put(\"customer\", crm.find(id));` : un ___ de contenu.",
       "alt": [
-        "Duplicata des données, gardé pour lire vite, jamais pour décider."
+        "Étape qui ajoute des données à un message."
       ],
-      "fact": "Si elle diverge de la source, c'est elle qu'on reconstruit, jamais l'inverse."
+      "fact": "C'est un patron d'intégration d'entreprise."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "TICK",
+      "clue": "Horloge logique : `clock++` à chaque « ___ ».",
+      "alt": [
+        "`setInterval` en déclenche un à intervalles réguliers."
+      ],
+      "fact": "Lamport numérote les événements ainsi."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 6,
-      "col": 7,
-      "answer": "ETAT",
-      "clue": "En Event Sourcing, on ne le stocke pas : on le recalcule à partir des événements.",
+      "row": 5,
+      "col": 5,
+      "answer": "CAP",
+      "clue": "Sigle du théorème : en cas de partition, choisir cohérence ou disponibilité.",
       "alt": [
-        "Valeurs courantes d'un objet à un instant donné."
+        "Eric Brewer a énoncé ce compromis des systèmes répartis (sigle)."
       ],
-      "fact": "Dans un CRUD classique, chaque `UPDATE` écrase l'ancien ; ici, rien ne s'efface."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "OUTBOX",
-      "clue": "Table où l'on écrit un message dans la transaction des données, pour l'envoyer ensuite.",
-      "alt": [
-        "Patron qui garantit qu'un message part si, et seulement si, la donnée est enregistrée."
-      ],
-      "fact": "Il évite d'enregistrer en base puis de planter avant d'avoir prévenu les autres services."
+      "fact": "Sans coupure réseau, on peut avoir à la fois cohérence et disponibilité."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "SOURCE",
-      "clue": "Event ___ing : on stocke les événements, pas l'état ; l'état s'en déduit.",
+      "row": 5,
+      "col": 9,
+      "answer": "CRDT",
+      "clue": "`GCounter` : compteur qui converge sans coordination (sigle).",
       "alt": [
-        "___ de vérité : le seul endroit qui fait foi quand deux copies divergent."
+        "Structure répliquée fusionnable sans conflit."
       ],
-      "fact": "En Event Sourcing, c'est le journal d'événements qui fait foi, pas les tables de lecture."
+      "fact": "Les éditeurs collaboratifs s'en inspirent."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 11,
-      "col": 5,
-      "answer": "REJOUER",
-      "clue": "En Event Sourcing, relire tous les événements pour reconstruire l'état d'un objet.",
+      "row": 6,
+      "col": 2,
+      "answer": "DLQ",
+      "clue": "Après 5 échecs, le message part dans la ___ (sigle).",
       "alt": [
-        "Repasser les événements passés un à un pour retrouver un état."
+        "File des messages impossibles à traiter."
       ],
-      "fact": "Sur une longue histoire, on part d'un instantané pour ne pas tout relire."
+      "fact": "Elle doit être surveillée, sinon on perd des messages en silence."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "EVENEMENT",
-      "clue": "`CommandeExpediee` : un fait passé, stocké pour ne jamais être modifié.",
+      "row": 7,
+      "col": 9,
+      "answer": "CORE",
+      "clue": "`___ domain` : le cœur métier qui mérite le plus de soin, en DDD.",
       "alt": [
-        "Fait métier qui s'est produit, nommé au passé."
+        "`com.shop.___.Order` sans import technique."
       ],
-      "fact": "Les autres parties du système s'y abonnent pour mettre à jour leurs propres vues."
+      "fact": "Il ne dépend ni du web ni de la base."
     },
     {
       "number": 18,
       "dir": "across",
-      "row": 15,
-      "col": 3,
-      "answer": "HISTORIQUE",
-      "clue": "En Event Sourcing, on le garde en entier : chaque changement est un événement conservé.",
+      "row": 9,
+      "col": 2,
+      "answer": "LAZYLOAD",
+      "clue": "Relation non initialisée hors session : effet du « ___ » (deux mots anglais collés).",
       "alt": [
-        "Suite complète des changements, qui permet de savoir comment on est arrivé là."
+        "Ne charger une relation qu'au premier accès."
       ],
-      "fact": "Il rend l'audit gratuit : on sait qui a fait quoi, et quand."
+      "fact": "Il peut provoquer le problème N+1."
     },
     {
-      "number": 1,
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "SHED",
+      "clue": "`503` sur les requêtes peu prioritaires : on « ___ » la charge.",
+      "alt": [
+        "Abandonner une partie du trafic pour survivre."
+      ],
+      "fact": "Rejeter vite vaut mieux que répondre trop tard."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "BRIDGE",
+      "clue": "`abstract class Shape { Renderer r; }` : patron ___.",
+      "alt": [
+        "Sépare une abstraction de son implémentation pour varier les deux."
+      ],
+      "fact": "Il évite l'explosion de sous-classes."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "TOLERANT",
+      "clue": "`@JsonIgnoreProperties(ignoreUnknown = true)` : lecteur ___.",
+      "alt": [
+        "Ignorer les champs inconnus pour survivre aux évolutions."
+      ],
+      "fact": "Le terme « tolerant reader » vient de Martin Fowler."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "CLOSED",
+      "clue": "« Open/___ » : ouvert aux extensions, mais pas aux retouches du code existant.",
+      "alt": [
+        "Le O de SOLID : une classe éprouvée reste fermée aux retouches, en anglais."
+      ],
+      "fact": "Être fermé à la modification n'interdit pas de corriger un bug."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "BROKER",
+      "clue": "Intermédiaire qui reçoit les messages et les distribue aux consommateurs.",
+      "alt": [
+        "Kafka et RabbitMQ jouent ce rôle : producteurs et consommateurs s'ignorent."
+      ],
+      "fact": "Grâce à lui, un consommateur arrêté peut rattraper les messages conservés."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "REDUCER",
+      "clue": "`(state, action) => newState` : un ___.",
+      "alt": [
+        "Fonction pure qui calcule le nouvel état."
+      ],
+      "fact": "Elle ne doit rien modifier en place."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 8,
+      "answer": "MVVM",
+      "clue": "`[(ngModel)]=\"name\"` : modèle à liaison bidirectionnelle (sigle).",
+      "alt": [
+        "Vue liée à un « ViewModel »."
+      ],
+      "fact": "Il est né chez Microsoft pour WPF."
+    },
+    {
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "ASYNCHRONE",
-      "clue": "Se dit d'une mise à jour faite plus tard, sans faire attendre celui qui a écrit.",
+      "col": 2,
+      "answer": "HARDCODE",
+      "clue": "`String url = \"http://10.0.0.5\";` : ___r une valeur.",
       "alt": [
-        "Qui ne se fait pas tout de suite : l'appelant continue sans attendre la fin."
+        "Figer une valeur dans le programme au lieu de la configurer."
       ],
-      "fact": "Les vues de lecture le sont souvent : elles ont un petit retard sur l'écriture."
+      "fact": "On le repère souvent au premier changement d'environnement."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "PROJECTION",
-      "clue": "Vue de lecture calculée à partir des événements, rangée exprès pour un écran.",
+      "col": 4,
+      "answer": "LOCK",
+      "clue": "`synchronized (this)` : on prend ce ___.",
       "alt": [
-        "Côté lecture de CQRS : des données préparées pour être lues vite, sans calcul."
+        "`ReentrantReadWrite___`"
       ],
-      "fact": "On peut la jeter et la reconstruire en rejouant les événements."
+      "fact": "Deux verrous pris dans un ordre différent mènent à l'interblocage."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 1,
-      "col": 12,
-      "answer": "DECALAGE",
-      "clue": "Le court retard entre une écriture et son apparition dans la vue de lecture.",
+      "row": 0,
+      "col": 7,
+      "answer": "WARMUP",
+      "clue": "Cache-aside : après un déploiement, tout part en base faute de ___ du cache.",
       "alt": [
-        "Temps pendant lequel lecture et écriture ne montrent pas encore la même chose."
+        "Object Pool : créer les connexions d'avance, au démarrage (anglais)."
       ],
-      "fact": "On le cache à l'écran en affichant tout de suite ce que l'utilisateur vient d'envoyer."
+      "fact": "Un cache vide après redémarrage peut submerger la base : on le préremplit avant le trafic."
     },
     {
-      "number": 7,
+      "number": 5,
       "dir": "down",
-      "row": 2,
+      "row": 0,
       "col": 10,
-      "answer": "ECRITURE",
-      "clue": "Côté de CQRS qui reçoit les commandes, vérifie les règles et change l'état.",
+      "answer": "HEADER",
+      "clue": "`Idempotency-Key: 3f2a` : ce ___ évite de débiter deux fois au rejeu.",
       "alt": [
-        "Opération qui modifie les données, soumise aux règles métier."
+        "Correlation Identifier en HTTP : le ___ `X-Correlation-ID` suit la demande."
       ],
-      "fact": "Elle ne renvoie presque rien : un accusé, ou une erreur."
+      "fact": "La corrélation passe souvent par là."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "NESTING",
+      "clue": "`if (a) { if (b) { if (c) … } }` : ___ excessif.",
+      "alt": [
+        "Profondeur des blocs les uns dans les autres."
+      ],
+      "fact": "Les clauses de garde la réduisent."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "LECTURE",
-      "clue": "Côté de CQRS qui ne modifie rien : il sert les écrans, vite, sans règle métier.",
+      "row": 1,
+      "col": 12,
+      "answer": "DRIFT",
+      "clue": "Le code ne suit plus le schéma prévu : « architecture ___ ».",
       "alt": [
-        "Opération qui consulte les données sans les changer."
+        "Écart qui se creuse entre la conception voulue et le système réel (anglais)."
       ],
-      "fact": "On peut l'optimiser à part : une table aplatie, un cache, une autre base."
+      "fact": "Le GitOps le corrige en réconciliant."
     },
     {
-      "number": 10,
+      "number": 12,
       "dir": "down",
-      "row": 6,
-      "col": 0,
-      "answer": "COMMANDE",
-      "clue": "Côté écriture de CQRS, `Expedier` en est une : une intention, qui peut être refusée.",
+      "row": 5,
+      "col": 6,
+      "answer": "AVAILABLE",
+      "clue": "CAP, système AP : chaque nœud répond malgré la coupure, il reste « ___ ».",
       "alt": [
-        "Demande de changement envoyée au système, nommée à l'impératif."
+        "Adjectif anglais : ce que vise la redondance, un service qui répond toujours."
       ],
-      "fact": "Elle peut échouer ; l'événement qui en résulte, lui, est un fait accompli."
+      "fact": "Trois neuf autorisent 8 h 46 de panne par an."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "CDC",
+      "clue": "Relayer une outbox en lisant le journal de la base (sigle).",
+      "alt": [
+        "`Debezium → Kafka` : technique ___."
+      ],
+      "fact": "Il évite la double écriture."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 10,
-      "col": 6,
-      "answer": "MEMENTO",
-      "clue": "Comme lui, un instantané d'Event Sourcing fige l'état pour éviter de tout rejouer.",
+      "row": 5,
+      "col": 11,
+      "answer": "DURABLE",
+      "clue": "`queueDeclare(q, true, …)` : la file survit au redémarrage, elle est ___.",
       "alt": [
-        "Patron qui sauvegarde l'état d'un objet pour le restaurer plus tard."
+        "Qualifie ce qui reste écrit après un redémarrage."
       ],
-      "fact": "L'objet sauvegardé garde son encapsulation : personne d'autre ne lit la sauvegarde."
+      "fact": "Elle demande d'écrire sur disque."
     },
     {
       "number": 17,
       "dir": "down",
-      "row": 13,
-      "col": 11,
-      "answer": "FLUX",
-      "clue": "Suite ordonnée d'événements d'un même objet, comme toutes les étapes d'une commande.",
+      "row": 8,
+      "col": 8,
+      "answer": "VALIDATOR",
+      "clue": "`List<___<Order>> checks` : chaque maillon contrôle la commande à son tour.",
       "alt": [
-        "___ d'événements : l'historique qu'on lit dans l'ordre pour reconstruire un état."
+        "`class EmailCheck implements Constraint___<Email, String>` : une Strategy."
       ],
-      "fact": "On n'y modifie jamais rien : on ajoute un événement correctif."
+      "fact": "`@Valid` le déclenche."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "AUDIT",
+      "clue": "`new ___Decorator(repo)` : chaque écriture note son auteur et sa date.",
+      "alt": [
+        "Event Sourcing offre ce journal d'office : qui a changé quoi, et quand (anglais)."
+      ],
+      "fact": "L'event sourcing l'offre presque gratuitement."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "SIDECAR",
+      "clue": "Conteneur auxiliaire collé à l'application pour les logs, le TLS ou le proxy.",
+      "alt": [
+        "Dans un même pod, Envoy gère le réseau à côté du service : c'est un ___."
+      ],
+      "fact": "Le nom vient du panier attaché sur le côté d'une moto."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "GET",
+      "clue": "`Config.___Instance()` : le point d'accès global d'un Singleton.",
+      "alt": [
+        "`future.___(2, SECONDS);` : attendre le résultat promis par le patron Future."
+      ],
+      "fact": "Sur un `Optional` vide, il lève une exception."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "LEDGER",
+      "clue": "Écritures en ajout seul, jamais modifiées : un ___.",
+      "alt": [
+        "Journal comptable, modèle de l'event sourcing."
+      ],
+      "fact": "Une erreur se corrige par une nouvelle écriture."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "COLD",
+      "clue": "`Flux.defer(() -> load())` : flux « ___ », le contraire de « hot ».",
+      "alt": [
+        "« ___ start » : première invocation lente."
+      ],
+      "fact": "Chaque abonné d'un flux froid rejoue depuis le début."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 11,
+      "answer": "SEAM",
+      "clue": "`protected Clock clock()` redéfinie en test : une ___.",
+      "alt": [
+        "Endroit où changer le comportement sans modifier le code."
+      ],
+      "fact": "Michael Feathers en a fait un outil."
     }
   ]
 }

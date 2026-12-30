@@ -1,8 +1,8 @@
 ---
 mot: MAPPER
-titre: Data Mapper
-niveau: 3
-voir_aussi: [REPOSITORY, DTO, POJO]
+titre: "Mapper"
+niveau: 1
+voir_aussi: ["DTO"]
 docs:
   - titre: Martin Fowler – Data Mapper
     url: https://martinfowler.com/eaaCatalog/dataMapper.html
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **Data Mapper** est une **couche à part** qui transfère les données entre les **objets** et la **base**, sans qu'ils se connaissent : l'objet métier ne contient aucun SQL, la table ne connaît pas l'objet. JPA/Hibernate suivent ce principe.
+Un **mapper** **convertit un modèle en un autre**, par exemple une entité en DTO. Le **Data Mapper** est la couche qui transfère les données entre les **objets** et la **base**, sans qu'ils se connaissent : JPA/Hibernate suivent ce principe.
 
 ## Analogie
 

@@ -1,7 +1,7 @@
 ---
 mot: AUDIT
 titre: Journal d'audit
-niveau: 3
+niveau: 2
 voir_aussi: [TRIGGER, GRANT, REVOKE]
 docs:
   - titre: Documentation SQLite – CREATE TRIGGER

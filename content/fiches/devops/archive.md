@@ -1,8 +1,8 @@
 ---
 mot: ARCHIVE
 titre: Archive
-niveau: 1
-voir_aussi: [JAR, LIVRABLE, ARTEFACT]
+niveau: 3
+voir_aussi: [JAR]
 docs:
   - titre: Oracle – Packaging Programs in JAR Files
     url: https://docs.oracle.com/javase/tutorial/deployment/jar/index.html

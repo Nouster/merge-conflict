@@ -4,96 +4,75 @@
   "title": "L'inventaire",
   "branch": "docs/machines",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "CIBLER",
-    "clue": "Choisir sur quelles machines un playbook va agir.",
-    "fact": "`hosts: web` dans un playbook, ou `--limit web1` en ligne de commande : deux façons de le faire."
-  },
+  "mystery": {"answer": "CIBLER", "clue": "Choisir sur quelles machines un playbook va agir.", "fact": "`hosts: web` dans un playbook, ou `--limit web1` en ligne de commande : deux façons de le faire."},
   "words": [
-    {
-      "answer": "ALL",
-      "clue": "Nom qui désigne d'un coup toutes les machines connues.",
-      "alt": ["Ensemble implicite toujours présent, même si on ne l'a jamais écrit."],
-      "fact": "Il existe toujours, même si on ne l'a jamais écrit."
-    },
-    {
-      "answer": "GROUPVARS",
-      "clue": "Dossier `group_vars` : les variables communes à plusieurs machines.",
-      "alt": ["`___/web.yml` : les réglages de tous les serveurs web."],
-      "fact": "Ansible le cherche à côté de l'inventaire et à côté du playbook."
-    },
-    {
-      "answer": "HOSTVARS",
-      "clue": "Dossier `host_vars` : les variables d'une seule machine.",
-      "alt": ["`___/db1.yml` : le réglage qui ne vaut que pour db1."],
-      "fact": "C'est aussi le nom de la variable qui permet de lire celles d'une autre machine."
-    },
-    {
-      "answer": "CHILDREN",
-      "clue": "Mot clé d'imbrication : `prod` contient `web` et `db`.",
-      "alt": ["`[prod:___]` : les sous-ensembles de prod."],
-      "fact": "Une machine d'un sous-groupe hérite des variables du groupe parent."
-    },
-    {
-      "answer": "INI",
-      "clue": "Format avec des `[sections]` entre crochets et une machine par ligne.",
-      "alt": ["La liste de machines la plus simple s'écrit dans ce format, l'autre étant YAML."],
-      "fact": "Le même format sert aux fichiers de configuration de Windows depuis les années 1980."
-    },
-    {
-      "answer": "MOTIF",
-      "clue": "`web*:!web3` : ce ___ vise les serveurs web sauf web3.",
-      "alt": ["Expression qui choisit des machines : un nom, une étoile, une exclusion."],
-      "fact": "`&` garde l'intersection de deux groupes : `web:&prod`."
-    },
-    {
-      "answer": "UNGROUPED",
-      "clue": "Ensemble implicite des machines rangées nulle part.",
-      "alt": ["Une machine listée tout en haut, avant la première section, y tombe."],
-      "fact": "Avec `all`, c'est l'un des deux groupes qu'Ansible crée tout seul."
-    },
-    {
-      "answer": "FORKS",
-      "clue": "`--___ 20` : traiter 20 machines en parallèle.",
-      "alt": ["Nombre de machines traitées en même temps ; 5 par défaut."],
-      "fact": "L'augmenter accélère, mais charge la machine qui lance Ansible."
-    },
-    {
-      "answer": "HOSTS",
-      "clue": "La première ligne d'un jeu : `- ___: web` dit où agir.",
-      "alt": ["Clé YAML d'un playbook qui désigne les machines cibles."],
-      "fact": "Elle accepte un groupe, une machine ou un motif."
-    },
-    {
-      "answer": "INVENTAIRE",
-      "clue": "Fichier qui liste les machines gérées et les range en groupes.",
-      "alt": ["`-i prod.ini` lui donne son chemin."],
-      "fact": "Il peut aussi être généré à la volée depuis un cloud."
-    },
-    {
-      "answer": "GROUPE",
-      "clue": "`[web]` en ouvre un, avec les serveurs listés dessous.",
-      "alt": ["Ensemble de machines qu'on vise d'un seul nom."],
-      "fact": "Une machine peut appartenir à plusieurs à la fois."
-    },
-    {
-      "answer": "PING",
-      "clue": "`-m ___` : vérifier que chaque machine répond.",
-      "alt": ["Module de test qui répond `pong`."],
-      "fact": "Il teste la connexion SSH et Python, pas le réseau ICMP comme la commande du même nom."
-    },
-    {
-      "answer": "ANSIBLE",
-      "clue": "Outil d'automatisation de Red Hat qui lit des playbooks.",
-      "alt": ["Il se connecte en SSH, sans agent sur les machines."],
-      "fact": "Son nom vient d'un appareil de communication instantanée dans la science-fiction."
-    },
-    {
-      "answer": "CLOUD",
-      "clue": "Une liste dynamique de machines interroge son API à chaque lancement.",
-      "alt": ["Machines louées à la demande chez AWS, Azure ou Scaleway."],
-      "fact": "Les machines y naissent et meurent vite : un inventaire figé ne suit pas."
-    }
+    {"answer": "ALL", "clue": "Nom qui désigne d'un coup toutes les machines connues.", "alt": ["Ensemble implicite toujours présent, même si on ne l'a jamais écrit."], "fact": "Ses variables sont les moins prioritaires : celles de tout autre groupe l'emportent."},
+    {"answer": "DEST", "clue": "Paramètre du module `copy` : le chemin d'arrivée sur la machine cible.", "alt": ["`copy: {src: app.conf, ___: /etc/app.conf}`"], "fact": "Son pendant `src` désigne le fichier de départ, pris par défaut sur la machine de contrôle."},
+    {"answer": "GID", "clue": "Paramètre du module `group` d'Ansible qui fixe le numéro : `___: 1500`.", "alt": ["`ansible_user____` : le fait qui donne le numéro du groupe principal."], "fact": "Le noyau compare des numéros : d'une machine à l'autre, un même nom peut en changer."},
+    {"answer": "TERRAFORM", "clue": "Outil de HashiCorp qui crée des ressources cloud depuis des fichiers `.tf`.", "alt": ["`___ apply` crée ou modifie les serveurs décrits en HCL."], "fact": "Il garde un fichier d'état pour savoir quelles ressources réelles il gère."},
+    {"answer": "GROUPVARS", "clue": "Dossier Ansible des variables partagées par les machines d'un même ensemble.", "alt": ["`___/web.yml` : les réglages de tous les serveurs web."], "fact": "Ansible le cherche à côté de l'inventaire et à côté du playbook."},
+    {"answer": "INIT", "clue": "`terraform ___` : préparer le dossier et télécharger les providers.", "alt": ["Première commande à lancer après avoir cloné un projet Terraform."], "fact": "On peut la relancer sans risque ; il le faut après l'ajout d'un module ou d'un provider."},
+    {"answer": "INI", "clue": "Format avec des `[sections]` entre crochets et une machine par ligne.", "alt": ["La liste de machines la plus simple s'écrit dans ce format, l'autre étant YAML."], "fact": "Le même format sert aux fichiers de configuration de Windows depuis les années 1980."},
+    {"answer": "DOC", "clue": "`ansible-___ apt` : lire la notice d'un module dans le terminal.", "alt": ["La commande `ansible-___ -l` liste les modules disponibles."], "fact": "Elle affiche l'aide de la version installée, qui peut différer de celle du site web."},
+    {"answer": "DIFF", "clue": "`--___` : afficher les lignes qu'une tâche change dans les fichiers.", "alt": ["Option à ajouter à `--check` pour voir l'avant et l'après."], "fact": "Il peut afficher des secrets à l'écran : `diff: false` le coupe sur une tâche sensible."},
+    {"answer": "DEB", "clue": "Paramètre du module `apt` qui installe un paquet local : `___: /tmp/outil.___`.", "alt": ["`dpkg -i outil.___` : dans un provisioner, installer ce fichier à la main."], "fact": "`dpkg` n'installe pas les dépendances manquantes, `apt` sait le faire."},
+    {"answer": "REMOTE", "clue": "`____user: deploy` : le compte utilisé pour se connecter en SSH.", "alt": ["Dans `ansible.cfg`, `____user` fixe le compte de connexion."], "fact": "Il choisit le compte de connexion ; changer d'utilisateur ensuite, c'est le rôle de `become`."},
+    {"answer": "SERVICE", "clue": "Module Ansible qui démarre, arrête ou relance un démon.", "alt": ["`ansible.builtin.___: {name: nginx, state: started}`"], "fact": "`state: restarted` relance à chaque passage : on le place plutôt dans un handler."},
+    {"answer": "PULUMI", "clue": "Outil d'IaC où l'on décrit l'infrastructure en TypeScript, Python ou Go.", "alt": ["Concurrent de Terraform : `___ up` déploie un programme écrit en Python."], "fact": "On y dispose des boucles et des tests du langage, mais le résultat reste un état désiré."},
+    {"answer": "CHILDREN", "clue": "Mot clé d'imbrication : `prod` contient `web` et `db`.", "alt": ["`[prod:___]` : les sous-ensembles de prod."], "fact": "Une machine d'un sous-groupe hérite des variables du groupe parent."},
+    {"answer": "APT", "clue": "Module Ansible qui installe un paquet sur Debian ou Ubuntu.", "alt": ["`ansible.builtin.___: {name: nginx, state: present}`"], "fact": "Sur une machine Red Hat il échoue : on y utilise `dnf`, ou le module générique `package`."},
+    {"answer": "JOIN", "clue": "Fonction Terraform qui colle les éléments d'une liste avec un séparateur.", "alt": ["`___(\", \", [\"a\", \"b\"])` renvoie `\"a, b\"`."], "fact": "Le séparateur est le premier argument, à l'inverse de la méthode de JavaScript."},
+    {"answer": "LIMIT", "clue": "`--___ web1` : restreindre l'exécution à certaines machines.", "alt": ["Option d'`ansible-playbook` pour tester d'abord sur un seul serveur."], "fact": "Elle ne peut que réduire la cible : une machine absente de `hosts` n'est pas ajoutée."},
+    {"answer": "APACHE", "clue": "`community.general.___2_module` : Ansible active `rewrite` sur le serveur web.", "alt": ["Serveur web qu'un playbook installe via le paquet `httpd` sur Red Hat."], "fact": "S'ils sont autorisés, les fichiers `.htaccess` règlent un dossier sans redémarrage."},
+    {"answer": "HOME", "clue": "Paramètre `___: /opt/app` du module `user` : le dossier personnel du compte.", "alt": ["`ansible_env.___` : le chemin abrégé `~` sur la machine gérée."], "fact": "Celui de root est `/root`, à part des autres."},
+    {"answer": "DHCP", "clue": "`aws_vpc_____options` : réglages réseau distribués aux instances d'un VPC.", "alt": ["`config.vm.network \"private_network\", type: \"___\"` : adresse attribuée à la VM."], "fact": "L'adresse reçue peut changer : pour un inventaire écrit à la main, mieux vaut une IP fixe."},
+    {"answer": "HOSTVARS", "clue": "Dossier Ansible où ranger les variables propres à une seule machine.", "alt": ["`___/db1.yml` : le réglage qui ne vaut que pour db1."], "fact": "C'est aussi le nom de la variable qui permet de lire celles d'une autre machine."},
+    {"answer": "UNGROUPED", "clue": "Ensemble implicite des machines rangées nulle part.", "alt": ["Une machine listée tout en haut, avant la première section, y tombe."], "fact": "Avec `all`, c'est l'un des deux groupes qu'Ansible crée tout seul."},
+    {"answer": "VAGRANT", "clue": "Outil HashiCorp qui crée des machines de développement reproductibles.", "alt": ["`___ up` démarre la machine virtuelle décrite dans le projet."], "fact": "Il pilote un hyperviseur comme VirtualBox : il ne virtualise rien lui-même."},
+    {"answer": "MOTIF", "clue": "`web*:!web3` : ce ___ vise les serveurs web sauf web3.", "alt": ["Expression qui choisit des machines : un nom, une étoile, une exclusion."], "fact": "`&` garde l'intersection de deux groupes : `web:&prod`."},
+    {"answer": "INVENTAIRE", "clue": "Fichier qui liste les machines gérées et les range en groupes.", "alt": ["`-i prod.ini` lui donne son chemin."], "fact": "Il peut aussi être généré à la volée depuis un cloud."},
+    {"answer": "SOURCE", "clue": "Argument d'un bloc `module` qui indique où trouver son code.", "alt": ["`module \"vpc\" { ___ = \"./modules/vpc\" }`"], "fact": "Après l'avoir changé, il faut relancer `terraform init`."},
+    {"answer": "CRON", "clue": "Module Ansible qui gère les tâches planifiées.", "alt": ["Démon Unix qui lance des commandes à heures fixes."], "fact": "Le module retrouve sa ligne grâce à `name` : le renommer en ajoute une seconde."},
+    {"answer": "STAT", "clue": "Module Ansible qui renvoie les informations d'un fichier.", "alt": ["`___: {path: /etc/app.conf}` puis `register` pour savoir s'il existe."], "fact": "Un fichier absent ne le fait pas échouer : il faut tester `stat.exists`."},
+    {"answer": "PEM", "clue": "`private_key____` : sortie texte encadrée par `-----BEGIN` de `tls_private_key`.", "alt": ["`ansible_ssh_private_key_file: cle.___` : la clé d'une instance EC2."], "fact": "L'encodage Base64 ne protège rien : sans phrase de passe, une clé privée est exposée."},
+    {"answer": "HOSTNAME", "clue": "Module Ansible qui fixe le nom d'une machine.", "alt": ["Commande Linux qui affiche le nom de la machine où l'on travaille."], "fact": "Changer le nom ne met pas à jour `/etc/hosts` : c'est une tâche à part."},
+    {"answer": "SPLIT", "clue": "Fonction Terraform qui découpe un texte en liste.", "alt": ["`___(\",\", \"a,b\")` renvoie `[\"a\", \"b\"]`."], "fact": "Sur un texte vide, elle renvoie une liste contenant une chaîne vide, pas une liste vide."},
+    {"answer": "YAML", "clue": "Format à indentation dans lequel on écrit les playbooks.", "alt": ["Format des fichiers `.yml`, fait de clés, de valeurs et de listes à tirets."], "fact": "Les tabulations y sont interdites pour indenter : seuls les espaces comptent."},
+    {"answer": "HCL", "clue": "Langage de configuration de Terraform, fait de blocs et d'accolades.", "alt": ["Syntaxe `resource \"aws_instance\" \"web\" { … }`."], "fact": "Sigle de « HashiCorp Configuration Language » : pensé pour être lu par des humains, plus que du JSON."}
+  ],
+  "layout": [
+    "7 9 across DEST",
+    "5 0 across GID",
+    "10 4 across TERRAFORM",
+    "5 0 down GROUPVARS",
+    "3 1 across INIT",
+    "3 1 down INI",
+    "5 4 across DOC",
+    "7 9 down DIFF",
+    "5 2 down DEB",
+    "12 10 down REMOTE",
+    "15 2 across SERVICE",
+    "8 4 across PULUMI",
+    "5 6 down CHILDREN",
+    "11 0 across APT",
+    "0 2 down JOIN",
+    "3 6 across LIMIT",
+    "10 8 down APACHE",
+    "14 8 across HOME",
+    "5 4 down DHCP",
+    "1 1 across HOSTVARS",
+    "1 6 down ALL",
+    "17 3 across UNGROUPED",
+    "12 4 down VAGRANT",
+    "9 2 down MOTIF",
+    "12 2 across INVENTAIRE",
+    "7 11 down SOURCE",
+    "15 7 down CRON",
+    "0 4 down STAT",
+    "9 0 across PEM",
+    "0 10 down HOSTNAME",
+    "3 12 down SPLIT",
+    "5 9 across YAML",
+    "0 10 across HCL"
   ]
 }

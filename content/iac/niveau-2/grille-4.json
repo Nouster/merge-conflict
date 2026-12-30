@@ -1,111 +1,76 @@
 {
   "theme": "iac",
   "level": 2,
-  "title": "L'état Terraform",
+  "title": "Terraform, Ansible et cloud",
   "branch": "feat/memoire",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "VERROUILLER",
-    "clue": "Empêcher deux personnes de modifier l'état Terraform en même temps.",
-    "fact": "Avec un backend distant, l'outil pose un verrou avant chaque apply et le retire après."
-  },
+  "mystery": {"answer": "VERROUILLER", "clue": "Empêcher deux personnes de modifier l'état Terraform en même temps.", "fact": "Si le backend le permet, Terraform pose un verrou avant chaque apply et le retire après."},
   "words": [
-    {
-      "answer": "TFSTATE",
-      "clue": "`terraform.___` : le fichier JSON où Terraform note tout ce qu'il a créé.",
-      "alt": ["Fichier d'état local, à ne jamais committer : il peut contenir des secrets."],
-      "fact": "Le perdre, c'est faire oublier à Terraform tout ce qu'il gère."
-    },
-    {
-      "answer": "DEPENDSON",
-      "clue": "`depends_on = [aws_iam_role.app]` : une dépendance écrite à la main.",
-      "alt": ["Argument qui force l'ordre quand Terraform ne peut pas le deviner."],
-      "fact": "On l'utilise en dernier recours : les références suffisent le plus souvent."
-    },
-    {
-      "answer": "FOREACH",
-      "clue": "`for_each = toset([\"a\", \"b\"])` : créer une ressource par élément.",
-      "alt": ["Méta-argument qui crée une instance par clé d'une map ou d'un set."],
-      "fact": "Contrairement à `count`, retirer un élément du milieu ne décale pas les autres."
-    },
-    {
-      "answer": "LIFECYCLE",
-      "clue": "Bloc `___ { prevent_destroy = true }` : régler la vie d'une ressource.",
-      "alt": ["Bloc qui contient `create_before_destroy` ou `ignore_changes`."],
-      "fact": "`prevent_destroy` fait échouer tout plan qui supprimerait la ressource."
-    },
-    {
-      "answer": "MOVED",
-      "clue": "Bloc `___ { from = … to = … }` : renommer une ressource sans la recréer.",
-      "alt": ["Il dit à l'outil qu'une ressource a changé d'adresse dans le code."],
-      "fact": "Sans lui, un simple renommage détruit puis recrée la ressource."
-    },
-    {
-      "answer": "RECREER",
-      "clue": "`-/+` dans l'aperçu : la ressource va être détruite puis ___.",
-      "alt": ["Ce qu'impose un changement de nom de disque : supprimer puis refaire."],
-      "fact": "Certains arguments ne peuvent pas changer sur place : le plan les marque « forces replacement »."
-    },
-    {
-      "answer": "REMOVED",
-      "clue": "Bloc `___ { from = … }` : retirer une ressource de l'état sans la détruire.",
-      "alt": ["Il fait oublier une ressource à l'outil, qui la laisse vivre dans le cloud."],
-      "fact": "Il remplace la commande `state rm`, en passant par la relecture du code."
-    },
-    {
-      "answer": "REFRESHONLY",
-      "clue": "`-___` : mettre l'état à jour sans rien modifier.",
-      "alt": ["Mode qui recopie la réalité dans le fichier d'état, sans toucher à l'infrastructure."],
-      "fact": "Utile après une modification faite à la main, pour voir l'écart sans le corriger."
-    },
-    {
-      "answer": "GRAPH",
-      "clue": "`terraform ___ | dot -Tpng` : dessiner les dépendances entre ressources.",
-      "alt": ["Structure que l'outil construit pour savoir quoi créer en premier."],
-      "fact": "Les ressources sans lien entre elles sont créées en parallèle."
-    },
-    {
-      "answer": "IMPLICITE",
-      "clue": "`subnet_id = aws_subnet.a.id` crée une dépendance de ce type.",
-      "alt": ["Dépendance déduite d'une référence, sans `depends_on`."],
-      "fact": "C'est la façon normale d'ordonner les ressources."
-    },
-    {
-      "answer": "STATE",
-      "clue": "`terraform ___ list` : afficher toutes les ressources suivies.",
-      "alt": ["La mémoire de l'outil : le lien entre le code et les vraies ressources."],
-      "fact": "Sans lui, l'outil ne saurait pas ce qui existe déjà."
-    },
-    {
-      "answer": "PLAN",
-      "clue": "`+ 2 to add, ~ 1 to change, - 0 to destroy` : la fin de sa sortie.",
-      "alt": ["Aperçu des changements, calculé avant d'appliquer."],
-      "fact": "On le relit toujours avant d'appliquer."
-    },
-    {
-      "answer": "APPLY",
-      "clue": "`terraform ___` : exécuter les changements, après confirmation.",
-      "alt": ["La sous-commande qui crée, modifie ou détruit pour de vrai."],
-      "fact": "`-auto-approve` saute la confirmation : réservé à l'intégration continue."
-    },
-    {
-      "answer": "PROVIDER",
-      "clue": "Plugin qui traduit les ressources en appels d'API, comme `hashicorp/aws`.",
-      "alt": ["`required____s` fixe sa version dans le bloc `terraform`."],
-      "fact": "Chaque type de ressource commence par son nom."
-    },
-    {
-      "answer": "DECLARATIF",
-      "clue": "On écrit l'état final ; l'outil calcule les étapes.",
-      "alt": ["Style de HCL : « trois serveurs », pas « crée un serveur, trois fois »."],
-      "fact": "Relancer le même code ne recrée rien si tout est déjà là."
-    },
-    {
-      "answer": "BUCKET",
-      "clue": "Un stockage S3 accueille souvent l'état partagé d'une équipe.",
-      "alt": ["Conteneur de fichiers d'un stockage objet."],
-      "fact": "On y active le versionnement pour pouvoir revenir à un état précédent."
-    }
+    {"answer": "GITHUB", "clue": "`provider \"___\"` : Terraform y déclare dépôts, équipes et protections de branche.", "alt": ["Forge dont les Actions lancent `hashicorp/setup-terraform` sur une pull request."], "fact": "Git fonctionne sans lui : la forge ajoute la collaboration autour du dépôt."},
+    {"answer": "EGRESS", "clue": "Bloc `___` : trafic qui sort d'un security group, à l'inverse d'ingress.", "alt": ["Sens d'une règle réseau qui filtre les départs et non les arrivées."], "fact": "Terraform retire la règle sortante « tout autoriser » qu'AWS met par défaut : il faut la déclarer."},
+    {"answer": "REFRESH", "clue": "`terraform ___` : relire les objets réels pour mettre l'état à jour.", "alt": ["`-___=false` : planifier sans interroger le cloud."], "fact": "La commande est dépréciée : `apply -refresh-only` montre les changements avant d'écrire l'état."},
+    {"answer": "USER", "clue": "Module Ansible qui gère un compte, là où `group` gère les groupes.", "alt": ["`ansible.builtin.___: name=deploy state=present`"], "fact": "Avec `state: absent`, le dossier personnel reste en place sans `remove: true`."},
+    {"answer": "ENCRYPT", "clue": "`ansible-vault ___ secrets.yml` : rendre illisible un fichier existant, sur place.", "alt": ["Sous-commande qui protège un YAML en clair ; `rekey` change seulement le mot de passe."], "fact": "`encrypt_string` chiffre une seule valeur : le reste du fichier reste lisible dans les revues."},
+    {"answer": "MIRROR", "clue": "`terraform providers ___ ./dir` : copier les providers pour s'en servir hors ligne.", "alt": ["Dépôt local de providers, réplique du registre pour un réseau isolé."], "fact": "Utile sans accès à Internet : `init` installe alors les providers depuis ce dossier."},
+    {"answer": "BRANCH", "clue": "`github_____protection` : Terraform impose des règles avant de fusionner.", "alt": ["`git switch -c essai` en crée une avant de modifier le code Terraform."], "fact": "Un outil GitOps qui en suit une déploie chaque nouveau commit, s'il synchronise tout seul."},
+    {"answer": "REMOVED", "clue": "Bloc `___ { from = … }` : retirer une ressource de l'état sans la détruire.", "alt": ["Version déclarative de `state rm`, à l'opposé de `import`."], "fact": "Il faut `destroy = false` dans son bloc `lifecycle`, sinon l'objet réel est détruit."},
+    {"answer": "EBS", "clue": "Disques en mode bloc pour EC2, à la différence du stockage objet S3.", "alt": ["`resource \"aws_____volume\" \"data\"`"], "fact": "Un volume vit dans une seule zone de disponibilité : pour le déplacer, on passe par un snapshot."},
+    {"answer": "TFSTATE", "clue": "`terraform.___` : le fichier d'état local, en JSON, voisin de son `.backup`.", "alt": ["Extension du fichier d'état local, à ne pas confondre avec `.tfvars`."], "fact": "Terraform garde la version précédente dans `terraform.tfstate.backup`."},
+    {"answer": "SYSCTL", "clue": "Module qui règle un paramètre du noyau, comme `net.ipv4.ip_forward`.", "alt": ["`ansible.posix.___: name=vm.swappiness value='10'`"], "fact": "Sans module, une valeur écrite dans `/proc/sys` disparaît au redémarrage."},
+    {"answer": "GRAPH", "clue": "`terraform ___ | dot -Tpng` : dessiner les dépendances entre ressources.", "alt": ["Sortie au format DOT qui montre les liens, là où `plan` montre les changements."], "fact": "Les ressources sans lien entre elles peuvent être créées en parallèle."},
+    {"answer": "LINTER", "clue": "Relecteur automatique : il analyse un playbook sans jamais l'exécuter.", "alt": ["Outil qui signale les mauvaises pratiques, au-delà du simple contrôle de syntaxe."], "fact": "Un playbook peut passer `--syntax-check` et rester fragile : d'où cette seconde relecture."},
+    {"answer": "FORKS", "clue": "`--___ 20` : traiter 20 machines en parallèle.", "alt": ["Réglage global de parallélisme, alors que `serial` découpe les hôtes en lots."], "fact": "La valeur par défaut est 5 : sur un grand parc, l'augmenter accélère nettement l'exécution."},
+    {"answer": "TASKS", "clue": "Dossier d'un rôle : `___/main.yml` liste les actions à exécuter.", "alt": ["Clé d'un play qui contient les actions, à la différence de `handlers`."], "fact": "`pre_tasks` s'exécutent avant les rôles d'un play, et `post_tasks` après."},
+    {"answer": "AZURERM", "clue": "`backend \"___\"` : ranger l'état Terraform dans un blob chez Microsoft.", "alt": ["Provider historique du cloud de Microsoft, distinct d'`azapi` et d'`azuread`."], "fact": "Ce backend verrouille l'état grâce au bail natif des blobs : aucune table à créer."},
+    {"answer": "SHOW", "clue": "`terraform ___` : affiche le contenu d'un état ou d'un plan enregistré.", "alt": ["`terraform ___ -json tfplan` : lire un plan avec un autre outil."], "fact": "Avec `-json`, les valeurs sensibles sortent en clair : attention aux journaux de CI."},
+    {"answer": "TRIGGERS", "clue": "`____replace` : valeurs qui relancent un `terraform_data` quand elles changent.", "alt": ["Sur `null_resource`, l'argument `___` provoque le remplacement."], "fact": "`terraform_data` remplace `null_resource` sans demander de provider externe."},
+    {"answer": "FREE", "clue": "`strategy: ___` : chaque hôte avance sans attendre les autres.", "alt": ["Stratégie opposée à `linear`, qui synchronise les hôtes tâche par tâche."], "fact": "Un hôte rapide peut finir le play bien avant les autres, ce qui mélange la sortie."},
+    {"answer": "UNARCHIVE", "clue": "Module qui décompresse un `.tar.gz` sur la cible, en l'y copiant au besoin.", "alt": ["`ansible.builtin.___: src=app.zip dest=/opt/app`"], "fact": "Par défaut, `src` est cherché sur le contrôleur : `remote_src: true` pour un fichier distant."},
+    {"answer": "VERSION", "clue": "`terraform ___` : quel binaire et quels providers sont en service ?", "alt": ["`required____` : contraindre le binaire Terraform accepté."], "fact": "La contrainte `~> 5.0` accepte les mises à jour mineures, pas la majeure suivante."},
+    {"answer": "NAME", "clue": "Clé qui donne un libellé lisible à un play ou à une tâche.", "alt": ["`- ___: Installer nginx` s'affiche pendant l'exécution."], "fact": "Il est facultatif, mais sans lui la sortie n'affiche que le module appelé."},
+    {"answer": "OUT", "clue": "`plan -___=tfplan` : enregistrer le plan pour l'appliquer tel quel.", "alt": ["Option qui fige l'aperçu dans un fichier, à la différence d'une redirection `>`."], "fact": "Le fichier produit peut contenir des secrets : on le protège comme l'état."},
+    {"answer": "GCP", "clue": "Sigle du cloud de Google, concurrent d'AWS et d'Azure.", "alt": ["Plateforme visée par le provider Terraform `google`."], "fact": "On y range les ressources dans des projets, là où AWS sépare par comptes."},
+    {"answer": "INPUT", "clue": "Variable d'entrée d'un module, déclarée par un bloc `variable`.", "alt": ["Ce qu'un module reçoit de l'extérieur, en anglais."], "fact": "Bien typée et documentée, elle rend le module facile à utiliser."},
+    {"answer": "ROOT", "clue": "Module ___ : le dossier où l'on lance `terraform apply`, parent des autres.", "alt": ["`path.___` : chemin du module principal, à la différence de `path.module`."], "fact": "Ses variables se remplissent avec `-var` ou un fichier `.tfvars`, pas celles d'un module enfant."},
+    {"answer": "DEPENDSON", "clue": "Méta-argument qui écrit à la main un lien entre deux ressources.", "alt": ["Méta-argument pour forcer un ordre qu'aucune référence ne révèle."], "fact": "On l'utilise en dernier recours : les références suffisent le plus souvent."},
+    {"answer": "BOUCLE", "clue": "Répétition d'une tâche sur une liste, obtenue avec le mot-clé `loop`.", "alt": ["Ce que `with_items` écrivait avant `loop` : traiter chaque élément tour à tour."], "fact": "La variable `item` désigne l'élément courant ; `loop_control` permet de la renommer."},
+    {"answer": "FOR", "clue": "`[___ n in var.noms : upper(n)]` : convertir une liste, sans créer de ressource.", "alt": ["Expression qui transforme une liste ou une map en une nouvelle collection."], "fact": "Avec des accolades et `=>`, elle produit une map au lieu d'une liste."},
+    {"answer": "HASH", "clue": "Empreinte inscrite dans `.terraform.lock.hcl` pour vérifier un provider.", "alt": ["`h1:…=` est le ___ d'un paquet téléchargé."], "fact": "Un seul octet modifié dans le paquet change toute l'empreinte."},
+    {"answer": "FMT", "clue": "`terraform ___ -check` : vérifier la mise en forme en CI.", "alt": ["`terraform ___ -recursive` réécrit les fichiers au style standard."], "fact": "Un style imposé par l'outil met fin aux débats d'indentation en revue."},
+    {"answer": "DRY", "clue": "Sigle : ne pas répéter la même configuration d'un environnement à l'autre.", "alt": ["Les modules évitent le copier-coller : principe ___."], "fact": "Trop factoriser rend un module illisible : mieux vaut parfois répéter."}
+  ],
+  "layout": [
+    "12 7 down EGRESS",
+    "12 5 down REFRESH",
+    "4 6 across USER",
+    "4 8 down ENCRYPT",
+    "13 1 down MIRROR",
+    "18 0 across BRANCH",
+    "0 1 down REMOVED",
+    "15 7 across EBS",
+    "3 3 down TFSTATE",
+    "17 7 across SYSCTL",
+    "13 7 across GITHUB",
+    "9 10 down GRAPH",
+    "10 5 across LINTER",
+    "0 7 down FORKS",
+    "13 9 down TASKS",
+    "7 3 across AZURERM",
+    "11 0 across SHOW",
+    "16 0 across TRIGGERS",
+    "12 4 across FREE",
+    "4 6 down UNARCHIVE",
+    "5 0 across VERSION",
+    "9 0 across NAME",
+    "11 2 down OUT",
+    "9 10 across GCP",
+    "3 0 across ROOT",
+    "1 0 across DEPENDSON",
+    "13 12 down BOUCLE",
+    "14 5 across FOR",
+    "7 12 down INPUT",
+    "8 1 down HASH",
+    "13 0 across FMT",
+    "1 5 down DRY"
   ]
 }

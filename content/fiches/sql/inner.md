@@ -1,8 +1,8 @@
 ---
 mot: INNER
 titre: INNER JOIN
-niveau: 2
-voir_aussi: [JOINTURE, LEFT, ETRANGERE]
+niveau: 1
+voir_aussi: [LEFT]
 docs:
   - titre: Documentation PostgreSQL – Joined Tables
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN

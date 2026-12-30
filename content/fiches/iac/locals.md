@@ -1,48 +1,50 @@
 ---
 mot: LOCALS
 titre: Bloc locals
-niveau: 2
-voir_aussi: [INPUT, OUTPUT, HCL]
+niveau: 3
+voir_aussi: []
 docs:
-  - titre: Documentation de Terraform – Les valeurs locales
-    url: https://developer.hashicorp.com/terraform/language/values/locals
+- titre: Documentation Bloc locals
+  url: https://developer.hashicorp.com/terraform/language/values/locals
 defis:
-  - affirmation: "Une valeur locale peut être changée avec `-var`."
-    reponse: faux
-    explication: "Seules les variables le peuvent."
-    phrase: "En faire des variables cachées que l'on modifie à la main pour chaque environnement."
-  - affirmation: "`local.nom` réutilise une valeur calculée une seule fois."
-    reponse: vrai
-    explication: "Pour ne pas répéter une expression."
-    phrase: "On ne peut pas la changer de l'extérieur."
+- affirmation: Une valeur locale évite de répéter une expression dans un module.
+  reponse: vrai
+  explication: Une valeur locale factorise une expression.
+  phrase: Une valeur locale factorise une expression
+- affirmation: Une valeur locale peut être fournie avec l'option -var.
+  reponse: faux
+  explication: On lit la valeur avec local au singulier.
+  phrase: 'Écrire locals.prefix : on lit la valeur avec local au singulier.'
 ---
 
 ## Définition
 
-Le bloc **locals** définit des **valeurs calculées** une fois et réutilisées dans le module : un préfixe de nom, une table de tags. Contrairement aux variables, on ne peut pas les changer de l'extérieur.
+Un bloc locals **nomme des valeurs calculées dans un module**. Il évite de répéter la même expression à plusieurs endroits.
 
 ## Analogie
 
-Une formule écrite une fois en haut d'un tableur, réutilisée partout.
+Noter un résultat en marge pour ne pas refaire le calcul.
 
 ## En pratique
 
 ```hcl
+variable "env" {
+  type = string
+}
 locals {
-  prefixe = "${var.projet}-${var.env}"
-  tags = {
-    projet = var.projet
-    env    = var.env
-  }
+  prefix = "app-${var.env}"   # calculé une fois
+}
+output "nom" {
+  value = "${local.prefix}-web"
 }
 ```
 
 ## Pièges courants
 
-- En faire des variables cachées que l'on modifie à la main pour chaque environnement.
-- Empiler des locals qui dépendent les uns des autres sur dix niveaux.
+- Écrire locals.prefix : on lit la valeur avec local au singulier.
+- Vouloir la régler depuis l'extérieur : pour cela il faut une variable.
 
 ## À retenir
 
-- locals calcule une valeur une fois pour tout le module.
-- On ne peut pas la changer de l'extérieur.
+- Une valeur locale factorise une expression
+- Seule une variable se règle à l'appel

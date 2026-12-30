@@ -1,48 +1,47 @@
 ---
 mot: GRAFANA
 titre: Grafana
-niveau: 3
-voir_aussi: [DASHBOARD, PROMETHEUS, MONITORING]
+niveau: 1
+voir_aussi: []
 docs:
-  - titre: Grafana – Documentation
-    url: https://grafana.com/docs/grafana/latest/
+- titre: Documentation Grafana
+  url: https://grafana.com/docs/grafana/latest/
 defis:
-  - affirmation: "Grafana stocke lui-même les métriques."
-    reponse: faux
-    explication: "Il les lit dans d'autres sources."
-    phrase: "Grafana lit les métriques dans d'autres sources."
-  - affirmation: "Un même tableau peut mêler plusieurs sources."
-    reponse: vrai
-    explication: "Prometheus, logs, base SQL."
-    phrase: "Un même tableau peut mêler plusieurs sources."
+- affirmation: Grafana interroge des sources de données pour dessiner ses graphiques.
+  reponse: vrai
+  explication: Grafana visualise, la source stocke.
+  phrase: Grafana visualise, la source stocke
+- affirmation: Grafana collecte lui-même les métriques des serveurs.
+  reponse: faux
+  explication: Une source comme Prometheus s'en charge.
+  phrase: 'Croire que Grafana collecte les métriques : une source comme Prometheus s''en charge.'
 ---
 
 ## Définition
 
-**Grafana** dessine des **tableaux de bord** à partir de sources de données : Prometheus, bases SQL, logs, traces. Il sert aussi à définir des alertes.
+Grafana **affiche des métriques, logs et traces dans des tableaux de bord**. Il interroge des sources existantes au lieu de stocker lui-même les mesures.
 
 ## Analogie
 
-Un écran de contrôle : il affiche ce que les capteurs mesurent, sans rien mesurer lui-même.
+Le tableau de bord d'une voiture, qui montre ce que mesurent les capteurs.
 
 ## En pratique
 
-```json
-{
-  "title": "Boutique",
-  "panels": [
-    { "type": "timeseries", "title": "Requêtes par seconde",
-      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count[5m]))" }] }
-  ]
-}
+```yaml
+# provisioning d'une source de données
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    url: http://prometheus:9090   # source lue
 ```
 
 ## Pièges courants
 
-- Créer des tableaux que personne ne regarde.
-- Modifier les tableaux à la main sans les sauvegarder dans Git.
+- Croire que Grafana collecte les métriques : une source comme Prometheus s'en charge.
+- Empiler des dizaines de graphiques : un tableau utile répond à une question.
 
 ## À retenir
 
-- Grafana lit les métriques dans d'autres sources.
-- Un même tableau peut mêler plusieurs sources.
+- Grafana visualise, la source stocke
+- Un tableau de bord doit rester lisible

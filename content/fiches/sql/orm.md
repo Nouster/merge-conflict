@@ -2,7 +2,7 @@
 mot: ORM
 titre: ORM
 niveau: 3
-voir_aussi: [NPLUSUN, JDBC, ENTITE]
+voir_aussi: [JDBC]
 docs:
   - titre: Documentation Hibernate – Guide utilisateur
     url: https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html

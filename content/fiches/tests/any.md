@@ -1,8 +1,8 @@
 ---
 mot: ANY
 titre: Argument any()
-niveau: 2
-voir_aussi: [MATCHER, WHEN, VERIFY]
+niveau: 3
+voir_aussi: []
 docs:
   - titre: Mockito – ArgumentMatchers
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/ArgumentMatchers.html

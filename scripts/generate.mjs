@@ -4,7 +4,9 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { denseLayout, fillRate, layout, number, pickMysteryCells, validateGrid } from "./lib/grid.mjs";
+import { savedLayout } from "./lib/crossed.mjs";
 import { readContentGrids } from "./lib/content.mjs";
+import { lockErrors, pickLock } from "../src/lockcore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const outDir = join(root, "src", "grids");
@@ -20,10 +22,11 @@ for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContent
       continue;
     }
     const seed = src.seed ?? 1;
+    // #615 « layout » : placement enregistré d'une grille croisée (npm run grids:plan, npm run grids:place)
     // #182 « dense » : 14/16/18 mots, 13 colonnes au plus, 45 % de cases remplies au moins ; sinon le placement d'origine
     let res;
     try {
-      res = src.dense ? denseLayout(src.words, seed, { name: id }) : layout(src.words, seed);
+      res = src.layout ? savedLayout(src, id) : src.dense ? denseLayout(src.words, seed, { name: id }) : layout(src.words, seed);
     } catch (e) {
       failed = true;
       console.error(`✗ ${id}\n  - ${e.message}`);
@@ -38,13 +41,15 @@ for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContent
       ...(gridNumber > 1 ? { grid: gridNumber } : {}),
       title: src.title,
       ...(src.branch ? { branch: src.branch } : {}),
-      ...(src.dense ? { dense: true } : {}),
+      ...(src.layout ? { crossed: true } : src.dense ? { dense: true } : {}),
       width,
       height,
       mystery: { ...src.mystery, cells: pickMysteryCells(width, height, words, src.mystery.answer, seed) },
       words,
     };
-    const errors = validateGrid(grid);
+    const lock = pickLock(grid);
+    if (lock) grid.lock = lock;
+    const errors = [...validateGrid(grid), ...lockErrors(grid)];
     if (errors.length) {
       failed = true;
       console.error(`✗ ${id}\n  - ${errors.join("\n  - ")}`);

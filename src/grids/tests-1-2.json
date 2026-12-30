@@ -5,220 +5,436 @@
   "grid": 2,
   "title": "Écrire son premier test",
   "branch": "test/ecrire",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 14,
+  "height": 19,
   "mystery": {
     "answer": "ASSERTION",
-    "clue": "Ce que vérifie chaque test : une affirmation sur le résultat, vraie ou fausse.",
-    "fact": "Un test sans elle passe toujours : il exécute du code, mais ne vérifie rien.",
+    "clue": "Vérification écrite dans un test, qui le fait échouer si le résultat diffère de l'attendu.",
+    "fact": "Un test sans aucune vérification passe tant que rien ne plante : il rassure sans rien prouver.",
     "cells": [
       [
-        11,
-        3
-      ],
-      [
-        3,
-        0
-      ],
-      [
         13,
-        12
-      ],
-      [
-        5,
-        9
+        1
       ],
       [
         2,
-        4
+        10
       ],
       [
-        2,
+        16,
         12
+      ],
+      [
+        6,
+        2
       ],
       [
         9,
-        9
+        8
       ],
       [
-        7,
-        6
+        15,
+        7
+      ],
+      [
+        17,
+        3
       ],
       [
         11,
-        7
+        4
+      ],
+      [
+        12,
+        9
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
       "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "ASSERTTRUE",
-      "clue": "`___(panier.estVide())` : vérifie qu'une condition est vraie.",
+      "row": 0,
+      "col": 7,
+      "answer": "FORM",
+      "clue": "Balise HTML qui regroupe des champs, qu'un test Playwright remplit puis envoie.",
       "alt": [
-        "Assertion qui attend un booléen égal à `true`."
+        "`page.locator('___#signup input')` : cibler un champ d'inscription."
       ],
-      "fact": "En cas d'échec, son message dit seulement « expected true » : on lui ajoute souvent une explication."
+      "fact": "Appuyer sur Entrée dans un champ texte peut envoyer le formulaire sans aucun clic : un cas à tester."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 5,
-      "col": 6,
-      "answer": "ATTENDU",
-      "clue": "Premier argument de l'assertion d'égalité : la valeur que le test espère.",
+      "row": 2,
+      "col": 3,
+      "answer": "ACTUAL",
+      "clue": "En anglais, la valeur obtenue, à comparer avec celle qu'on espérait.",
       "alt": [
-        "Résultat écrit à l'avance dans le test, auquel on compare ce que le code renvoie."
+        "`const ___ = total([2, 3]);` puis on le compare à `expected`."
       ],
-      "fact": "L'écrire à la main, et pas en recopiant la sortie du programme, évite de valider un bug."
+      "fact": "Avec JUnit, l'ordre est attendu puis obtenu : l'inverser rend le message d'échec trompeur."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "NOMMAGE",
-      "clue": "`totalVideVautZero()` plutôt que `test1()` : soigner celui des tests aide à les lire.",
+      "row": 3,
+      "col": 9,
+      "answer": "JSON",
+      "clue": "Format texte à clés et valeurs, très courant dans les API que l'on teste.",
       "alt": [
-        "Choisir pour chaque test un nom qui dit la situation et le résultat espéré."
+        "`await reponse.___();` : Playwright décode le corps reçu en objet."
       ],
-      "fact": "Un bon nom de test se lit comme une phrase dans le rapport d'exécution."
+      "fact": "JSON n'accepte ni commentaire ni virgule finale : une source classique de tests qui échouent."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
-      "row": 9,
+      "row": 4,
       "col": 2,
-      "answer": "ANNOTATION",
-      "clue": "`@Test` en est une : posée sur une méthode, elle la déclare comme test.",
+      "answer": "VALUE",
+      "clue": "En anglais, la donnée concrète qu'on compare : `42` ou `\"ok\"`, par exemple.",
       "alt": [
-        "Marque en `@…` que le framework lit pour savoir quelles méthodes lancer."
+        "Propriété `___` d'un champ `<input>` : le texte saisi, qu'un test peut lire."
       ],
-      "fact": "Une méthode de test oubliée sans `@Test` ne tourne jamais, et personne ne s'en aperçoit."
+      "fact": "Dans un navigateur, ce qu'on tape change la propriété `value` du champ, pas son attribut HTML."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 11,
-      "col": 3,
-      "answer": "ARRANGE",
-      "clue": "Premier A du motif AAA : préparer les objets et les données du test.",
+      "row": 5,
+      "col": 7,
+      "answer": "COUNT",
+      "clue": "`await locator.___();` : combien d'éléments Playwright trouve-t-il ?",
       "alt": [
-        "`// ___` : le commentaire qui ouvre souvent un test, avant l'appel testé."
+        "En anglais : dénombrer les éléments d'une liste."
       ],
-      "fact": "Le motif « Arrange, Act, Assert » a été popularisé par Bill Wake en 2001."
+      "fact": "`count()` n'attend rien : pour patienter, Playwright propose `toHaveCount()`."
     },
     {
-      "number": 13,
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "WARNING",
+      "clue": "Alerte d'un compilateur ou d'un analyseur de code qui n'arrête pas le build.",
+      "alt": [
+        "`[___] Tests run: 8, Failures: 0, Skipped: 1` : bilan Maven d'un test ignoré."
+      ],
+      "fact": "Avec `javac -Werror`, le moindre avertissement fait échouer la compilation."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "SUMMARY",
+      "clue": "Bilan affiché à la fin d'une exécution : réussites, échecs, durée.",
+      "alt": [
+        "pytest : `short test ___ info` liste les tests en échec à la fin."
+      ],
+      "fact": "Avec `pytest -rA`, le bilan final détaille aussi les tests réussis."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 10,
+      "answer": "ACT",
+      "clue": "Étape du motif AAA où l'on appelle la méthode testée.",
+      "alt": [
+        "Deuxième temps d'un test, entre la préparation et la vérification."
+      ],
+      "fact": "Le motif Arrange, Act, Assert se lit comme Given, When, Then : préparer, agir, vérifier."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "OPTION",
+      "clue": "Réglage facultatif ajouté à une commande, comme `--watch` pour Jest.",
+      "alt": [
+        "`<select><___>Paris</___></select>` : un choix proposé."
+      ],
+      "fact": "Avec Playwright, on choisit dans une liste déroulante native avec `selectOption`, sans cliquer dessus."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "GREEN",
+      "clue": "En TDD, couleur anglaise d'une barre où tous les tests passent.",
+      "alt": [
+        "Cycle TDD : `red`, `___`, `refactor`."
+      ],
+      "fact": "Un test qui passe du premier coup est suspect : en TDD, on le voit d'abord échouer."
+    },
+    {
+      "number": 21,
       "dir": "across",
       "row": 13,
-      "col": 1,
-      "answer": "ASSERTEQUALS",
-      "clue": "`___(4, calc.ajouter(2, 2))` : vérifie que deux valeurs sont égales.",
+      "col": 0,
+      "answer": "FAKE",
+      "clue": "Doublure à la logique simplifiée mais réelle, comme une base en mémoire.",
       "alt": [
-        "L'assertion la plus utilisée : la valeur espérée d'abord, la valeur réelle ensuite."
+        "`class ___UserRepository implements UserRepository` avec une simple `Map`."
       ],
-      "fact": "Inverser ses deux arguments ne change pas le résultat, mais rend le message d'échec trompeur."
+      "fact": "Un fake se comporte vraiment : contrairement à un stub, il garde ce qu'on lui enregistre."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 9,
+      "answer": "SPEC",
+      "clue": "Document qui fixe le comportement attendu : les tests s'appuient dessus.",
+      "alt": [
+        "Suffixe de fichier de test qui évoque un cahier des charges : `login.___.ts`."
+      ],
+      "fact": "En Jest et Playwright, un fichier nommé `*.spec.ts` est reconnu par défaut comme un fichier de test."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 3,
+      "answer": "START",
+      "clue": "Commande ou méthode qui démarre un serveur avant les tests.",
+      "alt": [
+        "`npm ___` : lancer le script qui démarre l'application à tester."
+      ],
+      "fact": "Playwright peut démarrer lui-même l'application avant les tests grâce à l'option `webServer`."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "BACK",
+      "clue": "`await page.go___();` : revenir à l'écran précédent avec Playwright.",
+      "alt": [
+        "En anglais, le bouton du navigateur qui ramène à la page précédente."
+      ],
+      "fact": "Le retour arrière est un piège classique : un formulaire déjà envoyé peut l'être une seconde fois."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "UPDATE",
+      "clue": "Opération qui modifie un élément existant : testez l'état avant et après.",
+      "alt": [
+        "`npx playwright test --___-snapshots` : remplacer les captures de référence."
+      ],
+      "fact": "Mettre à jour des instantanés sans lire le diff peut transformer un bug en nouvelle référence."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "RESPONSE",
+      "clue": "Ce que le test d'API reçoit et vérifie : statut, en-têtes et corps.",
+      "alt": [
+        "`const ___ = await request.get('/api'); expect(___).toBeOK();`"
+      ],
+      "fact": "Playwright ne lève pas d'erreur sur un statut 404 ou 500 : le test doit le vérifier lui-même."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 12,
-      "answer": "OBTENU",
-      "clue": "Dans un message d'échec, la valeur après « but was » : ce que le code a renvoyé.",
+      "col": 7,
+      "answer": "FLAG",
+      "clue": "Booléen qui active ou coupe une fonction : « feature ___ ». On teste les deux états.",
       "alt": [
-        "Le résultat réel du code testé, comparé à la valeur espérée."
+        "En anglais, drapeau : `--coverage` en est un sur la ligne de commande."
       ],
-      "fact": "Dans un message d'échec JUnit, il apparaît après « but was »."
+      "fact": "Chaque interrupteur de fonctionnalité double les états possibles : on les retire dès qu'ils ne servent plus."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 1,
-      "col": 8,
-      "answer": "JUNIT",
-      "clue": "Le framework de test le plus utilisé en Java, dans sa version 5 dite « Jupiter ».",
+      "row": 0,
+      "col": 10,
+      "answer": "MISSING",
+      "clue": "Lignes jamais exécutées, listées par `--cov-report=term-___`.",
       "alt": [
-        "`@Test` vient de ce framework, présent dans presque tout projet Java."
+        "Échec pytest : `TypeError: f() ___ 1 required positional argument`."
       ],
-      "fact": "Maven et Gradle lancent ses tests automatiquement à chaque construction du projet."
+      "fact": "L'option `term-missing` de pytest-cov ajoute au rapport les numéros des lignes non couvertes."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "ASSERTALL",
-      "clue": "`___(() -> …, () -> …)` : lance plusieurs vérifications et les signale toutes.",
+      "row": 0,
+      "col": 12,
+      "answer": "FOUND",
+      "clue": "Jest écrit `No tests ___` quand aucun fichier de test ne correspond au motif.",
       "alt": [
-        "Groupe des vérifications sans s'arrêter à la première qui échoue."
+        "`Error: No tests ___` : Playwright, quand le filtre ne retient aucun cas."
       ],
-      "fact": "Sans elle, la première assertion fausse arrête le test et cache les suivantes."
+      "fact": "Par défaut, Jest échoue s'il ne trouve aucun test, sauf avec `--passWithNoTests`."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 5,
-      "col": 2,
-      "answer": "DELTA",
-      "clue": "`…(0.3, 0.1 + 0.2, 0.0001)` : le troisième argument, l'écart toléré.",
+      "row": 1,
+      "col": 3,
+      "answer": "DATA",
+      "clue": "En anglais, les informations que le test fournit au code pour l'exercer.",
       "alt": [
-        "Tolérance donnée quand on compare deux nombres à virgule."
+        "`<button ___-testid=\"ok\">` : un repère stable qu'un test peut cibler."
       ],
-      "fact": "En Java, `0.1 + 0.2` vaut 0.30000000000000004 : sans tolérance, le test échoue."
+      "fact": "Playwright a un localisateur dédié, `getByTestId`, qui lit par défaut l'attribut `data-testid`."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "EGALITE",
-      "clue": "L'assertion la plus courante la vérifie entre deux valeurs, avec `equals()`.",
+      "row": 2,
+      "col": 5,
+      "answer": "TRUE",
+      "clue": "Valeur que doit produire la condition pour que l'assertion booléenne passe.",
       "alt": [
-        "Entre deux objets, elle se teste avec `equals()`, pas avec `==`."
+        "`expect(panier.estVide()).toBe(___);` : le panier doit être vide."
       ],
-      "fact": "Si une classe ne redéfinit pas `equals()`, deux objets identiques en apparence restent différents."
+      "fact": "En JavaScript, `toBeTruthy()` accepte aussi `1` ou `\"oui\"` : `toBe(true)` est plus strict."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 8,
-      "col": 4,
-      "answer": "ENTREE",
-      "clue": "Valeur donnée à la méthode testée : la donnée de départ d'un cas de test.",
+      "row": 4,
+      "col": 2,
+      "answer": "VIEW",
+      "clue": "En test MockMvc, page choisie par le contrôleur, dont on vérifie le nom.",
       "alt": [
-        "Ce qu'on passe à la fonction testée, par opposition à ce qu'elle renvoie."
+        "`andExpect(___().name(\"home\"))` : assertion Spring sur la page rendue."
       ],
-      "fact": "Pour chaque valeur de ce type, on se demande : que doit renvoyer le code ?"
+      "fact": "Avec MockMvc, on peut vérifier le nom de la page choisie par un contrôleur sans ouvrir de navigateur."
     },
     {
-      "number": 11,
+      "number": 9,
       "dir": "down",
-      "row": 11,
-      "col": 6,
-      "answer": "ACT",
-      "clue": "Deuxième A du motif AAA : appeler la méthode que l'on teste, une seule fois.",
+      "row": 4,
+      "col": 8,
+      "answer": "LOGGER",
+      "clue": "Objet qui écrit des messages classés par gravité, précieux pour déboguer.",
       "alt": [
-        "Étape du milieu d'un test : on lance le code testé, entre préparation et vérification."
+        "Il remplace les `System.out.println` : son niveau de détail se règle sans toucher au code."
       ],
-      "fact": "Si cette étape contient plusieurs appels, le test vérifie sans doute trop de choses à la fois."
+      "fact": "pytest capture les messages de journalisation et les montre quand un test échoue."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 11,
-      "col": 12,
-      "answer": "CAS",
-      "clue": "Une situation précise à vérifier : une entrée et le résultat qu'on attend.",
+      "row": 7,
+      "col": 5,
+      "answer": "NAMING",
+      "clue": "En anglais, l'art de choisir des intitulés clairs pour ses tests et ses variables.",
       "alt": [
-        "Panier vide, panier plein, remise négative : chacun en est un pour le même code."
+        "`refuse_un_age_negatif` plutôt que `test1` : quelle pratique soigne-t-on ? (anglais)"
       ],
-      "fact": "On en écrit un pour le cas normal, puis pour les limites et les erreurs."
+      "fact": "Un bon intitulé de test dit le comportement attendu : le rapport se lit alors comme une documentation."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "DESCRIBE",
+      "clue": "Fonction Jest qui regroupe plusieurs `test` autour d'un même sujet.",
+      "alt": [
+        "`___('Panier', () => { test('vide', () => {}); });`"
+      ],
+      "fact": "Les blocs `describe` peuvent s'imbriquer, et un `beforeEach` placé dedans ne vaut que pour ce bloc."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 1,
+      "answer": "DISPLAYNAME",
+      "clue": "Annotation JUnit 5 qui donne à un test un titre lisible, avec des espaces.",
+      "alt": [
+        "`@___(\"Refuse un âge négatif\")` : ce texte apparaît dans le rapport."
+      ],
+      "fact": "Le titre donné par `@DisplayName` peut contenir des espaces, des accents et même des emojis."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "SUITE",
+      "clue": "Groupe de tests liés que l'on lance ensemble.",
+      "alt": [
+        "`@___` et `@SelectClasses` : JUnit lance plusieurs classes d'un coup."
+      ],
+      "fact": "Jest échoue si un fichier de test ne contient aucun test : « Your test suite must contain at least one test »."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "ASSERTTRUE",
+      "clue": "Méthode JUnit qui réussit seulement si la condition reçue est vraie.",
+      "alt": [
+        "`___(panier.isEmpty());` : JUnit échoue si le panier contient un article."
+      ],
+      "fact": "En cas d'échec, `assertTrue` dit peu de chose : un message en second argument aide beaucoup à comprendre."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "NESTED",
+      "clue": "Annotation JUnit 5 pour placer une classe de test à l'intérieur d'une autre.",
+      "alt": [
+        "`@___ class QuandLePanierEstVide {}` : un sous-groupe de tests."
+      ],
+      "fact": "JUnit 5 exige une classe interne non statique pour `@Nested`."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 14,
+      "col": 5,
+      "answer": "MAVEN",
+      "clue": "Outil Java qui gère les dépendances et lance les tests avec `mvn test`.",
+      "alt": [
+        "Il lit `pom.xml` et confie les tests unitaires au greffon Surefire."
+      ],
+      "fact": "Avec Maven, `-DskipTests` compile les tests sans les lancer ; `-Dmaven.test.skip=true` ne les compile même pas."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 12,
+      "answer": "CASE",
+      "clue": "Un scénario avec son entrée et son résultat attendu : un « test ___ ».",
+      "alt": [
+        "`switch (n) { ___ 1: return \"un\"; }`"
+      ],
+      "fact": "Dans un `switch` classique, oublier `break` fait continuer dans la branche suivante : testez chacune."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "SKIP",
+      "clue": "Ignorer volontairement un test : il n'est pas exécuté mais reste signalé.",
+      "alt": [
+        "`test.___('en cours', () => {});` : Jest ne l'exécute pas."
+      ],
+      "fact": "Un test ignoré s'oublie vite : écrivez toujours la raison, par exemple dans `@Disabled(\"…\")`."
     }
   ]
 }

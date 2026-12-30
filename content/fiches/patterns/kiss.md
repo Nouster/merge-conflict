@@ -2,7 +2,7 @@
 mot: KISS
 titre: KISS
 niveau: 1
-voir_aussi: [YAGNI, PATRON, SPAGHETTI]
+voir_aussi: ["YAGNI", "SPAGHETTI"]
 docs:
   - titre: Wikipédia – Principe KISS
     url: https://fr.wikipedia.org/wiki/Principe_KISS

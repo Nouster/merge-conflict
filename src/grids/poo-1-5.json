@@ -5,28 +5,36 @@
   "grid": 5,
   "title": "Familles de classes",
   "branch": "feat/famille",
-  "dense": true,
-  "width": 12,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "INSTANCE",
-    "clue": "Un attribut non `static` s'appelle une variable d'___ : chaque objet a la sienne.",
+    "clue": "Ce qu'est un objet par rapport à sa classe : `rex` en est une de `Chien`.",
     "fact": "Le verbe « instancier » veut dire créer un exemplaire d'une classe.",
     "cells": [
       [
-        14,
-        1
+        15,
+        3
       ],
       [
-        0,
-        5
+        3,
+        8
       ],
       [
-        11,
+        2,
+        0
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        8,
         10
       ],
       [
-        5,
+        18,
         11
       ],
       [
@@ -35,186 +43,390 @@
       ],
       [
         13,
-        9
-      ],
-      [
-        2,
-        7
-      ],
-      [
-        11,
-        4
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 2,
-      "answer": "SIGNATURE",
-      "clue": "Nom d'une méthode et types de ses paramètres, sans le corps.",
-      "alt": [
-        "`calculer(int, double)` : cet en-tête distingue deux méthodes de même nom."
-      ],
-      "fact": "Le type de retour n'en fait pas partie : on ne peut pas surcharger sur lui seul."
-    },
-    {
       "number": 3,
       "dir": "across",
-      "row": 2,
-      "col": 5,
-      "answer": "PACKAGE",
-      "clue": "Évite que deux classes `Date` de même nom se mélangent : chacune a son espace.",
+      "row": 1,
+      "col": 7,
+      "answer": "GETTER",
+      "clue": "Accesseur en lecture.",
       "alt": [
-        "`java.util.Date` et `java.sql.Date` cohabitent grâce à lui."
+        "`isActif()` en est un pour un booléen."
       ],
-      "fact": "Le nom du dossier sur le disque doit refléter le nom du package."
+      "fact": "Un `record` en génère un par composant, sans le préfixe get."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "across",
-      "row": 5,
-      "col": 4,
-      "answer": "ATTRIBUT",
-      "clue": "Ce qui distingue deux chats entre eux : leur nom, leur âge, leur couleur.",
+      "row": 2,
+      "col": 0,
+      "answer": "SCOPE",
+      "clue": "Une variable locale a un ___ limité à son bloc (mot anglais).",
       "alt": [
-        "Une variable déclarée dans la classe, hors de toute méthode."
+        "La portée, en anglais."
       ],
-      "fact": "Sans initialisation, il vaut 0, `false` ou `null` : Java lui donne une valeur par défaut."
+      "fact": "Deux boucles voisines peuvent réutiliser le même nom de compteur."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "VISIBILITE",
-      "clue": "Qui peut voir un membre : `public`, `protected`, `private`, ou rien (package).",
+      "row": 3,
+      "col": 6,
+      "answer": "CONCAT",
+      "clue": "Nom court de la méthode qui colle deux chaînes.",
       "alt": [
-        "Un attribut `private` a la plus restreinte."
+        "`a.___(b)` ne modifie pas `a` : il renvoie une nouvelle chaîne."
       ],
-      "fact": "Sans mot devant, l'accès est limité au package : c'est le niveau « package-private »."
+      "fact": "Dans une longue boucle, `StringBuilder` est bien plus efficace."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
-      "row": 11,
-      "col": 1,
-      "answer": "SUPERCLASSE",
-      "clue": "Classe mère dont une autre hérite : `Animal` dans `class Chien extends Animal`.",
+      "row": 4,
+      "col": 2,
+      "answer": "JVM",
+      "clue": "Machine virtuelle qui exécute les programmes Java sur tout système.",
       "alt": [
-        "Aussi appelée classe parente : celle qui se trouve après `extends`."
+        "La commande `java` la démarre."
       ],
-      "fact": "En Java, une classe n'en a qu'une seule directe."
+      "fact": "Kotlin et Scala tournent aussi dessus."
     },
     {
-      "number": 12,
+      "number": 10,
       "dir": "across",
-      "row": 14,
-      "col": 1,
-      "answer": "INTERFACE",
-      "clue": "Liste de méthodes à fournir : on l'implémente, alors qu'on hérite d'une classe.",
+      "row": 6,
+      "col": 2,
+      "answer": "COMPILER",
+      "clue": "Il refuse un programme dont les types ne collent pas (mot anglais).",
       "alt": [
-        "`class Chat implements Animal` : la classe signe ce contrat."
+        "Il transforme les `.java` en `.class`."
       ],
-      "fact": "Elle peut même contenir du code, avec le mot-clé `default`."
+      "fact": "Le JIT, dans la machine virtuelle, recompile ensuite à la volée."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "METHODE",
-      "clue": "Action d'un objet, contrairement à un attribut qui est une donnée.",
+      "row": 7,
+      "col": 0,
+      "answer": "GET",
+      "clue": "Préfixe des méthodes de lecture : `___Nom()`.",
       "alt": [
-        "`chat.manger()` : on l'appelle avec un point et des parenthèses."
+        "`map.___(\"cle\")`"
       ],
-      "fact": "En Java, aucune n'existe seule : chacune appartient à une classe ou à une interface."
+      "fact": "Pour un booléen, la convention préfère `is`."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "PACKAGE",
+      "clue": "Il évite que deux classes de même nom se gênent.",
+      "alt": [
+        "`java.util` en est un."
+      ],
+      "fact": "L'accès par défaut s'arrête à ses frontières."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "SUPER",
+      "clue": "`___.toString()` appelle la version héritée.",
+      "alt": [
+        "Mot-clé qui désigne la partie parente de l'objet."
+      ],
+      "fact": "Il ne peut pas remonter de deux niveaux d'un coup."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "CONTINUE",
+      "clue": "Il saute la fin du tour courant d'une boucle.",
+      "alt": [
+        "`for (...) { if (vide) ___; traiter(); }`"
+      ],
+      "fact": "Dans un `while`, attention à ne pas sauter l'incrémentation."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "SORT",
+      "clue": "`Collections.___(noms);` range par ordre alphabétique.",
+      "alt": [
+        "Méthode de `List` qui reçoit un comparateur."
+      ],
+      "fact": "Pour des primitifs, l'algorithme est un tri rapide à deux pivots."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "BREAK",
+      "clue": "Mot-clé qui sort immédiatement d'une boucle ou d'un `switch`.",
+      "alt": [
+        "`if (x == 0) ___;`"
+      ],
+      "fact": "Sans étiquette, il ne quitte que la boucle ou le `switch` le plus proche."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "TRY",
+      "clue": "Bloc suivi d'un `catch` ou d'un `finally`, sauf s'il déclare des ressources.",
+      "alt": [
+        "`___ (var in = ouvrir()) { }`"
+      ],
+      "fact": "Sa forme avec ressource ferme celle-ci même en cas d'erreur."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "TRUE",
+      "clue": "Résultat de `!false`.",
+      "alt": [
+        "Une boucle `while` continue tant que la condition l'est."
+      ],
+      "fact": "Comparer un booléen avec `==` à une valeur est inutile : `if (ok)` suffit."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "CONSOLE",
+      "clue": "Là où `e.printStackTrace()` déverse par défaut la pile d'une exception.",
+      "alt": [
+        "Là où apparaît le texte d'un `println` quand le programme n'a pas de fenêtre."
+      ],
+      "fact": "Les journaux remplacent ses affichages dans un vrai projet."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 9,
+      "answer": "LONG",
+      "clue": "`___ n = liste.stream().count();`",
+      "alt": [
+        "Primitif Java de 8 octets, plus large que `int`."
+      ],
+      "fact": "Sans le suffixe `L`, un grand littéral est lu comme un `int` et ne compile pas."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "SOUSCLASSE",
-      "clue": "Classe fille qui hérite d'une autre : `Chien` dans `class Chien extends Animal`.",
+      "col": 0,
+      "answer": "TOSTRING",
+      "clue": "L'IDE l'utilise pour afficher un objet dans le débogueur.",
       "alt": [
-        "Elle peut ajouter des méthodes et redéfinir celles de sa mère."
+        "`@Override public String ___()`"
       ],
-      "fact": "Elle ne peut pas lire les membres `private` de sa mère, même si elle en hérite."
+      "fact": "Un `record` la fournit déjà."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 1,
+      "row": 0,
       "col": 11,
-      "answer": "HERITAGE",
-      "clue": "`class Chat extends Animal` : le mot `extends` met en place ce principe.",
+      "answer": "SETTER",
+      "clue": "Accesseur en écriture.",
       "alt": [
-        "Un `Chat` reçoit `manger()` sans le réécrire."
+        "`void setAge(int age)`"
       ],
-      "fact": "Java n'a pas d'héritage multiple de classes, mais une classe peut implémenter plusieurs interfaces."
+      "fact": "Un objet immuable n'en a aucun."
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "OBJECT",
-      "clue": "Classe racine de Java : toutes les autres en descendent.",
+      "row": 1,
+      "col": 7,
+      "answer": "GLOBAL",
+      "clue": "Un champ `public static` modifiable crée un état ___ que tous peuvent changer.",
       "alt": [
-        "`equals`, `hashCode` et `toString` viennent d'elle."
+        "Critique du Singleton : il offre un accès ___, qui masque les dépendances."
       ],
-      "fact": "Même une classe écrite sans `extends` en hérite automatiquement."
+      "fact": "Java n'en a pas vraiment : tout vit dans une classe."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "OBJECT",
+      "clue": "Classe dont héritent toutes les classes Java.",
+      "alt": [
+        "`equals` et `hashCode` viennent d'___."
+      ],
+      "fact": "Une classe sans `extends` en hérite automatiquement."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 7,
-      "col": 5,
-      "answer": "IMPORT",
-      "clue": "Permet d'écrire `List` au lieu de `java.util.List` ; inutile pour `String`.",
+      "row": 3,
+      "col": 9,
+      "answer": "CHAR",
+      "clue": "Type de `'x'`.",
       "alt": [
-        "Ne pas confondre avec `package` : l'un range la classe, l'autre en va chercher une."
+        "`___ c = mot.charAt(0);`"
       ],
-      "fact": "`import static` permet d'utiliser une méthode statique sans préfixe, comme `max(a, b)`."
+      "fact": "On peut lui ajouter 1 : c'est aussi un nombre."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "down",
-      "row": 10,
-      "col": 11,
-      "answer": "MEMBRE",
-      "clue": "Élément d'une classe : un attribut ou une méthode.",
+      "row": 4,
+      "col": 4,
+      "answer": "MEMBER",
+      "clue": "Un champ `static` est un ___ de classe (mot anglais).",
       "alt": [
-        "Le point permet d'accéder à ceux qui sont visibles : `chat.nom`."
+        "Ce que contient une classe : champs, méthodes et classes internes."
       ],
-      "fact": "Les constructeurs n'en font pas partie : ils ne sont pas hérités."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 11,
-      "col": 3,
-      "answer": "PORTEE",
-      "clue": "Zone du code où une variable existe : un bloc `{ }`, une méthode, une classe.",
-      "alt": [
-        "Une variable déclarée dans une boucle `for` n'existe plus après elle."
-      ],
-      "fact": "Java interdit de redéclarer, dans un bloc, une variable locale déjà visible."
+      "fact": "Chacun a son propre modificateur de visibilité."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 13,
-      "col": 9,
-      "answer": "NEW",
-      "clue": "`Chat c = ___ Chat(\"Félix\");` : réserve la place de l'objet, puis lance son constructeur.",
+      "row": 6,
+      "col": 6,
+      "answer": "IMPORT",
+      "clue": "Mot-clé qui évite d'écrire le nom complet d'une classe.",
       "alt": [
-        "Chaque appel crée un nouvel objet, même avec les mêmes valeurs."
+        "`___ java.util.List;`"
       ],
-      "fact": "`new Chat() == new Chat()` vaut `false` : deux objets distincts, au contenu identique."
+      "fact": "Il ne charge rien : c'est un simple raccourci d'écriture."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 12,
+      "answer": "OVERRIDE",
+      "clue": "Redéfinir dans la classe fille une méthode héritée (mot anglais).",
+      "alt": [
+        "L'annotation `@___` le vérifie à la compilation."
+      ],
+      "fact": "Une faute dans le nom créerait une autre méthode sans l'annotation."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 1,
+      "answer": "ENUM",
+      "clue": "Sorte de type idéale pour les jours ou les couleurs d’un jeu de cartes.",
+      "alt": [
+        "`___ Saison { ETE, HIVER }`"
+      ],
+      "fact": "Chaque valeur est un objet unique : `==` suffit."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "COUNTER",
+      "clue": "Champ `static` qu'un constructeur incrémente pour compter les objets (anglais).",
+      "alt": [
+        "`class ___` : un `private int n` et une méthode `increment()`."
+      ],
+      "fact": "Commencer à 1 au lieu de 0 donne l'erreur « d'un cran »."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "EXCEPTION",
+      "clue": "Objet qui signale un problème pendant l'exécution.",
+      "alt": [
+        "Lire un fichier introuvable en déclenche une."
+      ],
+      "fact": "La pile d'appels qu'elle garde dit où tout a commencé."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "DECLARE",
+      "clue": "Écrire `int x;` revient à le faire pour x (verbe anglais).",
+      "alt": [
+        "Il faut ___ une variable avant de l'utiliser."
+      ],
+      "fact": "`var` permet de le faire sans répéter le type."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "SOURCE",
+      "clue": "Un fichier ___ `Chat.java` peut déclarer plusieurs classes, une seule publique.",
+      "alt": [
+        "`java Main.java` : depuis Java 11, on lance un fichier ___ sans appeler `javac`."
+      ],
+      "fact": "Publier ce code, c'est ce que signifie « open source »."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "METHOD",
+      "clue": "`main` en est une (mot anglais).",
+      "alt": [
+        "Elle a un nom, des paramètres et un type de retour."
+      ],
+      "fact": "Si deux partagent un nom, leurs paramètres doivent différer."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 7,
+      "answer": "BYTE",
+      "clue": "Un tableau de ce type contient les octets d'un fichier.",
+      "alt": [
+        "`___[] tampon = new ___[1024];` pour lire un fichier."
+      ],
+      "fact": "256 valeurs possibles, de -128 à 127."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "UML",
+      "clue": "Notation graphique standard pour dessiner classes et relations d'un logiciel.",
+      "alt": [
+        "Dans ses diagrammes, un triangle vide désigne l'héritage."
+      ],
+      "fact": "Il décrit un modèle avec plusieurs sortes de diagrammes, pas seulement des classes."
     }
-  ]
+  ],
+  "lock": {
+    "word": 6,
+    "keys": [
+      21,
+      24,
+      22
+    ]
+  }
 }

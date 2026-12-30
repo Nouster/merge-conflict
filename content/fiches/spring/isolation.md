@@ -2,7 +2,7 @@
 mot: ISOLATION
 titre: Isolation
 niveau: 3
-voir_aussi: [TRANSACTION, DEADLOCK, ROLLBACK]
+voir_aussi: []
 docs:
   - titre: Spring Framework – Transaction Isolation
     url: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html

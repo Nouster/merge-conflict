@@ -4,11 +4,12 @@
 // Usage : npm run check:branch -- <id>
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { branchIssues } from "./lib/branch.mjs";
+import { MIN_CODE, branchIssues } from "./lib/branch.mjs";
 import { readContentGrids } from "./lib/content.mjs";
 import { gridWords } from "./lib/fiches.mjs";
 import { BRANCH_LOGOS } from "../src/branchlogos.ts";
 import { shapeOf } from "../src/circuitcore.ts";
+import { codeSpans } from "../src/examcore.ts";
 import { TEMPO, TRACKS } from "../src/musiccore.ts";
 import { TRACK_FNS } from "../src/tracks.ts";
 
@@ -33,6 +34,11 @@ for (const word of gridWords(root).get(id)?.keys() ?? []) {
   if (!existsSync(join(root, path))) errors.push(`fiche manquante : ${path}`);
 }
 
+// Examens « En code » et « Release finale » : ils n'utilisent que des extraits de code à trou
+const withCode = new Set(JSON.parse(read("content/examens.json")).filter((c) => c.branche === id).map((c) => c.mot));
+for (const { src } of grids) for (const w of [...src.words, src.mystery]) if ([w.clue, ...(w.alt ?? [])].some((t) => codeSpans(t).length)) withCode.add(w.answer);
+if (withCode.size < MIN_CODE) warnings.push(`examens : ${withCode.size} notions avec un extrait de code à trou, ${MIN_CODE} visées (content/examens.json)`);
+
 const branch = JSON.parse(read("src/branches.json")).find((b) => b.id === id);
 if (!branch) errors.push("src/branches.json : branche absente");
 else {
@@ -41,8 +47,6 @@ else {
   if (branch.available && [1, 2, 3].some((l) => !grids.some((g) => g.level === l))) errors.push("src/branches.json : branche ouverte alors qu'il manque un niveau");
 }
 if (!BRANCH_LOGOS[id]) errors.push("src/branchlogos.ts : logo manquant");
-// badges.ts a besoin du navigateur : on lit la ligne EMBLEM
-if (!new RegExp(`[{ ]${id}: "`).test(read("src/badges.ts").match(/const EMBLEM.*/)?.[0] ?? "")) errors.push("src/badges.ts : emblème des stickers manquant (EMBLEM), celui de git s'affiche à la place");
 if (!TRACKS.includes(id) || !TEMPO[id] || !TRACK_FNS[id]) errors.push("musique manquante (src/tracks.ts, src/musiccore.ts) : la piste de git joue à la place");
 
 for (const w of warnings) console.warn(`⚠ ${w}`);

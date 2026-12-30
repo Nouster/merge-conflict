@@ -1,99 +1,72 @@
 {
   "theme": "git",
   "level": 1,
-  "title": "Les branches",
-  "branch": "feat/pistes",
+  "title": "Travailler en équipe",
+  "branch": "feat/ensemble",
   "seed": 9,
-  "dense": true,
-  "mystery": {
-    "answer": "VERSIONNING",
-    "clue": "Garder la trace de chaque changement, pour revenir en arrière ou travailler à plusieurs.",
-    "fact": "Git n'est pas le seul outil : il y a eu Subversion avant lui, mais Git est devenu le standard."
-  },
+  "mystery": {"answer": "VERSIONING", "clue": "Garder la trace de chaque changement, pour revenir en arrière ou travailler à plusieurs.", "fact": "Git n'est pas le seul outil : il y a eu Subversion avant lui, mais Git est devenu le standard."},
   "words": [
-    {
-      "answer": "MAIN",
-      "clue": "Nom de la branche principale d'un dépôt récent, celle qui porte la version stable.",
-      "alt": ["Elle remplace « master » comme nom par défaut sur GitHub depuis 2020."],
-      "fact": "Ce n'est qu'un nom : Git n'a aucune branche spéciale."
-    },
-    {
-      "answer": "FEATURE",
-      "clue": "Branche créée pour une nouvelle fonctionnalité : `___/panier`, par exemple.",
-      "alt": ["On la crée à partir de la principale, puis on la fusionne une fois la fonction terminée."],
-      "fact": "Une branche de ce genre qui dure des semaines devient dure à fusionner."
-    },
-    {
-      "answer": "LOCAL",
-      "clue": "Se dit d'une branche qui n'existe que sur ton ordinateur, pas encore sur le serveur.",
-      "alt": ["Par opposition au dépôt distant, c'est celui que tu as sur ton disque."],
-      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
-    },
-    {
-      "answer": "DISTANT",
-      "clue": "Dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
-      "alt": ["`origin/main` désigne la copie de `main` qui se trouve sur ce dépôt."],
-      "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
-    },
-    {
-      "answer": "GRAPHE",
-      "clue": "L'historique vu comme un dessin de points reliés, où des branches se rejoignent.",
-      "alt": ["`git log --___` dessine l'historique avec des traits dans le terminal."],
-      "fact": "Chaque commit pointe vers son parent : c'est ce qui forme cette structure."
-    },
-    {
-      "answer": "PARENT",
-      "clue": "Le commit juste avant un autre : chaque commit en garde la trace.",
-      "alt": ["Un commit de fusion en a deux : c'est ce qui lie deux branches."],
-      "fact": "Le premier commit d'un dépôt est le seul à n'en avoir aucun."
-    },
-    {
-      "answer": "ACTIVE",
-      "clue": "Se dit de la branche sur laquelle tu te trouves : les nouveaux commits y arrivent.",
-      "alt": ["`git branch` l'affiche avec une étoile `*` devant son nom."],
-      "fact": "Changer de ___ ne perd rien : chaque branche garde ses propres commits."
-    },
-    {
-      "answer": "BRANCHE",
-      "clue": "`git ___ idee` : crée une ligne de travail parallèle sans toucher à l'autre.",
-      "alt": ["Elle n'est qu'un petit pointeur vers un commit : en créer une est quasi gratuit."],
-      "fact": "Pour la nommer, on évite les espaces : `corrige-titre`, pas `corrige titre`."
-    },
-    {
-      "answer": "SWITCH",
-      "clue": "`git ___ idee` : passe sur une autre branche, tes fichiers changent aussitôt.",
-      "alt": ["Plus clair que `checkout`, il ne sert qu'à changer de branche."],
-      "fact": "Il refuse de partir si des changements non validés risquent d'être écrasés."
-    },
-    {
-      "answer": "DEPOT",
-      "clue": "Le dossier suivi par Git, avec tout l'historique caché dans `.git`.",
-      "alt": ["Ce qu'on crée avec `git init` : un dossier prêt à enregistrer son histoire."],
-      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
-    },
-    {
-      "answer": "CLONE",
-      "clue": "`git ___ https://...` : copie un dépôt complet, historique compris, sur ta machine.",
-      "alt": ["À ne pas confondre avec un téléchargement : on obtient tout l'historique."],
-      "fact": "Il règle tout seul `origin` pour pointer vers le dépôt d'origine."
-    },
-    {
-      "answer": "PUSH",
-      "clue": "`git ___ origin main` : envoie tes commits vers le dépôt distant.",
-      "alt": ["Refusé si quelqu'un d'autre a déjà publié sur la même branche : il faut d'abord récupérer."],
-      "fact": "Rien n'est partagé avec l'équipe avant cette commande."
-    },
-    {
-      "answer": "PULL",
-      "clue": "`git ___` : récupère les changements du serveur et les fusionne dans ta branche.",
-      "alt": ["Combine deux gestes : récupérer, puis fusionner."],
-      "fact": "Si le résultat a des conflits, Git s'arrête et te demande de les régler."
-    },
-    {
-      "answer": "INIT",
-      "clue": "`git ___` : la toute première commande, qui prépare un dossier à être suivi.",
-      "alt": ["Elle crée le dossier caché `.git`, où Git range tout l'historique."],
-      "fact": "On ne l'exécute qu'une fois par projet : relancer ne fait rien de grave."
-    }
+    {"answer": "BRANCH", "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.", "alt": ["On en crée une par tâche pour ne pas gêner le reste du projet."], "fact": "Dans Git, une branche n'est qu'un petit fichier contenant l'identifiant d'un commit."},
+    {"answer": "PIPELINE", "clue": "Enchaînement automatique d'étapes après un push, sur GitLab.", "alt": ["Ses étapes : construire, tester, déployer."], "fact": "Il se décrit dans le fichier `.gitlab-ci.yml`."},
+    {"answer": "MAIN", "clue": "Nom de la branche principale d'un dépôt récent.", "alt": ["Elle remplace « master » comme nom par défaut sur GitHub depuis 2020."], "fact": "Ce n'est qu'un nom : Git n'a aucune branche spéciale."},
+    {"answer": "HISTORY", "clue": "Suite des commits d'un projet, chacun relié à son parent.", "alt": ["`git log` l'affiche, du plus récent au plus ancien."], "fact": "Avec Git, chaque clone l'a en entier : il sert aussi de sauvegarde."},
+    {"answer": "ISSUE", "clue": "Ticket numéroté pour décrire un bug, une idée ou une tâche.", "alt": ["`Closes #12` ferme ce ticket à la fusion."], "fact": "Sur GitHub, ses numéros sont partagés avec les pull requests."},
+    {"answer": "RESET", "clue": "Commande qui replace la branche sur un commit antérieur.", "alt": ["`git ___ --soft HEAD~1` : défaire le dernier commit sans rien perdre."], "fact": "`--soft` garde les changements préparés, `--hard` les supprime."},
+    {"answer": "RUNNER", "clue": "Machine qui exécute les jobs d'un workflow.", "alt": ["`runs-on: ubuntu-latest` choisit lequel."], "fact": "On peut héberger le sien au lieu d'utiliser ceux de GitHub."},
+    {"answer": "ALIAS", "clue": "Raccourci qu'on invente : `git st` au lieu de `git status`.", "alt": ["`git config --global ___.st status`"], "fact": "Pratique pour les longues commandes, à condition que l'équipe les connaisse aussi."},
+    {"answer": "CLI", "clue": "Outil piloté par des commandes tapées, comme `gh` pour GitHub.", "alt": ["L'opposé d'une interface graphique : `gh` et `glab` en sont."], "fact": "`gh pr create` ouvre une demande de fusion sans quitter le terminal."},
+    {"answer": "EVENT", "clue": "Ce qui déclenche un workflow : un push, une pull request, un horaire.", "alt": ["Sous `on:`, on liste ces déclencheurs."], "fact": "Un même workflow peut répondre à plusieurs d'entre eux."},
+    {"answer": "SUBSCRIBE", "clue": "Bouton dans la marge d'une issue GitHub : recevoir ses prochains commentaires.", "alt": ["Sur GitLab, la commande rapide `/___` sert à suivre une merge request."], "fact": "Commenter un fil abonne automatiquement."},
+    {"answer": "WATCH", "clue": "Bouton GitHub qui t'abonne à l'activité d'un dépôt.", "alt": ["Mot anglais pour « surveiller », à côté du bouton étoile."], "fact": "On peut choisir de ne suivre que les nouvelles versions publiées."},
+    {"answer": "COMMENT", "clue": "Message laissé sur un ticket, une PR ou une ligne de code.", "alt": ["On peut en laisser un sur une ligne précise d'une pull request."], "fact": "Le texte accepte le Markdown et les mentions."},
+    {"answer": "MERGE", "clue": "Commande qui rapatrie les commits d'une autre branche dans la tienne.", "alt": ["`git ___ --no-ff` force la création d'un commit qui réunit deux branches."], "fact": "Si la cible n'a pas bougé, Git avance juste son pointeur (fast-forward)."},
+    {"answer": "REMOTE", "clue": "Se dit du dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.", "alt": ["`origin` désigne en général ce dépôt."], "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."},
+    {"answer": "CHECKOUT", "clue": "Ancienne commande à tout faire : changer de branche ou restaurer un fichier.", "alt": ["`git ___ -b ma-branche` : créer une branche et y aller."], "fact": "Git 2.23 l'a scindée en `switch` et `restore`."},
+    {"answer": "ORIGIN", "clue": "Nom habituel du serveur d'où l'on a cloné le projet.", "alt": ["`git push ___ main`"], "fact": "Ce n'est qu'une convention : on peut le renommer."},
+    {"answer": "INBOX", "clue": "Page GitHub qui regroupe toutes tes notifications (mot anglais).", "alt": ["Sur GitHub, « Done » en retire une notification traitée (mot anglais)."], "fact": "On peut y marquer une notification comme lue ou l'archiver."},
+    {"answer": "FORCE", "clue": "Option `--___` d'un push : écrase la version du serveur.", "alt": ["`git push --___` : remplacer l'historique du serveur, avec précaution."], "fact": "`--force-with-lease` refuse si quelqu'un d'autre a poussé entre-temps."},
+    {"answer": "SHA", "clue": "`git log` en affiche un de 40 caractères pour chaque commit : c'est son identifiant.", "alt": ["Famille d'algorithmes de hachage, en version 1 par défaut, qui nomme les objets Git."], "fact": "Git sait aussi créer des dépôts en SHA-256, mais ils restent peu pris en charge par les forges."},
+    {"answer": "TRACKING", "clue": "Branche locale `origin/main` : la copie suivie d'une branche distante.", "alt": ["Lien entre ta branche et l'amont qui permet à `git status` d'afficher « ahead »."], "fact": "`git push -u` crée ce lien : ensuite `git pull` sait tout seul d'où tirer."},
+    {"answer": "INIT", "clue": "Commande qui fait d'un dossier existant un dépôt, en y créant `.git`.", "alt": ["Première commande d'un projet neuf, avant tout `git add`."], "fact": "Relancer cette commande dans un dépôt existant ne détruit ni l'historique ni la configuration."},
+    {"answer": "SETTINGS", "clue": "Onglet GitHub où l'on renomme, protège ou supprime un dépôt.", "alt": ["Sur GitHub, page où l'on gère les collaborateurs, les secrets et les webhooks."], "fact": "La suppression d'un dépôt se cache tout en bas, dans la « Danger Zone »."},
+    {"answer": "MONOREPO", "clue": "Un seul dépôt Git qui héberge plusieurs projets ou services d'une équipe.", "alt": ["À l'opposé d'un dépôt par service : un commit peut modifier l'API et le client ensemble."], "fact": "`git sparse-checkout` permet de n'extraire que quelques dossiers d'un très gros dépôt."},
+    {"answer": "TRAFFIC", "clue": "Page des Insights GitHub qui compte les visites et les clones d'un dépôt.", "alt": ["Rapport GitHub montrant d'où viennent les visiteurs de ton dépôt."], "fact": "GitHub ne garde que les 14 derniers jours de ces chiffres : au-delà, il faut les archiver."},
+    {"answer": "DISCUSSION", "clue": "Forum d'un dépôt GitHub, pour questions et idées qui ne sont pas des tâches.", "alt": ["Fil GitHub où une réponse peut être marquée comme solution, contrairement à une issue."], "fact": "Une issue qui n'est qu'une question peut être convertie en ce type de fil."},
+    {"answer": "INDEX", "clue": "Autre nom de la zone de préparation que remplit `git add`.", "alt": ["Fichier binaire de `.git` qui liste le contenu du prochain commit."], "fact": "C'est pour cela que la commande de diff accepte `--cached` comme `--staged`."},
+    {"answer": "REOPEN", "clue": "Rouvrir un ticket fermé (mot anglais).", "alt": ["`gh issue ___ 12`"], "fact": "Un ticket fermé par erreur n'est jamais perdu."},
+    {"answer": "PEEL", "clue": "Suivre un tag annoté jusqu'au commit qu'il désigne : en anglais, l'« éplucher ».", "alt": ["`git rev-parse v1.0^{}` fait cela : retirer l'enveloppe du tag pour atteindre le commit."], "fact": "Dans la sortie de `git ls-remote`, la ligne finissant par `^{}` donne le commit visé par le tag."},
+    {"answer": "RELEASE", "clue": "Version publiée d'un logiciel, avec ses notes.", "alt": ["`gh ___ create v1.0.0`"], "fact": "Sur GitHub, elle s'appuie sur un tag Git."}
+  ],
+  "layout": [
+    "12 0 across BRANCH",
+    "10 0 down SUBSCRIBE",
+    "18 0 across EVENT",
+    "16 0 across ISSUE",
+    "14 0 across CLI",
+    "12 4 down COMMENT",
+    "15 4 across MAIN",
+    "14 7 down INBOX",
+    "17 7 across ORIGIN",
+    "11 12 down TRACKING",
+    "11 8 across RESET",
+    "7 9 down FORCE",
+    "8 7 across REOPEN",
+    "3 7 down HISTORY",
+    "6 0 across CHECKOUT",
+    "0 0 down TRAFFIC",
+    "4 2 across PIPELINE",
+    "0 9 down RUNNER",
+    "2 8 across INDEX",
+    "0 11 down PEEL",
+    "0 5 across MONOREPO",
+    "5 11 down RELEASE",
+    "11 10 down SETTINGS",
+    "14 7 across INIT",
+    "8 5 down WATCH",
+    "9 3 across SHA",
+    "12 2 down ALIAS",
+    "3 3 down DISCUSSION",
+    "0 5 down MERGE",
+    "1 0 across REMOTE"
   ]
 }

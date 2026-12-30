@@ -1,8 +1,8 @@
 ---
 mot: MENTION
 titre: Mention
-niveau: 2
-voir_aussi: [REVIEWER, LABEL, TEMPLATE, CHECKS]
+niveau: 1
+voir_aussi: [APPROVER, LABEL, TEMPLATE, CHECKS]
 docs:
   - titre: GitHub – Mentions
     url: https://docs.github.com/fr/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#mentioning-people-and-teams

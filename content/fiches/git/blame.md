@@ -1,8 +1,8 @@
 ---
 mot: BLAME
 titre: git blame
-niveau: 3
-voir_aussi: [LOG, BISECT, DIFF]
+niveau: 1
+voir_aussi: [LOG, DIFF]
 docs:
   - titre: Documentation Git – git blame
     url: https://git-scm.com/docs/git-blame

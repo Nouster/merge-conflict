@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { guessMystery } from "./helpers";
 
-// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis le bloc « Prochain grade » et la 9/9
+// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis la barre de l'examen et la 9/9
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 360, height: 740 } });
 
 test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, dernière bulle", async ({ page }) => {
@@ -31,8 +31,9 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await expect(tip).toHaveCount(0, { timeout: 3000 });
   await commit("EAD");
   await expect(tip).toContainText("6/9");
-  await commit("EG");
+  await tip.locator(".tp-ok").tap(); // merge final, puis la cascade
   await expect(tip).toContainText("7/9");
+  await commit("EG");
   await guessMystery(page, "INIT");
   await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 20_000 });
 
@@ -47,8 +48,8 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.screenshot({ path: test.info().outputPath("promotion.png") });
   await go.tap();
-  const next = page.getByRole("region", { name: "Prochain grade" });
-  await expect(next).toContainText("6/25 notions");
+  const next = page.locator(".gg-exam");
+  await expect(next).toHaveText("Examen Alternant·e6/60");
   await expect(tip).toContainText("9/9");
   await next.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, activeLook, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
+  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, activeLook, affordable, balance, complete, emptySetup, itemOf, itemsOf, mergeSetup, newlyAffordable, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, ownedIn, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
 } from "../../src/setupcore.ts";
 import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/synccore.ts";
 
@@ -12,7 +12,6 @@ const baie = itemOf("decor", "prod");
 test("40 puces, Git offert et branché par défaut", () => {
   assert.equal(CHIP_COUNT, 40);
   const s = emptySetup();
-  assert.equal(countOwned(s), 8);
   assert.deepEqual(pluggedAll(s), { decor: "git", theme: "git", frappe: "git", combo: "git", curseur: "git", push: "git", merge: "git", cascade: "git" });
 });
 
@@ -24,21 +23,21 @@ test("prix : dans chaque emplacement, Git < Prod < Bureau 98 < Zero-day < Kernel
     for (let i = 1; i < p.length; i++) assert.ok(p[i] > p[i - 1], `${id} : ${p}`);
   }
   const world = (u) => ITEMS.filter((i) => i.id === u).reduce((n, i) => n + i.price, 0);
-  assert.deepEqual(["git", "prod", "os98", "zero", "kernel"].map(world), [0, 458752, 688128, 917504, 1146880]);
-  assert.equal(Math.min(...ITEMS.filter((i) => i.price).map((i) => i.price)), 32768);
+  assert.deepEqual(["git", "prod", "os98", "zero", "kernel"].map(world), [0, 229376, 344064, 458752, 573440]);
+  assert.equal(Math.min(...ITEMS.filter((i) => i.price).map((i) => i.price)), 16384, "#633 prix divisés par 2");
 });
 
 test("solde : total gagné moins les puces débloquées", () => {
   const s = unlock(emptySetup(), relais, 80000, 1);
   assert.ok(s);
-  assert.equal(spent(s), 65536);
-  assert.equal(balance(80000, s), 80000 - 65536);
+  assert.equal(spent(s), 32768);
+  assert.equal(balance(80000, s), 80000 - 32768);
 });
 
 test("déblocage refusé sans assez de points, ou déjà débloquée", () => {
-  assert.equal(unlock(emptySetup(), relais, 65535, 1), null);
-  const s = unlock(emptySetup(), relais, 65536, 1);
-  assert.equal(balance(65536, s), 0);
+  assert.equal(unlock(emptySetup(), relais, 32767, 1), null);
+  const s = unlock(emptySetup(), relais, 32768, 1);
+  assert.equal(balance(32768, s), 0);
   assert.equal(unlock(s, relais, 1e9, 2), null);
   assert.equal(unlock(s, itemOf("frappe", "git"), 1e9, 2), null);
 });
@@ -80,8 +79,8 @@ test("Kernel : des signes seulement, jamais une lettre ni un chiffre", () => {
 });
 
 test("puce à portée : une verrouillée coûte moins que le solde", () => {
-  assert.equal(affordable(32767, emptySetup()), false);
-  assert.equal(affordable(32768, emptySetup()), true);
+  assert.deepEqual(affordable(16383, emptySetup()), []);
+  assert.ok(affordable(16384, emptySetup()).length > 0);
 });
 
 test("deux appareils : toutes les puces, le dernier branchement gagne, solde jamais sous 0", () => {
@@ -156,7 +155,6 @@ test("univers gagnés : jamais en vente, même avec tous les points du monde", (
 });
 
 test("univers gagnés : hors des compteurs, verrouillés en fin de tiroir avant d'être gagnés, puis en tête", () => {
-  assert.equal(countOwned(withWon(12)), countOwned(emptySetup()));
   assert.equal(spent(withWon(12)), 0);
   for (const s of SLOTS) {
     assert.equal(itemsOf(s.id).length, 5);
@@ -165,7 +163,7 @@ test("univers gagnés : hors des compteurs, verrouillés en fin de tiroir avant 
   }
   // toute la boutique achetée : plus rien à portée, même si des univers restent à gagner
   const all = { owned: Object.fromEntries(ITEMS.filter((i) => !i.won).map((i) => [i.slug, 1])), plugged: {} };
-  assert.equal(affordable(Number.MAX_SAFE_INTEGER, all), false);
+  assert.deepEqual(affordable(Number.MAX_SAFE_INTEGER, all), []);
 });
 
 test("« Brancher l'univers » : les 8 puces d'un coup, ou rien s'il n'est pas gagné", () => {
@@ -173,6 +171,15 @@ test("« Brancher l'univers » : les 8 puces d'un coup, ou rien s'il n'est pas g
   assert.equal(complete(pluggedAll(s)), "silicium");
   assert.ok(SLOTS.every((x) => s.plugged[x.id].at === 5));
   assert.equal(plugWorld(withWon(3), "reseau", 5), null);
+});
+
+test("#702 un univers à moitié débloqué : on compte et on branche seulement ses puces", () => {
+  const s = { owned: { "theme-prod": 1, "push-prod": 1 }, plugged: { merge: { v: "os98", at: 1 }, push: { v: "os98", at: 1 } } };
+  assert.equal(ownedIn(s, "prod").length, 2);
+  assert.equal(ownedIn(s, "git").length, 8);
+  const after = plugWorld(s, "prod", 5);
+  assert.deepEqual(after.plugged, { merge: { v: "os98", at: 1 }, push: { v: "prod", at: 5 }, theme: { v: "prod", at: 5 } });
+  assert.equal(plugWorld(s, "kernel", 5), null);
 });
 
 test("#552 look : automatique tant que rien n'est choisi, puis le choix du joueur", () => {
@@ -190,4 +197,20 @@ test("#552 look : synchronisé entre deux appareils, le choix le plus récent ga
   const m = mergeSaves(save({ look: { v: "none", at: 9 }, autoLook: { v: "ia", at: 1 } }), save({ look: { v: "ia", at: 5 }, autoLook: { v: "reseau", at: 2 } }));
   assert.equal(m.choices.look.v, "none");
   assert.equal(m.choices.autoLook.v, "reseau");
+});
+
+test("#693 puces nouvelles : après un gain, jamais après un achat ni au premier lancement", () => {
+  const seen = affordable(16384, emptySetup());
+  assert.deepEqual(newlyAffordable(seen, null), []); // premier lancement : tout est connu
+  assert.deepEqual(newlyAffordable(seen, seen), []); // rien de gagné depuis la visite
+  const more = affordable(60000, emptySetup());
+  const fresh = newlyAffordable(more, seen);
+  assert.equal(fresh.length, more.length - seen.length);
+  assert.ok(fresh.length > 0 && !fresh.some((slug) => seen.includes(slug)));
+  // achat dans le Setup : en partant, ce qui reste à portée est noté
+  const bought = unlock(emptySetup(), ITEMS.find((i) => i.slug === seen[0]), 60000, 1);
+  const left = affordable(60000, bought);
+  assert.deepEqual(newlyAffordable(left, left), []);
+  // une puce redevenue chère, puis de nouveau à portée : elle est nouvelle
+  assert.deepEqual(newlyAffordable(seen, []), seen);
 });

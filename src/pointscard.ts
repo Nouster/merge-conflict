@@ -1,8 +1,9 @@
 // #491, #494 Stats : git shortlog --stats. Le total gagné, une barre par branche, puis le détail par grille ou l'historique.
 // Boutons : ▸ ▾ déplie, la pastille claire lance une grille ; une ligne qui ne fait rien n'a pas de survol.
+import { chevron } from "./chevron";
 import { sound } from "./audio";
-import { BRANCH_LOGOS } from "./branchlogos";
-import { checksLabel } from "./checks";
+import { branchLogo as logo } from "./branchlogo";
+import { checkRow } from "./checks";
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
@@ -23,7 +24,6 @@ const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 const place = (g: Grid) => `Niveau ${g.level} · grille ${g.grid ?? 1}`;
 const link = (g: Grid) => `#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`;
-const logo = (theme: string, cls = "") => h("span", { class: `np-logo ${cls}`, "aria-hidden": "true", html: `<svg viewBox="0 0 24 24"><path d="${BRANCH_LOGOS[theme] ?? ""}"/></svg>` });
 const goPill = (g: Grid, text: string, label: string) => h("a", { class: "np-go st-go", href: link(g), "aria-label": label }, `${text} ▸`);
 
 interface Branch {
@@ -76,7 +76,7 @@ function branchBar(list: Branch[]) {
   const pct = (n: number, b: Branch) => `${(n / b.all.length) * 100}%`;
   const slots = list.map((b) => {
     const fill = h("i", { style: `width: ${pct(b.done.length - b.firsts, b)}` });
-    const el = h("span", { class: `st-seg${b.done.length ? "" : " none"}`, "data-theme": b.t.id, style: `--c: ${b.t.color}`, title: `${b.t.short} · ${b.done.length}/${b.all.length} grilles` }, h("span", { class: "st-fill" }, fill), logo(b.t.id));
+    const el = h("span", { class: `st-seg${b.done.length ? "" : " none"}${b.t.color2 ? " two" : ""}`, "data-theme": b.t.id, style: `--c: ${b.t.color}; --c2: ${b.t.color2 ?? b.t.color}`, title: `${b.t.short} · ${b.done.length}/${b.all.length} grilles` }, h("span", { class: "st-fill" }, fill), logo(b.t.id));
     return { b, el, fill };
   });
   const sum = (k: "done" | "all") => list.reduce((n, b) => n + b[k].length, 0);
@@ -96,18 +96,17 @@ function branchBar(list: Branch[]) {
 /** Une ligne par branche : toute la ligne la déplie, et plusieurs peuvent rester ouvertes. */
 function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, news: Record<string, number>) {
   const squares = all.map((g) => h("i", { class: `pf-sq${progress[g.id] ? ` done s${progress[g.id].stars}` : ""}${news[g.id] ? " new" : ""}` }));
-  const caret = h("span", { class: "gg-caret", "aria-hidden": "true" }, "▸");
   const btn = h(
     "button",
     { class: `st-br${done.length ? "" : " none"}`, type: "button", "aria-expanded": "false", "aria-controls": `st-sub-${t.id}` },
     logo(t.id, "st-ic"),
     h("span", { class: "st-mid" }, h("b", {}, t.short), h("span", { class: "st-sqs", role: "img", "aria-label": `${plural(done.length, "grille")} sur ${all.length}` }, ...squares)),
     h("span", { class: "st-right" }, h("span", { class: "st-pts" }, done.length ? fmt(sum) : "à jouer"), gain ? h("small", { class: "st-up" }, `+${fmt(gain)}`) : null),
-    caret,
+    chevron(),
   );
   const row = (g: Grid) => {
-    const { best, stars } = progress[g.id];
-    const checks = h("small", { class: "st-chk", role: "img", "aria-label": checksLabel(stars) }, h("i", {}, "✓".repeat(stars)), "○".repeat(3 - stars));
+    const { best } = progress[g.id];
+    const checks = checkRow(progress[g.id], g.words.length);
     return h("div", { class: "st-row" }, h("div", {}, h("span", {}, place(g)), checks), h("span", { class: "st-best" }, fmt(best)), goPill(g, "Rejouer", `Rejouer ${t.short}, ${place(g)}, record ${fmt(best)}`));
   };
   const rows = done.length ? done.map(row) : [h("div", { class: "st-row" }, h("div", {}, h("span", {}, place(all[0]))), goPill(all[0], "Jouer", `Jouer ${t.short}, ${place(all[0])}`))];
@@ -117,7 +116,6 @@ function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, new
   btn.addEventListener("click", () => {
     const open = el.classList.toggle("open");
     btn.setAttribute("aria-expanded", String(open));
-    caret.textContent = open ? "▾" : "▸";
     sub.inert = !open;
   });
   return el;

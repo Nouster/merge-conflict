@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { guessMystery, joker, loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { guessMystery, joker, loadGrid, open, ordered, selectWord, solveWord, typeWord, unaided } from "./helpers";
 
 // #16 Ambiance lo-fi qui suit le combo · #17 Effets sonores « dev »
 // Le jeu tient un journal des sons demandés (window.__mcSound) : on vérifie ce qui est joué, et quand.
@@ -95,7 +95,7 @@ test.describe("#203 Son activé par défaut", () => {
     await page.locator(".clue-list li").first().click();
     await expect.poll(async () => (await log(page)).music.track).toBe("poo");
     await page.goto("./#/");
-    await expect(page.locator("a.level").first()).toBeVisible();
+    await expect(page.locator(".gg-dot").first()).toBeVisible();
     expect((await log(page)).music.track).toBe("home");
     await page.goto("./#/notions");
     expect((await log(page)).music.track).toBe("home"); // #482
@@ -104,7 +104,7 @@ test.describe("#203 Son activé par défaut", () => {
 
 test.describe("Effets sonores", () => {
   test("frappe, effacement, pipeline et git push", async ({ page }) => {
-    const w = ordered(g1)[0];
+    const w = unaided(g1);
     await open(page, g1);
     await selectWord(page, g1, w);
     await page.keyboard.type("Q");
@@ -119,7 +119,7 @@ test.describe("Effets sonores", () => {
   });
 
   test("niveau 1 : la CI échoue (bips de panne) ; jeton de debug", async ({ page }) => {
-    const w = ordered(g1)[0];
+    const w = unaided(g1);
     await open(page, g1);
     await typeWord(page, g1, w, w.answer.slice(0, 2) + "Z" + w.answer.slice(3));
     await page.keyboard.press("Enter");
@@ -152,7 +152,7 @@ test.describe("Effets sonores", () => {
 });
 
 test.describe("Ambiance qui suit le combo", () => {
-  test("le tempo monte avec le combo, la musique décroche sur une erreur", async ({ page }) => {
+  test("l'ambiance monte avec le combo, la musique décroche sur une erreur", async ({ page }) => {
     const [a, b, c, d] = ordered(g2);
     await open(page, g2);
     await solveWord(page, g2, a);

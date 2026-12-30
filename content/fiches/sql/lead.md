@@ -1,45 +1,46 @@
 ---
 mot: LEAD
 titre: LEAD
-niveau: 3
-voir_aussi: [LAG, OVER, DATE]
+niveau: 2
+voir_aussi: []
 docs:
-  - titre: Documentation SQLite – Fonctions de fenêtre intégrées
-    url: https://www.sqlite.org/windowfunctions.html#built_in_window_functions
+- titre: Documentation LEAD
+  url: https://www.postgresql.org/docs/current/functions-window.html
 defis:
-  - affirmation: "`LEAD` lit la ligne précédente."
-    reponse: faux
-    explication: "Elle lit la suivante ; `LAG` lit la précédente."
-    phrase: "`LEAD` lit la ligne suivante, `LAG` la précédente."
-  - affirmation: "`LEAD(x, 2)` regarde deux lignes plus loin."
-    reponse: vrai
-    explication: "Le second argument est le décalage."
-    phrase: "`LEAD(x, 2)` regarde deux lignes plus loin."
+- affirmation: LEAD donne la valeur d'une ligne qui suit dans la fenêtre.
+  reponse: vrai
+  explication: LEAD regarde vers l'avant.
+  phrase: LEAD regarde vers l'avant.
+- affirmation: LEAD lit la valeur de la ligne précédente dans l'ordre de la fenêtre.
+  reponse: faux
+  explication: La ligne suivante n'est alors pas définie.
+  phrase: 'Omettre ORDER BY dans OVER : la ligne suivante n''est alors pas définie.'
 ---
 
 ## Définition
 
-**`LEAD(colonne)`** lit la valeur de la **ligne suivante** dans l'ordre de la fenêtre. On s'en sert pour calculer une durée jusqu'à l'événement suivant.
+Fonction de fenêtre qui **lit une valeur située quelques lignes plus loin**. Elle évite de joindre la table avec elle-même.
 
 ## Analogie
 
-Regarder l'arrêt suivant sur la ligne de bus pour savoir combien de temps il reste.
+Dans une file, jeter un œil à la personne placée après soi.
 
 ## En pratique
 
 ```sql
-CREATE TABLE etape (nom TEXT, heure TEXT);
-INSERT INTO etape VALUES ('départ', '08:00'), ('pause', '10:30'), ('arrivée', '12:00');
-SELECT nom, heure, LEAD(heure) OVER (ORDER BY heure) AS suivante
-FROM etape;   -- 10:30, 12:00, NULL
+CREATE TABLE vente (jour INTEGER, montant INTEGER);
+INSERT INTO vente VALUES (1, 10), (2, 30);
+SELECT jour,
+  LEAD(montant) OVER (ORDER BY jour) AS suivant  -- ligne d'après
+FROM vente;
 ```
 
 ## Pièges courants
 
-- Oublier que la dernière ligne n'a pas de suivante.
-- La confondre avec `LAG`.
+- Omettre ORDER BY dans OVER : la ligne suivante n'est alors pas définie.
+- Oublier la dernière ligne : elle reçoit NULL sans valeur par défaut.
 
 ## À retenir
 
-- `LEAD` lit la ligne suivante, `LAG` la précédente.
-- `LEAD(x, 2)` regarde deux lignes plus loin.
+- LEAD regarde vers l'avant.
+- LAG regarde vers l'arrière.

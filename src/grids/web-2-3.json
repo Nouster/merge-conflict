@@ -5,252 +5,444 @@
   "grid": 3,
   "title": "Formats et en-têtes",
   "branch": "feat/formats",
-  "dense": true,
-  "width": 11,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "NEGOCIATION",
-    "clue": "Client et serveur s'accordent sur le format, la langue ou la compression de la réponse.",
-    "fact": "Le client propose avec les en-têtes `Accept…`, le serveur choisit et le dit dans sa réponse.",
+    "answer": "NEGOTIATION",
+    "clue": "Choix de la version d'une ressource (langue, format) selon les en-têtes du client",
+    "fact": "Le serveur indique avec `Vary` les en-têtes qui ont décidé de la réponse, pour que les caches ne mélangent pas les versions.",
     "cells": [
       [
-        13,
+        3,
         6
       ],
       [
-        2,
-        0
+        18,
+        12
       ],
       [
         15,
-        3
-      ],
-      [
-        4,
-        9
-      ],
-      [
-        11,
-        0
-      ],
-      [
-        6,
-        4
-      ],
-      [
-        8,
-        2
-      ],
-      [
-        9,
-        9
-      ],
-      [
-        11,
-        4
-      ],
-      [
-        15,
-        7
+        1
       ],
       [
         7,
+        10
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        9,
         0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        17,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 4,
+      "number": 1,
       "dir": "across",
-      "row": 2,
-      "col": 7,
-      "answer": "VARY",
-      "clue": "`___: Accept-Language` : la réponse change selon cet en-tête de la requête.",
+      "row": 0,
+      "col": 0,
+      "answer": "PUBLIC",
+      "clue": "Directive de `Cache-Control` : un cache partagé, comme un CDN, peut garder la réponse",
       "alt": [
-        "En-tête qui prévient les caches qu'une adresse a plusieurs versions."
+        "Autorise les caches partagés à garder la réponse, même pour une requête authentifiée"
       ],
-      "fact": "Sans lui, un cache peut servir la page en anglais à un visiteur français."
+      "fact": "Les caches partagés, comme les CDN, n'ont pas le droit de garder une réponse marquée `private`."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "REQUETE",
-      "clue": "Elle porte `Accept`, `Accept-Language` et `Accept-Encoding`.",
+      "row": 0,
+      "col": 7,
+      "answer": "COOKIE",
+      "clue": "Petit fichier de données stocké par le navigateur, renvoyé au site à chaque requête",
       "alt": [
-        "Le message qui exprime les préférences du client."
+        "Donnée stockée par le navigateur, rattachée à un site, comme un identifiant de session"
       ],
-      "fact": "La première ligne donne la méthode, le chemin et la version."
+      "fact": "Le navigateur renvoie les cookies d'un site à chaque requête vers ce site, même pour une image."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 4,
+      "row": 2,
       "col": 7,
-      "answer": "JSON",
-      "clue": "`application/___` : le type le plus courant d'une API web.",
+      "answer": "PRAGMA",
+      "clue": "Ancien en-tête HTTP/1.0 de contrôle du cache, remplacé par `Cache-Control`",
       "alt": [
-        "Format que l'on demande avec `Accept: application/…`."
+        "Directive historique `no-cache` pour les vieux intermédiaires, à ne plus utiliser seule"
       ],
-      "fact": "Son type officiel a été enregistré en 2006."
+      "fact": "Certains clients envoient encore `no-cache` dans cet en-tête, pour les anciens proxys HTTP/1.0."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "IFMATCH",
-      "clue": "`___: \"v7\"` : ne modifier que si la version n'a pas changé entre-temps.",
+      "row": 3,
+      "col": 1,
+      "answer": "DOMAIN",
+      "clue": "Attribut de cookie qui définit les hôtes autorisés à le recevoir",
       "alt": [
-        "En-tête qui évite d'écraser la modification d'un autre utilisateur."
+        "Nom hiérarchique d'un site, comme `exemple.fr` dans `www.exemple.fr`"
       ],
-      "fact": "Si la version a changé, le serveur répond 412 Precondition Failed."
+      "fact": "Un cookie sans attribut `Domain` ne vaut que pour l'hôte exact qui l'a posé."
     },
     {
-      "number": 13,
+      "number": 10,
       "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "COOKIE",
-      "clue": "En-tête renvoyé tout seul par le navigateur au même site.",
+      "row": 4,
+      "col": 6,
+      "answer": "OFFSET",
+      "clue": "Position de départ d'une plage demandée, comme `bytes=500-` dans `Range`",
       "alt": [
-        "`Set-___: id=ab12; HttpOnly` : le serveur le dépose."
+        "Décalage, en octets, depuis le début de la ressource"
       ],
-      "fact": "`SameSite` limite son envoi depuis d'autres sites."
+      "fact": "En HTTP, `bytes=0-99` renvoie 100 octets : les bornes sont incluses."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "SPEC",
+      "clue": "Document normatif qui fixe le comportement exact d'un standard, comme une RFC",
+      "alt": [
+        "Texte officiel publié par l'IETF ou le W3C, décrivant ce qu'un logiciel doit faire"
+      ],
+      "fact": "La RFC 9110 définit la sémantique commune de HTTP, quelle que soit la version du protocole."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 13,
-      "col": 5,
-      "answer": "ENTETE",
-      "clue": "Ligne « Nom: valeur » insensible à la casse de son nom.",
+      "row": 6,
+      "col": 4,
+      "answer": "HSTS",
+      "clue": "Politique qui impose au navigateur de passer en HTTPS pour un site donné",
       "alt": [
-        "`Content-Type` et `content-type` désignent le même."
+        "Protection qui empêche de revenir en HTTP clair sur un site déjà visité en HTTPS"
       ],
-      "fact": "En HTTP/2, leurs noms voyagent toujours en minuscules."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 15,
-      "col": 0,
-      "answer": "LANGUE",
-      "clue": "`Accept-Language: fr-FR` : celle préférée par le client.",
-      "alt": [
-        "Ce que choisit le serveur grâce à la préférence `fr`, `en`…"
-      ],
-      "fact": "Le serveur peut l'ignorer : un choix explicite de l'utilisateur doit primer."
+      "fact": "Une fois reçu, l'en-tête ne vaut que pour la durée indiquée par `max-age`."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 16,
-      "col": 5,
-      "answer": "RANGE",
-      "clue": "`___: bytes=0-1023` : demander seulement une partie d'un fichier.",
+      "row": 7,
+      "col": 8,
+      "answer": "POOL",
+      "clue": "Ensemble de connexions TCP vers un même hôte, gardées ouvertes pour resservir",
       "alt": [
-        "En-tête qui permet de reprendre un téléchargement interrompu."
+        "Réserve de connexions réutilisables, évitant un nouveau handshake TLS à chaque requête"
       ],
-      "fact": "Le serveur répond alors 206 Partial Content."
+      "fact": "HTTP/2 multiplexe plusieurs requêtes sur une seule connexion, ce qui réduit le besoin de pool."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
+      "number": 17,
+      "dir": "across",
+      "row": 8,
       "col": 0,
-      "answer": "USERAGENT",
-      "clue": "En-tête où le client dit qui il est : navigateur, version, système.",
+      "answer": "REFERER",
+      "clue": "En-tête indiquant l'URL de la page qui a déclenché la requête",
       "alt": [
-        "`Mozilla/5.0 (Macintosh…)` : la valeur de cet en-tête."
+        "Adresse de la page d'origine d'un clic, transmise au site visité"
       ],
-      "fact": "Presque tous les navigateurs commencent encore le leur par « Mozilla », par héritage."
+      "fact": "L'en-tête est orthographié avec une faute historique : « referer » au lieu de « referrer »."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "ETAG",
+      "clue": "En-tête de réponse : empreinte d'une version précise de la ressource",
+      "alt": [
+        "Validateur réutilisé par `If-None-Match` pour savoir si la copie est encore bonne"
+      ],
+      "fact": "Un identifiant de ce type est une chaîne opaque : le client la renvoie telle quelle, sans la lire."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "VARY",
+      "clue": "En-tête de réponse indiquant quels en-têtes de requête ont changé la version servie",
+      "alt": [
+        "Dit aux caches de stocker plusieurs copies, une par valeur de l'en-tête indiqué"
+      ],
+      "fact": "`Vary: *` rend la réponse pratiquement non réutilisable par un cache."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 3,
+      "answer": "TRAILER",
+      "clue": "En-tête annonçant les champs envoyés après le corps d'un message découpé",
+      "alt": [
+        "Section de fin d'un transfert chunked, placée après le dernier morceau"
+      ],
+      "fact": "Un morceau de taille 0 marque la fin d'un transfert chunked : c'est là qu'arrivent les champs de fin."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 10,
+      "answer": "BOM",
+      "clue": "`U+FEFF` au début d'un texte JSON : `JSON.parse` le refuse (sigle).",
+      "alt": [
+        "Excel s'y fie pour lire en UTF-8 un CSV téléchargé depuis un site (sigle)."
+      ],
+      "fact": "Un caractère U+FEFF en tête de fichier peut faire échouer `JSON.parse`, sans rien afficher."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "VALIDATOR",
+      "clue": "Empreinte ou date d'une ressource, renvoyée pour savoir si une copie sert encore",
+      "alt": [
+        "Champ, comme `ETag` ou `Last-Modified`, qui sert aux requêtes conditionnelles"
+      ],
+      "fact": "`Last-Modified` a une précision à la seconde : une modification dans la même seconde passe inaperçue."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "EXPECT",
+      "clue": "En-tête qui demande l'accord du serveur avant d'envoyer le corps de la requête",
+      "alt": [
+        "Valeur `100-continue` : le client attend un `100 Continue` avant d'envoyer un gros corps"
+      ],
+      "fact": "Le statut `100 Continue` est provisoire : une réponse finale suit toujours."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "BINARY",
+      "clue": "`ws.___Type = 'arraybuffer'` : choisir le format des messages non textuels.",
+      "alt": [
+        "Protobuf et les images voyagent ainsi, à l'opposé du texte JSON (anglais)."
+      ],
+      "fact": "Un fichier PNG commence toujours par l'octet 137, soit 0x89 en hexadécimal."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 7,
+      "answer": "ADVICE",
+      "clue": "`@RestController___` : traiter en un seul lieu les erreurs d'une API REST Spring.",
+      "alt": [
+        "Classe `@Controller___` : elle choisit le code HTTP d'erreur pour toute l'API."
+      ],
+      "fact": "En anglais, « advice » est un nom non comptable : on dit « a piece of advice »."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "CHARSET",
-      "clue": "`text/html; ___=utf-8` : le jeu de caractères du texte.",
+      "col": 1,
+      "answer": "UUID",
+      "clue": "`crypto.random___()` : le navigateur génère un identifiant pour une requête.",
       "alt": [
-        "Paramètre qui dit comment transformer les octets en lettres."
+        "`/files/550e8400-e29b-41d4-…` : le type d'identifiant présent dans cette URL."
       ],
-      "fact": "Mal réglé, il change « é » en « Ã© » à l'écran."
+      "fact": "Le navigateur sait produire un identifiant de ce type avec `crypto.randomUUID()`."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
+      "row": 0,
       "col": 4,
-      "answer": "SESSION",
-      "clue": "Son identifiant voyage souvent dans un petit texte renvoyé par le navigateur.",
+      "answer": "IFMATCH",
+      "clue": "En-tête de requête conditionnel : n'agir que si la version correspond à l'empreinte donnée",
       "alt": [
-        "État d'un visiteur gardé côté serveur entre deux requêtes."
+        "Utilisé avec `PUT` ou `PATCH` pour éviter d'écraser une modification concurrente"
       ],
-      "fact": "Le serveur doit l'expirer après un temps d'inactivité."
+      "fact": "Un `412 Precondition Failed` signale que la version a changé entre-temps."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "CSP",
+      "clue": "En-tête qui liste les sources autorisées à charger scripts, images et styles",
+      "alt": [
+        "Politique de sécurité qui limite les ressources chargeables, contre les injections"
+      ],
+      "fact": "Une politique trop stricte peut bloquer un script inline sain : il faut alors un `nonce` ou un hash."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "IMMUTABLE",
+      "clue": "Directive de `Cache-Control` : la ressource ne changera plus pendant sa durée de vie",
+      "alt": [
+        "Dit au cache de ne pas revalider une ressource dont l'URL est versionnée"
+      ],
+      "fact": "Une ressource « immutable » porte en général un hash dans son URL, qui change dès que le contenu change."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 5,
-      "col": 6,
-      "answer": "XML",
-      "clue": "`application/___` : le format à balises que des API plus anciennes renvoient.",
+      "row": 2,
+      "col": 8,
+      "answer": "REF",
+      "clue": "`$___` dans OpenAPI : pointer vers un schéma défini ailleurs dans le document.",
       "alt": [
-        "Format de données à balises, plus bavard que l'autre format courant des API."
+        "React : `___={input}` donne accès à l'élément du DOM."
       ],
-      "fact": "Les services SOAP l'utilisent pour tous leurs messages."
+      "fact": "`$ref` vient de JSON Schema : il évite de recopier le même modèle dans chaque réponse."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 6,
-      "col": 9,
-      "answer": "CONTENTTYPE",
-      "clue": "`___: text/csv` : le format du corps envoyé.",
+      "row": 3,
+      "col": 6,
+      "answer": "NOSTORE",
+      "clue": "Directive de `Cache-Control` : ne jamais conserver la réponse, même sur disque",
       "alt": [
-        "En-tête qui dit comment lire les données qui suivent."
+        "Interdit à tous les caches de garder une copie, navigateur compris"
       ],
-      "fact": "Oublié dans un POST, il pousse souvent le serveur à répondre 415."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "ALLOW",
-      "clue": "`___: GET, POST` : les méthodes acceptées sur cette adresse.",
-      "alt": [
-        "En-tête qui accompagne une erreur 405."
-      ],
-      "fact": "Il répond aussi à une requête OPTIONS."
+      "fact": "Même avec « no-cache », une copie peut rester en cache : seule « no-store » interdit le stockage."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 9,
-      "col": 7,
-      "answer": "LOCATION",
-      "clue": "`___: /livres/42` dans une réponse 201 ou 301.",
+      "row": 4,
+      "col": 9,
+      "answer": "STRONG",
+      "clue": "Type d'`ETag` qui garantit que deux réponses sont identiques octet par octet",
       "alt": [
-        "En-tête qui donne l'adresse d'une ressource créée ou déplacée."
+        "Validateur exact, sans préfixe `W/`, utilisable pour les reprises par plages"
       ],
-      "fact": "Le navigateur le suit tout seul lors d'une redirection."
+      "fact": "Un ETag faible porte le préfixe `W/` et signale une équivalence de contenu, sans identité exacte."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
-      "row": 10,
-      "col": 5,
-      "answer": "REFERER",
-      "clue": "En-tête qui donne la page d'où vient la requête.",
+      "row": 5,
+      "col": 2,
+      "answer": "PREFER",
+      "clue": "En-tête où le client exprime une préférence non contraignante, comme `return=minimal`",
       "alt": [
-        "Il porte une faute d'orthographe historique, gardée dans la norme."
+        "Souhait que le serveur peut ignorer ; sa réponse peut confirmer qu'il l'a suivi"
       ],
-      "fact": "Le mot anglais correct est « referrer », avec deux r."
+      "fact": "Le serveur n'est jamais obligé de respecter ce souhait : il peut le refuser."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "PRIVATE",
+      "clue": "Directive de `Cache-Control` : seul le navigateur de l'utilisateur peut garder la réponse",
+      "alt": [
+        "Interdit aux caches partagés, comme un CDN, de stocker la page personnalisée"
+      ],
+      "fact": "Cette directive protège une page personnelle des caches partagés, comme certains CDN."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "ACCEPT",
+      "clue": "En-tête de requête listant les formats MIME que le client peut lire",
+      "alt": [
+        "Liste pondérée des types MIME que le client préfère recevoir"
+      ],
+      "fact": "Le poids « q » d'une préférence va de 0 à 1, et vaut 1 quand il est omis."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "SAMESITE",
+      "clue": "Attribut de cookie qui limite son envoi lors des requêtes venant d'un autre site",
+      "alt": [
+        "Réglage d'un cookie qui vaut `Strict`, `Lax` ou `None`, utile contre les attaques CSRF"
+      ],
+      "fact": "Chrome et Edge traitent un cookie sans cet attribut comme `Lax`, pas tous les navigateurs."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "APIKEY",
+      "clue": "Secret long qui identifie l'application appelante, sans dire quel utilisateur agit",
+      "alt": [
+        "Jeton statique et long, propre à une application, envoyé dans un en-tête HTTP dédié"
+      ],
+      "fact": "Une clé transmise dans une URL finit souvent dans les journaux d'accès du serveur."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 10,
+      "answer": "BROTLI",
+      "clue": "Algorithme de compression récent, plus efficace que DEFLATE sur le texte, codé `br`",
+      "alt": [
+        "Compression moderne proposée dans `Accept-Encoding`, souvent servie en HTTPS"
+      ],
+      "fact": "Le codage de compression `br` est pris en charge par les navigateurs modernes."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 7,
+      "answer": "ALPHA",
+      "clue": "Canal de transparence d'une couleur, dernier nombre de `rgba()`",
+      "alt": [
+        "Opacité d'une couleur : 0 pour invisible, 1 pour opaque"
+      ],
+      "fact": "En CSS moderne, `rgb()` accepte aussi ce canal après un slash : `rgb(0 0 0 / 50%)`."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 1,
+      "answer": "GZIP",
+      "clue": "Compression DEFLATE historique, la plus répandue sur les serveurs web",
+      "alt": [
+        "Format de fichier `.gz` : même DEFLATE, enveloppé d'un en-tête et d'une somme de contrôle"
+      ],
+      "fact": "Le format de fichier .gz ajoute une somme de contrôle CRC-32 pour détecter les erreurs."
     }
   ]
 }

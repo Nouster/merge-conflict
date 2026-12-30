@@ -1,45 +1,46 @@
 ---
 mot: HELM
 titre: Helm
-niveau: 3
-voir_aussi: [KUBERNETES, YAML, SECRET]
+niveau: 2
+voir_aussi: []
 docs:
-  - titre: Documentation Helm
-    url: https://helm.sh/fr/docs/
+- titre: Documentation Helm
+  url: https://helm.sh/docs/
 defis:
-  - affirmation: "On peut mettre des secrets en clair dans un `values.yaml` commité."
-    reponse: faux
-    explication: "Ils seraient dans Git."
-    phrase: "Mettre des secrets en clair dans `values.yaml` commité."
-  - affirmation: "`helm template` montre ce qui sera réellement déployé."
-    reponse: vrai
-    explication: "Utile quand les modèles ont beaucoup de conditions."
-    phrase: "Des modèles truffés de conditions : plus personne ne sait ce qui sera déployé (`helm template` pour le voir)."
+- affirmation: Helm permet de revenir à une révision précédente d'une release.
+  reponse: vrai
+  explication: Le chart et ses values font foi.
+  phrase: Le chart et ses values font foi
+- affirmation: Helm conserve toujours les retouches faites à la main avec kubectl.
+  reponse: faux
+  explication: La prochaine mise à jour peut écraser le changement.
+  phrase: 'Modifier les ressources à la main : la prochaine mise à jour peut écraser le changement.'
 ---
 
 ## Définition
 
-**Helm** est le **gestionnaire de paquets de Kubernetes** : un *chart* regroupe des modèles de fichiers YAML et des valeurs par défaut. On installe ou met à jour une application entière en une commande, en ne changeant que les valeurs.
+Helm est **le gestionnaire de paquets de Kubernetes**. Un chart regroupe des manifestes paramétrables qu'on installe, met à jour et annule d'un bloc.
 
 ## Analogie
 
-Un plan de meuble en kit avec options : même notice, mais on choisit la couleur et le nombre d'étagères.
+Un meuble en kit avec sa notice et des options au choix.
 
 ## En pratique
 
 ```bash
-helm install api ./chart --set replicas=3 --set image.tag=1.4.0
-helm upgrade api ./chart --set image.tag=1.4.1
-helm rollback api 1        # revenir à la première révision
+helm create demo
+helm template demo ./demo   # rendu sans installer
+helm upgrade --install web ./demo
+helm history web
+helm rollback web 1
 ```
 
 ## Pièges courants
 
-- Mettre des secrets en clair dans `values.yaml` commité.
-- Des modèles truffés de conditions : plus personne ne sait ce qui sera déployé (`helm template` pour le voir).
+- Modifier les ressources à la main : la prochaine mise à jour peut écraser le changement.
+- Mettre un mot de passe dans values.yaml commité : il faut un gestionnaire de secrets.
 
 ## À retenir
 
-- Paquets d'applications Kubernetes (charts).
-- Mêmes modèles, valeurs différentes.
-- `upgrade` et `rollback` par révision.
+- Le chart et ses values font foi
+- Chaque mise à jour crée une révision

@@ -4,6 +4,80 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## v2.6.0 · Career Line & Cherry-pick
+
+- feat: a small "FR" badge now tells you when the expected word is French; all other answers are in English
+- feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does
+- feat: The final merge is now a fill-the-gaps puzzle: golden letters you found are already placed, you earn up to 3 000 points for guessing the rest and 1 000 for finishing the grid, and leaderboards start over
+- feat: Once the final word is in, you press "Merge pull request" yourself, with the story behind the word and an example to read first
+- fix: Words that did not belong to their branch (such as agile ceremonies in DevOps or Docker terms in Git) have been replaced, the grids concerned were rebuilt, and more than 850 overly general clues, Hotfix ones included, now speak about their branch
+- fix: On phones, a clue written as code is now fully visible on a cell shared by two words
+- feat: Everything that unfolds now shows the same round chevron, pointing down when closed and up when open
+- feat: Every chip in Setup now shows its universe, and a new tab lets you pick and plug chips by universe
+- feat: A tab bar brings Branches, Notions and Setup one tap away, and tells you when a new chip is within reach
+- feat: The home map now shows every grid as a dot you can tap, with what you can still win and your progress towards the next exam
+- feat: Branch stickers are gone, along with their screen: your progress now lives on the home graph, your career line and the promotion exams
+- feat: All 15 Security grids are rebuilt: 32 words each, many more crossings and cascades, fill-in letters at the start and English answers
+- feat: When a grid unlocks a promotion exam, the end screen now announces it: your career card turns gold and the command becomes the exam, with your next grid one tap away. Pass or fail, the game then takes you back to that grid, even after unlocking a new universe
+- feat: All 15 Infrastructure as Code grids are rebuilt: 32 words or so each, many more crossings and cascades, and many new notions to learn, with their cards
+- feat: The Notions pipeline never runs dry: replay it as often as you like, new notions first, then the ones you have not seen for the longest time, with a different wording. Every 5 correct answers give you a ◆, reviews included, and your reserve has no limit. A perfect build now fuses its 5 ✓ into that ◆, and a button takes you straight to your next grid
+- feat: The git log is now easy to read: one card per word found, with its "Did you know?" in large text. Tap a card to open it, and "git show" to read the notion
+- fix: In your profile, the latest notions now show "git show" instead of an arrow, so it is clear that a tap opens a card
+- fix: The end screen no longer shows a Notions button: it stays focused on your next grid, and notions are still one tap away on the home screen
+- fix: When a promotion exam is refused, each word to review now has a clear "git show" button that opens its card, and the results of a notions test are easier to read: "git push" is the only button left
+- fix: On the home screen, every fold arrow now sits at the right edge of its row, on phone and computer
+- feat: You can now tap or click the "merge commits" bubble to hide it when it covers cells; it comes back when you return to the word
+- feat: Debugs ◆ are easier to earn and to follow: 5 words in a row now give you one (it took 8), the gauge fills up word after word, and using a hint no longer breaks your combo. The linter now costs a ◆ and never points
+- fix: A grid no longer stays open when its last words are already filled in by the words crossing them: once the final merge is found, they commit themselves, with their points, and the grid ends. And if you fill every cell but forget a commit, the game now takes you to the word that is waiting for it
+- fix: Every grid has been proofread: more than 800 clues and 170 "Did you know?" facts are corrected or clearer, and far fewer clues give the answer away or fit two words. 13 exam snippets and about 85 notion cards are fixed too, and the pitfalls on more than 300 Spring cards now say what is wrong and why
+- fix: Clearer words in two grids: an odd answer is gone from the first Git grid, and two misleading clues are rewritten
+- fix: When you look back at a finished grid, the results and "git log" buttons now stay at the bottom of your phone screen, the results button stands out, and the back arrow returns to your results instead of the home screen
+- feat: On your profile, each promotion exam now stands as a boss on your career line, with your 5 latest notions on the way to the next one: tap a word to read it again
+- feat: The end screen now shows where you stand in your career; when you learn new words, it first lights up and hooks them onto the line to your next exam
+- feat: Grids now start with a few letters in place, so you always have somewhere to begin: 10 words at level 1, 8 at level 2 and 5 at level 3 (fewer on the smallest grids)
+- feat: Promotion exams now grow with your grade: 16 to 20 words at first, then 24 to 28, 32, and 40 for the final one. Words cross each other more, more errors are allowed, and the clock follows the number of words
+- fix: "git help" now shows the number of notions each grade really asks for: it grows with the game, so the Alternant·e exam now opens at 60 notions
+- feat: All 15 Spring Boot grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
+- feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
+- feat: OOP level 2 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
+- feat: OOP level 3 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers in code-only clues
+- feat: SQL level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: SQL level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
+- feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
+- feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
+- feat: All 15 Web & API grids are rebuilt: 32 words each, many more crossings and cascades, now with HTML, CSS and JavaScript, English answers
+- feat: All Design patterns grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated within a level
+- feat: DevOps grids are rebuilt on all three levels: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: Tests & quality grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: Git grids are rebuilt at all three levels: 32 words each, many more crossings and cascades, English answers and almost no word repeated from one grid to the next
+- feat: A new point scale for the bigger grids: each word is worth half as much, the final merge keeps its value and stays the biggest win, a ×3 streak pays every 4 words, and the "few errors" check allows 3 errors on grids of more than 20 words. Best scores, points history, Setup chips and leaderboards start again from zero; notions, grades and checks are kept
+- feat: Promotion exams now open at a steadier pace: every notion you unlock counts, even with a token or taken from the git log, and the final exam no longer asks for every notion of the game (a grade you already have is kept)
+- feat: Setup chips cost half as much
+- fix: The music no longer stays fast while your combo holds: it speeds up for a few seconds at each new combo step, then settles back
+- feat: After a grid, the back arrow now shows your filled grid again, with its git log and "Did you know?" facts, and a new home button sits under the results
+- feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame
+- feat: A lighter grid screen: the level rules text is gone, and on phones the clue lists under the grid are gone too
+- fix: On phones, the help bubbles for score, combo, tokens and errors now wrap their text instead of spilling off the screen
+- fix: Tapping anywhere outside the final merge entry now cancels it and brings you back to the clue and keyboard, and the letters you typed are still there when you reopen it
+
+- feat: Object-oriented level 3 clues are now pure code: commands, code and terminal output, with `___` marking the missing word
+- fix: The home music now carries on, softly muffled, in Profile, Stats, Settings and Patch notes instead of cutting out
+- fix: Profile: without a grade, the Stagiaire step now offers `git init` to do the tutorial, instead of an exam button that did nothing
+- feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion
+- feat: Every word you find on your own now cherry-picks a free letter into another word, and reaching a ×3 combo sends three at once, with a note that climbs with your combo
+- feat: When a free letter leaves a word with only one empty cell, that cell drops, shakes the grid around it, and a frame keeps the word in sight until you find it
+- feat: A golden cell you find is pressed like a key and bounces back, and "merge final" answers, with a note that climbs with each golden letter. The cherry-pick effect and these sounds follow the Cascade chip of your Setup
+- fix: After the tutorial, the last hint sits above your branches and just closes, so you pick a grid when you want. The menu tip now waits until your first grid
+- fix: Git is now the first branch, so you carry on where the tutorial left off
+- feat: Some words are now locked behind a merge conflict: find the words crossing them to free them
+- feat: The locked word now has its own look and sound in each universe of your Setup
+- feat: On a crossing square, the clue now shows both word numbers: tap one to pick the direction and jump to its first empty letter.
+- fix: The intro button now looks like the rest of the game: "$ jouer" replaces the green button
+- feat: a "Retour aux branches" button takes you home from every end screen, and "git switch" now always leads to your next grid, even on another branch.
+
 ## v2.5.0 · Promotion Exams & New Worlds
 
 - feat: The Setup now shows the chips of the secret worlds you have not won yet, locked, marked as exam grid rewards

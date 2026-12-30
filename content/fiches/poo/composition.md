@@ -2,7 +2,7 @@
 mot: COMPOSITION
 titre: Composition
 niveau: 3
-voir_aussi: [AGREGATION, HERITAGE, DELEGATION, COUPLAGE]
+voir_aussi: [INHERITANCE, COUPLING]
 docs:
   - titre: Wikipédia – Object composition
     url: https://en.wikipedia.org/wiki/Object_composition

@@ -4,140 +4,73 @@
   "title": "JPA et transactions",
   "branch": "feat/stockage",
   "seed": 390,
-  "dense": true,
-  "mystery": {
-    "answer": "PERSISTANCE",
-    "clue": "Conserver les données au-delà de la vie du programme, dans une base.",
-    "fact": "JPA signifie « Java Persistence API » : le mot est dans son nom."
-  },
+  "mystery": {"answer": "PERSISTENCE", "clue": "`@___Context` : injecte l'`EntityManager` qui enregistre les objets en base.", "fact": "JPA signifie « Java Persistence API » : le mot est dans son nom."},
   "words": [
-    {
-      "answer": "JPA",
-      "clue": "Spécification Java de la persistance : on annote des classes qui se lient à la base.",
-      "alt": [
-        "`jakarta.persistence` : le paquet de ses annotations."
-      ],
-      "fact": "Hibernate en est l'implémentation par défaut dans Spring Boot."
-    },
-    {
-      "answer": "ENTITY",
-      "clue": "Classe `@___` dont chaque instance correspond à une ligne de table.",
-      "alt": [
-        "Elle doit avoir un identifiant `@Id` et un constructeur sans argument."
-      ],
-      "fact": "Jusqu'à Spring Boot 2, ses annotations venaient de `javax.persistence`, puis de `jakarta`."
-    },
-    {
-      "answer": "REPOSITORY",
-      "clue": "Interface qui offre `save` et `findById` sans écrire une ligne de SQL.",
-      "alt": [
-        "Spring Data génère l'implémentation de cette interface au démarrage."
-      ],
-      "fact": "Spring Data fabrique l'implémentation au démarrage : aucune classe à écrire."
-    },
-    {
-      "answer": "CRUD",
-      "clue": "Les quatre opérations de base sur une donnée : créer, lire, modifier, supprimer.",
-      "alt": [
-        "`save`, `findById`, `deleteById` : trois d'entre elles."
-      ],
-      "fact": "Le sigle reprend les quatre mots anglais : Create, Read, Update, Delete."
-    },
-    {
-      "answer": "DATASOURCE",
-      "clue": "Objet qui fournit les connexions à la base : URL, utilisateur, mot de passe.",
-      "alt": [
-        "`spring.___.url=jdbc:h2:mem:test` : sa propriété d'URL."
-      ],
-      "fact": "Spring Boot le configure seul à partir des propriétés `spring.datasource.*`."
-    },
-    {
-      "answer": "HIBERNATE",
-      "clue": "Implémentation de JPA par défaut dans Spring Boot : elle traduit les entités en SQL.",
-      "alt": [
-        "`spring.jpa.___.ddl-auto=update` : réglage qui crée ou modifie les tables."
-      ],
-      "fact": "`ddl-auto=update` aide en développement, mais déconseillé en production."
-    },
-    {
-      "answer": "TABLE",
-      "clue": "Structure de la base dont chaque ligne est une instance d'une entité.",
-      "alt": [
-        "`@___(name = \"chats\")` : nomme la structure liée à l'entité."
-      ],
-      "fact": "Sans cette annotation, son nom vient de celui de la classe."
-    },
-    {
-      "answer": "TRANSACTION",
-      "clue": "Ensemble d'opérations en base qui réussissent toutes ou sont toutes annulées.",
-      "alt": [
-        "Un virement débite un compte et en crédite un autre : les deux, ou rien."
-      ],
-      "fact": "`@Transactional` s'appuie sur un proxy : un appel interne le contourne."
-    },
-    {
-      "answer": "CASCADE",
-      "clue": "Propagation d'une opération d'une entité à ses entités liées : `persist`, `remove`.",
-      "alt": [
-        "`@OneToMany(___ = ALL)` : sauver le parent sauve aussi ses enfants."
-      ],
-      "fact": "`ALL` mal placé peut supprimer bien plus que prévu."
-    },
-    {
-      "answer": "FLYWAY",
-      "clue": "Outil de migration : applique dans l'ordre des scripts SQL versionnés `V1__...sql`.",
-      "alt": [
-        "Dossier `db/migration` : il y lit `V1__init.sql`, `V2__ajout.sql`."
-      ],
-      "fact": "Il refuse de démarrer si on modifie un script déjà appliqué."
-    },
-    {
-      "answer": "JPQL",
-      "clue": "Langage de requête de JPA qui interroge les entités, pas les tables.",
-      "alt": [
-        "`SELECT c FROM Chat c WHERE c.age > 3` : requête sur des classes."
-      ],
-      "fact": "Il s'écrit avec des noms de classes et d'attributs Java, pas de colonnes."
-    },
-    {
-      "answer": "FETCH",
-      "clue": "Stratégie de chargement d'une relation : tout de suite ou à la demande.",
-      "alt": [
-        "`@ManyToOne(___ = LAZY)` : quand charger l'entité liée."
-      ],
-      "fact": "`@ManyToOne` charge tout de suite par défaut, `@OneToMany` à la demande."
-    },
-    {
-      "answer": "RELATION",
-      "clue": "Lien entre deux entités : `@OneToMany`, `@ManyToOne`, `@ManyToMany`.",
-      "alt": [
-        "Un chat a un propriétaire, un propriétaire a plusieurs chats."
-      ],
-      "fact": "Une relation bidirectionnelle a un côté propriétaire, qui porte la clé étrangère."
-    },
-    {
-      "answer": "MAPPEDBY",
-      "clue": "Attribut qui désigne, côté inverse d'une relation, le champ qui porte la clé étrangère.",
-      "alt": [
-        "`@OneToMany(___ = \"proprietaire\")` : l'autre côté tient la clé étrangère."
-      ],
-      "fact": "Sans lui, JPA crée une table de jointure en trop."
-    },
-    {
-      "answer": "AUDITING",
-      "clue": "Suivi automatique de qui a créé ou modifié une ligne, et quand : `@CreatedDate`.",
-      "alt": [
-        "`@EnableJpa___` active le remplissage des dates de création et de modification."
-      ],
-      "fact": "`@LastModifiedBy` demande de fournir l'utilisateur courant."
-    },
-    {
-      "answer": "PROJECTION",
-      "clue": "Ne lire que certains champs d'une entité : une interface ou un record les décrit.",
-      "alt": [
-        "`interface ChatNom { String getNom(); }` : seule la colonne `nom` est lue."
-      ],
-      "fact": "Évite de charger une entité entière quand deux colonnes suffisent."
-    }
+    {"answer": "BINDING", "clue": "En anglais : ce que fait `@ConfigurationProperties` entre les clés `mail.*` et les champs.", "alt": ["En anglais : ce qui convertit `mail.port=25` en entier typé dans un objet Java."], "fact": "Un `port=abc` pour un `int` provoque une `BindException` au démarrage."},
+    {"answer": "MAVEN", "clue": "Outil qui lit le `pom.xml`, télécharge les dépendances et compile le projet.", "alt": ["`./mvnw package` : la commande qui construit le jar avec cet outil."], "fact": "Gradle est l'alternative : même rôle, avec un script `build.gradle` au lieu d'un XML."},
+    {"answer": "BEFORE", "clue": "Type de conseil AOP exécuté juste avant la méthode ciblée, posé par une annotation", "alt": ["Conseil qui s'exécute avant l'appel, sans pouvoir modifier la valeur de retour"], "fact": "Ce conseil ne peut pas modifier la valeur de retour de la méthode ciblée."},
+    {"answer": "BASIC", "clue": "`.http___(withDefaults())` : identifiants en Base64 avec Spring Security", "alt": ["`___AuthenticationFilter` : filtre Spring qui décode un `Authorization` en Base64"], "fact": "Les identifiants ne sont qu'encodés en Base64 : il faut toujours utiliser HTTPS."},
+    {"answer": "EAGER", "clue": "Se dit d'un bean créé dès le démarrage : le mode des singletons par défaut.", "alt": ["Contraire de `lazy` : le bean est créé au lancement, où ses erreurs éclatent."], "fact": "Le mot veut dire « impatient » : le bean est prêt avant la première requête."},
+    {"answer": "COMMIT", "clue": "Ce que `@Transactional` fait quand la méthode se termine sans exception", "alt": ["`@___` : dans un test Spring, garde les écritures au lieu de les annuler"], "fact": "Dans Spring, une méthode @Transactional valide automatiquement à sa sortie normale."},
+    {"answer": "JAVA", "clue": "Langage orienté objet dont Spring est écrit, exécuté sur une JVM", "alt": ["Langage et plateforme dont l'écosystème porte Spring, Hibernate et Maven"], "fact": "Spring Boot 3 exige au minimum la version 17 du langage."},
+    {"answer": "BASELINE", "clue": "`spring.flyway.___-on-migrate` : adopte une base existante sans tout rejouer", "alt": ["`spring.flyway.___-version` : numéro de départ d'une base déjà remplie"], "fact": "Flyway ignore les scripts dont le numéro est inférieur ou égal à cette version."},
+    {"answer": "ASSERTJ", "clue": "Bibliothèque de vérifications en chaîne, incluse dans le starter de test de Spring Boot.", "alt": ["`org.___.core.api` : le paquet de cette bibliothèque, fournie avec le starter de test."], "fact": "Ses messages d'échec sont plus détaillés que ceux d'un simple test d'égalité."},
+    {"answer": "FAKE", "clue": "Doublure de test qui fonctionne vraiment : un repository Spring en mémoire", "alt": ["Doublure codée à la main avec une `HashMap`, à la place d'un repository JPA"], "fact": "Un dépôt qui stocke dans une Map permet de tester sans base de données."},
+    {"answer": "CRITERIA", "clue": "API JPA qui construit des requêtes avec des objets Java, plutôt qu'avec des chaînes", "alt": ["Constructeur de requêtes typé, avec un objet dédié aux clauses where et select"], "fact": "Ses appels sont du Java ordinaire, donc le compilateur vérifie leur syntaxe."},
+    {"answer": "DESTROY", "clue": "Dernière étape de la vie d'un bean : on libère connexions et fichiers.", "alt": ["`@Pre___` : la méthode marquée est appelée avant la fermeture du bean."], "fact": "Pas appelée pour les beans prototype : le conteneur ne les suit plus."},
+    {"answer": "JDBC", "clue": "API Java standard pour envoyer du SQL à une base, sous la couche JPA", "alt": ["Couche la plus basse d'accès aux données, où l'on gère PreparedStatement et ResultSet"], "fact": "Hibernate s'appuie sur cette API en dessous, via le pilote de la base."},
+    {"answer": "AROUND", "clue": "Conseil AOP qui englobe la méthode ciblée : il décide de l'appeler et de son résultat", "alt": ["Type de conseil le plus puissant, avec un ProceedingJoinPoint pour appeler la méthode"], "fact": "Il doit appeler proceed() pour exécuter réellement la méthode ciblée."},
+    {"answer": "UUID", "clue": "`GenerationType.___` : clé JPA de 128 bits, générée sans séquence", "alt": ["`${random.___}` : Spring Boot tire un identifiant de 36 caractères"], "fact": "Générés côté application, ces identifiants n'exigent pas de séquence en base."},
+    {"answer": "LIQUIBASE", "clue": "Outil de migrations de schéma qui versionne ses changements dans un fichier de changelog", "alt": ["Alternative à Flyway : les changements sont décrits en XML, YAML, JSON ou SQL"], "fact": "Spring Boot l'exécute au démarrage s'il est présent sur le classpath."},
+    {"answer": "JSONPATH", "clue": "`.andExpect(___(\"$.nom\").value(\"Felix\"))` : lit la réponse dans MockMvc", "alt": ["`___(\"$[0].id\").exists()` : cible un champ de la réponse dans un test Spring"], "fact": "Les tests MockMvc utilisent cette syntaxe pour vérifier le contenu d'une réponse JSON."},
+    {"answer": "FORM", "clue": "`.___Login()` : connexion Spring Security par une page avec des champs", "alt": ["`<___ th:action=\"@{/chats}\" method=\"post\">` : saisie envoyée à Spring"], "fact": "Spring lie automatiquement les champs envoyés à un objet Java du contrôleur."},
+    {"answer": "PROBLEM", "clue": "`N+1 ___` : une requête pour lister les parents, puis une autre pour chaque parent", "alt": ["`N+1 ___` : piège de performance où le lazy loading multiplie les requêtes SQL"], "fact": "Un fetch join ou un @EntityGraph permet de charger les relations en une seule requête."},
+    {"answer": "COMMAND", "clue": "`___LineRunner` : bean Spring Boot exécuté juste après le démarrage", "alt": ["`@___` : avec Spring Shell, rend une méthode exécutable au clavier"], "fact": "Le patron de conception du même nom encapsule une action dans un objet."},
+    {"answer": "PROJECTION", "clue": "Ne lire que certains champs d'une entité : une interface ou un record les décrit.", "alt": ["`interface ChatNom { String getNom(); }` : seule la colonne `nom` est lue."], "fact": "Évite de charger une entité entière quand deux colonnes suffisent."},
+    {"answer": "RUN", "clue": "Méthode statique qui démarre le contexte Spring Boot depuis le main", "alt": ["Méthode qui lance l'application et renvoie son contexte de conteneur"], "fact": "Elle renvoie le ConfigurableApplicationContext, utile pour les tests."},
+    {"answer": "BODY", "clue": "`@Request___` : Spring convertit le JSON reçu en objet Java", "alt": ["`.retrieve().___(Chat.class)` : lit le contenu reçu avec `RestClient`"], "fact": "Une requête GET n'a normalement pas de corps, à la différence d'un POST."},
+    {"answer": "OIDC", "clue": "`___User` : utilisateur Spring Security connecté grâce à un `id_token`", "alt": ["`___IdToken` : classe Spring des informations d'identité ajoutées à OAuth2"], "fact": "Spring Security la gère via le starter oauth2-client, avec le scope openid."},
+    {"answer": "DATE", "clue": "`spring.mvc.format.___` : motif des jours sans heure reçus par Spring", "alt": ["`@___TimeFormat` : dit à Spring comment lire un jour reçu en paramètre"], "fact": "Pour l'horodatage complet, on préfère TIMESTAMP ou Instant."},
+    {"answer": "CONSOLE", "clue": "`spring.h2.___.enabled=true` : page web pour explorer la base de dev", "alt": ["Là où Spring Boot affiche sa bannière et ses messages au lancement"], "fact": "Elle est désactivée par défaut dans Spring Boot, pour éviter une exposition."},
+    {"answer": "DIRTY", "clue": "Détection automatique des entités modifiées, sans appel explicite à save", "alt": ["Mécanisme JPA qui compare l'état chargé à l'état actuel avant le flush"], "fact": "Hibernate compare les valeurs au flush et émet un UPDATE pour les différences."},
+    {"answer": "GZIP", "clue": "`Content-Encoding` obtenu avec `server.compression.enabled=true` sur Tomcat", "alt": ["Spring et `chain.compressed=true` : fichiers prêts en Brotli (`br`) ou en ___"], "fact": "Spring Boot peut compresser les réponses avec server.compression.enabled=true."},
+    {"answer": "ZIP", "clue": "Format d'archive sur lequel repose le jar exécutable de Spring Boot", "alt": ["start.spring.io te livre le projet généré dans une archive de ce format"], "fact": "La bibliothèque standard Java sait lire et écrire ces archives sans outil externe."},
+    {"answer": "MAP", "clue": "Structure Java qui associe une clé unique à une valeur", "alt": ["Collection de paires clé-valeur, sans doublon de clé"], "fact": "Ajouter une clé déjà présente remplace l'ancienne valeur, avec la méthode put."},
+    {"answer": "SORT", "clue": "`___.by(\"nom\")` : critère d'ordre passé à un repository Spring Data", "alt": ["`?___=nom,desc` : paramètre que `Pageable` lit pour ordonner"], "fact": "Dans une requête, ce critère s'ajoute à Pageable pour trier les pages."},
+    {"answer": "OPTIMISTIC", "clue": "`Object___LockingFailureException` : `@Version` a détecté un conflit", "alt": ["`LockModeType.___` : JPA vérifie la version sans bloquer la ligne"], "fact": "En JPA, un conflit de version lève une exception qu'il faut gérer, souvent par une relecture."}
+  ],
+  "layout": [
+    "15 0 across BINDING",
+    "14 8 across MAVEN",
+    "8 2 across BEFORE",
+    "8 2 down BASIC",
+    "8 7 down EAGER",
+    "1 7 down COMMIT",
+    "11 9 down JAVA",
+    "11 11 down BASELINE",
+    "0 1 down ASSERTJ",
+    "0 0 across FAKE",
+    "12 2 across CRITERIA",
+    "0 10 down DESTROY",
+    "11 9 across JDBC",
+    "9 7 across AROUND",
+    "8 10 down UUID",
+    "10 0 down LIQUIBASE",
+    "6 1 across JSONPATH",
+    "5 9 across FORM",
+    "18 6 across PROBLEM",
+    "3 12 down COMMAND",
+    "6 5 down PROJECTION",
+    "4 1 across RUN",
+    "0 8 across BODY",
+    "1 4 across OIDC",
+    "15 3 down DATE",
+    "2 3 down CONSOLE",
+    "0 5 down DIRTY",
+    "15 6 down GZIP",
+    "16 6 across ZIP",
+    "14 8 down MAP",
+    "17 0 across SORT",
+    "3 3 across OPTIMISTIC"
   ]
 }

@@ -5,228 +5,452 @@
   "grid": 2,
   "title": "Écrire un workflow",
   "branch": "ci/yaml",
-  "dense": true,
-  "width": 12,
-  "height": 14,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "DECLENCHEUR",
-    "clue": "`on: push` : l'événement qui met un workflow en route, comme un push ou une PR.",
-    "fact": "Un même workflow peut en écouter plusieurs à la fois : push, pull request, horaire, bouton manuel.",
+    "answer": "AUTOMATION",
+    "clue": "Faire exécuter par des machines les tâches répétitives, à la place des humains.",
+    "fact": "Une tâche manuelle répétée est une source d'oublis : le script, lui, n'oublie pas.",
     "cells": [
       [
-        1,
-        6
-      ],
-      [
-        8,
-        0
+        0,
+        4
       ],
       [
         11,
-        6
-      ],
-      [
-        4,
-        11
-      ],
-      [
-        4,
         4
       ],
       [
-        13,
-        3
-      ],
-      [
-        1,
-        3
-      ],
-      [
-        1,
-        4
-      ],
-      [
-        1,
-        9
-      ],
-      [
-        7,
-        7
+        5,
+        12
       ],
       [
         5,
         0
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        17,
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
+      "row": 0,
       "col": 2,
-      "answer": "SCHEDULE",
-      "clue": "`on: ___` : lancer une automatisation à heure fixe, sans attendre un push.",
+      "answer": "SPAN",
+      "clue": "Une étape chronométrée à l'intérieur d'une trace distribuée.",
       "alt": [
-        "Événement GitHub pour une tâche planifiée, comme un build de nuit."
+        "Trace : un arbre dont chaque nœud est un ___ avec début et durée."
       ],
-      "fact": "GitHub peut retarder ces lancements aux heures chargées, et les coupe sur un dépôt inactif."
+      "fact": "OpenTelemetry relie chacun à son parent grâce à des identifiants."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "LABEL",
+      "clue": "Étiquette posée sur une issue ou un conteneur pour le classer.",
+      "alt": [
+        "`runs-on: [self-hosted, gpu]` : `gpu` en est une."
+      ],
+      "fact": "Sur un runner auto-hébergé, elles orientent les jobs vers la bonne machine."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "MINOR",
+      "clue": "Deuxième chiffre d'une version : nouveauté compatible.",
+      "alt": [
+        "`2.4.1` devient `2.5.0` : quel numéro a augmenté, en anglais ?"
+      ],
+      "fact": "Avec SemVer, l'augmenter remet le numéro de correctif à zéro."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 3,
-      "col": 7,
-      "answer": "ETAPE",
-      "clue": "`steps:` en liste plusieurs, exécutées dans l'ordre, l'une après l'autre.",
+      "row": 4,
+      "col": 2,
+      "answer": "VERSION",
+      "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
       "alt": [
-        "Si l'une d'elles échoue, les suivantes du même job ne sont pas lancées."
+        "`node --___` affiche ce numéro."
       ],
-      "fact": "Chacune peut avoir un nom (`name:`) qui s'affiche dans les logs."
+      "fact": "Deux livraisons différentes ne doivent jamais porter le même."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 3,
-      "answer": "NEEDS",
-      "clue": "`___: build` : ce job attend que le job build ait réussi.",
+      "row": 5,
+      "col": 9,
+      "answer": "UNIT",
+      "clue": "Les ___ tests : isolés et rapides, la CI les lance à chaque commit.",
       "alt": [
-        "Sans cette clé, les jobs d'un même fichier tournent tous en parallèle."
+        "`- name: Run ___ tests` : l'étape sans base ni réseau, avant l'intégration."
       ],
-      "fact": "Si le job attendu échoue, le suivant est sauté, sauf condition contraire."
+      "fact": "La pyramide des tests en recommande beaucoup, à la base."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 7,
+      "row": 6,
       "col": 0,
-      "answer": "CRON",
-      "clue": "`'0 6 * * 1'` : la syntaxe qui lance une automatisation chaque lundi à 6 h (UTC).",
+      "answer": "WASTE",
+      "clue": "En démarche lean, tout ce qui consomme du temps sans apporter de valeur.",
       "alt": [
-        "Cinq champs : minute, heure, jour du mois, mois, jour de la semaine."
+        "Attentes, reprises et travail inutile : en anglais, ce gaspillage."
       ],
-      "fact": "Le nom viendrait de Chronos, le temps en grec ; l'outil existe sous Unix depuis les années 1970."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 8,
-      "col": 5,
-      "answer": "JOB",
-      "clue": "Un fichier GitHub en contient un ou plusieurs ; chacun a sa propre machine.",
-      "alt": [
-        "Groupe d'étapes qui tourne sur une même machine, du début à la fin."
-      ],
-      "fact": "Deux d'entre eux ne partagent pas de fichiers : il faut passer par un artefact."
+      "fact": "Le lean en compte plusieurs familles, héritées de l'usine Toyota."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 11,
-      "col": 5,
-      "answer": "ACTIONS",
-      "clue": "GitHub ___ : le service d'intégration continue intégré à GitHub.",
+      "row": 7,
+      "col": 8,
+      "answer": "FLOW",
+      "clue": "Le lean le veut continu : le travail avance sans attendre, du code à la production.",
       "alt": [
-        "L'onglet d'un dépôt GitHub où l'on voit tourner les workflows."
+        "La première des Three Ways du DevOps porte sur ce mouvement de gauche à droite."
       ],
-      "fact": "Le service est sorti en 2019 ; il est gratuit pour les dépôts publics."
+      "fact": "Limiter le travail en cours est le moyen le plus sûr de l'accélérer."
     },
     {
-      "number": 14,
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "RATE",
+      "clue": "Fonction PromQL qui transforme un compteur en valeur par seconde.",
+      "alt": [
+        "`sum(___(http_requests_total[5m]))`"
+      ],
+      "fact": "Elle gère toute seule la remise à zéro d'un compteur au redémarrage."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "DOMAIN",
+      "clue": "Nom comme `acme.io` qu'un Ingress ou un CNAME dirige vers le service déployé.",
+      "alt": [
+        "GitHub Pages : « Custom ___ » pour publier sur sa propre adresse."
+      ],
+      "fact": "`example.com` est réservé aux exemples : personne ne peut l'acheter."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "USES",
+      "clue": "Clé d'une étape qui appelle une action existante.",
+      "alt": [
+        "`- ___: actions/checkout@v4`"
+      ],
+      "fact": "Une étape a soit cette clé, soit `run`, pas les deux."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "TLS",
+      "clue": "Protocole qui chiffre les échanges, successeur de SSL.",
+      "alt": [
+        "C'est lui qui se cache derrière le cadenas HTTPS."
+      ],
+      "fact": "Sa version 1.3 ouvre une connexion avec un seul aller-retour."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 13,
-      "col": 1,
-      "answer": "RUNSON",
-      "clue": "`___: windows-latest` : choisit le système de la machine qui exécute le job.",
+      "col": 0,
+      "answer": "PROD",
+      "clue": "Abréviation courante de l'environnement des vrais utilisateurs.",
       "alt": [
-        "Clé obligatoire de chaque job : sur quel type de machine le lancer."
+        "`NODE_ENV=___uction` : ses quatre premières lettres."
       ],
-      "fact": "Une machine neuve est fournie à chaque job : rien ne reste du précédent."
+      "fact": "On évite d'y tester en premier : un bug y coûte cher."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 13,
+      "col": 9,
+      "answer": "TEST",
+      "clue": "Vérification automatique que le code fait ce qu'on attend.",
+      "alt": [
+        "`npm ___` lance ceux du projet."
+      ],
+      "fact": "En CI, un échec bloque la suite de la pipeline."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "PIP",
+      "clue": "Dans un Dockerfile Python : `RUN ___ install -r requirements.txt`.",
+      "alt": [
+        "`cache: '___'` avec `setup-python` évite de retélécharger les paquets à chaque run."
+      ],
+      "fact": "Un environnement virtuel évite de mélanger les versions entre projets."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "MACOS",
+      "clue": "Système des Mac, runner `___-latest`.",
+      "alt": [
+        "Seul ce runner permet de construire une application iOS."
+      ],
+      "fact": "Sur GitHub, ses minutes coûtent bien plus cher que celles de Linux."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "HOTFIX",
+      "clue": "Correctif urgent livré directement en production.",
+      "alt": [
+        "Branche ___ : partie de `main` pour réparer vite."
+      ],
+      "fact": "Il faut ensuite le reporter dans la branche de développement."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "REGISTRY",
+      "clue": "Serveur qui stocke et distribue des paquets ou des images.",
+      "alt": [
+        "`docker push ghcr.io/org/app` y envoie une image."
+      ],
+      "fact": "npmjs.org, Maven Central et Docker Hub en sont les plus connus."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 11,
-      "answer": "PIPELINE",
-      "clue": "Le chemin automatique du code : compiler, tester, puis livrer.",
+      "col": 2,
+      "answer": "SSL",
+      "clue": "Ancêtre de TLS, resté dans l'annotation `___-redirect` d'un Ingress NGINX.",
       "alt": [
-        "Toute la chaîne de jobs qu'un push met en route."
+        "Dans Nginx, `____certificate` pointe vers le fichier monté dans le conteneur."
       ],
-      "fact": "Le mot vient de l'industrie pétrolière : un tuyau où le produit avance d'étape en étape."
+      "fact": "Toutes ses versions sont aujourd'hui abandonnées au profit de TLS."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "NEEDS",
+      "clue": "Clé qui fait attendre un job jusqu'à la fin d'un autre.",
+      "alt": [
+        "`___: build` avant le job de déploiement."
+      ],
+      "fact": "Sans elle, les jobs d'un workflow partent en parallèle."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "USES",
-      "clue": "`- ___: actions/checkout@v4` : réutiliser un module tout fait dans une étape.",
+      "row": 0,
+      "col": 12,
+      "answer": "TARGET",
+      "clue": "Dossier où Maven écrit les fichiers produits.",
       "alt": [
-        "Mot-clé d'une étape qui appelle une action publiée, plutôt qu'une commande."
+        "`ls ___/` : on y trouve le `.jar` après le build."
       ],
-      "fact": "Épingler l'action sur une version (`@v4`) ou une empreinte évite qu'une mise à jour casse la CI."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "MATRICE",
-      "clue": "`java: [17, 21]` × `os: [linux, windows]` : quatre jobs lancés d'un coup.",
-      "alt": [
-        "Rejouer le même job sur plusieurs versions ou systèmes, combinés entre eux."
-      ],
-      "fact": "`fail-fast: false` laisse finir toutes les combinaisons même si l'une échoue."
+      "fact": "Il ne se committe pas : on l'ajoute au `.gitignore`."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 3,
+      "row": 2,
       "col": 3,
-      "answer": "INDENTATION",
-      "clue": "En YAML, c'est elle qui range une clé sous une autre : deux espaces de trop et ça casse.",
+      "answer": "ALERT",
+      "clue": "Message envoyé à l'équipe quand une mesure dépasse un seuil.",
       "alt": [
-        "Les espaces en début de ligne qui donnent sa structure à un fichier YAML."
+        "Elle réveille l'astreinte à trois heures du matin."
       ],
-      "fact": "YAML interdit les tabulations pour ça : seuls les espaces comptent."
+      "fact": "Trop d'alertes inutiles, et plus personne ne les lit."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "SETUPJAVA",
-      "clue": "`…/___@v4` avec `java-version: 21` : installe le JDK sur la machine du job.",
+      "row": 2,
+      "col": 8,
+      "answer": "MVN",
+      "clue": "Commande que l'on tape pour lancer Maven.",
       "alt": [
-        "Action officielle qui prépare le JDK, et peut aussi garder le cache Maven."
+        "`___ clean install` dans le terminal."
       ],
-      "fact": "Elle propose plusieurs distributions du JDK : Temurin, Zulu, Corretto…"
+      "fact": "Avec le wrapper du projet, on tape `./mvnw` à la place."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "OWNERSHIP",
+      "clue": "Une équipe est responsable de son service, du code à la production.",
+      "alt": [
+        "« You build it, you run it » résume ce principe."
+      ],
+      "fact": "La formule est attribuée à Werner Vogels, d'Amazon, en 2006."
     },
     {
       "number": 9,
       "dir": "down",
       "row": 5,
       "col": 9,
-      "answer": "WORKFLOW",
-      "clue": "Fichier YAML rangé dans le dossier `.github/` : une automatisation complète.",
+      "answer": "UPLOAD",
+      "clue": "Envoyer un fichier depuis le runner vers un stockage.",
       "alt": [
-        "Il contient un ou plusieurs jobs et dit quand les lancer."
+        "`actions/___-artifact` garde le résultat du build."
       ],
-      "fact": "Un dépôt peut en avoir plusieurs : un pour les tests, un autre pour publier."
+      "fact": "Un artefact permet de passer des fichiers d'un job à un autre."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "UBUNTU",
-      "clue": "Système Linux des machines fournies par GitHub dans la plupart des workflows.",
+      "row": 6,
+      "col": 2,
+      "answer": "SYNTAX",
+      "clue": "`___ error near unexpected token` : le script `bash` du job est mal écrit.",
       "alt": [
-        "`___-latest` : la valeur la plus courante pour choisir la machine d'un job."
+        "`bash -n deploy.sh` ne contrôle que cela, sans rien déployer."
       ],
-      "fact": "Les machines Linux démarrent plus vite et coûtent moins de minutes que Windows ou macOS."
+      "fact": "Un seul espace de travers suffit à casser un fichier YAML."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "GRADLE",
+      "clue": "Outil de build Java configuré en Groovy ou en Kotlin.",
+      "alt": [
+        "Android s'en sert pour construire les applications, avec des scripts Kotlin."
+      ],
+      "fact": "Il réutilise les résultats des tâches inchangées pour aller plus vite."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "WINDOWS",
+      "clue": "Système de Microsoft, proposé comme runner par `___-latest`.",
+      "alt": [
+        "Ses fins de ligne sont CRLF, contrairement à Linux."
+      ],
+      "fact": "Des chemins avec `\\` cassent souvent les scripts écrits pour Linux."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 5,
+      "answer": "SNAPSHOT",
+      "clue": "Version Maven en cours de travail, suffixe `-___`.",
+      "alt": [
+        "`1.3.0-___` : pas encore figée."
+      ],
+      "fact": "Maven retélécharge ces versions car leur contenu peut changer."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "STOP",
+      "clue": "Commande Docker qui arrête proprement un conteneur.",
+      "alt": [
+        "`docker ___ web` envoie SIGTERM puis attend."
+      ],
+      "fact": "Sans réponse après 10 secondes, Docker force l'arrêt avec SIGKILL."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "STATIC",
+      "clue": "Se dit d'un site publié en copiant ses fichiers, sans serveur d'application.",
+      "alt": [
+        "`actions/upload-pages-artifact` dépose les fichiers d'un site ___ à publier."
+      ],
+      "fact": "Peu de serveur, donc rapide, peu coûteux et difficile à pirater."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "REMOTE",
+      "clue": "Dépôt Git distant, souvent nommé `origin`.",
+      "alt": [
+        "`git ___ -v` les liste avec leurs adresses."
+      ],
+      "fact": "Un même dépôt local peut en avoir plusieurs."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "DOCS",
+      "clue": "Dossier `/___` que GitHub Pages peut publier depuis la branche `main`.",
+      "alt": [
+        "Le « ___ as code » : guides en Markdown, relus en PR, publiés par le pipeline."
+      ],
+      "fact": "Écrite à côté du code, elle se relit dans la même pull request."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 13,
+      "col": 12,
+      "answer": "TOKEN",
+      "clue": "Secret éphémère qu'un job reçoit pour agir sur le dépôt : `GITHUB____`.",
+      "alt": [
+        "`id-___: write` : le job CI s'authentifie au cloud sans mot de passe stocké."
+      ],
+      "fact": "Il expire à la fin du job : un voleur a peu de temps pour s'en servir."
     }
   ]
 }

@@ -39,7 +39,7 @@ test("la bande fantôme et ses deux rails tiennent à 360 px sans cacher la gril
 test("lien expiré à 360 px : message lisible, bouton de 44 px", async ({ page }) => {
   await playDuel(page, { get: { status: "expired", owner: "rebase_queen#2222" } });
   await expect(page.locator(".duel-msg p[role=status]")).toBeVisible();
-  const b = await page.getByRole("link", { name: "Accueil", exact: true }).boundingBox();
+  const b = await page.locator(".duel-msg").getByRole("link", { name: "Retour aux branches" }).boundingBox();
   expect(b!.height).toBeGreaterThanOrEqual(44);
 });
 

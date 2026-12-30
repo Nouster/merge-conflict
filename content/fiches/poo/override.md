@@ -1,8 +1,8 @@
 ---
 mot: OVERRIDE
-titre: Override
-niveau: 2
-voir_aussi: [REDEFINITION, SURCHARGE, SIGNATURE, EXTENDS]
+titre: "Redéfinir (override)"
+niveau: 1
+voir_aussi: [OVERLOAD, EXTENDS]
 docs:
   - titre: The Java Tutorials – Redéfinir une méthode
     url: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`@Override`** est une **annotation** qui indique qu'une méthode redéfinit celle d'une classe mère ou d'une interface. Le compilateur vérifie alors que la **signature** correspond vraiment.
+**Redéfinir** (*override*), c'est remplacer dans une classe fille une méthode héritée, avec la **même signature**. L'annotation `@Override` le fait vérifier.
 
 ## Analogie
 

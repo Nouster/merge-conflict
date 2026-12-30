@@ -2,7 +2,7 @@
 mot: POST
 titre: POST
 niveau: 1
-voir_aussi: [GET, CORPS, REQUETE, JSON]
+voir_aussi: [JSON]
 docs:
   - titre: MDN – POST
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods/POST

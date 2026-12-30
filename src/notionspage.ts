@@ -1,9 +1,12 @@
 // #475 Page Notions : une collection de puces à allumer, et un pipeline de 5 questions (#562 : une définition, 4 notions).
 // Une branche et un niveau à la fois (#169). Chaque réponse est enregistrée tout de suite ; `git push` n'est que la fête.
-import { BRANCH_LOGOS } from "./branchlogos";
-import { ALL_GRIDS, LEVELS, THEMES } from "./config";
+import { colorAt } from "./branchcolor";
+import { branchLogo } from "./branchlogo";
+import { PLAY } from "./playicon";
+import { ALL_GRIDS, LEVELS, THEMES, gridAt } from "./config";
 import { answerDefi, loadDefis } from "./defis";
-import { canAnswer, cardKey, statusOf } from "./defiscore";
+import { cmdButton } from "./cmdbutton";
+import { cardKey, isNew } from "./defiscore";
 import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { ficheData, fichesOf, openFiche } from "./fiche";
@@ -12,22 +15,22 @@ import { hotfixClue } from "./hotfixcore";
 import { levelsOf as gridLevels } from "./graph";
 import { canPlayLevel } from "./testmode";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
-import { BONUS_MS, PIPE_SIZE, breakable, chipStatus, gaugeDots, orderChips, pickPipeline, quizChoices } from "./notionscore";
-import { gaugeEl, notionsHead, roundEl, roundsEl, setGauge, termButton, type Round } from "./notionspanel";
+import { BONUS_MS, PIPE_SIZE, breakable, chipStatus, gaugeDots, orderChips, pickPipeline, quizChoices, wordingAt } from "./notionscore";
+import { gaugeBox, notionsHead, roundEl, roundsEl, setGauge, termButton, type Round } from "./notionspanel";
 import { playPush } from "./notionspush";
+import { playFusion, winTitle } from "./notionswin";
 import { markTip } from "./onboarding";
 import { sound } from "./audio";
 import type { Mood } from "./musiccore";
 import { loadProgress } from "./storage";
 
 const BRANCH_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-branch" : "merge-conflict:notions-branch";
-const PLAY = `<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="#fff"/></svg>`;
 const MAX_HITS = 5;
 
 type Fiche = ReturnType<typeof fichesOf>[number];
 type Phase = "quiz" | "ready" | "push";
-/** `endsAt` : fin de la barre bonus (posée à l'affichage) ; `pick` : la réponse choisie ; `flash` : juste pendant le bonus. */
-interface Question { f: Fiche; key: string; choices: string[]; ok?: boolean; pick?: string; flash?: boolean; endsAt?: number }
+/** `clue` : la formulation de cette fois ; `was` : déjà testée (une révision) ; `endsAt` : fin de la barre bonus (posée à l'affichage) ; `pick` : la réponse choisie ; `flash` : juste pendant le bonus. */
+interface Question { f: Fiche; key: string; clue: string; was: boolean; choices: string[]; ok?: boolean; pick?: string; flash?: boolean; endsAt?: number }
 /** Un pipeline en cours. `token` : une de ses réponses a fait gagner une ◆. */
 interface Run { items: Question[]; at: number; phase: Phase; token: boolean }
 
@@ -37,21 +40,24 @@ const levelsOf = (theme: string) =>
 const foundOf = (theme: string, list = fichesOf(theme)) => list.filter((f) => isNotionUnlocked(theme, f.mot));
 const plural = (n: number, one: string) => `${n} ${one}${n > 1 ? "s" : ""}`;
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const definitions = new Map<string, Map<string, string>>();
-/** La définition d'une notion, prise dans les grilles : la seconde (`alt`) quand le mot en a une, sinon l'indice. */
-function definitionOf(theme: string, mot: string): string | undefined {
+const definitions = new Map<string, Map<string, string[]>>();
+/** Les définitions d'une notion, prises dans les grilles : la seconde (`alt`) puis l'indice quand le mot a les deux, sinon l'indice seul. */
+function definitionsOf(theme: string, mot: string): string[] | undefined {
   let map = definitions.get(theme);
   if (!map) {
     definitions.set(theme, (map = new Map()));
     const words = ALL_GRIDS.filter((g) => g.theme === theme).flatMap((g) => [...g.words, g.mystery]) as { answer: string; clue: string; alt?: string[] }[];
     // un mot revient dans plusieurs grilles : la première seconde définition (niveau puis grille), sinon le premier indice
-    for (const w of [...words.filter((w) => hotfixClue(w).orig !== undefined), ...words]) if (!map.has(w.answer)) map.set(w.answer, hotfixClue(w).clue);
+    for (const w of [...words.filter((w) => hotfixClue(w).orig !== undefined), ...words]) {
+      const { clue, orig } = hotfixClue(w);
+      if (!map.has(w.answer)) map.set(w.answer, orig === undefined ? [clue] : [clue, orig]);
+    }
   }
   return map.get(mot);
 }
+const definitionOf = (theme: string, mot: string) => definitionsOf(theme, mot)?.[0];
 /** Les notions qu'on peut tester : une notion sans définition dans les grilles reste hors du QCM. */
 const quizable = (theme: string, list = fichesOf(theme)) => list.filter((f) => definitionOf(theme, f.mot));
-const logo = (theme: string) => h("span", { class: "np-logo", "aria-hidden": "true", html: `<svg viewBox="0 0 24 24"><path d="${BRANCH_LOGOS[theme] ?? ""}"/></svg>` });
 
 function savedBranch(): string | null {
   try {
@@ -61,14 +67,14 @@ function savedBranch(): string | null {
   }
 }
 
-/** Des notions trouvées à tester maintenant : le point doré de la branche, et du bouton Notions de l'accueil. */
+/** Des notions trouvées jamais posées : le point doré de la branche, et du bouton Notions de l'accueil. */
 export function hasToTest(theme?: string): boolean {
   const s = loadDefis();
-  return branches().some((t) => (!theme || t.id === theme) && quizable(t.id, foundOf(t.id)).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
+  return branches().some((t) => (!theme || t.id === theme) && quizable(t.id, foundOf(t.id)).some((f) => isNew(s, cardKey(t.id, f.mot))));
 }
 
-/** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
-export function saveBranch(id: string) {
+/** La dernière branche regardée, rouverte à la prochaine visite. */
+function saveBranch(id: string) {
   try {
     localStorage.setItem(BRANCH_KEY, id);
   } catch {
@@ -177,7 +183,7 @@ export function notionsPage(): HTMLElement {
     const b = h(
       "button",
       { type: "button", "data-theme": branch.id, "data-mot": f.mot, "data-title": f.titre, onclick: () => read(b.dataset.theme!, f.mot) },
-      h("span", { class: "np-die" }, logo(branch.id), h("span", { class: "np-name" }, breakable(f.titre))),
+      h("span", { class: "np-die" }, branchLogo(branch.id, "", true), h("span", { class: "np-name" }, breakable(f.titre))),
       h("span", { class: "np-new" }),
       h("span", { class: "np-mark" }),
     );
@@ -201,7 +207,8 @@ export function notionsPage(): HTMLElement {
       h(
         "ul",
         { class: "np-board" },
-        ...shown.map((k) => h("li", {}, chipEl(byChip.get(k)!))),
+        // #720 Deux couleurs : chaque notion en prend une, unie, selon son rang parmi les puces montrées
+        ...shown.map((k, i) => h("li", branch.color2 ? { style: `--c: ${colorAt(branch, i / Math.max(1, shown.length - 1))}` } : {}, chipEl(byChip.get(k)!))),
         missing
           ? h("li", {}, h("a", { class: "np-socket", href: playHref(branch.id, list[0].niveau), "aria-label": `Jouer, ${plural(missing, "notion")} à trouver` }, h("b", {}, String(missing)), h("span", {}, "à trouver"), h("span", { class: "np-go" }, "Jouer ▸")))
           : null,
@@ -258,6 +265,9 @@ export function notionsPage(): HTMLElement {
 
   const renderBranches = () => {
     page.style.setProperty("--c", branch.color);
+    // #720 Branche à deux couleurs : puce choisie, jauges et liseré de la carte
+    page.classList.toggle("two", !!branch.color2);
+    page.style.setProperty("--c2", branch.color2 ?? branch.color);
     chips.querySelectorAll<HTMLElement>(".np-branch").forEach((b) => {
       const id = b.dataset.theme!, todo = hasToTest(id);
       b.setAttribute("aria-pressed", String(id === branch.id));
@@ -280,7 +290,8 @@ export function notionsPage(): HTMLElement {
             sound.mood("page", 1);
             branch = t;
             saveBranch(t.id);
-            run = null; // les réponses sont déjà enregistrées : le pipeline reprendra avec ce qui reste
+            run = null; // les réponses sont déjà enregistrées : le pipeline reprendra avec la suite de la file
+            won = false;
             last = [];
             unpushed.clear();
             launching++;
@@ -289,10 +300,10 @@ export function notionsPage(): HTMLElement {
             renderBranches();
             morph(renderPanel);
             renderTabs();
-            live.textContent = card.dataset.phase === "folded" ? foldedText() : "";
+            live.textContent = card.dataset.phase === "folded" ? "Rien à tester" : "";
           },
         },
-        logo(t.id),
+        branchLogo(t.id),
         t.short,
         h("span", { class: "ab-dot", "aria-hidden": "true" }),
       ),
@@ -332,7 +343,7 @@ export function notionsPage(): HTMLElement {
                   read(t.id, f.mot);
                 },
               },
-              logo(t.id),
+              branchLogo(t.id),
               h("b", {}, f.titre),
               h("span", {}, `${t.short} · ${f.niveau}`),
             ),
@@ -364,7 +375,7 @@ export function notionsPage(): HTMLElement {
   const wins = () => run?.items.filter((q) => q.ok).length ?? 0;
   const gauge = () => {
     const s = loadDefis();
-    return gaugeEl(gaugeDots(s.tested, wins()), Math.max(0, s.bonus - (run?.token ? 1 : 0)));
+    return gaugeBox(gaugeDots(s.good, wins()), Math.max(0, s.bonus - (run?.token ? 1 : 0)));
   };
 
   /** Le cadre change de taille et la jauge glisse d'une place à l'autre (panneau qui se replie ou se rouvre). */
@@ -390,27 +401,35 @@ export function notionsPage(): HTMLElement {
     if (run) return run.phase === "quiz" ? renderQuestion() : renderResult();
     const keys = nextKeys();
     if (keys.length) renderIdle(keys);
-    else show("folded", "", "", [], [gauge()]); // plus rien à tester ici : il ne reste que la jauge
+    else show("folded", "", "", [], [gauge()]); // aucune notion trouvée ici : il n'y a que la jauge
+  };
+
+  /** #684 Un ◆ vient d'être gagné : la suite se joue en grille. Jusqu'au prochain pipeline ou au changement de branche. */
+  let won = false;
+  const toGrid = () => {
+    const href = playHref(branch.id), [, theme, lv, k] = href.split("/");
+    const grid = gridAt(theme, Number(lv), Number(k ?? 1));
+    return grid ? cmdButton({ cmd: "git switch", target: grid.branch, label: `Jouer la grille ${grid.title}`, sub: grid.title, run: () => void (location.hash = href) }) : null;
   };
 
   const renderIdle = (keys: string[]) => {
     const s = loadDefis();
-    const todo = quizable(branch.id, foundOf(branch.id)).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "todo").length;
+    const todo = quizable(branch.id, foundOf(branch.id)).filter((f) => isNew(s, cardKey(branch.id, f.mot))).length;
     const play = h("button", { class: "np-play", type: "button", "aria-label": `Lancer le pipeline : tester ${plural(keys.length, "notion")}`, onclick: () => launch(keys) }, h("span", { class: "np-disc", html: PLAY }), h("span", {}, "Lancer le pipeline"));
     show(
       "idle",
       "$ git status",
       "",
       [
-        h("h2", {}, `${plural(todo, "notion")} à tester`),
+        h("h2", {}, todo ? `${plural(todo, "notion")} à tester` : `${plural(keys.length, "notion")} à revoir`),
         h(
           "div",
           { class: "np-pipe" },
           play,
-          h("ul", {}, ...keys.map(byKey).map((f, i) => h("li", { class: "np-stage" }, roundEl("todo"), h("span", { class: "np-hidden" }, `Notion mystère ${i + 1}`), isNotionRead(branch.id, f.mot) ? null : h("span", { class: "np-tag" }, "nouvelle")))),
+          h("ul", {}, ...keys.map(byKey).map((f, i) => h("li", { class: "np-stage" }, roundEl("todo"), h("span", { class: "np-hidden" }, `Notion mystère ${i + 1}`), isNew(s, keys[i]) && !isNotionRead(branch.id, f.mot) ? h("span", { class: "np-tag" }, "nouvelle") : null))),
         ),
       ],
-      [gauge()],
+      [gauge(), won ? toGrid() : null].filter((x) => x !== null),
     );
     body.style.minHeight = `${312 - (5 - keys.length) * 34}px`;
   };
@@ -418,6 +437,8 @@ export function notionsPage(): HTMLElement {
   const launch = (keys: string[]) => {
     if (body.querySelector(".np-pipe.on")) return;
     body.querySelector(".np-pipe")?.classList.add("on");
+    won = false;
+    body.querySelector(".cmd-p")?.remove();
     sound.sfx("launch");
     sound.mood("quiz", 1.2);
     const mine = ++launching;
@@ -427,8 +448,8 @@ export function notionsPage(): HTMLElement {
       markTip("defis"); // #459 à revoir dans git help
       const cards = quizable(branch.id);
       const ask = (key: string): Question => {
-        const f = byKey(key);
-        return { f, key, choices: quizChoices({ ...f, voirAussi: ficheData(branch.id, f.mot).voirAussi }, cards) };
+        const f = byKey(key), c = loadDefis().cards[key];
+        return { f, key, clue: wordingAt(definitionsOf(branch.id, f.mot)!, c?.asks ?? 0), was: Boolean(c?.tested), choices: quizChoices({ ...f, voirAussi: ficheData(branch.id, f.mot).voirAussi }, cards) };
       };
       run = { items: keys.map(ask), at: 0, phase: "quiz", token: false };
       level = Math.max(0, levelsOf(branch.id).findIndex((l) => l.some((f) => f.mot === run!.items[0].f.mot)));
@@ -504,7 +525,7 @@ export function notionsPage(): HTMLElement {
           "div",
           { class: "np-q", tabindex: "-1" },
           h("p", { class: "np-ask" }, h("b", {}, "Quelle notion ?"), row > 1 ? h("span", { class: "np-streak" }, `série ×${row}`) : null),
-          h("p", { class: "np-clue", html: clueHtml(definitionOf(branch.id, q.f.mot)!) }),
+          h("p", { class: "np-clue", html: clueHtml(q.clue) }),
         ),
         h("div", { class: "np-choices", role: "group", "aria-label": "Réponses" }, ...q.choices.map(choice)),
         !open && !q.ok ? h("p", { class: "np-why np-diff" }, h("b", {}, `${titleOf(q.pick!)}, c'est :`), " ", h("span", { html: clueHtml(definitionOf(branch.id, q.pick!)!) })) : null,
@@ -530,12 +551,11 @@ export function notionsPage(): HTMLElement {
     const ok = mot === q.f.mot;
     const flash = ok && performance.now() < q.endsAt!;
     const r = answerDefi(branch.id, q.f.mot, ok, flash);
-    if (!r) return next(); // testée entre-temps dans un autre onglet
     q.pick = mot;
     q.ok = ok;
     q.flash = flash;
     run.token ||= r.token;
-    unpushed.add(q.key);
+    if (!q.was) unpushed.add(q.key); // en révision, la puce reste comme elle est
     if (ok) sound.sfx("hit", 0, streak());
     else {
       sound.sfx("miss");
@@ -548,13 +568,11 @@ export function notionsPage(): HTMLElement {
 
   const next = () => {
     if (run?.phase !== "quiz" || !page.isConnected) return;
-    if (run.items[run.at].ok === undefined) run.items.splice(run.at, 1);
-    else run.at++;
+    run.at++;
     if (run.at < run.items.length) return renderQuestion(true);
-    if (!run.items.length) return finish();
     run.phase = "ready";
     renderResult();
-    live.textContent = `${plural(wins(), "bonne")} ${wins() > 1 ? "réponses" : "réponse"} sur ${run.items.length}`;
+    live.textContent = `${plural(wins(), "bonne")} ${wins() > 1 ? "réponses" : "réponse"} sur ${run.items.length}${perfect() ? ", build parfait" : ""}${run.token ? ", plus un debug" : ""}`;
     focusMain();
   };
 
@@ -564,26 +582,34 @@ export function notionsPage(): HTMLElement {
     return el;
   };
 
+  const perfect = () => run!.items.length === PIPE_SIZE && run!.items.every((q) => q.ok);
+
   const renderResult = () => {
     const { items } = run!;
+    const win = perfect() ? winTitle() : null;
+    const go = termButton("git push", "", "git push : valider les notions testées", () => void push(), { go: true, typed: false });
     show(
       "ready",
       `$ npm test ${branch.id}`,
       "",
       [
-        items.length === PIPE_SIZE && items.every((q) => q.ok) ? h("p", { class: "np-perfect" }, "BUILD PARFAIT") : null,
+        win,
         h(
           "ul",
           { class: "np-stages" },
-          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, resultRound(q), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
+          ...items.map((q) => h("li", {}, h("div", { class: "np-stage" }, resultRound(q), h("span", {}, q.f.titre, h("span", { class: "sr-only" }, q.ok ? ", testée" : ", à revoir"))))),
         ),
       ],
-      [gauge(), termButton("git push", "", "git push : valider les notions testées", () => void push(), { go: true, typed: false })],
+      [gauge(), go],
     );
+    if (!win || reducedMotion()) return;
+    // le git push attend la fin de la fusion
+    go.setAttribute("aria-disabled", "true");
+    void playFusion(win, [...body.querySelectorAll<HTMLElement>(".np-stages .np-round")]).then(() => go.removeAttribute("aria-disabled"));
   };
 
   const push = async () => {
-    if (run?.phase !== "ready") return;
+    if (run?.phase !== "ready" || body.querySelector(".np-win.busy")) return;
     const { items, token } = run;
     const good = items.map((q, i) => ({ q, i })).filter((x) => x.q.ok);
     sound.sfx("type");
@@ -605,14 +631,15 @@ export function notionsPage(): HTMLElement {
     renderTabs();
     const rounds = body.querySelectorAll<HTMLElement>(".np-stages .np-round");
     const bar = body.querySelector<HTMLElement>(".np-gauge")!;
-    const { tested, bonus } = loadDefis();
+    const { good: total, bonus } = loadDefis();
     await playPush({
       page,
       card,
       gauge: bar,
       color: branch.color,
-      before: gaugeDots(tested, good.length),
+      before: gaugeDots(total, good.length),
       bank: bonus,
+      prize: body.querySelector<HTMLElement>(".np-win .np-prize"),
       wins: good.map(({ q, i }) => ({
         round: rounds[i],
         chip: board.querySelector<HTMLElement>(`button.notion[data-mot="${CSS.escape(q.f.mot)}"]`) ?? tabs.querySelectorAll<HTMLElement>(".nb-tab")[levelOf(q.f.mot)],
@@ -623,35 +650,22 @@ export function notionsPage(): HTMLElement {
       })),
     });
     if (!page.isConnected) return;
-    setGauge(bar, gaugeDots(tested), bonus);
-    if (nextKeys().length) return finish();
-    // on laisse voir la jauge remplie avant que le panneau se replie autour d'elle
-    unpushed.clear();
-    paintChips();
-    window.setTimeout(() => page.isConnected && finish(), 520);
+    setGauge(bar, gaugeDots(total), bonus);
+    finish();
   };
 
-  const foldedText = () => (waitingCount() || !foundOf(branch.id).length ? "Rien à tester" : "Tout est à jour");
-
-  /** Le pipeline est rangé : le suivant s'il reste des notions à tester, sinon le panneau se replie sur la jauge. */
+  /** Le pipeline est rangé : le suivant est prêt, il y a toujours de quoi rejouer (#684). */
   const finish = () => {
-    const good = wins(), miss = (run?.items.length ?? 0) - good;
-    last = run?.items.map((q) => q.key) ?? [];
+    won = run!.token;
+    last = run!.items.map((q) => q.key);
     run = null;
     unpushed.clear();
     sound.mood("page", 2.2);
-    const folds = !nextKeys().length;
-    if (folds) morph(renderPanel);
-    else renderPanel();
+    renderPanel();
     renderBoard();
     renderBranches();
-    live.textContent = !folds ? (body.querySelector("h2")?.textContent ?? "") : good && miss ? `${plural(good, "notion")} validée${good > 1 ? "s" : ""}` : foldedText();
-    if (folds) chips.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
-    else focusMain();
-  };
-  const waitingCount = () => {
-    const s = loadDefis();
-    return foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "waiting").length;
+    live.textContent = body.querySelector("h2")?.textContent ?? "";
+    focusMain();
   };
 
   // ───────── La page

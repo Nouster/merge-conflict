@@ -2,7 +2,7 @@
 mot: SUNSET
 titre: En-tête Sunset
 niveau: 2
-voir_aussi: [DEPRECIE, VERSIONING, ENTETE]
+voir_aussi: []
 docs:
   - titre: RFC 8594 – The Sunset HTTP Header Field
     url: https://www.rfc-editor.org/rfc/rfc8594

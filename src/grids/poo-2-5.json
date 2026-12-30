@@ -5,37 +5,33 @@
   "grid": 5,
   "title": "Types et mémoire",
   "branch": "perf/memoire",
-  "dense": true,
-  "width": 12,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "CLASSE",
+    "answer": "CLASS",
     "clue": "`Chat c = new Chat();` : `Chat` est le plan, `c` une référence vers un objet sur le tas.",
     "fact": "Au chargement, la JVM lit sa description et la garde en mémoire une seule fois.",
     "cells": [
       [
-        7,
-        6
-      ],
-      [
-        14,
-        7
-      ],
-      [
-        1,
-        0
-      ],
-      [
-        5,
-        3
-      ],
-      [
-        12,
+        3,
         4
       ],
       [
-        4,
+        18,
         11
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        13,
+        8
       ]
     ]
   },
@@ -43,194 +39,386 @@
     {
       "number": 2,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "ANONYME",
-      "clue": "Classe sans nom, définie et instanciée en une seule expression : `new Runnable() { … }`.",
+      "row": 0,
+      "col": 6,
+      "answer": "JVM",
+      "clue": "Elle libère la mémoire et compile à la volée.",
       "alt": [
-        "Elle remplace une classe qu'on n'utilisera qu'une fois."
+        "`-Xmx` est une option de la ___."
       ],
-      "fact": "Les lambdas l'ont souvent remplacée, quand l'interface n'a qu'une méthode."
+      "fact": "Le compilateur JIT y accélère le code le plus utilisé."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "TYPE",
-      "clue": "La variable contient une valeur ou une adresse selon sa famille : primitive ou objet.",
+      "row": 2,
+      "col": 1,
+      "answer": "HASA",
+      "clue": "La composition se résume par « a un », en anglais (4 lettres).",
       "alt": [
-        "`int` et `Integer` : même idée, mais pas le même, l'un primitif, l'autre objet."
+        "Une Voiture ___ Moteur."
       ],
-      "fact": "`var` ne change pas le sien : il le fixe à partir de la valeur initiale."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 4,
-      "col": 8,
-      "answer": "PILE",
-      "clue": "Zone mémoire où vivent les variables locales et les appels de méthodes en cours.",
-      "alt": [
-        "Une récursion infinie la remplit : `StackOverflowError`."
-      ],
-      "fact": "Chaque thread a la sienne ; sa taille est limitée et se règle avec `-Xss`."
+      "fact": "Ce test simple évite bien des héritages abusifs."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "THIS",
-      "clue": "Désigne l'objet courant : `___.nom = nom;` dans un constructeur.",
+      "row": 2,
+      "col": 6,
+      "answer": "MODEL",
+      "clue": "Objet du domaine, sans affichage (mot anglais).",
       "alt": [
-        "Il distingue l'attribut du paramètre qui porte le même nom."
+        "La couche ___ ignore l'interface graphique."
       ],
-      "fact": "Il n'existe pas dans une méthode `static`, qui n'a pas d'objet courant."
+      "fact": "La séparer de l'écran permet de la tester seule."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "SET",
+      "clue": "Collection sans doublons.",
+      "alt": [
+        "`___<String> tags = new HashSet<>();`"
+      ],
+      "fact": "L'égalité y repose sur `equals`, pas sur `==`."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 8,
+      "answer": "LOCAL",
+      "clue": "Variable déclarée dans une méthode (mot anglais).",
+      "alt": [
+        "Elle disparaît à la sortie de la méthode."
+      ],
+      "fact": "Elle n'a pas de valeur par défaut."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "CAST",
-      "clue": "`double d = 3.9; int n = (int) d;` : conversion explicite qui coupe la partie décimale.",
+      "row": 5,
+      "col": 3,
+      "answer": "REDUCE",
+      "clue": "`sum` sur un flux est un cas particulier de cette opération.",
       "alt": [
-        "Obligatoire quand on rétrécit un type, par exemple de `double` à `int`."
+        "On lui donne une valeur de départ et une fonction qui cumule."
       ],
-      "fact": "Sur un `double` vers `int`, le résultat est tronqué, pas arrondi : 3,9 donne 3."
+      "fact": "L'opération doit être associative pour un flux parallèle."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
-      "row": 10,
+      "row": 7,
       "col": 0,
-      "answer": "INNER",
-      "clue": "Classe déclarée à l'intérieur d'une autre, qui voit les membres de sa classe englobante.",
+      "answer": "COHESION",
+      "clue": "Degré d'unité des responsabilités d'une classe (mot anglais).",
       "alt": [
-        "`Moteur` définie dans `Voiture` et liée à une instance de `Voiture`."
+        "Une classe fourre-tout en a peu."
       ],
-      "fact": "Déclarée `static`, elle perd ce lien avec l'instance englobante : on parle de « statique imbriquée »."
+      "fact": "On la veut forte, et le couplage faible."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 12,
-      "col": 4,
-      "answer": "STATIQUE",
-      "clue": "Appartient à la classe : une seule copie, partagée, même sans objet créé.",
+      "row": 7,
+      "col": 9,
+      "answer": "SKIP",
+      "clue": "Opération de flux qui ignore les n premiers éléments.",
       "alt": [
-        "`Math.max(3, 5)` s'appelle sans `new`."
+        "`.___(10).limit(10)` donne la page 2."
       ],
-      "fact": "Une méthode qui l'est ne voit pas `this` : elle ne lit pas directement les attributs d'instance."
+      "fact": "Elle parcourt quand même les éléments ignorés."
     },
     {
-      "number": 15,
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "PRIMITIVE",
+      "clue": "Type de base, qui n'est pas un objet (mot anglais).",
+      "alt": [
+        "`int` en est un, `Integer` non."
+      ],
+      "fact": "Ils sont stockés par valeur, sans méthodes."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "LENGTH",
+      "clue": "Champ d'un tableau, quand une chaîne a une méthode du même nom.",
+      "alt": [
+        "`matrice[0].___`"
+      ],
+      "fact": "La taille est fixée à la création."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "LABEL",
+      "clue": "Nom posé devant une boucle pour en sortir de loin (mot anglais).",
+      "alt": [
+        "`dehors: for ... { break dehors; }`"
+      ],
+      "fact": "Rarement utile : une méthode séparée est souvent plus claire."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 8,
+      "answer": "STATE",
+      "clue": "Un objet immuable garde le même ___ toute sa vie (mot anglais).",
+      "alt": [
+        "Il change avec les méthodes qui mutent."
+      ],
+      "fact": "Moins il change, plus le code est sûr en parallèle."
+    },
+    {
+      "number": 23,
       "dir": "across",
       "row": 14,
-      "col": 1,
-      "answer": "VARIABLE",
-      "clue": "Une locale vit sur la pile et disparaît avec sa méthode ; un attribut vit avec son objet.",
+      "col": 0,
+      "answer": "REFERENCE",
+      "clue": "Valeur qui désigne un objet, et non l'objet lui-même (mot anglais).",
       "alt": [
-        "Elle ne contient que la valeur ou l'adresse, jamais l'objet lui-même."
+        "`String s` contient une ___."
       ],
-      "fact": "Une locale n'a pas de valeur par défaut, contrairement à un attribut."
+      "fact": "Java la copie quand on la passe à une méthode."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "TYPE",
+      "clue": "Le compilateur vérifie celui de chaque variable.",
+      "alt": [
+        "`var` ne supprime pas le ___, il le devine."
+      ],
+      "fact": "Un type plus précis attrape plus d'erreurs."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 6,
+      "answer": "FOREACH",
+      "clue": "Méthode qui applique une action à chaque élément (un mot).",
+      "alt": [
+        "`noms.___(System.out::println);`"
+      ],
+      "fact": "Impossible d'en sortir avec `break`."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 7,
+      "answer": "EQUALS",
+      "clue": "Il doit être réflexif, symétrique et transitif.",
+      "alt": [
+        "`Objects.___(a, b)` tolère `null`."
+      ],
+      "fact": "Le redéfinir impose `hashCode`."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 6,
-      "answer": "REFERENCE",
-      "clue": "Variable qui contient l'adresse d'un objet, pas l'objet : la copier copie l'adresse.",
+      "col": 2,
+      "answer": "START",
+      "clue": "Méthode qui lance réellement un nouveau fil.",
       "alt": [
-        "`Chat b = a;` : `a` et `b` désignent le même objet."
+        "`t.___();` et non `run()`."
       ],
-      "fact": "Modifier l'objet via l'une est visible via l'autre : source de bien des bugs."
+      "fact": "L'appeler deux fois lève une exception."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "PRIMITIF",
-      "clue": "Type qui contient directement sa valeur, sans objet : `int`, `double`, `boolean`.",
+      "row": 0,
+      "col": 8,
+      "answer": "MODULE",
+      "clue": "Regroupement de paquets avec ses dépendances déclarées, depuis Java 9.",
       "alt": [
-        "Il en existe huit en Java, et aucun n'accepte `null`."
+        "`___-info.java`"
       ],
-      "fact": "Ses enveloppes (`Integer`, `Double`…) sont des objets, avec une valeur possible `null`."
+      "fact": "Il permet de cacher des paquets même publics."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "AUTOBOXING",
-      "clue": "Conversion automatique entre `int` et `Integer`, faite par le compilateur.",
+      "row": 1,
+      "col": 10,
+      "answer": "BLOCK",
+      "clue": "Il peut aussi être `static` : exécuté au chargement de la classe.",
       "alt": [
-        "`liste.add(5)` : le 5 devient un objet sans qu'on l'écrive."
+        "Ce qui est entre accolades."
       ],
-      "fact": "Piège : `Integer a = 1000, b = 1000;` donne `a == b` faux, alors que `a.equals(b)` est vrai."
+      "fact": "Un bloc d'instance s'exécute à chaque construction."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "down",
-      "row": 3,
-      "col": 3,
-      "answer": "TAS",
-      "clue": "Zone mémoire où `new` range les objets, libérée par le ramasse-miettes.",
+      "row": 2,
+      "col": 4,
+      "answer": "ACCESSOR",
+      "clue": "Terme général pour une méthode qui lit l'état (mot anglais).",
       "alt": [
-        "`OutOfMemoryError: Java heap space` signale qu'il est plein."
+        "`getAge()` en est un."
       ],
-      "fact": "Sa taille maximale se règle avec `-Xmx`."
+      "fact": "Par opposition au mutateur."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "MODULO",
+      "clue": "Ranger un hash dans `n` cases passe par ce calcul.",
+      "alt": [
+        "`17 % 5` vaut 2 : c'est un ___."
+      ],
+      "fact": "`%` peut donner un reste négatif."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 5,
-      "col": 2,
-      "answer": "INSTANCE",
-      "clue": "Ce qui vit sur le tas, par opposition à la classe, qui n'est qu'un plan.",
+      "row": 4,
+      "col": 0,
+      "answer": "STACK",
+      "clue": "Zone mémoire des appels et des variables locales (mot anglais).",
       "alt": [
-        "Ses attributs propres sont stockés avec elle, pas dans la classe."
+        "`___OverflowError`"
       ],
-      "fact": "Sa durée de vie dure tant qu'une référence y mène."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 6,
-      "col": 4,
-      "answer": "VARARGS",
-      "clue": "Paramètre noté `String... noms` : la méthode accepte autant d'arguments qu'on veut.",
-      "alt": [
-        "`printf` en utilise un."
-      ],
-      "fact": "À l'intérieur, il se comporte comme un tableau, et doit être le dernier paramètre."
+      "fact": "Chaque fil a la sienne."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 6,
-      "col": 11,
-      "answer": "GARBAGE",
-      "clue": "Mot qui précède « collector » : le mécanisme libère les objets devenus inaccessibles.",
+      "row": 4,
+      "col": 12,
+      "answer": "LOOP",
+      "clue": "`for-each` en est une (mot anglais).",
       "alt": [
-        "On ne libère jamais soi-même un objet en Java : ce mécanisme s'en charge."
+        "Sa condition de continuation doit finir par devenir fausse."
       ],
-      "fact": "On ne choisit pas son moment : `System.gc()` n'est qu'une suggestion."
+      "fact": "Dans un `for-each`, ajouter à la liste parcourue peut lever une exception."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
-      "row": 10,
-      "col": 8,
-      "answer": "PRIVE",
-      "clue": "Un attribut ainsi déclaré reste dans l'objet : aucune autre classe ne le lit directement.",
+      "row": 6,
+      "col": 9,
+      "answer": "ASSIGN",
+      "clue": "`a = b = 0` le fait deux fois (verbe anglais).",
       "alt": [
-        "`private double solde;` : on passe par une méthode pour y toucher."
+        "`=` réalise cela, et l'expression vaut alors la valeur rangée."
       ],
-      "fact": "Il n'empêche pas deux instances de la même classe de lire le champ privé l'une de l'autre."
+      "fact": "`if (x = true)` compile avec un booléen : piège."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "IDENTITY",
+      "clue": "Deux objets égaux peuvent différer par leur ___ (mot anglais).",
+      "alt": [
+        "`==` teste l'___ d'un objet (mot anglais)."
+      ],
+      "fact": "`IdentityHashMap` compare avec `==`."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "PARAMETER",
+      "clue": "Local à sa méthode, il reçoit une copie de l'argument (mot anglais).",
+      "alt": [
+        "Dans `void f(int x)`, x est un ___ (mot anglais)."
+      ],
+      "fact": "Le réaffecter n'affecte pas l'appelant."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "INTEGER",
+      "clue": "Il peut valoir `null`, contrairement à `int`.",
+      "alt": [
+        "`___.MAX_VALUE`"
+      ],
+      "fact": "Un cache réutilise les valeurs de -128 à 127."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "OPERATOR",
+      "clue": "`instanceof` en est un, comme `+`.",
+      "alt": [
+        "Il agit sur des opérandes."
+      ],
+      "fact": "Java ne permet pas d'en définir de nouveaux."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "ELSE",
+      "clue": "Il suit un `if` qui retourne : souvent inutile.",
+      "alt": [
+        "`} ___ { return 0; }`"
+      ],
+      "fact": "Des retours anticipés gardent le code à plat."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 7,
+      "answer": "CLONE",
+      "clue": "Cette copie superficielle lève une exception sans l'interface marqueur requise.",
+      "alt": [
+        "`array.___()`"
+      ],
+      "fact": "Un constructeur de copie est souvent préféré."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 10,
+      "answer": "JAVA",
+      "clue": "Son slogan : écrire une fois, exécuter partout.",
+      "alt": [
+        "`___ -jar app.jar` lance un programme."
+      ],
+      "fact": "Une nouvelle version sort tous les six mois."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 12,
+      "answer": "THIS",
+      "clue": "Le passer en argument, c'est transmettre l'objet courant.",
+      "alt": [
+        "`liste.add(___);`"
+      ],
+      "fact": "Le publier depuis un constructeur expose un objet inachevé."
     }
   ]
 }

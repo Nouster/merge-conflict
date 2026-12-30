@@ -1,8 +1,8 @@
 ---
 mot: LAYER
 titre: Couche (layer)
-niveau: 3
-voir_aussi: [DOCKERFILE, BUILDPACK, FATJAR]
+niveau: 1
+voir_aussi: [FATJAR]
 docs:
   - titre: Spring Boot – Efficient Container Images
     url: https://docs.spring.io/spring-boot/reference/packaging/container-images/efficient-images.html

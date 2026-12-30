@@ -5,252 +5,440 @@
   "grid": 5,
   "title": "Gros dépôts",
   "branch": "perf/volume",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
-    "answer": "DEPOT",
+    "answer": "REPOSITORY",
     "clue": "Dossier suivi par Git : à très grande échelle, sa taille devient le premier problème.",
     "fact": "Les techniques pour gros dépôts consistent surtout à ne charger que ce dont on a besoin.",
     "cells": [
       [
-        2,
-        6
+        1,
+        12
       ],
       [
-        13,
+        18,
+        0
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        7,
         12
       ],
       [
         14,
-        5
+        8
       ],
       [
-        5,
+        17,
         11
       ],
       [
-        10,
-        0
+        11,
+        2
+      ],
+      [
+        16,
+        4
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 4,
-      "answer": "FSMONITOR",
-      "clue": "`git config core.___ true`",
-      "alt": [
-        "`git ___--daemon status`"
-      ],
-      "fact": "Git peut utiliser le service natif du système, ou le programme Watchman."
-    },
-    {
       "number": 4,
       "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "SUBMODULE",
-      "clue": "`$ cat .gitmodules\n[___ \"ui\"]\n  path = libs/ui`",
+      "row": 1,
+      "col": 0,
+      "answer": "SCALAR",
+      "clue": "`$ ___ clone url`",
       "alt": [
-        "`git ___ foreach git pull`"
+        "`$ ___ register`"
       ],
-      "fact": "Souvent oublié : le dossier est vide et le build échoue, faute d'avoir fait cette étape."
+      "fact": "Cet outil livré avec Git règle un dépôt géant pour la vitesse."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "GITDIR",
+      "clue": "`$ cat .git\n___: /srv/app/.git/worktrees/fix`",
+      "alt": [
+        "`git config includeIf.___:~/pro/.path`"
+      ],
+      "fact": "Dans un worktree ou un sous-module, `.git` est un simple fichier."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "CHECK",
+      "clue": "`git diff --___`",
+      "alt": [
+        "`git apply --___ fix.patch`"
+      ],
+      "fact": "`--check` signale les marqueurs de conflit et les espaces en trop."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "SCALAR",
-      "clue": "`___ clone <url>`",
+      "row": 3,
+      "col": 8,
+      "answer": "OWNER",
+      "clue": "`gh api repos/{___}/{repo}`",
       "alt": [
-        "`___ register`"
+        "`${{ github.repository____ }}`"
       ],
-      "fact": "Créé par Microsoft pour les énormes dépôts Windows, puis intégré à Git."
+      "fact": "Le propriétaire est la première moitié de `propriétaire/dépôt`."
     },
     {
       "number": 11,
       "dir": "across",
       "row": 5,
-      "col": 9,
-      "answer": "HOOK",
-      "clue": "`$ ls .git/___s\npre-commit.sample`",
+      "col": 0,
+      "answer": "INSTEADOF",
+      "clue": "`[url \"git@github.com:\"]\n  ___ = https://github.com/`",
       "alt": [
-        "`chmod +x .git/___s/pre-push`"
+        "`git config url.\"ssh://\".___ git://`"
       ],
-      "fact": "Pour les partager, on règle `core.hooksPath` ou on utilise un outil comme `pre-commit`."
+      "fact": "Cette règle réécrit les adresses à la volée, sans toucher au dépôt."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
-      "row": 8,
-      "col": 6,
-      "answer": "GRAFT",
-      "clue": "`git replace --___ a1b2 9f8e`",
+      "row": 6,
+      "col": 8,
+      "answer": "LOOSE",
+      "clue": "`$ git count-objects -v\ncount: 812   # objets « ___ »`",
       "alt": [
-        "`git replace --convert-___-file`"
+        "`git config core.___Compression 9`"
       ],
-      "fact": "Permet de recoller un historique ancien à un dépôt neuf sans réécrire les hash."
+      "fact": "Les objets isolés finissent rangés dans des paquets."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 9,
+      "row": 7,
       "col": 0,
-      "answer": "BLAME",
-      "clue": "`git ___ -w -C Panier.java`",
+      "answer": "LSFILES",
+      "clue": "`$ git ___\nREADME.md\nsrc/app.js`",
       "alt": [
-        "`git ___ --ignore-rev a1b2 A.java`"
+        "`git ___ -o --exclude-standard`"
       ],
-      "fact": "`.git-blame-ignore-revs` écarte un gros commit de reformatage, pour qu'il ne masque pas l'auteur réel."
+      "fact": "`git ls-files` lit l'index, pas seulement le disque."
     },
     {
-      "number": 15,
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "LSREMOTE",
+      "clue": "`$ git ___ origin\na1b2c3d  HEAD\na1b2c3d  refs/heads/main`",
+      "alt": [
+        "`git ___ --tags --refs url`"
+      ],
+      "fact": "`git ls-remote` interroge un serveur sans rien cloner."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "PERL",
+      "clue": "`git log --___-regexp --grep='\\d+'`",
+      "alt": [
+        "`git grep -P 'TODO(?!:)' # ___`"
+      ],
+      "fact": "L'option `-P` active les expressions de type Perl."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 12,
-      "col": 2,
-      "answer": "BUNDLE",
-      "clue": "`git ___ create app.bdl main`",
+      "col": 4,
+      "answer": "PSEUDOREF",
+      "clue": "`# FETCH_HEAD, MERGE_HEAD : « ___ »`",
       "alt": [
-        "`git ___ verify app.bdl`"
+        "`cat .git/FETCH_HEAD # ___`"
       ],
-      "fact": "Pratique pour un site isolé, ou pour sauvegarder un dépôt dans un seul fichier."
+      "fact": "Ces fichiers ressemblent à des références sans vivre sous `refs/`."
     },
     {
-      "number": 17,
+      "number": 23,
       "dir": "across",
       "row": 13,
-      "col": 7,
-      "answer": "SPARSE",
-      "clue": "`git ___-checkout set api/`",
+      "col": 0,
+      "answer": "GPG",
+      "clue": "`git config ___.format ssh`",
       "alt": [
-        "`git clone --___ <url>`"
+        "`[___ \"ssh\"]\n  allowedSignersFile = ~/.signers`"
       ],
-      "fact": "Le dépôt garde tout son historique : seuls les dossiers choisis apparaissent sur le disque."
+      "fact": "Le réglage `gpg.format` permet de signer avec une clé SSH."
     },
     {
-      "number": 18,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 2,
-      "answer": "GREP",
-      "clue": "`git ___ -c \"TODO\" -- \"*.java\"`",
+      "answer": "ECOSYSTEM",
+      "clue": "`updates:\n  - package-___: npm`",
       "alt": [
-        "`git ___ -w \"total\" HEAD`"
+        "`# .github/dependabot.yml\npackage-___: docker`"
       ],
-      "fact": "Ignore par défaut les fichiers non suivis et ceux de `.gitignore`."
+      "fact": "Dependabot traite chaque gestionnaire de paquets séparément."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "APPLY",
+      "clue": "`$ git ___ --index fix.patch`",
+      "alt": [
+        "`git stash ___ stash@{1}`"
+      ],
+      "fact": "`git stash apply` garde la remise, contrairement à `pop`."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "FOLLOW",
+      "clue": "`git log --___ -- src/panier.js`",
+      "alt": [
+        "`git push --___-tags`"
+      ],
+      "fact": "`--follow` suit un fichier à travers ses renommages, un seul à la fois."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "SSHCOMMAND",
+      "clue": "`git config core.___\n  'ssh -i ~/.ssh/pro'`",
+      "alt": [
+        "`GIT_SSH_COMMAND=\"ssh -v\" # core.___`"
+      ],
+      "fact": "Ce réglage choisit la clé SSH à employer pour un dépôt."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "NAME",
+      "clue": "`git log --___-status`",
+      "alt": [
+        "`git config user.___`"
+      ],
+      "fact": "`--name-status` montre les fichiers et le type de changement."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "SHOW",
-      "clue": "`git ___ HEAD~2:README.md`",
+      "col": 4,
+      "answer": "WALK",
+      "clue": "`git log --___-reflogs`",
       "alt": [
-        "`git ___ --name-only v2.0`"
+        "`git rev-list --no-___ HEAD v1.0`"
       ],
-      "fact": "Marche aussi sur un tag, un tree ou un blob : tout ce qui est un objet."
+      "fact": "Ce parcours des parents est la « revision walk »."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
       "col": 12,
-      "answer": "REPACK",
-      "clue": "`git ___ -a -d`",
+      "answer": "PRERECEIVE",
+      "clue": "`! [remote rejected] main\n  (___ hook declined)`",
       "alt": [
-        "`git multi-pack-index ___`"
+        "`# hooks/___ sur le serveur\nexit 1`"
       ],
-      "fact": "Une opération lourde en mémoire : sur un gros dépôt, on la planifie."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "LFS",
-      "clue": "`git ___ install`",
-      "alt": [
-        "`git ___ pull`"
-      ],
-      "fact": "Un dépôt cloné sans lui télécharge seulement les pointeurs, pas les gros fichiers."
+      "fact": "Ce hook côté serveur peut refuser tout un push."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "PARTIAL",
-      "clue": "`[extensions]\n  ___Clone = origin`",
+      "row": 2,
+      "col": 6,
+      "answer": "CARD",
+      "clue": "`gh project item-add 1 --url $U\n# new ___ on board`",
       "alt": [
-        "`$ git config extensions.___Clone\norigin`"
+        "`on:\n  project____:\n    types: [created, moved]`"
       ],
-      "fact": "Nécessite un serveur qui sait servir des objets à la demande ; GitHub et GitLab le font."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "MAINTENANCE",
-      "clue": "`git ___ start`",
-      "alt": [
-        "`git ___ run --task=gc`"
-      ],
-      "fact": "S'appuie sur le planificateur du système : cron, launchd ou le planificateur de tâches."
+      "fact": "Sur un tableau de projet, chaque élément est une carte."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "ALTERNATES",
-      "clue": "`$ cat .git/objects/info/___\n/srv/miroir.git/objects`",
+      "row": 3,
+      "col": 1,
+      "answer": "HANDSHAKE",
+      "clue": "`# GIT_TRACE_PACKET : version 2\n# puis capacités : le « ___ »`",
       "alt": [
-        "`echo /srv/git/objects >>\n  .git/objects/info/___`"
+        "`fatal: unable to access 'https://…':\ngnutls____() failed`"
       ],
-      "fact": "Dangereux : si le dépôt source supprime des objets, l'autre dépôt devient corrompu."
+      "fact": "Cette poignée de main fixe les capacités communes au client et au serveur."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 4,
-      "col": 10,
-      "answer": "WORKTREE",
-      "clue": "`git ___ remove ../urgence`",
+      "row": 3,
+      "col": 3,
+      "answer": "CATFILE",
+      "clue": "`$ git ___ -t a1b2c3d\ncommit`",
       "alt": [
-        "`git ___ prune`"
+        "`git ___ --batch-check < ids.txt`"
       ],
-      "fact": "Plus léger qu'un second clone : l'historique est partagé."
+      "fact": "`git cat-file` est la loupe de la base d'objets."
     },
     {
-      "number": 12,
+      "number": 10,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "OFFLINE",
+      "clue": "`$ git pull\nCould not resolve host: github.com\n$ git commit -m \"wip, ___\"`",
+      "alt": [
+        "`- uses: actions/setup-node@v4\n  with:\n    cache: npm\n- run: npm ci --prefer-___`"
+      ],
+      "fact": "La plupart des commandes Git marchent sans réseau."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 10,
+      "answer": "ONTO",
+      "clue": "`git rebase --___ main api api-v2`",
+      "alt": [
+        "`git rebase --___ HEAD~5 HEAD~3 main`"
+      ],
+      "fact": "L'option sépare le point d'arrivée de la limite à partir de laquelle les commits sont rejoués."
+    },
+    {
+      "number": 15,
       "dir": "down",
       "row": 7,
-      "col": 0,
-      "answer": "SUBTREE",
-      "clue": "`git ___ add --prefix=lib <url> main`",
+      "col": 5,
+      "answer": "EOL",
+      "clue": "`# .gitattributes\n*.sh text ___=lf`",
       "alt": [
-        "`git ___ pull --prefix=lib <url> main`"
+        "`git config core.___ lf`"
       ],
-      "fact": "Mettre à jour demande `git ___ pull`, plus lourd à manier qu'une simple version épinglée."
+      "fact": "`eol` fixe la fin de ligne écrite sur le disque."
     },
     {
-      "number": 16,
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "SAFE",
+      "clue": "`$ git config --global \\\n  --add ___.directory /srv/app`",
+      "alt": [
+        "`fatal: detected dubious ownership\n# ___.directory`"
+      ],
+      "fact": "Cette protection évite d'exécuter la configuration d'un autre utilisateur."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 11,
+      "answer": "TYPES",
+      "clue": "`on:\n  pull_request:\n    ___: [opened, closed]`",
+      "alt": [
+        "`git diff --diff-filter=T # ___`"
+      ],
+      "fact": "`types` précise quelles actions d'un événement déclenchent le workflow."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "PAGINATE",
+      "clue": "`gh api --___ repos/o/r/issues`",
+      "alt": [
+        "`git --___ log`"
+      ],
+      "fact": "`gh api --paginate` suit toutes les pages de résultats."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "REGEXP",
+      "clue": "`git log --___-ignore-case --grep=x`",
+      "alt": [
+        "`git config --get-___ '^alias\\.'`"
+      ],
+      "fact": "L'option longue `--get-regexp` cherche des clés par motif."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "CODEQL",
+      "clue": "`$ ___ database create db \\\n  --language=java`",
+      "alt": [
+        "`- uses: github/___-action/init@v3`"
+      ],
+      "fact": "CodeQL interroge le code comme une base de données."
+    },
+    {
+      "number": 22,
       "dir": "down",
       "row": 12,
-      "col": 11,
-      "answer": "FSCK",
-      "clue": "`git ___ --unreachable`",
+      "col": 4,
+      "answer": "PROXY",
+      "clue": "`git config http.___ http://p:8080`",
       "alt": [
-        "`git ___ --no-reflogs`"
+        "`HTTPS____=http://p:8080 git fetch`"
       ],
-      "fact": "À lancer quand un message d'erreur évoque un objet corrompu ou manquant."
+      "fact": "Derrière un réseau d'entreprise, ce réglage évite bien des échecs de clone."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 11,
+      "answer": "GOOD",
+      "clue": "`$ git bisect start\n$ git bisect bad\n$ git bisect ___ v1.0`",
+      "alt": [
+        "`gpg: ___ signature from \"Lea\"`"
+      ],
+      "fact": "Plusieurs commits sains peuvent être donnés d'un coup."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 3,
+      "answer": "LFS",
+      "clue": "`git ___ track \"*.psd\"`",
+      "alt": [
+        "`git ___ migrate import --include=*.z`"
+      ],
+      "fact": "Git LFS remplace les gros fichiers par de petits pointeurs."
     }
   ]
 }

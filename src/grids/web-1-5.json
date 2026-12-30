@@ -5,212 +5,432 @@
   "grid": 5,
   "title": "Écrire du JSON",
   "branch": "feat/donnees",
-  "dense": true,
-  "width": 12,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "SYNTAXE",
-    "clue": "Règles d'écriture d'un format : une virgule de trop et le JSON est refusé.",
-    "fact": "Le JSON est volontairement strict : pas de commentaires, pas de virgule finale.",
+    "answer": "SYNTAX",
+    "clue": "Une virgule en trop l'enfreint : le JSON reçu par l'API est rejeté (anglais).",
+    "fact": "En JavaScript, une seule erreur de syntaxe empêche tout le script de s'exécuter, même sa première ligne.",
     "cells": [
       [
-        11,
-        11
-      ],
-      [
-        2,
-        2
+        7,
+        7
       ],
       [
         7,
-        9
-      ],
-      [
-        5,
-        4
-      ],
-      [
-        9,
         0
       ],
       [
-        14,
-        4
+        17,
+        12
       ],
       [
-        2,
-        10
+        16,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        18,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "NULL",
+      "clue": "Valeur qui signifie « aucune valeur », volontairement vide, en JavaScript",
+      "alt": [
+        "Valeur JSON qui marque une absence de donnée, écrite en minuscules"
+      ],
+      "fact": "En JavaScript, null == undefined est vrai, alors que null === undefined est faux."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "PARSE",
+      "clue": "`JSON.___()` : transformer le texte reçu d'une API en objet.",
+      "alt": [
+        "`URL.___(str)` renvoie `null` si l'adresse est invalide."
+      ],
+      "fact": "JSON.parse() peut recevoir une fonction « reviver » qui transforme chaque valeur pendant la lecture."
+    },
+    {
+      "number": 5,
       "dir": "across",
       "row": 2,
       "col": 5,
-      "answer": "NOMBRE",
-      "clue": "`42` ou `3.14`, écrits tels quels : ce type de valeur.",
+      "answer": "SWITCH",
+      "clue": "`___ (res.status) { case 404: … }` : aiguiller selon le code HTTP.",
       "alt": [
-        "Type de valeur qui, ici, ne distingue pas entiers et décimaux."
+        "En ARIA, `role=\"___\"` décrit un interrupteur activé ou désactivé."
       ],
-      "fact": "Les très grands identifiants perdent de la précision en JavaScript : on les envoie en texte."
+      "fact": "Un switch compare avec ===, donc la chaîne '1' ne correspond pas au cas 1."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "PROMPT",
+      "clue": "Boîte du navigateur qui demande une saisie texte à l'utilisateur",
+      "alt": [
+        "Méthode globale qui renvoie le texte saisi, ou null si l'utilisateur annule"
+      ],
+      "fact": "La saisie renvoyée est toujours une chaîne, même si l'utilisateur tape 42."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "ANTISLASH",
-      "clue": "`\\n` ou `\\\"` : le caractère qui annonce un caractère spécial dans une chaîne.",
+      "row": 4,
+      "col": 7,
+      "answer": "BREAK",
+      "clue": "CSS `line-___: anywhere` : autoriser le retour à la ligne n'importe où.",
       "alt": [
-        "Signe `\\` qui permet d'écrire un guillemet à l'intérieur d'une chaîne."
+        "`if (res.ok) ___;` : sortir de la boucle qui retente un appel d'API."
       ],
-      "fact": "Sous Windows, les chemins de fichiers en sont pleins, et il faut tous les doubler."
+      "fact": "Sans break, un switch enchaîne aussi sur le cas suivant : c'est le « fallthrough »."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "REPONSE",
-      "clue": "`200 OK` suivi de données : celle d'un service qui va bien.",
-      "alt": [
-        "Message du serveur, avec un code et souvent des données."
-      ],
-      "fact": "Son en-tête `Content-Type: application/json` annonce le format."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 9,
+      "row": 6,
       "col": 0,
-      "answer": "API",
-      "clue": "Elle reçoit et renvoie des données pour que les programmes se parlent.",
+      "answer": "TRUE",
+      "clue": "Valeur booléenne « vrai », écrite en minuscules dans le code comme en JSON",
       "alt": [
-        "Interface qu'un service offre aux autres programmes, et non aux humains."
+        "Booléen d'une condition satisfaite ; entre guillemets, ce n'est plus qu'un texte"
       ],
-      "fact": "Le mot vient d'« Application Programming Interface »."
+      "fact": "La chaîne '0' est truthy en JavaScript, alors que le nombre 0 est falsy."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "ALERT",
+      "clue": "Boîte du navigateur qui affiche un message et bloque le script jusqu'à OK",
+      "alt": [
+        "Méthode du navigateur qui affiche un message simple, sans champ de saisie"
+      ],
+      "fact": "Tant qu'une boîte de ce type est ouverte, le script est en pause."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 9,
-      "col": 4,
-      "answer": "IMBRIQUE",
-      "clue": "Se dit d'un objet placé dans un autre : `{\"client\": {\"nom\": \"Léa\"}}`.",
+      "row": 8,
+      "col": 0,
+      "answer": "PROPERTY",
+      "clue": "Couple nom-valeur d'un objet, comme nom dans { nom: 'Ada' }",
       "alt": [
-        "Rangé à l'intérieur d'un autre objet ou d'un tableau."
+        "Donnée rattachée à un objet, lue avec un point ou avec des crochets"
       ],
-      "fact": "Trop de niveaux rendent un document difficile à lire et à parcourir."
+      "fact": "En JavaScript, une propriété peut contenir une fonction : on parle alors de méthode."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 11,
-      "col": 2,
-      "answer": "GUILLEMETS",
-      "clue": "Les clés d'un objet en ont toujours, et les doubles seulement.",
+      "row": 10,
+      "col": 7,
+      "answer": "CONCAT",
+      "clue": "`base.___(path)` : coller un chemin à une URL, mais `new URL()` est plus sûr.",
       "alt": [
-        "`'nom'` est refusé : il faut ces signes doubles autour du texte."
+        "`all = all.___(page.items);` : cumuler les pages d'une API paginée."
       ],
-      "fact": "En JavaScript, les simples suffisent ; en JSON, non."
+      "fact": "Sur un tableau, concat renvoie une copie : le tableau d'origine n'est jamais modifié."
     },
     {
-      "number": 14,
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "FORM",
+      "clue": "Balise HTML qui regroupe des champs de saisie et les envoie au serveur",
+      "alt": [
+        "Balise qui déclenche l'envoi des données saisies, avec GET ou POST"
+      ],
+      "fact": "Sans JavaScript, un envoi de formulaire recharge la page : c'est le comportement par défaut."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 3,
+      "answer": "AWAIT",
+      "clue": "Mot-clé qui met en pause une fonction async jusqu'au résultat d'une promesse",
+      "alt": [
+        "Opérateur qui attend le résultat d'une promesse sans bloquer le fil principal"
+      ],
+      "fact": "Dans un module ES, await peut être utilisé au premier niveau, hors de toute fonction."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 10,
+      "answer": "NAN",
+      "clue": "Résultat d'un calcul numérique impossible, comme 0 divisé par 0 en JavaScript",
+      "alt": [
+        "Valeur qui n'est jamais égale à elle-même, même avec ==="
+      ],
+      "fact": "typeof NaN renvoie 'number' : une valeur issue d'un calcul raté reste classée comme nombre."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 14,
-      "col": 1,
-      "answer": "DEUXPOINTS",
-      "clue": "Le signe `:` qui sépare une clé de sa valeur dans un objet.",
+      "col": 5,
+      "answer": "ITERATOR",
+      "clue": "`headers.entries()` ne renvoie pas un tableau, mais un ___.",
       "alt": [
-        "`\"nom\" ___ \"Léa\"` : la ponctuation qui manque au milieu."
+        "Ce que `URLSearchParams` fournit pour parcourir ses paires avec `for…of`."
       ],
-      "fact": "En YAML aussi, il sépare une clé de sa valeur."
+      "fact": "Un tableau sait être parcouru avec for...of, mais il n'a pas de méthode next() lui-même."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "SCHEMA",
+      "clue": "Description formelle de la forme attendue d'un document JSON : champs, types, contraintes",
+      "alt": [
+        "Modèle qui décrit les clés, les types et les champs obligatoires d'un JSON"
+      ],
+      "fact": "JSON Schema est une norme dont le vocabulaire est écrit en JSON lui-même."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 8,
+      "answer": "COLON",
+      "clue": "Signe de ponctuation qui sépare une clé de sa valeur dans un objet ou un JSON",
+      "alt": [
+        "Caractère « : » placé entre le nom d'une clé et sa valeur"
+      ],
+      "fact": "En JSON, les clés doivent être entre guillemets doubles : {nom: 'Ada'} est invalide."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "REGEXP",
+      "clue": "`new ___('^/users/[0-9]+$')` : un motif qui reconnaît une route d'API.",
+      "alt": [
+        "`url.match(/id=([0-9]+)/)` : le motif entre barres obliques est un objet ___."
+      ],
+      "fact": "Un motif mal écrit peut figer un navigateur : c'est le « ReDoS », un retour arrière catastrophique."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "PAYLOAD",
-      "clue": "Les données utiles d'une requête, sans l'enveloppe des en-têtes.",
+      "col": 3,
+      "answer": "PROMISE",
+      "clue": "Objet qui représente un résultat futur : en attente, tenu ou rompu",
       "alt": [
-        "Mot anglais pour la « charge utile » d'un message."
+        "Valeur renvoyée par fetch(), qu'on enchaîne avec then et catch"
       ],
-      "fact": "Le mot vient du transport : ce qu'on paie pour faire voyager."
+      "fact": "Une promesse ne passe qu'une seule fois de « en attente » à « tenue » ou « rompue »."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 1,
-      "col": 6,
-      "answer": "CORPS",
-      "clue": "Dans une requête POST, c'est lui qui transporte les données.",
+      "row": 0,
+      "col": 5,
+      "answer": "NESTED",
+      "clue": "Qualifie un objet JSON rangé dans un autre, comme dans `user.address.city` (anglais).",
       "alt": [
-        "Partie du message placée après les en-têtes et une ligne vide."
+        "`/users/7/orders` : une route « ___ », une ressource sous une autre."
       ],
-      "fact": "`Content-Length` dit combien d'octets il fait."
+      "fact": "Dans un JSON imbriqué, une seule accolade oubliée rend tout le document invalide."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "LITERAL",
+      "clue": "`/users/${id}` entre accents graves : un « template ___ » pour bâtir une URL.",
+      "alt": [
+        "« Object ___ » : la notation `{}` de JavaScript dont JSON s'est inspiré."
+      ],
+      "fact": "Une écriture comme {} crée un nouvel objet à chaque exécution, même si elle semble identique."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "HTTP",
-      "clue": "Les données d'une API web voyagent dans des messages de ce protocole.",
+      "row": 1,
+      "col": 1,
+      "answer": "PARSER",
+      "clue": "`new DOM___()` : l'objet qui transforme une chaîne HTML en document.",
       "alt": [
-        "Protocole texte qui transporte des pages, des images et des données."
+        "Composant du navigateur qui lit le HTML et construit le DOM."
       ],
-      "fact": "Le JSON est arrivé bien après lui, mais l'a rendu bien plus utilisé par les API."
+      "fact": "Une virgule finale fait échouer JSON.parse, alors que le même objet écrit dans du code JavaScript passe."
     },
     {
-      "number": 5,
+      "number": 8,
       "dir": "down",
       "row": 4,
-      "col": 0,
-      "answer": "ACCOLADE",
-      "clue": "`{` et `}` : elles ouvrent et ferment un objet.",
+      "col": 10,
+      "answer": "ARRAY",
+      "clue": "Le type JSON noté entre crochets `[ ]` : une liste ordonnée (anglais).",
       "alt": [
-        "Signe qui entoure les paires clé-valeur d'un objet."
+        "`await res.___Buffer()` : lire le corps binaire d'une réponse."
       ],
-      "fact": "Les crochets `[ ]`, eux, entourent les tableaux."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "JSON",
-      "clue": "JavaScript Object Notation : le format le plus courant des API web.",
-      "alt": [
-        "Format texte avec des objets `{}`, des tableaux `[]`, et rien d'autre de compliqué."
-      ],
-      "fact": "Douglas Crockford dit l'avoir « découvert » plutôt qu'inventé, au début des années 2000."
+      "fact": "Un tableau JavaScript peut mélanger des nombres, des textes et d'autres tableaux."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "PARSER",
-      "clue": "Lire un texte pour en faire des objets : `.parse()` le fait.",
+      "row": 6,
+      "col": 0,
+      "answer": "TYPEOF",
+      "clue": "Opérateur qui renvoie sous forme de texte la catégorie d'une valeur, comme 'number'",
       "alt": [
-        "Analyser du texte pour le transformer en données utilisables par un programme."
+        "Opérateur à placer devant une valeur pour connaître sa nature en JavaScript"
       ],
-      "fact": "S'il rencontre une erreur, il indique souvent la ligne et la colonne fautives."
+      "fact": "typeof null renvoie 'object' depuis les débuts de JavaScript : un bug historique conservé."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "VIRGULE",
-      "clue": "Elle sépare deux paires dans un objet, mais jamais après la dernière.",
+      "row": 6,
+      "col": 7,
+      "answer": "ASYNC",
+      "clue": "Mot-clé placé devant une fonction pour qu'elle renvoie toujours une promesse",
       "alt": [
-        "Signe oublié entre deux éléments d'un tableau : le document est rejeté."
+        "Mot-clé qui permet d'utiliser await à l'intérieur d'une fonction"
       ],
-      "fact": "Celle en trop à la fin est l'erreur de syntaxe la plus courante."
+      "fact": "Une fonction marquée async renvoie une promesse, même si elle retourne une simple valeur."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 12,
+      "answer": "LISTENER",
+      "clue": "Fonction branchée sur un élément pour réagir à un événement, comme un clic",
+      "alt": [
+        "Fonction appelée à chaque événement reçu par un élément du DOM"
+      ],
+      "fact": "Un même élément peut avoir plusieurs gestionnaires pour un même événement, exécutés dans l'ordre d'ajout."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "CONST",
+      "clue": "`___ res = await fetch(url);` : la variable ne sera pas réassignée.",
+      "alt": [
+        "`___ API_URL = '/api/v1';` : une adresse de base figée."
+      ],
+      "fact": "Avec const, un tableau peut encore recevoir des éléments avec push(), car sa référence ne change pas."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "OBJECT",
+      "clue": "Ensemble de paires clé-valeur écrit entre accolades, comme { nom: 'Ada' }",
+      "alt": [
+        "Structure qui regroupe des propriétés nommées, en JavaScript comme en JSON"
+      ],
+      "fact": "En JavaScript, presque tout est un objet, y compris les fonctions et les tableaux."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 11,
+      "col": 3,
+      "answer": "MAP",
+      "clue": "Collection de paires clé-valeur qui garde l'ordre d'insertion et accepte toute clé",
+      "alt": [
+        "Collection JavaScript avec les méthodes set, get, has et delete"
+      ],
+      "fact": "Contrairement à un objet classique, ses clés peuvent être de n'importe quel type, même des objets."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 5,
+      "answer": "VARIABLE",
+      "clue": "`{{baseUrl}}` dans Postman : une ___ à définir pour chaque environnement.",
+      "alt": [
+        "`:root { --accent: #06f; }` déclare en CSS une ___ réutilisable."
+      ],
+      "fact": "Lire une variable let avant sa déclaration lève une ReferenceError."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "THEN",
+      "clue": "Méthode d'une promesse qui exécute une fonction quand elle réussit",
+      "alt": [
+        "Méthode qui renvoie une nouvelle promesse, ce qui permet d'enchaîner les traitements"
+      ],
+      "fact": "Un `.then()` renvoie toujours une nouvelle promesse, même si le traitement n'est pas asynchrone."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 14,
+      "col": 9,
+      "answer": "ARROW",
+      "clue": "Fonction courte écrite avec =>, qui n'a pas son propre this",
+      "alt": [
+        "Syntaxe (x) => x * 2 qui raccourcit l'écriture d'une fonction anonyme"
+      ],
+      "fact": "Une fonction fléchée n'a pas de this propre : elle reprend celui de l'endroit où elle est écrite."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "ELSE",
+      "clue": "`if (res.ok) {…} ___ {…}` : le bloc qui traite la réponse en erreur.",
+      "alt": [
+        "Gabarit Handlebars : `{{___}}` sert le HTML de repli."
+      ],
+      "fact": "Un « else if » n'est pas un mot-clé à part : c'est un if placé dans un else."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 11,
+      "answer": "POP",
+      "clue": "`addEventListener('___state', …)` : réagir au bouton Retour du navigateur.",
+      "alt": [
+        "`undoStack.___()` reprend le dernier état ajouté avec `push` dans l'éditeur."
+      ],
+      "fact": "Sur un tableau vide, pop() renvoie undefined sans lever d'erreur."
     }
-  ]
+  ],
+  "lock": {
+    "word": 8,
+    "keys": [
+      22,
+      24,
+      23
+    ]
+  }
 }

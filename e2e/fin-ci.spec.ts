@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeSupabase } from "./online-helpers";
-import { guessMystery, loadGrid, loadGridK, open, ordered, selectWord, solveWord } from "./helpers";
+import { guessMystery, loadGrid, loadGridK, open, playable, selectWord, solveWord } from "./helpers";
 
 // #514 Écran de fin « le pipeline » : la carte du run, les 3 checks montrés une fois, le score, la grille suivante
 const g = loadGrid("poo", 1);
@@ -10,8 +10,8 @@ async function play(page: Page, opts: { errors?: number; early?: boolean; grid?:
   const grid = opts.grid ?? g;
   await open(page, grid);
   if (opts.early !== false) await guessMystery(page, grid.mystery.answer);
-  const [first, ...rest] = ordered(grid);
-  for (const wrong of ["Q", "W", "X"].slice(0, opts.errors ?? 0)) {
+  const [first, ...rest] = playable(grid);
+  for (const wrong of ["Q", "W", "X", "V"].slice(0, opts.errors ?? 0)) {
     await selectWord(page, grid, first);
     await page.keyboard.type(wrong.repeat(first.answer.length));
     await page.keyboard.press("Enter");
@@ -19,7 +19,7 @@ async function play(page: Page, opts: { errors?: number; early?: boolean; grid?:
   await solveWord(page, grid, first);
   for (const w of rest) await solveWord(page, grid, w);
   if (opts.early === false) {
-    await expect(page.locator(".mystery.pr-ready")).toBeVisible();
+    await expect(page.locator(".pr-card")).toBeVisible();
     await guessMystery(page, grid.mystery.answer);
   }
   const end = page.locator("dialog.end");
@@ -67,12 +67,13 @@ test("à l'ouverture, pas de focus sur « ‹ » ; le bouton marche avant la fin
 });
 
 test("1/3 : erreurs et merge final après la grille ; pas de record à la 2e partie", async ({ page }) => {
+  test.slow(); // #615 deux parties de 32 mots
   const end = await play(page);
   await end.getByRole("button", { name: "Rejouer" }).click();
-  const end2 = await play(page, { errors: 3, early: false });
+  const end2 = await play(page, { errors: 4, early: false }); // #633 au-delà de 20 mots, 3 erreurs passent encore
   await expect(end2.locator(".end-count")).toHaveText("1/3");
   expect(await states(end2)).toEqual(["ok", "ko", "ko"]);
-  await expect(end2.locator(".end-checks li").nth(1)).toContainText("3 erreurs");
+  await expect(end2.locator(".end-checks li").nth(1)).toContainText("4 erreurs");
   await expect(end2.locator(".end-checks li").nth(2)).toContainText("après la fin");
   await expect(end2.locator(".end-checks")).toHaveAttribute("aria-label", "1 check sur 3");
   await expect(end2.locator(".end-record")).toHaveCount(0);
@@ -87,13 +88,12 @@ test("dernière grille d'un niveau : la suivante est au niveau d'après", async 
   await expect(nextButton(end).locator("em")).toHaveText("niv. 2 · 1/5");
 });
 
-test("plus de grille suivante : git switch main, retour à l'accueil", async ({ page }) => {
+test("#718 plus de grille suivante ici : la commande revient à la première grille à jouer de la branche", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const end = await play(page, { grid: loadGridK("poo", 3, 5) });
-  await expect(nextButton(end)).toContainText("git switch main");
-  await expect(nextButton(end)).toHaveAccessibleName("Retour à l'accueil");
+  await expect(nextButton(end)).toHaveAccessibleName(`Grille suivante : ${g.title}, 1/5`);
   await nextButton(end).click();
-  await expect(page).toHaveURL(/#\/$/);
+  await expect(page).toHaveURL(/#\/poo\/1$/);
 });
 
 test("animations réduites : état final tout de suite", async ({ page }) => {

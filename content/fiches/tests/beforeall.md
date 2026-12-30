@@ -1,29 +1,29 @@
 ---
 mot: BEFOREALL
 titre: "@BeforeAll"
-niveau: 1
-voir_aussi: [BEFOREEACH, AFTERALL, FIXTURE]
+niveau: 2
+voir_aussi: [AFTERALL, AFTEREACH, SETUP, LIFECYCLE]
 docs:
-  - titre: JUnit 5 – Cycle de vie des tests
-    url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-classes-and-methods
+  - titre: "JUnit – User Guide"
+    url: https://docs.junit.org/current/user-guide/
 defis:
-  - affirmation: "`@BeforeAll` tourne avant chaque test."
-    reponse: faux
-    explication: "Une seule fois, avant tous les tests de la classe."
-    phrase: "`@BeforeAll` tourne une seule fois, avant tous les tests."
-  - affirmation: "Par défaut, une méthode `@BeforeAll` doit être `static`."
+  - affirmation: "Partager un objet modifiable entre tests menace leur isolation."
     reponse: vrai
-    explication: "Aucun objet de test n'existe encore."
-    phrase: "Par défaut, une méthode `@BeforeAll` est `static`."
+    explication: "Un test peut altérer les suivants."
+    phrase: "Partager un objet modifiable que les tests altèrent."
+  - affirmation: "`@BeforeAll` s'exécute avant chaque test."
+    reponse: faux
+    explication: "C'est le rôle de `@BeforeEach`."
+    phrase: "Une fois par classe."
 ---
 
 ## Définition
 
-`@BeforeAll` marque une méthode lancée **une seule fois**, avant **tous** les tests de la classe. On y met une préparation **coûteuse** et partagée, comme démarrer un serveur. Par défaut, elle doit être `static`.
+`@BeforeAll` marque une méthode exécutée **une seule fois, avant tous les tests de la classe**. Elle sert aux préparations coûteuses, là où `@BeforeEach` recommence avant chaque test.
 
 ## Analogie
 
-Allumer le four une fois avant d'enfourner toutes les fournées.
+Monter la scène avant le festival, et non entre deux chansons.
 
 ## En Java
 
@@ -32,24 +32,24 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 class CatalogueTest {
-    static java.util.List<String> produits;
+    static java.util.List<String> catalogue;
 
-    @BeforeAll
-    static void chargerUneFois() {   // une seule fois pour toute la classe
-        produits = java.util.List.of("stylo", "cahier");
+    @BeforeAll // une seule fois
+    static void charger() {
+        catalogue = java.util.List.of("A", "B");
     }
 
     @Test
-    void contientStylo() { org.junit.jupiter.api.Assertions.assertTrue(produits.contains("stylo")); }
+    void nonVide() { org.junit.jupiter.api.Assertions.assertFalse(catalogue.isEmpty()); }
 }
 ```
 
 ## Pièges courants
 
-- Partager par `@BeforeAll` un objet que les tests modifient : ils se gênent entre eux.
-- Oublier `static` : JUnit refuse de lancer la classe.
+- Oublier `static` avec le cycle de vie par défaut.
+- Partager un objet modifiable que les tests altèrent.
 
 ## À retenir
 
-- `@BeforeAll` tourne une seule fois, avant tous les tests.
-- Par défaut, une méthode `@BeforeAll` est `static`.
+- Une fois par classe.
+- `static`, sauf en `PER_CLASS`.

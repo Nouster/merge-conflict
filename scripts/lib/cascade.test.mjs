@@ -12,29 +12,29 @@ const count = (id, answer, solved) => {
   return linksOf(words.find((w) => w.answer === answer), words, (w) => solved.includes(w.answer)).length;
 };
 
-test("#497 barème : 20, 60, 120, 200, 300, 420, puis plafonné", () => {
-  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(linkPoints), [0, 20, 60, 120, 200, 300, 420, 420]);
+test("#497 #633 barème : 10, 30, 60, 100, 150, 210, puis plafonné", () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(linkPoints), [0, 10, 30, 60, 100, 150, 210, 210]);
 });
 
 test("#497 la cascade est multipliée par le combo du mot", () => {
-  assert.deepEqual(SCORE.combo.slice(1).map((m) => cascadePoints(3, m)), [120, 180, 240, 300, 360]);
-  assert.equal(cascadePoints(6, 3), 1260);
+  assert.deepEqual(SCORE.combo.slice(1).map((m) => cascadePoints(3, m)), [60, 90, 120, 150, 180]);
+  assert.equal(cascadePoints(6, 3), 630);
   assert.equal(cascadePoints(0, 3), 0);
 });
 
-test("les parts des explosions font exactement le bonus, au combo près : 20 de plus à chaque explosion", () => {
+test("les parts des explosions font exactement le bonus, au combo près : 10 de plus à chaque explosion", () => {
   assert.deepEqual(linkShares(0), []);
-  assert.deepEqual(linkShares(6), [20, 40, 60, 80, 100, 120]);
-  assert.deepEqual(linkShares(3, 1.5), [30, 60, 90]);
+  assert.deepEqual(linkShares(6), [10, 20, 30, 40, 50, 60]);
+  assert.deepEqual(linkShares(3, 1.5), [15, 30, 45]);
   for (const m of SCORE.combo) for (let n = 0; n < 9; n++) assert.equal(linkShares(n, m).reduce((a, b) => a + b, 0), cascadePoints(n, m));
 });
 
 test("une liaison par case partagée avec un mot déjà trouvé", () => {
-  assert.equal(count("git-1", "CLONE", []), 0);
-  assert.equal(count("git-1", "CLONE", ["SWITCH"]), 1);
-  assert.equal(count("git-1", "CLONE", ["SWITCH", "GITIGNORE", "BRANCHE"]), 3);
-  assert.equal(count("git-1", "CLONE", ["DEPOT", "PUSH", "CLONE"]), 0, "ni un mot qui ne le croise pas, ni lui-même");
-  assert.equal(count("sql-2-2", "CONCATENATION", ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"]), 6);
+  assert.equal(count("git-1", "REMOVE", []), 0);
+  assert.equal(count("git-1", "REMOVE", ["REVERT"]), 1);
+  assert.equal(count("git-1", "REMOVE", ["REVERT", "VERSIONING", "OPTION"]), 3);
+  assert.equal(count("git-1", "REMOVE", ["STAR", "EDIT", "REMOVE"]), 0, "ni un mot qui ne le croise pas, ni lui-même");
+  assert.equal(count("sql-2-5", "GREATEST", ["STRINGAGG", "SUBTOTAL", "TUPLE", "REVERSE", "REGEXP", "ANTI"]), 6);
 });
 
 test("aucune grille ne dépasse 6 liaisons, le dernier palier du barème", () => {
@@ -48,5 +48,5 @@ test("le score maximal compte les croisements", () => {
   const w = (answer, row, col, dir) => ({ answer, row, col, dir });
   const apart = maxScore({ level: 1, words: [w("ABC", 0, 0, "across"), w("DEF", 2, 0, "across")] });
   const crossed = maxScore({ level: 1, words: [w("ABC", 0, 0, "across"), w("AEF", 0, 0, "down")] });
-  assert.equal(crossed - apart, 2 * 60, "une liaison à ×3 pour chacun des deux mots");
+  assert.equal(crossed - apart, 2 * 30, "une liaison à ×3 pour chacun des deux mots");
 });

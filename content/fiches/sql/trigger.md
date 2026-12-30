@@ -2,7 +2,7 @@
 mot: TRIGGER
 titre: Trigger (déclencheur)
 niveau: 3
-voir_aussi: [PROCEDURE, TRANSACTION, CONTRAINTE]
+voir_aussi: [PROCEDURE]
 docs:
   - titre: Documentation PostgreSQL – CREATE TRIGGER
     url: https://www.postgresql.org/docs/current/sql-createtrigger.html

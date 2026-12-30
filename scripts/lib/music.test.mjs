@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
+import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, targetTempo, BURST, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
 import { ECHO, TRACK_FNS } from "../../src/tracks.ts";
 
 // #221 Musique par branche : une piste par branche, tempo par palier de combo, découverte une seule fois
 
 test("une piste par branche, plus l'accueil", () => {
-  assert.deepEqual([...TRACKS], ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring"]);
-  for (const t of ["git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring"]) assert.equal(trackFor(t), t);
+  assert.deepEqual([...TRACKS], ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring", "data"]);
+  for (const t of ["git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac", "spring", "data"]) assert.equal(trackFor(t), t);
   for (const id of TRACKS) assert.equal(typeof TRACK_FNS[id], "function", id);
   // git init joue la piste de git ; une branche sans piste à elle aussi
   assert.equal(trackFor("init"), "git");
@@ -27,6 +27,7 @@ test("tempo par palier de combo, comme dans le ticket", () => {
   assert.deepEqual(TEMPO.securite, [84, 94, 104, 114, 124]);
   assert.deepEqual(TEMPO.iac, [80, 90, 100, 110, 122]);
   assert.deepEqual(TEMPO.spring, [96, 104, 112, 120, 130]);
+  assert.deepEqual(TEMPO.data, TEMPO.git); // en attendant la musique de ML/Data
   for (const id of TRACKS) if (id !== "home") for (let l = 1; l < 5; l++) assert.ok(tempoOf(id, l) > tempoOf(id, l - 1), `${id} ${l}`);
   assert.equal(tempoOf("tests", 9), 132);
   assert.equal(tempoOf("tests", -1), 88);
@@ -43,11 +44,19 @@ test("l'accueil n'a pas de paliers : 62 bpm, filtre fixe, la piste la plus calme
 test("le filtre s'ouvre avec le palier ; le tempo glisse vers sa cible", () => {
   assert.equal(toneOf("git", 0), 2200);
   assert.equal(toneOf("git", 4), 8200);
-  assert.equal(glide(72, 84), 73.5);
+  assert.equal(glide(72, 84), 76);
+  assert.equal(glide(82, 84), 84);
   assert.equal(glide(84, 72), 82.5);
   assert.equal(glide(83.4, 84), 84);
   assert.equal(CROSSFADE, 1.2);
   assert.deepEqual(Object.keys(ECHO).sort(), ["home", "iac", "patterns", "spring"]);
+});
+
+test("montée brève : le tempo du palier pendant 3,5 s, puis le tempo normal", () => {
+  assert.equal(BURST, 3.5);
+  assert.equal(targetTempo("git", 2, 10, 13.5), 98);
+  assert.equal(targetTempo("git", 2, 13.5, 13.5), 72);
+  assert.equal(targetTempo("git", 4, 100, 0), 72);
 });
 
 test("première ouverture d'une branche : la piste est découverte une seule fois", () => {

@@ -7,7 +7,7 @@ const g = (id, branch, words = []) => ({ id, src: { theme: "poo", branch, words:
 
 test("#514 les grilles du contenu ont toutes un nom de branche valide", () => {
   const grids = readContentGrids(root);
-  assert.equal(grids.length, 150);
+  assert.equal(grids.length, 165);
   assert.deepEqual(branchErrors(grids), []);
 });
 

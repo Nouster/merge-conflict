@@ -1,7 +1,8 @@
 // #550 Examens de promotion : règles, ordre, nouvel essai, fusion entre appareils et fabrication des grilles.
 // Logique pure, sans navigateur (testée par scripts/lib/exam.test.mjs).
 import { LAST } from "./careercore.ts";
-import { buildCrossword, rng, shuffle, type HotfixWord } from "./hotfixcore.ts";
+import { composeLayout } from "./examlayout.ts";
+import { numbered, rng, shuffle, type HotfixWord } from "./hotfixcore.ts";
 
 /** Ce qui change dans la partie ; "" : commit mot par mot, avec les lettres fausses en rouge. */
 export type ExamKind = "" | "blind" | "all" | "half" | "flow" | "arch" | "bug";
@@ -10,6 +11,8 @@ export interface ExamRule {
   name: string;
   icon: "check" | "code-review" | "eye-closed" | "stopwatch" | "git-commit" | "code" | "unlink" | "shield-check" | "flame" | "workflow" | "pencil" | "bell" | "rocket";
   words: number;
+  /** Lignes de la grille au plus. */
+  rows: number;
   /** L'examen est refusé à cette erreur. */
   errors: number;
   kind: ExamKind;
@@ -24,26 +27,34 @@ export interface ExamRule {
 /** « 2 min 48 », « 3 minutes » */
 export const fmtLong = (s: number) => (s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")}` : `${s / 60} minute${s > 60 ? "s" : ""}`);
 
-const rule = (name: string, icon: ExamRule["icon"], words: number, say: ExamRule["say"], more: Partial<ExamRule> = {}): ExamRule => ({ name, icon, words, say, errors: 3, kind: "", perWord: 0, ...more });
+/** Les 4 paliers : la grille, puis le nombre d'erreurs permises, grandissent avec le grade. Le 3ᵉ a la taille d'une grille du jeu. */
+const TIERS = {
+  start: { rows: 17, errors: 4 },
+  middle: { rows: 19, errors: 5 },
+  full: { rows: 19, errors: 6 },
+  boss: { rows: 21, errors: 6 },
+};
+
+const rule = (tier: keyof typeof TIERS, name: string, icon: ExamRule["icon"], words: number, say: ExamRule["say"], more: Partial<ExamRule> = {}): ExamRule => ({ name, icon, words, say, kind: "", perWord: 0, ...TIERS[tier], ...more });
 
 /** « Copie à corriger » : mots faux dans la grille déjà remplie. */
-export const WRONG_WORDS = 5;
+export const WRONG_WORDS = 8;
 
 /** L'examen qui mène au grade d'indice `i` (1 Alternant·e … 12 Core maintainer) ; le premier grade vient du tutoriel. */
 export const EXAMS: (ExamRule | null)[] = [
   null,
-  rule("Code review", "code-review", 14, (n) => `Trouve les ${n} mots.`),
-  rule("Sans détail", "eye-closed", 14, () => "Le commit dit juste ou faux, sans montrer les lettres fausses.", { kind: "blind" }),
-  rule("Contre-la-montre", "stopwatch", 14, (n) => `${n} mots en ${fmtLong(n * 12)}.`, { perWord: 12 }),
-  rule("Un seul commit", "git-commit", 14, () => "Remplis toute la grille, puis valide tout d'un coup.", { kind: "all" }),
-  rule("En code", "code", 16, () => "Rien que du code, sans une phrase. Complète le trou.", { code: true }),
-  rule("Une sur deux", "unlink", 16, (n) => `${Math.floor(n / 2)} mots sur ${n} n'ont pas de définition. Sers-toi des croisements.`, { kind: "half" }),
-  rule("Zéro erreur", "shield-check", 16, () => "Au premier mot faux, l'examen s'arrête.", { errors: 1 }),
-  rule("Flux tendu", "flame", 16, () => "12 secondes par mot. Chaque mot trouvé relance le chrono.", { kind: "flow", perWord: 12 }),
-  rule("Plan perdu", "workflow", 16, () => "Les définitions ne sont plus reliées aux cases. À toi de placer les mots.", { kind: "arch" }),
-  rule("Copie à corriger", "pencil", 18, () => `La grille est déjà remplie, avec ${WRONG_WORDS} mots faux. Valide les bons, corrige les autres.`, { kind: "bug" }),
-  rule("Astreinte", "bell", 18, (n) => `${n} mots en ${fmtLong(n * 10)}. Une seule erreur permise.`, { errors: 2, perWord: 10 }),
-  rule("Release finale", "rocket", 18, (n) => `${n} trous dans du code, en ${fmtLong(n * 12)}. Une seule erreur permise.`, { errors: 2, perWord: 12, code: true }),
+  rule("start", "Code review", "code-review", 16, (n) => `Trouve les ${n} mots.`),
+  rule("start", "Sans détail", "eye-closed", 18, () => "Le commit dit juste ou faux, sans montrer les lettres fausses.", { kind: "blind" }),
+  rule("start", "Contre-la-montre", "stopwatch", 18, (n) => `${n} mots en ${fmtLong(n * 12)}.`, { perWord: 12 }),
+  rule("start", "Un seul commit", "git-commit", 20, () => "Remplis toute la grille, puis valide tout d'un coup.", { kind: "all" }),
+  rule("middle", "En code", "code", 24, () => "Rien que du code, sans une phrase. Complète le trou.", { code: true }),
+  rule("middle", "Une sur deux", "unlink", 24, (n) => `${Math.floor(n / 2)} mots sur ${n} n'ont pas de définition. Sers-toi des croisements.`, { kind: "half" }),
+  rule("middle", "Zéro erreur", "shield-check", 26, () => "Au premier mot faux, l'examen s'arrête.", { errors: 1 }),
+  rule("middle", "Flux tendu", "flame", 28, () => "12 secondes par mot. Chaque mot trouvé relance le chrono.", { kind: "flow", perWord: 12 }),
+  rule("full", "Plan perdu", "workflow", 32, () => "Les définitions ne sont plus reliées aux cases. À toi de placer les mots.", { kind: "arch" }),
+  rule("full", "Copie à corriger", "pencil", 32, () => `La grille est déjà remplie, avec ${WRONG_WORDS} mots faux. Valide les bons, corrige les autres.`, { kind: "bug" }),
+  rule("full", "Astreinte", "bell", 32, (n) => `${n} mots en ${fmtLong(n * 10)}. Deux erreurs permises.`, { errors: 3, perWord: 10 }),
+  rule("boss", "Release finale", "rocket", 40, (n) => `${n} trous dans du code, en ${fmtLong(n * 15)}. Trois erreurs permises.`, { errors: 4, perWord: 15, code: true }),
 ];
 
 /** Temps au départ, en secondes (0 : sans chrono). */
@@ -155,16 +166,15 @@ export interface ExamGrid {
   words: ExamWord[];
 }
 
-/** Longueur des mots préférée, plus courte quand il y en a beaucoup ; un mot plus long ne sert que s'il en manque. */
-const maxLength = (n: number) => (n >= 18 ? 7 : n >= 16 ? 8 : 9);
-/** Grille d'une taille normale : elle tient sur un téléphone. */
+/** Largeur d'une grille du jeu : elle tient sur un téléphone. */
 const MAX_WIDTH = 13;
-const MAX_HEIGHT = 17;
-/** Bonnes grilles comparées, et essais au plus. */
-const KEEP = 3;
-const TRIES = 100;
-/** « Copie à corriger » demande en plus de vrais mots qui collent aux croisements. */
-const TRIES_BUG = 250;
+/** Longueur des mots préférée ; un mot plus long ne sert que s'il en manque. */
+const MAX_LENGTH = 9;
+/** Notions proposées à la fabrication, par mot de la grille : assez de choix pour bien croiser. */
+const CHOICE = 5;
+/** Retouches par fabrication, et fabrications au plus. */
+const STEPS = 800;
+const TRIES = 8;
 
 const cellsOf = (w: HotfixWord | ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
 
@@ -174,53 +184,60 @@ const cellsOf = (w: HotfixWord | ExamWord) => [...w.answer].map((_, k) => (w.dir
  */
 export function buildExam(rule: ExamRule, pool: ExamNotion[], seed: number, vocabulary: readonly string[] = []): ExamGrid | null {
   const rand = rng(seed);
-  const tries = rule.kind === "bug" ? TRIES_BUG : TRIES;
   const usable = pool.filter((n) => n.answer.length >= 3 && n.answer.length <= MAX_WIDTH && (!rule.code || n.code.length));
-  for (let n = Math.min(rule.words, new Set(usable.map((u) => u.answer)).size); n >= 4; n--) {
-    let best: { grid: ExamGrid; score: number } | null = null;
-    for (let t = 0, kept = 0; t < tries && kept < KEEP; t++) {
-      const picked = pick(usable, n, rand, t >= tries / 2);
-      if (!picked) continue;
-      const clueFor = (u: ExamNotion) => {
-        const from = rule.code ? u.code.slice(0, 1) : u.others.length ? u.others : u.clues;
-        const clue = from[Math.floor(rand() * from.length)];
-        return rule.code ? `\`${clue}\`` : clue;
-      };
-      const built = buildCrossword(picked.map((u) => ({ answer: u.answer, clue: clueFor(u), fact: "", theme: u.theme })), rand, 1, { width: MAX_WIDTH, height: MAX_HEIGHT });
-      if (!built) continue;
-      const { width, height } = built;
-      const words: ExamWord[] = built.words.map(({ answer, clue, theme, number, dir, row, col }) => ({ answer, clue, theme, number, dir, row, col }));
-      const owners = new Map<string, number>();
-      for (const w of words) for (const c of cellsOf(w)) owners.set(c, (owners.get(c) ?? 0) + 1);
-      const crossings = (w: ExamWord) => cellsOf(w).filter((c) => owners.get(c)! > 1).length;
-      if (rule.kind === "half") blankHalf(words, crossings);
-      if (rule.kind === "bug" && !misprint(words, owners, vocabulary, rand)) continue;
-      kept++;
-      const total = [...owners.values()].filter((o) => o > 1).length;
-      const score = total + Math.max(...words.map(crossings)) * 1.5 - (width * height) / 40;
-      if (!best || score > best.score) best = { grid: { width, height, words }, score };
-    }
-    if (best) return best.grid;
+  let best: ExamGrid | null = null;
+  for (let t = 0; t < TRIES && (best?.words.length ?? 0) < rule.words; t++) {
+    const { words: choice, perTheme } = pick(usable, rule.words, rand);
+    const placed = composeLayout(choice, { count: rule.words, cols: MAX_WIDTH, rows: rule.rows, perTheme, steps: STEPS }, rand);
+    if (placed.length < 4 || placed.length <= (best?.words.length ?? 0)) continue;
+    const clueFor = (u: ExamNotion) => {
+      const from = rule.code ? u.code.slice(0, 1) : u.others.length ? u.others : u.clues;
+      const clue = from[Math.floor(rand() * from.length)];
+      return rule.code ? `\`${clue}\`` : clue;
+    };
+    const words: ExamWord[] = numbered(placed.map((p) => ({ ...p, w: { answer: p.w.answer, clue: clueFor(p.w), fact: "", theme: p.w.theme } })))
+      .map(({ answer, clue, theme, number, dir, row, col }) => ({ answer, clue, theme, number, dir, row, col }));
+    const owners = new Map<string, number>();
+    for (const w of words) for (const c of cellsOf(w)) owners.set(c, (owners.get(c) ?? 0) + 1);
+    if (rule.kind === "half") blankHalf(words, (w) => cellsOf(w).filter((c) => owners.get(c)! > 1).length);
+    if (rule.kind === "bug" && !misprint(words, owners, vocabulary, rand)) continue;
+    best = {
+      width: Math.max(...words.map((w) => w.col + (w.dir === "across" ? w.answer.length : 1))),
+      height: Math.max(...words.map((w) => w.row + (w.dir === "down" ? w.answer.length : 1))),
+      words,
+    };
   }
-  return null;
+  return best;
 }
 
-/** `n` notions de branches variées, sans mot contenu dans un autre ; `loose` : tous les mots se valent, même longs. */
-function pick(pool: ExamNotion[], n: number, rand: () => number, loose: boolean): ExamNotion[] | null {
-  const out: ExamNotion[] = [];
-  const perTheme: Record<string, number> = {};
-  const mixed = shuffle(pool, rand);
-  const max = maxLength(n);
-  const order = loose ? mixed : [...mixed.filter((u) => u.answer.length <= max), ...mixed.filter((u) => u.answer.length > max)];
-  // d'abord 2 mots par branche, puis 3, 4… : une grille mêle les branches quand le joueur en connaît plusieurs
-  for (let cap = 2; cap <= n + 1 && out.length < n; cap++)
-    for (const u of order) {
-      if (out.length === n) break;
-      if ((perTheme[u.theme] ?? 0) >= cap || out.some((o) => o.answer === u.answer || (!loose && (o.answer.includes(u.answer) || u.answer.includes(o.answer))))) continue;
-      out.push(u);
-      perTheme[u.theme] = (perTheme[u.theme] ?? 0) + 1;
+/**
+ * Les notions proposées à la fabrication d'une grille de `count` mots : autant de chaque branche que possible, sans mot contenu dans
+ * un autre ni trop long tant qu'il en reste assez. `perTheme` : mots d'une même branche au plus dans la grille.
+ */
+function pick(pool: ExamNotion[], count: number, rand: () => number): { words: ExamNotion[]; perTheme: number } {
+  const queues = new Map<string, ExamNotion[]>();
+  for (const u of shuffle(pool, rand)) queues.set(u.theme, [...(queues.get(u.theme) ?? []), u]);
+  const words: ExamNotion[] = [];
+  const add = (fine: (u: ExamNotion) => boolean, until: number) => {
+    for (let turn = true; turn && words.length < until; ) {
+      turn = false;
+      for (const [theme, queue] of queues) {
+        const at = queue.findIndex((u) => words.every((o) => o.answer !== u.answer) && fine(u));
+        if (at < 0 || words.length >= until) continue;
+        words.push(queue[at]);
+        queues.set(theme, queue.filter((_, k) => k !== at));
+        turn = true;
+      }
     }
-  return out.length === n ? out : null;
+  };
+  add((u) => u.answer.length <= MAX_LENGTH && !words.some((o) => o.answer.includes(u.answer) || u.answer.includes(o.answer)), count * CHOICE);
+  if (words.length < count * 2) add(() => true, count * 2);
+
+  // Un peu plus que la part égale de chaque branche ; davantage quand le joueur en connaît peu
+  const supply = [...queues.keys()].map((theme) => words.filter((w) => w.theme === theme).length);
+  let perTheme = 2;
+  while (perTheme < count && supply.reduce((sum, n) => sum + Math.min(n, perTheme), 0) < count * 1.5) perTheme++;
+  return { words, perTheme };
 }
 
 /** « Une sur deux » : les mots les plus croisés perdent leur définition. */

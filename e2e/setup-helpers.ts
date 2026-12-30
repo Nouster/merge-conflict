@@ -73,7 +73,7 @@ export function setupTests() {
       await expect(part(page, name)).toContainText(name);
     }
     // les prix montent d'un univers à l'autre
-    for (const [i, price] of [/131\u00a0072 points$/, /196\u00a0608 points$/, /262\u00a0144 points$/, /327\u00a0680 points$/].entries())
+    for (const [i, price] of [/65\u00a0536 points$/, /98\u00a0304 points$/, /131\u00a0072 points$/, /163\u00a0840 points$/].entries())
       await expect(page.locator(".su-tray .notion").nth(i + 1)).toHaveAttribute("aria-label", price);
     await fits(page);
   });
@@ -84,7 +84,7 @@ export function setupTests() {
     await chip(page, "os98").click(); // Décor Fenêtres
     await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
     await expect(page.locator(".su-buy")).toHaveCount(0); // pas assez de points : pas de bouton
-    await expect(page.locator(".su-price")).toContainText("196\u00a0608 pts");
+    await expect(page.locator(".su-price")).toContainText("98\u00a0304 pts");
     expect(await stored(page)).toBeNull();
     await part(page, "Grille").click(); // changer d'emplacement finit l'essai
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
@@ -93,7 +93,7 @@ export function setupTests() {
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
     expect(await stored(page)).toBeNull();
     await page.goto("./#/setup");
-    await expect(part(page, "Grille")).toHaveAttribute("aria-label", "Grille : Light");
+    await expect(part(page, "Grille")).toHaveAttribute("aria-label", "Grille : Light, univers Git");
   });
 
   test("débloquer puis brancher : le solde descend, la puce reste après rechargement, Stats l'inscrit", async ({ page }) => {
@@ -102,27 +102,27 @@ export function setupTests() {
     expect(await balance(page)).toBe(100000);
     await part(page, "Clavier").click();
     await chip(page, "prod").click(); // un toucher seul ne dépense rien
-    await expect(page.getByRole("button", { name: "Maintenir pour débloquer Relais pour 65\u00a0536 points" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Maintenir pour débloquer Relais pour 32\u00a0768 points" })).toBeVisible();
     expect(await stored(page)).toBeNull();
     await solder(page);
     await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
-    await expect.poll(() => balance(page)).toBe(100000 - 65536);
-    await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
+    await expect.poll(() => balance(page)).toBe(100000 - 32768);
+    await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais, univers Prod");
     const s = await stored(page);
     expect(Object.keys(s.owned)).toEqual(["frappe-prod"]);
     expect(s.plugged.frappe.v).toBe("prod");
     await page.reload();
-    await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
+    await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais, univers Prod");
     // le solde mène aux Stats, la flèche y ramène, Stats renvoie au Setup
     await page.locator(".su-wallet").click();
     await expect(page).toHaveURL(/#\/stats$/);
-    await expect(page.locator(".st-spend")).toHaveText(`${(100000 - 65536).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
+    await expect(page.locator(".st-spend")).toHaveText(`${(100000 - 32768).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
     await page.getByRole("tab", { name: "Historique" }).click();
     const line = page.locator(".st-hist .st-spent");
     await expect(line).toHaveCount(1);
     await expect(line).toContainText("Relais");
     await expect(line).toContainText("puce Clavier débloquée");
-    await expect(line).toContainText("−65\u00a0536");
+    await expect(line).toContainText("−32\u00a0768");
     await page.locator(".appnav .back").click();
     await expect(page).toHaveURL(/#\/setup$/);
     await page.goto("./#/stats");
@@ -143,7 +143,7 @@ export function setupTests() {
     expect(await stored(page)).toBeNull();
     await solder(page);
     await expect(page.locator(".su-buy")).toHaveCount(0);
-    expect(await balance(page)).toBe(100000 - 65536);
+    expect(await balance(page)).toBe(100000 - 32768);
     expect(Object.keys((await stored(page)).owned)).toEqual(["frappe-prod"]);
     await fits(page);
   });
@@ -202,7 +202,7 @@ export function setupTests() {
     await expect(page.locator(".su-boot")).toHaveCount(0);
     await part(page, "Push").click();
     await chip(page, "os98").click(); // la septième
-    await expect(part(page, "Push")).toHaveAttribute("aria-label", "Push : Copie");
+    await expect(part(page, "Push")).toHaveAttribute("aria-label", "Push : Copie, univers Bureau 98");
     await page.waitForTimeout(900);
     await expect(page.locator(".su-boot")).toHaveCount(0);
     await part(page, "Cascade").click();
@@ -221,9 +221,9 @@ export function setupTests() {
     await part(page, "Cascade").click();
     await chip(page, "prod").click();
     await solder(page);
-    await expect(part(page, "Cascade")).toHaveAttribute("aria-label", "Cascade : Dockers");
+    await expect(part(page, "Cascade")).toHaveAttribute("aria-label", "Cascade : Dockers, univers Prod");
     await expect(page.locator(".cx-layer.cxw-prod .cxw-box").first()).toBeAttached();
-    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120"); // 3 liaisons
+    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("60"); // 3 liaisons (#633)
     expect(Object.keys((await stored(page)).owned)).toEqual(["cascade-prod"]);
     // le bouton Rejouer la relance ; changer d'emplacement coupe tout
     await page.getByRole("button", { name: "Rejouer l'aperçu" }).click();
@@ -266,14 +266,14 @@ export function setupTests() {
     const signs = await page.locator(".cell").evaluateAll((l) => l.map((e) => (e as HTMLElement).dataset.gx ?? "").join(""));
     expect(signs).toMatch(/^[^\p{L}\p{N}\s]+$/u);
 
-    await selectWord(page, g, word("SWITCH"));
-    await typeWord(page, g, word("SWITCH"), "XXXXXX");
+    await selectWord(page, g, word("SHORT"));
+    await typeWord(page, g, word("SHORT"), "XXXXX");
     await page.keyboard.press("Enter");
     await expect(page.getByText("panic", { exact: true })).toBeVisible();
-    await solveWord(page, g, word("SWITCH"));
+    await solveWord(page, g, word("SHORT"));
     await expect(page.getByText("stable", { exact: true })).toBeVisible();
     await expect(page.locator(".ud-rain i.on")).toHaveCount(1);
-    await solveWord(page, g, word("CLONE")); // croise SWITCH
+    await solveWord(page, g, word("INVITE")); // croise SHORT
     await expect(page.locator(".cx-layer.cxw-kernel .cxw-gl").first()).toBeAttached();
     await expect(page.locator(".cx-layer")).toHaveCount(0);
 
@@ -297,10 +297,10 @@ export function setupTests() {
     await part(page, "Cascade").click();
     await page.getByRole("button", { name: "Rejouer l'aperçu" }).click();
     await expect(page.locator(".cx-stamp .cx-name")).toHaveText("octopus merge");
-    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120");
+    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("60");
     const g = loadGrid("git", 1);
     await open(page, g);
-    for (const a of ["SWITCH", "CLONE"]) await solveWord(page, g, g.words.find((w) => w.answer === a)!);
+    for (const a of ["SHORT", "INVITE"]) await solveWord(page, g, g.words.find((w) => w.answer === a)!);
     expect(await page.evaluate(() => (window as unknown as { blasts: number }).blasts)).toBe(0);
     expect(await page.locator(".ud-rain i").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
   });
@@ -318,7 +318,7 @@ export function setupTests() {
         const tops = new Set([...document.querySelectorAll<HTMLElement>(".su-tray li")].map((e) => e.offsetTop));
         const cut = [...document.querySelectorAll<HTMLElement>(".su-tray .notion, .su-mobo .notion")].flatMap((b) => {
           const box = b.getBoundingClientRect();
-          return [...b.querySelectorAll(".np-name, .su-tag")].flatMap((t) => {
+          return [...b.querySelectorAll(".np-name, .su-tag, .su-band > span")].flatMap((t) => {
             const r = document.createRange();
             r.selectNodeContents(t);
             const w = r.getBoundingClientRect();
@@ -352,30 +352,15 @@ export function setupTests() {
     await part(page, "Curseur").click();
     await chip(page, "zero").click();
     await solder(page);
-    await expect(part(page, "Curseur")).toHaveAttribute("aria-label", "Curseur : Prompt");
+    await expect(part(page, "Curseur")).toHaveAttribute("aria-label", "Curseur : Prompt, univers Zero-day");
     expect(await flights(page)).toBe(0);
   });
 
-  test("accueil : Setup à côté de Notions, n/40 et point doré quand une puce est à portée", async ({ page }) => {
-    await seed(page, { "progress:v1": records(32768) });
-    await page.goto("./#/");
-    const setup = page.locator(".homenav a[href='#/setup']");
-    await expect(setup).toContainText("Setup");
-    await expect(setup).toContainText("8/40");
-    await expect(setup.locator(".ab-dot")).toHaveCount(1);
-    const notions = page.locator(".homenav a[href='#/notions']");
-    const [a, b] = [await notions.boundingBox(), await setup.boundingBox()];
-    expect(Math.abs(a!.y - b!.y)).toBeLessThan(4); // sur une ligne
-    await fits(page);
-    await setup.click();
-    await expect(page).toHaveURL(/#\/setup$/);
-  });
-
-  test("menu de l'avatar à 7 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
+  test("menu de l'avatar à 6 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
     await seed(page, {});
     await page.goto("./#/");
     await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
-    await expect(page.getByRole("menuitem")).toHaveCount(7);
+    await expect(page.getByRole("menuitem")).toHaveCount(6);
     await expect(page.getByRole("menuitem", { name: /Notions|Patch notes|Setup/ })).toHaveCount(0);
     await page.getByRole("menuitem", { name: "Réglages" }).click();
     const titles = await page.locator(".pf-card > h2").allTextContents();
@@ -400,7 +385,122 @@ export function setupTests() {
     await page.goto("./#/setup");
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
     expect(await balance(page)).toBe(0);
-    await expect(page.locator(".homenav")).toHaveCount(0);
     expect(await stored(page)).toEqual({ owned: {}, plugged: {} });
+  });
+}
+
+/** #702 L'univers des puces : 4 puces Prod débloquées, une Zero, de quoi souder les moins chères. */
+const some = {
+  owned: Object.fromEntries(["theme-prod", "frappe-prod", "combo-prod", "curseur-prod", "theme-zero"].map((s) => [s, 1])),
+  plugged: { theme: { v: "zero", at: 1 }, push: { v: "os98", at: 1 } },
+};
+some.owned["push-os98"] = 1;
+const tab = (page: Page, name: string) => page.locator(".su-tabs").getByRole("button", { name, exact: true });
+const tile = (page: Page, name: string) => page.locator(".su-tray").getByRole("button", { name: new RegExp(`^Univers ${name},`) });
+const plugIt = (page: Page) => page.locator(".su-info .cmd-p");
+const worn = async (page: Page) => Object.fromEntries(Object.entries((await stored(page))?.plugged ?? {}).map(([k, v]) => [k, (v as { v: string }).v]));
+
+export function worldTests() {
+  test("#702 chaque puce porte le nom de son univers, dans le tiroir et sur l'aperçu", async ({ page }) => {
+    await seed(page, { "progress:v1": records(100000), "setup:v1": some });
+    await page.goto("./#/setup");
+    await expect(tab(page, "Par pièce")).toHaveAttribute("aria-pressed", "true");
+    for (const name of ["Grille", "Merge", "Décor"]) {
+      await part(page, name).click();
+      await expect(page.locator(".su-tray .su-band")).toHaveText(["Git", "Prod", "Bureau 98", "Zero-day", "Kernel", "Silicium", "Réseau", "IA", "Quantique"]);
+    }
+    await part(page, "Grille").click();
+    await expect(page.locator(".su-info .su-world")).toContainText("Zero-day");
+    await expect(part(page, "Push").locator(".su-mark")).toBeVisible(); // le logo de l'univers branché
+    await expect(part(page, "Merge").locator(".su-mark")).toHaveCount(0); // Git ne met rien
+  });
+
+  test("#702 par univers : la carte mère montre ses 8 puces ; brancher ne change que celles qu'on a", async ({ page }) => {
+    await seed(page, { "progress:v1": records(1000), "setup:v1": some });
+    await page.goto("./#/setup");
+    await tab(page, "Par univers").click();
+    await expect(tab(page, "Par univers")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".su-tray .su-tag")).toHaveText(["8/8", "4/8", "1/8", "1/8", "0/8", "0/8", "0/8", "0/8", "0/8"]);
+    await tile(page, "Prod").click();
+    await expect(tile(page, "Prod")).toHaveAttribute("aria-pressed", "true");
+    for (const name of ["Grille", "Clavier", "Combo", "Curseur"]) await expect(part(page, name)).toHaveAttribute("aria-label", /univers Prod, débloquée$/);
+    for (const name of ["Décor", "Push", "Merge", "Cascade"]) await expect(part(page, name)).toHaveAttribute("aria-label", /univers Prod, verrouillée$/);
+    expect(await worn(page)).toEqual({ theme: "zero", push: "os98" }); // l'essai n'est pas enregistré
+    await expect(plugIt(page)).toHaveText(/brancher\s*4 puces/);
+    await plugIt(page).click();
+    const after = { theme: "prod", frappe: "prod", combo: "prod", curseur: "prod", push: "os98" };
+    await expect.poll(() => worn(page)).toEqual(after);
+    await expect(part(page, "Grille")).toHaveAttribute("aria-label", /univers Prod, branchée$/, { timeout: 10_000 });
+    await expect(plugIt(page)).toHaveCount(0);
+    await expect(page.getByText("Univers Prod complet")).toHaveCount(0); // pas d'écran de démarrage à moitié
+    await page.reload();
+    expect(await worn(page)).toEqual(after);
+    await expect(part(page, "Push")).toHaveAttribute("aria-label", /univers Bureau 98$/);
+  });
+
+  test("#702 un univers entier se branche avec son écran de démarrage", async ({ page }) => {
+    await seed(page, { "progress:v1": records(1000), "setup:v1": { ...world("kernel"), plugged: {} } });
+    await page.goto("./#/setup");
+    await tab(page, "Par univers").click();
+    await tile(page, "Kernel").click();
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "kernel");
+    await page.keyboard.press("Tab"); // l'écran reste utilisable au clavier
+    await expect(plugIt(page)).not.toHaveAttribute("aria-disabled", "true");
+    await plugIt(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("Univers Kernel complet")).toBeVisible({ timeout: 10_000 });
+    expect(await worn(page)).toEqual(Object.fromEntries(PARTS.map((s) => [s, "kernel"])));
+    await expect(plugIt(page)).toHaveCount(0);
+  });
+
+  test("#702 depuis un univers, une puce verrouillée s'ouvre et se soude ; le compte suit", async ({ page }) => {
+    await seed(page, { "progress:v1": records(900000), "setup:v1": some });
+    await page.goto("./#/setup");
+    await tab(page, "Par univers").click();
+    await tile(page, "Prod").click();
+    await part(page, "Merge").click();
+    await expect(page.locator(".su-buy")).toBeVisible();
+    await solder(page);
+    await tab(page, "Par univers").click();
+    await expect(tile(page, "Prod")).toHaveAccessibleName("Univers Prod, 5 puces sur 8");
+    expect((await worn(page)).merge).toBe("prod");
+  });
+
+  test("#702 regarder un univers puis partir ne change rien", async ({ page }) => {
+    await seed(page, { "progress:v1": records(1000), "setup:v1": some });
+    await page.goto("./#/setup");
+    await tab(page, "Par univers").click();
+    await tile(page, "Quantique").click();
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "quantique");
+    await expect(plugIt(page)).toHaveCount(0);
+    await page.goto("./#/");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
+    expect(await worn(page)).toEqual({ theme: "zero", push: "os98" });
+  });
+
+  test("#702 petits écrans : rien ne déborde, et le bouton brancher se voit sans défiler", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await seed(page, { "progress:v1": records(1000), "setup:v1": { owned: { ...some.owned, ...world("os98").owned }, plugged: {} } });
+    for (const [width, height] of [[390, 664], [360, 640]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("./#/setup");
+      await tab(page, "Par univers").click();
+      for (const name of ["Prod", "Bureau 98", "Réseau"]) {
+        await tile(page, name).click();
+        await fits(page);
+        const cut = await page.locator(".su-band").evaluateAll((l) => l.filter((b) => b.firstElementChild!.getBoundingClientRect().width > b.clientWidth).map((b) => b.textContent));
+        expect(cut, `${name} à ${width} px`).toEqual([]);
+        if (name === "Réseau") continue;
+        await page.evaluate(() => scrollTo(0, 0));
+        await expect(plugIt(page)).toBeInViewport({ ratio: 1 });
+      }
+      await page.goto("./#/");
+    }
+    await page.goto("./#/setup");
+    await tab(page, "Par univers").click();
+    await tile(page, "Prod").click();
+    await plugIt(page).click(); // animations réduites : tout de suite en place
+    await expect(part(page, "Grille")).toHaveAttribute("aria-label", /branchée$/);
+    expect((await worn(page)).theme).toBe("prod");
   });
 }

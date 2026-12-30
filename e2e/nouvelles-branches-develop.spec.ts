@@ -7,6 +7,7 @@ const NEW = [
   { id: "securite", name: "Sécurité", branch: "feature/securite", color: "rgb(255, 166, 87)" },
   { id: "iac", name: "Infrastructure as Code", branch: "feature/iac", color: "rgb(162, 217, 85)" },
   { id: "spring", name: "Spring Boot", branch: "feature/spring", color: "rgb(109, 179, 63)" },
+  { id: "data", name: "ML/Data", branch: "feature/data", color: "rgb(157, 140, 255)" },
 ];
 
 test("develop : les nouvelles branches sont sur le git graph, avec leur nom et leur couleur", async ({ page }) => {
@@ -14,8 +15,8 @@ test("develop : les nouvelles branches sont sur le git graph, avec leur nom et l
   for (const b of NEW) {
     const row = page.locator(".gg-branch", { hasText: b.name });
     await expect(row).toBeVisible();
-    await expect(row).not.toHaveClass(/locked/);
-    await expect(row).toContainText(/0\/\d+ notions/);
+    await expect(page.locator(".gg-bhead:not(.locked)", { has: row })).toHaveCount(1);
+    await expect(row).toHaveAccessibleName(/, 0 grille sur \d+$/);
     expect(await row.evaluate((el) => getComputedStyle(el).getPropertyValue("--c").trim())).not.toBe("");
   }
 });

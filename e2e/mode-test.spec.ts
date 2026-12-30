@@ -6,7 +6,7 @@ test("production : aucun mode test, la clé du site de test ne débloque rien", 
     for (const f of ["unlock-all", "game-tools", "infinite-tokens"]) localStorage.setItem(`merge-conflict:develop:${f}:v1`, "1");
   });
   await page.goto("./");
-  await expect(page.locator("[data-locked=true]").first()).toBeVisible();
+  await expect(page.locator(".gg-lv.locked").first()).toBeVisible();
   await page.goto("./#/reglages");
   await expect(page.getByRole("switch", { name: "Effets sonores" })).toBeVisible();
   await expect(page.getByRole("switch", { name: "Tout débloquer" })).toHaveCount(0);

@@ -2,7 +2,7 @@
 mot: FIXTURE
 titre: Fixture
 niveau: 2
-voir_aussi: [ENTITY, REPOSITORY, TRANSACTION]
+voir_aussi: [ENTITY]
 docs:
   - titre: JUnit 5 – Lifecycle
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-classes-and-methods

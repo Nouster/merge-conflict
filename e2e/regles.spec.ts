@@ -4,21 +4,14 @@ import { cell, guessMystery, loadGrid, open, ordered, score, selectWord, solveWo
 test.describe("#1 Merge final jamais révélé", () => {
   const g = loadGrid("poo", 1);
 
-  test("les emplacements restent vides, le jeu demande le mot en fin de grille", async ({ page }) => {
+  test("le mot n'est montré qu'en fin de grille, sur la pull request", async ({ page }) => {
     await open(page, g);
     for (const w of ordered(g)) {
+      await expect(page.locator(".pr-card")).toHaveCount(0);
       await solveWord(page, g, w);
-      await expect(page.locator(".mystery .slots")).not.toContainText(/[A-Z]/);
     }
-    await expect(page.locator(".mystery")).toHaveClass(/pending/);
-    await expect(page.locator("dialog.end")).toHaveCount(0);
-
-    const before = await score(page);
-    await guessMystery(page, "Z".repeat(g.mystery.answer.length));
-    expect(await score(page)).toBe(before - 200);
-
-    await guessMystery(page, g.mystery.answer.toLowerCase());
-    await expect(page.locator(".mystery .slots")).toContainText(g.mystery.answer.split("").join(""));
+    await expect(page.locator(".pr-word")).toHaveText(g.mystery.answer);
+    await guessMystery(page, g.mystery.answer);
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
     await expect(end.locator(".end-count")).toHaveText("2/3"); // pas trouvé avant la fin
@@ -51,7 +44,11 @@ test.describe("#2 « Le savais-tu ? » relisible", () => {
     await card.getByRole("button", { name: "Fermer l'anecdote" }).click();
     await expect(card).not.toContainText(w2.fact);
 
-    await cell(page, w1.row, w1.col).click();
+    // Une case propre à ce mot : sur une case partagée, le clic peut choisir l'autre mot
+    const cases = (w: typeof w1) => [...w.answer].map((_, i) => `${w.row + (w.dir === "down" ? i : 0)},${w.col + (w.dir === "across" ? i : 0)}`);
+    const shared = new Set(g.words.filter((w) => w !== w1).flatMap(cases));
+    const [row, col] = cases(w1).find((c) => !shared.has(c))!.split(",").map(Number);
+    await cell(page, row, col).click();
     await expect(card).toContainText(w1.fact);
     await page.locator(".clue-list li").nth(1).click();
     await expect(card).toContainText(w2.fact);
@@ -91,7 +88,7 @@ test.describe("#3 Validation par bouton", () => {
 
   // #443 Même prix aux niveaux 2 et 3 ; seul le niveau 2 montre les lettres
   for (const [level, red] of [[2, 1], [3, 0]] as const)
-    test(`niveau ${level} : un mot faux coûte 100 points, ${red ? "lettres fausses en rouge" : "sans détail des lettres"}`, async ({ page }) => {
+    test(`niveau ${level} : un mot faux coûte 50 points, ${red ? "lettres fausses en rouge" : "sans détail des lettres"}`, async ({ page }) => {
       const g = loadGrid("poo", level);
       const w = ordered(g)[0];
       await open(page, g);
@@ -99,9 +96,9 @@ test.describe("#3 Validation par bouton", () => {
       expect(await stat(page, "erreurs")).toBe(0);
       await page.keyboard.press("Enter");
       expect(await stat(page, "erreurs")).toBe(1);
-      expect(await score(page)).toBe(-100);
+      expect(await score(page)).toBe(-50);
       await expect(page.locator(".cell.wrong")).toHaveCount(red);
-      if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −100.");
+      if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −50.");
       await solveWord(page, g, w);
       await expect(page.locator(".clue-list li").first()).toHaveClass(/done/);
     });

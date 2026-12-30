@@ -1,8 +1,8 @@
 ---
 mot: TOMCAT
 titre: Tomcat
-niveau: 1
-voir_aussi: [EMBARQUE, PORT, STARTER]
+niveau: 2
+voir_aussi: [PORT]
 docs:
   - titre: Spring Boot – Embedded Web Servers
     url: https://docs.spring.io/spring-boot/how-to/webserver.html

@@ -1,7 +1,7 @@
 ---
 mot: TRY
 titre: try
-niveau: 2
+niveau: 1
 voir_aussi: [CATCH, FINALLY, EXCEPTION, THROW]
 docs:
   - titre: The Java Tutorials – Le bloc try

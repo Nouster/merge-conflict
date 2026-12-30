@@ -24,11 +24,17 @@ export interface BubbleOpts {
   onOk?: () => void;
   /** #206 La bulle se ferme seule après ce délai (fine barre de progression). */
   lifeMs?: number;
+  /** La bulle se place au-dessus de sa cible, remontée vers le haut de l'écran : ce qui suit reste visible. */
+  above?: boolean;
 }
+
+/** Hauteur à l'écran d'une cible `above` : la place de l'en-tête et de la bulle au-dessus d'elle. */
+const ABOVE_TOP = 240;
 
 let current: { close: () => void } | null = null;
 
 export const closeBubble = () => current?.close();
+export const isBubbleOpen = () => current !== null;
 
 const rectOf = (t: Target): DOMRect | null => {
   const els = (Array.isArray(t) ? t : t ? [t] : []).filter((e) => e.isConnected);
@@ -84,7 +90,8 @@ export function showBubble(o: BubbleOpts) {
   const first = o.target();
   const f = Array.isArray(first) ? first[0] : first;
   const r0 = rectOf(first);
-  if (f && r0 && (r0.top < 60 || r0.bottom > window.innerHeight - 60)) f.scrollIntoView({ block: "center", behavior: "auto" });
+  if (o.above && r0) window.scrollBy({ top: r0.top - ABOVE_TOP, behavior: "auto" });
+  else if (f && r0 && (r0.top < 60 || r0.bottom > window.innerHeight - 60)) f.scrollIntoView({ block: "center", behavior: "auto" });
 
   const place = () => {
     if (!alive) return;
@@ -115,6 +122,8 @@ export function showBubble(o: BubbleOpts) {
       { x: clampX(cx - 40), y: box0.top - 12 - bh, dir: "down" },
       { x: r.right + 14, y: r.top + r.height / 2 - bh / 2, dir: "left" },
     ].filter((c) => c.dir !== "left" || c.x + w <= W - 8) as { x: number; y: number; dir: "up" | "down" | "left" }[];
+    // À score égal, le premier candidat l'emporte
+    if (o.above) cands.sort((a, b) => Number(b.dir === "down") - Number(a.dir === "down"));
     const score = (c: (typeof cands)[number]) => {
       const box = new DOMRect(c.x, c.y, w, bh);
       let s = avoid.reduce((n, a) => n + overlap(box, a), 0) * 4 + overlap(box, r) * 8;
@@ -171,7 +180,7 @@ export function tipOnce(id: keyof typeof EXTRA_TIPS, target: () => Target, avoid
 
 /**
  * Bulles des vraies parties : chacune une seule fois, la première fois que sa mécanique arrive
- * (premier conflit, premier palier de combo, premier jeton gagné, premier niveau 2 ou 3).
+ * (premier conflit, premier palier de combo, premier debug gagné, premier niveau 2 ou 3).
  */
 export function gameTips(game: () => Game | null) {
   const show = (id: keyof typeof GAME_TIPS, target: () => Target) => {

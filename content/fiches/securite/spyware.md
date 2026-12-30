@@ -2,7 +2,7 @@
 mot: SPYWARE
 titre: Logiciel espion
 niveau: 1
-voir_aussi: [MALWARE, TROJAN, MOTDEPASSE]
+voir_aussi: [MALWARE, TROJAN, PASSWORD]
 docs:
   - titre: Cybermalveillance.gouv.fr – Virus et logiciels malveillants
     url: https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/virus-informatique

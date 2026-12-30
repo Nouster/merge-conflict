@@ -2,41 +2,44 @@
 mot: BUILDPACK
 titre: Buildpack
 niveau: 3
-voir_aussi: [LAYER, JIB, DOCKERFILE]
+voir_aussi: []
 docs:
-  - titre: Spring Boot – Packaging OCI Images
-    url: https://docs.spring.io/spring-boot/maven-plugin/build-image.html
+- titre: Documentation Buildpack
+  url: https://docs.spring.io/spring-boot/reference/packaging/container-images/cloud-native-buildpacks.html
 defis:
-  - affirmation: "Un buildpack exige d'écrire un Dockerfile."
-    reponse: faux
-    explication: "Il construit l'image sans Dockerfile."
-    phrase: "Oublier qu'il faut un démon Docker en marche pour l'exécuter."
-  - affirmation: "`./mvnw spring-boot:build-image` fabrique une image grâce à des buildpacks."
-    reponse: vrai
-    explication: "Paketo est derrière cette commande."
-    phrase: "Image sans Dockerfile."
+- affirmation: La construction a besoin d'un démon Docker ou compatible.
+  reponse: vrai
+  explication: L'image est construite sans écrire de Dockerfile.
+  phrase: L'image est construite sans écrire de Dockerfile.
+- affirmation: Les buildpacks génèrent un Dockerfile qu'il faut versionner.
+  reponse: faux
+  explication: Il n'y en a pas, on règle la construction par la configuration du plugin.
+  phrase: 'Chercher le Dockerfile produit : il n''y en a pas, on règle la construction par la configuration du plugin.'
 ---
 
 ## Définition
 
-Un **buildpack** **fabrique une image de conteneur sans Dockerfile** : il détecte le projet, choisit le JRE et range l'application en couches. `spring-boot:build-image` s'appuie sur Paketo.
+Un buildpack est **un programme qui transforme le code ou le jar en image de conteneur** sans Dockerfile. Il détecte le langage et fournit une base d'exécution maintenue.
 
 ## Analogie
 
-Une imprimante 3D : on fournit le modèle, elle choisit les réglages.
+Un traiteur qui voit les ingrédients et choisit lui-même la recette et l'emballage.
 
 ## En pratique
 
 ```bash
-./mvnw spring-boot:build-image -Dspring-boot.build-image.imageName=boutique:1.0
+# construit l'image sans Dockerfile, grâce aux buildpacks Paketo
+./mvnw spring-boot:build-image \
+  -Dspring-boot.build-image.imageName=demo:1.0
+docker run -p 8080:8080 demo:1.0
 ```
 
 ## Pièges courants
 
-- Oublier qu'il faut un démon Docker en marche pour l'exécuter.
-- Croire qu'on ne peut rien régler : on peut choisir le JRE par variable.
+- Chercher le Dockerfile produit : il n'y en a pas, on règle la construction par la configuration du plugin.
+- Lancer la construction sans démon de conteneurs : la tâche a besoin de Docker ou d'un équivalent.
 
 ## À retenir
 
-- Image sans Dockerfile.
-- Détecte, choisit, range en couches.
+- L'image est construite sans écrire de Dockerfile.
+- La configuration passe par le plugin Maven ou Gradle.

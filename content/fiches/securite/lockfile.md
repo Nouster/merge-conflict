@@ -2,7 +2,7 @@
 mot: LOCKFILE
 titre: Fichier de verrouillage
 niveau: 3
-voir_aussi: [EPINGLER, PROVENANCE, SCA]
+voir_aussi: [PIN, PROVENANCE, SCA]
 docs:
   - titre: npm – package-lock.json
     url: https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json

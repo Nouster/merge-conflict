@@ -8,17 +8,13 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 
 ## 1. Forme d'une grille
 
-| Règle | Niveau 1 | Niveau 2 | Niveau 3 | Vérifié par |
-|---|---|---|---|---|
-| Nombre de mots | 14 | 16 | 18 | vérifié pour une grille `"dense": true` (#182) |
-| Largeur maximale | 13 colonnes | 13 colonnes | 13 colonnes | vérifié pour une grille `"dense": true` (#182) |
-| Remplissage (cases avec une lettre) | ≥ 45 % | ≥ 45 % | ≥ 45 % | vérifié pour une grille `"dense": true` (#182) |
+Toutes les grilles sont des **grilles croisées** (champ `layout`) : 30 à 34 mots (32 visés), 13 colonnes et 19 lignes au plus, 45 % rempli, 42 croisements au moins. Cible complète et outil : [`docs/grilles-croisees.md`](../docs/grilles-croisees.md). *Vérifié.*
 
-- Le remplissage visé était 55 % ; il est fixé à **45 %** (#182) : avec les mots imposés par le contenu et sans mots collés en parallèle, 55 % n'est pas atteignable en 13 colonnes.
-- **Chaque grille mêle environ 60 % de notions nouvelles et 40 % de notions déjà vues** (révision espacée). Une notion nouvelle a sa fiche ; une notion révisée réutilise sa fiche mais **change de définition** (angle : code, contraste, symptôme ou usage) et reste compréhensible comme première rencontre, car les grilles d'un niveau ouvert se jouent dans n'importe quel ordre. Un mot paraît **au plus 3 fois dans une branche** et une seule fois par grille. Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI) et limite de répétition par branche (`npm run test:unit`).*
-- **Réponses de 3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de 13 lettres (la limite de 13 colonnes). Le merge final suit la même limite de 13 lettres. Majuscules sans accent ni espace (`CHERRYPICK`). *Vérifié : majuscules sans accent, un seul mot de plus de 10 lettres par grille, 13 lettres au plus (mots et merge final).*
+- **Presque que des notions nouvelles : 2 notions déjà vues dans la branche au plus par grille.** Une notion nouvelle a sa fiche ; une notion révisée réutilise sa fiche mais **change de définition** (angle : code, contraste, symptôme ou usage) et reste compréhensible comme première rencontre, car les grilles d'un niveau ouvert se jouent dans n'importe quel ordre. Un mot paraît **au plus 3 fois dans une branche** et une seule fois par grille. Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI) et limite de répétition par branche (`npm run test:unit`).*
+- **Réponses de 3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de 13 lettres (la limite de 13 colonnes). Le merge final suit la même limite de 13 lettres. Majuscules sans accent ni espace (`CHERRYPICK`). **En anglais par défaut** (une réponse en français s'ajoute à la liste de [`src/lang.ts`](../src/lang.ts), qui affiche le badge FR) ; synonymes et abréviations courants admis, une seule forme par grille. *Vérifié : majuscules sans accent, un seul mot de plus de 10 lettres par grille, 13 lettres au plus (mots et merge final).*
 - Pas de mot en double dans une grille. *Vérifié.*
-- **3 ou 4 grappes de notions liées** : les mots qui se croisent appartiennent à la même famille (par exemple PUSH, PULL, FETCH, REMOTE). Le joueur retient quelques familles, pas 18 mots isolés.
+- **Chaque mot est dans le périmètre de sa branche** : voir [`PERIMETRES.md`](PERIMETRES.md). L'indice aussi : lu seul, il doit faire reconnaître la branche ; une définition qui irait partout ne suffit pas. *Relecture, mot par mot ; les mots déjà refusés sont vérifiés (`npm run test:unit`).*
+- **3 ou 4 grappes de notions liées** : les mots qui se croisent appartiennent à la même famille (par exemple PUSH, PULL, FETCH, REMOTE). Le joueur retient quelques familles, pas 32 mots isolés.
 - **Le premier mot d'une grille est facile** : il lance le joueur et lui donne des lettres.
 - **Un rythme dans la grille** : en plus du premier mot, 2 ou 3 mots faciles « d'ancrage » répartis dans la grille (un par grappe) pour relancer le combo après un mot difficile. Éviter que 3 mots difficiles se croisent.
 - Un mot déjà présent dans une autre branche n'est gardé que si l'angle diffère vraiment (définition d'un côté, code de l'autre), sinon on le remplace pour élargir le vocabulaire.
@@ -35,9 +31,7 @@ Un seul paramètre durcit d'un niveau à l'autre : la notion, la forme de la dé
 | 2 · distinguer | séparer des notions voisines | définition contrastive : le critère qui distingue | « Relation « a un » : la partie survit au tout. » → AGREGATION |
 | 3 · appliquer / analyser | utiliser la notion en situation | code, symptôme, sortie de commande | « `git ___ a1b2c3` : annuler un commit en créant un commit inverse. » → REVERT |
 
-Au niveau 3, viser au moins 8 définitions sur 10 en code, symptôme ou sortie de commande.
-
-**Code seul (#555)** : au niveau 3 de Git (les autres branches suivront), chaque définition et chaque variante Hotfix est un extrait de code, de configuration, de log ou de terminal, sans phrase ni commentaire : 1 à 4 lignes, 38 caractères par ligne au plus, `___` à la place de la réponse. Une notion qui ne s'écrit pas en code est remplacée. La définition du merge final reste une phrase. *Vérifié (forme, `___`, longueur).*
+**Code seul (#555)** : au niveau 3 de Git, POO et SQL (`CODE_ONLY` dans `scripts/lib/content.mjs`) et de toute nouvelle branche, chaque définition et chaque variante Hotfix est un extrait de code, de configuration, de log ou de terminal, sans phrase ni commentaire : 1 à 4 lignes, 38 caractères par ligne au plus, `___` à la place de la réponse. Une notion qui ne s'écrit pas en code est remplacée. La définition du merge final reste une phrase. *Vérifié (forme, `___`, longueur).* Dans les autres branches, au moins 8 définitions sur 10 en code, symptôme ou sortie de commande.
 
 ## 3. Définitions
 
@@ -48,12 +42,13 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 | **Une seule réponse possible** de cette longueur. Tester : un synonyme ou un autre mot de la grille colle-t-il ? | relecture |
 | **Elle porte la notion, pas une anecdote** : ce que fait le concept ou pourquoi il existe. Les dates, records et noms propres vont dans « Le savais-tu ? ». | relecture |
 | **90 caractères maximum** (hors définitions en code seul, voir § 2). | vérifié pour une définition sans code (`npm run test:unit`) |
-| **Même langage que la fiche** : Java en POO, Patterns et Tests ; SQL en SQL ; HTTP/JSON en Web/API ; bash, YAML, Dockerfile en Git et DevOps. | relecture |
+| **Même langage que la fiche** : Java en POO, Patterns et Tests ; SQL en SQL ; HTTP/JSON en Web/API ; bash, YAML, Dockerfile en Git et DevOps ; pour une nouvelle branche, ceux choisis au cadrage. | relecture |
 | Exacte pour le langage cité ; un senior ne doit rien pouvoir contester. | relecture |
 | Ne contient pas la réponse ni sa racine. | `npm run check:branch -- <branche>` |
 | Pas de négation seule (« Ce qui n'est pas… »). | relecture |
 | Le code s'écrit entre `accents graves` ; `___` marque le mot manquant. | relecture |
 | Non vide. | vérifié |
+| **Indice à trou** : mise à la place de `___`, la réponse, telle qu'écrite dans la grille, donne une phrase correcte, dans sa langue. Une réponse anglaise ne remplit pas une phrase française (« l'___ de travail » appelle « arbre », pas TREE) : écrire l'expression anglaise (« working ___ ») ou retirer le trou. Vérifier aussi l'article, le genre, le nombre et la conjugaison. La règle vaut pour la définition et la variante. Le « Le savais-tu ? » s'affiche après la réponse : il n'a **jamais** de `___`. | article, élision et `___` dans le « Le savais-tu ? » par `npm run validate` ; langue et sens à la relecture |
 
 **À éviter**, avec leur correction :
 
@@ -84,17 +79,10 @@ Règles de relecture :
 - **Définition** : le concept et son « pourquoi », l'idée clé en gras.
 - **Analogie** : une scène concrète du quotidien ; dire où elle s'arrête si elle peut tromper.
 - **Exemple** : minimal (30 lignes au plus), un commentaire sur la ligne qui montre la notion.
-- **Pièges courants** : les vraies idées fausses des débutants.
+- **Pièges courants** : les vraies erreurs des débutants, chacune **écrite comme une erreur et suivie de sa correction** (« Croire que la donnée est à jour : le cache peut contenir une ancienne valeur. »), jamais comme une vérité (« La donnée est à jour. »).
 - **À retenir** : 2 à 4 puces, rappelables en 10 secondes.
-- **`voir_aussi`** : les notions voisines **et** les notions confusables.
+- **`voir_aussi`** : les notions voisines **et** les notions confusables, d'abord celles de la même grille (le cherry-pick leur offre des lettres).
 
 ## 6. Fabriquer une grille
 
-1. **Choisir les notions** : 14, 16 ou 18 selon le niveau, ordonnées par prérequis et groupées en 3 ou 4 grappes.
-2. **Écrire** `content/<thème>/niveau-N.json` (grille 1) ou `content/<thème>/niveau-N/grille-K.json` (grilles 2 et suivantes, #260) : définitions, variantes Hotfix, « Le savais-tu ? », merge final. Un mot peut revenir dans plusieurs grilles de la branche (3 fois au plus), avec une autre définition.
-3. **Écrire les fiches** dans `content/fiches/<thème>/`.
-4. **Relecture pédagogique** avec ce guide (sections 1 à 5).
-5. **`npm run grids`** : le script place les mots ; changer le `seed` si la grille déplaît ou si les mots ne s'emboîtent pas.
-6. **`npm run validate`** et **`npm run check:examples`**, puis la CI.
-7. **Test chronométré** sur `/develop/` : 70 à 85 % des mots trouvés sans jeton ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
-8. **Pull request** `content/<n>-…` vers `develop`.
+Le parcours complet, de la réserve de notions à la PR, est dans [`docs/nouvelle-branche.md`](../docs/nouvelle-branche.md) ; la composition et le changement d'un mot, dans [`docs/grilles-croisees.md`](../docs/grilles-croisees.md). Repères de temps de jeu à mesurer sur le site de test : 70 à 85 % des mots trouvés sans debug ◆.

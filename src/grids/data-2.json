@@ -1,0 +1,439 @@
+{
+  "id": "data-2",
+  "theme": "data",
+  "level": 2,
+  "title": "Explorer et nettoyer",
+  "branch": "fix/nettoyage",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "WRANGLING",
+    "clue": "Nettoyer, typer, croiser et restructurer des données brutes jusqu'à pouvoir les analyser.",
+    "fact": "En anglais, un « wrangler » est aussi le gardien qui rassemble les chevaux dans un ranch.",
+    "cells": [
+      [
+        12,
+        0
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        16,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "SUBPLOT",
+      "clue": "Une case d'une figure à plusieurs graphiques, avec ses propres axes",
+      "alt": [
+        "`plt.___(2, 1, 1)` : la première des deux cases"
+      ],
+      "fact": "Avec `plt.subplot`, les cases se numérotent à partir de 1, alors que Python compte d'habitude depuis 0."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 9,
+      "answer": "MICE",
+      "clue": "Imputation multiple où chaque colonne trouée est prédite à partir des autres",
+      "alt": [
+        "Sigle des « équations chaînées », aux antipodes du remplissage par la moyenne"
+      ],
+      "fact": "Produire plusieurs jeux complétés rappelle que les valeurs devinées sont incertaines."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "MIN",
+      "clue": "La valeur qu'aucune autre du jeu ne dépasse vers le bas",
+      "alt": [
+        "`np.___([4, 2, 9])` renvoie 2"
+      ],
+      "fact": "Un âge de -999 à cet endroit trahit souvent un code de valeur manquante."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 2,
+      "col": 9,
+      "answer": "RFE",
+      "clue": "Retire à chaque tour les variables aux plus petits coefficients, puis réentraîne",
+      "alt": [
+        "`sklearn.feature_selection.___`, avec `n_features_to_select`"
+      ],
+      "fact": "Isabelle Guyon et ses coauteurs l'ont popularisée en 2002 pour choisir des gènes."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "STOPPING",
+      "clue": "`Early ___` : couper l'apprentissage quand la validation ne progresse plus",
+      "alt": [
+        "Freiner le surapprentissage en limitant les tours, sans élaguer après coup"
+      ],
+      "fact": "La patience évite de renoncer au premier soubresaut de la courbe de validation."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "CONFIDENCE",
+      "clue": "`___ interval` : fourchette autour d'une estimation, pas étendue des individus",
+      "alt": [
+        "`____level=0.95` règle la couverture de l'intervalle dans `scipy.stats.bootstrap`"
+      ],
+      "fact": "Au niveau 95 %, c'est la méthode qui réussit 95 fois sur 100 à long terme."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "STD",
+      "clue": "Dispersion exprimée dans la même unité que les données, contrairement à la variance",
+      "alt": [
+        "`df['prix'].___()` : racine carrée de la variance"
+      ],
+      "fact": "Karl Pearson a popularisé son nom anglais dans les années 1890."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 10,
+      "answer": "KPI",
+      "clue": "Métrique élue pour piloter un objectif, contrairement aux chiffres seulement suivis",
+      "alt": [
+        "Le chiffre du tableau de bord qui dit si l'on atteint le but fixé"
+      ],
+      "fact": "Le nombre total d'inscrits ne fait que grimper : flatteur, mais il ne guide aucune décision."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "PARSIMONY",
+      "clue": "À performance comparable, garder le modèle le plus simple",
+      "alt": [
+        "Le rasoir d'Occam appliqué au choix d'un modèle"
+      ],
+      "fact": "Guillaume d'Occam, philosophe du XIVe siècle, a donné son nom au rasoir."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "TTEST",
+      "clue": "Juge l'écart entre deux moyennes ; à partir de trois, l'ANOVA prend le relais",
+      "alt": [
+        "`stats.____ind(a, b)`"
+      ],
+      "fact": "Vingt comparaisons sans effet réel au seuil de 5 % : on attend en moyenne un faux positif."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "WRAPPER",
+      "clue": "Sélection qui essaie des sous-ensembles avec un modèle, à l'inverse d'un filtre",
+      "alt": [
+        "Famille de sélection de variables où le score d'un estimateur sert de juge"
+      ],
+      "fact": "Essayer toutes les combinaisons de 30 variables en donne plus d'un milliard."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "REPEAT",
+      "clue": "`np.___([1, 2], 2)` donne `[1, 1, 2, 2]`, alors que `tile` recopie le bloc",
+      "alt": [
+        "Dupliquer chaque élément sur place, et non le tableau entier"
+      ],
+      "fact": "Sans préciser d'axe, NumPy aplatit la matrice avant de dupliquer."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "VIOLIN",
+      "clue": "Graphique qui montre la densité en miroir, là où le boxplot résume des quartiles",
+      "alt": [
+        "`ax.___plot(data)` : deux bosses restent visibles"
+      ],
+      "fact": "Jerry Hintze et Ray Nelson ont décrit ce graphique en 1998."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "PROFILING",
+      "clue": "Inspecter types, trous et extrêmes d'un jeu avant d'y toucher",
+      "alt": [
+        "Dresser le portrait statistique des colonnes, sans encore rien corriger"
+      ],
+      "fact": "Une colonne de nombres lue comme texte signale souvent une poignée de saisies parasites."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "LEGEND",
+      "clue": "L'encadré d'un graphique qui dit quelle couleur correspond à quelle série",
+      "alt": [
+        "Sans elle, trois courbes restent anonymes : ni le titre ni les axes ne les nomment"
+      ],
+      "fact": "Le mot vient du latin « legenda » : ce qui doit être lu."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "SIMPSON",
+      "clue": "Paradoxe : une tendance vraie dans chaque groupe s'inverse une fois tout réuni",
+      "alt": [
+        "Quand une variable cachée retourne la conclusion du total : le paradoxe de ___"
+      ],
+      "fact": "En 1973, les admissions de Berkeley semblaient défavoriser les femmes, mais pas dans la plupart des départements."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "BINS",
+      "clue": "Intervalles choisis pour découper un nombre, à la différence de vraies catégories",
+      "alt": [
+        "`np.histogram(x, ___=10)`"
+      ],
+      "fact": "En 1926, Sturges proposait déjà une formule pour choisir combien en tracer."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "MARGINAL",
+      "clue": "Loi d'une seule variable en ignorant les autres, ni jointe ni conditionnelle",
+      "alt": [
+        "Celle qu'on lit dans la ligne des totaux d'un tableau croisé"
+      ],
+      "fact": "Le nom vient des totaux qu'on écrivait dans la marge des tableaux."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "COERCE",
+      "clue": "Avec `errors='___'`, une valeur illisible devient manquante au lieu de lever une erreur",
+      "alt": [
+        "`pd.to_numeric(s, errors='___')`"
+      ],
+      "fact": "Des gènes ont été renommés parce qu'Excel transformait leurs symboles en dates."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "JOIN",
+      "clue": "Réunir deux tables par une clé, et non les empiler comme `concat`",
+      "alt": [
+        "`clients.___(achats)` : en pandas, alignement sur l'index par défaut"
+      ],
+      "fact": "Une clé présente en double des deux côtés multiplie les lignes, souvent sans prévenir."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "UPLIFT",
+      "clue": "Effet ajouté par une action sur un client, et non sa probabilité d'achat",
+      "alt": [
+        "Modélisation qui cherche qui change d'avis grâce à la campagne"
+      ],
+      "fact": "Certains clients partent justement parce qu'on les relance : mieux vaut les laisser."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "OVERSAMPLE",
+      "clue": "Gonfler la classe rare, au lieu de réduire la classe majoritaire",
+      "alt": [
+        "Copier ou synthétiser des cas minoritaires pour équilibrer l'apprentissage"
+      ],
+      "fact": "Rééquilibrer fausse les probabilités prédites : la classe rare y paraît plus fréquente qu'en réalité."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 1,
+      "answer": "SCALER",
+      "clue": "Objet qui met les colonnes à des ordres de grandeur comparables",
+      "alt": [
+        "L'outil `Standard___` ou `MinMax___` de scikit-learn"
+      ],
+      "fact": "Avec la version min-max, une seule valeur extrême peut tasser toutes les autres près de zéro."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "SAMPLE",
+      "clue": "Partie tirée d'une population, qu'on étudie à sa place",
+      "alt": [
+        "`df.___(n=100)` : tirer des lignes au hasard"
+      ],
+      "fact": "Abraham Wald l'avait compris : les avions revenus de mission ne disent rien des tirs reçus par ceux qui ont été abattus."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "DONUT",
+      "clue": "Un camembert dont le centre est évidé",
+      "alt": [
+        "Graphique en anneau, souvent avec un total affiché au milieu"
+      ],
+      "fact": "Le trou n'aide pas à lire : comparer des arcs reste plus dur que comparer des barres."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "KRUSKAL",
+      "clue": "Compare plusieurs groupes par les rangs, sans supposer la normalité de l'ANOVA",
+      "alt": [
+        "Alternative non paramétrique à l'ANOVA, associée à Wallis"
+      ],
+      "fact": "William Kruskal et Allen Wallis ont publié leur test en 1952."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "TRAINING",
+      "clue": "Phase où les paramètres s'ajustent, avant l'inférence qui les laisse figés",
+      "alt": [
+        "La phase de `fit`, pas celle de `predict`"
+      ],
+      "fact": "Un gros modèle s'entraîne une fois, mais répond des millions de fois : l'usage peut finir par coûter plus cher."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "WARD",
+      "clue": "Critère de fusion hiérarchique qui limite la hausse de variance interne",
+      "alt": [
+        "`AgglomerativeClustering(linkage='___')`"
+      ],
+      "fact": "Il tend à former des groupes compacts et de tailles voisines, même quand la réalité est plus étirée."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "SANKEY",
+      "clue": "Flux dessinés en bandes dont l'épaisseur est proportionnelle à la quantité",
+      "alt": [
+        "Diagramme qui montre où partent les volumes, étape après étape"
+      ],
+      "fact": "Le capitaine Sankey l'a utilisé en 1898 pour le bilan d'une machine à vapeur."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "PDP",
+      "clue": "Courbe de l'effet moyen d'une variable, quand ICE en trace une par individu",
+      "alt": [
+        "`PartialDependenceDisplay` en trace un, sigle anglais"
+      ],
+      "fact": "Jerome Friedman l'a présenté en 2001 avec le gradient boosting."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 14,
+      "col": 4,
+      "answer": "ANOVA",
+      "clue": "Compare d'un coup les moyennes de trois groupes ou plus, en supposant la normalité",
+      "alt": [
+        "`stats.f_oneway(a, b, c)` réalise ce test"
+      ],
+      "fact": "Ronald Fisher l'a développée pour analyser des essais agricoles à Rothamsted."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 6,
+      "answer": "FILL",
+      "clue": "Remplacer les trous par une valeur, au lieu de jeter les lignes avec `dropna`",
+      "alt": [
+        "`df.___na(0)`"
+      ],
+      "fact": "Boucher tous les trous avec la moyenne écrase la dispersion de la colonne."
+    }
+  ]
+}

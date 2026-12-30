@@ -2,14 +2,16 @@
 // - #221 Une piste électro par branche (et une pour l'accueil) dont le tempo et les instruments suivent le combo.
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
 // #203 Activé par défaut ; le bouton 🔊 / 🔇 coupe tout sans toucher aux réglages Ambiance / Effets.
+import type { Cue } from "./depsounds.js";
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
-import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
+import { BURST, CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, targetTempo, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
 import { active } from "./setupkit";
 import { WON, wonById, type Slot } from "./setupcore";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
+import { LOCK_SOUNDS } from "./locksounds";
 import { WON_SOUNDS, type Tone, type WonSound } from "./wonsound";
 
 export type { SoundSettings } from "./soundcore";
@@ -17,7 +19,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold" | "drop"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -26,6 +28,8 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   | "point" | "universe"
   // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
   | "boom" | "octopus" | "cthulhu"
+  // #601 mot verrouillé : un mot clé trouvé (arg = motif 0 à 2), le mot est libre, HEAD et main se touchent
+  | "lktear" | "lkblow" | "lkjoin"
   // #214 +1 ◆ gagnée avec 5 fiches testées
   | "token"
   // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
@@ -362,6 +366,22 @@ class Sound {
   // ── Effets
 
   /** Joue un effet dans `delay` ms (pour le caler sur une animation). */
+  /** #585 Une liste de notes et de souffles sur le bus des effets ; renvoie de quoi la couper. */
+  cues(list: Cue[], vol: number): () => void {
+    const c = this.settings.effets ? this.audio() : null;
+    if (!c) return () => {};
+    const bus = c.createGain(), t = c.currentTime + 0.02;
+    bus.connect(this.sfxBus);
+    for (const x of list) {
+      if (x.noise) this.hit(bus, t + x.at, x.dur, x.g * vol, x.filter!, x.f, x.q, x.to);
+      else this.note(bus, x.f, t + x.at, x.dur, x.type!, x.g * vol, x.cut ?? 8000, x.att ?? 0.004, x.to);
+    }
+    return () => {
+      bus.gain.setTargetAtTime(0, c.currentTime, 0.02);
+      window.setTimeout(() => bus.disconnect(), 150);
+    };
+  }
+
   sfx(ev: SoundEvent, delay = 0, arg = 0) {
     if (!this.settings.effets) return;
     this.log.events.push(ev);
@@ -370,6 +390,7 @@ class Sound {
     if (!c) return;
     const t = c.currentTime + 0.01 + delay / 1000;
     const b = this.sfxBus;
+    const chip = active("cascade"), lock = chip === "git" ? null : LOCK_SOUNDS[chip]; // #602 mot verrouillé de l'univers
     switch (ev) {
       case "tab": // #482 clochettes de l'accueil (même recette qu'introSting)
       case "branch":
@@ -464,6 +485,30 @@ class Sound {
           if (k % 3 === 0) this.hit(b, t + k * 0.022, 0.02, 0.1, "bandpass", 1000 + Math.random() * 3000, 3);
         }
         break;
+      case "lktear": // #601 le même motif, plus aigu à chaque mot clé, qui reste en suspens
+        if (lock) { this.cues(lock.key(arg), lock.vol); break; }
+        [[70, 74, 77], [74, 77, 80], [77, 80, 86]][arg].forEach((m, k) => {
+          this.note(b, this.mf(m), t + k * 0.1, 0.15, "triangle", 0.2, 5000, 0.004);
+          this.note(b, this.mf(m - 12), t + k * 0.1, 0.12, "square", 0.05, 1800, 0.004);
+        });
+        break;
+      case "lkblow": // #601 le motif se résout : accord de mi bémol, propre au mot verrouillé
+        if (lock) { this.cues(lock.free, lock.vol); break; }
+        this.note(b, this.mf(39), t, 0.7, "sine", 0.7, 2000, 0.003, this.mf(27));
+        this.hit(b, t + 0.02, 0.5, 0.2, "bandpass", 500, 0.8, 5200);
+        [63, 70, 75, 79, 82].forEach((m, k) => {
+          this.note(b, this.mf(m), t + k * 0.012, 0.9, "triangle", 0.11, 5000, 0.004);
+          this.note(b, this.mf(m), t, 0.35, "square", 0.025, 2400, 0.004);
+        });
+        break;
+      case "lkjoin": // #601 HEAD et main se touchent
+        if (lock) { this.cues(lock.join, lock.vol); break; }
+        [75, 82].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.07, 0.22, "triangle", 0.16, 5000, 0.003));
+        break;
+      case "drop": // #655 « plus qu'une lettre » : la case retombe, un coup de bois sec
+        this.note(b, 200, t + 0.46, 0.1, "triangle", 0.45, 8000, 0.002, 110);
+        this.hit(b, t + 0.46, 0.02, 0.22, "bandpass", 2600, 1);
+        break;
       case "dbg": // point d'arrêt : le son ralentit et se fige
         this.hit(b, t, 0.015, 0.2, "highpass", 4000);
         this.note(b, 660, t + 0.02, 0.5, "triangle", 0.1, 3000, 0.005, 140);
@@ -473,6 +518,7 @@ class Sound {
         this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
         break;
       case "boom": // #481 une liaison explose, plus lourde à chaque fois (arg = son rang)
+        arg = Math.min(arg, 6); // #742 le palier monte le rang : au-delà, les sons deviennent stridents ou trop graves
         if (this.won("cascade")) { this.tones(this.won("cascade")!.boom(arg), t); break; }
         if (active("cascade") === "prod") { // tôle : les conteneurs s'entrechoquent
           for (let k = 0; k < 3 + arg; k++) this.hit(b, t + k * 0.05, 0.05, Math.min(0.4, 0.18 + arg * 0.04), "bandpass", 700 + ((k * 370) % 900), 7);
@@ -676,7 +722,7 @@ class Sound {
     cg.gain.value = 0.01;
     crackle.connect(bp).connect(cg).connect(g);
     crackle.start();
-    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
+    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, 0), crashUntil: 0 };
     tr.timer = window.setInterval(() => this.schedule(tr), 40);
     this.cur = tr;
     if (id === "home") this.applyMood(0);
@@ -768,15 +814,23 @@ class Sound {
     this.log.music.track = null;
   }
 
-  /** Palier de combo : 0 (×1) à 4 (×3). Le tempo y glisse progressivement. */
+  /** Fin de la montée de tempo en cours (horloge audio). */
+  private burstUntil = 0;
+
+  /** Palier de combo : 0 (×1) à 4 (×3). Les instruments le suivent ; le tempo monte un instant à chaque nouveau palier. */
   setLevel(level: number) {
-    this.level = Math.max(0, Math.min(MUSIC_LEVELS.length - 1, level));
+    const next = Math.max(0, Math.min(MUSIC_LEVELS.length - 1, level));
+    // le même palier redemandé (mots enchaînés) garde la montée en cours
+    if (next > this.level && this.ctx) this.burstUntil = this.ctx.currentTime + BURST;
+    else if (next < this.level) this.burstUntil = 0;
+    this.level = next;
     this.log.music.level = this.level;
   }
 
   /** Combo cassé : la musique « décroche » (son étouffé, glissando grave) puis repart à ×1. */
   crash() {
     this.level = 0;
+    this.burstUntil = 0;
     this.log.music.level = 0;
     const tr = this.cur;
     if (!tr || !this.ctx) return;
@@ -805,9 +859,8 @@ class Sound {
     const c = this.ctx;
     if (!c) return;
     const L = tr.id === "home" ? 0 : this.level;
-    const target = tempoOf(tr.id, L);
     while (tr.next < c.currentTime + 0.2) {
-      tr.bpm = glide(tr.bpm, target);
+      tr.bpm = glide(tr.bpm, targetTempo(tr.id, L, tr.next, this.burstUntil));
       const sp = 60 / tr.bpm / 4;
       TRACK_FNS[tr.id](this.synth, tr.g, tr.step, tr.next, sp, L);
       tr.next += sp;

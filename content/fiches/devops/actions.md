@@ -2,7 +2,7 @@
 mot: ACTIONS
 titre: GitHub Actions
 niveau: 1
-voir_aussi: [WORKFLOW, USES, INTEGRATION]
+voir_aussi: [USES, INTEGRATION]
 docs:
   - titre: GitHub Docs – Understanding GitHub Actions
     url: https://docs.github.com/en/actions/about-github-actions/understanding-github-actions

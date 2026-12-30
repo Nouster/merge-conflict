@@ -4,96 +4,73 @@
   "title": "Pourquoi coder son infrastructure",
   "branch": "docs/pourquoi",
   "seed": 5,
-  "dense": true,
-  "mystery": {
-    "answer": "RECONSTRUIRE",
-    "clue": "Après une panne totale, tout remonter à l'identique depuis le code, en une commande.",
-    "fact": "Une infrastructure codée se rebâtit en minutes ; une infrastructure montée à la main, en semaines."
-  },
+  "mystery": {"answer": "RECONSTRUIRE", "clue": "Après une panne totale, tout remonter à l'identique depuis le code, en une commande.", "fact": "Une infrastructure codée se rebâtit en minutes ; une infrastructure montée à la main, en semaines."},
   "words": [
-    {
-      "answer": "PULUMI",
-      "clue": "Outil d'IaC où l'on décrit l'infrastructure en TypeScript, Python ou Go.",
-      "alt": ["Comme Terraform, mais avec un vrai langage de programmation au lieu de HCL."],
-      "fact": "Il garde lui aussi un fichier d'état pour savoir ce qui existe déjà."
-    },
-    {
-      "answer": "TRACABLE",
-      "clue": "Grâce à Git, on sait qui a changé quoi dans l'infrastructure, et pourquoi.",
-      "alt": ["Chaque modification a un auteur, une date et un message : l'infrastructure devient ___."],
-      "fact": "En cas d'audit, l'historique des commits sert de journal des changements."
-    },
-    {
-      "answer": "DUPLIQUER",
-      "clue": "Créer un environnement de test identique à la production, depuis le même code.",
-      "alt": ["Copier tout un environnement en changeant seulement quelques variables."],
-      "fact": "Un environnement de test fidèle évite les « ça marchait en recette »."
-    },
-    {
-      "answer": "CLICKOPS",
-      "clue": "Gérer ses serveurs en cliquant dans la console web du fournisseur.",
-      "alt": ["Le contraire de l'IaC : des réglages faits à la souris, sans trace."],
-      "fact": "Le mot, ironique, mêle « click » et « ops »."
-    },
-    {
-      "answer": "SNOWFLAKE",
-      "clue": "Serveur flocon de neige : unique, retouché à la main, impossible à reproduire.",
-      "alt": ["La machine que personne n'ose redémarrer, car personne ne sait la refaire."],
-      "fact": "Martin Fowler a popularisé l'image en 2012."
-    },
-    {
-      "answer": "RELECTURE",
-      "clue": "Une pull request permet celle d'un changement d'infrastructure avant de l'appliquer.",
-      "alt": ["Un collègue lit le code et le plan avant tout changement : c'est elle."],
-      "fact": "Elle attrape les erreurs avant qu'elles touchent la production."
-    },
-    {
-      "answer": "BETAIL",
-      "clue": "« Du ___, pas des animaux de compagnie » : des serveurs interchangeables.",
-      "alt": ["Cattle en anglais : on remplace un serveur malade au lieu de le soigner."],
-      "fact": "L'image oppose des serveurs choyés un par un à un troupeau géré en masse."
-    },
-    {
-      "answer": "TACHE",
-      "clue": "Dans un scénario Ansible, chaque étape nommée en est une.",
-      "alt": ["`- name: Créer le dossier` en ouvre une."],
-      "fact": "Bien nommée, elle sert aussi de documentation."
-    },
-    {
-      "answer": "CROSSPLANE",
-      "clue": "Projet qui gère l'infrastructure distante depuis Kubernetes, avec des fichiers YAML.",
-      "alt": ["Il transforme Kubernetes en panneau de contrôle de toute l'infrastructure."],
-      "fact": "Il compare sans cesse l'état réel à l'état voulu et corrige les écarts."
-    },
-    {
-      "answer": "ARTISANAL",
-      "clue": "Monté à la main, serveur par serveur, avec des notes dans un wiki.",
-      "alt": ["Fait main, unique et non reproductible : ce mode de gestion que l'IaC remplace."],
-      "fact": "Une procédure écrite dans un wiki vieillit plus vite que le serveur qu'elle décrit."
-    },
-    {
-      "answer": "CONFIGURATION",
-      "clue": "Paquets, fichiers et services réglés sur une machine : Ansible la gère.",
-      "alt": ["Gestion de ___ : garder chaque serveur dans l'état voulu."],
-      "fact": "Chef, Puppet et Salt font le même métier qu'Ansible."
-    },
-    {
-      "answer": "PLAYBOOK",
-      "clue": "Document YAML d'Ansible qui remplace une procédure de wiki.",
-      "alt": ["`ansible-___ site.yml` rejoue la même installation partout."],
-      "fact": "Il se relit et se versionne comme du code applicatif."
-    },
-    {
-      "answer": "SSH",
-      "clue": "Se connecter à la main à chaque serveur par ce protocole : ce que l'IaC évite.",
-      "alt": ["Port 22 : la porte d'entrée des serveurs Linux."],
-      "fact": "Moins on s'y connecte à la main, moins les serveurs dérivent."
-    },
-    {
-      "answer": "CLOUD",
-      "clue": "AWS, Azure ou Scaleway : on y loue des serveurs créés par API.",
-      "alt": ["Là où l'IaC prend tout son sens : tout s'y crée par appel d'API."],
-      "fact": "Chaque bouton de sa console correspond à un appel d'API."
-    }
+    {"answer": "CLOUD", "clue": "AWS, Azure ou Scaleway : on y loue des serveurs créés par API.", "alt": ["Là où l'IaC prend tout son sens : tout s'y crée par appel d'API."], "fact": "Chaque bouton de sa console correspond à un appel d'API."},
+    {"answer": "OWNER", "clue": "Paramètre d'Ansible qui désigne l'utilisateur propriétaire d'un fichier.", "alt": ["`___: www-data` : à qui appartient le fichier copié."], "fact": "Sans lui, un fichier créé avec `become` appartient souvent à root."},
+    {"answer": "BETAIL", "clue": "« Du ___, pas des animaux de compagnie » : des serveurs interchangeables.", "alt": ["Cattle en anglais : on remplace un serveur malade au lieu de le soigner."], "fact": "L'image oppose des serveurs choyés un par un à un troupeau géré en masse."},
+    {"answer": "TACHE", "clue": "Dans un scénario Ansible, chaque étape nommée en est une.", "alt": ["`- name: Créer le dossier` en ouvre une."], "fact": "Bien nommée, elle sert aussi de documentation."},
+    {"answer": "CROSSPLANE", "clue": "Projet qui gère l'infrastructure distante depuis Kubernetes, avec des fichiers YAML.", "alt": ["Il transforme Kubernetes en panneau de contrôle de toute l'infrastructure."], "fact": "Il compare sans cesse l'état réel à l'état voulu et corrige les écarts."},
+    {"answer": "STORAGE", "clue": "En anglais, famille de services cloud qui conservent fichiers et disques.", "alt": ["Azure nomme ainsi ses comptes qui gardent des blobs : « ___ account »."], "fact": "Un espace de stockage rendu public par erreur est une cause classique de fuite de données."},
+    {"answer": "RECAP", "clue": "`PLAY ___` : bilan affiché à la fin d'un playbook.", "alt": ["Le résumé final d'Ansible : `ok`, `changed` et `failed` pour chaque hôte."], "fact": "Au second passage, un playbook idempotent devrait y afficher `changed=0`."},
+    {"answer": "NULL", "clue": "Valeur HCL qui signifie qu'un argument n'est pas renseigné.", "alt": ["`default = ___` : la variable devient facultative, sans valeur."], "fact": "Passer `null` à un argument revient à l'omettre : Terraform applique sa valeur par défaut, s'il y en a une."},
+    {"answer": "ETC", "clue": "`/___/ansible/ansible.cfg` : la configuration Ansible commune à la machine.", "alt": ["`/___/ansible/hosts` : l'emplacement de l'inventaire par défaut."], "fact": "On y lit « et cetera » : à l'origine, on y rangeait ce qui n'allait pas ailleurs."},
+    {"answer": "BUILD", "clue": "Commande Packer qui fabrique les images décrites : `packer ___`.", "alt": ["`docker ___ -t app .` : fabriquer une image à partir d'un Dockerfile."], "fact": "`packer validate` vérifie le modèle avant de lancer une fabrication longue et parfois payante."},
+    {"answer": "RAM", "clue": "Sigle de la mémoire vive d'une machine, qu'on règle dans un Vagrantfile.", "alt": ["`vb.memory = 2048` : ce réglage donne 2 Go de ___ à la machine virtuelle."], "fact": "`vagrant suspend` enregistre la mémoire vive sur le disque pour reprendre où l'on s'était arrêté."},
+    {"answer": "SECRET", "clue": "Donnée sensible, comme un mot de passe, à ne jamais écrire en clair dans le code.", "alt": ["Jeton ou clé d'API : sa place est dans un coffre-fort, pas dans Git."], "fact": "Supprimer le fichier ne suffit pas : l'historique Git le garde, il faut donc le renouveler."},
+    {"answer": "CERT", "clue": "`tls_self_signed____` : ressource Terraform qui s'auto-signe pour HTTPS.", "alt": ["`ansible_winrm_____pem` : la pièce d'identité du client Windows géré."], "fact": "Il a une date d'expiration : un renouvellement oublié coupe le site."},
+    {"answer": "VERBOSE", "clue": "Mode d'Ansible activé par `-v`, qui détaille l'exécution.", "alt": ["`--___` : afficher plus de détails pendant `ansible-playbook`."], "fact": "`-vvvv` ajoute le débogage de la connexion, utile quand SSH refuse de passer."},
+    {"answer": "COUNT", "clue": "Méta-argument Terraform qui crée N copies d'une ressource à partir d'un nombre.", "alt": ["`___ = 3` puis `___.index` : trois serveurs numérotés."], "fact": "Retirer un élément au milieu d'une liste décale les index ; `for_each` évite ce piège."},
+    {"answer": "VARIABLE", "clue": "Bloc Terraform qui déclare un paramètre d'entrée d'une configuration.", "alt": ["`___ \"region\" {}`, puis `var.region` pour la lire."], "fact": "Sans `default` ni valeur fournie, Terraform la demande au clavier."},
+    {"answer": "VOLUME", "clue": "Disque virtuel que l'on attache à une machine dans le cloud.", "alt": ["`aws_ebs____` : ce que Terraform crée pour ajouter un disque."], "fact": "Il peut survivre à la suppression de la machine et continuer d'être facturé."},
+    {"answer": "ADMIN", "clue": "Politique AWS `___istratorAccess` : tous les droits, à éviter pour un pipeline.", "alt": ["`___istrator_login` : compte tout-puissant d'un serveur SQL Azure en Terraform."], "fact": "S'en servir au quotidien transforme la moindre fausse manœuvre en incident."},
+    {"answer": "TRACABLE", "clue": "Grâce à Git, on sait qui a changé quoi dans l'infrastructure, et pourquoi.", "alt": ["Chaque modification a un auteur, une date et un message : l'infrastructure devient ___."], "fact": "En cas d'audit, l'historique des commits sert de journal des changements."},
+    {"answer": "FAIL", "clue": "Module Ansible qui arrête l'exécution avec un message choisi.", "alt": ["`ansible.builtin.___:` avec `msg:` : stoppe l'hôte volontairement."], "fact": "Associé à `when`, il bloque tôt un déploiement dont les conditions ne sont pas réunies."},
+    {"answer": "BLOC", "clue": "En HCL, un type, d'éventuelles étiquettes et un corps entre accolades.", "alt": ["`resource`, `output` ou `terraform { }` : chacun en est un."], "fact": "Ils s'imbriquent : une ressource peut contenir un `lifecycle` ou un `provisioner`."},
+    {"answer": "LINUX", "clue": "Noyau libre qui fait tourner la plupart des serveurs configurés par l'IaC.", "alt": ["Ubuntu, Debian et Fedora sont des distributions bâties sur ce noyau."], "fact": "Linus Torvalds l'a commencé quand il était étudiant à Helsinki."},
+    {"answer": "CLICKOPS", "clue": "Gérer ses serveurs en cliquant dans la console web du fournisseur.", "alt": ["Le contraire de l'IaC : des réglages faits à la souris, sans trace."], "fact": "Le mot, ironique, mêle « click » et « ops »."},
+    {"answer": "DAEMON", "clue": "`____reload: true` : le module `systemd_service` relit les fichiers d'unité.", "alt": ["`/etc/docker/___.json` : réglages du service Docker, posés par un playbook."], "fact": "Modifier son fichier de configuration ne suffit pas : il faut souvent le recharger."},
+    {"answer": "ACCESS", "clue": "`___ key` : identifiant d'une clé d'API AWS, associé à une clé secrète.", "alt": ["`aws_iam_____key` : la ressource Terraform qui crée des identifiants d'API."], "fact": "Écrite dans le code, cette clé peut fuiter : un rôle aux identifiants temporaires est préférable."},
+    {"answer": "COMPTE", "clue": "Identité qui permet à une personne de se connecter à un serveur ou à AWS.", "alt": ["Chez AWS, chaque équipe en a un : ressources et facture y sont isolées."], "fact": "Un compte partagé empêche de savoir qui a fait quoi : mieux vaut un par personne."},
+    {"answer": "DELETE", "clue": "En anglais, action qui supprime une ressource ou une pile dans le cloud.", "alt": ["`aws cloudformation ___-stack` : la pile et ses ressources disparaissent."], "fact": "`DeletionPolicy: Retain` garde une ressource quand sa pile CloudFormation est supprimée."},
+    {"answer": "CLONE", "clue": "Bloc `___ {}` qui crée une `vsphere_virtual_machine` à partir d'un modèle.", "alt": ["`vb.linked____ = true` : Vagrant crée une VM légère à partir d'une image de base."], "fact": "En clonage lié, les VM partagent le disque de base et n'écrivent que leurs différences."},
+    {"answer": "CHOWN", "clue": "Commande que les paramètres `owner` et `group` d'Ansible évitent d'écrire.", "alt": ["`remote-exec` : `sudo ___ www-data /srv/app` donne le dossier au serveur web."], "fact": "Dans un playbook, `owner:` évite de la lancer à la main et reste idempotent."},
+    {"answer": "SUBNET", "clue": "Tranche d'un réseau privé AWS, placée dans une seule zone de disponibilité.", "alt": ["`aws____` : la ressource Terraform qui découpe un VPC avec un `cidr_block`."], "fact": "Il est « public » quand sa table de routage mène à une passerelle internet."},
+    {"answer": "SUDO", "clue": "Méthode utilisée par défaut par `become` pour agir avec d'autres droits.", "alt": ["`___ apt update` : lancer une commande avec les droits de root."], "fact": "`become_method` permet d'en choisir une autre, comme `su` ou `doas`."},
+    {"answer": "CDN", "clue": "`azurerm_____profile` : déclarer en Azure la diffusion au plus près du visiteur.", "alt": ["Rôle d'une `aws_cloudfront_distribution` : servir le contenu depuis la périphérie."], "fact": "Après un déploiement, son cache peut servir l'ancienne version tant qu'il n'est pas purgé."}
+  ],
+  "layout": [
+    "12 4 down OWNER",
+    "8 0 across BETAIL",
+    "8 7 down CLOUD",
+    "8 2 down TACHE",
+    "6 9 down CROSSPLANE",
+    "11 11 down STORAGE",
+    "15 8 across RECAP",
+    "5 5 down NULL",
+    "15 6 down ETC",
+    "8 0 down BUILD",
+    "15 8 down RAM",
+    "16 1 across SECRET",
+    "6 9 across CERT",
+    "0 10 down VERBOSE",
+    "14 1 across COUNT",
+    "1 3 across VARIABLE",
+    "1 3 down VOLUME",
+    "5 1 across ADMIN",
+    "1 1 down TRACABLE",
+    "3 0 across FAIL",
+    "1 8 down BLOC",
+    "0 6 down LINUX",
+    "10 2 across CLICKOPS",
+    "12 0 across DAEMON",
+    "12 1 down ACCESS",
+    "17 6 across COMPTE",
+    "12 7 across DELETE",
+    "8 7 across CLONE",
+    "4 8 across CHOWN",
+    "1 12 down SUBNET",
+    "3 5 across SUDO",
+    "10 5 down CDN"
   ]
 }

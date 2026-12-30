@@ -1,7 +1,7 @@
 ---
 mot: STASH
 titre: Stash
-niveau: 2
+niveau: 1
 voir_aussi: [STATUS, ADD, CHECKOUT]
 docs:
   - titre: Documentation Git – git stash

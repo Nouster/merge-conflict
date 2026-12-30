@@ -9,15 +9,21 @@ Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/20
 | **Principal terminal** | Le geste principal de l'écran | `$ …`, bordure verte, 56 px, 16 px gras | touche « commit » (`keyenter`) | 15 ms |
 | **Événement** | Rare : défi, examen | couleur (grade, thème) sur l'icône seule, 48 px | deux clochettes (`branch`) | 30 ms |
 | **Secondaire** | Autre action utile | fond gris bordé, 48 px | clic doux (`type`) | aucune |
-| **Discret** | Sortir, reporter, voir plus | sans fond ni contour, zone de 48 px, environ 24 px d'air autour | aucun | aucune |
+| **Discret** | Reporter, voir plus | sans fond ni contour, zone de 48 px, environ 24 px d'air autour | aucun | aucune |
 | **Risqué** | Ouvre ou confirme une action qui efface | contour rouge pour ouvrir (`type`), rouge plein pour confirmer (`erase`) | selon l'étape | à la confirmation : 40 ms |
+
+## Rentrer à l'accueil : la tuile « Retour aux branches »
+
+Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuvable), rentrer à l'accueil passe toujours par la même tuile, et non par un bouton Discret : logo fork de l'onglet Branches (26 x 22 px) et « Retour aux branches », modèle Secondaire sur fond `--bg2`, rayon 10 px (`homeTile` de `src/hometile.ts`). `git switch <branche>` sert seulement à avancer vers une grille ou un examen.
 
 ## Principal terminal
 
 - Un seul par écran. Pas de bouton vert plein.
+- Seule exception : « Merge pull request » sur la carte du merge final (#723), geste signature en vert plein, violet « Pull request merged » une fois pressé.
 - Vraie commande git quand elle est exacte, sinon le mot français après `$`. La commande git ne se traduit pas.
 - La 2e ligne est facultative : seulement une information que la commande ne donne pas (nom de grille, « 2/5 », score). Elle n'explique jamais la commande.
 - Repère à droite : `↵` sur ordinateur, `›` sur téléphone.
+- Intro : `$ jouer` garde sa petite taille (96 × 44 px) dans la carte de la pull request, exception validée le 28/12/2026.
 - En pleine grille : version compacte sur une ligne (`$ commit`), 48 px.
 - Hotfix : même bouton en rouge (urgence), son `go` (les deux bips), vibration 40 ms.
 
@@ -38,9 +44,40 @@ Réservés aux icônes connues de tous : ✕ (fermer), ← (revenir), ‹ › (p
 
 Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fixe (fermer en haut à droite, revenir en haut à gauche), aucun son.
 
+## Chevron « ça se déplie »
+
+Validé le 28/12/2026. Une pastille ronde avec un chevron veut toujours dire « ça se déplie ici ».
+
+- Un seul composant : `chevron()` dans `src/chevron.ts` (dessin et CSS). Ne pas écrire ▸, ▾, + ou − à la main.
+- Octicon `chevron-right` 16 px, pivoté : vers le bas fermé, vers le haut ouvert, rotation de 240 ms (aucune en animations réduites).
+- Pastille de 32 px à droite, bleue fermée, dorée ouverte. Toute la ligne reste la zone tactile. Le sens suit `aria-expanded` (ou `details[open]`).
+- Sans pastille (`chevron("bare")`) : « Replier » et le rangement du clavier.
+- Les ‹ › qui mènent ailleurs et le ▸ « jouer » ne changent pas.
+
 ## Interrupteurs
 
 Pour activer ou couper un réglage (Profil) : l'effet est immédiat. Libellé à gauche, interrupteur à droite (`role="switch"`). L'état se lit à la position, pas seulement à la couleur. Zone tactile de 48 px, clic doux (`type`), sans vibration.
+
+## Appui visible
+
+Validé le 26/12/2026 (piste C, « sélection de terminal »), planches `Boutons` du canvas. Le son part au relâchement et se tait sur un iPhone en silencieux : le bouton s'allume dès que le doigt touche.
+
+| Élément (famille de son) | À l'appui |
+|---|---|
+| Principal `$` (Lancer) | fond `#3fb950` ; texte, `$`, 2e ligne et repère `#010409` |
+| Principal hotfix (Événement) | idem, fond `#f85149` |
+| Événement | fond `#58a6ff`, texte et icône `#010409` |
+| Secondaire, autres réglages (Régler) | fond `#e6edf3`, texte `#0d1117` |
+| Risqué, ouverture et confirmation | fond `#ff7b72`, texte `#010409` |
+| Discret, ←, ✕, ‹ › (Partir) | fond `rgba(139,148,158,.25)`, texte blanc |
+| Explorer (lignes à déplier, onglets, choix) | fond `rgba(88,166,255,.2)`, bordure `#58a6ff`, marge gauche de 4 px `#58a6ff` |
+
+- Allumé au toucher sans transition, tant que le doigt reste ; visible au moins 100 ms sur un appui rapide ; s'éteint en 150 ms.
+- Doigt sorti du bouton ou défilement : éteint aussitôt. Entrée et Espace : même effet.
+- Grisé, en cours ou protégé contre le double appui : rien.
+- Aucun mouvement. Animations réduites : mêmes couleurs, sans fondu.
+- Hors modèles, un élément prend l'apparence de sa famille de son. Clavier, cases et « Souder » : inchangés.
+- Doit marcher sur Safari iOS (ne pas compter sur `:active` seul).
 
 ## Survol à la souris (ordinateur)
 

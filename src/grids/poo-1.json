@@ -4,9 +4,9 @@
   "level": 1,
   "title": "Les fondations",
   "branch": "feat/fondations",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 12,
+  "height": 19,
   "mystery": {
     "answer": "ABSTRACTION",
     "clue": "Ne garder d'un objet que ce qui compte pour le programme.",
@@ -14,222 +14,422 @@
     "cells": [
       [
         8,
-        12
-      ],
-      [
-        1,
-        8
-      ],
-      [
-        7,
         3
       ],
       [
-        11,
+        7,
         9
       ],
       [
-        5,
-        7
+        14,
+        9
       ],
       [
-        2,
-        5
-      ],
-      [
-        7,
-        0
-      ],
-      [
-        3,
+        15,
         2
       ],
       [
         4,
-        12
+        1
       ],
       [
-        9,
-        5
+        1,
+        9
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        6
       ],
       [
         0,
+        4
+      ],
+      [
+        17,
         10
+      ],
+      [
+        16,
+        5
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "CHILD",
+      "clue": "Classe « enfant », qui hérite d'une autre (mot anglais).",
+      "alt": [
+        "`class Chien extends Animal` : Chien joue ce rôle."
+      ],
+      "fact": "Une classe Java n'a qu'un parent, mais autant d'enfants qu'on veut."
+    },
+    {
+      "number": 4,
       "dir": "across",
       "row": 1,
+      "col": 8,
+      "answer": "CALL",
+      "clue": "Demander l'exécution d'une méthode (mot anglais).",
+      "alt": [
+        "`voiture.demarrer();` en est un (nom ou verbe anglais)."
+      ],
+      "fact": "Chaque appel empile un cadre sur la pile, retiré au retour."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "LENGTH",
+      "clue": "Donne le nombre de cases d'un tableau, sans parenthèses.",
+      "alt": [
+        "`notes.___` vaut 5 pour `new int[5]`."
+      ],
+      "fact": "Sur une chaîne, c'est une méthode, avec parenthèses : un piège classique."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
       "col": 0,
-      "answer": "VOID",
-      "clue": "Type de retour d'une méthode qui ne renvoie rien.",
+      "answer": "TRAIT",
+      "clue": "Scala : bloc de méthodes et de champs qu'une classe mélange à d'autres avec `with`.",
       "alt": [
-        "`public ___ afficher()` : elle agit, sans rien rendre."
+        "PHP : `use` l'insère dans une classe pour partager du code sans héritage."
       ],
-      "fact": "Le mot vient de l'anglais « vide » ; une méthode ainsi déclarée ne peut pas être utilisée dans un calcul."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 1,
-      "col": 7,
-      "answer": "OBJET",
-      "clue": "Ce qu'on obtient en fabriquant à partir d'une classe.",
-      "alt": [
-        "`new Voiture()` en crée un."
-      ],
-      "fact": "Simula 67, en Norvège, est le premier langage à objets. Smalltalk a popularisé le terme dans les années 1970."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 2,
-      "col": 4,
-      "answer": "MAIN",
-      "clue": "Méthode par laquelle démarre un programme Java.",
-      "alt": [
-        "La JVM l'appelle en premier quand on lance la classe."
-      ],
-      "fact": "Depuis Java 21 (en aperçu), un simple void main() suffit pour un premier programme."
+      "fact": "Les interfaces Java avec méthodes `default` s'en rapprochent, mais sans champs d'instance."
     },
     {
       "number": 10,
       "dir": "across",
       "row": 5,
-      "col": 7,
+      "col": 6,
       "answer": "RETURN",
       "clue": "Mot-clé qui renvoie le résultat d'une méthode à l'appelant.",
       "alt": [
-        "`___ prix * quantite;` : la méthode s'arrête et rend la valeur."
+        "`___ prix * quantite;`"
       ],
-      "fact": "Une méthode void peut aussi l'utiliser, sans valeur, pour s'arrêter plus tôt."
+      "fact": "Une méthode `void` peut aussi l'utiliser, sans valeur, pour s'arrêter."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "CLASSE",
-      "clue": "Le plan de fabrication des objets.",
+      "row": 6,
+      "col": 2,
+      "answer": "SCOPE",
+      "clue": "Région du programme dans laquelle une variable existe.",
       "alt": [
-        "`___ Voiture { }` : le moule."
+        "Déclarée dans un bloc `for`, `i` ne sort pas de ce périmètre."
       ],
-      "fact": "Une classe ne prend presque pas de place en mémoire : ce sont ses instances qui en occupent."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "THIS",
-      "clue": "Mot-clé qui désigne l'objet courant en Java, PHP ou JavaScript.",
-      "alt": [
-        "`___.nom = nom;` dans un constructeur."
-      ],
-      "fact": "En Python, l'objet courant s'appelle self, et c'est une simple convention de nommage."
+      "fact": "Plus elle est petite, moins on risque de confusion."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "METHODE",
-      "clue": "Une fonction qui appartient à une classe.",
+      "row": 7,
+      "col": 7,
+      "answer": "PUBLIC",
+      "clue": "Visibilité la plus ouverte : accessible depuis n'importe quelle classe.",
       "alt": [
-        "Dans `voiture.demarrer()`, demarrer en est une."
+        "`___ static void main(String[] args)`"
       ],
-      "fact": "En Smalltalk, appeler une méthode se dit « envoyer un message » à un objet."
+      "fact": "Ce qu'on rend visible devient difficile à changer : d'autres en dépendent."
     },
     {
-      "number": 14,
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "THIS",
+      "clue": "Mot-clé qui désigne l'objet courant.",
+      "alt": [
+        "`___.nom = nom;` dans un constructeur."
+      ],
+      "fact": "En Python, l'objet courant s'appelle self, et ce n'est qu'une convention."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "VECTOR",
+      "clue": "Ancienne liste Java à tableau, dont les méthodes sont synchronisées.",
+      "alt": [
+        "`Stack` hérite de cette classe de `java.util`, ancêtre d'`ArrayList`."
+      ],
+      "fact": "Ses méthodes synchronisées ne suffisent pas à rendre sûr un test suivi d'un ajout."
+    },
+    {
+      "number": 18,
       "dir": "across",
       "row": 11,
-      "col": 5,
-      "answer": "HERITAGE",
-      "clue": "Une classe reprend tout ce qu'a une autre classe.",
+      "col": 4,
+      "answer": "INTERFACE",
+      "clue": "Contrat : la liste des méthodes qu'une classe s'engage à fournir.",
       "alt": [
-        "`class Chien extends Animal` : relation « est un »."
+        "`class Canard implements Volant` : Volant en est une."
       ],
-      "fact": "Java n'autorise qu'une seule classe parente. C++ et Python permettent l'héritage multiple."
+      "fact": "Une classe Java peut en implémenter plusieurs."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 7,
-      "answer": "CONSTRUCTEUR",
-      "clue": "Méthode appelée automatiquement à la création d'un objet.",
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "MEMBER",
+      "clue": "Un champ ou une méthode qui fait partie d'une classe.",
       "alt": [
-        "En Java, il porte le nom de la classe et n'a pas de type de retour."
+        "Il peut être `private` ou `static` : c'est un ___ de la classe."
       ],
-      "fact": "En PHP, il s'appelle __construct ; en Python, __init__ ; en Java, il porte le nom de la classe."
+      "fact": "Les constructeurs, eux, n'en sont pas selon la spécification Java."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 8,
+      "answer": "FLOAT",
+      "clue": "Type à virgule sur 32 bits, dont les valeurs finissent par `f`.",
+      "alt": [
+        "`___ prix = 9.99f;`"
+      ],
+      "fact": "Sa précision est faible : environ 7 chiffres significatifs."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 7,
+      "answer": "FIELD",
+      "clue": "Variable déclarée dans une classe, hors de toute méthode (mot anglais).",
+      "alt": [
+        "Sans valeur donnée, un ___ de type `int` vaut 0 dès la création."
+      ],
+      "fact": "Contrairement à une variable locale, il reçoit une valeur par défaut."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "MEMENTO",
+      "clue": "Patron qui garde l'état d'un objet à un instant donné pour pouvoir y revenir.",
+      "alt": [
+        "Instantané qu'un `Editeur` confie à son historique pour annuler la saisie."
+      ],
+      "fact": "L'historique conserve ces instantanés sans jamais lire leur contenu : l'encapsulation tient."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "REMOVE",
+      "clue": "Méthode de `List` qui retire un élément (mot anglais).",
+      "alt": [
+        "`courses.___(\"pain\");` : le pain disparaît de la liste."
+      ],
+      "fact": "Sur une liste d'`Integer`, l'appel avec un `int` vise une position, pas une valeur."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 10,
-      "answer": "NEW",
-      "clue": "Mot-clé qui crée une instance.",
+      "col": 4,
+      "answer": "INT",
+      "clue": "Type entier le plus courant, sur 32 bits.",
       "alt": [
-        "Mot-clé devant l'appel au constructeur."
+        "`___ age = 30;`"
       ],
-      "fact": "Python et Kotlin n'ont pas de new : on appelle directement la classe, comme une fonction."
+      "fact": "Au-delà de 2 147 483 647, il repart dans les négatifs sans prévenir."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "DECLARE",
+      "clue": "Annoncer le nom et le type d'une variable avant de s'en servir (mot anglais).",
+      "alt": [
+        "`String nom;` : on vient de le faire pour la variable."
+      ],
+      "fact": "En Java, lire une variable locale jamais initialisée ne compile pas."
     },
     {
       "number": 4,
       "dir": "down",
       "row": 1,
-      "col": 2,
-      "answer": "INTERFACE",
-      "clue": "Un contrat : la liste des méthodes à fournir.",
+      "col": 8,
+      "answer": "CONSTRUCTOR",
+      "clue": "Bloc appelé à la création d'un objet pour l'initialiser (mot anglais).",
       "alt": [
-        "`class Canard implements Volant` : Volant en est une."
+        "`Chat(String nom) { ... }` dans `class Chat`."
       ],
-      "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple.",
-      "confusion": {
-        "with": "ABSTRAITE",
-        "hint": "Un contrat pur : une liste de méthodes à fournir, sans état."
-      }
+      "fact": "Sans aucun écrit, Java en ajoute un vide, sans paramètre."
     },
     {
       "number": 5,
       "dir": "down",
       "row": 1,
-      "col": 5,
-      "answer": "PACKAGE",
-      "clue": "Dossier logique qui range les classes Java, comme fr.boutique.panier.",
+      "col": 10,
+      "answer": "LITERAL",
+      "clue": "Valeur écrite telle quelle dans le code, comme `42` ou `\"abc\"`.",
       "alt": [
-        "`___ fr.boutique.panier;` : la première ligne du fichier."
+        "Dans `int n = 10;`, le `10` en est un."
       ],
-      "fact": "Par convention, on le nomme avec le domaine du site à l'envers : com.google, fr.boutique."
+      "fact": "Depuis Java 7, on peut écrire `1_000_000` pour mieux lire les grands nombres."
     },
     {
-      "number": 8,
+      "number": 6,
       "dir": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "ATTRIBUT",
-      "clue": "Une donnée rangée dans un objet.",
+      "row": 2,
+      "col": 0,
+      "answer": "ATTRIBUTE",
+      "clue": "Donnée qui décrit un objet, au sens du vocabulaire objet (mot anglais).",
       "alt": [
-        "Dans `private int vitesse;`, vitesse en est un."
+        "En UML, `vitesse : int` dans la case d'une classe en est un."
       ],
-      "fact": "On dit aussi propriété, champ ou variable d'instance selon le langage."
+      "fact": "En Java, on le réalise avec un champ ; en HTML, le mot désigne autre chose."
     },
     {
-      "number": 9,
+      "number": 7,
       "dir": "down",
-      "row": 4,
+      "row": 3,
+      "col": 2,
+      "answer": "MAPS",
+      "clue": "Pluriel des structures clé-valeur, comme `HashMap` et `TreeMap`.",
+      "alt": [
+        "`Map.of` en crée d'immuables : des ___."
+      ],
+      "fact": "`Map` n'hérite pas de `Collection`."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "CLASS",
+      "clue": "Plan de fabrication des objets (mot-clé Java).",
+      "alt": [
+        "`___ Voiture { }` : le moule."
+      ],
+      "fact": "Un fichier Java porte le nom de sa classe publique."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
       "col": 12,
-      "answer": "INSTANCE",
-      "clue": "Chaque `new Chien()` en produit une nouvelle.",
+      "answer": "COMMENT",
+      "clue": "Note ignorée par le compilateur, après `//` (mot anglais).",
       "alt": [
-        "On dit d'un objet qu'il est une ___ de sa classe."
+        "`/* ... */` en encadre un sur plusieurs lignes."
       ],
-      "fact": "Une même classe peut avoir des millions d'instances, chacune avec ses propres valeurs d'attributs."
+      "fact": "Il doit expliquer le pourquoi : le code dit déjà le quoi."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "SETTER",
+      "clue": "Méthode qui ne sert qu'à modifier la valeur d'un champ privé.",
+      "alt": [
+        "`void setNom(String n) { nom = n; }`"
+      ],
+      "fact": "Il permet de refuser une valeur invalide avant de l'enregistrer."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "FALSE",
+      "clue": "Valeur booléenne contraire de `true`.",
+      "alt": [
+        "`5 > 9` vaut ___."
+      ],
+      "fact": "Un champ `boolean` non initialisé contient cette valeur."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "NESTED",
+      "clue": "Se dit d'une classe déclarée à l'intérieur d'une autre (anglais).",
+      "alt": [
+        "`static class` dans une classe : on la dit ___."
+      ],
+      "fact": "Une classe imbriquée peut lire les champs privés de sa classe englobante."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "BYTE",
+      "clue": "Plus petit type entier de Java, sur 8 bits.",
+      "alt": [
+        "`___ octet = 127;` : une valeur de plus déborde."
+      ],
+      "fact": "Il va de -128 à 127 : en Java, il est signé."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 11,
+      "answer": "ADD",
+      "clue": "Méthode de `List` qui ajoute un élément à la fin.",
+      "alt": [
+        "`noms.___(\"Léa\");`"
+      ],
+      "fact": "Sur un `Set`, elle renvoie `false` si l'élément est déjà présent."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "FOR",
+      "clue": "Boucle qui réunit départ, condition et pas sur sa première ligne.",
+      "alt": [
+        "`___ (int i = 0; i < 3; i++)`"
+      ],
+      "fact": "Ses trois parties sont facultatives : `;;` entre parenthèses boucle sans fin."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 10,
+      "answer": "LOOP",
+      "clue": "Structure qui répète un bloc d'instructions (mot anglais).",
+      "alt": [
+        "`while`, `do` et `for` en créent chacun une."
+      ],
+      "fact": "Une condition qui ne devient jamais fausse bloque le programme."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 12,
+      "answer": "NEW",
+      "clue": "Mot-clé qui crée une instance.",
+      "alt": [
+        "Mot-clé placé devant l'appel au constructeur."
+      ],
+      "fact": "Python et Kotlin n'en ont pas : on appelle la classe comme une fonction."
     }
   ]
 }

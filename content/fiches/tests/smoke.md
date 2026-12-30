@@ -1,8 +1,8 @@
 ---
 mot: SMOKE
 titre: Smoke test
-niveau: 3
-voir_aussi: [INTEGRATION, PYRAMIDE, CHARGE]
+niveau: 2
+voir_aussi: [INTEGRATION]
 docs:
   - titre: Wikipédia – Smoke testing
     url: https://en.wikipedia.org/wiki/Smoke_testing_(software)

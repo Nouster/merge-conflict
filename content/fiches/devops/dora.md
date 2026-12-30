@@ -2,7 +2,7 @@
 mot: DORA
 titre: Métriques DORA
 niveau: 2
-voir_aussi: [MESURE, LEADTIME, FREQUENCE]
+voir_aussi: [LEADTIME]
 docs:
   - titre: DORA – The four keys
     url: https://dora.dev/guides/dora-metrics-four-keys/
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**DORA** (DevOps Research and Assessment) a défini **quatre mesures** de la livraison logicielle : fréquence de déploiement, délai de mise en production, taux d'échec des changements et temps de rétablissement.
+**DevOps Research and Assessment** mesure la livraison logicielle : fréquence de déploiement, délai des changements, taux d'échec, temps de rétablissement et taux de reprise des déploiements (cinq mesures, contre quatre à l'origine).
 
 ## Analogie
 

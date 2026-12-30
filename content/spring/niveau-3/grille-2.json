@@ -4,156 +4,71 @@
   "title": "Observabilité et production",
   "branch": "feat/signaux",
   "seed": 11,
-  "dense": true,
-  "mystery": {
-    "answer": "SUPERVISION",
-    "clue": "Observer l'application en continu : santé, mesures et traces.",
-    "fact": "Les trois piliers d'observabilité sont souvent résumés par logs, métriques et traces."
-  },
+  "mystery": {"answer": "MONITORING", "clue": "Surveiller une appli Spring avec Actuator et Micrometer : santé et mesures.", "fact": "Les trois piliers d'observabilité sont souvent résumés par logs, métriques et traces."},
   "words": [
-    {
-      "answer": "MICROMETER",
-      "clue": "Façade de métriques de Boot : `registre.counter(\"commandes\").increment()`.",
-      "alt": [
-        "Bibliothèque derrière `/actuator/metrics` : compteurs, jauges et minuteurs."
-      ],
-      "fact": "C'est aux mesures ce que SLF4J est aux journaux : une façade vers Prometheus, Datadog…"
-    },
-    {
-      "answer": "COMPTEUR",
-      "clue": "Mesure qui ne fait qu'augmenter, comme le nombre de requêtes servies depuis le démarrage.",
-      "alt": [
-        "`counter(\"commandes\").increment()` : ce type de mesure compte des événements."
-      ],
-      "fact": "Une valeur qui monte et descend (mémoire utilisée) est une jauge, pas celle-ci."
-    },
-    {
-      "answer": "HEALTH",
-      "clue": "`GET /actuator/___` renvoie `{\"status\":\"UP\"}` quand l'application va bien.",
-      "alt": [
-        "Indicateurs de base, disque, broker : un seul `DOWN` rend le résultat global `DOWN`."
-      ],
-      "fact": "Par défaut, seul le statut global est visible : les détails demandent `show-details`."
-    },
-    {
-      "answer": "LIVENESS",
-      "clue": "Sonde Kubernetes : si elle échoue, le conteneur est redémarré car l'appli est bloquée.",
-      "alt": [
-        "`/actuator/health/___` répond à « l'application est-elle vivante ? »."
-      ],
-      "fact": "Elle ne doit pas dépendre de la base : une panne externe ne justifie pas de tuer le pod."
-    },
-    {
-      "answer": "READINESS",
-      "clue": "Sonde Kubernetes : si elle échoue, le pod reste en vie mais ne reçoit plus de trafic.",
-      "alt": [
-        "`/actuator/health/___` : « l'application peut-elle servir des requêtes ? »."
-      ],
-      "fact": "À l'arrêt en douceur, elle passe à `OUT_OF_SERVICE` avant la fermeture."
-    },
-    {
-      "answer": "TRACE",
-      "clue": "Identifiant qui suit une requête de bout en bout, d'un service à l'autre.",
-      "alt": [
-        "Un en-tête normalisé W3C transporte cet identifiant d'un appel HTTP au suivant."
-      ],
-      "fact": "Dans Boot 3, Micrometer Tracing a remplacé Spring Cloud Sleuth."
-    },
-    {
-      "answer": "GRACEFUL",
-      "clue": "`server.shutdown=___` : le serveur termine les requêtes en cours avant de s'arrêter.",
-      "alt": [
-        "Arrêt qui laisse finir les appels commencés, dans la limite d'un délai."
-      ],
-      "fact": "Le délai se règle avec `spring.lifecycle.timeout-per-shutdown-phase`."
-    },
-    {
-      "answer": "SHUTDOWN",
-      "clue": "`SIGTERM` : la JVM lance cette phase, qui ferme le contexte et détruit les beans.",
-      "alt": [
-        "Un hook de la JVM déclenche la fermeture du contexte à la réception de `SIGTERM`."
-      ],
-      "fact": "Avec `kill -9`, la fermeture propre n'a pas lieu : le processus est tué net."
-    },
-    {
-      "answer": "EXPOSURE",
-      "clue": "`management.endpoints.web.___.include=health` : choisit les endpoints visibles par HTTP.",
-      "alt": [
-        "Par défaut, seul `health` est visible sur le web."
-      ],
-      "fact": "`include=*` les expose tous : à éviter en production sans protection."
-    },
-    {
-      "answer": "TAG",
-      "clue": "Étiquette `application=boutique` attachée à une mesure pour la filtrer ou la regrouper.",
-      "alt": [
-        "Paire clé/valeur ajoutée à une mesure : `uri=/chats`, `status=200`."
-      ],
-      "fact": "Trop de valeurs différentes (un identifiant d'utilisateur) fait exploser le nombre de séries."
-    },
-    {
-      "answer": "ACTUATOR",
-      "clue": "Starter qui ajoute `/health`, `/metrics` et `/info` à une application déployée.",
-      "alt": [
-        "`spring-boot-starter-___` dans le pom : active la supervision par HTTP."
-      ],
-      "fact": "Il s'accompagne de Micrometer pour les métriques."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "`Authorization: Bearer ...` : une valeur qu'un journal ne doit jamais contenir.",
-      "alt": [
-        "Chaîne signée remise après connexion : à ne jamais écrire dans les traces."
-      ],
-      "fact": "Masquer les valeurs sensibles dans les journaux est une règle de base de la supervision."
-    },
-    {
-      "answer": "DESTROY",
-      "clue": "Pendant l'arrêt en douceur, la méthode `@Pre___` libère les ressources du bean.",
-      "alt": [
-        "Dernière étape du cycle de vie d'un bean : fermer connexions et fichiers."
-      ],
-      "fact": "Une méthode lente retarde l'arrêt : le délai de grâce peut être dépassé."
-    },
-    {
-      "answer": "REQUEST",
-      "clue": "Un `traceId` naît avec chaque appel HTTP entrant et suit les appels sortants.",
-      "alt": [
-        "Bean de ce scope : un par appel entrant, détruit à la réponse."
-      ],
-      "fact": "`http.server.requests` mesure le temps de chacune dans Actuator."
-    },
-    {
-      "answer": "BANNER",
-      "clue": "Texte ASCII affiché au démarrage ; `spring.main.___-mode=off` le retire du journal.",
-      "alt": [
-        "Le logo de Spring qui précède les premières lignes du journal."
-      ],
-      "fact": "Utile pour afficher la version déployée dans les logs."
-    },
-    {
-      "answer": "HEADER",
-      "clue": "L'en-tête `traceparent` porte l'identifiant de trace d'un service vers le suivant.",
-      "alt": [
-        "`Content-Type: application/json` : une ligne de ce genre accompagne chaque message."
-      ],
-      "fact": "Sans propagation de cet en-tête, la trace est coupée entre deux services."
-    },
-    {
-      "answer": "DEVTOOLS",
-      "clue": "À retirer en production : il redémarre l'appli à chaque changement du classpath.",
-      "alt": [
-        "Starter `spring-boot-___` : rechargement automatique, réservé au développement."
-      ],
-      "fact": "Il se désactive tout seul quand on lance un jar entièrement packagé."
-    },
-    {
-      "answer": "PROXY",
-      "clue": "`@Timed` mesure une méthode grâce à cet objet interposé autour du bean.",
-      "alt": [
-        "`@Observed` agit par cet intermédiaire : un appel interne n'est donc pas mesuré."
-      ],
-      "fact": "Un appel depuis la même classe contourne l'intermédiaire : la méthode n'est pas mesurée."
-    }
+    {"answer": "PRIMARY", "clue": "Annotation qui marque le bean choisi par défaut parmi plusieurs candidats.", "alt": ["`@___ @Bean Envoi smtp()` : celui injecté si rien n'est précisé."], "fact": "Un `@Qualifier` explicite l'emporte : le choix précis gagne sur le choix par défaut."},
+    {"answer": "PROBES", "clue": "Sondes de santé Kubernetes, activées par `management.endpoint.health.___.enabled`", "alt": ["Vérifications de vie et de disponibilité, lues par l'orchestrateur"], "fact": "Liveness et readiness indiquent à Kubernetes s'il faut redémarrer ou router du trafic."},
+    {"answer": "YML", "clue": "Format de config Spring, souvent nommé `application.___`", "alt": ["Format indenté à base de clés et de valeurs, sans accolades"], "fact": "Il remplace avantageusement le format .properties pour les structures imbriquées."},
+    {"answer": "METADATA", "clue": "Fichier `spring-configuration-___.json` : décrit chaque propriété pour l'IDE.", "alt": ["Il vient de `spring-boot-configuration-processor` et alimente l'autocomplétion."], "fact": "Sans lui, l'IDE ne connaît pas tes propriétés personnalisées."},
+    {"answer": "SELECTOR", "clue": "Multiplexeur NIO qui surveille plusieurs canaux : `java.nio.channels.___.open()`", "alt": ["Permet à un seul thread de gérer plusieurs connexions réseau"], "fact": "Un seul thread peut surveiller des centaines de connexions grâce à ce mécanisme."},
+    {"answer": "MISSING", "clue": "Auto-config activée seulement si un bean manque : `@ConditionalOn___Bean`", "alt": ["Permet à l'utilisateur de remplacer un bean par défaut de Boot"], "fact": "Cette condition permet de fournir sa propre version d'un bean par défaut."},
+    {"answer": "GRAFANA", "clue": "Trace en courbes ce que Prometheus collecte sur `/actuator/prometheus`", "alt": ["L'outil des tableaux « JVM Micrometer » qui montrent ton appli Spring"], "fact": "Elle affiche les métriques sous forme de panneaux, rafraîchis automatiquement."},
+    {"answer": "COUNTER", "clue": "Compteur Micrometer créé via `registry.___(\"commandes.total\")`", "alt": ["Valeur qui ne fait qu'augmenter, comme le nombre de requêtes servies"], "fact": "Un compteur ne diminue jamais, sauf remise à zéro au redémarrage."},
+    {"answer": "JSON", "clue": "Ce que Jackson produit quand un `@RestController` renvoie un objet Java", "alt": ["`@___Ignore` : cache un champ dans la réponse d'une API Spring"], "fact": "Il vient de JavaScript mais se lit partout : `{}` pour un objet, `[]` pour une liste."},
+    {"answer": "JFR", "clue": "Enregistreur d'événements de la JVM, lancé via `jcmd <pid> ___.start`", "alt": ["Trace bas niveau : GC, threads et allocations, à faible surcoût"], "fact": "Son surcoût est faible, ce qui permet de l'activer en production."},
+    {"answer": "DEPLOY", "clue": "Étape Maven qui publie l'artefact : `mvn ___`", "alt": ["Envoie l'artefact vers un dépôt distant, une fois le build terminé"], "fact": "Cette étape publie le jar dans un dépôt, par exemple pour une équipe."},
+    {"answer": "PROXY", "clue": "Objet que Spring place devant un bean pour ajouter un comportement aux appels.", "alt": ["`@Transactional` n'agit qu'à travers cet intermédiaire placé autour du bean."], "fact": "Un appel depuis la même classe le contourne : l'annotation est alors ignorée."},
+    {"answer": "TAG", "clue": "`Counter.builder(\"vente\").___(\"canal\", \"web\")` : étiquette Micrometer", "alt": ["`uri=/chats`, `status=200` : Spring ajoute ces étiquettes à ses mesures"], "fact": "Trop de valeurs différentes (un identifiant d'utilisateur) fait exploser le nombre de séries."},
+    {"answer": "FATJAR", "clue": "En anglais, le « gros » exécutable qui contient l'application et ses dépendances.", "alt": ["`java -jar app.jar` suffit : Boot sait lire les jars imbriqués."], "fact": "Le plugin Boot le produit : un jar ordinaire n'embarque pas ses dépendances."},
+    {"answer": "ONBEAN", "clue": "Activation conditionnelle si un autre bean existe : `@Conditional___`", "alt": ["Contraire de la condition qui n'active qu'en absence d'un bean"], "fact": "Pour être fiable, elle doit être évaluée après les beans de l'utilisateur."},
+    {"answer": "JRE", "clue": "Environnement d'exécution Java sans compilateur, tag `eclipse-temurin:21-___`", "alt": ["Ce qu'il faut pour lancer un jar, mais pas pour le compiler"], "fact": "Une image de ce type est plus légère qu'une image JDK, qui compile aussi."},
+    {"answer": "SWAGGER", "clue": "Chemin de l'interface graphique de l'API : `springdoc.___-ui.path=/docs`", "alt": ["Interface web qui affiche et teste une spécification OpenAPI"], "fact": "Cette interface se génère à partir des annotations de l'API, sans code séparé."},
+    {"answer": "HIERARCHY", "clue": "Héritage de rôles Spring Security, avec `Role___` : `ADMIN > USER`", "alt": ["Un rôle supérieur contient automatiquement les droits de ceux qu'il domine"], "fact": "Déclarer ADMIN > USER évite de répéter les règles d'accès sur chaque rôle."},
+    {"answer": "REACTOR", "clue": "Bibliothèque de Mono et Flux : `import ___.core.publisher.Mono;`", "alt": ["Fournit Mono et Flux pour des flux non bloquants"], "fact": "Mono désigne zéro ou un élément, Flux une suite d'éléments."},
+    {"answer": "NETTY", "clue": "Serveur réseau asynchrone utilisé par WebFlux : `io.___.channel`", "alt": ["Cadre de communication non bloquant, avec tampons et canaux"], "fact": "Avec WebFlux, le serveur non bloquant par défaut est différent de Tomcat."},
+    {"answer": "MIGRATION", "clue": "Dossier des scripts Flyway, par défaut `classpath:db/___`", "alt": ["Changements de schéma versionnés, joués dans l'ordre au démarrage"], "fact": "Flyway joue chaque script une seule fois, selon son numéro de version."},
+    {"answer": "GOAL", "clue": "Tâche nommée d'un plugin Maven, comme `spring-boot:run`", "alt": ["Action Maven qu'on peut appeler seule, sans lancer tout le cycle"], "fact": "Un plugin Maven expose plusieurs tâches, chacune appelable depuis la ligne de commande."},
+    {"answer": "RESOURCE", "clue": "Fichier lu depuis le classpath : `new ClassPath___(\"app.yml\")`", "alt": ["Abstraction Spring d'un fichier lu du classpath, sans chemin absolu sur le disque"], "fact": "Dans Spring, une ressource peut venir du classpath, d'un fichier ou d'une URL."},
+    {"answer": "OTLP", "clue": "Protocole d'export des traces OpenTelemetry, réglé par `management.___.tracing.endpoint`", "alt": ["Format et transport standard pour envoyer métriques, logs et traces"], "fact": "OpenTelemetry est un standard indépendant du fournisseur d'outils de supervision."},
+    {"answer": "AOT", "clue": "Compilation en avance : Spring analyse les beans au build au lieu du démarrage.", "alt": ["Goal Maven `process-___` : génère le code de configuration avant l'exécution."], "fact": "Elle fige certaines conditions : tout ne peut plus changer au démarrage."},
+    {"answer": "LOGGERS", "clue": "Endpoint Actuator qui lit et change le niveau des logs : `/actuator/___`", "alt": ["Permet de passer un package en DEBUG sans redémarrer l'application"], "fact": "Ce changement de niveau prend effet immédiatement, sans redémarrage."},
+    {"answer": "PHASES", "clue": "Étapes du cycle de vie Maven, comme `validate` ou `package`", "alt": ["Chaque étape regroupe des goals qui s'exécutent dans un ordre fixe"], "fact": "Lancer une étape exécute aussi toutes celles qui la précèdent dans le cycle."},
+    {"answer": "DELAY", "clue": "Attend un temps donné avant d'émettre : `Mono.___(Duration.ofSeconds(2))`", "alt": ["Retarde l'émission d'un élément sans bloquer le thread"], "fact": "Ce temps d'attente n'immobilise pas le thread, contrairement à Thread.sleep."},
+    {"answer": "SCRAPE", "clue": "`____configs` avec `metrics_path: /actuator/prometheus` pour ton appli Spring", "alt": ["Collecte périodique de `/actuator/prometheus` faite par Prometheus"], "fact": "Prometheus interroge ces cibles à intervalle régulier pour lire leurs métriques."},
+    {"answer": "STARTER", "clue": "`spring-boot-___-web` : une dépendance qui amène Tomcat, Jackson et MVC", "alt": ["`acme-spring-boot-___` : le nom conseillé pour ta dépendance prête à l'emploi"], "fact": "Le préfixe `spring-boot-` est réservé à l'équipe Spring : un tiers met son nom en tête."},
+    {"answer": "IMPORTS", "clue": "`META-INF/spring/…AutoConfiguration.___` : la liste lue par Boot dans ton jar", "alt": ["Depuis Boot 3, ce suffixe de fichier remplace `spring.factories` pour l'auto-config"], "fact": "Ce fichier contient simplement un nom de classe complet par ligne."}
+  ],
+  "layout": [
+    "2 4 down PRIMARY",
+    "6 0 across GRAFANA",
+    "4 6 down GOAL",
+    "7 6 across LOGGERS",
+    "5 8 down MIGRATION",
+    "9 6 across STARTER",
+    "9 6 down SELECTOR",
+    "16 0 across REACTOR",
+    "16 4 down TAG",
+    "18 0 across SWAGGER",
+    "14 4 across AOT",
+    "15 6 across ONBEAN",
+    "14 9 down DELAY",
+    "17 7 across PHASES",
+    "12 11 down COUNTER",
+    "12 5 across RESOURCE",
+    "6 10 down NETTY",
+    "7 12 down SCRAPE",
+    "3 1 down HIERARCHY",
+    "11 1 across YML",
+    "4 0 across MISSING",
+    "2 4 across PROBES",
+    "0 5 down JFR",
+    "0 2 across FATJAR",
+    "1 9 down JSON",
+    "1 9 across JRE",
+    "0 11 down DEPLOY",
+    "3 9 across OTLP",
+    "8 0 across PROXY",
+    "11 2 down METADATA",
+    "12 0 down IMPORTS"
   ]
 }

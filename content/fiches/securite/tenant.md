@@ -2,7 +2,7 @@
 mot: TENANT
 titre: Isolation multi-tenant
 niveau: 2
-voir_aussi: [CLOISONNER, IDOR, DETENTEUR]
+voir_aussi: [IDOR, OWNER]
 docs:
   - titre: OWASP – Multi-Tenant Security Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html

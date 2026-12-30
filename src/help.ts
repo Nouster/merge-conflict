@@ -1,4 +1,5 @@
 // #174 git help, #459 quatre thèmes pliables : fenêtre de terminal ouverte depuis le menu de l'avatar (#300).
+import { chevron } from "./chevron";
 import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
@@ -58,7 +59,7 @@ function jouer() {
   return [
     p('Le <b class="gh-g">combo</b> : des mots justes d\'affilée valent plus.'),
     ...combo(),
-    p('Niveau 1 : lettres fausses en <span class="gh-r">rouge</span>, sans point perdu. Niveau 2 : rouge et −100. Niveau 3 : juste ou faux, −100.', "gh-m"),
+    p('Niveau 1 : lettres fausses en <span class="gh-r">rouge</span>, sans point perdu. Niveau 2 : rouge et −50. Niveau 3 : juste ou faux, −50.', "gh-m"),
   ];
 }
 
@@ -66,25 +67,27 @@ const line = (mark: string, cls: string, text: string) => html("gx-li", `<b clas
 
 function compter() {
   return [
-    p('Un mot trouvé rapporte 50 points au niveau 1, 80 au niveau 2 et 110 au niveau 3, plus 10 points par lettre. Au niveau 1, COMMIT vaut donc <b class="gh-o">110 points</b>, et jusqu\'à <b class="gh-o">330</b> avec le combo.'),
-    line("−100", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 100 points."),
-    line("+420", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 20 points pour un seul, jusqu'à 420 pour six."),
-    line("◆", "gh-o", "Un jeton te permet de révéler une lettre. Avec deux jetons, tu révèles un mot entier, mais il ne rapporte aucun point. Chaque jeton gardé à la fin vaut 200 points."),
-    line("+4000", "gh-o", "Merge final. Trouve le mot caché dans les cases dorées : il rapporte de 2500 à 4000 points. Moins tu as validé de cases, plus tu gagnes."),
+    p('Un mot trouvé rapporte 25 points au niveau 1, 50 au niveau 2 et 75 au niveau 3, plus 5 points par lettre. Au niveau 1, COMMIT vaut donc <b class="gh-o">55 points</b>, et jusqu\'à <b class="gh-o">165</b> avec le combo.'),
+    line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
+    line("+210", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10 points pour un seul, jusqu'à 210 pour six."),
+    line("◆", "gh-o", "Un debug te permet de révéler une lettre. Avec deux debugs, tu révèles un mot entier, mais il ne rapporte aucun point. Une aide ne casse pas le combo. Chaque debug gardé à la fin vaut 100 points."),
+    line("+3000", "gh-o", "Merge final. Devine le mot caché dans les cases dorées : jusqu'à 3 000 points, au prorata des lettres qui te manquent. Terminer la grille rapporte 1 000 points de plus."),
   ];
 }
 
 function progresser() {
+  // #615 Les seuils réels : ils suivent la taille du catalogue
+  const need = gradeState().progress.map((x) => x.total);
   const shown = GRADE_DEFS.slice(0, 5);
   return [
     p("Chaque notion débloquée te rapproche du grade suivant."),
     h(
       "ul",
       { class: "gx-grades" },
-      ...shown.map((g, i) => h("li", { style: `--c: ${g.color}` }, h("i", { "aria-hidden": "true" }), h("span", {}, g.name), h("em", {}, i ? String(g.at) : `${g.at} notions`))),
+      ...shown.map((g, i) => h("li", { style: `--c: ${g.color}` }, h("i", { "aria-hidden": "true" }), h("span", {}, g.name), h("em", {}, i ? String(need[i]) : `${need[i]} notions`))),
     ),
     p(`${GRADE_DEFS.length - shown.length} autres grades ensuite, jusqu'à ${GRADE_DEFS[GRADE_DEFS.length - 1].name}.`, "gh-m"),
-    p('<b class="gh-b2">Checks</b> : grille finie, 2 erreurs au plus, merge trouvé avant le dernier mot.', "gh-m"),
+    p('<b class="gh-b2">Checks</b> : grille finie, 2 erreurs au plus (3 sur une grille de plus de 20 mots), merge trouvé avant le dernier mot.', "gh-m"),
     p('<b class="gh-r">Hotfix</b> (dès Alternant·e) : 6 mots contre la montre, juste +10 s, erreur −5 s.', "gh-m"),
   ];
 }
@@ -143,6 +146,7 @@ export function openHelp(opener?: HTMLElement) {
       h("span", { class: "gh-k" }, name),
       dot,
       h("span", { class: "gh-sub" }, sub),
+      chevron(),
     );
     const set = (open: boolean) => {
       btn.setAttribute("aria-expanded", String(open));

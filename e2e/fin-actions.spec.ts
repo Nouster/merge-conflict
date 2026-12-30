@@ -7,6 +7,7 @@ import { guessMystery, open, ordered, selectWord, solveWord } from "./helpers";
 for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["téléphone 360 px", { width: 360, height: 740 }]] as const) {
   test.describe(name, () => {
     test.use({ viewport });
+    test.slow(); // #615 la partie jouée fait 32 mots : plus de 60 s sur une machine de CI chargée
     test.beforeEach(async ({ page }) => {
       await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
     });
@@ -18,16 +19,15 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await expect(end.getByRole("button", { name: "Défier un ami" })).toBeVisible();
       await expect(end.getByRole("button", { name: "Classement" })).toBeVisible();
       await expect(end.getByRole("button", { name: "Rejouer" })).toBeVisible();
-      const notions = end.getByRole("link", { name: `${grid.words.length + 1} nouvelles notions` });
-      await expect(notions).toContainText(`${grid.words.length + 1} notions`);
-      await expect(end.getByRole("link", { name: "Retour à l'accueil" })).toHaveCount(1); // le « ‹ » de la barre
+      await expect(end.locator(".end-tile")).toHaveCount(2); // #679 plus de tuile Notions
+      await expect(end.locator('a[href="#/notions"]')).toHaveCount(0);
+      await expect(end.getByRole("link", { name: "Retour aux branches" })).toHaveCount(1); // #718 la tuile de retour
       // tailles tactiles
       const h = async (sel: string) => Math.round((await end.locator(sel).first().boundingBox())!.height * 100) / 100;
       expect(await h(".end-next")).toBeGreaterThanOrEqual(68);
       expect(await h(".end-challenge")).toBeGreaterThanOrEqual(72);
       expect(await h(".end-rank")).toBeGreaterThanOrEqual(64);
       expect(await h(".end-replay")).toBeGreaterThanOrEqual(64);
-      expect(await h(".end-notions")).toBeGreaterThanOrEqual(64);
     });
 
     test("Défier un ami affiche le score à battre ; « ‹ » ramène à l'accueil", async ({ page }) => {
@@ -36,16 +36,8 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       const card = end.locator(".end-challenge");
       const total = await end.locator(".ci-score").getAttribute("data-target");
       await expect(card.locator(".sub")).toHaveText(new RegExp(`^${String(total).replace(/\B(?=(\d{3})+$)/g, "\\s")} à battre$`));
-      await end.getByRole("link", { name: "Retour à l'accueil" }).click();
+      await end.getByRole("link", { name: "Retour aux branches" }).click();
       await expect(page).toHaveURL(/#\/$/);
-    });
-
-    test("aucune nouvelle notion : la tuile dit « Notions », sans point", async ({ page }) => {
-      await page.addInitScript((words) => localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: words })), [...grid.words.map((w) => w.answer), grid.mystery.answer]);
-      await fakeSupabase(page, { runs: {} });
-      const end = await playToEnd(page);
-      const tile = end.locator(".end-notions");
-      if ((await tile.locator(".dot").count()) === 0) await expect(tile).toHaveText("Notions");
     });
 
     test("Rejouer : la grille repart tout de suite, double tap ignoré", async ({ page }) => {
@@ -83,13 +75,6 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await expect(end.locator(".end-rank")).toHaveCount(0);
       await expect(end.getByRole("button", { name: /^Rejouer/ })).toBeVisible();
       await expect(end.locator(".end-challenge")).toHaveCount(0);
-    });
-
-    test("le lien des notions ouvre l'écran des notions", async ({ page }) => {
-      await fakeSupabase(page, { runs: {} });
-      const end = await playToEnd(page);
-      await end.locator(".end-notions").click();
-      await expect(page).toHaveURL(/#\/notions$/);
     });
   });
 }

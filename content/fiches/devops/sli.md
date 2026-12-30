@@ -2,7 +2,7 @@
 mot: SLI
 titre: SLI (indicateur de service)
 niveau: 3
-voir_aussi: [SLO, SLA, PERCENTILE]
+voir_aussi: [SLA]
 docs:
   - titre: Google SRE Book – Service Level Objectives
     url: https://sre.google/sre-book/service-level-objectives/

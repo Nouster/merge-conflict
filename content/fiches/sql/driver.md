@@ -1,8 +1,8 @@
 ---
 mot: DRIVER
 titre: Pilote (driver)
-niveau: 3
-voir_aussi: [JDBC, CONNEXION, POOL]
+niveau: 2
+voir_aussi: [JDBC, POOL]
 docs:
   - titre: Documentation Java – DriverManager
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/DriverManager.html

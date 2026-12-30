@@ -2,7 +2,7 @@
 mot: XPATH
 titre: Injection XPath
 niveau: 2
-voir_aussi: [SQLI, ECHAPPER, XXE]
+voir_aussi: [SQLI, ESCAPE, XXE]
 docs:
   - titre: OWASP – XPath Injection
     url: https://owasp.org/www-community/attacks/XPATH_Injection

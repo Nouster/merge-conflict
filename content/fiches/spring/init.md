@@ -1,8 +1,8 @@
 ---
 mot: INIT
 titre: Initialisation
-niveau: 2
-voir_aussi: [CYCLE, CONTEXTE, DESTROY]
+niveau: 3
+voir_aussi: [CYCLE, DESTROY]
 docs:
   - titre: Spring Framework – Lifecycle Callbacks
     url: https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html

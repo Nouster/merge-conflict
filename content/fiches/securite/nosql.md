@@ -2,7 +2,7 @@
 mot: NOSQL
 titre: Injection NoSQL
 niveau: 2
-voir_aussi: [SQLI, ASSAINIR, ALLOWLIST]
+voir_aussi: [SQLI, ALLOWLIST]
 docs:
   - titre: OWASP – Testing for NoSQL Injection
     url: https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection

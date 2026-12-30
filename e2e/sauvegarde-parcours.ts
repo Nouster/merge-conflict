@@ -8,7 +8,7 @@ export function saveJourneys(phone: boolean) {
   test("#499 pas de bouton dans la barre : l'accès permanent est dans le menu de l'avatar", async ({ page }) => {
     await fakeSupabase(page);
     await seed(page, 1);
-    for (const hash of ["", "#/profil", "#/stickers", "#/stats", "#/reglages", "#/notions", "#/patch-notes"]) {
+    for (const hash of ["", "#/profil", "#/stats", "#/reglages", "#/notions", "#/patch-notes"]) {
       await page.goto(`./${hash}`);
       await expect(avatar(page)).toBeVisible();
       await expect(barButton(page)).toHaveCount(0);
@@ -119,7 +119,7 @@ export function saveJourneys(phone: boolean) {
     const end = await playToEnd(page);
     await expect(end).toBeVisible();
     await expect(page.locator(".sv-toast")).toHaveCount(0); // rien sur l'écran de fin
-    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
+    await end.getByRole("link", { name: "Retour aux branches" }).click();
     await expect(page.locator(".sv-toast")).toHaveText("Hors ligne · envoi au retour du réseau");
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/↑ 1 grille à envoyer/);
@@ -131,7 +131,7 @@ export function saveJourneys(phone: boolean) {
   });
 
   test("un autre appareil a écrit : fusion sans rien perdre, l'accueil se met à jour", async ({ page }) => {
-    const other = { schema: 1, resets: 0, grids: { "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 100, stars: 1, plays: 9 } }, unlocked: { git: ["COMMIT"] }, grade: 1 };
+    const other = { schema: 6, resets: 0, grids: { "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 100, stars: 1, plays: 9 } }, unlocked: { git: ["COMMIT"] }, grade: 1, history: [{ id: "o1", at: 3, grid: "git-1", pts: 500 }] };
     const save: FakeSave = { rev: 7, data: other };
     await fakeSupabase(page, { save, runs: {} });
     await seed(page, 2, { linked: true });
@@ -141,12 +141,39 @@ export function saveJourneys(phone: boolean) {
     expect(local).toEqual({ "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 900, stars: 3, plays: 9 }, "poo-1-2": played(2)["poo-1-2"] });
     expect((save.data as { grids: object }).grids).toEqual(local);
     expect(await stored(page, "grade-seen:v2")).toBe(1);
-    // #491 une sauvegarde d'avant l'historique : ses records y entrent, sans doublon avec ceux d'ici
+    // #491 l'historique de l'autre appareil s'ajoute à celui d'ici, sans doublon
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
-    expect(save.data).toMatchObject({ schema: 5, history });
+    expect(save.data).toMatchObject({ schema: 8, history });
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
+  });
+
+  test("#684 ◆ d'avant les compteurs, ici et sur le serveur : même réserve, deux appareils réunis, puis git reset --hard", async ({ page }) => {
+    const cards = (p: string, n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`git/${p}${i}`, { seen: [0], tested: true }]));
+    type Data = { schema: number; resets: number; counts: { by: Record<string, { good: number; spent: number }>; extra: number } };
+    // le même joueur : 7 fiches testées et déjà synchronisées ; un autre appareil, à jour, a donné 6 bonnes réponses et dépensé 1 ◆
+    const save: FakeSave = { rev: 3, schema: 7, data: { schema: 7, resets: 0, grids: {}, cards: Object.fromEntries(Object.entries(cards("A", 7)).map(([k, c]) => [k, { ...c, old: true, at: 0, asks: 1 }])), counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } } };
+    await fakeSupabase(page, { save, runs: {} });
+    await seed(page, 1, { linked: true });
+    await page.addInitScript((c) => {
+      if (localStorage.getItem("merge-conflict:notions-branch")) return;
+      localStorage.setItem("merge-conflict:notions-branch", "git");
+      localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: c, tested: 7, bonus: 1, hinted: true }));
+    }, cards("A", 7));
+    await page.goto("./#/notions");
+    await expect.poll(async () => (await stored(page, "defis:v2"))?.good).toBe(13);
+    const gauge = page.locator(".np-gauge");
+    await page.reload();
+    await expect(gauge).toHaveAttribute("aria-label", "3 sur 5 bonnes réponses avant le prochain debug, 1 en réserve");
+    expect(await page.evaluate(() => localStorage.getItem("merge-conflict:defis:v1"))).toBeNull();
+    await expect.poll(() => save.data as Data).toMatchObject({ schema: 8, counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } });
+    await page.goto("./#/reglages");
+    await page.getByRole("button", { name: "git reset --hard" }).click();
+    await page.getByRole("button", { name: "Confirmer : tout effacer sur tous tes appareils" }).click();
+    await expect.poll(() => save.data as Data).toMatchObject({ resets: 1, cards: {}, counts: { by: {}, extra: 0 } });
+    await page.goto("./#/notions");
+    await expect(gauge).toHaveAttribute("aria-label", "0 sur 5 bonnes réponses avant le prochain debug, 0 en réserve");
   });
 
   test("session expirée : le menu repropose la sauvegarde, jamais de compte anonyme", async ({ page }) => {
@@ -195,7 +222,7 @@ export function saveJourneys(phone: boolean) {
     await seed(page, 3, { linked: true });
     await page.goto("./");
     await expect.poll(() => save.rev).toBe(1);
-    save.data = { schema: 1, resets: 1, grids: { "git-1": { best: 1, stars: 0, plays: 1 } } };
+    save.data = { schema: 6, resets: 1, grids: { "git-1": { best: 1, stars: 0, plays: 1 } } };
     save.rev = 2;
     await page.reload();
     await expect.poll(() => stored(page, "progress:v1")).toEqual({ "git-1": { best: 1, stars: 0, plays: 1 } });

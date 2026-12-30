@@ -7,7 +7,7 @@ import { getProfile, setAutoLook } from "./profilestore";
 import { loadProgress } from "./storage";
 import { readJson, writeJson } from "./syncstate";
 import {
-  ITEMS, SLOTS, WON, activeLook, affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
+  ITEMS, SLOTS, WON, activeLook, affordable, balance, complete, newlyAffordable, ownedIn as ownedOf, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
 } from "./setupcore";
 import { testFlag, unlockAll } from "./testmode";
 
@@ -35,6 +35,7 @@ export const resetSetup = () => {
   setWonGrade(-1);
   writeStoredSetup({ owned: {}, plugged: {} });
   saveSetup({ owned: {}, plugged: {} });
+  writeJson(SEEN, []);
 };
 
 export const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
@@ -54,8 +55,17 @@ export const whole = (): Uni | null => complete(Object.fromEntries(SLOTS.map((x)
 export const owns = (it: Item) => ownsIn(loadSetup(), it);
 export const tray = (s: Slot) => trayOf(loadSetup(), s);
 export const wallet = () => balance(earned(), loadSetup());
-export const countOwned = () => countOf(loadSetup());
-export const canAfford = () => affordable(earned(), loadSetup());
+
+// #693 Puces à portée déjà vues dans le Setup, sur cet appareil : le point doré de l'onglet ne montre que les nouvelles.
+const SEEN = "setup-seen:v1";
+const inReach = () => affordable(earned(), loadSetup());
+/** En ouvrant puis en quittant le Setup : tout ce qui est à portée est connu. */
+export const markChipsSeen = () => writeJson(SEEN, inReach());
+export function newChips(): string[] {
+  const seen = readJson<unknown>(SEEN, null);
+  if (!Array.isArray(seen)) markChipsSeen(); // premier lancement avec la barre
+  return newlyAffordable(inReach(), Array.isArray(seen) ? seen : null);
+}
 /** Débloque une puce (refusé sans assez de points). */
 export function install(it: Item): boolean {
   const next = unlock(loadSetup(), it, earned(), Date.now());
@@ -67,7 +77,8 @@ export const wonLooks = () => {
   const s = loadSetup();
   return WON.filter((u) => ownsIn(s, ITEMS.find((i) => i.id === u.id)!));
 };
-const plugged = () => complete(pluggedAll(loadSetup()));
+/** L'univers branché en entier pour de vrai (sans les essais), sinon null. */
+export const plugged = () => complete(pluggedAll(loadSetup()));
 /** #552 Le look à dessiner autour de l'avatar, s'il y en a un. */
 export const currentLook = () => {
   const p = getProfile();
@@ -87,7 +98,9 @@ function commit(next: SetupState | null) {
 }
 /** Branche une puce débloquée. */
 export const plugIn = (it: Item): boolean => commit(plug(loadSetup(), it, Date.now()));
-/** Branche un univers entier. */
+/** #702 Les puces possédées d'un univers. */
+export const ownedIn = (id: Uni): Item[] => ownedOf(loadSetup(), id);
+/** Branche toutes les puces possédées d'un univers. */
 export const plugAllIn = (id: Uni): boolean => commit(plugWorld(loadSetup(), id, Date.now()));
 /** Le setup se lit sur un écran (la partie ou l'aperçu). */
 export function dress(el: HTMLElement | null) {

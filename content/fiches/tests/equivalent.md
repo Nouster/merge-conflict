@@ -2,7 +2,7 @@
 mot: EQUIVALENT
 titre: Mutant équivalent
 niveau: 3
-voir_aussi: [MUTANT, SURVIVANT, MUTATION]
+voir_aussi: [MUTANT, MUTATION]
 docs:
   - titre: PIT – FAQ
     url: https://pitest.org/faq/

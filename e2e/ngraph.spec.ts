@@ -9,6 +9,7 @@ const seedSound = (page: Page) =>
 
 async function openRevert(page: Page) {
   await page.goto("./#/notions");
+  await page.getByRole("tab", { name: /Niveau 1/ }).click(); // REVERT est une notion de niveau 1 (#615)
   await page.locator('button.notion[data-mot="REVERT"]').click();
   await expect(page.locator(".fiche-panel h2")).toHaveText("git revert");
 }
@@ -29,12 +30,12 @@ test("états des voisines, toast sans spoiler, ≠ vers « Ne pas confondre »",
   await expect(locked).toHaveCount(1);
   await expect(locked).toContainText("???");
   await expect(locked).toContainText("à trouver dans feature/git · niveau");
-  await expect(sec).not.toContainText("BISECT");
+  await expect(sec).not.toContainText("BACKPORT");
   await locked.click();
   const toast = page.locator(".nv-toast");
   await expect(toast).toHaveAttribute("role", "status");
   await expect(toast).toContainText("Trouve-la en jouant : feature/git · niveau");
-  await expect(toast).not.toContainText("BISECT");
+  await expect(toast).not.toContainText("BACKPORT");
   await expect(toast).toHaveCount(0, { timeout: 4000 });
   // pas de merge tant qu'une voisine manque
   await expect(sec.locator(".nv-mrow")).toHaveCount(0);
@@ -64,7 +65,7 @@ test("$ git checkout : la voisine s'ouvre, « ‹ git checkout - » revient", as
 
 test("toutes les voisines débloquées : merge dans HEAD une fois, avec son son", async ({ page }) => {
   await seedSound(page);
-  await seed(page, { git: ["REVERT", "RESET", "CHERRYPICK", "BISECT"] });
+  await seed(page, { git: ["REVERT", "RESET", "CHERRYPICK", "BACKPORT"] });
   await openRevert(page);
   const sec = page.locator(".ngraph");
   await expect(sec.locator(".nv-cnt")).toHaveText("3/3 débloquées");
@@ -79,6 +80,7 @@ test("toutes les voisines débloquées : merge dans HEAD une fois, avec son son"
   // deuxième ouverture : le merge reste, sans animation ni son
   await page.keyboard.press("Escape");
   await page.evaluate(() => ((window as unknown as { __mcSound: { events: string[] } }).__mcSound.events.length = 0));
+  await page.getByRole("tab", { name: /Niveau 1/ }).click(); // REVERT est une notion de niveau 1 (#615)
   await page.locator('button.notion[data-mot="REVERT"]').click();
   await expect(sec.locator(".nv-mrow")).toBeVisible();
   await expect(sec.locator(".nv-graph")).not.toHaveClass(/merging/);

@@ -2,7 +2,7 @@
 mot: SPARSE
 titre: Sparse checkout
 niveau: 2
-voir_aussi: [CLONE, SHALLOW, CHEMIN, ARBRE]
+voir_aussi: [CLONE, SHALLOW]
 docs:
   - titre: Documentation Git – git sparse-checkout
     url: https://git-scm.com/docs/git-sparse-checkout

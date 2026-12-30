@@ -1,54 +1,47 @@
 ---
 mot: FLUENT
-titre: Interface fluide
-niveau: 2
-voir_aussi: [MONTEUR, DECORATEUR, FACADE]
+titre: Fluent interface
+niveau: 3
+voir_aussi: []
 docs:
-  - titre: Martin Fowler – Fluent Interface
-    url: https://martinfowler.com/bliki/FluentInterface.html
+- titre: Documentation Fluent interface
+  url: https://martinfowler.com/bliki/FluentInterface.html
 defis:
-  - affirmation: "Une interface fluide est un style d'appel, pas un patron de création."
-    reponse: vrai
-    explication: "Le Monteur, lui, construit un nouvel objet."
-    phrase: "Un style d'appel, pas un patron de création."
-  - affirmation: "Une chaîne de vingt appels fluides se débogue facilement."
-    reponse: faux
-    explication: "Une erreur au milieu est difficile à localiser."
-    phrase: "Des chaînes de vingt appels : une erreur au milieu est difficile à localiser."
+- affirmation: Une méthode qui renvoie l'objet courant permet d'enchaîner l'appel suivant.
+  reponse: vrai
+  explication: Les appels s'enchaînent.
+  phrase: Les appels s'enchaînent.
+- affirmation: Une méthode qui renvoie void peut être suivie d'un autre appel chaîné.
+  reponse: faux
+  explication: Renvoyer un objet pour poursuivre.
+  phrase: 'Renvoyer void dans une méthode de la chaîne : renvoyer un objet pour poursuivre.'
 ---
 
 ## Définition
 
-Une **interface fluide** enchaîne les appels parce que chaque méthode **renvoie l'objet** (`this`). Le code se lit comme une phrase. Le **Monteur** en utilise souvent une, mais une interface fluide peut aussi configurer un objet existant, sans rien construire.
+Une interface fluide **permet d'enchaîner les appels qui se lisent comme une phrase**. Chaque méthode renvoie un objet sur lequel continuer.
 
 ## Analogie
 
-Commander au comptoir : « un café, allongé, sans sucre, à emporter », d'une seule traite.
+Commander au comptoir d'une traite, un grand café avec du lait à emporter.
 
 ## En Java
 
 ```java
-class Requete {
+class Query {
     private final StringBuilder sql = new StringBuilder();
-    Requete select(String c) { sql.append("SELECT ").append(c); return this; }
-    Requete from(String t)   { sql.append(" FROM ").append(t); return this; }
-    Requete where(String w)  { sql.append(" WHERE ").append(w); return this; }
-    String sql() { return sql.toString(); }
-}
-
-class Demo {
-    public static void main(String[] args) {
-        System.out.println(new Requete().select("nom").from("client").where("ville = 'Lyon'").sql());
-    }
+    Query select(String c) { sql.append("SELECT ").append(c); return this; } // permet d'enchaîner
+    Query from(String t) { sql.append(" FROM ").append(t); return this; }
+    public String toString() { return sql.toString(); }
 }
 ```
 
 ## Pièges courants
 
-- Croire que fluide veut dire Monteur : le Monteur construit un nouvel objet, la fluidité est juste un style d'appel.
-- Des chaînes de vingt appels : une erreur au milieu est difficile à localiser.
+- Renvoyer void dans une méthode de la chaîne : renvoyer un objet pour poursuivre.
+- Croire que toute interface fluide est un Builder : elle peut ne rien construire.
 
 ## À retenir
 
-- Chaque méthode renvoie l'objet.
-- Un style d'appel, pas un patron de création.
+- Les appels s'enchaînent.
+- La lisibilité est l'objectif.

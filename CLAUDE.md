@@ -15,8 +15,9 @@
 3. Open a pull request to `develop` with `Closes #<n>` and a short English summary; add tests (unit and/or Playwright e2e) for any behaviour change.
    Assign it to the owner (`Nouster`) and give it the same labels and milestone as its issue. Issues are assigned to the owner too.
 4. CI must be green: grid and notion card validation, changelog format, unit tests, typecheck, build, example checks, Playwright, and the QA sweep (`npm run test:sweep`: every grid and flow on 5 screen sizes).
+   `develop` is protected: pull request required, `CI OK` green and branch up to date (update it from `develop` if another pull request merged first). After the merge, CI only builds and deploys.
 5. Pull requests to `develop` are merged **without asking** once CI is green and no regression was found. Releases to `main` still need the owner's explicit approval.
-6. The owner tests on the private test site (Cloudflare Pages, `merge-conflict-develop`, built from `develop`). Production ships through a release branch `release/vX.Y.Z` → `main` that turns the `Upcoming` section of `CHANGELOG.md` into the new version; then tag `vX.Y.Z`, publish the GitHub release and merge `main` back into `develop`.
+6. The owner tests on the private test site (Cloudflare Pages, `merge-conflict-develop`, built from `develop`). Production ships through a release branch `release/vX.Y.Z` → `main` that turns the `Upcoming` section of `CHANGELOG.md` into the new version; then tag `vX.Y.Z`, publish the GitHub release and merge `main` back into `develop` through a pull request.
 
 ## Mockups
 - Every UI or gameplay change is mocked up in the design canvas artifact ("Merge Conflict · maquette des animations") before any code: always a **desktop board and a phone board**, interactive when there is an animation.
@@ -31,5 +32,6 @@
 - Add a `- feat:` or `- fix:` line under `## Upcoming · …` for every player-facing change, written for players.
 - CI (`Patch notes` workflow) fails a pull request into `develop` that adds no line under `## Upcoming`. Only a change no player can notice (CI, docs, refactor, tests) may skip it, with the `no-changelog` label. Check locally with `npm run check:changelog`.
 - The private test site is only used by the owner: never write a patch note about it (its banner, its deployment, a bug seen only there). Use the `no-changelog` label. A fix that also reaches production gets a line that does not mention the test site.
+- A follow-up to a change still under `Upcoming` rewrites its line instead of adding another one (a merged pull request cannot be reopened, so the follow-up gets its own pull request). Once released, add a new line.
 - No dates. Release titles are short and professional (e.g. "Expanded Catalog").
 - GitHub release titles use the same form as the `CHANGELOG.md` heading: `vX.Y.Z · Title` (e.g. `v1.3.0 · Player Profile`).

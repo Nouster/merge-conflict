@@ -1,12 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { loadGrid, loadGridK, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
 import type { Grid, Word } from "../src/types";
 
 // #206 Ne pas confondre : bulle hint: après un mot faux d'une paire, carte git diff, section de la fiche
 
-const tests2 = loadGrid("tests", 2);
+// #615 grilles denses : MOCK et STUB sont chacun dans leur grille du niveau 1
+const mockGrid = loadGridK("tests", 1, 5);
+const stubGrid = loadGrid("tests", 1);
 const poo2 = loadGrid("poo", 2);
-const git3 = loadGrid("git", 3);
+const git3 = loadGridK("git", 3, 2); // #615 RESET est dans la grille 2
 const word = (g: Grid, a: string) => g.words.find((w) => w.answer === a)!;
 const hint = (page: Page) => page.locator(".tip-bubble.cf-hint");
 const commit = async (page: Page, g: Grid, w: Word, text: string) => {
@@ -17,8 +19,8 @@ const commit = async (page: Page, g: Grid, w: Word, text: string) => {
 const wrong = (w: Word, n = 0) => String.fromCharCode(90 - n).repeat(w.answer.length);
 
 test("l'autre mot de la paire tapé : la bulle tout de suite, avec le bouton comparer", async ({ page }) => {
-  await open(page, tests2);
-  await commit(page, tests2, word(tests2, "MOCK"), "STUB");
+  await open(page, mockGrid);
+  await commit(page, mockGrid, word(mockGrid, "MOCK"), "STUB");
   await expect(hint(page)).toBeVisible();
   await expect(hint(page)).toHaveAttribute("role", "status");
   await expect(hint(page)).toContainText("hint: Celle-ci vérifie comment on l'a appelée.");
@@ -29,13 +31,13 @@ test("l'autre mot de la paire tapé : la bulle tout de suite, avec le bouton com
 });
 
 test("un autre mot faux : rien au 1er commit, la bulle au 2e ; une seule fois par mot et par partie", async ({ page }) => {
-  const w = word(poo2, "AGREGATION");
+  const w = word(poo2, "OVERLOAD");
   await open(page, poo2);
   await commit(page, poo2, w, wrong(w, 0));
   await page.waitForTimeout(400);
   await expect(hint(page)).toHaveCount(0);
   await commit(page, poo2, w, wrong(w, 1));
-  await expect(hint(page)).toContainText("hint: Ici, la partie vit sans le tout : on la lui prête, elle existe déjà ailleurs.");
+  await expect(hint(page)).toContainText("hint: Même classe, même nom, paramètres différents : rien n’est remplacé.");
   // La bulle disparaît à la touche suivante, et ne revient pas
   await page.keyboard.press("A");
   await expect(hint(page)).toHaveCount(0);
@@ -45,27 +47,27 @@ test("un autre mot faux : rien au 1er commit, la bulle au 2e ; une seule fois pa
 });
 
 test("un mot sans paire : jamais de bulle", async ({ page }) => {
-  const w = ordered(tests2).find((x) => !x.confusion)!;
-  await open(page, tests2);
-  await commit(page, tests2, w, wrong(w, 0));
-  await commit(page, tests2, w, wrong(w, 1));
+  const w = ordered(mockGrid).find((x) => !x.confusion)!;
+  await open(page, mockGrid);
+  await commit(page, mockGrid, w, wrong(w, 0));
+  await commit(page, mockGrid, w, wrong(w, 1));
   await page.waitForTimeout(400);
   await expect(hint(page)).toHaveCount(0);
 });
 
 test("la bulle se ferme seule après 6 s", async ({ page }) => {
   await page.clock.install();
-  await open(page, tests2);
-  await commit(page, tests2, word(tests2, "MOCK"), "STUB");
+  await open(page, mockGrid);
+  await commit(page, mockGrid, word(mockGrid, "MOCK"), "STUB");
   await expect(hint(page)).toBeVisible();
   await page.clock.fastForward(6100);
   await expect(hint(page)).toHaveCount(0);
 });
 
 test("carte git diff : définitions −/+, code, moyen mnémotechnique ; Compris remet sur le mot", async ({ page }) => {
-  const mock = word(tests2, "MOCK");
-  await open(page, tests2);
-  await commit(page, tests2, mock, "STUB");
+  const mock = word(mockGrid, "MOCK");
+  await open(page, mockGrid);
+  await commit(page, mockGrid, mock, "STUB");
   await hint(page).getByRole("button", { name: "Comparer MOCK et STUB" }).click();
   const dlg = page.getByRole("dialog", { name: "Ne pas confondre" });
   await expect(dlg).toBeVisible();
@@ -84,18 +86,19 @@ test("carte git diff : définitions −/+, code, moyen mnémotechnique ; Compris
   await expect(dlg).toHaveCount(0);
   await expect(page.locator(".clue-list li.active")).toContainText(mock.clue);
   // Le bon mot : le conflit se résout comme d'habitude
-  await solveWord(page, tests2, mock);
+  await solveWord(page, mockGrid, mock);
   await expect(page.locator(".clue-list li.done")).toHaveCount(1);
 });
 
 test("carte : se ferme avec ✕ et avec Échap", async ({ page }) => {
   const dlg = page.getByRole("dialog", { name: "Ne pas confondre" });
-  await open(page, tests2);
-  await commit(page, tests2, word(tests2, "MOCK"), "STUB");
+  await open(page, mockGrid);
+  await commit(page, mockGrid, word(mockGrid, "MOCK"), "STUB");
   await hint(page).getByRole("button", { name: "Comparer MOCK et STUB" }).click();
   await dlg.getByRole("button", { name: "Fermer" }).click();
   await expect(dlg).toHaveCount(0);
-  await commit(page, tests2, word(tests2, "STUB"), "MOCK");
+  await open(page, stubGrid);
+  await commit(page, stubGrid, word(stubGrid, "STUB"), "MOCK");
   await hint(page).getByRole("button", { name: "Comparer STUB et MOCK" }).click();
   await expect(dlg.locator(".dh")).toHaveText("diff --notions a/MOCK b/STUB");
   await page.keyboard.press("Escape");
@@ -103,8 +106,8 @@ test("carte : se ferme avec ✕ et avec Échap", async ({ page }) => {
 });
 
 test("« Voir la fiche » : la fiche du mot attendu, avec son git diff (cette notion / à ne pas confondre)", async ({ page }) => {
-  await open(page, tests2);
-  await commit(page, tests2, word(tests2, "MOCK"), "STUB");
+  await open(page, mockGrid);
+  await commit(page, mockGrid, word(mockGrid, "MOCK"), "STUB");
   await hint(page).getByRole("button", { name: "Comparer MOCK et STUB" }).click();
   await page.getByRole("button", { name: "Voir la fiche MOCK" }).click();
   const fiche = page.locator(".fiche-panel");
@@ -119,8 +122,8 @@ test("« Voir la fiche » : la fiche du mot attendu, avec son git diff (cette no
 });
 
 test("le fond de la carte la ferme", async ({ page }) => {
-  await open(page, tests2);
-  await commit(page, tests2, word(tests2, "MOCK"), "STUB");
+  await open(page, mockGrid);
+  await commit(page, mockGrid, word(mockGrid, "MOCK"), "STUB");
   await hint(page).getByRole("button", { name: "Comparer MOCK et STUB" }).click();
   await page.locator(".cmp-overlay").click({ position: { x: 5, y: 5 } });
   await expect(page.getByRole("dialog", { name: "Ne pas confondre" })).toHaveCount(0);
@@ -132,20 +135,20 @@ test("niveau 3 : la bulle au 2e commit faux d'un mot d'une paire", async ({ page
   await commit(page, git3, reset, wrong(reset, 0));
   await expect(hint(page)).toHaveCount(0);
   await commit(page, git3, reset, wrong(reset, 1));
-  await expect(hint(page)).toContainText("hint: Ici, on déplace la branche en arrière : l'historique est réécrit.");
+  await expect(hint(page)).toContainText("hint: Ici, la branche recule : l'historique est modifié.");
   await expect(hint(page).getByRole("button", { name: "Comparer RESET et REVERT" })).toBeVisible();
 });
 
 test("fiche : la section Ne pas confondre se voit aussi depuis l'écran de fin", async ({ page }) => {
-  await open(page, tests2);
-  for (const w of ordered(tests2)) await solveWord(page, tests2, w);
-  await page.locator(".log .gitshow[aria-label='Ouvrir la fiche STUB']").dispatchEvent("click");
+  await open(page, stubGrid);
+  for (const w of ordered(stubGrid)) await solveWord(page, stubGrid, w);
+  await page.locator(".log .gitshow[aria-label='git show : ouvrir la fiche STUB']").dispatchEvent("click");
   await expect(page.locator(".fiche-panel .fiche-cmp .dh")).toHaveText("diff --notions a/MOCK b/STUB");
 });
 
 // #185 Six nouvelles paires, dont une avec un mot mystère (REBASE / MERGE)
 test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE devenu mot de grille (#189)", async ({ page }) => {
-  const sql1 = loadGrid("sql", 1);
+  const sql1 = loadGridK("sql", 1, 3);
   await open(page, sql1);
   const where = word(sql1, "WHERE");
   await commit(page, sql1, where, "HAVIN".slice(0, where.answer.length).padEnd(where.answer.length, "G"));
@@ -154,18 +157,21 @@ test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE 
   await hint(page).getByRole("button", { name: "Comparer WHERE et HAVING" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("GROUP BY");
 
-  const git2 = loadGrid("git", 2);
-  await open(page, git2);
-  const rebase = word(git2, "REBASE");
-  await commit(page, git2, rebase, wrong(rebase, 0));
-  await commit(page, git2, rebase, wrong(rebase, 1));
+  // #615 Depuis les grilles croisées, REBASE est au niveau 3 (grille 4) et MERGE au niveau 2 (grille 5)
+  const git34 = loadGridK("git", 3, 4);
+  await open(page, git34);
+  const rebase = word(git34, "REBASE");
+  await commit(page, git34, rebase, wrong(rebase, 0));
+  await commit(page, git34, rebase, wrong(rebase, 1));
   await hint(page).getByRole("button", { name: "Comparer REBASE et MERGE" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("MERGE");
   await page.keyboard.press("Escape");
 
-  const merge = word(git2, "MERGE");
-  await commit(page, git2, merge, wrong(merge, 0));
-  await commit(page, git2, merge, wrong(merge, 1));
-  await expect(hint(page)).toContainText("hint: Ici, l'histoire des deux branches est gardée");
+  const git25 = loadGridK("git", 2, 5);
+  await open(page, git25);
+  const merge = word(git25, "MERGE");
+  await commit(page, git25, merge, wrong(merge, 0));
+  await commit(page, git25, merge, wrong(merge, 1));
+  await expect(hint(page)).toContainText("hint: Ici, un commit de fusion réunit les deux branches.");
   await expect(hint(page).getByRole("button", { name: "Comparer MERGE et REBASE" })).toBeVisible();
 });

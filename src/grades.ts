@@ -1,39 +1,39 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
 import { testGrade, setTestGrade } from "./testmode";
-import { EXAMS, gradeHeld, openExamFor, pruneRefusals } from "./examcore";
+import { gradeHeld, openExamFor, pruneRefusals } from "./examcore";
 import { currentRefusals, examSaveId, examsKnown, clearGridSave, saveRefusals } from "./storage";
 import { cmdButton } from "./cmdbutton";
-import { eventButton, examWait, waitBar } from "./examcard";
-import { octicon, type Octicon } from "./octicons";
 import { THEMES } from "./config";
-import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
-import { loadWordHistory } from "./wordhistory";
-import { wordKey } from "./wordhistorycore";
+import { GRADE_DEFS, LAST, gradeIndex, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
-import { fichesOf } from "./fiche";
+import { ficheExists, fichesOf } from "./fiche";
 import { reducedMotion } from "./fx";
-import { isNotionFound } from "./notions";
+import { isNotionFound, unlockedNotions } from "./notions";
 import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
-import { markMet } from "./onboarding";
+import { loadOnboarding, markMet, saveOnboarding } from "./onboarding";
 import { promoBubble, refreshAvatars } from "./appbar";
+import { newSince } from "./xpcore";
 
 export interface Grade {
   name: string;
   color: string;
-  /** Condition, telle qu'affichée (« 60 notions découvertes »). */
+  /** Condition, telle qu'affichée (« 120 notions »), au seuil minimal : voir `condAt` pour le catalogue actuel. */
   cond: string;
-  /** Seuil de notions uniques. */
+  /** Seuil minimal de notions uniques (#633 : le seuil réel suit le catalogue, voir `thresholds`). */
   at: number;
 }
 
-/** #272 13 grades ; le dernier (« toutes les notions ») prend le seuil du catalogue dans `gradeState`. */
-export const GRADES: Grade[] = GRADE_DEFS.map((g, i) => ({
+/** #633 Condition d'un grade au seuil réel `at` (« 120 notions »). */
+export const condAt = (at: number) => `${at} notions`;
+
+/** #272 13 grades. */
+export const GRADES: Grade[] = GRADE_DEFS.map((g) => ({
   name: g.name,
   color: g.color,
   at: g.at,
-  cond: i === LAST ? "toutes les notions" : `${g.at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`,
+  cond: condAt(g.at),
 }));
 
 /** Où en est le joueur vers un grade. */
@@ -45,18 +45,15 @@ export interface Progress {
 }
 
 export interface GradeState {
-  /** Indice du grade atteint, -1 sous 5 notions. */
+  /** Indice du grade atteint, -1 sous Stagiaire. */
   index: number;
-  /** Notions découvertes et maîtrisées (uniques), et total du catalogue. */
+  /** Notions débloquées (uniques), et total du catalogue. */
   unlocked: number;
-  mastered: number;
   total: number;
   /** #550 Grade dont l'examen est ouvert (seuil de notions atteint), 0 sinon. */
   exam: number;
   /** Version vX.Y.Z du joueur. */
   version: string;
-  /** Les notions qui comptent pour le grade actuel : « découvertes » jusqu'à Junior, « maîtrisées » ensuite. */
-  unit: "découvertes" | "maîtrisées";
   /** Progression vers chaque grade (même ceux déjà atteints). */
   progress: Progress[];
 }
@@ -67,22 +64,19 @@ const LEGACY_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-seen:v1" : "merge-
 
 /** Calcul du grade à partir des notions débloquées sur l'appareil. */
 export function gradeState(): GradeState {
-  const hist = loadWordHistory();
-  let found = 0, mastered = 0, total = 0;
+  let found = 0, total = 0;
   for (const t of THEMES) {
     if (!t.available) continue;
     for (const f of fichesOf(t.id)) {
       total++;
-      if (!isNotionFound(t.id, f.mot)) continue;
-      found++;
-      if (isMastered(hist[wordKey(t.id, f.mot)]?.how)) mastered++;
+      if (isNotionFound(t.id, f.mot)) found++;
     }
   }
-  const counts = { found, mastered, total };
+  const counts = { found, total };
   const th = thresholds(total);
-  const progress = th.map((at, i) => {
-    const n = countFor(i, counts);
-    return { done: Math.min(n, at), total: at, where: `${Math.min(n, at)}/${at} notions` };
+  const progress = th.map((at) => {
+    const done = Math.min(found, at);
+    return { done, total: at, where: `${done}/${at} notions` };
   });
   // #189 Un grade obtenu reste acquis : quand une grille gagne des notions (densification) ou que l'échelle change,
   // le joueur ne redescend pas. Seul git reset --hard (resetGrade) le remet à zéro.
@@ -91,20 +85,50 @@ export function gradeState(): GradeState {
   const test = testGrade();
   const index = test ?? (examsKnown() ? gradeHeld(seen() ?? -1, earned) : Math.max(earned, seen() ?? -1));
   const exam = test === null ? openExamFor(index, earned) : openExamFor(test, LAST);
-  return { index, exam, unlocked: found, mastered, total, version: versionText(version(index, counts)), unit: index < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées", progress };
+  return { index, exam, unlocked: found, total, version: versionText(version(index, counts)), progress };
 }
 
-/** Raison d'une promotion, pour la carte (« Toutes les notions de poo · niveau 1 débloquées »). */
+/** Raison d'une promotion, pour la carte (« 120 notions débloquées »). */
 function reasonFor(i: number, s: GradeState) {
-  if (i === LAST) return `Les ${s.total} notions maîtrisées`;
-  return `${GRADES[i].at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`;
+  return `${s.progress[i].total} notions débloquées`;
 }
 
 /** #272 Version au début d'une grille, pour la ligne « release vA → vB » de l'écran de fin. */
 let gridStartVersion: string | null = null;
-export const markGridStart = () => {
+export const markGridStart = (gridId: string, theme: string) => {
   gridStartVersion = gradeState().version;
+  // #661 Ce qui était déjà appris au début : gardé avec la grille, pour qu'une reprise montre tous ses mots
+  if (readStart()?.id === gridId) return;
+  try {
+    localStorage.setItem(XP_KEY, JSON.stringify({ id: gridId, had: unlockedNotions(theme) }));
+  } catch {
+    /* navigation privée */
+  }
 };
+
+const XP_KEY = IS_DEVELOP ? "merge-conflict:develop:xp-start:v1" : "merge-conflict:xp-start:v1";
+
+function readStart(): { id: string; had: string[] } | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(XP_KEY) ?? "null") as { id: string; had?: unknown } | null;
+    return v && Array.isArray(v.had) ? (v as { id: string; had: string[] }) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** #661 Les notions apprises pendant la grille (branches ouvertes, avec fiche). À appeler une fois, à la fin. */
+export function takeGridNotions(gridId: string, theme: string): string[] {
+  const start = readStart();
+  if (start?.id !== gridId) return [];
+  try {
+    localStorage.removeItem(XP_KEY);
+  } catch {
+    /* navigation privée */
+  }
+  if (!THEMES.some((t) => t.id === theme && t.available)) return [];
+  return newSince(unlockedNotions(theme), start.had).filter((m) => ficheExists(theme, m));
+}
 /** La version a bougé depuis le début de la grille : { from, to }, sinon null. À appeler une fois, à la fin. */
 export function takeVersionBump(): { from: string; to: string } | null {
   const to = gradeState().version;
@@ -136,7 +160,12 @@ function setSeen(i: number) {
 /** git reset --hard : le grade repart de zéro avec la progression. */
 export function resetGrade() {
   setSeen(-1);
-  resetGradeBar();
+  saveOnboarding({ met: loadOnboarding().met.filter((id) => !id.startsWith("exam:")) }); // #690 les examens s'annonceront de nouveau
+  try {
+    localStorage.removeItem(XP_KEY);
+  } catch {
+    /* navigation privée */
+  }
 }
 
 /** Première visite avec cette fonction : le grade déjà atteint compte comme vu (pas de promotion rejouée). */
@@ -207,6 +236,8 @@ export interface PromoOpts {
   modal?: boolean;
   why?: (s: GradeState) => string | undefined;
   onClose?: () => void;
+  /** #690 Boutons qui remplacent « continuer » ; `close` ferme la carte. */
+  actions?: (close: () => void) => HTMLElement[];
 }
 
 const TROPHY = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.103.618.274.89.568.285.31.467.723.467 1.226v.75h1.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H4v-.75c0-.503.182-.916.468-1.226.27-.294.606-.465.889-.568.139-.048.266-.126.373-.227.084-.085.109-.153.114-.204l.144-1.446a5.015 5.015 0 0 1-2.77-3.117ZM4.5 1.568V5.5a3.5 3.5 0 1 0 7 0V1.568a.068.068 0 0 0-.068-.068H4.568a.068.068 0 0 0-.068.068Zm2.957 8.902-.12 1.204c-.093.925-.858 1.47-1.467 1.691a.766.766 0 0 0-.3.176c-.037.04-.07.093-.07.21v.75h5v-.75c0-.117-.033-.17-.07-.21a.766.766 0 0 0-.3-.176c-.609-.221-1.374-.766-1.466-1.69l-.12-1.204a5.064 5.064 0 0 1-1.087 0ZM13 2.5v2.872a2.25 2.25 0 0 0 1.5-2.122v-.5a.25.25 0 0 0-.25-.25H13Zm-10 0H1.75a.25.25 0 0 0-.25.25v.5c0 .98.626 1.813 1.5 2.122Z"/></svg>`;
@@ -228,9 +259,11 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
   const tag = gradeTag(to);
   const nx = GRADES[idx + 1];
   const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
-  const goal = nx ? `Prochain : ${nx.name} à ${nx.cond}` : "Tu as tout débloqué. Chaque nouvelle branche rouvre Core maintainer.";
+  const goal = nx ? `Prochain : ${nx.name} à ${condAt(gradeState().progress[idx + 1].total)}` : "Tu as atteint le plus haut grade.";
   let close = () => {};
-  const go = opts.modal ? cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() }) : null;
+  const actions = opts.modal && opts.actions ? opts.actions(() => close()) : null;
+  const go = !opts.modal ? null : actions ? actions[0] : cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() });
+  const buttons = actions ?? (go ? [go] : []);
   const card = h(
     "div",
     opts.modal
@@ -255,7 +288,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     ),
     why ? h("p", { class: "promo-why" }, why) : null,
     h("div", { class: "promo-tagl", "aria-hidden": "true" }, h("span", { class: "promo-typ" }, `$ git tag carriere/${tag}`)),
-    go,
+    ...buttons,
   );
   sound.sfx("promo");
   // #239 En partie : l'anneau de l'avatar brille et une bulle s'affiche 4 s, la grille reste visible
@@ -274,7 +307,8 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); close(); }
-      if (e.key === "Tab") { e.preventDefault(); go.focus(); } // un seul bouton : le focus y reste
+      // le focus reste sur les boutons de la carte
+      if (e.key === "Tab") { e.preventDefault(); buttons[(buttons.indexOf(document.activeElement as HTMLElement) + 1) % buttons.length].focus(); }
     };
     document.addEventListener("keydown", onKey, true);
     document.body.append(scrim, card);
@@ -324,7 +358,7 @@ export function rankPill(pulse = false): HTMLElement {
             {},
             "Prochain : ",
             h("b", { style: `color: ${next.color}` }, next.name),
-            `, ${next.cond}.`,
+            `, ${condAt(p.total)}.`,
             h("div", { class: "rank-gauge", "aria-hidden": "true" }, h("span", { style: `width: ${Math.round((p.done / p.total) * 100)}%; background: ${next.color}` })),
             h("div", { class: "muted small" }, p.where),
           )
@@ -345,143 +379,4 @@ export function rankPill(pulse = false): HTMLElement {
   });
   slot.append(btn);
   return slot;
-}
-
-/** « encore 27 notions maîtrisées » */
-const left = (k: number, i: number) => `encore ${k} notion${k > 1 ? "s" : ""}${i >= FIRST_MASTERED_GRADE ? " maîtrisées" : ""}`;
-
-/**
- * Profil : « Carrière » lue comme `git tag --list` (#272). Par défaut trois lignes : le tag en cours (version, grade,
- * jauge, prochain tag) et le prochain tag en pointillé ; les grades passés et à venir sont repliés (« tout voir »).
- */
-export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
-  const s = gradeState();
-  const cur = s.index >= 0 ? GRADES[s.index] : null;
-  const nextI = s.index + 1;
-  const next = GRADES[nextI];
-  const count = s.index < FIRST_MASTERED_GRADE ? s.unlocked : s.mastered;
-  const row = (i: number, kind: "past" | "next" | "fut") => {
-    const g = GRADES[i];
-    const at = s.progress[i].total;
-    return h(
-      "li",
-      { class: `career-step ${kind === "past" ? "done" : kind}`, style: `--c: ${g.color}`, "aria-label": `${g.name} : ${kind === "past" ? "obtenu" : g.cond}`, hidden: kind !== "next" },
-      h("span", { class: "career-ic", "aria-hidden": "true" }),
-      h("span", { class: "career-name" }, g.name),
-      h("span", { class: "career-tag" }, gradeTag(g)),
-      h("span", { class: "career-at" }, kind === "past" ? (EXAMS[i]?.name ?? "git init") : i === LAST ? "toutes" : `${at} notions`),
-    );
-  };
-  const past = GRADES.slice(0, Math.max(0, s.index)).map((_, i) => row(i, "past"));
-  const fut = GRADES.slice(nextI + 1).map((_, k) => row(nextI + 1 + k, "fut"));
-  // le tag en cours : version, grade, compteur, jauge et ce qui manque pour le prochain
-  const pct = next ? Math.max(0, Math.min(100, Math.round(((count - (cur?.at ?? 0)) / (s.progress[nextI].total - (cur?.at ?? 0))) * 100))) : 100;
-  // #300 La jauge se remplit depuis la valeur vue à la dernière visite (mouvement réduit : valeur finale)
-  const from = fillFrom ? fillFrom(pct) : pct;
-  const bar = h("i", { style: `width: ${from}%` });
-  const gauge = h("div", { class: "career-gauge", "aria-hidden": "true" }, bar);
-  if (from !== pct) {
-    if (reducedMotion()) bar.style.width = `${pct}%`;
-    else requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = `${pct}%`)));
-  }
-  const curRow = h(
-    "li",
-    { class: "career-step cur", style: `--c: ${cur?.color ?? "#6e7681"}; --nc: ${next?.color ?? cur?.color ?? "#6e7681"}`, "aria-current": "true", "aria-label": `Tag en cours : ${cur?.name ?? "sans grade"}, version ${s.version}` },
-    h("span", { class: "career-ic", "aria-hidden": "true" }),
-    h("span", { class: "career-ver" }, s.version),
-    h("span", { class: "career-name" }, cur?.name ?? "Sans grade"),
-    h("span", { class: "career-at" }, `${count} notion${count > 1 ? "s" : ""} ${s.unit}`),
-    gauge,
-    h("span", { class: "career-nxt" }, ...(s.exam ? [examWait(s.exam) ? `Examen dans ${examWait(s.exam)} grille${examWait(s.exam) > 1 ? "s" : ""}.` : "Seuil atteint : ton examen est prêt."] : next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
-  );
-  const nextRow = next ? row(nextI, "next") : null;
-  if (nextRow && s.exam) {
-    nextRow.classList.add("ready");
-    nextRow.append(examWait(s.exam) ? waitBar(s.exam) : eventButton(s.exam));
-  }
-  // #437 Les replis ont l'air de boutons : libellé et chevron ▸ des patch notes, qui pivote à l'ouverture
-  const fold = () => h("button", { class: "career-fold", type: "button", "aria-expanded": "false" });
-  const label = (b: HTMLElement, icon: Octicon, text: string) => b.replaceChildren(h("span", { class: "career-fic", "aria-hidden": "true", html: octicon(icon) }), h("span", { class: "career-ftx" }, text), h("span", { class: "career-chev", "aria-hidden": "true" }, "▸"));
-  const plural = (k: number) => (k > 1 ? "s" : "");
-  const pastText = `${past.length} grade${plural(past.length)} passé${plural(past.length)}`;
-  const pastFold = fold();
-  const futFold = fold();
-  label(pastFold, "check", pastText);
-  label(futFold, "lock", `${fut.length} grade${plural(fut.length)} à débloquer`);
-  const list = h("ol", { class: "career", "aria-label": "Grades de carrière" }, ...past, curRow, nextRow, ...fut);
-  const pastLis = [...list.querySelectorAll<HTMLElement>(".career-step.done")];
-  const futLis = [...list.querySelectorAll<HTMLElement>(".career-step.fut")];
-  let open = false;
-  const toggle = () => {
-    open = !open;
-    for (const li of [...pastLis, ...futLis]) li.hidden = !open;
-    for (const b of [pastFold, futFold]) b.setAttribute("aria-expanded", String(open));
-    label(pastFold, "check", open ? "Replier les grades" : pastText);
-    futFold.hidden = open;
-    pastFold.hidden = past.length === 0 && !open;
-  };
-  pastFold.addEventListener("click", toggle);
-  futFold.addEventListener("click", toggle);
-  pastFold.hidden = past.length === 0;
-  futFold.hidden = fut.length === 0;
-  return h(
-    "section",
-    { class: "pf-card pf-career", "aria-labelledby": "pf-career" },
-    h("h2", { id: "pf-career", class: "pf-sec" }, '$ git tag --list "carriere/*"'),
-    pastFold,
-    list,
-    futFold,
-    h("p", { class: "muted small" }, s.exam || (s.index > 0 && s.index < LAST) ? "Chaque notion, sur n'importe quelle branche, te rapproche du prochain examen." : "Chaque notion, sur n'importe quelle branche, fait avancer ta version."),
-  );
-}
-
-const BAR_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-bar:v1" : "merge-conflict:grade-bar:v1";
-
-/**
- * #213 Accueil : le chemin vers le grade suivant, tant qu'on est sous Junior.
- * Sans grade : « Premier grade Stagiaire · x/5 notions ». Stagiaire : « Prochain grade Alternant·e · x/25 notions »
- * et le teaser du Hotfix. La barre se remplit une fois, quand le nombre de notions a monté.
- */
-export function nextGradeBlock(): HTMLElement | null {
-  const s = gradeState();
-  if (s.index > 0) return null;
-  const next = GRADES[s.index + 1];
-  const p = s.progress[s.index + 1];
-  const pct = Math.round((Math.min(p.done, p.total) / p.total) * 100);
-  let before = pct;
-  try {
-    const v = localStorage.getItem(BAR_KEY);
-    before = v === null ? 0 : Math.min(pct, Number(v) || 0);
-    localStorage.setItem(BAR_KEY, String(pct));
-  } catch {
-    /* navigation privée */
-  }
-  const fill = h("span", { style: `width: ${pct}%; --from: ${before}%; background: ${next.color}` });
-  if (before < pct && !reducedMotion()) fill.classList.add("fill");
-  return h(
-    "section",
-    { class: "next-grade", "aria-label": s.index < 0 ? "Premier grade" : "Prochain grade" },
-    h(
-      "div",
-      { class: "ng-row" },
-      h("span", {}, s.index < 0 ? "Premier grade" : "Prochain grade"),
-      h("b", { style: `color: ${s.index < 0 ? "var(--text)" : next.color}` }, `${next.name} · ${gradeTag(next)}`),
-      h("span", { class: "muted ng-count" }, `${Math.min(p.done, p.total)}/${p.total} notions`),
-    ),
-    h(
-      "div",
-      { class: "ng-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(p.total), "aria-valuenow": String(Math.min(p.done, p.total)), "aria-label": `${Math.min(p.done, p.total)} notions sur ${p.total} vers ${next.name}` },
-      fill,
-    ),
-    s.index === 0 ? h("p", { class: "ng-teaser" }, "Au grade Alternant·e, la prod commence à tomber…") : null,
-  );
-}
-
-/** git reset --hard : la barre repartira de zéro. */
-export function resetGradeBar() {
-  try {
-    localStorage.removeItem(BAR_KEY);
-  } catch {
-    /* navigation privée */
-  }
 }

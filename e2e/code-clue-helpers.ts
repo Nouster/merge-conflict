@@ -14,6 +14,6 @@ export async function checkCodeClue(page: Page) {
   const [scroll, client] = await page.locator(".clue-text").evaluate((e) => [e.scrollHeight, e.clientHeight]);
   expect(scroll).toBeLessThanOrEqual(client + 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  const n = (await page.locator(".clue-text .n").boundingBox())!;
+  const n = (await page.locator(".clue-text .n, .clue-text .sense").boundingBox())!;
   expect(n.x + n.width).toBeLessThanOrEqual((await code.boundingBox())!.x + 1);
 }

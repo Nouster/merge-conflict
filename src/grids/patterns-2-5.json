@@ -5,65 +5,57 @@
   "grid": 5,
   "title": "Simplifier l'accès",
   "branch": "refactor/api",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "INTERMEDIAIRE",
-    "clue": "Façade, Proxy, Adaptateur et Pont en placent un entre le client et ce qu'il utilise.",
-    "fact": "Un niveau d'indirection de plus : c'est le prix de la souplesse.",
+    "answer": "ENCAPSULATE",
+    "clue": "Cacher l'état d'un objet derrière des méthodes qui le protègent (verbe anglais).",
+    "fact": "Un refactoring de Fowler remplace ainsi l'accès direct à une variable par des méthodes.",
     "cells": [
-      [
-        3,
-        6
-      ],
       [
         13,
         9
       ],
       [
-        2,
-        12
-      ],
-      [
-        13,
-        0
-      ],
-      [
-        1,
+        4,
         1
       ],
       [
-        8,
-        12
-      ],
-      [
-        12,
+        18,
         4
       ],
       [
-        5,
-        3
-      ],
-      [
-        8,
-        6
-      ],
-      [
-        9,
-        3
-      ],
-      [
-        5,
-        10
-      ],
-      [
-        14,
+        3,
         12
       ],
       [
-        16,
-        8
+        11,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        7,
+        10
       ]
     ]
   },
@@ -73,192 +65,360 @@
       "dir": "across",
       "row": 0,
       "col": 1,
-      "answer": "PONT",
-      "clue": "Patron qui sépare une abstraction de son implémentation pour qu'elles varient chacune.",
+      "answer": "DISPATCHER",
+      "clue": "Objet qui envoie chaque demande ou action au bon destinataire.",
       "alt": [
-        "Forme et rendu reliés par composition : ce patron évite les sous-classes croisées."
+        "`___Servlet` dans Spring MVC."
       ],
-      "fact": "On le prévoit souvent dès la conception ; l'Adaptateur, lui, arrive après coup."
+      "fact": "En Redux, `dispatch` joue ce rôle."
     },
     {
-      "number": 5,
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ACTIVE",
+      "clue": "« ___ Record » : objet qui porte ses données et sait se sauvegarder.",
+      "alt": [
+        "`user.save();` : le style « ___ Record »."
+      ],
+      "fact": "Ruby on Rails l'a popularisé."
+    },
+    {
+      "number": 9,
       "dir": "across",
       "row": 3,
-      "col": 0,
-      "answer": "EXPLOSION",
-      "clue": "Formes × couleurs × rendus : l'___ du nombre de sous-classes que le Pont évite.",
+      "col": 5,
+      "answer": "MESH",
+      "clue": "« Service ___ » : couche réseau gérée par des proxys à côté des services.",
       "alt": [
-        "Multiplication des sous-classes quand on combine plusieurs variations par héritage."
+        "Istio et Linkerd en fournissent un."
       ],
-      "fact": "3 formes et 4 rendus : 12 sous-classes par héritage, 7 classes avec un Pont."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "DELEGATION",
-      "clue": "Le Pont la met en œuvre : la forme confie le dessin à son moteur de rendu.",
-      "alt": [
-        "Transmettre un appel à un autre objet au lieu d'hériter de son code."
-      ],
-      "fact": "« Préférer la composition à l'héritage » : la délégation en est l'outil."
+      "fact": "Les proxys s'appellent des sidecars."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "RACCOURCI",
-      "clue": "`lecteur.jouer(fichier)` au lieu de six appels : la façade en offre un.",
+      "row": 5,
+      "col": 5,
+      "answer": "CURRYING",
+      "clue": "Transformer une fonction à plusieurs arguments en suite de fonctions à un seul.",
       "alt": [
-        "Chemin plus court vers un résultat courant, sans retirer les autres chemins."
+        "`a -> b -> a + b`"
       ],
-      "fact": "Les cas rares passent encore par les classes d'origine."
+      "fact": "Le nom honore le logicien Haskell Curry."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
-      "row": 12,
+      "row": 6,
       "col": 0,
-      "answer": "PASSERELLE",
-      "clue": "Objet qui encapsule l'accès à un système extérieur, comme une API de paiement.",
+      "answer": "KEEP",
+      "clue": "« ___ It Simple » : la solution la plus simple qui marche.",
       "alt": [
-        "Point de passage unique vers un service extérieur, souvent appelé « gateway »."
+        "Premier mot du sigle KISS, qui met en garde contre la complication inutile."
       ],
-      "fact": "Martin Fowler la décrit comme une façade spécialisée pour une ressource externe."
+      "fact": "On attribue ce sigle à Kelly Johnson, ingénieur en aéronautique chez Lockheed."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "ORCHESTRER",
-      "clue": "La façade le fait : appeler dans le bon ordre les classes d'un sous-système.",
+      "row": 7,
+      "col": 8,
+      "answer": "THEME",
+      "clue": "Famille de styles d'interface cohérents, produite par une fabrique.",
       "alt": [
-        "Coordonner plusieurs objets pour mener une tâche à bien."
+        "Clair ou sombre : chaque ___ a ses boutons."
       ],
-      "fact": "`commander()` peut appeler stock, paiement et livraison : le client n'en voit qu'une méthode."
+      "fact": "Le patron Abstract Factory garantit la cohérence."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 16,
+      "row": 8,
       "col": 0,
-      "answer": "SOUSSYSTEME",
-      "clue": "Groupe de classes qui travaillent ensemble, qu'une façade cache derrière une porte simple.",
+      "answer": "STEP",
+      "clue": "Dans Template Method, chaque « ___ » abstraite est remplie par une sous-classe.",
       "alt": [
-        "Partie d'un logiciel faite de plusieurs classes, vue de l'extérieur comme un bloc."
+        "`parse()` enchaîne `open`, `read`, `close` : chacun est un ___ de l'algorithme."
       ],
-      "fact": "La façade ne l'empêche pas d'être utilisé directement par ceux qui en ont besoin."
+      "fact": "La méthode patron fixe l'ordre : les sous-classes ne changent que le contenu."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 1,
-      "answer": "PROXY",
-      "clue": "Remplaçant qui contrôle l'accès à un objet, avec la même interface que lui.",
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "DRY",
+      "clue": "Sigle : chaque règle métier n'a qu'une représentation dans le code.",
       "alt": [
-        "Patron du mandataire : il se fait passer pour l'objet réel."
+        "Corriger un calcul à quatre endroits trahit l'oubli de ce principe en 3 lettres."
       ],
-      "fact": "Un proxy distant fait croire qu'un objet sur un autre serveur est là, en local."
+      "fact": "Il vise la connaissance dupliquée : deux codes identiques par hasard peuvent rester séparés."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "SESSION",
+      "clue": "« Open ___ in View » : anti-patron Hibernate qui garde la base ouverte au rendu.",
+      "alt": [
+        "« Sticky ___ » : le load balancer renvoie l'utilisateur au même serveur."
+      ],
+      "fact": "HTTP seul n'a pas de mémoire."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "LOCK",
+      "clue": "Verrou que deux threads se disputent pour accéder à une donnée, en anglais.",
+      "alt": [
+        "`private final Object ___ = new Object();` puis `synchronized (___)`."
+      ],
+      "fact": "Deux threads qui prennent deux verrous dans l'ordre inverse peuvent s'interbloquer."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "DAO",
+      "clue": "Sigle : objet qui isole le SQL d'une table derrière `find`, `insert`, `delete`.",
+      "alt": [
+        "`UserDao` : ce suffixe de 3 lettres annonce l'objet d'accès aux données."
+      ],
+      "fact": "Un Repository lui ressemble, mais parle le langage du métier plutôt que celui des tables."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "CALLABLE",
+      "clue": "Commande qui renvoie un résultat, là où `Runnable` ne rend rien.",
+      "alt": [
+        "`Future<Integer> f = pool.submit(task);` : `task` est une Commande de type ___."
+      ],
+      "fact": "`Runnable`, lui, ne renvoie rien."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "TTL",
+      "clue": "Sigle : durée après laquelle une entrée de cache expire.",
+      "alt": [
+        "`EXPIRE key 60` règle le ___ dans Redis."
+      ],
+      "fact": "Il limite la fraîcheur perdue."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "BINDING",
+      "clue": "Lien automatique entre une donnée et son affichage.",
+      "alt": [
+        "« Data ___ » en MVVM."
+      ],
+      "fact": "La liaison bidirectionnelle peut créer des boucles."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 4,
+      "answer": "CARETAKER",
+      "clue": "Dans le memento, l'objet qui conserve les sauvegardes sans les lire.",
+      "alt": [
+        "`Deque<Memento> history;` : le ___ les range."
+      ],
+      "fact": "Il respecte ainsi l'encapsulation."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 12,
-      "answer": "EXTERNE",
-      "clue": "Bibliothèque ___ : on la cache derrière une façade pour pouvoir en changer.",
+      "col": 3,
+      "answer": "SPIN",
+      "clue": "Attente active d'un verrou, sans rendre la main.",
       "alt": [
-        "Qui vient d'ailleurs que de son propre code, comme une bibliothèque tierce."
+        "`while (!flag.get()) Thread.on___Wait();`"
       ],
-      "fact": "Si elle change de version, seule la façade ou l'adaptateur est à reprendre."
+      "fact": "Utile seulement pour de très courtes attentes."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 1,
-      "col": 10,
-      "answer": "UNIFIEE",
-      "clue": "Interface ___ : une seule entrée pour tout un ensemble de classes.",
+      "row": 0,
+      "col": 5,
+      "answer": "ANEMIC",
+      "clue": "Qualifie un modèle métier sans comportement, réduit à des getters et setters.",
       "alt": [
-        "Se dit d'une interface qui regroupe plusieurs interfaces en une seule."
+        "« ___ Domain Model » : la logique est partie dans les services."
       ],
-      "fact": "Le livre du GoF décrit la Façade comme une interface de ce type."
+      "fact": "Martin Fowler le décrit comme un anti-patron."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 6,
-      "answer": "DIMENSION",
-      "clue": "Le Pont sépare deux axes de variation : chacun devient une ___ indépendante.",
+      "row": 0,
+      "col": 7,
+      "answer": "CURSOR",
+      "clue": "Position courante dans un parcours de résultats, rôle proche de l'itérateur.",
       "alt": [
-        "Axe sur lequel une classe peut varier, comme la forme ou le moteur de rendu."
+        "`?after=abc123` : pagination par ___."
       ],
-      "fact": "Quand deux d'entre elles se croisent dans une même hiérarchie, le Pont les sépare."
+      "fact": "Les bases de données en ont depuis longtemps."
     },
     {
-      "number": 7,
+      "number": 5,
       "dir": "down",
-      "row": 7,
-      "col": 4,
-      "answer": "FACADE",
-      "clue": "`Ordinateur.demarrer()` appelle processeur, mémoire et disque à ta place.",
+      "row": 0,
+      "col": 10,
+      "answer": "REACTIVE",
+      "clue": "Programmation où les données arrivent sous forme de flux à pression contrôlée.",
       "alt": [
-        "Patron qui offre une porte d'entrée simple vers un ensemble de classes."
+        "Project Reactor et RxJava en sont."
       ],
-      "fact": "Elle tend à grossir : on la découpe quand elle devient une classe qui fait tout."
+      "fact": "La spécification Reactive Streams gère la contre-pression."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "STRANGLE",
+      "clue": "Remplacer peu à peu un ancien système en détournant ses appels vers le neuf.",
+      "alt": [
+        "« ___ the monolith » : une façade détourne les fonctions une à une vers le neuf."
+      ],
+      "fact": "Martin Fowler a tiré ce nom de figuiers australiens qui enveloppent leur arbre hôte."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 8,
-      "col": 0,
-      "answer": "WRAPPER",
-      "clue": "Mot anglais commun à l'Adaptateur, au Décorateur et au Proxy.",
+      "row": 2,
+      "col": 1,
+      "answer": "CONTEXT",
+      "clue": "Objet qui délègue à sa stratégie ou à son état courant.",
       "alt": [
-        "Enveloppe, en anglais : un objet autour d'un autre objet."
+        "`class ___ { private State state; }`"
       ],
-      "fact": "Le nom ne dit pas l'intention : traduire, enrichir ou contrôler."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 8,
-      "col": 12,
-      "answer": "MASQUER",
-      "clue": "Ce que fait une façade avec la complexité d'un sous-système.",
-      "alt": [
-        "Cacher les détails internes derrière une interface plus simple."
-      ],
-      "fact": "Cacher n'est pas interdire : la façade n'empêche pas l'accès direct."
+      "fact": "Le client parle à lui, pas aux états."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 9,
-      "col": 9,
-      "answer": "CLIENT",
-      "clue": "Dans les diagrammes du GoF, le code qui utilise le patron sans connaître ses détails.",
+      "row": 5,
+      "col": 8,
+      "answer": "ROT",
+      "clue": "« Software ___ » : un code qui se dégrade alors que son environnement change.",
       "alt": [
-        "Rôle de la classe qui appelle la façade, le proxy ou l'adaptateur."
+        "« Bit ___ » désigne aussi ce vieillissement."
       ],
-      "fact": "Chaque patron cherche à lui simplifier la vie, ou à le protéger des changements."
+      "fact": "Un code non exécuté pourrit vite."
     },
     {
-      "number": 12,
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "PIPES",
+      "clue": "« ___ and Filters » : une chaîne d'étapes indépendantes reliées par des canaux.",
+      "alt": [
+        "Lire, filtrer, convertir, écrire : chaque maillon relié au suivant par des ___."
+      ],
+      "fact": "Chaque étape peut être testée, remplacée ou multipliée sans toucher aux autres."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
+      "answer": "DTO",
+      "clue": "Sigle : objet sans règle métier qui transporte des données entre client et serveur.",
+      "alt": [
+        "`record UserResponse(String name)` renvoyé par l'API à la place de l'entité."
+      ],
+      "fact": "Renvoyer l'entité directement risque d'exposer des champs sensibles."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "CLONE",
+      "clue": "Produire un double d'un objet existant, en anglais.",
+      "alt": [
+        "`int[] b = a.___();`"
+      ],
+      "fact": "La méthode héritée d'`Object` est réputée piégeuse en Java."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "SELECTOR",
+      "clue": "Fonction qui extrait une vue calculée de l'état d'un store.",
+      "alt": [
+        "`const ___ = (state) => state.cart.total`"
+      ],
+      "fact": "Reselect les mémorise pour éviter les recalculs."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "SPECULATE",
+      "clue": "Verbe anglais : supposer un futur besoin et coder pour lui.",
+      "alt": [
+        "C'est « ___ » que de créer des interfaces sans second usage."
+      ],
+      "fact": "Fowler nomme ce smell « speculative generality »."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "COLLEAGUE",
+      "clue": "En anglais, au singulier : nom d'un objet qui communique via un médiateur.",
+      "alt": [
+        "Chaque ___ ne connaît que le médiateur."
+      ],
+      "fact": "Dans l'exemple d'une salle de discussion, ce sont les participants."
+    },
+    {
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 7,
-      "answer": "FLUENT",
-      "clue": "Interface ___ : des appels enchaînés qui se lisent comme une phrase.",
+      "answer": "DEBOUNCE",
+      "clue": "N'exécuter une action qu'après un silence, en ignorant les rafales.",
       "alt": [
-        "Style d'interface où chaque méthode renvoie l'objet pour continuer la phrase."
+        "La recherche attend 300 ms sans frappe : « ___ »."
       ],
-      "fact": "Martin Fowler et Eric Evans ont nommé ce style en 2005."
+      "fact": "Le terme vient des interrupteurs électriques."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "LAMBDA",
+      "clue": "Elle remplace une classe Strategy à une seule méthode, sans lui donner de nom.",
+      "alt": [
+        "`sort(list, (a, b) -> a.age() - b.age());` : ici la Strategy est une ___."
+      ],
+      "fact": "Java 8 les a introduites."
     }
   ]
 }

@@ -1,8 +1,8 @@
 ---
 mot: SLEEP
 titre: Thread.sleep dans un test
-niveau: 3
-voir_aussi: [ATTENTE, FLAKY, RAPIDE]
+niveau: 1
+voir_aussi: [FLAKY]
 docs:
   - titre: Documentation Java – Thread.sleep
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)

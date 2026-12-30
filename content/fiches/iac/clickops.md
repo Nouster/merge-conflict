@@ -2,7 +2,7 @@
 mot: CLICKOPS
 titre: ClickOps
 niveau: 1
-voir_aussi: [TRACABLE, SNOWFLAKE, ARTISANAL]
+voir_aussi: [TRACABLE, ARTISANAL]
 docs:
   - titre: AWS – Qu'est-ce que l'infrastructure en tant que code
     url: https://aws.amazon.com/what-is/iac/

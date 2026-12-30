@@ -3,6 +3,7 @@
 import { h } from "./dom";
 import { Game } from "./game";
 import { closeBubble, showBubble } from "./tips";
+import { countInitDone } from "./funnel";
 import { INIT_TIPS, MENU_TIP, loadOnboarding, markMet, markRead, markTip, saveOnboarding, type Tip } from "./onboarding";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
@@ -45,11 +46,12 @@ function cascadeText(n: number): Tip["text"] {
 /** La bulle « main » attend l'accueil, juste après le tutoriel. */
 let homeTipPending = false;
 
-/** #213 Les mots du tutoriel débloquent de vraies fiches de la branche Git (BRANCH : la fiche BRANCHE). */
-export const INIT_NOTIONS: [shown: string, mot: string][] = [["COMMIT", "COMMIT"], ["GIT", "GIT"], ["BRANCH", "BRANCHE"], ["MERGE", "MERGE"], ["HEAD", "HEAD"], ["INIT", "INIT"]];
+/** #213 Les mots du tutoriel débloquent de vraies fiches de la branche Git (BRANCH : la fiche BRANCH). */
+export const INIT_NOTIONS: [shown: string, mot: string][] = [["COMMIT", "COMMIT"], ["GIT", "GIT"], ["BRANCH", "BRANCH"], ["MERGE", "MERGE"], ["HEAD", "HEAD"], ["INIT", "INIT"]];
 
 /** Le tutoriel est fini : les bulles qu'il a montrées ne reviennent pas en vraie partie, leurs entrées de git help sont lues. */
 function complete() {
+  countInitDone();
   saveOnboarding({ init: "done" });
   // #213 6 notions débloquées : le grade Stagiaire arrive par la règle normale, sur l'accueil
   for (const [, mot] of INIT_NOTIONS) if (ficheExists("git", mot)) unlockNotion("git", mot);
@@ -88,6 +90,8 @@ export function playInit(app: HTMLElement): Game {
     showBubble({ tip: INIT_TIPS[i], target, avoid, count: `${i + 1}/${N}`, ...extra });
   };
   const current = (id: string) => step === at(id);
+  /** La case dorée la plus haute : au-dessus d'elle, la bulle laisse le mot en cours visible. */
+  const gold = [...INIT_GRID.mystery.cells].sort((a, b) => a[0] - b[0])[0];
   /** #487 La bulle attend la fin de la cascade en cours (au moins `min` ms) : rien ne la cache. */
   const calm = (fn: () => void, min = 0) =>
     window.setTimeout(() => {
@@ -104,7 +108,7 @@ export function playInit(app: HTMLElement): Game {
       // Le temps que la pastille finisse d'arriver
       window.setTimeout(() => {
         if (!game.root.isConnected || solved !== before || !game.anchor("cascade")) return;
-        show("cascade", () => game.anchor("cascade"), { tip: { ...INIT_TIPS[at("cascade")], text: cascadeText(game.cascadeLinks()) } });
+        show("cascade", () => game.anchor("cascade") ?? game.anchor("word"), { tip: { ...INIT_TIPS[at("cascade")], text: cascadeText(game.cascadeLinks()) } });
       }, 350);
     };
     wait();
@@ -131,11 +135,11 @@ export function playInit(app: HTMLElement): Game {
             ok: "Révéler une lettre",
             onOk: () => game.revealLetter(),
           });
-        if (solved === INIT_GRID.words.length - 1) cascadeTip();
+        // #732 La pull request s'ouvre d'elle-même à la dernière case : « merge final » se découvre avant le dernier mot
+        if (solved === INIT_GRID.words.length - 1) calm(() => show("merge", () => game.cellEl(gold[0], gold[1]), { onOk: cascadeTip }));
       }
       if (e.type === "debug" && current("jetons")) closeBubble(); // le panneau s'ouvre là où est la bulle
       if (e.type === "reveal" && current("jetons")) window.setTimeout(() => current("jetons") && closeBubble(), 1200);
-      if (e.type === "allSolved") calm(() => show("merge", () => game.anchor("mystery")), reducedMotion() ? 0 : 1800);
       if (e.type === "mystery") closeBubble();
     },
   });
@@ -182,11 +186,12 @@ export function takeInitHomeTip(): boolean {
   return v;
 }
 
-export function showHomeTip(row: HTMLElement | null, play: () => void) {
-  const last = () => row?.isConnected && showBubble({ tip: INIT_TIPS[at("main")], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
-  const tip = () => menuHint(last);
+export function showHomeTip(row: HTMLElement | null) {
+  // Les branches sous le commit initial restent visibles pendant la lecture
+  const tip: Tip = { ...INIT_TIPS[at("main")], text: ["Voici tes branches. Commence par Git ou choisis la tienne : chaque notion débloquée te fait monter en ", ["grade", "g"], "."] };
+  const last = () => row?.isConnected && showBubble({ tip, target: () => row, count: `${N}/${N}`, above: true });
   // #213 La promotion passe d'abord (une seule fois : rien sur un git init --replay déjà promu), puis la dernière bulle
-  if (!checkPromotion({ modal: true, why: initWhy, onClose: tip })) tip();
+  if (!checkPromotion({ modal: true, why: initWhy, onClose: last })) last();
 }
 
 /** « 6 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE, HEAD et INIT. », si elles sont les seules. */
@@ -199,20 +204,16 @@ function initWhy(s: GradeState): string | undefined {
 const MENU_HINT_MS = 6000;
 
 /**
- * #300 Fin de git init, une seule fois : la bulle hint: désigne l'avatar (git help, profil et réglages sont dans son menu),
- * environ 6 s ou jusqu'à « Compris », puis la suite.
+ * #300 Une seule fois, au premier retour sur l'accueil après une grille finie (#590) : la bulle hint: désigne l'avatar
+ * (git help, profil et réglages sont dans son menu), environ 6 s ou jusqu'à « Compris ».
  */
-function menuHint(next: () => void) {
+export function menuHint(finishedGrids: number): boolean {
+  const s = loadOnboarding();
+  if (!finishedGrids || s.init !== "done" || s.hintsOff || s.tips.includes(MENU_TIP.id)) return false;
   const av = document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av");
-  if (!av || loadOnboarding().tips.includes(MENU_TIP.id)) return void next();
+  // Une fenêtre ouverte passe devant : la bulle attendra le retour suivant
+  if (!av || document.querySelector('[aria-modal="true"]')) return false;
   markTip(MENU_TIP.id);
-  let done = false;
-  const go = () => {
-    if (done) return;
-    done = true;
-    window.clearTimeout(timer);
-    next();
-  };
-  const timer = window.setTimeout(go, MENU_HINT_MS);
-  showBubble({ tip: MENU_TIP, target: () => av, lifeMs: MENU_HINT_MS, onOk: go });
+  showBubble({ tip: MENU_TIP, target: () => av, lifeMs: MENU_HINT_MS });
+  return true;
 }

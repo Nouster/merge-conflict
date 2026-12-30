@@ -2,7 +2,7 @@
 mot: POLICY
 titre: Policy as code
 niveau: 3
-voir_aussi: [OPA, SENTINEL, CONFORMITE]
+voir_aussi: [OPA, SENTINEL]
 docs:
   - titre: HashiCorp – Policy as code
     url: https://developer.hashicorp.com/sentinel/docs/concepts/policy-as-code

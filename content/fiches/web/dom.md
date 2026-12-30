@@ -1,43 +1,46 @@
 ---
 mot: DOM
-titre: DOM
-niveau: 1
-voir_aussi: [HTML, JAVASCRIPT, DEVTOOLS]
+titre: DOM (Document Object Model)
+niveau: 2
+voir_aussi: []
 docs:
-  - titre: MDN – Introduction au DOM
-    url: https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model/Introduction
+- titre: Documentation DOM (Document Object Model)
+  url: https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model
 defis:
-  - affirmation: "Le DOM est le fichier HTML tel qu'il a été envoyé."
-    reponse: faux
-    explication: "C'est un arbre vivant, que JavaScript modifie."
-    phrase: "Le DOM est un arbre vivant, construit à partir du HTML et modifié par JavaScript."
-  - affirmation: "L'onglet Éléments des DevTools montre le DOM, pas le source."
-    reponse: vrai
-    explication: "Il reflète les changements faits par JavaScript."
-    phrase: "L'onglet Éléments des DevTools montre le DOM, pas le fichier reçu."
+- affirmation: Le DOM est un arbre en mémoire que l'on peut changer sans toucher au fichier reçu.
+  reponse: vrai
+  explication: Le DOM est un arbre d'objets que les scripts peuvent modifier.
+  phrase: Le DOM est un arbre d'objets que les scripts peuvent modifier.
+- affirmation: Le DOM est le fichier HTML tel que le serveur l'a envoyé.
+  reponse: faux
+  explication: C'est un arbre en mémoire que les scripts peuvent modifier.
+  phrase: 'Croire que le DOM est le fichier HTML reçu : c''est un arbre en mémoire que les scripts peuvent modifier.'
 ---
 
 ## Définition
 
-Le **DOM** (Document Object Model) est **l'arbre d'objets** que le navigateur construit à partir du HTML. Chaque balise devient un nœud. JavaScript lit et modifie cet arbre, et la page se met à jour à l'écran.
+Le DOM est la **représentation de la page en arbre d'objets**, construite par le navigateur à partir du HTML. JavaScript passe par lui pour lire et modifier ce qui est affiché sans recharger la page.
 
 ## Analogie
 
-Un arbre généalogique : chaque élément a un parent et des enfants.
+Une maquette de maison faite de pièces démontables, tirée du plan : on déplace une pièce sans redessiner le plan.
 
 ## En pratique
 
 ```javascript
-const titre = document.querySelector("h1");
-titre.textContent = "Nouveau titre";   // la page change aussitôt
+const titre = document.querySelector('h1');
+titre.textContent = 'Bonjour'; // modifie l'arbre, pas le fichier HTML
+const li = document.createElement('li');
+li.textContent = 'Nouvel élément';
+document.querySelector('ul').append(li);
 ```
 
 ## Pièges courants
 
-- Chercher dans « Afficher le source » un élément ajouté par JavaScript : il n'y est pas.
-- Modifier le DOM nœud par nœud dans une grande boucle, et ralentir la page.
+- Croire que le DOM est le fichier HTML reçu : c'est un arbre en mémoire que les scripts peuvent modifier.
+- Insérer une saisie avec innerHTML : textContent l'affiche comme du texte et évite l'injection de script.
 
 ## À retenir
 
-- Le DOM est un arbre vivant, construit à partir du HTML et modifié par JavaScript.
-- L'onglet Éléments des DevTools montre le DOM, pas le fichier reçu.
+- Le DOM est un arbre d'objets que les scripts peuvent modifier.
+- textContent insère du texte sans interpréter de HTML.

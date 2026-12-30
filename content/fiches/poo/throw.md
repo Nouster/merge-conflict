@@ -1,7 +1,7 @@
 ---
 mot: THROW
 titre: throw
-niveau: 2
+niveau: 1
 voir_aussi: [THROWS, EXCEPTION, TRY, CATCH]
 docs:
   - titre: The Java Tutorials – Lancer des exceptions

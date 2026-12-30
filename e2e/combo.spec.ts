@@ -1,8 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { joker, guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { gems, joker, guessMystery, loadGrid, open, ordered, score, selectWord, solveWord, typeWord } from "./helpers";
+import { pickHoles } from "../src/holecore";
 
 // #127 Jauge du combo : une chaîne de commits et des paliers git
 const g = loadGrid("poo", 2);
+const given = pickHoles(g).cells;
+const busy = (r: number, c: number) => given.includes(`${r},${c}`);
 const gauge = (page: import("@playwright/test").Page) => page.locator(".cluebar .combo-gauge");
 
 test("la chaîne se remplit mot après mot, avec le nom du palier", async ({ page }) => {
@@ -81,14 +84,32 @@ test("un mot faux sans série : pas de message de série perdue", async ({ page 
   await expect(gauge(page)).not.toHaveClass(/broken/);
 });
 
-test("un mot révélé casse aussi la série", async ({ page }) => {
-  const [a, b, c] = ordered(g);
+// #671 Une aide ne casse plus le combo
+test("lettre, linter et mot révélé : la série continue", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 3, hinted: true, failNoted: true })));
+  const [a, b, c, d] = ordered(g);
   await open(page, g);
   await solveWord(page, g, a);
   await solveWord(page, g, b);
-  await page.locator(".clue-list li").nth(2).click();
+  await expect(page.locator(".combo-val")).toHaveText("×1.5");
+  // une lettre révélée puis le linter, et le mot est validé
+  const hole = [...c.answer].findIndex((_, i) => c.dir === "across" ? !busy(c.row, c.col + i) : !busy(c.row + i, c.col));
+  await typeWord(page, g, c);
+  await joker(page, "Linter");
+  await expect(gems(page)).toHaveCount(4);
+  await expect(page.locator(".combo-val")).toHaveText("×1.5");
+  await page.locator(`.cell[data-r="${c.row + (c.dir === "down" ? hole : 0)}"][data-c="${c.col + (c.dir === "across" ? hole : 0)}"]`).click();
+  await joker(page, "Lettre");
+  await expect(gems(page)).toHaveCount(3);
+  await selectWord(page, g, c);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".combo-val")).toHaveText("×2");
+  const before = await score(page);
+  await selectWord(page, g, d);
   await joker(page, "Mot");
-  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git reset --hard · série de 2 perdue");
+  await expect(page.locator(".combo-val")).toHaveText("×2.5");
+  await expect(gems(page)).toHaveCount(1);
+  expect(await score(page)).toBe(before); // un mot révélé ne rapporte rien
 });
 
 // #129 Les points s'envolent vers le score, qui défile
@@ -96,11 +117,11 @@ test("les points du mot s'envolent avec le multiplicateur, et le score finit sur
   const [a, b] = ordered(g);
   await open(page, g);
   await solveWord(page, g, a);
-  const ptsA = 80 + 10 * a.answer.length; // #497 niveau 2
+  const ptsA = 50 + 5 * a.answer.length; // #633 niveau 2
   await expect(page.locator(".pfx-tag", { hasText: `+${ptsA}` })).toBeVisible();
   await expect(page.locator(".pfx-tag .fx-mult")).toHaveCount(0); // ×1 : pas de multiplicateur affiché
   await solveWord(page, g, b);
-  const ptsB = Math.round((80 + 10 * b.answer.length) * 1.5);
+  const ptsB = Math.round((50 + 5 * b.answer.length) * 1.5);
   const fly = page.locator(".pfx-tag", { hasText: `+${ptsB}` });
   await expect(fly).toBeVisible();
   await expect(fly.locator(".fx-mult")).toHaveText("×1.5");
@@ -125,38 +146,6 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
   const line = page.locator("dialog.end .end-score > div").nth(1);
   await expect(line.locator("b")).toHaveText(String(best));
   await expect(line).toContainText("d'affilée");
-});
-
-// #128 Tenir git push --force pendant 2 mots rend un jeton de debug
-test("2 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }) => {
-  const words = ordered(g);
-  await open(page, g);
-  const tokens = page.locator(".hc-tok strong");
-  const count = async () => [...((await tokens.textContent()) ?? "")].filter((c) => c === "◆").length;
-  const start = await count();
-  for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 5ᵉ mot : ×3, 1er mot au sommet
-  await page.waitForTimeout(1500);
-  expect(await count()).toBe(start);
-  await solveWord(page, g, words[5]); // 2ᵉ mot au sommet : jeton
-  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git push --force tenu 2 mots : +1 jeton ◆");
-  await expect.poll(count).toBe(start + 1);
-  await solveWord(page, g, words[6]); // le compte repart : pas de nouveau jeton
-  await page.waitForTimeout(1500);
-  expect(await count()).toBe(start + 1);
-});
-
-test("une série perdue au sommet remet le compte du jeton à zéro", async ({ page }) => {
-  const words = ordered(g);
-  await open(page, g);
-  const tokens = page.locator(".hc-tok strong");
-  const count = async () => [...((await tokens.textContent()) ?? "")].filter((c) => c === "◆").length;
-  const start = await count();
-  for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 1 mot au sommet
-  await typeWord(page, g, words[5], "X".repeat(words[5].answer.length));
-  await page.keyboard.press("Enter");
-  for (const w of words.slice(6, 8)) await solveWord(page, g, w);
-  await page.waitForTimeout(1500);
-  expect(await count()).toBe(start);
 });
 
 test("la règle est expliquée dans git help", async ({ page }) => {

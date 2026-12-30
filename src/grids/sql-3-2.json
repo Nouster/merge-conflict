@@ -5,29 +5,49 @@
   "grid": 2,
   "title": "Requêtes avancées",
   "branch": "feat/avance",
-  "dense": true,
-  "width": 12,
-  "height": 16,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "WITH",
-    "clue": "Mot-clé qui nomme une sous-requête avant de l'utiliser, comme une table temporaire.",
-    "fact": "On appelle ce bloc une CTE, pour « common table expression ».",
+    "answer": "WINDOWING",
+    "clue": "En anglais, le calcul sur des lignes voisines sans les regrouper.",
+    "fact": "Il a rendu simples les classements et les cumuls, pénibles auparavant.",
     "cells": [
       [
-        15,
-        9
+        2,
+        7
       ],
       [
-        2,
-        3
+        16,
+        0
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        8,
+        5
       ],
       [
         0,
-        10
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        18,
+        7
       ],
       [
         9,
-        3
+        11
       ]
     ]
   },
@@ -36,217 +56,385 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "SOUSREQUETE",
-      "clue": "`WHERE prix > (SELECT AVG(prix) FROM produit)` : un `SELECT` dans un autre.",
+      "col": 0,
+      "answer": "CONTENTION",
+      "clue": "`wait_event: transactionid (×200)\n-- forte ___ sur une ligne`",
       "alt": [
-        "Requête placée entre parenthèses à l'intérieur d'une autre requête."
+        "`# 100 threads, 1 compteur\nUPDATE c SET n = n+1; -- ___`"
       ],
-      "fact": "Dans un `IN`, si elle renvoie un `NULL`, un `NOT IN` ne garde plus aucune ligne."
+      "fact": "Répartir un compteur sur plusieurs lignes réduit cette bousculade."
     },
     {
-      "number": 3,
+      "number": 4,
       "dir": "across",
-      "row": 2,
-      "col": 3,
-      "answer": "INTERSECT",
-      "clue": "Entre deux `SELECT`, ne garde que les lignes présentes dans les deux.",
+      "row": 1,
+      "col": 9,
+      "answer": "OVER",
+      "clue": "`SUM(m) ___ (ORDER BY jour)`",
       "alt": [
-        "Opérateur d'ensemble : ce que deux résultats ont en commun."
+        "`row_number() ___ (PARTITION BY id)`"
       ],
-      "fact": "Les deux requêtes doivent avoir le même nombre de colonnes, de types compatibles."
+      "fact": "Sans lui, un agrégat réduit les lignes ; avec lui, chacune est conservée."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "RANK",
-      "clue": "`___() OVER (ORDER BY score DESC)` : 1, 2, 2, 4… les ex-aequo partagent leur place.",
+      "row": 2,
+      "col": 0,
+      "answer": "ROWS",
+      "clue": "`___ BETWEEN 2 PRECEDING\n  AND 1 FOLLOWING\n-- compte les lignes`",
       "alt": [
-        "Fonction de fenêtre qui classe les lignes et laisse un trou après une égalité."
+        "`UPDATE 0\n-- aucune des ___ touchées`"
       ],
-      "fact": "`DENSE_RANK` ne laisse pas de trou : 1, 2, 2, 3."
+      "fact": "Ce mode de cadre compte les lignes, pas les valeurs."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 6,
-      "answer": "CUMUL",
-      "clue": "`SUM(montant) OVER (ORDER BY jour)` : le total qui grandit jour après jour.",
+      "row": 3,
+      "col": 7,
+      "answer": "AGE",
+      "clue": "`SELECT ___(timestamp '2026-03-01',\n  timestamp '2026-01-01');\n-- 2 mons`",
       "alt": [
-        "Somme courante : chaque ligne ajoute sa valeur au total des lignes précédentes."
+        "`SELECT ___(date_naissance)\nFROM client;`"
       ],
-      "fact": "Avec `ORDER BY` dans `OVER`, `SUM` devient ce total progressif."
+      "fact": "Avec un seul argument, PostgreSQL compte à partir de la date du jour à minuit."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 6,
+      "row": 5,
+      "col": 2,
+      "answer": "TIMESTAMP",
+      "clue": "`created_at ___ DEFAULT now()`",
+      "alt": [
+        "`SELECT ___ '2026-12-27 08:30:00';`"
+      ],
+      "fact": "La variante avec fuseau convertit en UTC à l'écriture."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
       "col": 0,
-      "answer": "LAG",
-      "clue": "`___(prix) OVER (ORDER BY jour)` : le prix de la ligne précédente.",
+      "answer": "HOTUPDATE",
+      "clue": "`-- nouvelle version dans la même page,\n-- index intacts (nom collé) : ___`",
       "alt": [
-        "Fonction de fenêtre qui lit une valeur de la ligne d'avant, pour calculer une variation."
+        "`n_tup_hot_upd\n-- compteur de chaque ___`"
       ],
-      "fact": "Sur la première ligne, il n'y a rien avant : elle renvoie `NULL`."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "PARTITION",
-      "clue": "`OVER (___ BY ville)` : le calcul repart de zéro pour chaque ville.",
-      "alt": [
-        "Découpage des lignes en groupes pour une fonction de fenêtre, sans les fusionner."
-      ],
-      "fact": "Contrairement à `GROUP BY`, chaque ligne reste dans le résultat."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "ORPHELIN",
-      "clue": "`EXCEPT` ou `NOT EXISTS` le retrouvent : une ligne dont le parent a disparu.",
-      "alt": [
-        "Enfant dont la clé étrangère ne correspond plus à aucune ligne parente."
-      ],
-      "fact": "Une clé étrangère activée l'empêche de naître."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 11,
-      "col": 3,
-      "answer": "RECURSIVE",
-      "clue": "`WITH ___ ...` : une requête qui se rappelle pour parcourir un arbre ou une hiérarchie.",
-      "alt": [
-        "Mot-clé de `WITH` qui permet à une requête nommée de se lire elle-même, étage par étage."
-      ],
-      "fact": "Sans condition d'arrêt, elle boucle : on limite la profondeur ou on vise une fin."
+      "fact": "Il évite d'écrire dans les index quand aucune colonne indexée ne change."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "LEAD",
-      "clue": "`___(date) OVER (ORDER BY date)` : la date de la ligne suivante.",
+      "row": 9,
+      "col": 8,
+      "answer": "RANGE",
+      "clue": "`PARTITION BY ___ (date_vente)`",
       "alt": [
-        "Fonction de fenêtre qui regarde la ligne d'après, sans auto-jointure."
+        "`SUM(x) OVER (ORDER BY d\n  ___ UNBOUNDED PRECEDING)`"
       ],
-      "fact": "Son second argument dit de combien de lignes avancer : 1 par défaut."
+      "fact": "Dans un cadre de fenêtre, il regroupe les lignes de même valeur de tri."
     },
     {
       "number": 18,
       "dir": "across",
-      "row": 14,
-      "col": 7,
-      "answer": "GROUP",
-      "clue": "Avec `BY`, il fusionne les lignes ; `OVER` calcule sans fusionner.",
+      "row": 10,
+      "col": 1,
+      "answer": "PLANNER",
+      "clue": "`EXPLAIN: 0.4 ms\n-- travail du ___`",
       "alt": [
-        "`___ BY` : une ligne par paquet, là où une fenêtre garde chaque ligne."
+        "`-- random_page_cost : réglage lu\n-- par le query ___`"
       ],
-      "fact": "On peut l'utiliser avant une fenêtre : `RANK() OVER (ORDER BY SUM(x))`."
+      "fact": "Il choisit le plan le moins cher d'après des statistiques."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 9,
+      "answer": "HEAP",
+      "clue": "`-- lignes sans ordre, hors des index\n-- HOT = ___-Only Tuple`",
+      "alt": [
+        "`___ Fetches: 0\n-- la table n'a pas été lue`"
+      ],
+      "fact": "C'est le stockage non ordonné où PostgreSQL range les lignes."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "BEFORE",
+      "clue": "`CREATE TRIGGER t ___ INSERT ON c`",
+      "alt": [
+        "`CREATE TRIGGER m ___ UPDATE ON c\nFOR EACH ROW SET NEW.maj = now();`"
+      ],
+      "fact": "Seul ce moment permet de modifier la ligne avant qu'elle soit écrite."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 9,
+      "answer": "SCAN",
+      "clue": "`Seq ___ on commande  (cost=0.00..)`",
+      "alt": [
+        "`Index Only ___ using idx_email`"
+      ],
+      "fact": "Un parcours complet n'est pas toujours mauvais : sur une petite table il est idéal."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "IIF",
+      "clue": "`-- SQL Server\nSELECT ___(n > 0, 'oui', 'non');`",
+      "alt": [
+        "`-- SQLite 3.32+\nSELECT ___(x IS NULL, 0, x);`"
+      ],
+      "fact": "C'est un raccourci d'un CASE à deux branches."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "BITMAP",
+      "clue": "`___ Heap Scan on commande\n  -> ___ Index Scan on idx_date`",
+      "alt": [
+        "`___And\n  -> ___ Index Scan …`"
+      ],
+      "fact": "Il regroupe les pages à lire avant de toucher la table."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "DERIVE",
+      "clue": "`# table ___d\nSELECT * FROM (SELECT 1) AS d;`",
+      "alt": [
+        "`-- colonne calculée à la lecture\n-- we can ___ it`"
+      ],
+      "fact": "Stocker un calcul risque de le laisser diverger de ses sources."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "CURRENT",
+      "clue": "`SELECT ____timestamp;`",
+      "alt": [
+        "`ROWS BETWEEN UNBOUNDED PRECEDING\n  AND ___ ROW`"
+      ],
+      "fact": "Ces mots-clés du standard s'écrivent sans parenthèses."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "UNION",
-      "clue": "Opérateur qui empile deux résultats ; avec `ALL`, il garde les doublons.",
+      "col": 2,
+      "answer": "NOWAIT",
+      "clue": "`SELECT * FROM t\nFOR UPDATE ___;`",
       "alt": [
-        "Entre deux `SELECT`, il additionne les lignes au lieu de les croiser."
+        "`ERROR: could not obtain lock\n-- levée aussitôt grâce à ___`"
       ],
-      "fact": "Sans `ALL`, il trie pour retirer les doublons : c'est plus lent."
+      "fact": "Il échoue immédiatement au lieu d'attendre le verrou."
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 6,
-      "answer": "EXCEPT",
-      "clue": "`SELECT id FROM client ___ SELECT client_id FROM commande` : les clients sans commande.",
+      "row": 0,
+      "col": 9,
+      "answer": "NODE",
+      "clue": "`# cluster de 3 machines\n___1 primary, ___2 standby`",
       "alt": [
-        "Opérateur d'ensemble : les lignes du premier résultat absentes du second."
+        "`-> chaque ligne d'un plan EXPLAIN\n-- est un ___`"
       ],
-      "fact": "Oracle l'appelle `MINUS` ; il retire aussi les doublons."
+      "fact": "Dans un plan, chacun reçoit les lignes de ses enfants."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 8,
-      "answer": "SUM",
-      "clue": "`___(x) OVER (PARTITION BY y)` : le total du groupe, recopié sur chaque ligne.",
+      "row": 1,
+      "col": 12,
+      "answer": "RECURSIVE",
+      "clue": "`WITH ___ t(n) AS (\n  SELECT 1 UNION ALL\n  SELECT n+1 FROM t WHERE n<5)`",
       "alt": [
-        "Fonction d'agrégat qui devient fonction de fenêtre avec `OVER`."
+        "`ERROR: relation \"arbre\" does not\nexist  -- il manque ___`"
       ],
-      "fact": "Pour une part en pourcentage : `x * 100.0 / ___(x) OVER ()`."
+      "fact": "Sans condition d'arrêt, la requête tourne sans fin."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "AVG",
-      "clue": "`___(note) OVER (PARTITION BY classe)` : la moyenne de la classe sur chaque ligne d'élève.",
+      "row": 2,
+      "col": 5,
+      "answer": "MUTEX",
+      "clue": "`wait_event_type: LWLock\n-- un seul thread à la fois,\n-- proche d'un ___`",
       "alt": [
-        "Moyenne qui, avec `OVER`, s'affiche à côté de chaque ligne au lieu de les fusionner."
+        "`pthread____t lock;\npthread____lock(&lock);`"
       ],
-      "fact": "Une moyenne glissante sur 7 jours : `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`."
+      "fact": "Il protège une structure en mémoire pendant un très court instant."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "down",
-      "row": 5,
-      "col": 11,
-      "answer": "FENETRE",
-      "clue": "Fonction de ___ : `SUM(x) OVER (...)` calcule sur des lignes voisines sans les regrouper.",
+      "row": 2,
+      "col": 7,
+      "answer": "WAIT",
+      "clue": "`SELECT ____event_type, ____event\nFROM pg_stat_activity;`",
       "alt": [
-        "Ensemble de lignes que voit une fonction `OVER`, autour de la ligne courante."
+        "`LOCK TABLE t IN SHARE MODE NO___;`"
       ],
-      "fact": "On la règle dans `OVER (...)` : partition, ordre et bornes."
+      "fact": "Ces colonnes disent pourquoi une session n'avance pas."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 6,
-      "col": 4,
-      "answer": "CASE",
-      "clue": "`SUM(___ WHEN statut = 'payé' THEN montant END)` : un total sous condition.",
+      "row": 5,
+      "col": 3,
+      "answer": "IMMUTABLE",
+      "clue": "`CREATE FUNCTION f(int) … ___;\n-- même entrée, même résultat`",
       "alt": [
-        "Expression `WHEN ... THEN ... END` utilisée pour un tableau croisé."
+        "`ERROR: functions in index expression\nmust be marked ___`"
       ],
-      "fact": "Placée dans un agrégat, elle sert à faire pivoter des lignes en colonnes."
+      "fact": "Cette promesse autorise la base à réutiliser un résultat."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "AFTER",
+      "clue": "`CREATE TRIGGER log ___ DELETE ON t`",
+      "alt": [
+        "`ADD COLUMN x INT ___ nom; -- MySQL`"
+      ],
+      "fact": "La ligne est déjà écrite : le moment idéal pour tenir un journal."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 8,
-      "col": 0,
-      "answer": "CORRELEE",
-      "clue": "Sous-requête ___ : elle utilise une colonne de la requête principale, ligne par ligne.",
+      "row": 5,
+      "col": 10,
+      "answer": "PAGINATE",
+      "clue": "`$rows = DB::table('orders')\n  ->orderBy('id')\n  ->___(20);`",
       "alt": [
-        "Se dit d'une sous-requête qui dépend de la ligne courante de la requête qui l'entoure."
+        "`const r = await Book.___(\n  {}, { page: 3, limit: 20 });`"
       ],
-      "fact": "Elle peut être relancée pour chaque ligne : on la remplace souvent par une jointure."
+      "fact": "La méthode par clé, après le dernier identifiant vu, reste rapide loin dans la liste."
     },
     {
-      "number": 15,
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 1,
+      "answer": "LOOP",
+      "clue": "`Nested ___  (actual rows=5)`",
+      "alt": [
+        "`FOR r IN SELECT * FROM t ___\n  …\nEND ___;`"
+      ],
+      "fact": "Un traitement ligne à ligne est souvent bien plus lent qu'une requête ensembliste."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
+      "answer": "DSN",
+      "clue": "`$___ = 'pgsql:host=db;dbname=shop';`",
+      "alt": [
+        "`new PDO($___, $user, $pwd);`"
+      ],
+      "fact": "Elle réunit en une ligne tout ce qu'il faut pour se connecter."
+    },
+    {
+      "number": 19,
       "dir": "down",
       "row": 10,
-      "col": 9,
-      "answer": "WINDOW",
-      "clue": "`___ w AS (PARTITION BY ville)` : nomme une fenêtre pour la réutiliser.",
+      "col": 7,
+      "answer": "ROLE",
+      "clue": "`CREATE ___ lecture NOLOGIN;`",
       "alt": [
-        "Clause qui donne un nom à un `OVER (...)` utilisé par plusieurs fonctions."
+        "`SET ___ app_owner;`"
       ],
-      "fact": "Elle se place après `HAVING` et avant `ORDER BY`."
+      "fact": "PostgreSQL ne distingue pas utilisateurs et groupes : les deux sont des rôles."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "ROUTINE",
+      "clue": "`SELECT ____name\nFROM information_schema.___s;`",
+      "alt": [
+        "`DROP ___ nettoyer;\n-- fonction ou procédure`"
+      ],
+      "fact": "Le terme réunit les fonctions et les procédures stockées."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "HOTSPOT",
+      "clue": "`# tous les inserts sur la même page\n-- ___ : clé séquentielle`",
+      "alt": [
+        "`shard-3: 95% CPU, autres: 5%\n-- ___`"
+      ],
+      "fact": "Une clé bien répartie évite qu'un seul nœud encaisse toute la charge."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "PRUNING",
+      "clue": "`Append (subplans removed: 11)\n-- partition ___`",
+      "alt": [
+        "`SET enable_partition____ = on;`"
+      ],
+      "fact": "La base écarte les partitions inutiles sans les lire."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 2,
+      "answer": "BUFFER",
+      "clue": "`shared____s = 2GB`",
+      "alt": [
+        "`EXPLAIN (ANALYZE, ___S)\n-- shared hit=12 read=3`"
+      ],
+      "fact": "Une page trouvée en mémoire évite une lecture disque."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 0,
+      "answer": "CHILD",
+      "clue": "`ON DELETE CASCADE efface les\nlignes ___ du parent`",
+      "alt": [
+        "`-> nœud ___ d'un plan\n-- Sort > Seq Scan`"
+      ],
+      "fact": "Indexer la clé étrangère de ces lignes évite un parcours à chaque suppression."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "XMIN",
+      "clue": "`SELECT ___, xmax, * FROM compte;`",
+      "alt": [
+        "`UPDATE doc SET titre = 'b'\nWHERE id = 1 AND ___ = '742';`"
+      ],
+      "fact": "Cette colonne cachée change à chaque nouvelle version : utile pour un verrou optimiste."
     }
   ]
 }

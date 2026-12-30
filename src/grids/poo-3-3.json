@@ -5,284 +5,428 @@
   "grid": 3,
   "title": "Copie et identité",
   "branch": "fix/copies",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "ENCAPSULATION",
     "clue": "Les attributs sont `private` : on ne les atteint que par les méthodes de la classe.",
     "fact": "Elle garantit qu'un objet reste dans un état valide, quoi que fassent les autres classes.",
     "cells": [
       [
-        6,
-        6
+        15,
+        11
       ],
       [
-        16,
-        10
+        1,
+        1
+      ],
+      [
+        6,
+        9
       ],
       [
         13,
         0
       ],
       [
-        4,
-        11
+        11,
+        7
       ],
       [
-        3,
-        1
+        10,
+        12
       ],
       [
-        13,
-        6
+        15,
+        8
       ],
       [
         8,
-        9
+        10
       ],
       [
-        13,
-        12
+        7,
+        2
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        2,
+        6
       ],
       [
         16,
         3
       ],
       [
-        0,
-        7
-      ],
-      [
-        9,
-        2
-      ],
-      [
-        11,
-        11
-      ],
-      [
-        4,
-        4
+        5,
+        0
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 3,
       "dir": "across",
       "row": 0,
-      "col": 3,
-      "answer": "IDENTITE",
-      "clue": "`a == b` la teste : c'est vrai seulement si les deux variables désignent le même objet.",
+      "col": 5,
+      "answer": "IDENTITY",
+      "clue": "`System.___HashCode(o)`",
       "alt": [
-        "Deux `new String(\"a\")` distincts n'ont pas la même, même s'ils se ressemblent."
+        "`new ___HashMap<>() // compare ==`"
       ],
-      "fact": "`equals` compare le contenu ; `==` compare la référence."
+      "fact": "Deux objets égaux gardent chacun la leur."
     },
     {
-      "number": 4,
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "INTERN",
+      "clue": "`new String(\"a\").___() == \"a\"`",
+      "alt": [
+        "`String s = autre.___(); // pool`"
+      ],
+      "fact": "À éviter sur de gros volumes."
+    },
+    {
+      "number": 6,
       "dir": "across",
       "row": 2,
-      "col": 0,
-      "answer": "GETCLASS",
-      "clue": "Méthode d'`Object` qui renvoie le type réel d'un objet, utile dans `equals`.",
+      "col": 5,
+      "answer": "DIAMOND",
+      "clue": "`new ArrayList<>() // <> : ___`",
       "alt": [
-        "`if (o == null || ___() != o.___())` : teste que les deux objets sont de la même classe."
+        "`Map<K, V> m = new HashMap<>();\n// opérateur ___`"
       ],
-      "fact": "Elle est plus stricte qu'`instanceof` : une sous-classe est refusée."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "CLONE",
-      "clue": "`Object c = original.___();` : copie un objet, mais le plus souvent en surface seulement.",
-      "alt": [
-        "Méthode protégée d'`Object`, à redéfinir en `public` pour copier un objet."
-      ],
-      "fact": "Le constructeur de copie est plus simple et plus sûr que cette méthode."
+      "fact": "Depuis Java 9 il marche aussi avec les classes anonymes."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "DEFENSIVE",
-      "clue": "Copie faite à l'entrée ou à la sortie pour que l'appelant ne modifie pas l'état interne.",
+      "row": 3,
+      "col": 0,
+      "answer": "ESCAPE",
+      "clue": "`Bus(Registry r) {\n  r.add(this); // this ___`",
       "alt": [
-        "`return new ArrayList<>(elements);` : ce getter protège la liste interne."
+        "`// référence qui fuit avant la fin\n// du constructeur : ___`"
       ],
-      "fact": "Sans elle, un getter qui rend la liste elle-même casse l'encapsulation."
+      "fact": "Publier `this` trop tôt expose un objet à moitié construit."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 4,
+      "col": 7,
+      "answer": "CHAR",
+      "clue": "`'a' + 1 // ___ promu en int`",
+      "alt": [
+        "`___ c = s.charAt(0);`"
+      ],
+      "fact": "Il n'est pas signé."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "IMMUABLE",
-      "clue": "Une `String` en est un : `s.toUpperCase()` renvoie un nouvel objet, `s` ne change pas.",
-      "alt": [
-        "Après sa création, son état ne change plus : on peut le partager sans risque."
-      ],
-      "fact": "Tous les attributs sont `final`, et aucun accesseur ne rend d'objet modifiable."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
+      "row": 5,
       "col": 0,
-      "answer": "SERIALISATION",
-      "clue": "Transformer un objet en suite d'octets pour le stocker ou l'envoyer sur le réseau.",
+      "answer": "NEXT",
+      "clue": "`NoSuchElementException\n// it.___() sans hasNext()`",
       "alt": [
-        "Une classe doit implémenter `Serializable` pour qu'on puisse la lui appliquer."
+        "`while (rs.___()) {}`"
       ],
-      "fact": "Un changement de la classe peut rendre illisibles les anciens fichiers, d'où `serialVersionUID`."
+      "fact": "Elle avance, contrairement à `hasNext`."
     },
     {
-      "number": 16,
+      "number": 13,
       "dir": "across",
-      "row": 13,
-      "col": 2,
-      "answer": "TRANSIENT",
-      "clue": "Mot-clé d'un attribut qu'on ne veut pas voir enregistré à la sérialisation.",
+      "row": 6,
+      "col": 5,
+      "answer": "HASHCODE",
+      "clue": "`@Override public int ___() {\n  return Objects.hash(a, b);`",
       "alt": [
-        "`private ___ String motDePasse;` : cet attribut ne sera pas écrit."
+        "`equals redéfini sans ___ :\n// map.get(k) renvoie null`"
       ],
-      "fact": "Après relecture, un tel attribut vaut `null`, `0` ou `false` : il faut le recalculer."
+      "fact": "Il doit être cohérent avec `equals`."
     },
     {
-      "number": 17,
+      "number": 15,
       "dir": "across",
-      "row": 15,
-      "col": 6,
-      "answer": "RECORD",
-      "clue": "`___ Point(int x, int y) { }` : classe de données dont tout est généré.",
+      "row": 7,
+      "col": 1,
+      "answer": "PART",
+      "clue": "`// Commande crée ses lignes :\n// Ligne est une ___ du tout`",
       "alt": [
-        "Ses attributs sont `final` : on ne peut pas les modifier après la création."
+        "`// composition, côté contenu :\n// whole / ___`"
       ],
-      "fact": "`equals`, `hashCode` et `toString` sont écrits par le compilateur."
+      "fact": "Elle n'est pas partagée entre plusieurs touts."
     },
     {
       "number": 18,
       "dir": "across",
-      "row": 16,
-      "col": 0,
-      "answer": "EQUALS",
-      "clue": "`a.___(b)` : compare le contenu de deux objets, alors que `==` compare les références.",
+      "row": 8,
+      "col": 7,
+      "answer": "ORELSE",
+      "clue": "`opt.___(\"inconnu\")`",
       "alt": [
-        "Sans la redéfinir, `Object` ne rend vrai que pour le même objet."
+        "`findById(1).map(User::nom)\n  .___(null)`"
       ],
-      "fact": "La redéfinir impose de redéfinir aussi `hashCode`."
+      "fact": "Son argument est évalué même si la valeur existe."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "MARKER",
+      "clue": "`package patterns.___;\ninterface Auditable {}\nclass Prix implements Auditable {}`",
+      "alt": [
+        "`boolean est___(Class<?> c) {\n  return c.isInterface()\n    && c.getMethods().length == 0;\n}`"
+      ],
+      "fact": "Les annotations remplissent souvent ce rôle aujourd'hui, avec des paramètres en plus."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "ADAPTER",
+      "clue": "`Arrays.asList(t) // tableau vu\n// comme une liste : ___`",
+      "alt": [
+        "`new InputStreamReader(in)\n// patron ___`"
+      ],
+      "fact": "`OutputStreamWriter` en est un autre exemple."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 5,
+      "answer": "PURE",
+      "clue": "`total += prix; // champ modifié\n// fonction non ___`",
+      "alt": [
+        "`static int abs(int n) // ___`"
+      ],
+      "fact": "`Math.abs` en est une."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "SET",
+      "clue": "`new Hash___<>(list).size()\n  < list.size() // doublons`",
+      "alt": [
+        "`___<String> vus = new HashSet<>();`"
+      ],
+      "fact": "Un set repose sur `equals`."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 6,
+      "answer": "ENUMSET",
+      "clue": "`___.of(Jour.LUNDI, Jour.MARDI)`",
+      "alt": [
+        "`Set<Droit> d =\n    ___.allOf(Droit.class);`"
+      ],
+      "fact": "Il se représente en interne par des bits, ce qui le rend très compact."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "PROXY",
+      "clue": "`___.getInvocationHandler(o)`",
+      "alt": [
+        "`// @Transactional : Spring crée\n// un ___ autour du bean`"
+      ],
+      "fact": "Les frameworks l'utilisent pour les transactions."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "ALIAS",
+      "clue": "`int[] b = a;\nb[0] = 9; // a change : b est un ___`",
+      "alt": [
+        "`import x.Y; // pas d'___ en Java\nusing L = List; // ___ en C#`"
+      ],
+      "fact": "La mutation par l'un se voit par l'autre."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "DEEPCOPY",
-      "clue": "Copie qui duplique aussi les objets contenus, pas seulement leurs références.",
+      "col": 0,
+      "answer": "HIDE",
+      "clue": "`static void f() {} // en fille :\n// on ___ f, sans redéfinir`",
       "alt": [
-        "Après elle, modifier la liste de la copie ne change pas la liste de l'original."
+        "`// JLS : a subclass field can\n// ___ the parent one`"
       ],
-      "fact": "Elle coûte plus cher qu'une copie de surface, car tout le graphe d'objets est parcouru."
+      "fact": "`@Override` y provoque une erreur de compilation."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "REFACTOR",
+      "clue": "`// Extract method : ___ing`",
+      "alt": [
+        "`git commit -m \"___: split Order\"`"
+      ],
+      "fact": "Les petites étapes évitent de casser en silence."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 7,
-      "answer": "TOSTRING",
-      "clue": "Affiche `Personne@1b6d3586` quand on ne la redéfinit pas : on y lit l'adresse, pas l'état.",
+      "col": 5,
+      "answer": "INDEX",
+      "clue": "`___ 5 out of bounds for length 3`",
       "alt": [
-        "`System.out.println(objet)` l'appelle en coulisses."
+        "`int i = s.___Of('a');`"
       ],
-      "fact": "L'afficher dans les logs est très utile, à condition de ne pas y mettre de mot de passe."
+      "fact": "Sur une `LinkedList`, y accéder coûte un parcours."
     },
     {
-      "number": 5,
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "INNER",
+      "clue": "`class A { class B {} } // ___ class`",
+      "alt": [
+        "`non-static variable this cannot\nbe referenced // ___ class`"
+      ],
+      "fact": "Elle retient l'objet englobant : attention aux fuites."
+    },
+    {
+      "number": 7,
       "dir": "down",
       "row": 2,
-      "col": 9,
-      "answer": "STATIQUE",
-      "clue": "Un attribut qui n'existe qu'en un seul exemplaire, partagé par toutes les instances.",
+      "col": 7,
+      "answer": "ACCESSOR",
+      "clue": "`record P(int x) {}\np.x(); // méthode ___`",
       "alt": [
-        "`Compteur.total` : on y accède par le nom de la classe, sans créer d'objet."
+        "`invalid ___ method in record P`"
       ],
-      "fact": "Un attribut modifiable de ce genre est un état global : il complique les tests."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 3,
-      "col": 11,
-      "answer": "VALEUR",
-      "clue": "Un objet comparé par son contenu, pas par son adresse : deux euros de 2 € sont égaux.",
-      "alt": [
-        "Par opposition à l'entité, elle n'a pas d'identité propre et reste immuable."
-      ],
-      "fact": "Les `record` de Java sont faits pour représenter ce genre d'objets."
+      "fact": "Il ne porte pas le préfixe `get`."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 6,
-      "col": 4,
-      "answer": "ENUM",
-      "clue": "`Jour.LUNDI` : valeur d'un type qui n'accepte qu'une liste fixe de constantes.",
+      "row": 3,
+      "col": 1,
+      "answer": "SLEEP",
+      "clue": "`InterruptedException:\n___ interrupted`",
       "alt": [
-        "Plutôt que `int`, elle évite de passer `42` à la place d'un jour de la semaine."
+        "`Thread.___(1000);`"
       ],
-      "fact": "Elle peut avoir des attributs, des méthodes et un constructeur."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 9,
-      "col": 0,
-      "answer": "HASHCODE",
-      "clue": "Si deux objets égaux ont des valeurs différentes ici, ils se perdent dans une `HashMap`.",
-      "alt": [
-        "Entier calculé à partir du contenu : il range l'objet dans le bon tiroir d'une `HashMap`."
-      ],
-      "fact": "Deux objets égaux doivent donner la même valeur ; l'inverse n'est pas exigé."
+      "fact": "L'attraper sans rétablir le drapeau perd l'interruption."
     },
     {
       "number": 12,
       "dir": "down",
+      "row": 5,
+      "col": 12,
+      "answer": "DEFENSIVE",
+      "clue": "`this.dates =\n  new ArrayList<>(dates);\n// copie ___`",
+      "alt": [
+        "`return List.copyOf(items);\n// copie ___`"
+      ],
+      "fact": "Sans elle, l'appelant garde la main sur l'état interne."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "CHECKED",
+      "clue": "`unreported exception IOException;\nmust be caught // exception ___`",
+      "alt": [
+        "`class SoldeException\n  extends Exception {} // ___`"
+      ],
+      "fact": "Les envelopper dans une exception non contrôlée est courant dans les lambdas."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "THREAD",
+      "clue": "`Exception in ___ \"main\"`",
+      "alt": [
+        "`___.sleep(10);`"
+      ],
+      "fact": "Un fil « démon » n'empêche pas la JVM de s'arrêter."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "GETCLASS",
+      "clue": "`if (o.___() != Point.class)\n  return false;`",
+      "alt": [
+        "`o.___().getSimpleName()`"
+      ],
+      "fact": "Elle diffère d'`instanceof` face aux sous-classes."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "MEDIATOR",
+      "clue": "`class Salon implements ___ {\n  void envoyer(String m, Membre de) {}\n}`",
+      "alt": [
+        "`void clic() {\n  ___.notifier(this, \"clic\");\n}`"
+      ],
+      "fact": "Il réduit les liens entre objets, mais peut finir par tout savoir et trop en faire."
+    },
+    {
+      "number": 20,
+      "dir": "down",
       "row": 9,
       "col": 6,
-      "answer": "ALIAS",
-      "clue": "`Liste b = a;` : deux noms pour un même objet, donc une modification se voit partout.",
+      "answer": "ERASURE",
+      "clue": "`// List<String> et List<Integer>\n// même classe : type ___`",
       "alt": [
-        "Deux variables qui désignent le même objet : c'est la source de bien des surprises."
+        "`new T(); // impossible : ___`"
       ],
-      "fact": "Pour l'éviter, on copie l'objet ou on le rend immuable."
+      "fact": "Ce choix a gardé la compatibilité avec l'ancien code."
     },
     {
-      "number": 13,
+      "number": 23,
       "dir": "down",
-      "row": 9,
-      "col": 12,
-      "answer": "FINAL",
-      "clue": "`___ List<String> l = new ArrayList<>();` : `l` est figée, mais la liste reste modifiable.",
+      "row": 13,
+      "col": 8,
+      "answer": "EQUALS",
+      "clue": "`\"1\".___(1) // false`",
       "alt": [
-        "Attribut affecté une seule fois, au plus tard à la fin du constructeur."
+        "`a.___(b) // et non a == b`"
       ],
-      "fact": "Il fige la référence, pas l'objet : `l.add(...)` reste permis."
+      "fact": "La signature avec un autre type n'est qu'une surcharge."
     },
     {
-      "number": 15,
+      "number": 25,
       "dir": "down",
-      "row": 11,
-      "col": 10,
-      "answer": "INTERN",
-      "clue": "`\"a\" == \"a\"` est vrai : le compilateur réutilise le même objet grâce à lui.",
+      "row": 14,
+      "col": 11,
+      "answer": "REUSE",
+      "clue": "`// ___ par composition\nclass Voiture {\n  private Moteur moteur;\n}`",
       "alt": [
-        "`s.___()` : ramène une chaîne vers l'exemplaire unique du pool."
+        "`// copier-coller : faux ___\nint ttc = ht * 120 / 100;\nint ttc2 = ht2 * 120 / 100;`"
       ],
-      "fact": "Deux chaînes construites avec `new` ne sont pas mises en commun, sauf si on l'appelle."
+      "fact": "La composition permet d'emprunter un comportement sans exposer toute une classe mère."
     }
   ]
 }

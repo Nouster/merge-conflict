@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**eval** exécute une **chaîne de caractères comme du code** JavaScript. Si cette chaîne contient, même en partie, une donnée de l'utilisateur, celui-ci peut faire exécuter ce qu'il veut. On ne s'en sert pratiquement jamais.
+**eval** exécute une **chaîne de caractères comme du code** (en JavaScript, Python…). Si cette chaîne contient, même en partie, une donnée de l'utilisateur, celui-ci peut faire exécuter ce qu'il veut. On ne s'en sert pratiquement jamais.
 
 ## Analogie
 

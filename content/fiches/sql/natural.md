@@ -2,7 +2,7 @@
 mot: NATURAL
 titre: NATURAL JOIN
 niveau: 2
-voir_aussi: [USING, JOINTURE]
+voir_aussi: [USING]
 docs:
   - titre: Documentation SQLite – SELECT (jointures)
     url: https://www.sqlite.org/lang_select.html

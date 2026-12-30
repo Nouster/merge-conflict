@@ -4,6 +4,7 @@ import type { Game } from "./game";
 import { GRADES, showPromotion } from "./grades";
 import { testIncident } from "./hotfix";
 import { resetTestExams } from "./storage";
+import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { WON } from "./setupcore";
 import { showWonWorld } from "./wonscreen";
 import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from "./testmode";
@@ -11,7 +12,7 @@ import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from ".
 const TOGGLES: [TestFlag, string, string][] = [
   ["unlock-all", "Tout débloquer", "Niveaux, fiches, Hotfix et puces du Setup"],
   ["infinite-points", "Points à volonté", "Pour les achats du Setup, à part de ton vrai Setup"],
-  ["infinite-tokens", "Jetons à volonté", "Les jokers ne coûtent rien"],
+  ["infinite-tokens", "Debugs à volonté", "Les aides ne coûtent rien"],
   ["game-tools", "Outils en partie", "Boutons pour résoudre un mot, le merge ou la grille"],
 ];
 
@@ -26,6 +27,7 @@ export function testRows(toggle: (label: string, hint: string, get: () => boolea
   grade.addEventListener("change", () => {
     setTestGrade(grade.value === "" ? null : Number(grade.value));
     resetTestExams();
+    saveOnboarding({ met: loadOnboarding().met.filter((id) => !id.startsWith("test-exam:")) });
   });
   const button = (label: string, run: () => void) => h("button", { type: "button", class: "btn", onclick: run }, label);
   return [

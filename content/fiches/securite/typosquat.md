@@ -2,7 +2,7 @@
 mot: TYPOSQUAT
 titre: Typosquatting de paquets
 niveau: 3
-voir_aussi: [CONFUSION, MIROIR, LOCKFILE]
+voir_aussi: [CONFUSION, MIRROR, LOCKFILE]
 docs:
   - titre: OpenSSF – Typosquatting
     url: https://openssf.org/

@@ -2,7 +2,7 @@
 mot: SPRING
 titre: Spring
 niveau: 1
-voir_aussi: [SPRINGBOOT, BEAN, CONTEXTE]
+voir_aussi: [SPRINGBOOT, BEAN]
 docs:
   - titre: Spring Framework
     url: https://spring.io/projects/spring-framework

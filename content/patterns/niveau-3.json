@@ -4,120 +4,73 @@
   "title": "Architecture",
   "branch": "docs/plans",
   "seed": 2,
-  "dense": true,
-  "mystery": {
-    "answer": "ARCHITECTURE",
-    "clue": "Organisation d'ensemble d'une application, au-delà des classes.",
-    "fact": "Les patterns d'architecture (MVC, couches, hexagonale) s'appliquent à toute l'application, là où les patterns du GoF s'appliquent à quelques classes."
-  },
+  "mystery": {"answer": "ARCHITECTURE", "clue": "Organisation d'ensemble d'une application, au-delà de ses classes.", "fact": "Ses décisions sont celles qui coûtent le plus cher à changer."},
   "words": [
-    {
-      "answer": "VISITEUR",
-      "clue": "`void accept(Operation op) { op.traiter(this); }` : le double dispatch.",
-      "alt": ["Ajouter une opération à une hiérarchie de classes sans modifier ces classes."],
-      "fact": "Ce patron permet d'ajouter des opérations à une hiérarchie de classes sans la modifier, grâce au « double dispatch »."
-    },
-    {
-      "answer": "MEDIATEUR",
-      "clue": "`salon.envoyer(this, message);` : les participants ne se parlent qu'à travers lui.",
-      "alt": ["Comme une tour de contrôle : les avions ne se parlent pas directement."],
-      "fact": "Une tour de contrôle aérienne est l'exemple classique : les avions ne se parlent pas entre eux."
-    },
-    {
-      "answer": "MEMENTO",
-      "clue": "`Sauvegarde s = editeur.sauvegarder(); … editeur.restaurer(s);`",
-      "alt": ["Capturer l'état d'un objet pour le restaurer plus tard, sans exposer ses détails."],
-      "fact": "Le mot latin memento signifie « souviens-toi ». Le patron capture un état sans exposer les détails internes."
-    },
-    {
-      "answer": "ETAT",
-      "clue": "`feu = feu.suivant();` : l'objet change de comportement avec son ___ interne.",
-      "alt": ["Un distributeur se comporte différemment selon qu'il attend une pièce ou un choix."],
-      "fact": "Une machine à café qui attend une pièce, puis une boisson, puis rend la monnaie se modélise bien avec ce patron."
-    },
-    {
-      "answer": "SOLID",
-      "clue": "Cinq principes : le S est la responsabilité unique, le L porte le nom de Liskov.",
-      "alt": ["Cinq lettres pour cinq principes de conception orientée objet."],
-      "fact": "L'acronyme a été formé par Michael Feathers à partir des principes de Robert C. Martin, au début des années 2000."
-    },
-    {
-      "answer": "INJECTION",
-      "clue": "`@Autowired` ou `new Service(depot)` : ___ de dépendances.",
-      "alt": ["La classe reçoit ses dépendances au lieu de les créer : ___ de dépendances."],
-      "fact": "Martin Fowler a popularisé le terme « Dependency Injection » dans un article de 2004."
-    },
-    {
-      "answer": "MVC",
-      "clue": "`@Controller`, gabarit HTML et entités : patron d'interface en trois parties.",
-      "alt": ["Modèle, vue, contrôleur."],
-      "fact": "Le MVC a été inventé par Trygve Reenskaug en 1979, pour Smalltalk."
-    },
-    {
-      "answer": "CHAINE",
-      "clue": "`gestionnaire.setSuivant(autre);` : ___ de responsabilité.",
-      "alt": ["Chaque gestionnaire traite la demande ou la passe au suivant : ___ de responsabilité."],
-      "fact": "Les filtres de servlet Java (FilterChain) appliquent ce patron à chaque requête HTTP."
-    },
-    {
-      "answer": "REPOSITORY",
-      "clue": "`Optional<Client> findById(long id); void save(Client c);` : objets métier persistants.",
-      "alt": ["Objet qui donne l'illusion d'une collection en mémoire des entités stockées en base."],
-      "fact": "Spring Data génère automatiquement l'implémentation d'une interface qui hérite de JpaRepository."
-    },
-    {
-      "answer": "INTERPRETE",
-      "clue": "`expr.evaluer(contexte)` sur un arbre d'expressions.",
-      "alt": ["Représenter une petite grammaire par des classes et évaluer ses phrases."],
-      "fact": "Les expressions régulières et les petits langages de règles métier s'implémentent souvent avec ce patron."
-    },
-    {
-      "answer": "TEMPLATE",
-      "clue": "`final void generer() { entete(); corps(); }` : les sous-classes fournissent les étapes.",
-      "alt": ["Patron de méthode, en anglais : ___ Method."],
-      "fact": "JUnit l'applique : il fixe l'ordre BeforeEach, test, AfterEach, et vous écrivez seulement les étapes."
-    },
-    {
-      "answer": "NULLOBJECT",
-      "clue": "`return new ClientAnonyme();` au lieu de `return null;` : un objet qui ne fait rien.",
-      "alt": ["Une remise `AucuneRemise` dont `appliquer(prix)` renvoie le prix tel quel."],
-      "fact": "Il supprime les if (x != null) dispersés dans le code ; Optional répond au même problème autrement."
-    },
-    {
-      "answer": "HEXAGONALE",
-      "clue": "`PaiementPort` dans le domaine, `StripeAdapter` à l'extérieur : le métier au centre.",
-      "alt": ["Ports et adaptateurs : un modèle dessiné en figure à six côtés."],
-      "fact": "Alistair Cockburn l'a proposée en 2005 ; les six côtés n'ont pas de sens, ils laissent juste de la place pour dessiner les ports."
-    },
-    {
-      "answer": "CQRS",
-      "clue": "`passer(commande)` d'un côté, `lister()` de l'autre : écriture et lecture séparées.",
-      "alt": ["Command Query Responsibility Segregation."],
-      "fact": "Bertrand Meyer posait déjà la règle pour une méthode : soit elle modifie l'état, soit elle renvoie une valeur, pas les deux."
-    },
-    {
-      "answer": "CALLBACK",
-      "clue": "`bouton.addActionListener(e -> sauver());` : une fonction confiée pour être rappelée.",
-      "alt": ["Le code qu'on passe à une méthode pour qu'elle l'appelle quand elle a fini."],
-      "fact": "Imbriqués en cascade, ils forment le « callback hell » : CompletableFuture en Java et les promesses en JavaScript l'ont rendu lisible."
-    },
-    {
-      "answer": "LAZY",
-      "clue": "`@OneToMany(fetch = FetchType.___)` : les éléments sont chargés au premier accès.",
-      "alt": ["Chargement paresseux, en anglais : ___ loading."],
-      "fact": "Piège classique de JPA : lire une collection paresseuse après la fermeture de la session lève une LazyInitializationException."
-    },
-    {
-      "answer": "DTO",
-      "clue": "`record ClientDto(String nom, String email) {}` : un objet qui ne fait que transporter.",
-      "alt": ["Ce que l'API renvoie à la place de l'entité JPA elle-même."],
-      "fact": "Renvoyer l'entité JPA telle quelle expose des champs internes, comme un mot de passe haché : il sert de filtre."
-    },
-    {
-      "answer": "DRY",
-      "clue": "`calculerTva()` copiée-collée dans trois classes : le principe que ce code viole.",
-      "alt": ["Chaque connaissance doit avoir une seule représentation dans le système."],
-      "fact": "Formulé dans The Pragmatic Programmer en 1999. L'excès inverse, fusionner du code qui se ressemble par hasard, crée un couplage inutile."
-    }
+    {"answer": "INBOUND", "clue": "`interface PlaceOrderUseCase {}` : port « ___ » (entrant), appelé par le web.", "alt": ["Le contrôleur REST est un adaptateur « ___ »."], "fact": "Côté entrant, l'extérieur appelle le cœur."},
+    {"answer": "PACKAGE", "clue": "`___ com.shop.order;` : découper par fonction plutôt que par couche.", "alt": ["Deux ___s qui s'importent l'un l'autre forment un cycle."], "fact": "ArchUnit peut vérifier les dépendances entre eux."},
+    {"answer": "LAYERING", "clue": "Test ArchUnit rouge : `web` importé par `domain`. Le « ___ » est violé.", "alt": ["Activité qui consiste à organiser le code en niveaux dépendants."], "fact": "Un test d'architecture empêche l'érosion silencieuse."},
+    {"answer": "HANDLE", "clue": "`class Str { StrImpl* p; }` : un Bridge, ou idiome « ___/Body ».", "alt": ["Idiome Pimpl : la classe publique joue ce rôle et délègue à un corps caché (anglais)."], "fact": "L'idiome Pimpl du C++ est de cette famille : il évite de recompiler les clients."},
+    {"answer": "MVP", "clue": "`view.show(presenter.load());` avec une vue passive : modèle en 3 lettres.", "alt": ["La vue délègue tout au présentateur."], "fact": "La variante à vue passive facilite les tests."},
+    {"answer": "MUTABLE", "clue": "Flyweight partagé avec un `setColor()` : tous changent de couleur, car il est ___.", "alt": ["Ce qu'un Value Object ne doit jamais être : modifiable après création (anglais)."], "fact": "Une clé de map de ce genre produit des bugs sournois."},
+    {"answer": "EPOCH", "clue": "`if (msg.term < current___) reject();` : un numéro qui monte à chaque leader.", "alt": ["Compteur qui périme les ordres d'un ancien chef."], "fact": "Raft l'appelle « term »."},
+    {"answer": "LOG", "clue": "`append(event)` sans jamais réécrire : un ___ en ajout seul.", "alt": ["`org.slf4j` sert à en produire."], "fact": "Kafka est au fond un journal réparti."},
+    {"answer": "IDLE", "clue": "`pool.setMax___(8);` : plafond d'objets au repos dans un Object Pool.", "alt": ["`keepAliveTime` : un worker en trop, resté ___ ce temps-là, quitte le Thread Pool."], "fact": "Les threads principaux restent par défaut."},
+    {"answer": "KATA", "clue": "« Gilded Rose » : un ___ classique pour s'entraîner au refactoring.", "alt": ["Exercice qu'on répète pour apprendre à appliquer un patron ou un refactoring."], "fact": "Le mot vient des arts martiaux."},
+    {"answer": "AWAIT", "clue": "`barrier.___();` : chaque thread attend ici les autres (patron Barrier).", "alt": ["`___ Promise.all(calls);` : Scatter-Gather attend toutes les réponses."], "fact": "Il attend sans bloquer en JavaScript."},
+    {"answer": "THROTTLE", "clue": "`429 Too Many Requests` avec `Retry-After` : le serveur ___ le client.", "alt": ["Limiter la cadence : un appel toutes les 100 ms au plus."], "fact": "Il protège un service contre les clients trop pressés."},
+    {"answer": "REPLICA", "clue": "`write(primary); read(___);` : en CQRS, la valeur lue peut être ancienne.", "alt": ["« Read ___ » : copie de la base qui sert les lectures, avec un peu de retard."], "fact": "Le retard de réplication surprend après une écriture."},
+    {"answer": "CYCLE", "clue": "`A imports B; B imports A;` : dépendance en ___.", "alt": ["Le ramasse-miettes Java libère aussi des objets en ___."], "fact": "Le principe des dépendances acycliques l'interdit entre modules."},
+    {"answer": "RICH", "clue": "`order.cancel()` porte la règle : modèle ___, pas anémique.", "alt": ["Domaine dont les objets ont du comportement."], "fact": "C'est ce que défend le DDD."},
+    {"answer": "CHOREOGRAPHY", "clue": "`on(OrderPaid e) -> publish(StockReserved)` sans chef d'orchestre.", "alt": ["Saga où chaque service réagit aux événements des autres."], "fact": "Simple à démarrer, difficile à suivre quand elle grandit."},
+    {"answer": "NOTIFY", "clue": "`state = x; ___Observers();` : le sujet du patron Observer prévient ses abonnés.", "alt": ["Guarded Suspension : `synchronized(q) { q.add(x); q.___All(); }`"], "fact": "La variante « All » est plus sûre quand plusieurs conditions coexistent."},
+    {"answer": "MODEL", "clue": "`record Order(…)` et ses règles : le « M » de MVC.", "alt": ["Représentation d'un domaine, sans détails d'affichage."], "fact": "Tout modèle est faux, certains sont utiles."},
+    {"answer": "NOOP", "clue": "`class ___Logger implements Logger { void log(String s) {} }`", "alt": ["Implémentation qui ne fait rien, à la place d'un test sur `null`."], "fact": "C'est l'esprit du Null Object."},
+    {"answer": "OUTBOUND", "clue": "`interface PaymentPort {}` implémenté par un client HTTP : port ___.", "alt": ["Port « ___ » : celui où se branche la base de données, côté sortie."], "fact": "Le cœur appelle, l'adaptateur exécute."},
+    {"answer": "JOB", "clue": "Competing Consumers : chaque ___ de la file n'est pris que par un seul worker.", "alt": ["Patron Commande : un traitement différé, mis en file pour la nuit (3 lettres)."], "fact": "Elle doit supporter d'être relancée."},
+    {"answer": "PRECOND", "clue": "`Objects.requireNonNull(x)` en tête de méthode : une ___ (abrégé).", "alt": ["Ce qui doit être vrai avant d'appeler une méthode (abrégé)."], "fact": "La conception par contrat en a fait un outil central."},
+    {"answer": "LIVELOCK", "clue": "Deux threads réagissent sans cesse l'un à l'autre et n'avancent pas.", "alt": ["CPU à 100 %, aucun progrès, et pas de blocage visible."], "fact": "C'est comme deux personnes qui s'évitent du même côté dans un couloir."},
+    {"answer": "MAILBOX", "clue": "`actor ! Msg` range le message dans sa ___.", "alt": ["File d'attente privée d'un acteur."], "fact": "L'acteur traite un message à la fois."},
+    {"answer": "HEDGE", "clue": "Après 50 ms sans réponse, on envoie un double à une autre réplique.", "alt": ["Technique contre la latence de queue : parier sur deux serveurs."], "fact": "Elle n'est sûre que pour des requêtes idempotentes."},
+    {"answer": "RESOURCE", "clue": "Ce que RAII ou try-with-resources garantit de libérer.", "alt": ["En REST, chaque URL désigne une ___."], "fact": "En REST, le même mot désigne ce que désigne une URL."},
+    {"answer": "DCL", "clue": "`if (i == null) synchronized (lock) { if (i == null) … }` (sigle).", "alt": ["`volatile` est indispensable à ce double contrôle (sigle)."], "fact": "Sans `volatile`, un autre thread peut voir un objet à moitié construit."},
+    {"answer": "LSP", "clue": "Sigle : un sous-type doit pouvoir remplacer son type de base sans surprise.", "alt": ["`class Carre extends Rectangle` le viole souvent (sigle)."], "fact": "Barbara Liskov a présenté cette idée en 1987."},
+    {"answer": "COPYPASTE", "clue": "Anti-patron : dupliquer un bloc puis le retoucher au lieu de le factoriser.", "alt": ["Un bug corrigé ici revit dans trois clones : c'est du « ___ programming »."], "fact": "Chaque clone évolue à part, et les corrections n'atteignent qu'une partie d'entre eux."},
+    {"answer": "ACL", "clue": "Sigle DDD : traducteur qui empêche le modèle d'un vieux système de contaminer le vôtre.", "alt": ["`LegacyCustomerTranslator` convertit `CUST_NM` avant l'entrée dans le domaine : une ___."], "fact": "Dans « Anti-Corruption Layer », la corruption vise le modèle métier, pas les données."},
+    {"answer": "CONWAY", "clue": "Loi de ___ : l'architecture reproduit la communication entre les équipes.", "alt": ["Quatre équipes écrivent un compilateur : il aura quatre passes. Quelle loi ?"], "fact": "La manœuvre inverse réorganise les équipes pour obtenir l'architecture voulue."},
+    {"answer": "ISP", "clue": "Sigle : aucun client ne doit dépendre de méthodes qu'il n'utilise pas.", "alt": ["Un `Robot` forcé d'implémenter `eat()` dans `Worker` : quel principe de SOLID ?"], "fact": "Il est né d'un travail de Robert C. Martin pour Xerox, sur un logiciel d'imprimante."}
+  ],
+  "layout": [
+    "16 3 across NOTIFY",
+    "5 8 down CHOREOGRAPHY",
+    "13 8 across AWAIT",
+    "8 12 down THROTTLE",
+    "11 6 across LOG",
+    "7 5 across INBOUND",
+    "0 11 down OUTBOUND",
+    "4 10 across JOB",
+    "0 6 across MAILBOX",
+    "2 4 across COPYPASTE",
+    "1 4 down ACL",
+    "1 1 across KATA",
+    "0 2 down HANDLE",
+    "5 0 across PRECOND",
+    "5 3 down CONWAY",
+    "9 0 across MUTABLE",
+    "3 0 down MVP",
+    "5 1 down RESOURCE",
+    "3 0 across MODEL",
+    "7 10 down NOOP",
+    "7 5 down IDLE",
+    "9 8 across EPOCH",
+    "15 8 across HEDGE",
+    "15 10 down DCL",
+    "17 10 across LSP",
+    "11 4 down LIVELOCK",
+    "11 6 down LAYERING",
+    "12 0 across REPLICA",
+    "18 1 across PACKAGE",
+    "14 0 across CYCLE",
+    "12 0 down RICH",
+    "0 8 down ISP"
   ]
 }

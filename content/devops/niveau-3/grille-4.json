@@ -4,120 +4,73 @@
   "title": "Gérer un incident",
   "branch": "fix/panne",
   "seed": 2,
-  "dense": true,
-  "mystery": {
-    "answer": "INCIDENT",
-    "clue": "Événement imprévu qui gêne le service : on le détecte, on le gère, on en tire des leçons.",
-    "fact": "Beaucoup d'équipes nomment un « commandant » qui coordonne sans réparer lui-même."
-  },
+  "mystery": {"answer": "INCIDENT", "clue": "Un évènement imprévu qui dégrade le service et demande une réponse organisée.", "fact": "Un responsable unique coordonne la réponse."},
   "words": [
-    {
-      "answer": "ASTREINTE",
-      "clue": "Être joignable hors des heures de bureau pour réagir aux pannes.",
-      "alt": ["On-call en anglais : la semaine où l'on garde son téléphone allumé la nuit."],
-      "fact": "Elle tourne dans l'équipe pour que personne ne s'épuise."
-    },
-    {
-      "answer": "ESCALADE",
-      "clue": "Appeler un niveau au-dessus quand on ne s'en sort pas seul.",
-      "alt": ["Après 15 min sans réponse, l'alerte passe à la personne suivante."],
-      "fact": "Une politique écrite évite d'hésiter à réveiller quelqu'un."
-    },
-    {
-      "answer": "MTTR",
-      "clue": "Temps moyen pour rétablir le service après une panne.",
-      "alt": ["Mean Time To Restore : on veut le voir baisser."],
-      "fact": "Le réduire compte souvent plus qu'éviter toutes les pannes."
-    },
-    {
-      "answer": "RUNBOOK",
-      "clue": "Fiche pas à pas pour réagir à une alerte précise.",
-      "alt": ["« Si la file dépasse 10 000 : 1. vérifier… 2. relancer… » : un ___."],
-      "fact": "Chaque alerte devrait pointer vers le sien."
-    },
-    {
-      "answer": "TRIAGE",
-      "clue": "Trier les problèmes selon l'urgence et l'impact, comme aux urgences.",
-      "alt": ["Premier réflexe : qui est touché, depuis quand, à quel point ?"],
-      "fact": "Le mot vient de la médecine de guerre."
-    },
-    {
-      "answer": "ACK",
-      "clue": "Accuser réception d'une alerte pour dire « je m'en occupe ».",
-      "alt": ["Trois lettres envoyées depuis le téléphone pour que l'alerte n'aille pas plus loin."],
-      "fact": "Sans réponse, l'outil passe à la personne suivante de la liste."
-    },
-    {
-      "answer": "PALLIER",
-      "clue": "Contourner vite le problème, avant la vraie correction.",
-      "alt": ["Couper une fonction ou rediriger le trafic : on limite les dégâts d'abord."],
-      "fact": "« Atténuer d'abord, comprendre ensuite » est une règle courante."
-    },
-    {
-      "answer": "DEGRADE",
-      "clue": "Mode ___ : le service tourne encore, mais sans certaines fonctions.",
-      "alt": ["Sans recommandations mais avec le paiement : un fonctionnement réduit et voulu."],
-      "fact": "Prévoir ce mode à l'avance évite une panne totale."
-    },
-    {
-      "answer": "PRIORITE",
-      "clue": "P1, P2, P3 : le niveau qui dit quoi traiter d'abord.",
-      "alt": ["Un P1 réveille quelqu'un la nuit, un P3 attend lundi."],
-      "fact": "On la fixe selon l'impact client, pas selon la difficulté."
-    },
-    {
-      "answer": "PAGER",
-      "clue": "Bipeur d'autrefois ; aujourd'hui, l'appli qui sonne la nuit pour une alerte.",
-      "alt": ["Le bipeur des médecins, devenu le nom d'outils qui réveillent l'équipe de garde."],
-      "fact": "Les premiers tenaient dans la poche et affichaient juste un numéro à rappeler."
-    },
-    {
-      "answer": "COUPABLE",
-      "clue": "Une revue d'incident sans ___ : on cherche ce qui a échoué, pas qui.",
-      "alt": ["Le chercher pousse les gens à cacher leurs erreurs."],
-      "fact": "Google, Etsy et d'autres ont popularisé cette culture « blameless »."
-    },
-    {
-      "answer": "WARROOM",
-      "clue": "Salle (ou canal) où l'équipe se réunit pendant une grosse panne.",
-      "alt": ["Salle de crise en anglais, souvent un canal Slack dédié."],
-      "fact": "On y désigne qui parle aux clients, pour que les autres puissent réparer."
-    },
-    {
-      "answer": "POSTMORTEM",
-      "clue": "Écrit après la panne, il liste des actions avec un responsable chacune.",
-      "alt": ["Document qu'on partage largement pour que d'autres équipes apprennent."],
-      "fact": "Il se publie quelques jours après, une fois les faits vérifiés."
-    },
-    {
-      "answer": "ROLLBACK",
-      "clue": "Premier réflexe si la panne suit un déploiement : revenir en arrière.",
-      "alt": ["Remettre la version précédente avant même d'avoir compris la cause."],
-      "fact": "Il est délicat si la nouvelle version a déjà modifié la base."
-    },
-    {
-      "answer": "DORA",
-      "clue": "Ses métriques incluent le temps de rétablissement et le taux d'échec des changements.",
-      "alt": ["Programme de recherche de Google Cloud sur la performance des équipes."],
-      "fact": "Son rapport « State of DevOps » paraît chaque année."
-    },
-    {
-      "answer": "RESTART",
-      "clue": "`… rollout ___ deployment/api` : relancer tous les pods un par un.",
-      "alt": ["Relancer l'appli : soulage vite, mais efface parfois les indices."],
-      "fact": "Faire une copie de la mémoire (heap dump) avant aide à comprendre ensuite."
-    },
-    {
-      "answer": "KUBECTL",
-      "clue": "`___ logs api-7f9 --previous` : lire ce qu'a écrit le pod avant de planter.",
-      "alt": ["`___ describe pod` : ses événements disent pourquoi il ne démarre pas."],
-      "fact": "`get events --sort-by=.lastTimestamp` montre les derniers événements du cluster."
-    },
-    {
-      "answer": "BASCULE",
-      "clue": "Passer sur le site de secours quand le principal tombe.",
-      "alt": ["Elle envoie tout le trafic vers l'autre centre pendant la panne."],
-      "fact": "Il faut la répéter régulièrement, sinon elle échoue le jour J."
-    }
+    {"answer": "STARTUP", "clue": "`___Probe` : laisser une application lente démarrer.", "alt": ["`failureThreshold: 30` pour le démarrage : quelle sonde ?"], "fact": "Tant qu'elle n'a pas réussi, les autres sondes attendent."},
+    {"answer": "TEAM", "clue": "`CODEOWNERS` : `/infra/ @acme/ops` désigne une ___.", "alt": ["Une ___ « you build it, you run it »."], "fact": "La taille de l'équipe limite ce qu'elle peut exploiter."},
+    {"answer": "POSTMORTEM", "clue": "Chronologie, causes, actions : quel document après la panne ?", "alt": ["« Blameless ___ » : analyse sans chercher de coupable."], "fact": "Sans actions suivies, la panne revient."},
+    {"answer": "BLAME", "clue": "`git ___ deploy.yaml` : qui a touché cette ligne ?", "alt": ["Une revue sans « ___ » cherche les causes, pas les fautifs."], "fact": "Punir l'erreur la fait cacher."},
+    {"answer": "SCALE", "clue": "`kubectl ___ deploy/api --replicas=6`", "alt": ["`docker compose up --___ worker=3`"], "fact": "L'HPA le fait selon des métriques."},
+    {"answer": "QUERY", "clue": "`PromQL` : `sum(rate(x[5m]))` est une ___.", "alt": ["`EXPLAIN ANALYZE` étudie une ___ lente."], "fact": "Une requête lente est une cause fréquente d'incident."},
+    {"answer": "RESTART", "clue": "`kubectl rollout ___ deploy/api`", "alt": ["`systemctl ___ nginx` : arrêter puis relancer."], "fact": "Relancer soulage, mais ne corrige pas la cause."},
+    {"answer": "REBOOT", "clue": "`sudo shutdown -r now` redémarre la machine : un ___.", "alt": ["Sur Kubernetes, Kured planifie le ___ des nœuds après une mise à jour."], "fact": "Vider le nœud avant évite de couper le trafic."},
+    {"answer": "TIMEOUT", "clue": "`504 Gateway ___`", "alt": ["`context deadline exceeded` : quelle limite est dépassée ?"], "fact": "Sans limite, un appel bloqué consomme des connexions jusqu'à la panne."},
+    {"answer": "PAGER", "clue": "`___Duty` réveille la personne d'astreinte.", "alt": ["`--no-___` pour éviter que git bloque un script."], "fact": "Avant les smartphones, les médecins de garde en portaient un à la ceinture."},
+    {"answer": "APPLY", "clue": "`kubectl ___ -f deploy.yaml`", "alt": ["`terraform ___ tf.plan`"], "fact": "La commande déclarative se relance sans risque de doublon."},
+    {"answer": "FAILOVER", "clue": "La base principale tombe, le réplica prend le relais.", "alt": ["`patroni` : un `___` automatique de PostgreSQL."], "fact": "Une bascule jamais testée échoue souvent le jour J."},
+    {"answer": "PAGE", "clue": "Envoyer un appel urgent à la personne d'astreinte.", "alt": ["`severity: ___` sur une alerte : elle réveille quelqu'un."], "fact": "Ce qui peut attendre le matin doit devenir un ticket."},
+    {"answer": "ALERT", "clue": "`expr: error_rate > 0.05 … for: 10m` : quelle règle ?", "alt": ["`[FIRING:1] HighLatency` : un message d'___."], "fact": "La durée `for` évite de sonner au moindre pic."},
+    {"answer": "CHAOS", "clue": "Tuer des pods au hasard en production : quelle ingénierie ?", "alt": ["`___ Monkey` de Netflix."], "fact": "On commence petit, avec un bouton d'arrêt."},
+    {"answer": "NAMESPACE", "clue": "`kubectl get pods -n prod` : que désigne `-n` ?", "alt": ["`metadata: ___: shop`"], "fact": "Il isole les noms, pas à lui seul le réseau."},
+    {"answer": "TRACE", "clue": "`span_id=00f067…` : à quelle donnée appartient ce fragment ?", "alt": ["Suivre une requête à travers 8 services : quelle donnée ?"], "fact": "Elle montre où le temps est passé."},
+    {"answer": "REPORT", "clue": "Les tests publient leur ___ en artefact, même après un échec. En anglais.", "alt": ["`trivy --format table` produit un ___."], "fact": "Un rapport publié même en échec aide au diagnostic."},
+    {"answer": "OPERATOR", "clue": "Contrôleur qui gère une application avec des ressources personnalisées.", "alt": ["`CustomResourceDefinition` + contrôleur : quel motif ?"], "fact": "Il encode le savoir d'exploitation dans du code."},
+    {"answer": "START", "clue": "`systemctl ___ api`", "alt": ["`docker compose ___` : relancer des conteneurs arrêtés."], "fact": "`start` lance le service tout de suite ; `enable` le programme pour le prochain boot."},
+    {"answer": "TRIAGE", "clue": "Classer les alertes par gravité avant d'agir, comme aux urgences.", "alt": ["`label: needs-___` sur une issue fraîche."], "fact": "La première question : qui est touché ?"},
+    {"answer": "SSL", "clue": "`curl: (60) ___ certificate problem` : le healthcheck échoue après la livraison.", "alt": ["`error:0A000086:___ routines::certificate verify failed` : la sonde échoue."], "fact": "La chaîne de certificats incomplète est une cause courante."},
+    {"answer": "EXEC", "clue": "`kubectl ___ -it api-7f9 -- sh`", "alt": ["`livenessProbe: ___: command: [cat, /tmp/ok]`"], "fact": "Une correction faite à la main dans un pod disparaît avec lui."},
+    {"answer": "LAMBDA", "clue": "`handler(event, context)` déployé sans serveur : quel service AWS ?", "alt": ["`sam deploy` publie une fonction ___."], "fact": "Sa durée d'exécution est plafonnée à 15 minutes."},
+    {"answer": "ALPINE", "clue": "`apk add --no-cache curl` : quelle image de base ?", "alt": ["`FROM golang:1.23-___`"], "fact": "Elle utilise musl au lieu de glibc."},
+    {"answer": "ETCD", "clue": "Base clé-valeur qui garde l'état du cluster.", "alt": ["`___ctl snapshot save`"], "fact": "La perdre sans sauvegarde, c'est perdre le cluster."},
+    {"answer": "ONBUILD", "clue": "Instruction qui s'exécutera dans les images construites sur celle-ci.", "alt": ["`___ COPY . /app`"], "fact": "Son effet caché la rend rare aujourd'hui."},
+    {"answer": "MTTR", "clue": "Temps moyen pour rétablir le service après une panne.", "alt": ["Détection 5 min + correction 25 min : contribue au ___."], "fact": "Des retours arrière rapides le réduisent plus qu'une chasse au bug."},
+    {"answer": "RELEASE", "clue": "`helm list` montre chaque ___ installée.", "alt": ["`gh ___ create v2.5.0`"], "fact": "Helm en garde l'historique pour revenir en arrière."},
+    {"answer": "COVERAGE", "clue": "`lines: 62 % (min 80 %)` fait échouer le job : quelle mesure ?", "alt": ["`jacoco:check` bloque selon la ___."], "fact": "Un seuil sur le code nouveau est plus juste que sur tout."},
+    {"answer": "TOGGLE", "clue": "`if (flags.newCheckout)` : Martin Fowler appelle cela un « feature ___ ».", "alt": ["Feature ___ : activer sans redéployer."], "fact": "Un interrupteur oublié devient de la dette."},
+    {"answer": "EXPRESSION", "clue": "`${{ github.ref == 'refs/heads/main' }}` est une ___.", "alt": ["`expr:` d'une alerte Prometheus est une ___ PromQL."], "fact": "Une expression fausse reste parfois silencieuse."}
+  ],
+  "layout": [
+    "3 7 down STARTUP",
+    "15 4 down TEAM",
+    "18 0 across POSTMORTEM",
+    "13 6 across BLAME",
+    "3 7 across SCALE",
+    "1 11 down QUERY",
+    "4 1 across RESTART",
+    "8 0 across REBOOT",
+    "15 4 across TIMEOUT",
+    "5 9 down PAGER",
+    "5 7 across APPLY",
+    "6 0 across FAILOVER",
+    "16 1 across PAGE",
+    "11 10 down ALERT",
+    "14 2 down CHAOS",
+    "0 0 across NAMESPACE",
+    "8 5 down TRACE",
+    "9 5 across REPORT",
+    "9 8 down OPERATOR",
+    "0 4 down START",
+    "3 1 down TRIAGE",
+    "4 3 down SSL",
+    "0 8 down EXEC",
+    "10 0 across LAMBDA",
+    "12 0 across ALPINE",
+    "14 0 across ETCD",
+    "8 3 down ONBUILD",
+    "15 6 down MTTR",
+    "8 0 down RELEASE",
+    "11 5 across COVERAGE",
+    "7 7 across TOGGLE",
+    "7 12 down EXPRESSION"
   ]
 }

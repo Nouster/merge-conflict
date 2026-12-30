@@ -5,65 +5,125 @@
   "grid": 2,
   "title": "Écrire un playbook",
   "branch": "feat/serveur",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 12,
+  "height": 19,
   "mystery": {
     "answer": "ADMINISTRER",
     "clue": "Installer, configurer et surveiller des serveurs : le métier qu'Ansible automatise.",
     "fact": "Un administrateur qui gère dix serveurs à la main peut en gérer mille avec un playbook.",
     "cells": [
       [
-        7,
+        3,
         6
       ],
       [
-        10,
-        12
-      ],
-      [
-        5,
-        2
-      ],
-      [
-        3,
-        10
-      ],
-      [
-        2,
-        4
-      ],
-      [
-        3,
-        7
-      ],
-      [
-        10,
+        14,
         3
       ],
       [
-        11,
+        7,
         0
       ],
       [
+        16,
+        8
+      ],
+      [
         9,
-        1
+        10
       ],
       [
-        10,
-        6
+        0,
+        5
       ],
       [
-        3,
+        18,
         12
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        5,
+        10
       ]
     ]
   },
   "words": [
     {
-      "number": 5,
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "INSTANCE",
+      "clue": "`resource \"aws____\" \"web\"` : une machine virtuelle EC2.",
+      "alt": [
+        "Machine virtuelle louée chez un fournisseur cloud comme AWS."
+      ],
+      "fact": "Arrêtée, elle n'est plus facturée en calcul, mais ses disques le restent."
+    },
+    {
+      "number": 4,
       "dir": "across",
       "row": 2,
+      "col": 7,
+      "answer": "SERVER",
+      "clue": "`resource \"hcloud____\" \"web\"` : Terraform déclare une machine chez Hetzner.",
+      "alt": [
+        "`___ { listen 80; }` : bloc d'un template nginx déployé par Ansible."
+      ],
+      "fact": "Le mot désigne aussi bien la machine que le programme qui répond aux requêtes."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "REDHAT",
+      "clue": "`ansible_facts['os_family'] == '___'` : la famille qui utilise `dnf`.",
+      "alt": [
+        "Famille Ansible qui regroupe RHEL, Fedora, Rocky Linux et AlmaLinux."
+      ],
+      "fact": "Ansible écrit cette valeur `RedHat` : la comparaison respecte la casse."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "APK",
+      "clue": "Module Ansible `community.general.___` : gérer les paquets d'Alpine.",
+      "alt": [
+        "`RUN ___ add ansible` : installer Ansible dans une image Alpine."
+      ],
+      "fact": "Avec `--no-cache`, il n'enregistre pas l'index localement : les images restent légères."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "VALIDATE",
+      "clue": "`tofu ___` vérifie la syntaxe sans contacter le cloud.",
+      "alt": [
+        "Sous-commande Terraform qui contrôle la cohérence des fichiers avant le plan."
+      ],
+      "fact": "Un succès ne garantit pas l'`apply` : droits et quotas ne sont pas vérifiés."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
       "col": 0,
       "answer": "ABSENT",
       "clue": "`state: ___` : le paquet ne doit pas être installé.",
@@ -73,160 +133,320 @@
       "fact": "Supprimer une tâche du playbook ne désinstalle rien : il faut écrire cet état."
     },
     {
-      "number": 6,
+      "number": 15,
       "dir": "across",
-      "row": 3,
-      "col": 6,
-      "answer": "FICHIER",
-      "clue": "`ansible.builtin.file` crée ou supprime ce genre d'objet, avec ses droits.",
+      "row": 8,
+      "col": 7,
+      "answer": "CODE",
+      "clue": "Dans « infrastructure as ___ », ce sont des fichiers versionnés qui décrivent tout.",
       "alt": [
-        "`/etc/nginx/nginx.conf` en est un : `copy` le dépose sur la cible."
+        "Ce qu'on écrit, relit et garde dans Git au lieu de cliquer dans une console."
       ],
-      "fact": "Les droits s'écrivent entre guillemets, `mode: \"0644\"`, sinon YAML lit un nombre octal."
+      "fact": "Comme pour une application, une erreur s'y repère en relecture, avant la production."
     },
     {
-      "number": 10,
-      "dir": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "APT",
-      "clue": "Brique Ansible qui installe un paquet sur Debian ou Ubuntu.",
-      "alt": [
-        "`___: name=nginx` : installer nginx sur Ubuntu."
-      ],
-      "fact": "Sur Red Hat, son équivalent s'appelle dnf."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "PRESENT",
-      "clue": "`state: ___` : le paquet doit être installé, sans forcer la dernière version.",
-      "alt": [
-        "État voulu par défaut pour un paquet : installé, quelle que soit sa version."
-      ],
-      "fact": "`latest` met à jour à chaque passage ; lui ne touche plus rien une fois installé."
-    },
-    {
-      "number": 13,
+      "number": 16,
       "dir": "across",
       "row": 10,
-      "col": 6,
-      "answer": "ENABLED",
-      "clue": "`___: true` : le service démarrera tout seul au prochain redémarrage.",
+      "col": 3,
+      "answer": "ARGUMENT",
+      "clue": "`name = \"logs\"` entre accolades : on en donne un à la ressource.",
       "alt": [
-        "Option qui inscrit un service au démarrage de la machine."
+        "Un couple `nom = valeur` qui règle un bloc HCL."
       ],
-      "fact": "Démarré n'implique pas lui : un serveur qui redémarre perd sinon ses services."
+      "fact": "Il est fourni par toi ; un attribut, lui, peut n'être connu qu'après la création."
     },
     {
-      "number": 14,
+      "number": 19,
       "dir": "across",
-      "row": 11,
+      "row": 12,
       "col": 0,
-      "answer": "TACHE",
-      "clue": "`- name: Installer nginx` ouvre l'une d'elles dans la liste `tasks`.",
+      "answer": "BOOL",
+      "clue": "Le type HCL d'une valeur vraie ou fausse.",
       "alt": [
-        "Une étape d'un scénario Ansible, avec un nom et une action."
+        "`type = ___` : la variable n'accepte que `true` ou `false`."
       ],
-      "fact": "Chaque tâche s'exécute sur toutes les machines avant de passer à la suivante."
+      "fact": "Terraform convertit la chaîne `\"true\"` en booléen, mais pas `\"yes\"`."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 0,
-      "answer": "PLAYBOOK",
-      "clue": "Document YAML qui liste, dans l'ordre, ce qu'Ansible doit faire sur quelles machines.",
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "DOCS",
+      "clue": "Documentation d'un module, souvent générée à partir de ses variables.",
       "alt": [
-        "`ansible-___ site.yml` le lance."
+        "`terraform-___ markdown .`"
       ],
-      "fact": "Il commence toujours par `hosts:`, la cible, puis ses tâches."
+      "fact": "Un README généré reste à jour tant que la chaîne le régénère."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "MODULE",
+      "clue": "Chaque tâche en appelle un, comme `apt` ou `copy`, pour faire son travail.",
+      "alt": [
+        "Petit programme qu'Ansible exécute sur la cible, appelé par une tâche."
+      ],
+      "fact": "Il en existe des milliers, rangés en collections."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 15,
+      "col": 6,
+      "answer": "DNS",
+      "clue": "`enable_____hostnames = true` : réglage d'un `aws_vpc` pour nommer les instances.",
+      "alt": [
+        "Provider `hashicorp/___` : Terraform y lit des enregistrements de noms."
+      ],
+      "fact": "Une résolution interroge en chaîne la racine, l'extension, puis le serveur de la zone."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "HTTPS",
+      "clue": "`port = 443`, `protocol = \"___\"` : l'écouteur chiffré d'un `aws_lb_listener`.",
+      "alt": [
+        "`url: ___://api.exemple.fr` : le module `uri` d'Ansible vérifie le certificat."
+      ],
+      "fact": "Le cadenas prouve que la liaison est chiffrée, pas que le site est honnête."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "IMAGE",
+      "clue": "Modèle figé à partir duquel on démarre des machines identiques.",
+      "alt": [
+        "Ce que Packer fabrique une fois, pour lancer ensuite autant de serveurs qu'on veut."
+      ],
+      "fact": "La corriger ne change pas les machines déjà lancées : il faut les remplacer."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "PACKAGE",
+      "clue": "`ansible.builtin.___` : installer un logiciel quel que soit le gestionnaire.",
+      "alt": [
+        "Module générique d'Ansible qui passe par `apt` ou `dnf` selon la machine."
+      ],
+      "fact": "Il ne traduit pas les noms : Apache s'appelle `apache2` ici et `httpd` là."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 10,
+      "answer": "TLS",
+      "clue": "Provider Terraform `hashicorp/___` : il génère clés privées et certificats.",
+      "alt": [
+        "`resource \"____private_key\" \"deploy\"` : créer une clé avec Terraform."
+      ],
+      "fact": "Le provider `tls` conserve les clés privées générées dans l'état Terraform."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
+      "col": 7,
       "answer": "SYSTEMD",
       "clue": "Gestionnaire de services de Linux, qu'Ansible pilote sous le même nom.",
       "alt": [
-        "`systemctl restart nginx` passe par lui."
+        "Le premier processus lancé sur la plupart des Linux : il veille sur les démons."
       ],
-      "fact": "Il démarre les services au boot et les relance s'ils plantent."
+      "fact": "Il démarre les services au boot et peut les relancer s'ils plantent."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "LINEINFILE",
-      "clue": "Garantit qu'une ligne précise figure dans un document de configuration.",
+      "col": 11,
+      "answer": "CHECK",
+      "clue": "`ansible-playbook site.yml --___` : simuler sans rien modifier.",
       "alt": [
-        "Changer une seule ligne de `sshd_config` sans tout réécrire."
+        "Option d'Ansible qui annonce les changements prévus sans les appliquer."
       ],
-      "fact": "Pour un fichier entier, on préfère un gabarit : plus lisible et plus sûr."
+      "fact": "Les tâches `command` et `shell` sont en général ignorées : la simulation reste partielle."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
-      "row": 0,
-      "col": 11,
-      "answer": "HOTE",
-      "clue": "Une machine cible : `web1.exemple.fr` dans l'inventaire.",
+      "row": 2,
+      "col": 9,
+      "answer": "RSA",
+      "clue": "`algorithm = \"___\"` dans `tls_private_key`, avec 4096 bits.",
       "alt": [
-        "Ansible s'y connecte pour exécuter les tâches."
+        "`ssh-keygen -t ___ -b 4096` : la paire de clés à fournir à Ansible."
       ],
-      "fact": "Il n'a besoin d'aucun agent installé, seulement de Python."
+      "fact": "On lui préfère souvent Ed25519 : des clés bien plus courtes et rapides."
     },
     {
       "number": 7,
       "dir": "down",
       "row": 3,
-      "col": 8,
-      "answer": "COMPTE",
-      "clue": "`user: name=lea` crée celui de Léa sur les serveurs.",
+      "col": 4,
+      "answer": "DOMAIN",
+      "clue": "`____name = \"api.exemple.fr\"` : le nom public d'un certificat ACM en Terraform.",
       "alt": [
-        "Utilisateur Linux, avec son nom, son groupe et son dossier personnel."
+        "`aws_api_gateway_____name` : publier en Terraform une API sous ton propre nom."
       ],
-      "fact": "Le désactiver au départ d'un employé se fait aussi avec `state: absent`."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 5,
-      "col": 6,
-      "answer": "STARTED",
-      "clue": "`state: ___` : le service doit tourner maintenant.",
-      "alt": [
-        "État d'un service en marche, côté Ansible."
-      ],
-      "fact": "Il ne relance pas un service déjà démarré : pour cela, on écrit `restarted`."
+      "fact": "On le loue pour une durée : oublier de le renouveler peut couper un site."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 6,
+      "row": 4,
       "col": 10,
-      "answer": "MODULE",
-      "clue": "`apt`, `copy`, `user` : chaque tâche en appelle un.",
+      "answer": "PRESENT",
+      "clue": "`state: ___` : le paquet doit être installé, sans forcer la dernière version.",
       "alt": [
-        "Petit programme qu'Ansible envoie et exécute sur la cible."
+        "État voulu par défaut pour un paquet : installé, quelle que soit sa version."
       ],
-      "fact": "Il en existe des milliers, rangés en collections."
+      "fact": "`latest` met à jour quand une version sort ; lui ne touche plus rien une fois installé.",
+      "confusion": {
+        "with": "LATEST",
+        "hint": "Ici, on veut seulement que ce soit installé."
+      }
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
-      "row": 9,
-      "col": 3,
-      "answer": "SSH",
-      "clue": "Le protocole par lequel Ansible se connecte aux machines Linux.",
+      "row": 7,
+      "col": 0,
+      "answer": "MAP",
+      "clue": "Type HCL : des valeurs de même type, repérées par des clés.",
       "alt": [
-        "Port 22 : Ansible passe par lui, sans agent."
+        "`type = ___(string)` : par exemple `{ env = \"prod\" }`."
       ],
-      "fact": "Avec une clé, aucune saisie de mot de passe n'est nécessaire."
+      "fact": "Un `object` fixe le nom et le type de chaque attribut ; ici les clés sont libres."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "ENABLED",
+      "clue": "`___: true` : le service démarrera tout seul au prochain redémarrage.",
+      "alt": [
+        "Option qui inscrit un service au démarrage de la machine."
+      ],
+      "fact": "Un service démarré n'est pas forcément activé : au redémarrage, il peut ne pas revenir."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
+      "answer": "TAG",
+      "clue": "Étiquette clé-valeur posée sur une ressource cloud pour la retrouver.",
+      "alt": [
+        "`default_tags` : chaque ressource reçoit ce genre de ___."
+      ],
+      "fact": "Sans étiquettes, attribuer une facture cloud à une équipe devient très difficile."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "CHMOD",
+      "clue": "Commande que le paramètre `mode: '0600'` d'Ansible évite de lancer à la main.",
+      "alt": [
+        "`remote-exec` : `___ 600 cle.pem` restreint la clé à son seul propriétaire."
+      ],
+      "fact": "SSH refuse une clé privée lisible par les autres : on resserre alors ses droits."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "NACL",
+      "clue": "Filtre réseau sans état, posé sur tout un sous-réseau AWS (sigle).",
+      "alt": [
+        "`aws_network_acl`, en quatre lettres."
+      ],
+      "fact": "Il faut y autoriser aussi le trafic de retour, contrairement à un groupe de sécurité."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "FORMAT",
+      "clue": "`tofu fmt` remet les fichiers à ce ___ standard : alignement et indentation.",
+      "alt": [
+        "La mise en forme que `terraform fmt` impose à tous les fichiers."
+      ],
+      "fact": "Un style unique évite des différences inutiles en relecture."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "FEDORA",
+      "clue": "`ansible_distribution == \"___\"` : hôte aux versions numérotées comme 41, avec `dnf`",
+      "alt": [
+        "Distribution communautaire soutenue par Red Hat, dont dérive CentOS Stream"
+      ],
+      "fact": "Ansible la range dans la famille `RedHat`, alors que sa distribution porte son propre nom."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 15,
+      "col": 8,
+      "answer": "SITE",
+      "clue": "`___.yml` : par convention, le playbook principal qui appelle les autres.",
+      "alt": [
+        "`ansible-playbook ___.yml` : déployer toute l'infrastructure d'un coup."
+      ],
+      "fact": "Ce nom n'est qu'une convention : Ansible ne le lance jamais tout seul."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 10,
+      "answer": "HALT",
+      "clue": "`vagrant ___` éteint la machine virtuelle en gardant son disque.",
+      "alt": [
+        "Commande Vagrant qui arrête proprement la VM, sans la mettre en pause ni la détruire."
+      ],
+      "fact": "`suspend` fige aussi la mémoire sur le disque, `destroy` supprime la machine."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 2,
+      "answer": "TMP",
+      "clue": "`dest: /___/app.tar.gz` : dépôt passager d'une archive par le module `copy`.",
+      "alt": [
+        "Dossier `/___` où `provisioner \"file\"` pose un script avant de l'exécuter."
+      ],
+      "fact": "Il peut être vidé au redémarrage : n'y garde rien d'important."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 4,
+      "answer": "SRC",
+      "clue": "`copy: ___=app.conf dest=/etc/app.conf` : le chemin du fichier à copier.",
+      "alt": [
+        "Paramètre Ansible qui désigne l'origine, quand `dest` désigne l'arrivée."
+      ],
+      "fact": "Avec `copy`, ce chemin est lu sur ton poste, sauf si `remote_src: true`."
     }
   ]
 }

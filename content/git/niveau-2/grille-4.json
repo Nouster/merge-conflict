@@ -1,111 +1,72 @@
 {
   "theme": "git",
   "level": 2,
-  "title": "Maîtriser les dépôts distants",
-  "branch": "chore/depots",
+  "title": "Livrer une version",
+  "branch": "chore/livrer",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "REMOTE",
-    "clue": "Dépôt hébergé ailleurs, avec un nom court pour l'atteindre : `origin`, `upstream`.",
-    "fact": "On peut en avoir plusieurs, par exemple pour suivre un fork et son projet d'origine."
-  },
+  "mystery": {"answer": "REMOTE", "clue": "Version du dépôt hébergée ailleurs, avec laquelle on échange par fetch et push.", "fact": "Un même dépôt local peut en avoir plusieurs, chacun avec son nom."},
   "words": [
-    {
-      "answer": "REFSPEC",
-      "clue": "Règle `+refs/heads/*:refs/remotes/origin/*` qui dit quoi récupérer et où le ranger.",
-      "alt": ["Dans les réglages du dépôt distant : elle décide ce que `fetch` rapporte."],
-      "fact": "On peut en écrire une pour ne suivre qu'une seule branche d'un gros dépôt."
-    },
-    {
-      "answer": "FORCEPUSH",
-      "clue": "`git push --force` : écrase l'historique du serveur avec le tien, même s'il est différent.",
-      "alt": ["Dangereux sur une branche partagée : les commits des collègues disparaissent du serveur."],
-      "fact": "Le plus sûr est `--force-with-lease`, qui refuse si quelqu'un d'autre a poussé entre-temps."
-    },
-    {
-      "answer": "LEASE",
-      "clue": "`--force-with-___` refuse d'écraser si le serveur a changé depuis ton `fetch`.",
-      "alt": ["Moins risquée qu'un push forcé : elle vérifie ce que tu crois que le serveur contient."],
-      "fact": "Sans `fetch` récent, elle peut refuser : c'est voulu, elle t'oblige à regarder."
-    },
-    {
-      "answer": "TRACKING",
-      "clue": "Lien entre ta branche locale et sa branche distante, créé par `git push -u`.",
-      "alt": ["Grâce à lui, un simple `git pull` sait d'où récupérer, sans arguments."],
-      "fact": "`git branch -vv` montre, pour chaque branche, celle qu'elle suit et l'avance ou le retard."
-    },
-    {
-      "answer": "BARE",
-      "clue": "Dépôt sans dossier de travail, uniquement le contenu de `.git` : celui d'un serveur.",
-      "alt": ["Créé avec `git init --___` : on y pousse, mais on n'y modifie pas de fichiers."],
-      "fact": "C'est ce qu'on trouve sur GitHub ou sur un serveur maison."
-    },
-    {
-      "answer": "SHALLOW",
-      "clue": "`git clone --depth 1` produit un dépôt de ce type : historique tronqué, plus rapide.",
-      "alt": ["Pratique en intégration continue, où seul le dernier état compte."],
-      "fact": "On peut le compléter plus tard avec `git fetch --unshallow`."
-    },
-    {
-      "answer": "MIRROR",
-      "clue": "`git clone --___` ou `push --___` : copie exacte du dépôt, branches et tags compris.",
-      "alt": ["Sert à sauvegarder un dépôt ou à migrer d'un hébergeur à un autre."],
-      "fact": "Écrase tout ce qui existe côté destination, y compris les branches supprimées."
-    },
-    {
-      "answer": "REFS",
-      "clue": "Pointeurs de Git : branches, tags et dépôts distants, rangés dans `.git/___/`.",
-      "alt": ["Chaque branche est un fichier contenant le hash d'un commit."],
-      "fact": "`git show-ref` les liste toutes d'un coup."
-    },
-    {
-      "answer": "SPARSE",
-      "clue": "Un `checkout` de ce type ne remplit que certains dossiers : utile pour un énorme dépôt.",
-      "alt": ["`git ___-checkout set src/api` : on ne voit que ce sous-dossier sur le disque."],
-      "fact": "L'historique complet est là, seul l'arbre de travail est réduit."
-    },
-    {
-      "answer": "SSH",
-      "clue": "Pour pousser sans retaper de mot de passe, on ajoute une clé ___ à son compte.",
-      "alt": ["`git remote set-url origin git@...` bascule un dépôt déjà cloné en HTTPS vers lui."],
-      "fact": "Un agent charge la clé une fois : `ssh-add`."
-    },
-    {
-      "answer": "HTTPS",
-      "clue": "`git remote set-url origin ___://...` : repasse un dépôt sur cette adresse.",
-      "alt": ["Utile derrière un pare-feu qui bloque le port 22 du protocole concurrent."],
-      "fact": "Un gestionnaire d'identifiants mémorise le jeton pour ne pas le retaper."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "`remote: Invalid username or password` : le jeton a expiré ou n'a pas les bons droits.",
-      "alt": ["À régénérer sur la plateforme, en lui donnant seulement la portée `repo`."],
-      "fact": "En intégration continue, on le range dans les secrets, jamais dans le fichier du workflow."
-    },
-    {
-      "answer": "SERVEUR",
-      "clue": "Côté `___`, des hooks refusent un push qui ne respecte pas les règles de l'équipe.",
-      "alt": ["Il peut exécuter des vérifications avant d'accepter un `push`."],
-      "fact": "C'est lui qui décide, pas ta machine : une règle posée là s'impose à tous."
-    },
-    {
-      "answer": "HOTE",
-      "clue": "Service qui propose le dépôt, les PR, les tickets et la CI : GitHub ou GitLab.",
-      "alt": ["Passer de l'un à l'autre : `git remote set-url`, puis `git push --mirror`."],
-      "fact": "Ses règles de protection de branche s'ajoutent à celles de Git."
-    },
-    {
-      "answer": "CONFIG",
-      "clue": "`git ___ --get remote.origin.url` : lit l'adresse du dépôt distant dans les réglages.",
-      "alt": ["Les remotes sont stockés dans `.git/___`, sous `[remote \"origin\"]`."],
-      "fact": "`git ___ --list --show-origin` dit de quel fichier vient chaque réglage."
-    },
-    {
-      "answer": "ALIAS",
-      "clue": "`git config ___.pushf \"push --force-with-lease\"` crée un raccourci : `git pushf`.",
-      "alt": ["Un bon moyen de rendre une option sûre plus facile à taper qu'une option risquée."],
-      "fact": "Attention : un raccourci précédé d'un `!` lance une commande du terminal, pas de Git."
-    }
+    {"answer": "STAGED", "clue": "`git restore --___ app.js` : retirer de l'index.", "alt": ["Se dit d'un fichier prêt pour le prochain commit (en anglais)."], "fact": "`git diff --cached` et `--staged` montrent la même chose."},
+    {"answer": "APACHE", "clue": "Licence d'un dépôt qui, contrairement à MIT, parle des brevets (version 2.0).", "alt": ["`gh repo create --license ___-2.0` crée le dépôt avec son fichier `LICENSE`."], "fact": "Elle tient son nom d'une fondation et de son serveur web."},
+    {"answer": "BREAKING", "clue": "Se dit d'un changement qui casse la compatibilité (en anglais).", "alt": ["`___ CHANGE:` en pied de message de commit."], "fact": "Il fait monter le numéro majeur de version."},
+    {"answer": "TAGS", "clue": "`git push --___` : envoyer les étiquettes de version.", "alt": ["`on: push: ___: ['v*']`"], "fact": "`git fetch --prune --prune-tags` supprime les tags disparus du serveur."},
+    {"answer": "DEPLOYMENT", "clue": "Sur GitHub, mise en ligne d'un commit dans un environnement (mot anglais).", "alt": ["GitHub en garde l'historique à côté du dépôt : « ___ history »."], "fact": "Chaque environnement affiche sa dernière mise en ligne."},
+    {"answer": "TERMINAL", "clue": "Fenêtre où l'on tape les commandes Git, sans interface graphique.", "alt": ["`gh` et `glab` s'y utilisent."], "fact": "Git garde les mêmes commandes d'un système à l'autre."},
+    {"answer": "HUSKY", "clue": "Outil JavaScript qui installe des hooks Git partagés, au nom d'un chien.", "alt": ["`npx ___ init`"], "fact": "Les hooks de `.git/hooks` ne sont pas versionnés : cet outil contourne cela."},
+    {"answer": "PAT", "clue": "Jeton lié à un utilisateur, utilisé à la place du mot de passe (sigle).", "alt": ["Sigle de « personal access token »."], "fact": "La version « fine-grained » se limite à des dépôts précis."},
+    {"answer": "FINGERPRINT", "clue": "GitHub l'affiche sous chaque clé SSH ajoutée : une courte empreinte (mot anglais).", "alt": ["`git log --format=%GF` donne celle de la clé qui a signé le commit."], "fact": "On la compare à la première connexion à un serveur."},
+    {"answer": "OURS", "clue": "`git checkout --___ app.js` : garder sa version dans un conflit.", "alt": ["`git merge -X ___`"], "fact": "Pendant un rebase, les deux côtés semblent inversés."},
+    {"answer": "DELIVERY", "clue": "Un envoi de webhook GitHub avec sa réponse, qu'on peut rejouer (mot anglais).", "alt": ["L'en-tête `X-GitHub-___` identifie chaque webhook reçu."], "fact": "Un envoi raté peut être rejoué."},
+    {"answer": "SYNC", "clue": "`gh repo ___` : mettre un fork à jour.", "alt": ["Bouton « ___ fork » de GitHub."], "fact": "La mise à jour échoue plutôt que d'écraser des commits."},
+    {"answer": "LINTER", "clue": "Outil qu'un workflow lance sur chaque PR pour signaler les fautes de style (anglais).", "alt": ["GitHub Super-___ : une action qui contrôle le style de tout le dépôt."], "fact": "Un hook `pre-commit` peut le lancer avant chaque commit."},
+    {"answer": "IMPORT", "clue": "Reprendre un dépôt depuis une autre forge, avec son historique (mot anglais).", "alt": ["Page « New project › ___ project » de GitLab."], "fact": "Les tickets et demandes peuvent suivre, selon la source."},
+    {"answer": "ORG", "clue": "`gh repo create mon-___/projet`", "alt": ["Diminutif d'un compte partagé par une entreprise sur GitHub."], "fact": "Ses équipes reçoivent des droits dépôt par dépôt."},
+    {"answer": "EXPIRY", "clue": "Date limite d'un token de dépôt : passée, `git fetch` échoue (nom anglais court).", "alt": ["`git config --type=___-date` lit une échéance comme « 2.weeks.ago »."], "fact": "GitHub prévient par e-mail avant la fin d'un jeton."},
+    {"answer": "MERGETOOL", "clue": "`git ___` : ouvre un outil visuel sur chaque fichier en conflit.", "alt": ["Commande en un mot qui lance vimdiff ou Meld après une fusion bloquée."], "fact": "Des fichiers `.orig` peuvent rester ensuite, selon le réglage."},
+    {"answer": "STRATEGY", "clue": "`git merge --___=ort`", "alt": ["Méthode choisie pour fusionner des historiques (mot anglais)."], "fact": "La clé `strategy.matrix` d'un workflow multiplie les jobs."},
+    {"answer": "LOGS", "clue": "Traces écrites par les étapes d'un job, affichées par `gh run view` (anglais, pluriel).", "alt": ["Ce qu'on ouvre pour comprendre un job en échec (mot anglais pluriel)."], "fact": "`--log-failed` ne montre que les étapes ratées."},
+    {"answer": "STALE", "clue": "Se dit d'une branche ou d'un ticket sans activité depuis longtemps (en anglais).", "alt": ["`git remote show` marque ainsi une branche disparue du serveur."], "fact": "Une action officielle peut fermer les tickets oubliés."},
+    {"answer": "PUSHRULES", "clue": "Règles GitLab qui refusent un envoi selon son message ou ses fichiers (en un mot).", "alt": ["« Settings › Repository › ___ » de GitLab (mot anglais)."], "fact": "Elles s'appliquent au serveur : on ne les contourne pas avec `--no-verify`."},
+    {"answer": "DEPTH", "clue": "`git clone --___ 1`", "alt": ["Nombre de commits récupérés par un clone superficiel (mot anglais)."], "fact": "`actions/checkout` ne prend qu'un commit par défaut."},
+    {"answer": "SKIP", "clue": "`git rebase --___` : laisser tomber le commit en cours.", "alt": ["`[___ ci]` dans un message de commit : ne pas lancer les workflows."], "fact": "`[skip ci]` dans un message évite de lancer la CI."},
+    {"answer": "COAUTHOR", "clue": "Seconde personne créditée par la ligne `Co-authored-by` d'un message de commit.", "alt": ["En binôme, celui qui a écrit le code avec l'auteur, sans être l'auteur du commit."], "fact": "GitHub n'attribue le crédit que si l'adresse de la ligne est liée à un compte."},
+    {"answer": "TRAILER", "clue": "Ligne « Clé: valeur » placée à la fin d'un message de commit, comme `Signed-off-by`.", "alt": ["`git commit --___ \"Refs: #42\"` : ajouter une métadonnée en pied de message."], "fact": "`git interpret-trailers` sait lire et ajouter ces lignes, sans analyser le texte à la main."},
+    {"answer": "RECEIVE", "clue": "Côté serveur, verbe des hooks `pre-` et `post-` déclenchés par un push.", "alt": ["`git config ___.denyNonFastForwards true` : interdire les réécritures sur le serveur."], "fact": "Le programme `git-receive-pack` est celui que ton push lance à distance."},
+    {"answer": "SET", "clue": "`git remote ___-url origin URL` : changer l'adresse d'un dépôt distant.", "alt": ["`git sparse-checkout ___ src docs` : choisir les seuls dossiers à extraire."], "fact": "GitHub n'affiche jamais la valeur d'un secret enregistré : on peut seulement la remplacer."},
+    {"answer": "UNION", "clue": "Pilote de fusion qui garde les lignes des deux côtés sans marquer de conflit.", "alt": ["`CHANGELOG.md merge=___` : dans `.gitattributes`, cumuler les ajouts des branches."], "fact": "L'ordre des lignes ainsi réunies n'est pas garanti : à réserver aux listes sans ordre."},
+    {"answer": "ACTIVE", "clue": "Branche « vivante » dans la page Branches de GitHub, à l'opposé de « stale ».", "alt": ["Onglet GitHub des branches ayant reçu un commit ces trois derniers mois."], "fact": "GitHub considère une branche comme périmée après trois mois sans commit."},
+    {"answer": "GERRIT", "clue": "Outil de revue où chaque commit est relu et noté avant d'entrer dans la branche.", "alt": ["Plateforme de revue d'Android, où l'on pousse vers `refs/for/main`."], "fact": "Il relie les versions successives d'un même changement grâce à une ligne `Change-Id`."}
+  ],
+  "layout": [
+    "11 3 down COAUTHOR",
+    "13 1 across TRAILER",
+    "12 6 down RECEIVE",
+    "11 1 down PAT",
+    "15 1 across SET",
+    "11 0 across APACHE",
+    "7 5 down STALE",
+    "7 2 across LOGS",
+    "0 4 down BREAKING",
+    "1 0 across EXPIRY",
+    "0 0 down MERGETOOL",
+    "3 2 across STAGED",
+    "5 0 across TERMINAL",
+    "5 7 down LINTER",
+    "6 7 across IMPORT",
+    "1 11 down FINGERPRINT",
+    "8 9 across OURS",
+    "2 9 across SKIP",
+    "11 8 across DEPTH",
+    "11 12 down HUSKY",
+    "13 9 across TAGS",
+    "4 9 down DEPLOYMENT",
+    "1 2 down PUSHRULES",
+    "9 2 across STRATEGY",
+    "18 5 across DELIVERY",
+    "15 1 down SYNC",
+    "17 0 across UNION",
+    "13 10 down ACTIVE",
+    "15 5 across GERRIT",
+    "14 8 down ORG"
   ]
 }

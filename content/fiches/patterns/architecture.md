@@ -2,7 +2,7 @@
 mot: ARCHITECTURE
 titre: Architecture logicielle
 niveau: 3
-voir_aussi: [MVC, SOLID, REPOSITORY, INJECTION]
+voir_aussi: ["SOLID", "INJECTION"]
 docs:
   - titre: Wikipédia – Architecture logicielle
     url: https://fr.wikipedia.org/wiki/Architecture_logicielle

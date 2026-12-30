@@ -3,48 +3,48 @@
   "theme": "iac",
   "level": 3,
   "grid": 4,
-  "title": "GitOps et pipelines",
+  "title": "GitOps et mots d'experts",
   "branch": "ci/livraison",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "GITOPS",
-    "clue": "Le dépôt Git est la seule source de vérité : un merge déploie, un revert annule.",
+    "clue": "Le dépôt est la seule source de vérité : un merge déploie, un revert annule.",
     "fact": "Un contrôleur compare sans cesse le dépôt et la réalité, et rapproche la réalité du dépôt.",
     "cells": [
       [
-        1,
-        6
+        0,
+        4
       ],
       [
-        14,
-        8
-      ],
-      [
-        7,
-        1
-      ],
-      [
-        9,
+        12,
         7
       ],
       [
-        14,
-        1
+        5,
+        0
       ],
       [
-        3,
-        4
+        5,
+        11
+      ],
+      [
+        17,
+        3
+      ],
+      [
+        7,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 4,
+      "row": 0,
+      "col": 2,
       "answer": "ARGOCD",
       "clue": "`OutOfSync` en jaune dans son interface : le cluster ne suit plus le dépôt.",
       "alt": [
@@ -55,44 +55,224 @@
     {
       "number": 4,
       "dir": "across",
-      "row": 3,
+      "row": 0,
+      "col": 9,
+      "answer": "FIND",
+      "clue": "`ansible.builtin.___:` avec `paths` et `age: 7d` : lister les vieux fichiers.",
+      "alt": [
+        "Module Ansible qui recherche des fichiers selon leur âge, leur taille ou leur nom."
+      ],
+      "fact": "Il ne supprime rien : on boucle ensuite sur `files` avec le module `file`."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
       "col": 4,
-      "answer": "SPACELIFT",
-      "clue": "Plateforme commerciale qui orchestre Terraform, Pulumi et Ansible avec des règles OPA.",
+      "answer": "ANYCAST",
+      "clue": "AWS Global Accelerator : les mêmes IP annoncées depuis plusieurs sites.",
       "alt": [
-        "Service payant d'automatisation d'infrastructure, concurrent de Terraform Cloud."
+        "Type des IP fixes d'un `aws_globalaccelerator_accelerator` : le plus proche répond."
       ],
-      "fact": "Ses « stacks » s'enchaînent : une sortie de l'une alimente l'autre."
+      "fact": "Si un site cesse d'annoncer l'adresse, le trafic rejoint un autre sans changer le DNS."
     },
     {
-      "number": 5,
+      "number": 9,
       "dir": "across",
-      "row": 5,
+      "row": 4,
       "col": 2,
-      "answer": "VALIDEUR",
-      "clue": "`Review required: 1 approving review` : il manque l'accord de ce rôle.",
+      "answer": "OIDC",
+      "clue": "`permissions: id-token: write` : le pipeline obtient un jeton court par ce protocole.",
       "alt": [
-        "Personne qui relit et accepte la pull request avant fusion."
+        "Fédération d'identité qui évite de stocker des clés cloud dans la CI."
       ],
-      "fact": "Il ne doit pas être l'auteur : quatre yeux valent mieux que deux."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "ATLANTIS",
-      "clue": "Commentaire `___ unlock` sur la pull request : ce serveur libère le dossier verrouillé.",
-      "alt": [
-        "Serveur open source qui pilote Terraform depuis les pull requests."
-      ],
-      "fact": "Il verrouille chaque dossier tant que la pull request n'est pas fusionnée."
+      "fact": "Le jeton dure quelques minutes : une fuite ne sert presque à rien."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 9,
+      "row": 5,
+      "col": 7,
+      "answer": "PYTHON",
+      "clue": "Langage que les machines Linux gérées par Ansible doivent avoir installé.",
+      "alt": [
+        "Sur un serveur nu, `gather_facts` échoue : cet interpréteur manque."
+      ],
+      "fact": "Le module `raw` fonctionne sans lui : on s'en sert justement pour l'installer."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "METRICS",
+      "clue": "`argocd-___` : le Service qui expose les mesures d'Argo CD à Prometheus.",
+      "alt": [
+        "`___-server` : chart à installer par `helm_release` pour l'autoscaling des pods."
+      ],
+      "fact": "Prometheus vient les chercher à intervalle régulier : c'est un modèle pull."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "PROMPT",
+      "clue": "`vars____:` : demander une valeur à l'utilisateur au lancement du playbook.",
+      "alt": [
+        "Invite à l'écran qui attend une saisie avant de continuer."
+      ],
+      "fact": "La saisie est masquée par défaut : il faut `private: false` pour la voir."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "GENERATE",
+      "clue": "`___ \"provider\" {` : bloc Terragrunt qui écrit un fichier dans le module.",
+      "alt": [
+        "Bloc de `terragrunt.hcl` qui fabrique un `.tf` avant de lancer Terraform."
+      ],
+      "fact": "Il évite de recopier la même configuration de provider dans chaque module."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "SYNC",
+      "clue": "`argocd app ___ mon-app` : aligner le cluster sur le dépôt, à la demande.",
+      "alt": [
+        "Action d'Argo CD qui applique au cluster ce que décrit Git."
+      ],
+      "fact": "Sans `prune`, les ressources supprimées du dépôt restent dans le cluster."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "MYSQL",
+      "clue": "`engine = \"___\"` sur RDS : la base relationnelle au dauphin.",
+      "alt": [
+        "Base relationnelle libre rachetée par Oracle, dont MariaDB est issue."
+      ],
+      "fact": "En service géré, le fournisseur gère sauvegardes et correctifs, pas tes requêtes."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "IPSEC",
+      "clue": "`type = \"___.1\"` sur une connexion VPN AWS : la suite qui chiffre les tunnels.",
+      "alt": [
+        "Protocole qui chiffre et authentifie les paquets IP d'un tunnel VPN site à site."
+      ],
+      "fact": "AWS fournit deux tunnels par connexion VPN : n'en configurer qu'un expose à une coupure."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "RULEBOOK",
+      "clue": "Fichier YAML d'Event-Driven Ansible : des sources, des conditions, des actions.",
+      "alt": [
+        "`ansible-___ -r alertes.yml -i hosts.yml` : réagir aux événements."
+      ],
+      "fact": "Contrairement à un playbook, il reste à l'écoute et ne s'arrête pas après une passe."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 3,
+      "answer": "OVERLAY",
+      "clue": "Kustomize : `kustomize build` assemble la base et l'___ de production.",
+      "alt": [
+        "Surcouche Kustomize qui retouche quelques valeurs d'une base commune."
+      ],
+      "fact": "La base ne sait rien de ses surcouches : on les ajoute sans la toucher."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "RELECTURE",
+      "clue": "`- destroy` repéré dans la pull request : cette étape humaine a évité la casse.",
+      "alt": [
+        "Avant la fusion, un pair parcourt le diff et le plan : comment nomme-t-on cette étape ?"
+      ],
+      "fact": "Un plan court et lisible se relit mieux qu'un énorme diff."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "APPROBATION",
+      "clue": "`Waiting for review` : le déploiement Terraform attend ce feu vert humain.",
+      "alt": [
+        "Feu vert donné en tapant `yes` après lecture du plan, avant que `apply` agisse."
+      ],
+      "fact": "En production, on exige souvent deux personnes : celle qui écrit et celle qui valide."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
       "col": 4,
+      "answer": "GUARDRAIL",
+      "clue": "En anglais, garde-fou préventif posé sur les comptes d'une organisation cloud.",
+      "alt": [
+        "Terme anglais d'AWS Control Tower pour une règle qui encadre tous les comptes."
+      ],
+      "fact": "Un garde-fou préventif bloque l'action ; un détectif se contente de signaler l'écart."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "DECRYPT",
+      "clue": "`ansible-vault ___ secrets.yml` : remettre le fichier en clair.",
+      "alt": [
+        "Action de Vault inverse du chiffrement, à ne pas confondre avec `view`."
+      ],
+      "fact": "Pour lire ou modifier, préférer `view` ou `edit` : aucun secret en clair ne reste sur le disque."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "DRYRUN",
+      "clue": "`ansible-playbook site.yml --check` : tout simuler, rien modifier.",
+      "alt": [
+        "Répétition à blanc : annoncer les changements sans les appliquer."
+      ],
+      "fact": "Un module qui ne gère pas le mode check est simplement ignoré : la simulation reste partielle."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "SYNTH",
+      "clue": "`cdk ___` : produire le template CloudFormation à partir du code.",
+      "alt": [
+        "Commande CDK qui traduit les constructs en template, sans rien déployer."
+      ],
+      "fact": "Lire le template produit aide à comprendre ce que les constructs créent vraiment."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
       "answer": "AUTOMERGE",
       "clue": "Renovate fusionne seul une mise à jour mineure de provider si les tests passent.",
       "alt": [
@@ -102,159 +282,147 @@
     },
     {
       "number": 11,
-      "dir": "across",
-      "row": 11,
-      "col": 8,
-      "answer": "STATE",
-      "clue": "`terraform ___ list` : les ressources que Terraform croit gérer.",
-      "alt": [
-        "Fichier où Terraform mémorise la correspondance code et cloud."
-      ],
-      "fact": "En pipeline, il vit dans un stockage partagé et verrouillé."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 12,
-      "col": 0,
-      "answer": "PLANFILE",
-      "clue": "`terraform show tfplan` : relire ce fichier binaire produit par `-out`.",
-      "alt": [
-        "Fichier figé du changement prévu, appliqué tel quel plus tard."
-      ],
-      "fact": "Appliquer ce fichier garantit qu'on déploie exactement ce qui a été relu."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "APPROBATION",
-      "clue": "`Waiting for review` : le pipeline attend ce feu vert humain avant de déployer.",
-      "alt": [
-        "Accord explicite d'un responsable avant d'appliquer un changement sensible."
-      ],
-      "fact": "En production, on exige souvent deux personnes : celle qui écrit et celle qui valide."
-    },
-    {
-      "number": 17,
-      "dir": "across",
-      "row": 16,
-      "col": 4,
-      "answer": "FLUXCD",
-      "clue": "`flux reconcile kustomization apps` : forcer cet outil à relire le dépôt tout de suite.",
-      "alt": [
-        "Contrôleur GitOps de la CNCF, sans interface, piloté par des ressources Kubernetes."
-      ],
-      "fact": "Il peut aussi mettre à jour les images dans le dépôt quand une nouvelle version sort."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 7,
-      "answer": "BOUCLE",
-      "clue": "Le contrôleur compare dépôt et cluster toutes les trois minutes, sans fin.",
-      "alt": [
-        "Cycle de réconciliation : observer, comparer, corriger, recommencer."
-      ],
-      "fact": "Une modification faite à la main est écrasée au tour suivant."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "TRACABLE",
-      "clue": "`git log` dit qui a changé le pare-feu, quand et pourquoi : le changement est ___.",
-      "alt": [
-        "Dont on retrouve l'auteur, la date et la raison."
-      ],
-      "fact": "Avec GitOps, l'historique Git sert de journal d'audit."
-    },
-    {
-      "number": 6,
       "dir": "down",
       "row": 5,
-      "col": 6,
-      "answer": "DRIFTCTL",
-      "clue": "`Found 3 resource(s) not covered by IaC` : cet outil de Snyk l'a détecté.",
+      "col": 11,
+      "answer": "OMIT",
+      "clue": "`mode: \"{{ item.mode | default(___) }}\"` : ne pas passer le paramètre s'il manque.",
       "alt": [
-        "Ancien outil open source qui listait les ressources cloud non gérées par le code."
+        "Variable spéciale d'Ansible qui retire un paramètre facultatif d'un module."
       ],
-      "fact": "Il a été arrêté en 2023, mais l'idée reste : chercher ce qui échappe au code."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 7,
-      "col": 2,
-      "answer": "LOCK",
-      "clue": "`Error acquiring the ___` sur l'état : un autre pipeline tourne déjà.",
-      "alt": [
-        "Verrou posé sur l'état pendant une modification."
-      ],
-      "fact": "`force-unlock` ne se lance que si l'on est sûr que l'autre exécution est morte."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 8,
-      "col": 12,
-      "answer": "RELECTURE",
-      "clue": "`+ destroy` repéré dans la pull request : cette étape humaine a évité la casse.",
-      "alt": [
-        "Lecture du changement par un pair avant fusion."
-      ],
-      "fact": "Un plan court et lisible se relit mieux qu'un énorme diff."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 11,
-      "col": 10,
-      "answer": "AGENT",
-      "clue": "Mode pull : un ___ dans le cluster va chercher le dépôt, la CI n'a aucun accès.",
-      "alt": [
-        "Programme installé côté cible qui tire les changements au lieu de les recevoir."
-      ],
-      "fact": "Aucun identifiant de production ne quitte alors le cluster."
+      "fact": "Avec `default('')`, le module recevrait une chaîne vide et la prendrait pour une vraie valeur."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 12,
-      "col": 0,
-      "answer": "PLAN",
-      "clue": "`2 to add, 1 to change, 0 to destroy` : le résumé de cette étape, à relire.",
+      "row": 7,
+      "col": 6,
+      "answer": "SPOT",
+      "clue": "Instance AWS à prix cassé, reprise avec deux minutes de préavis.",
       "alt": [
-        "Aperçu `+ ~ -` des changements, calculé sans rien toucher."
+        "`market_type = \"___\"` : payer moins cher en acceptant l'interruption."
       ],
-      "fact": "En GitOps, il s'affiche dans la pull request pour la relecture."
+      "fact": "Idéale pour des tâches relançables, risquée pour une base de données unique."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 12,
-      "col": 2,
-      "answer": "APPLY",
-      "clue": "`Resources: 2 added, 0 changed, 0 destroyed.` : fin de cette commande.",
+      "row": 7,
+      "col": 8,
+      "answer": "LOG",
+      "clue": "`____path` dans `ansible.cfg` : fichier où garder la trace des exécutions.",
       "alt": [
-        "Commande qui exécute réellement les changements prévus."
+        "Journal où un programme écrit ses événements, ligne après ligne."
       ],
-      "fact": "En GitOps, elle ne se lance qu'après fusion, jamais depuis un poste."
+      "fact": "Ansible n'en écrit aucun par défaut. `no_log: true` évite d'y laisser des secrets."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
-      "row": 13,
-      "col": 8,
-      "answer": "OIDC",
-      "clue": "`permissions: id-token: write` : le pipeline obtient un jeton court par ce protocole.",
+      "row": 8,
+      "col": 10,
+      "answer": "PTY",
+      "clue": "`config.ssh.___ = true` : Vagrant demande un pseudo-terminal pour provisionner.",
       "alt": [
-        "Fédération d'identité qui évite de stocker des clés cloud dans la CI."
+        "`requiretty` dans sudoers gêne Ansible : il exige que SSH alloue un ___."
       ],
-      "fact": "Le jeton dure quelques minutes : une fuite ne sert presque à rien."
+      "fact": "Le pipelining d'Ansible peut échouer si `sudo` exige un terminal (`requiretty`)."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "EFS",
+      "clue": "Système de fichiers AWS partagé, monté en NFS par plusieurs machines.",
+      "alt": [
+        "Sigle du stockage AWS élastique que plusieurs instances lisent et écrivent."
+      ],
+      "fact": "Un volume EBS vit dans une seule zone ; ce service peut en couvrir plusieurs."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 5,
+      "answer": "ALLTRUE",
+      "clue": "`condition = ___([for p in var.ports : p > 0])` : tous les ports sont valides.",
+      "alt": [
+        "Fonction Terraform vraie seulement si chaque élément d'une liste est vrai."
+      ],
+      "fact": "Sur une liste vide, elle renvoie `true` : la validation peut passer sans rien vérifier."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 7,
+      "answer": "ENI",
+      "clue": "Sigle AWS de la carte réseau virtuelle qu'on attache à une instance.",
+      "alt": [
+        "Sigle de ce que crée `aws_network_interface`."
+      ],
+      "fact": "Détachée puis rattachée ailleurs, elle garde son adresse IP privée."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "STS",
+      "clue": "`assume_role {}` du provider AWS : quel service délivre les clés temporaires ?",
+      "alt": [
+        "`aws ___ get-caller-identity` : vérifier sous quelle identité Terraform va agir."
+      ],
+      "fact": "`AssumeRole` renvoie trois valeurs : sans le jeton de session, les clés sont refusées."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "NOCLOUD",
+      "clue": "Source de données locale, sans fournisseur : un disque `cidata` suffit.",
+      "alt": [
+        "`ds=___` au démarrage : la machine lit `user-data` sans service distant."
+      ],
+      "fact": "Elle attend aussi un fichier `meta-data`, en plus de `user-data`."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 1,
+      "answer": "MUTABLE",
+      "clue": "Infrastructure corrigée en place, sur les mêmes serveurs : elle est dite ___.",
+      "alt": [
+        "Se dit d'un serveur qu'on modifie au fil du temps au lieu de le remplacer."
+      ],
+      "fact": "Les retouches s'accumulent : deux serveurs censés être identiques finissent par diverger."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 12,
+      "col": 8,
+      "answer": "PREPARE",
+      "clue": "`molecule ___` : joue `___.yml` pour mettre l'instance dans l'état de départ.",
+      "alt": [
+        "Étape Molecule qui installe les prérequis de test, avant `converge`."
+      ],
+      "fact": "Ce qu'on y installe ne fait pas partie du rôle : un prérequis oublié peut ainsi passer inaperçu."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "SCOPE",
+      "clue": "`target___ = 'subscription'` : en Bicep, choisir le niveau où déployer.",
+      "alt": [
+        "Propriété d'un module Bicep : `___: resourceGroup('reseau')`."
+      ],
+      "fact": "Par défaut, un fichier Bicep se déploie dans un groupe de ressources."
     }
   ]
 }

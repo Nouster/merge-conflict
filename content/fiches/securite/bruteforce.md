@@ -1,7 +1,7 @@
 ---
 mot: BRUTEFORCE
 titre: Force brute
-niveau: 2
+niveau: 3
 voir_aussi: [CAPTCHA, BCRYPT, DDOS]
 docs:
   - titre: OWASP – Blocking Brute Force Attacks

@@ -4,96 +4,73 @@
   "title": "Les codes de statut",
   "branch": "docs/codes",
   "seed": 1,
-  "dense": true,
-  "mystery": {
-    "answer": "INTROUVABLE",
-    "clue": "Ce que dit un 404 : l'adresse demandée ne correspond à aucune ressource.",
-    "fact": "Beaucoup de sites soignent leur page 404 avec humour, pour ne pas perdre le visiteur."
-  },
+  "mystery": {"answer": "NOTFOUND", "clue": "Statut 404 : la ressource demandée est introuvable sur le serveur", "fact": "Le 404 n'est pas forcément une panne : le site a peut-être simplement supprimé ou déplacé la page."},
   "words": [
-    {
-      "answer": "CREE",
-      "clue": "201 : la ressource vient d'être ___ (Created).",
-      "alt": ["Code renvoyé après un ajout réussi, avec l'adresse du nouvel élément."],
-      "fact": "Il vient souvent avec l'en-tête `Location`, qui pointe vers ce qui vient de naître."
-    },
-    {
-      "answer": "NOCONTENT",
-      "clue": "204 : tout s'est bien passé, mais il n'y a rien à renvoyer.",
-      "alt": ["Code fréquent après une suppression réussie : la réponse est vide."],
-      "fact": "Le navigateur reste sur la page courante quand un formulaire reçoit cette réponse."
-    },
-    {
-      "answer": "DEPLACE",
-      "clue": "301 : la ressource a déménagé pour de bon, voici sa nouvelle adresse.",
-      "alt": ["« Moved Permanently » : les moteurs de recherche retiennent la nouvelle adresse."],
-      "fact": "Le 302, lui, dit que le changement est seulement provisoire."
-    },
-    {
-      "answer": "BADREQUEST",
-      "clue": "400 : la requête est mal formée, par exemple un JSON cassé.",
-      "alt": ["Code envoyé quand le client a envoyé des données incompréhensibles."],
-      "fact": "Le corps de la réponse devrait dire ce qui ne va pas, pas juste « erreur »."
-    },
-    {
-      "answer": "INTERDIT",
-      "clue": "403 : on sait qui vous êtes, mais vous n'avez pas le droit.",
-      "alt": ["« Forbidden » : se connecter de nouveau n'y changera rien."],
-      "fact": "Le 401, lui, veut dire qu'il faut d'abord prouver qui l'on est."
-    },
-    {
-      "answer": "TEAPOT",
-      "clue": "418 : « I'm a ___ », une blague du 1er avril 1998.",
-      "alt": ["Code fantaisiste : un serveur qui refuse de faire du café parce qu'il est une théière."],
-      "fact": "Une tentative de le retirer en 2017 a provoqué une campagne « Save 418 »."
-    },
-    {
-      "answer": "INTERNE",
-      "clue": "500 : erreur ___ du serveur, le code a planté.",
-      "alt": ["Ce que dit un 500 : le problème vient du serveur, pas du client."],
-      "fact": "On ne montre jamais la pile d'erreur au visiteur : elle reste dans les journaux."
-    },
-    {
-      "answer": "INDISPONIBLE",
-      "clue": "503 : service ___, souvent pendant une maintenance ou une surcharge.",
-      "alt": ["Code qui dit « revenez plus tard », parfois avec `Retry-After`."],
-      "fact": "Les répartiteurs le renvoient quand plus aucun serveur ne répond derrière eux."
-    },
-    {
-      "answer": "CENTAINE",
-      "clue": "Le chiffre des ___ d'un code dit sa famille : 2 réussi, 4 erreur client, 5 erreur serveur.",
-      "alt": ["2xx, 3xx, 4xx, 5xx : les codes se rangent par ___."],
-      "fact": "Il existe aussi les 1xx, des réponses d'information rarement vues."
-    },
-    {
-      "answer": "STATUT",
-      "clue": "Le nombre à trois chiffres en haut de chaque réponse.",
-      "alt": ["`HTTP/1.1 200 OK` : le code de ___ est au milieu."],
-      "fact": "Les outils de développement du navigateur l'affichent en couleur pour chaque requête."
-    },
-    {
-      "answer": "REPONSE",
-      "clue": "Elle commence toujours par la version du protocole et un code.",
-      "alt": ["Ce que le serveur renvoie, réussite ou erreur, avec ses en-têtes."],
-      "fact": "Il y en a exactement une par requête en HTTP/1.1."
-    },
-    {
-      "answer": "REQUETE",
-      "clue": "Le message qui provoque un code : méthode, adresse, en-têtes.",
-      "alt": ["Si elle est mal formée, le serveur répond 400."],
-      "fact": "Le navigateur en envoie des dizaines pour afficher une seule page."
-    },
-    {
-      "answer": "NAVIGATEUR",
-      "clue": "Il affiche sa propre page d'erreur quand le serveur ne répond pas du tout.",
-      "alt": ["Logiciel qui suit tout seul les 301 et 302 sans que vous le voyiez."],
-      "fact": "Ses outils de développement montrent le code de chaque échange."
-    },
-    {
-      "answer": "CORPS",
-      "clue": "Dans une réponse d'erreur, il explique ce qui ne va pas.",
-      "alt": ["Partie de la réponse absente avec un 204."],
-      "fact": "Un format standard existe pour les erreurs d'API : le « problem details » en JSON."
-    }
+    {"answer": "LOG", "clue": "`console.___()` : écrire un message dans la console du navigateur.", "alt": ["Fichier `access.___` : le serveur web y note chaque requête et son statut."], "fact": "Le mot vient des journaux de bord des marins, où l'on notait la route et la vitesse du navire."},
+    {"answer": "NOCONTENT", "clue": "Statut 204 : la requête a réussi, mais la réponse n'a aucun corps", "alt": ["Réponse réussie et volontairement vide, fréquente après une suppression"], "fact": "Ce statut sert souvent après un DELETE réussi : il n'y a rien d'utile à renvoyer."},
+    {"answer": "LOCATION", "clue": "En-tête HTTP qui indique au navigateur l'adresse vers laquelle aller ensuite", "alt": ["En-tête d'une redirection 3xx, ou d'une création 201 pour désigner la ressource neuve"], "fact": "Dans une réponse 201 Created, cet en-tête pointe vers la ressource qui vient d'être créée."},
+    {"answer": "TRACE", "clue": "Méthode HTTP qui renvoie la requête telle que reçue, pour diagnostiquer le trajet.", "alt": ["`console.___()` affiche dans le navigateur la pile des appels."], "fact": "La méthode HTTP TRACE est souvent désactivée sur les serveurs, par prudence."},
+    {"answer": "CONSOLE", "clue": "Panneau des outils de développement où s'affichent les messages d'un programme", "alt": ["Interface où l'on tape des commandes et où l'on lit les messages du navigateur"], "fact": "Dans le navigateur, la touche F12 ouvre les outils de développement, qui contiennent la console."},
+    {"answer": "EMPTY", "clue": "Qualifie le corps d'une réponse `204` ou `304` (anglais).", "alt": ["`ERR_____RESPONSE` : le serveur a coupé sans rien envoyer au navigateur."], "fact": "Une chaîne vide et null sont deux choses différentes : l'une est du texte, l'autre une absence de valeur."},
+    {"answer": "DOWNTIME", "clue": "Durée pendant laquelle une API renvoie `503` à tous : le service est coupé (anglais).", "alt": ["Un déploiement « zero ___ » met à jour un site sans couper les visiteurs."], "fact": "Le statut 503 signale une indisponibilité temporaire ; l'en-tête Retry-After peut indiquer quand revenir."},
+    {"answer": "WHILE", "clue": "`___ (!done) { await poll(); }` : interroger une API jusqu'à la fin du traitement.", "alt": ["`___ (url) { … url = page.next; }` : suivre la pagination d'une API."], "fact": "Une boucle sans condition de sortie bloque le navigateur : la page ne répond plus."},
+    {"answer": "ERROR", "clue": "Objet levé avec `throw` en JavaScript pour signaler qu'une opération a échoué", "alt": ["Nom générique d'un échec ; en HTTP, les statuts 4xx et 5xx en sont les formes"], "fact": "La classe Error de JavaScript porte un message et une pile d'appels pour diagnostiquer un échec."},
+    {"answer": "CRASH", "clue": "Onglet « Aw, Snap! » : le processus qui affiche la page a subi cela (anglais).", "alt": ["`unhandledRejection` : par défaut, ce cas provoque le ___ d'un serveur Node."], "fact": "Les navigateurs isolent souvent chaque onglet, pour qu'un crash ne fasse pas tomber tout le navigateur."},
+    {"answer": "GATEWAY", "clue": "Intermédiaire, comme un reverse proxy, qui relaie les requêtes vers un serveur", "alt": ["Point d'entrée entre deux réseaux, ou passerelle vers un service distant"], "fact": "Le statut 502 Bad Gateway signifie qu'un intermédiaire a reçu une réponse invalide de l'amont."},
+    {"answer": "INFO", "clue": "`console.___()` : le message ordinaire, entre `debug` et `warn` dans la console.", "alt": ["OpenAPI : l'objet `___` donne le titre et la version de l'API."], "fact": "Le code 100 Continue fait partie des 1xx : il dit au client de poursuivre l'envoi de la requête."},
+    {"answer": "TIMEOUT", "clue": "Délai d'attente dépassé avant qu'une réponse n'arrive", "alt": ["Ce que signale le statut 408 : le serveur a attendu trop longtemps la requête"], "fact": "Un 504 Gateway Timeout signale qu'un intermédiaire n'a pas reçu de réponse à temps de l'amont."},
+    {"answer": "CODE", "clue": "Les `200`, `301`, `404` ou `500` : un nombre qui résume le sort d'une requête", "alt": ["Nombre qui dit si une requête a réussi, échoué ou doit être redirigée"], "fact": "Les codes HTTP sont rangés par centaines : 2xx succès, 3xx redirection, 4xx erreur client, 5xx erreur serveur."},
+    {"answer": "GONE", "clue": "Statut 410 : la ressource a été retirée définitivement, sans adresse de rechange", "alt": ["Plus franc qu'un 404 : il dit que la suppression est volontaire et définitive"], "fact": "Le code 410 se lit « Gone » : la ressource a disparu, et le serveur ne prévoit pas qu'elle revienne."},
+    {"answer": "ORIGIN", "clue": "Protocole, domaine et port réunis : le périmètre de sécurité d'un site", "alt": ["Source d'une requête ; CORS autorise ou refuse les appels entre sites distincts"], "fact": "Deux URL sont de même origine seulement si le protocole, le domaine et le port sont identiques."},
+    {"answer": "TEAPOT", "clue": "Statut 418, blague d'un RFC de 1998 : la théière refuse de faire du café", "alt": ["Code HTTP humoristique, né d'une plaisanterie du 1er avril"], "fact": "Le code 418 vient d'une blague du 1er avril 1998 ; certains sites le renvoient encore par humour."},
+    {"answer": "MISSING", "clue": "Qualifie un paramètre obligatoire absent d'une requête, cause d'un `400` (anglais).", "alt": ["`400: ___ required header` : un en-tête attendu par l'API n'est pas là."], "fact": "Le 404 ne dit pas que la ressource a existé avant : il dit seulement qu'elle n'est pas trouvée."},
+    {"answer": "INDEX", "clue": "Page d'accueil servie par défaut quand l'adresse désigne un dossier", "alt": ["Table de recherche d'une base de données, qui accélère les requêtes"], "fact": "Sans page d'accueil, certains serveurs affichent la liste des fichiers du dossier, sous un titre « Index of »."},
+    {"answer": "CREATED", "clue": "Statut 201 : une nouvelle ressource vient d'être ajoutée suite à la requête", "alt": ["Réponse attendue après un POST qui a ajouté une ressource, avec son adresse"], "fact": "Après un POST réussi, un 201 renvoie souvent l'en-tête Location qui pointe vers la ressource créée."},
+    {"answer": "AUTH", "clue": "Vérifie l'identité de l'utilisateur, à distinguer de ce qu'il a le droit de faire", "alt": ["Ce que demande un 401 : prouver son identité avant de continuer"], "fact": "Le statut 401 demande de s'identifier, tandis que le 403 refuse l'accès même après identification."},
+    {"answer": "SHIFT", "clue": "Méthode JavaScript qui retire le premier élément d'un tableau", "alt": ["Touche Maj du clavier, qui donne les majuscules"], "fact": "La méthode shift() renvoie l'élément retiré, ou undefined si le tableau est vide."},
+    {"answer": "MOVED", "clue": "Qualifie une ressource dont l'adresse a changé de façon définitive (301)", "alt": ["Redirection définitive : la nouvelle adresse est donnée dans l'en-tête Location"], "fact": "Les navigateurs mettent souvent en cache une redirection 301, donc la corriger demande parfois de vider ce cache."},
+    {"answer": "ANCHOR", "clue": "Point précis d'une page vers lequel un lien saute, grâce à un `#identifiant`", "alt": ["Ce qu'on désigne par l'attribut id pour qu'un lien puisse y sauter"], "fact": "Un lien dont l'adresse est juste # ne saute nulle part de précis : il remonte en haut de la page."},
+    {"answer": "UPGRADE", "clue": "Passage à un autre protocole, comme WebSocket, demandé par un en-tête HTTP", "alt": ["Statut 426 : le serveur exige qu'on passe à un protocole plus récent"], "fact": "Une connexion WebSocket commence par une requête HTTP qui demande cette mise à niveau."},
+    {"answer": "RADIO", "clue": "Champ de formulaire rond où un seul choix peut être coché dans un groupe", "alt": ["Bouton rond : cocher une option décoche automatiquement les autres du même groupe"], "fact": "Les boutons d'un même groupe partagent le même attribut name, ce qui les rend exclusifs."},
+    {"answer": "CONFLICT", "clue": "Statut 409 : la requête contredit l'état actuel de la ressource sur le serveur", "alt": ["Deux modifications incompatibles sur un même fichier, qui demandent une résolution"], "fact": "Un conflit de fusion Git apparaît quand deux branches modifient la même zone d'un fichier."},
+    {"answer": "VALID", "clue": "Qualifie un HTML ou un JSON conforme à sa syntaxe, sans aucune erreur (anglais).", "alt": ["`input:___` : sélecteur CSS d'un champ dont la saisie respecte les contraintes."], "fact": "Une page peut être HTML valide et pourtant inaccessible : la validation ne vérifie pas tout."},
+    {"answer": "REFRESH", "clue": "Recharger une page, ou renouveler un jeton d'accès sans se reconnecter", "alt": ["Ce que fait F5 dans un navigateur : relancer le chargement de la page"], "fact": "Avec OAuth, un refresh token renouvelle l'accès sans nouvelle connexion de l'utilisateur."},
+    {"answer": "LOGIN", "clue": "`POST /___` : envoyer identifiant et mot de passe pour ouvrir une session.", "alt": ["Après cette étape, le serveur pose un cookie de session dans le navigateur."], "fact": "Un mot de passe ne doit jamais figurer dans l'URL : il finirait dans l'historique et les journaux."},
+    {"answer": "REASON", "clue": "Le premier mot de « ___ phrase », le texte court qui suit le code HTTP", "alt": ["Ce qui explique le statut en clair dans la ligne de réponse"], "fact": "En HTTP/2 et HTTP/3, ce texte n'existe plus : seul le code compte."},
+    {"answer": "BUG", "clue": "Défaut qu'on traque avec les DevTools : bouton mort, page mal affichée.", "alt": ["Un `500` reproductible sur la même requête en révèle souvent un côté serveur."], "fact": "Le mot est souvent associé à un insecte trouvé dans un ordinateur de Harvard en 1947."}
+  ],
+  "layout": [
+    "3 10 across LOG",
+    "10 11 down NOCONTENT",
+    "1 4 across LOCATION",
+    "3 1 across TRACE",
+    "15 0 across CONSOLE",
+    "12 3 across EMPTY",
+    "4 8 down DOWNTIME",
+    "6 8 across WHILE",
+    "11 8 across ERROR",
+    "3 4 down CRASH",
+    "3 12 down GATEWAY",
+    "0 11 down INFO",
+    "12 6 down TIMEOUT",
+    "9 0 across CODE",
+    "0 5 down GONE",
+    "2 2 down ORIGIN",
+    "18 6 across TEAPOT",
+    "14 6 across MISSING",
+    "16 8 across INDEX",
+    "7 3 down CREATED",
+    "10 3 across AUTH",
+    "9 6 across SHIFT",
+    "14 4 down MOVED",
+    "7 1 across ANCHOR",
+    "5 0 across UPGRADE",
+    "4 6 across RADIO",
+    "9 0 down CONFLICT",
+    "18 0 across VALID",
+    "4 6 down REFRESH",
+    "3 10 down LOGIN",
+    "11 9 down REASON",
+    "4 0 down BUG"
   ]
 }

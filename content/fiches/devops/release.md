@@ -2,7 +2,7 @@
 mot: RELEASE
 titre: Release
 niveau: 1
-voir_aussi: [VERSION, ARTEFACT, DEPLOIEMENT]
+voir_aussi: [VERSION]
 docs:
   - titre: GitHub Docs – About releases
     url: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases

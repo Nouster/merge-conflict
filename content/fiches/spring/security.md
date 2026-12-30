@@ -2,7 +2,7 @@
 mot: SECURITY
 titre: Spring Security
 niveau: 2
-voir_aussi: [ROLE, TOKEN, FILTERCHAIN]
+voir_aussi: [ROLE, TOKEN]
 docs:
   - titre: Spring Security – Reference
     url: https://docs.spring.io/spring-security/reference/index.html

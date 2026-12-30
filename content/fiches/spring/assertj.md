@@ -2,7 +2,7 @@
 mot: ASSERTJ
 titre: AssertJ
 niveau: 2
-voir_aussi: [JUNIT, MOCKBEAN, FIXTURE]
+voir_aussi: [JUNIT, FIXTURE]
 docs:
   - titre: AssertJ – Documentation
     url: https://assertj.github.io/doc/

@@ -2,7 +2,7 @@
 mot: DISABLED
 titre: "@Disabled"
 niveau: 1
-voir_aussi: [ANNOTATION, RAPPORT]
+voir_aussi: [ANNOTATION]
 docs:
   - titre: JUnit 5 – Désactiver des tests
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-disabling

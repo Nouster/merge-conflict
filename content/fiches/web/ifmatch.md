@@ -2,7 +2,7 @@
 mot: IFMATCH
 titre: En-tête If-Match
 niveau: 2
-voir_aussi: [ETAG, PUT, CACHE]
+voir_aussi: [ETAG, CACHE]
 docs:
   - titre: MDN – If-Match
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/If-Match

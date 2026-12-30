@@ -2,7 +2,7 @@
 mot: STACKTRACE
 titre: Stack trace
 niveau: 2
-voir_aussi: [EXCEPTION, CATCH, THROW, PILE]
+voir_aussi: [EXCEPTION, CATCH, THROW, STACK]
 docs:
   - titre: The Java Tutorials – Exceptions
     url: https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html

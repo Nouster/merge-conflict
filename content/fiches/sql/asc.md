@@ -1,45 +1,48 @@
 ---
 mot: ASC
 titre: ASC
-niveau: 1
-voir_aussi: [DESC, LIMIT, SELECT]
+niveau: 2
+voir_aussi: [ORDER]
 docs:
-  - titre: Documentation SQLite – SELECT (ORDER BY)
-    url: https://www.sqlite.org/lang_select.html#orderby
+  - titre: Documentation PostgreSQL – ORDER BY
+    url: https://www.postgresql.org/docs/current/queries-order.html
 defis:
-  - affirmation: "Sans `ASC` ni `DESC`, l'ordre du tri est au hasard."
+  - affirmation: "`ASC` trie du plus grand au plus petit."
     reponse: faux
-    explication: "Le tri est croissant par défaut."
-    phrase: "Le tri est croissant par défaut."
-  - affirmation: "`ORDER BY ville ASC, nom ASC` trie par ville, puis par nom dans chaque ville."
+    explication: "ASC trie du plus petit au plus grand ; c'est DESC qui inverse le sens."
+    phrase: "Confondre `ASC` et `DESC` : `ASC` trie du plus petit au plus grand, `DESC` fait l'inverse."
+  - affirmation: "`ORDER BY colonne` et `ORDER BY colonne ASC` donnent le même tri."
     reponse: vrai
-    explication: "Chaque colonne a son sens."
-    phrase: "Chaque colonne de l'`ORDER BY` a son propre sens."
+    explication: "ASC est le sens par défaut, donc l'écrire ne change rien."
+    phrase: "`ORDER BY colonne` est équivalent à `ORDER BY colonne ASC`."
 ---
 
 ## Définition
 
-**`ASC`** demande un tri **croissant** : du plus petit au plus grand, de A à Z, du plus ancien au plus récent. C'est le sens par défaut.
+**`ASC`** indique un tri croissant dans `ORDER BY` : du plus petit au plus grand, ou de A à Z pour du texte. C'est le sens par défaut, si bien que `ORDER BY annee` et `ORDER BY annee ASC` donnent le même résultat.
 
 ## Analogie
 
-Ranger des livres par ordre alphabétique d'auteur, de A à Z.
+Ranger des livres du numéro 1 au numéro 100 : on commence par le plus petit et on monte.
 
 ## En pratique
 
 ```sql
-CREATE TABLE client (nom TEXT, ville TEXT);
-INSERT INTO client VALUES ('Grace', 'Paris'), ('Ada', 'Lyon'), ('Alan', 'Paris');
-SELECT nom, ville FROM client ORDER BY ville ASC, nom ASC;
--- Ada Lyon / Alan Paris / Grace Paris
+CREATE TABLE livre (titre TEXT, annee INTEGER);
+INSERT INTO livre VALUES ('Dune', 1965), ('Emma', 1815), ('Ubik', 1969);
+
+SELECT titre, annee
+FROM livre
+ORDER BY annee ASC;
 ```
 
 ## Pièges courants
 
-- Oublier que, sans `ORDER BY`, l'ordre des lignes n'est jamais garanti.
-- Trier des nombres rangés en texte : `'10'` arrive avant `'9'`.
+- Confondre `ASC` et `DESC` : `ASC` trie du plus petit au plus grand, `DESC` fait l'inverse.
+- Compter sur l'ordre des lignes sans `ORDER BY` : sans tri explicite, l'ordre n'est pas garanti.
 
 ## À retenir
 
-- Le tri est croissant par défaut.
-- Chaque colonne de l'`ORDER BY` a son propre sens.
+- `ORDER BY colonne` est équivalent à `ORDER BY colonne ASC`.
+- `ASC` monte, `DESC` descend.
+- Écrire `ASC` explicitement rend la requête plus lisible.

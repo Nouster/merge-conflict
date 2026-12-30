@@ -2,7 +2,7 @@
 mot: FASTFORWARD
 titre: Fast-forward
 niveau: 2
-voir_aussi: [MERGE, PARENT, DIVERGENCE, BRANCHE]
+voir_aussi: [MERGE, PARENT, DIVERGENCE, BRANCH]
 docs:
   - titre: Documentation Git – git merge
     url: https://git-scm.com/docs/git-merge

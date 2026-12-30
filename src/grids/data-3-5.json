@@ -1,0 +1,440 @@
+{
+  "id": "data-3-5",
+  "theme": "data",
+  "level": 3,
+  "grid": 5,
+  "title": "LLM, RAG et agents",
+  "branch": "feat/agents",
+  "crossed": true,
+  "width": 13,
+  "height": 19,
+  "mystery": {
+    "answer": "EMBEDDING",
+    "clue": "Vecteur qui place un texte dans un espace où les sens proches sont voisins.",
+    "fact": "Ces vecteurs héritent des préjugés des textes : une étude de 2016 y trouvait « homme est à programmeur ce que femme est à ménagère ».",
+    "cells": [
+      [
+        6,
+        10
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        13,
+        1
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "POLYNOMIAL",
+      "clue": "`from sklearn.preprocessing import (\n    ___Features)`",
+      "alt": [
+        "`np.___.Chebyshev.fit(x, y, 3)`"
+      ],
+      "fact": "Avec 20 variables, le degré 3 produit déjà 1 771 colonnes, constante comprise : l'explosion est combinatoire."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "COMPOSE",
+      "clue": "`from torchvision.transforms import v2\ntf = v2.___([v2.ToImage()])`",
+      "alt": [
+        "`with initialize(config_path=\"conf\"):\n  cfg = ___(config_name=\"train\")`"
+      ],
+      "fact": "L'ordre compte : `Normalize` attend un tenseur, la conversion doit donc passer avant."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 2,
+      "col": 9,
+      "answer": "KNEE",
+      "clue": "`___Locator(k, inertia,\n    curve=\"convex\",\n    direction=\"decreasing\")`",
+      "alt": [
+        "`>>> int(kl.___), int(kl.elbow)\n(4, 4)`"
+      ],
+      "fact": "La bibliothèque kneed s'appuie sur l'algorithme Kneedle, publié en 2011."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "CSV",
+      "clue": "`$ head -2 docs.___\nid,titre,texte\n1,\"Guide\",\"Bonjour\"`",
+      "alt": [
+        "`Content-Type: text/___; header=present`"
+      ],
+      "fact": "La RFC 4180 n'a décrit ce format qu'en 2005, des décennies après ses débuts : d'où tant de dialectes."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "REPLICA",
+      "clue": "`s = DistributedSampler(ds,\n  num____s=world_size, rank=rank)`",
+      "alt": [
+        "`batch = (64 *\n    strategy.num____s_in_sync)`"
+      ],
+      "fact": "En entraînement distribué synchrone, chaque copie du modèle traite sa part du batch."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 6,
+      "col": 8,
+      "answer": "KBEST",
+      "clue": "`sel = Select___(chi2, k=20)`",
+      "alt": [
+        "`Select___(mutual_info_regression,\n    k=8)`"
+      ],
+      "fact": "Sélectionner les variables avant la validation croisée fait fuiter le test : placez l'étape dans le pipeline."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "CUT",
+      "clue": "`pd.___(age, bins=[0, 18, 65, 99])`",
+      "alt": [
+        "`$ ___ -d: -f1 /etc/passwd`"
+      ],
+      "fact": "Par défaut, pandas ferme les intervalles à droite : la valeur égale à la borne basse tombe en dehors."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "STRIDE",
+      "clue": "`nn.Conv2d(3, 16, 3,\n    ___=2, padding=1)`",
+      "alt": [
+        "`tok(text, max_length=512,\n    truncation=True,\n    return_overflowing_tokens=True,\n    ___=64)`"
+      ],
+      "fact": "Le même mot désigne le pas d'une convolution et, chez Hugging Face, le recouvrement entre deux fenêtres."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "TANH",
+      "clue": "`>>> np.___(1.0)\nnp.float64(0.7615941559557649)`",
+      "alt": [
+        "`(pooler): BertPooler(\n  (dense): Linear(768, 768)\n  (activation): ___()`"
+      ],
+      "fact": "Loin de zéro, sa pente s'écrase : empilée en profondeur, elle contribue à la disparition du gradient."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "ATTENTION",
+      "clue": "`attn = nn.Multihead___(768, 12)`",
+      "alt": [
+        "`F.scaled_dot_product____(q, k, v)`"
+      ],
+      "fact": "L'article de 2017 qui a lancé les Transformers s'intitule « Attention Is All You Need »."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "LOADER",
+      "clue": "`dl = Data___(ds, batch_size=32,\n    shuffle=True)`",
+      "alt": [
+        "`env = jinja2.Environment(\n    ___=FileSystem___(\"prompts\"))`"
+      ],
+      "fact": "Si le GPU attend les données, augmentez num_workers : le goulet est souvent le disque ou le décodage."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 8,
+      "answer": "PARSE",
+      "clue": "`df = pd.read_csv(\"ventes.csv\",\n  ____dates=[\"date\"])`",
+      "alt": [
+        "`xl = pd.ExcelFile(\"ventes.xlsx\")\ndf = xl.___(\"2026\")`"
+      ],
+      "fact": "Un agent ne doit jamais passer la sortie d'un modèle à eval : décodez-la, puis validez son schéma."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "ASTYPE",
+      "clue": "`df[\"id\"] = df[\"id\"].___(\"int32\")`",
+      "alt": [
+        "`x = x.___(np.float32)\nx.dtype`"
+      ],
+      "fact": "Convertir vers un entier trop petit peut déborder en silence avec NumPy : aucune exception, des valeurs fausses."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 8,
+      "answer": "DUPE",
+      "clue": "`import de___\nm = de___.Gazetteer(fields)`",
+      "alt": [
+        "`___s = set(train.id) & set(test.id)\nassert not ___s`"
+      ],
+      "fact": "Des passages en double dans un index RAG occupent plusieurs places du top k et évincent les autres sources."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "PATIENCE",
+      "clue": "`if self.num_bad_epochs > self.___:\n    self._reduce_lr(epoch)`",
+      "alt": [
+        "`EarlyStoppingCallback(\n    early_stopping____=3)`"
+      ],
+      "fact": "Trop basse, elle coupe l'entraînement sur un simple palier bruité ; trop haute, elle gaspille du GPU."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "WHERE",
+      "clue": "`y = np.___(p > 0.5, 1, 0)`",
+      "alt": [
+        "`col.query(\n    query_texts=[q],\n    ___={\"lang\": \"fr\"})`"
+      ],
+      "fact": "Filtrer après la recherche des voisins peut ne rien laisser : mieux vaut filtrer pendant la recherche."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "LLM",
+      "clue": "`chain = prompt | ___ | to_text`",
+      "alt": [
+        "`___:\n  max_tokens: 512\n  context_window: 128000`"
+      ],
+      "fact": "Un tel modèle ne consulte aucune base de faits : il prédit la suite la plus plausible, même fausse."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "MLE",
+      "clue": "`stats.norm.fit(x, method=\"___\")`",
+      "alt": [
+        "`res.____retvals[\"converged\"]`"
+      ],
+      "fact": "Fisher a popularisé cette méthode au début du XXe siècle ; la perte cross-entropy en est une application."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "LINKAGE",
+      "clue": "`AgglomerativeClustering(\n    ___=\"ward\")`",
+      "alt": [
+        "`from scipy.cluster.hierarchy import (\n    ___, dendrogram)`"
+      ],
+      "fact": "Le critère « single » produit volontiers des chaînes : deux groupes fusionnent par un seul pont de points."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "WEIGHT",
+      "clue": "`loss = nn.CrossEntropyLoss(\n    ___=class_w)`",
+      "alt": [
+        "`>>> model.fc.___.shape\ntorch.Size([10, 768])`"
+      ],
+      "fact": "Publier ces paramètres ne rend pas un modèle open source : données et code d'entraînement peuvent manquer."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "COS",
+      "clue": "`>>> np.___(np.pi)\nnp.float64(-1.0)`",
+      "alt": [
+        "`pe[:, 0::2] = np.sin(angle)\npe[:, 1::2] = np.___(angle)`"
+      ],
+      "fact": "Le Transformer d'origine encode la position des tokens avec des sinusoïdes de fréquences différentes."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "PARQUET",
+      "clue": "`df.to____(\"chunks/\",\n    partition_cols=[\"lang\"])`",
+      "alt": [
+        "`$ head -c 4 chunks.___\nPAR1`"
+      ],
+      "fact": "Ce format en colonnes est né en 2013 d'un travail commun de Twitter et Cloudera."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "SUPERVISED",
+      "clue": "`fasttext.train____(\n    input=\"train.txt\")`",
+      "alt": [
+        "`from sklearn.semi____ import (\n    SelfTrainingClassifier)`"
+      ],
+      "fact": "Le pré-entraînement d'un LLM fabrique ses étiquettes à partir du texte : on parle d'auto-supervision."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "PICKLE",
+      "clue": "`blob = ___.dumps(model, protocol=5)`",
+      "alt": [
+        "`___.dump(obj, f,\n    protocol=___.HIGHEST_PROTOCOL)`"
+      ],
+      "fact": "Charger un tel fichier peut exécuter du code arbitraire : d'où le format safetensors pour partager des poids."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "CONCAT",
+      "clue": "`df = pd.___([train, test])`",
+      "alt": [
+        "`h = torch.___(\n    [h_txt, h_img], dim=-1)`"
+      ],
+      "fact": "Appeler cette fonction dans une boucle recopie tout à chaque tour : accumulez une liste, assemblez une fois."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "VDOT",
+      "clue": "`>>> a = np.array([1j])\n>>> np.___(a, a)\nnp.complex128(1+0j)`",
+      "alt": [
+        "`>>> m = np.eye(2)\n>>> np.___(m, m)\nnp.float64(2.0)`"
+      ],
+      "fact": "Elle aplatit les tableaux et conjugue le premier : deux surprises si vous attendiez un produit matriciel."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "SHARD",
+      "clue": "`part = tf_ds.___(\n  num_workers, worker_index)`",
+      "alt": [
+        "`model.save_pretrained(\"out\",\n  max_____size=\"2GB\")`"
+      ],
+      "fact": "Une clé de répartition mal choisie crée un point chaud : un nœud sature pendant que les autres dorment."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 11,
+      "answer": "PANDAS",
+      "clue": "`import ___ as pd`",
+      "alt": [
+        "`df = ___.read_csv(\"ventes.csv\")`"
+      ],
+      "fact": "Son nom vient de « panel data », terme d'économétrie, et non de l'animal."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "AUTOGRAD",
+      "clue": "`torch.___.grad(loss, w)`",
+      "alt": [
+        "`with torch.___.set_detect_anomaly(\n        True):`"
+      ],
+      "fact": "PyTorch construit le graphe de calcul au fil de l'exécution : un if Python suffit à le modifier."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "SIGNATURE",
+      "clue": "`from mlflow.models import (\n    infer____)`",
+      "alt": [
+        "`>>> s = inspect.___(search)\n>>> list(s.parameters)`"
+      ],
+      "fact": "Pour un agent, noms, types et descriptions des paramètres servent de mode d'emploi au modèle."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "TILE",
+      "clue": "`>>> np.___([1, 2], 3)\narray([1, 2, 1, 2, 1, 2])`",
+      "alt": [
+        "`m = torch.___(pad, (1, n, 1))`"
+      ],
+      "fact": "Contrairement à la diffusion (broadcasting), cette répétition copie réellement les données en mémoire."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 5,
+      "answer": "PIPE",
+      "clue": "`df.___(clean).___(score)`",
+      "alt": [
+        "`subprocess.Popen(\n    cmd, stdout=subprocess.___)`"
+      ],
+      "fact": "Douglas McIlroy a plaidé des années pour les tubes avant leur arrivée dans Unix en 1973."
+    }
+  ]
+}

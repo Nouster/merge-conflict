@@ -1,44 +1,46 @@
 ---
 mot: TRACKING
 titre: Branche de suivi
-niveau: 2
-voir_aussi: [PUSH, FETCH, REMOTE, ORIGIN]
+niveau: 1
+voir_aussi: []
 docs:
-  - titre: Pro Git – Branches de suivi
-    url: https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Branches-distantes#_suivre_les_branches
+- titre: Documentation Branche de suivi
+  url: https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
 defis:
-  - affirmation: "Une branche locale suit automatiquement une branche distante du même nom."
-    reponse: faux
-    explication: "Il faut créer le lien, par `git push -u` par exemple."
-    phrase: "Oublier `-u` : `git pull` répond « there is no tracking information »."
-  - affirmation: "`git branch -vv` montre quelle branche distante chaque branche locale suit."
-    reponse: vrai
-    explication: "Avec le retard ou l'avance en commits."
-    phrase: "`git push -u` le crée."
+- affirmation: git push -u enregistre la branche distante suivie par la branche locale.
+  reponse: vrai
+  explication: git push -u établit le suivi.
+  phrase: git push -u établit le suivi
+- affirmation: La référence origin/main se met à jour toute seule dès qu'un collègue pousse.
+  reponse: faux
+  explication: Elle ne bouge qu'avec un fetch, un pull ou un push.
+  phrase: 'Croire que origin/main se met à jour seule : elle ne bouge qu''avec un fetch, un pull ou un push.'
 ---
 
 ## Définition
 
-Une **branche de suivi** (*tracking branch*) est le **lien entre une branche locale et sa branche distante**. Grâce à lui, `git pull` et `git push` savent où aller sans arguments.
+Le tracking est le **lien entre une branche locale et une branche distante**. Il permet à Git de savoir d'où tirer, où comparer et combien de commits séparent les deux.
 
 ## Analogie
 
-Un abonnement : ta branche sait quel fil elle suit.
+Un colis suivi, dont on voit à tout moment l'écart entre l'envoi et l'arrivée.
 
 ## En pratique
 
 ```bash
-git push -u origin idee       # crée le lien
-git branch -vv                # idee  1a2b3c4 [origin/idee] Ajoute...
-git pull                      # sait d'où récupérer
+git switch -c panier
+# -u crée le lien de suivi
+git push -u origin panier
+git status -sb
+git branch -vv
 ```
 
 ## Pièges courants
 
-- Oublier `-u` : `git pull` répond « there is no tracking information ».
-- Confondre la branche de suivi (`origin/idee`) et la branche locale.
+- Croire que origin/main se met à jour seule : elle ne bouge qu'avec un fetch, un pull ou un push.
+- Pousser une nouvelle branche sans -u : avec les réglages par défaut, le lien de suivi n'est pas créé.
 
 ## À retenir
 
-- Lien local et distant.
-- `git push -u` le crée.
+- git push -u établit le suivi
+- origin/main date du dernier échange

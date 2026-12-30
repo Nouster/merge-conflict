@@ -2,7 +2,7 @@
 mot: EAGER
 titre: Eager
 niveau: 2
-voir_aussi: [LAZY, BEAN, CONTEXTE]
+voir_aussi: [LAZY, BEAN]
 docs:
   - titre: Spring Framework – Lazy-initialized Beans
     url: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-lazy-init.html

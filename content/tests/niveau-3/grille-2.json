@@ -4,120 +4,73 @@
   "title": "Tester avec les vrais services",
   "branch": "test/services",
   "seed": 2,
-  "dense": true,
-  "mystery": {
-    "answer": "INTEGRATION",
-    "clue": "Test d'___ : vérifier que plusieurs parties marchent ensemble, base comprise.",
-    "fact": "Plus lent qu'un test unitaire, il attrape ce que les doublures cachent : SQL faux, configuration oubliée."
-  },
+  "mystery": {"answer": "INTEGRATION", "clue": "Chaque module passe seul, mais l'assemblage avec la vraie base casse : quel test manque ?", "fact": "Ces tests sont plus lents que les tests unitaires, mais voient les erreurs de câblage et de SQL."},
   "words": [
-    {
-      "answer": "TEST",
-      "clue": "`@SpringBoot___` : l'annotation qui démarre toute l'application Spring.",
-      "alt": ["Avec `@SpringBoot___`, le contexte Spring entier est chargé avant la classe."],
-      "fact": "Le contexte démarré est mis en cache : les classes qui ont la même configuration le partagent."
-    },
-    {
-      "answer": "CONTAINERS",
-      "clue": "Test___ : la bibliothèque qui lance une vraie base PostgreSQL dans Docker.",
-      "alt": ["Ceux de Docker, démarrés pour la durée d'un test puis jetés."],
-      "fact": "La bibliothèque existe aussi pour Kafka, Redis, Elasticsearch et des dizaines d'autres services."
-    },
-    {
-      "answer": "TRANCHE",
-      "clue": "Test de ___ : `@DataJpaTest` ne démarre que la couche d'accès aux données.",
-      "alt": ["Morceau de l'application chargé seul, plus vite que le contexte entier."],
-      "fact": "Spring Boot en propose pour le web, JPA, JSON, Redis… chacune avec sa propre annotation."
-    },
-    {
-      "answer": "PROFIL",
-      "clue": "Spring en active un au démarrage, avec sa propre configuration : dev, test ou prod.",
-      "alt": ["Jeu de réglages choisi au lancement ; `application-test.yml` va avec le sien."],
-      "fact": "Le fichier `application-test.yml` n'est lu que lorsque celui-ci est actif."
-    },
-    {
-      "answer": "RESEAU",
-      "clue": "Ce que les tests d'intégration traversent, avec ses lenteurs et ses pannes.",
-      "alt": ["Ce qui sépare l'appli d'une API externe, et qu'un faux serveur HTTP remplace en test."],
-      "fact": "Un test qui l'utilise vers Internet peut échouer un jour sans que le code ait changé."
-    },
-    {
-      "answer": "SCENARIO",
-      "clue": "Suite d'étapes d'un vrai usage : créer un compte, se connecter, commander.",
-      "alt": ["Parcours complet qu'un test d'intégration rejoue de bout en bout."],
-      "fact": "Peu nombreux mais précieux, ils vérifient les chemins vitaux de l'application."
-    },
-    {
-      "answer": "NETTOYAGE",
-      "clue": "Vider les tables entre deux tests, pour que l'un ne voie pas les données de l'autre.",
-      "alt": ["Remise à zéro des données après un test qui écrit en base."],
-      "fact": "Une transaction annulée à la fin de chaque test fait ce travail sans effort."
-    },
-    {
-      "answer": "WIREMOCK",
-      "clue": "Faux serveur HTTP qui répond ce qu'on lui dit, pour simuler une API externe.",
-      "alt": ["`stubFor(get(\"/meteo\").willReturn(ok(…)))` : programmer ce faux serveur."],
-      "fact": "Il peut aussi simuler une API lente ou en panne, pour tester les délais d'attente."
-    },
-    {
-      "answer": "MOCKMVC",
-      "clue": "Outil Spring qui envoie de fausses requêtes HTTP au contrôleur, sans vrai serveur.",
-      "alt": ["`perform(get(\"/clients/1\")).andExpect(status().isOk())`, c'est lui."],
-      "fact": "Il passe par toute la chaîne Spring MVC : filtres, conversion JSON, validation."
-    },
-    {
-      "answer": "EMBARQUEE",
-      "clue": "Base ___ : H2 tourne dans la même JVM que les tests, en mémoire.",
-      "alt": ["Se dit d'une base lancée à l'intérieur de l'application, sans serveur à part."],
-      "fact": "Pratique mais trompeuse : son SQL diffère parfois de celui de la vraie base."
-    },
-    {
-      "answer": "JETABLE",
-      "clue": "Se dit d'une base créée pour un test et détruite juste après.",
-      "alt": ["Environnement qu'on peut casser sans regret : il sera recréé neuf."],
-      "fact": "Les conteneurs Docker rendent ces bases gratuites à créer et à détruire."
-    },
-    {
-      "answer": "DEMARRAGE",
-      "clue": "Celui du contexte Spring prend des secondes : on évite de le refaire à chaque classe.",
-      "alt": ["Phase lente d'un test d'intégration : lancer l'application et ses services."],
-      "fact": "Changer de configuration d'une classe à l'autre oblige Spring à tout relancer."
-    },
-    {
-      "answer": "FIXTURE",
-      "clue": "Les données de départ chargées en base avant un test d'intégration.",
-      "alt": ["Jeu de données fixe préparé pour que chaque test parte du même état."],
-      "fact": "On les écrit souvent en SQL, avec `@Sql(\"/jeu-de-donnees.sql\")`."
-    },
-    {
-      "answer": "MOCK",
-      "clue": "Spring sait en placer un dans son contexte, à la place d'un vrai service.",
-      "alt": ["Fausse dépendance programmée, même au milieu d'un test d'intégration."],
-      "fact": "Trop en utiliser dans un test d'intégration lui fait perdre son intérêt."
-    },
-    {
-      "answer": "DOUBLURE",
-      "clue": "Un test d'intégration en utilise moins qu'un test isolé : il veut du vrai.",
-      "alt": ["Remplaçant d'une dépendance réelle pendant un test."],
-      "fact": "On garde souvent la vraie base mais on simule les services externes payants."
-    },
-    {
-      "answer": "UNITAIRE",
-      "clue": "Plus rapide, il ne vérifie pas que les classes marchent ensemble.",
-      "alt": ["Test d'une classe seule, l'opposé du test qui assemble plusieurs couches."],
-      "fact": "Une base de ces tests rapides, quelques tests d'intégration au-dessus : c'est la pyramide."
-    },
-    {
-      "answer": "FAKE",
-      "clue": "Une base en mémoire en est un : réaliste, mais pas tout à fait la vraie.",
-      "alt": ["Implémentation simplifiée qui fonctionne vraiment, faite pour les tests."],
-      "fact": "Il évite le réseau, mais peut se comporter un peu différemment du vrai service."
-    },
-    {
-      "answer": "STUB",
-      "clue": "Un faux serveur HTTP qui renvoie toujours la même réponse joue ce rôle.",
-      "alt": ["Doublure qui se contente de répondre avec des données préparées d'avance."],
-      "fact": "Les outils de faux serveurs HTTP appellent d'ailleurs « stubs » leurs réponses programmées."
-    }
+    {"answer": "CACHE", "clue": "`@DirtiesContext` retire le contexte Spring du ___ : le test suivant le recrée.", "alt": ["`jest --no-___` : tester sans réutiliser les fichiers déjà transformés."], "fact": "Spring réutilise le contexte d'un test à l'autre tant que sa configuration ne change pas."},
+    {"answer": "MUTATOR", "clue": "`pom.xml` de PIT : `<___>CONDITIONALS_BOUNDARY</___>` choisit le défaut injecté.", "alt": ["Rapport PIT : `Active ___s` liste les règles qui ont altéré le bytecode."], "fact": "PIT modifie le bytecode compilé : vos fichiers sources ne changent jamais."},
+    {"answer": "SCENARIO", "clue": "Fichier `.feature` : `___: payer un panier vide`, puis `Given`, `When`, `Then`.", "alt": ["Script k6 : `exec.___.name` donne le nom du parcours de charge en cours."], "fact": "Avec `Scenario Outline`, Cucumber rejoue les mêmes étapes pour chaque ligne d'`Examples`."},
+    {"answer": "STORE", "clue": "Extension JUnit : `context.get___(NAMESPACE).put(\"debut\", System.nanoTime());`", "alt": ["Redux, état neuf par test : `const s = configure___({ reducer });`"], "fact": "Une extension JUnit ne devrait pas garder d'état dans ses champs : le `Store` est fait pour ça."},
+    {"answer": "LATENCY", "clue": "Toxiproxy ralentit la base : `toxics().___(\"lent\", DOWNSTREAM, 2000);`", "alt": ["Grafana : débit stable, mais le p99 passe de 80 ms à 3 s. En anglais : « high ___ »."], "fact": "La moyenne cache les requêtes lentes : on surveille plutôt les percentiles p95 ou p99."},
+    {"answer": "TOHAVETEXT", "clue": "`await expect(page.locator('h1')).___('Panier');` (contenu complet)", "alt": ["Assertion Playwright qui réessaie : `expect(page.getByRole('status')).___('Payé')`."], "fact": "Avec une chaîne, cette assertion exige tout le contenu ; `toContainText` se contente d'un morceau."},
+    {"answer": "GRAPH", "clue": "Test en N+1 : `@NamedEntity___` liste les relations à charger d'un coup.", "alt": ["`gradle.task___.whenReady {}` : voir si `test` figure parmi les tâches prévues."], "fact": "Gradle construit tout le graphe des tâches avant d'en exécuter la première."},
+    {"answer": "GLUE", "clue": "`junit-platform.properties` : `cucumber.___=com.shop.steps`", "alt": ["Cucumber dit `Undefined step` : le package des steps manque dans l'option `--___`."], "fact": "Le nom vient de la « colle » qui relie chaque phrase Gherkin à une méthode Java."},
+    {"answer": "CLASSES", "clue": "ArchUnit : `___().that().resideInAPackage(\"..domain..\")`", "alt": ["`junit.jupiter.execution.parallel.mode.___.default=concurrent`"], "fact": "Une règle ArchUnit s'exécute comme un test ordinaire et analyse le bytecode."},
+    {"answer": "SLICE", "clue": "Spring Data, sans total : `___<Order> s = repo.findByStatus(PAID, pageable);`", "alt": ["`@WebMvcTest` ne charge que la couche web : c'est un « test ___ » de Spring Boot."], "fact": "Contrairement à `Page`, `Slice` évite la requête `count` et sait seulement s'il y a une suite."},
+    {"answer": "ROUTE", "clue": "`await page.___('**/api/users', r => r.fulfill({ json: [] }));`", "alt": ["Test Playwright sans backend : intercepter l'URL avec `context.___()`."], "fact": "Une requête interceptée reste en attente tant qu'on n'appelle pas `fulfill`, `continue` ou `abort`."},
+    {"answer": "EQUIVALENT", "clue": "Dans `for (i = 0; i < 10; i++)`, le mutant `i != 10` est intuable : « ___ mutant ».", "alt": ["`x * 1` muté en `x / 1` survit à tous les tests : « ___ mutant »."], "fact": "Décider automatiquement si un mutant se comporte comme l'original est indécidable en général."},
+    {"answer": "LOCK", "clue": "JUnit en parallèle : `@Resource___(Resources.SYSTEM_PROPERTIES)`", "alt": ["`npm ci` échoue : `package-___.json` diverge de `package.json`."], "fact": "Deux threads qui prennent deux verrous dans l'ordre inverse peuvent s'interbloquer."},
+    {"answer": "PATCH", "clue": "pytest : `@___(\"app.mailer.send\")` remplace l'envoi réel le temps du test.", "alt": ["Modifier un seul champ : `await request.___('/api/users/1', { data: { name: 'Ada' } });`"], "fact": "En Python, on remplace le nom là où il est utilisé, pas forcément là où il est défini."},
+    {"answer": "USERS", "clue": "Gatling : `setUp(scn.injectOpen(atOnce___(50)))`", "alt": ["k6 affiche `vus: 50`, soit 50 « virtual ___ » en parallèle."], "fact": "Un utilisateur virtuel sans temps de pause envoie bien plus de requêtes qu'un humain."},
+    {"answer": "WATCH", "clue": "`jest --___` relance les tests liés aux fichiers modifiés.", "alt": ["`npx tsc --___` reste actif et recompile à chaque sauvegarde."], "fact": "Par défaut, ce mode de Jest s'appuie sur Git pour savoir quels fichiers ont changé."},
+    {"answer": "NULLAWAY", "clue": "Options Error Prone du build : `-Xep:___:ERROR`", "alt": ["`error: [___] dereferenced expression cart is @Nullable`"], "fact": "Cet outil d'Uber vérifie à la compilation les risques de `NullPointerException`."},
+    {"answer": "CHAOS", "clue": "`application.properties` : `___.monkey.enabled=true`", "alt": ["`___ Mesh` tue des pods au hasard pour vérifier que le service tient."], "fact": "Netflix a popularisé la pratique avec Chaos Monkey, qui arrête des instances en production."},
+    {"answer": "NEXT", "clue": "Mockito, `ResultSet` à une ligne : `when(rs.___()).thenReturn(true, false);`", "alt": ["`(Pdb) ___` : exécuter la ligne sans entrer dans la fonction appelée."], "fact": "Dans `pdb`, `step` entre dans la fonction appelée alors que `next` la franchit."},
+    {"answer": "SCORE", "clue": "PIT : `Generated 40 mutations Killed 30 (75%)`. Ces 75 % : le « mutation ___ ».", "alt": ["Rapport Lighthouse en JSON : `categories.performance.___` vaut `0.92`."], "fact": "Une couverture de 100 % peut cacher un faible taux de mutants tués si les assertions manquent."},
+    {"answer": "FIXTURE", "clue": "`@pytest.___` au-dessus de `def db():` pour l'injecter dans les tests.", "alt": ["Angular : `const ___ = TestBed.createComponent(CartComponent);`"], "fact": "Dans pytest, un test demande ce dont il a besoin simplement en nommant un paramètre."},
+    {"answer": "TRACING", "clue": "`await context.___.start({ screenshots: true, snapshots: true });`", "alt": ["Spring Boot : `management.___.sampling.probability=1.0`"], "fact": "Un identifiant de trace commun permet de suivre une requête d'un service à l'autre."},
+    {"answer": "ENABLEDIF", "clue": "JUnit : `@___(\"isLinux\") @Test void droits() {}`", "alt": ["Condition externe : `@___(\"com.shop.Env#isCi\")` décide si le test s'exécute."], "fact": "La méthode nommée doit renvoyer un booléen ; si elle répond `false`, le test est ignoré."},
+    {"answer": "ACCESS", "clue": "JUnit : `mode = Resource___Mode.READ` laisse les lecteurs tourner en parallèle.", "alt": ["Log d'un test de rôles : `403`, « ___ denied »."], "fact": "Un bon test de sécurité vérifie aussi ce qu'un rôle ne doit pas pouvoir faire."},
+    {"answer": "HOOK", "clue": "`.git/___s/pre-commit` lance les tests avant chaque commit.", "alt": ["React Testing Library : `const { result } = render___(() => useCart());`"], "fact": "Les scripts de `.git/hooks` ne sont pas versionnés : des outils comme Husky les partagent."},
+    {"answer": "DUMP", "clue": "Test figé : `jcmd 4242 Thread.____to_file t.txt`", "alt": ["Après `OutOfMemoryError`, ouvrir le « heap ___ » `.hprof` dans Eclipse MAT."], "fact": "Un fichier de mémoire peut contenir des mots de passe : partagez-le avec prudence."},
+    {"answer": "CONFTEST", "clue": "Fixtures partagées sans aucun import : pytest lit `tests/___.py`.", "alt": ["`fixture 'db' not found` : la déplacer dans `___.py` à la racine des tests."], "fact": "Un dossier peut avoir son propre fichier : ses fixtures valent pour lui et ses sous-dossiers."},
+    {"answer": "TIMEZONE", "clue": "Playwright : `test.use({ ___Id: 'Asia/Tokyo' });`", "alt": ["Test de date vert à Paris, rouge en CI : lancer la JVM avec `-Duser.___=UTC`."], "fact": "Entre 0 h et 1 h à Paris en hiver, la date en UTC est encore celle de la veille."},
+    {"answer": "TEXT", "clue": "`await page.getBy___('Payer').click();`", "alt": ["Playwright : `const noms = await page.locator('li').all___Contents();`"], "fact": "La recherche par contenu normalise les espaces, même avec l'option `exact`."},
+    {"answer": "VOLUME", "clue": "`docker compose down -v` efface aussi ce stockage : la base de test repart vide.", "alt": ["`___s: [\"./init:/docker-entrypoint-initdb.d\"]` : semer la base de test."], "fact": "Les données d'un volume survivent au conteneur : une base de test peut donc rester sale."},
+    {"answer": "DELTA", "clue": "`assertEquals(0.3, 0.1 + 0.2, 1e-9)` : comment JUnit nomme le 3e argument ?", "alt": ["« expected: <0.3> but was: <0.30000000000000004> » : quel paramètre manque ?"], "fact": "En binaire, 0,1 n'a pas d'écriture exacte, d'où ces écarts infimes entre deux `double`."},
+    {"answer": "PMD", "clue": "`mvn ___:check` échoue sur une variable locale inutilisée dans ton code Java", "alt": ["Analyseur statique Java livré avec CPD, son détecteur de copier-coller"], "fact": "Cet outil lit le code source, alors que SpotBugs analyse le bytecode compilé."}
+  ],
+  "layout": [
+    "4 7 down MUTATOR",
+    "7 5 across TRACING",
+    "6 9 down FIXTURE",
+    "9 9 across TEXT",
+    "9 12 down TOHAVETEXT",
+    "14 8 across SCORE",
+    "13 10 down VOLUME",
+    "13 8 down USERS",
+    "17 4 across CHAOS",
+    "11 6 down NULLAWAY",
+    "14 4 down WATCH",
+    "15 0 across DELTA",
+    "15 0 down DUMP",
+    "18 0 across PATCH",
+    "18 9 across NEXT",
+    "16 8 across ROUTE",
+    "11 8 across GRAPH",
+    "0 5 down CONFTEST",
+    "0 0 across LATENCY",
+    "0 1 down ACCESS",
+    "2 4 across ENABLEDIF",
+    "0 10 down PMD",
+    "1 8 down GLUE",
+    "4 5 across TIMEZONE",
+    "9 2 down EQUIVALENT",
+    "12 0 across SLICE",
+    "5 1 across STORE",
+    "9 0 across SCENARIO",
+    "8 4 down CACHE",
+    "6 0 down CLASSES",
+    "4 3 down HOOK",
+    "7 0 across LOCK"
   ]
 }

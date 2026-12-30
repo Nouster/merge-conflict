@@ -1,10 +1,11 @@
 // #405 La progression de l'appareil ↔ le document sauvegardé (#404). localStorage reste la copie de travail :
 // `collect` la lit d'un bloc, `apply` y écrit une sauvegarde fusionnée. Les clés sont celles des modules qui les gèrent.
+import { loadDefis, saveDefis } from "./defis";
 import { parseDefis } from "./defiscore";
 import { IS_DEVELOP } from "./env";
 import type { HotfixState } from "./hotfixcore";
 import { applyPrefs, getPrefs, setPrefs } from "./settings";
-import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
+import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
 import { storedSetup, writeStoredSetup } from "./setupkit";
 import { applyExams, applyPaused, clearGridSaves, collectPaused, loadHistory, loadRefusals, saveHistory, syncPointsSeen } from "./storage";
@@ -41,7 +42,7 @@ export function collect(): SaveDoc {
   const profile = obj(get("profile:v1"));
   const prefs = getPrefs();
   const help = obj(get("onboarding:v1"));
-  const defis = parseDefis(get("defis:v1"));
+  const defis = loadDefis();
   // Un choix jamais daté (fait avant la synchro) part avec la date 0, et seulement s'il n'est pas à sa valeur par défaut
   const choice = <T>(key: StampKey, v: T, isDefault: boolean): Latest<T> | undefined => (key in stamps ? { v, at: stamps[key] } : isDefault ? undefined : { v, at: 0 });
   const name = typeof profile.name === "string" ? profile.name : "";
@@ -69,6 +70,7 @@ export function collect(): SaveDoc {
     words: get("word-history:v1"),
     grade: Number(rawText("grade-seen:v2") ?? -1),
     cards: defis.cards,
+    counts: defis.counts,
     cardHints: { hinted: defis.hinted, failNoted: defis.failNoted },
     hotfix: get("hotfix:v1"),
     seen: {
@@ -79,7 +81,6 @@ export function collect(): SaveDoc {
       titles: get("titles-seen:v1"),
       merges: get("ngraph-merged:v1"),
       full: get("notions-full:v1"),
-      stickers: get("badges-seen:v1"),
     },
     init: help.init,
     choices,
@@ -112,13 +113,12 @@ export function apply(doc: SaveDoc) {
   writeJson("notions-read:v1", doc.read);
   writeJson("word-history:v1", doc.words);
   writeText("grade-seen:v2", String(doc.grade));
-  writeJson("defis:v1", { cards: doc.cards, tested: Object.values(doc.cards).filter((c) => c.tested).length, bonus: saveBonus(doc), ...doc.cardHints });
+  saveDefis(parseDefis({ cards: doc.cards, counts: doc.counts, me: loadDefis().me, ...doc.cardHints })); // l'appareil garde son identifiant
   if (doc.hotfix) writeJson("hotfix:v1", doc.hotfix satisfies HotfixState);
   writeJson("tracks:v1", doc.seen.tracks);
   writeJson("titles-seen:v1", doc.seen.titles);
   writeJson("ngraph-merged:v1", doc.seen.merges);
   writeJson("notions-full:v1", doc.seen.full);
-  writeJson("badges-seen:v1", doc.seen.stickers);
 
   const c = doc.choices;
   const profile = obj(get("profile:v1"));
@@ -147,7 +147,8 @@ export const joining = (local: SaveDoc, account: SaveDoc): SaveDoc => ({
 /** #406 « Garder seulement mon compte » : la progression de l'appareil laisse la place à celle du compte. */
 export function replaceBy(doc: SaveDoc) {
   clearGridSaves();
-  for (const name of ["profile:v1", "hotfix:v1", "home-seen:v1", "head-shown:v1", "folds:v1"]) removeKey(name);
+  // #684 les compteurs partent avec l'identifiant de l'appareil : il en prend un nouveau, ses prochaines réponses comptent toutes
+  for (const name of ["defis:v1", "defis:v2", "profile:v1", "hotfix:v1", "home-seen:v1", "folds:v1"]) removeKey(name);
   apply(doc);
   forgetSync();
 }

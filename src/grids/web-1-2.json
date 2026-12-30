@@ -5,212 +5,428 @@
   "grid": 2,
   "title": "Lire une URL",
   "branch": "docs/liens",
-  "dense": true,
-  "width": 10,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "ADRESSE",
-    "clue": "Ce qu'une URL donne au navigateur : où trouver une ressource sur le Web.",
-    "fact": "Avant le Web, Tim Berners-Lee voulait déjà qu'un document puisse être désigné par une seule ligne de texte.",
+    "answer": "ADDRESS",
+    "clue": "Ce qu'on tape dans la barre du navigateur pour ouvrir une page",
+    "fact": "« URL » signifie Uniform Resource Locator : une adresse qui indique où trouver la ressource.",
     "cells": [
       [
-        5,
-        3
-      ],
-      [
-        10,
-        1
-      ],
-      [
-        9,
+        7,
         9
       ],
       [
-        15,
+        17,
+        0
+      ],
+      [
+        1,
         5
+      ],
+      [
+        17,
+        12
       ],
       [
         8,
-        5
+        1
       ],
       [
-        9,
+        14,
+        8
+      ],
+      [
+        13,
         3
-      ],
-      [
-        3,
-        7
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 6,
-      "answer": "HTTP",
-      "clue": "Les lettres avant `://` dans la plupart des adresses du Web.",
-      "alt": [
-        "Sans le S, les échanges passent en clair sur le réseau."
-      ],
-      "fact": "Sa première version, en 1991, ne connaissait qu'une seule méthode : GET."
-    },
-    {
       "number": 4,
       "dir": "across",
-      "row": 3,
+      "row": 1,
       "col": 2,
-      "answer": "POURCENT",
-      "clue": "Le caractère qui commence chaque code d'échappement dans une URL.",
+      "answer": "SUBDOMAIN",
+      "clue": "Préfixe placé devant un domaine, comme `api` dans api.exemple.fr",
       "alt": [
-        "Symbole de `%2F`, `%3F` ou `%26` au milieu d'une adresse."
+        "Nom placé devant le domaine principal, comme `blog` ou `www`"
       ],
-      "fact": "Lui-même doit s'écrire `%25` quand on veut le garder tel quel."
+      "fact": "Le `www` d'une adresse est une convention : rien ne l'impose techniquement."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "ABSOLUE",
-      "clue": "Se dit d'une URL complète, de `https://` jusqu'au chemin.",
+      "row": 3,
+      "col": 1,
+      "answer": "VALUE",
+      "clue": "Contenu d'un attribut HTML, ou donnée associée à une clé",
       "alt": [
-        "`https://exemple.fr/livres` en est une ; `/livres` n'en est pas une."
+        "Donnée stockée sous une clé dans un objet JSON"
       ],
-      "fact": "On la préfère dans un e-mail : il n'y a pas de page autour pour compléter."
+      "fact": "En JSON, une valeur peut être un objet entier, avec ses propres clés et valeurs."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "URL",
-      "clue": "Uniform Resource Locator : l'adresse tapée dans la barre du navigateur.",
-      "alt": [
-        "Domaine, chemin et paramètres : elle les réunit tous en une ligne."
-      ],
-      "fact": "Tim Berners-Lee a regretté les deux barres après `http:`, inutiles selon lui."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 9,
-      "col": 5,
-      "answer": "DNS",
-      "clue": "Il traduit `exemple.fr` en adresse IP avant même que la requête parte.",
-      "alt": [
-        "Système de noms qui transforme un domaine lisible en numéro de machine."
-      ],
-      "fact": "Les réponses sont gardées en cache un temps fixé, le TTL."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 11,
+      "row": 3,
       "col": 7,
-      "answer": "GET",
-      "clue": "Méthode utilisée quand on tape une adresse et qu'on appuie sur Entrée.",
+      "answer": "DECODE",
+      "clue": "Retrouver le texte d'origine à partir d'une suite comme `%C3%A9`",
       "alt": [
-        "Ses paramètres voyagent dans l'adresse, après le `?`."
+        "Opération inverse de l'encodage, qui rétablit les caractères"
       ],
-      "fact": "Une requête de ce type peut être mise en cache et rejouée sans danger."
+      "fact": "`decodeURIComponent` ne transforme pas le `+` en espace : il reste un plus, alors que les formulaires le traduisent en espace."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "USER",
+      "clue": "Identifiant placé avant le @ dans une URL, avant le nom d'hôte",
+      "alt": [
+        "Nom d'utilisateur qui précède le mot de passe dans une URL"
+      ],
+      "fact": "Dans `https://alice@exemple.fr`, « alice » n'est pas un sous-domaine : le @ le sépare de l'hôte."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "RECORD",
+      "clue": "Entrée d'une zone DNS, comme A, MX ou TXT",
+      "alt": [
+        "Ligne de configuration DNS avec un nom, un type, une valeur et un TTL"
+      ],
+      "fact": "Un enregistrement TXT peut contenir une preuve de propriété de domaine, utilisée par des services tiers."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "RELATIVE",
-      "clue": "Se dit de `../images/logo.png` : une URL qui dépend de la page où elle est écrite.",
+      "row": 6,
+      "col": 4,
+      "answer": "ZONE",
+      "clue": "Morceau de l'espace DNS confié à un serveur faisant autorité",
       "alt": [
-        "Adresse incomplète, complétée par le navigateur à partir de la page courante."
+        "Ensemble des enregistrements qu'un serveur DNS administre pour un domaine"
       ],
-      "fact": "Pratique dans un site : on peut le déplacer sans réécrire tous les liens."
+      "fact": "Le numéro de série d'une zone (SOA) doit augmenter à chaque modification, pour que les copies se mettent à jour."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 15,
-      "col": 0,
-      "answer": "FRAGMENT",
-      "clue": "`#avis` à la fin d'une adresse : il désigne une section de la page.",
+      "row": 7,
+      "col": 7,
+      "answer": "SEARCH",
+      "clue": "Méthode HTTP de WebDAV qui envoie une requête de recherche au serveur",
       "alt": [
-        "La partie après `#` : le navigateur la garde pour lui, le serveur ne la reçoit jamais."
+        "Méthode HTTP (RFC 5323) pour chercher des ressources, peu répandue"
       ],
-      "fact": "Les applis d'une seule page s'en servent souvent pour leurs écrans, comme `#/profil`."
+      "fact": "SEARCH ne fait pas partie du cœur de HTTP : elle vient de l'extension WebDAV, RFC 5323."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "REDIRECT",
+      "clue": "Réponse 3xx qui envoie le navigateur vers une autre adresse",
+      "alt": [
+        "Changement d'adresse signalé par un code 301 ou 302"
+      ],
+      "fact": "Un code 301 peut être mis en cache : le navigateur ira directement à la nouvelle adresse la fois suivante."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "PERMALINK",
+      "clue": "Adresse fixe et durable d'un article de blog ou d'une page",
+      "alt": [
+        "Lien stable qui pointe toujours vers le même contenu, même republié"
+      ],
+      "fact": "Certains blogs gardent une ancienne adresse par article depuis des années, grâce aux redirections 301."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 9,
+      "answer": "KEY",
+      "clue": "Identifiant d'une entrée dans un dictionnaire ou un objet JSON",
+      "alt": [
+        "Nom d'un champ dans une paire clé/valeur ou un objet JSON"
+      ],
+      "fact": "En JSON, une clé doit être entre guillemets doubles, jamais entre guillemets simples."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "TLD",
+      "clue": "Dernière partie d'un nom de domaine, comme fr, com ou org",
+      "alt": [
+        "Extension de nom de domaine gérée par l'IANA, p. ex. .net"
+      ],
+      "fact": "La racine DNS n'a pas de nom : le point final de « exemple.fr. » désigne cette racine."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "SLASH",
+      "clue": "Barre oblique qui sépare les dossiers d'un chemin d'URL",
+      "alt": [
+        "Caractère « / » qui sépare les segments d'un chemin"
+      ],
+      "fact": "En anglais, le « / » s'appelle slash, et le « \\ » inversé backslash."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 13,
+      "col": 8,
+      "answer": "ASCII",
+      "clue": "Jeu de caractères auquel une URL est limitée : le reste passe en `%XX`.",
+      "alt": [
+        "Un domaine accentué est converti en Punycode pour tenir dans ce jeu de caractères."
+      ],
+      "fact": "Le caractère « A » a le code 65 en ASCII, et « a » le code 97."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 4,
+      "answer": "ROUTE",
+      "clue": "Correspondance entre une URL demandée et le code qui la traite",
+      "alt": [
+        "Règle d'un framework qui associe un chemin à un contrôleur"
+      ],
+      "fact": "Dans Express, `:id` est capturé dans une route et lisible dans `req.params`."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 15,
+      "col": 10,
+      "answer": "DOT",
+      "clue": "Point qui sépare les étiquettes d'un nom de domaine, comme dans `exemple.fr`",
+      "alt": [
+        "Séparateur des étiquettes d'un domaine, comme le point de `api.exemple.fr`"
+      ],
+      "fact": "Dans un nom de domaine, le plus général est à droite : on lit de droite à gauche."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 2,
+      "answer": "EXTENSION",
+      "clue": "Suffixe après le dernier point d'un nom de fichier, comme `.html`",
+      "alt": [
+        "Partie qui indique le type d'un fichier, comme `.css` ou `.png`"
+      ],
+      "fact": "Dans `archive.tar.gz`, seule la dernière partie, `.gz`, est l'extension."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "ESCAPE",
+      "clue": "Mettre un caractère spécial sous une forme sûre, p. ex. `&lt;` en HTML",
+      "alt": [
+        "Protéger un signe pour qu'il soit lu comme du texte, pas comme du code"
+      ],
+      "fact": "Le caractère `%` lui-même doit être écrit `%25` dans une URL."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 9,
-      "answer": "PORT",
-      "clue": "`:8080` dans une adresse : le numéro du service visé sur la machine.",
+      "col": 8,
+      "answer": "NAME",
+      "clue": "Clé sous laquelle la valeur d'un champ de formulaire est envoyée au serveur",
       "alt": [
-        "Absent de l'adresse, il vaut 443 pour un site sécurisé."
+        "Attribut qui donne le nom d'un champ, clé de la donnée envoyée"
       ],
-      "fact": "Les numéros sous 1024 demandent souvent des droits d'administrateur sur Linux."
+      "fact": "Un bouton `<input type=\"submit\">` n'envoie son name et sa value que s'il a été cliqué."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "LOCALHOST",
-      "clue": "Nom qui désigne sa propre machine : `___:8080` pendant le développement.",
+      "row": 0,
+      "col": 12,
+      "answer": "HOME",
+      "clue": "Bouton ou logo « ___ » : il ramène à la page d'accueil d'un site.",
       "alt": [
-        "Il pointe toujours vers 127.0.0.1 : la requête ne quitte pas l'ordinateur."
+        "Touche du clavier qui ramène le navigateur tout en haut de la page."
       ],
-      "fact": "« There's no place like 127.0.0.1 » : une blague de développeurs imprimée sur des tee-shirts."
+      "fact": "L'expression « home page » désignait d'abord la page ouverte au démarrage du navigateur."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 5,
+      "row": 3,
       "col": 5,
-      "answer": "SOUSDOMAINE",
-      "clue": "`api` dans `api.exemple.fr` : une partie du nom placée devant le domaine.",
+      "answer": "ENCODE",
+      "clue": "`___URIComponent()` rend un texte sûr à placer dans une URL.",
       "alt": [
-        "`www`, `blog` ou `shop` devant le nom principal d'un site."
+        "Transformer un espace en `%20` pour bâtir une adresse web (verbe anglais)."
       ],
-      "fact": "Le propriétaire du domaine en crée autant qu'il veut, sans rien racheter."
+      "fact": "Le caractère espace devient `%20` dans une URL, mais `+` dans un formulaire HTML encodé."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
-      "row": 6,
+      "row": 3,
+      "col": 11,
+      "answer": "DIRECTORY",
+      "clue": "Dossier du système de fichiers, désigné dans une URL par `/blog/`",
+      "alt": [
+        "Conteneur de fichiers et de sous-dossiers, comme `images/`"
+      ],
+      "fact": "Sur beaucoup de serveurs, `/blog` redirige vers `/blog/` : le slash final compte."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
       "col": 1,
-      "answer": "ENCODAGE",
-      "clue": "`%20` à la place d'une espace dans une adresse : c'est son rôle.",
+      "answer": "SCHEME",
+      "clue": "Début d'une URL avant « : », comme https ou mailto",
       "alt": [
-        "Transformer les caractères interdits d'une URL en `%` suivi de deux chiffres hexadécimaux."
+        "Premier élément d'une URL, qui indique comment obtenir la ressource"
       ],
-      "fact": "« é » devient `%C3%A9` : ses deux octets en UTF-8."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 8,
-      "col": 9,
-      "answer": "PROTOCOLE",
-      "clue": "`https` dans `https://exemple.fr` : la façon dont client et serveur vont se parler.",
-      "alt": [
-        "Partie d'une adresse placée avant `://`."
-      ],
-      "fact": "`ftp`, `mailto` ou `file` en sont d'autres : chacun dit comment ouvrir la ressource."
+      "fact": "Le schéma `mailto:` ouvre souvent le client mail, et `tel:` l'application téléphone."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 9,
+      "row": 5,
       "col": 7,
-      "answer": "SEGMENT",
-      "clue": "`livres` puis `42` dans `/livres/42` : chaque morceau du chemin entre deux `/`.",
+      "answer": "REST",
+      "clue": "Style d'architecture d'API qui expose des ressources via des URL",
       "alt": [
-        "Morceau de chemin qui désigne souvent une collection, puis un élément."
+        "Principes d'API web sans état, fondés sur les méthodes HTTP"
       ],
-      "fact": "Un framework web lit chacun d'eux pour trouver le bon code à appeler."
+      "fact": "Roy Fielding a défini REST dans sa thèse de doctorat, en 2000."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "CNAME",
+      "clue": "Enregistrement DNS qui donne un alias vers un autre nom de domaine",
+      "alt": [
+        "Enregistrement DNS qui pointe un nom vers un autre nom, pas vers une IP"
+      ],
+      "fact": "Un CNAME ne contient jamais d'adresse IP : il pointe toujours vers un autre nom."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "CHILD",
+      "clue": "Nœud imbriqué sous un autre nœud du DOM, ou sous-élément",
+      "alt": [
+        "Élément contenu directement dans un autre, comme un `li` dans un `ul`"
+      ],
+      "fact": "Un simple saut de ligne entre deux balises crée un nœud texte, donc un childNode."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "PASSWORD",
+      "clue": "Secret qui prouve l'identité, à ne jamais mettre dans une URL",
+      "alt": [
+        "Mot secret saisi pour s'authentifier, stocké haché côté serveur"
+      ],
+      "fact": "Le sel d'un hachage empêche deux mots de passe identiques d'avoir la même empreinte stockée."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "RELATIVE",
+      "clue": "URL sans schéma ni hôte, résolue par rapport à la page courante",
+      "alt": [
+        "Chemin qui part de la page courante, comme `../img/a.png`"
+      ],
+      "fact": "Dans `../img/a.png`, le `..` remonte d'un dossier par rapport à la page courante."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "AUTHORITY",
+      "clue": "Partie de l'URL après « // », avec identifiant, hôte et port",
+      "alt": [
+        "Bloc qui contient l'hôte, et parfois l'utilisateur et le port d'une URL"
+      ],
+      "fact": "Le navigateur masque le port 443 en HTTPS, car c'est le port par défaut de ce protocole."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "ENCODING",
+      "clue": "Règle qui transforme du texte en octets, comme UTF-8 ou Latin-1",
+      "alt": [
+        "Convention qui relie chaque caractère à une suite d'octets"
+      ],
+      "fact": "En UTF-8, « é » occupe deux octets, alors que « A » n'en occupe qu'un."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 8,
+      "answer": "CASE",
+      "clue": "Les noms d'en-têtes HTTP l'ignorent : ils sont « ___-insensitive ».",
+      "alt": [
+        "`kebab-___` : le style des URL lisibles, comme `/mon-article`."
+      ],
+      "fact": "En HTTP/2, les noms d'en-têtes doivent même être envoyés en minuscules."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "HISTORY",
+      "clue": "Liste des pages visitées, accessible avec le bouton retour",
+      "alt": [
+        "Pile des pages précédentes, gérée par l'API du navigateur"
+      ],
+      "fact": "`history.pushState` peut changer l'URL affichée sans aucune requête vers le serveur."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 6,
+      "answer": "URN",
+      "clue": "Type d'URI qui nomme une ressource sans dire où la trouver",
+      "alt": [
+        "Nom pérenne d'une ressource, indépendant de son emplacement"
+      ],
+      "fact": "Une ressource peut garder le même URN même si elle change de serveur."
     }
   ]
 }

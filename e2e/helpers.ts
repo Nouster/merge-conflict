@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
 import type { Grid, Word } from "../src/types";
+import { pickHoles } from "../src/holecore";
 
 const gridDir = join(process.cwd(), "src", "grids");
 
@@ -49,6 +50,19 @@ export const loadGridK = (theme: string, level: number, k: number): Grid =>
 export const ordered = (g: Grid): Word[] =>
   [...g.words].sort((a, b) => (a.dir === b.dir ? a.number - b.number : a.dir === "across" ? -1 : 1));
 
+/** Ordre de jeu : la liste des indices, le mot verrouillé (#601) en dernier, une fois ses mots-clés trouvés */
+/** Premier mot sans lettre de départ (#652) ni case dorée (qui a son propre son) : pour compter les frappes ou placer une faute à une case précise. */
+export const unaided = (g: Grid): Word => unaidedAll(g)[0];
+export const unaidedAll = (g: Grid): Word[] => {
+  const busy = new Set([...pickHoles(g).cells, ...g.mystery.cells.map((c) => c.join())]);
+  return ordered(g).filter((w) => ![...w.answer].some((_, i) => busy.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)));
+};
+
+export const playable = (g: Grid): Word[] => {
+  const locked = g.lock && g.words[g.lock.word];
+  return locked ? [...ordered(g).filter((w) => w !== locked), locked] : ordered(g);
+};
+
 export async function open(page: Page, g: Grid) {
   await page.goto(`./#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`); // #288 grille k d'un niveau : #/poo/1/2
   await expect(page.locator(".grid")).toBeVisible();
@@ -60,7 +74,10 @@ export const cell = (page: Page, r: number, c: number) =>
 /** Sélectionne un mot et place le curseur sur sa première case. */
 export async function selectWord(page: Page, g: Grid, w: Word) {
   const idx = ordered(g).indexOf(w);
-  await page.locator(".clue-list li").nth(idx).click();
+  // Au doigt les listes sont masquées : on déclenche la sélection sans passer par l'affichage
+  const li = page.locator(".clue-list li").nth(idx);
+  if (await li.isVisible()) await li.click();
+  else await li.dispatchEvent("click");
   const first = cell(page, w.row, w.col);
   if (!(await first.evaluate((el) => el.classList.contains("selected")))) await first.click();
 }
@@ -76,7 +93,10 @@ export async function solveWord(page: Page, g: Grid, w: Word) {
   await page.keyboard.press("Enter");
 }
 
-/** #443 Un joker du panneau « Debug ◆ ». */
+/** #671 ◆ en main, dans la jauge du haut. */
+export const gems = (page: Page) => page.locator(".hc-tok .gems i.on");
+
+/** #443 Une aide du panneau « Debug ◆ ». */
 export async function joker(page: Page, name: "Lettre" | "Linter" | "Mot") {
   await page.locator(".dbg-btn").click();
   await page.locator(".dbg-item", { hasText: name }).click();
@@ -92,31 +112,55 @@ export async function openMerge(page: Page) {
   }).toPass();
 }
 
+/** #732 Tape le mot à trous : seules les cases sans lettre dorée déjà posée. */
+export async function typeGaps(page: Page, answer: string) {
+  const given = await page.locator(".merge-bar .slot").evaluateAll((els) => els.map((e) => e.classList.contains("given")));
+  await page.keyboard.type([...answer].filter((_, i) => !given[i]).join(""));
+}
+
+/** #723 Presse « Merge pull request » (un appui dans les 600 premières ms est ignoré). */
+export async function pressMerge(page: Page) {
+  const go = page.locator(".pr-go"), enabled = page.locator(".pr-go:enabled");
+  let pressed = false;
+  await expect(async () => {
+    if (pressed && !(await enabled.count())) return; // machine lente : l'appui d'avant a compté après les 100 ms
+    await go.click({ timeout: 1000 });
+    pressed = true;
+    // Animations réduites : la carte part tout de suite
+    await expect(enabled).toHaveCount(0, { timeout: 100 });
+  }).toPass({ timeout: 40_000 }); // grille validée : la carte arrive après la vague et les cascades
+}
+
 /**
- * Propose un merge final avec les touches du jeu ; après un refus, revient à la grille.
- * Trouvé avant la fin : attend que la carte du merge final se soit refermée (`wait: false` pour la regarder).
+ * Propose un merge final avec les touches du jeu ; après un refus, revient à la grille. Accepté, presse « Merge pull request » (#723).
+ * Grille déjà validée (#732) : la carte s'ouvre seule, il ne reste qu'à presser. Trouvé avant la fin, attend que la main revienne (`wait: false` : non).
  */
 export async function guessMystery(page: Page, answer: string, { wait = true } = {}) {
-  await openMerge(page);
-  await page.keyboard.type(answer);
-  await page.keyboard.press("Enter");
-  const back = page.getByRole("button", { name: "Retour à la grille" });
-  if (await back.isVisible()) await back.click();
-  else if (wait && !(await page.locator(".checks-banner").count())) await expect(page.locator("html")).not.toHaveClass(/merge-cine/, { timeout: 15_000 });
+  await expect(page.locator(".clue-list li").first()).toBeAttached(); // grille affichée
+  const solved = await page.locator(".clue-list li:not(.done)").count() === 0;
+  if (!solved) {
+    await openMerge(page);
+    await typeGaps(page, answer);
+    await page.keyboard.press("Enter");
+    const back = page.getByRole("button", { name: "Retour à la grille" });
+    if (await back.isVisible()) return back.click();
+  }
+  await pressMerge(page);
+  if (wait && !solved) await expect(page.locator("html")).not.toHaveClass(/merge-cine/, { timeout: 15_000 });
 }
 
 /** Score affiché une fois son animation terminée (il défile jusqu'à sa vraie valeur). */
 export async function score(page: Page) {
   const el = page.locator(".stats .stat strong").first();
   await expect
-    .poll(async () => (await el.innerText()) === (await el.getAttribute("data-target")), { timeout: 8000 })
+    .poll(async () => (await el.innerText()).replace(/\s/g, "") === (await el.getAttribute("data-target")), { timeout: 8000 })
     .toBe(true);
-  return Number(await el.innerText());
+  return Number((await el.innerText()).replace(/\s/g, ""));
 }
 
 export const stat = async (page: Page, name: "score" | "erreurs") => {
   const text = await page.locator(".stats").innerText();
   // #203 sur téléphone, « erreurs » devient « ✗ »
-  const m = text.match(new RegExp(`${name === "erreurs" ? "(?:erreurs|✗)" : name}\\s+(-?\\d+)`));
-  return m ? Number(m[1]) : NaN;
+  const m = text.match(new RegExp(`${name === "erreurs" ? "(?:erreurs|✗)" : name}\\s+(-?\\d+(?:\u202f\\d{3})*)`));
+  return m ? Number(m[1].replace(/\s/g, "")) : NaN;
 };

@@ -1,8 +1,9 @@
 import { IS_DEVELOP } from "./env";
-import { examId, parseRefusals, pauseIsOver, type ExamSave, type Refusals } from "./examcore";
+import { examId, examOf, parseRefusals, pauseIsOver, type ExamSave, type Refusals } from "./examcore";
 import { testGrade } from "./testmode";
 import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
+import { afterGame, type Checks } from "./checkcore";
 import type { Result } from "./types";
 import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
@@ -15,7 +16,7 @@ import { stamp } from "./syncstate";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
 
 export interface Progress {
-  [gridId: string]: { best: number; stars: number; plays: number };
+  [gridId: string]: { best: number; plays: number } & Checks;
 }
 
 export function loadProgress(): Progress {
@@ -34,7 +35,7 @@ export function saveResult(gridId: string, r: Result, duel?: string): { newBest:
   const newBest = !prev || r.score > prev.best;
   p[gridId] = {
     best: Math.max(prev?.best ?? 0, r.score),
-    stars: Math.max(prev?.stars ?? 0, r.stars),
+    ...afterGame(prev, r),
     plays: (prev?.plays ?? 0) + 1,
   };
   try {
@@ -106,9 +107,8 @@ export function syncPointsSeen(after: Progress) {
 // HEAD : le dernier niveau lancé, affiché sur le git graph de l'accueil
 const HEAD_KEY = IS_DEVELOP ? "merge-conflict:develop:head:v1" : "merge-conflict:head:v1";
 
-// #319 Dernière grille jouée de chaque branche (pour changer de branche), et HEAD tel que l'accueil l'a montré (animation de déplacement)
+// #319 Dernière grille jouée de chaque branche
 const HEAD_BY_KEY = IS_DEVELOP ? "merge-conflict:develop:head-by:v1" : "merge-conflict:head-by:v1";
-const HEAD_SHOWN_KEY = IS_DEVELOP ? "merge-conflict:develop:head-shown:v1" : "merge-conflict:head-shown:v1";
 
 export function getHeadByTheme(): Record<string, string> {
   try {
@@ -118,14 +118,25 @@ export function getHeadByTheme(): Record<string, string> {
   }
 }
 
-/** HEAD montré par l'accueil la dernière fois, et le nouveau (« posKey ») : renvoie l'ancien. */
-export function takeHeadShown(now: string): string | null {
+// #671 Branches dont le départ du niveau 3 a déjà rappelé comment gagner des debugs ◆
+const DEBUG_HINT_KEY = IS_DEVELOP ? "merge-conflict:develop:debug-hint:v1" : "merge-conflict:debug-hint:v1";
+
+const debugHints = (): string[] => {
   try {
-    const was = localStorage.getItem(HEAD_SHOWN_KEY);
-    localStorage.setItem(HEAD_SHOWN_KEY, now);
-    return was;
+    const v: unknown = JSON.parse(localStorage.getItem(DEBUG_HINT_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
   } catch {
-    return null;
+    return [];
+  }
+};
+
+export const debugHintSeen = (theme: string) => debugHints().includes(theme);
+
+export function markDebugHint(theme: string) {
+  try {
+    localStorage.setItem(DEBUG_HINT_KEY, JSON.stringify([...new Set([...debugHints(), theme])]));
+  } catch {
+    /* navigation privée */
   }
 }
 
@@ -222,6 +233,33 @@ export function clearGridSave(gridId: string) {
 export function clearGridSaves() {
   writeSaves({});
   writeSavesAt({});
+}
+
+// #633 Barème des points en vigueur sur l'appareil : absent, les points gardés sont ceux d'un barème plus ancien
+const POINTS_SCALE_KEY = IS_DEVELOP ? "merge-conflict:develop:points-scale:v1" : "merge-conflict:points-scale:v1";
+export const POINTS_SCALE = 5;
+
+/**
+ * #633 Passage au barème v5, une seule fois par appareil : records, historique des points, classements en attente d'envoi
+ * et grilles en pause repartent de zéro (les anciens records dépassent le nouveau maximum). Notions, grades, checks,
+ * grilles finies et examens en pause restent. Rend vrai si le passage vient d'avoir lieu (les achats du Setup suivent, voir main.ts).
+ */
+export function resetPointsOnce(): boolean {
+  try {
+    if (localStorage.getItem(POINTS_SCALE_KEY) === String(POINTS_SCALE)) return false;
+    const p = loadProgress();
+    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(Object.entries(p).map(([id, g]) => [id, { ...g, best: 0 }]))));
+    localStorage.setItem(HISTORY_KEY, "[]");
+    localStorage.setItem(POINTS_SEEN_KEY, "{}");
+    const kept = (id: string) => examOf(id) > 0 || id.startsWith(TEST);
+    writeSaves(Object.fromEntries(Object.entries(readSaves()).filter(([id]) => kept(id))) as Saves);
+    writeSavesAt(Object.fromEntries(Object.entries(readSavesAt()).filter(([id]) => kept(id))));
+    localStorage.removeItem(RUNS_KEY);
+    localStorage.setItem(POINTS_SCALE_KEY, String(POINTS_SCALE));
+    return true;
+  } catch {
+    return false; // navigation privée
+  }
 }
 
 // #550 Examens de promotion refusés. La clé existe dès la première visite avec les examens : son absence signale un joueur d'avant.
@@ -368,7 +406,7 @@ export function resetProgress() {
     localStorage.setItem(POINTS_SEEN_KEY, "{}");
     localStorage.removeItem(HEAD_KEY);
     localStorage.removeItem(HEAD_BY_KEY);
-    localStorage.removeItem(HEAD_SHOWN_KEY);
+    localStorage.removeItem(DEBUG_HINT_KEY);
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(SAVES_AT_KEY);
     localStorage.setItem(EXAMS_KEY, "{}");

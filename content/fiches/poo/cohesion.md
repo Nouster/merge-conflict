@@ -1,8 +1,8 @@
 ---
 mot: COHESION
 titre: Cohésion
-niveau: 3
-voir_aussi: [COUPLAGE, CLASSE, DELEGATION]
+niveau: 2
+voir_aussi: [COUPLING, CLASS]
 docs:
   - titre: Wikipédia – Cohésion (informatique)
     url: https://fr.wikipedia.org/wiki/Coh%C3%A9sion_(informatique)
@@ -21,7 +21,7 @@ defis:
 
 ## Définition
 
-La cohésion mesure **à quel point les éléments d'une classe travaillent ensemble vers un même but**. Une classe très cohésive a une seule responsabilité : ses méthodes utilisent les mêmes attributs et servent le même objectif. C'est le **S de SOLID** (principe de responsabilité unique).
+La cohésion mesure **à quel point les éléments d'une classe servent un même but**. Une classe cohésive a des méthodes et des attributs liés ; elle rejoint le **S de SOLID**.
 
 ## Analogie
 

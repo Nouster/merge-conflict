@@ -31,8 +31,8 @@ for (const level of [1, 2, 3]) {
     await expect(page.locator(".cf-resolved")).toBeVisible();
     await expect(page.locator(".cf-frame")).toHaveCount(0, { timeout: 3000 });
     await expect(page.locator(".clue-list li.done .cf-pill")).toHaveText("✓ resolved");
-    await expect(page.locator(".log .commit").first()).toContainText(`${w.answer} · conflict resolved`);
-    await expect(page.locator(".log .commit").first()).toContainText("fix(");
+    await expect(page.locator(".log .commit").first()).toContainText(w.answer); // #711 le mot corrigé arrive au-dessus de sa ligne CONFLICT
+    await expect(page.locator(".log li").nth(1)).toHaveClass(/conflict-log/);
   });
 }
 

@@ -2,7 +2,7 @@
 mot: RACE
 titre: Race condition
 niveau: 3
-voir_aussi: [SYNCHRONIZED, ATOMIC, THREADSAFE, VOLATILE]
+voir_aussi: [ATOMIC, THREADSAFE, VOLATILE]
 docs:
   - titre: Wikipédia – Situation de compétition
     url: https://fr.wikipedia.org/wiki/Situation_de_comp%C3%A9tition

@@ -5,6 +5,8 @@ import { sound } from "./audio";
 import { button } from "./button";
 import { ALL_GRIDS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
+import { stepToPlay } from "./graph";
+import { homeTile } from "./hometile";
 import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
 import { RETRY_NEED, badge, checkLine, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
 import { openFiche } from "./fiche";
@@ -15,10 +17,13 @@ import { fmtMmss, hash32, rng, shuffle } from "./hotfixcore";
 import { isNotionFound } from "./notions";
 import { octicon } from "./octicons";
 import { progressKey, type GameSave } from "./savecore";
-import { clearGridSave, currentRefusals, examSaveId, loadGridSave, saveGridState, saveRefusals } from "./storage";
+import { clearGridSave, currentRefusals, examSaveId, getHead, loadGridSave, loadProgress, saveGridState, saveRefusals } from "./storage";
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
 import { showWonWorld } from "./wonscreen";
+import { wonAt } from "./setupkit";
+import { afterExam, keepAfter } from "./examafter";
+import { switchButton } from "./examnext";
 
 /** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
 const LOSE_WAIT = 1100;
@@ -335,7 +340,17 @@ export class ExamRun {
       guard: true,
       onPress: () => {
         el.remove();
-        showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
+        // #690 Une grille attend : sans univers à montrer, la promotion y ramène (sinon c'est l'écran de l'univers)
+        const next = wonAt(i) ? null : afterExam();
+        if (!next) return showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
+        showPromotion(GRADES[i - 1], to, "", {
+          modal: true,
+          actions: (close) => {
+            const go = switchButton(next, true);
+            go.addEventListener("click", close);
+            return [go, homeTile({ onPress: () => { close(); location.hash = "#/"; } })];
+          },
+        });
       },
     });
     const el = examDialog("merged", `Examen ${to.name} réussi`, go.el, [
@@ -358,21 +373,25 @@ export class ExamRun {
     this.stopGame();
     const g = GRADES[this.i];
     sound.sfx("lose");
-    const go = button({ model: "primary", text: "git switch main", label: "Revenir aux grilles", guard: true, onPress: () => (location.hash = "#/") });
+    // #690 La grille qui attendait, réussi ou raté ; #718 sinon celle que l'accueil mettrait en avant
+    const next = afterExam() ?? stepToPlay(getHead(), loadProgress());
+    if (next) keepAfter(next);
+    const go = next ? switchButton(next, true) : null;
+    const home = homeTile({ onPress: () => (location.hash = "#/") });
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",
-        { class: "hf-pmr exam-w", type: "button", "aria-label": `${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, hotfix: true }) },
+        { class: "hf-pmr exam-w", type: "button", "aria-label": `git show ${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, hotfix: true }) },
         h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, "aria-hidden": "true" }),
-        h("span", { class: "hf-pmc" }, h("b", {}, w.answer), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
-        h("span", { class: "muted", "aria-hidden": "true" }, "›"),
+        h("span", { class: "hf-pmc" }, h("span", { class: "exam-wt" }, h("b", {}, w.answer), h("span", { class: "gitshow" }, "git show")), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
       );
-    examDialog("reverted", `Examen ${g.name} refusé`, go.el, [
+    examDialog("reverted", `Examen ${g.name} refusé`, go ?? home, [
       h("div", { class: "hf-prh" }, badge("reverted", "x", "Changes requested"), h("strong", { class: "hf-prt" }, `Examen ${g.name}`)),
       h("p", { class: "hf-prb hf-ko" }, h("span", { "aria-hidden": "true", html: octicon("x") }), `${why} · ${this.found}/${this.total} mots`),
       missed.length ? h("div", { class: "hf-pm" }, h("h3", {}, "## À revoir"), ...missed.map(row)) : null,
       h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${RETRY_NEED} grilles`), waitBar(this.i)),
-      go.el,
+      go,
+      home,
     ]);
   }
 }

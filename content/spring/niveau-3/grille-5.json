@@ -4,156 +4,71 @@
   "title": "Packager et déployer",
   "branch": "build/paquet",
   "seed": 115,
-  "dense": true,
-  "mystery": {
-    "answer": "LIVRAISON",
-    "clue": "Étape où l'application part du build vers l'endroit où elle tourne.",
-    "fact": "Boot embarque son serveur : un seul jar suffit à livrer une application web."
-  },
+  "mystery": {"answer": "BUILDPACK", "clue": "`spring-boot:build-image` sans Dockerfile : un « Paketo ___ » détecte Java", "fact": "Ce mécanisme est né chez Heroku avant de rejoindre la CNCF."},
   "words": [
-    {
-      "answer": "LAYER",
-      "clue": "Étage d'une image Docker : seul celui dont le contenu change est reconstruit et renvoyé.",
-      "alt": [
-        "Jar découpé en tranches (dépendances, code) : Docker réutilise celles inchangées."
-      ],
-      "fact": "Les dépendances changent rarement, le code souvent : on les range dans des étages séparés."
-    },
-    {
-      "answer": "BUILDPACK",
-      "clue": "Construit une image de conteneur sans Dockerfile : `./mvnw spring-boot:build-image`.",
-      "alt": [
-        "Technologie Paketo derrière `build-image` : détecte le projet et fabrique l'image."
-      ],
-      "fact": "L'image obtenue contient un JRE choisi et réglé pour les conteneurs."
-    },
-    {
-      "answer": "NATIVE",
-      "clue": "Image compilée en avance avec GraalVM : démarre en millisecondes, sans JVM à l'exécution.",
-      "alt": [
-        "Profil Maven `-P___` : compile l'application en exécutable sans JVM."
-      ],
-      "fact": "Les classes chargées par réflexion doivent être déclarées à la compilation."
-    },
-    {
-      "answer": "GRAALVM",
-      "clue": "Machine virtuelle et compilateur qui produisent un exécutable natif d'une appli Spring.",
-      "alt": [
-        "`native-image` en fait partie : il compile le bytecode en binaire."
-      ],
-      "fact": "La compilation est longue : on la garde pour la livraison, pas pour le développement."
-    },
-    {
-      "answer": "AOT",
-      "clue": "Compilation en avance : Spring analyse les beans au build au lieu du démarrage.",
-      "alt": [
-        "Phase `process-___` : génère le code de configuration avant l'exécution."
-      ],
-      "fact": "Elle fige certaines conditions : tout ne peut plus changer au démarrage."
-    },
-    {
-      "answer": "JIB",
-      "clue": "Plugin de Google qui construit et pousse une image de conteneur sans démon Docker.",
-      "alt": [
-        "`mvn compile ___:build` : produit l'image directement depuis Maven."
-      ],
-      "fact": "Il range dépendances et classes dans des couches séparées automatiquement."
-    },
-    {
-      "answer": "CONFIGMAP",
-      "clue": "Objet Kubernetes qui porte la configuration d'une application, en variables ou fichier.",
-      "alt": [
-        "Un fichier `application.yml` peut y être placé et lu sans reconstruire l'image."
-      ],
-      "fact": "Un changement ne met pas toujours l'application à jour : un redémarrage est souvent nécessaire."
-    },
-    {
-      "answer": "PROBE",
-      "clue": "Test régulier de Kubernetes pour savoir si le pod vit, peut servir ou a fini de démarrer.",
-      "alt": [
-        "Elle peut être de type `liveness`, `readiness` ou `startup`."
-      ],
-      "fact": "Celle de démarrage laisse le temps à une application lente avant de juger."
-    },
-    {
-      "answer": "FATJAR",
-      "clue": "Un seul jar exécutable qui contient l'application et toutes ses dépendances.",
-      "alt": [
-        "`java -jar app.jar` suffit : Boot sait lire les jars imbriqués."
-      ],
-      "fact": "Le plugin Boot de Maven ou Gradle le produit : un jar ordinaire n'est pas exécutable seul."
-    },
-    {
-      "answer": "DOCKERFILE",
-      "clue": "Fichier de recette d'une image : `FROM eclipse-temurin:21`, `COPY app.jar`, `ENTRYPOINT`.",
-      "alt": [
-        "Instructions lues de haut en bas, une couche par instruction."
-      ],
-      "fact": "L'ordre compte : une ligne modifiée invalide le cache de toutes celles qui suivent."
-    },
-    {
-      "answer": "EMBARQUE",
-      "clue": "Serveur intégré au jar : pas besoin d'en installer un sur la machine cible.",
-      "alt": [
-        "Tomcat inclus dans le jar : `java -jar` suffit."
-      ],
-      "fact": "Le même jar tourne partout où Java est installé."
-    },
-    {
-      "answer": "ARTEFACT",
-      "clue": "Le fichier produit par le build : `demo-0.0.1.jar` dans `target/`.",
-      "alt": [
-        "Livrable publié dans un dépôt Maven avec son groupId et sa version."
-      ],
-      "fact": "Une version en `SNAPSHOT` signale un artefact encore en développement."
-    },
-    {
-      "answer": "TOMCAT",
-      "clue": "Serveur HTTP intégré par défaut dans le jar de `spring-boot-starter-web`.",
-      "alt": [
-        "Il écoute sur le port 8080 tant qu'on ne change rien."
-      ],
-      "fact": "On peut le remplacer par Jetty ou Undertow en excluant le starter."
-    },
-    {
-      "answer": "LIVENESS",
-      "clue": "Sonde `/actuator/health/___` : un échec fait redémarrer le conteneur.",
-      "alt": [
-        "Question posée : « l'application est-elle vivante ? »."
-      ],
-      "fact": "Elle ne doit jamais dépendre d'un service externe."
-    },
-    {
-      "answer": "READINESS",
-      "clue": "Sonde `/actuator/health/___` : un échec retire le pod du trafic sans le redémarrer.",
-      "alt": [
-        "Question posée : « puis-je recevoir des requêtes ? »."
-      ],
-      "fact": "Elle passe à indisponible pendant l'arrêt en douceur."
-    },
-    {
-      "answer": "TAG",
-      "clue": "Étiquette d'une image : `boutique:1.0`, ce qui suit les deux-points.",
-      "alt": [
-        "`latest` en est une, déconseillée en production car elle bouge."
-      ],
-      "fact": "Une étiquette précise (`1.0`) garantit de redéployer exactement la même image."
-    },
-    {
-      "answer": "HEALTH",
-      "clue": "`/actuator/___` : l'endpoint que lisent les sondes de Kubernetes.",
-      "alt": [
-        "Résumé `UP` ou `DOWN` de la base, du disque et du reste."
-      ],
-      "fact": "Les groupes `liveness` et `readiness` en sont des sous-ensembles."
-    },
-    {
-      "answer": "PORT",
-      "clue": "`EXPOSE 8080` dans un Dockerfile documente ce numéro d'entrée du serveur.",
-      "alt": [
-        "Numéro sur lequel le conteneur écoute : 8080 par défaut avec Boot."
-      ],
-      "fact": "Un `EXPOSE` ne publie rien : c'est `-p` ou le service Kubernetes qui ouvre le passage."
-    }
+    {"answer": "DEPENDENCY", "clue": "Bloc Maven d'une bibliothèque : `<___><groupId>org.springframework</groupId></___>`", "alt": ["Bibliothèque externe que le projet déclare pour l'utiliser, que Maven télécharge"], "fact": "Maven télécharge aussi les dépendances des dépendances, dites transitives."},
+    {"answer": "DOWN", "clue": "Statut de `/actuator/health` pour un composant en panne : `{\"status\":\"___\"}`", "alt": ["État d'un composant injoignable ou en panne dans la réponse de santé"], "fact": "Un statut global en panne fait répondre HTTP 503 à la sonde de santé."},
+    {"answer": "STRING", "clue": "Type Java d'une chaîne de caractères : `___ nom = \"Ada\";`", "alt": ["Type de texte immuable en Java, noté entre guillemets doubles"], "fact": "Les chaînes Java sont immuables : une modification crée un nouvel objet."},
+    {"answer": "UPTIME", "clue": "Métrique Micrometer de durée de fonctionnement : `process.___`", "alt": ["Durée écoulée depuis le démarrage d'un processus, sans redémarrage"], "fact": "Cette durée se lit aussi dans l'endpoint /actuator/metrics."},
+    {"answer": "ONCLASS", "clue": "Condition qui active un bean si une classe est présente : `@Conditional___`", "alt": ["Annotation Spring Boot qui n'applique la configuration que si une classe existe"], "fact": "Ce mécanisme permet d'activer une configuration seulement si la bibliothèque est là."},
+    {"answer": "CARRIER", "clue": "Support qui transporte le contexte de trace : `propagator.inject(ctx, ___, setter)`", "alt": ["Objet, souvent une map d'en-têtes, qui véhicule des données entre deux processus"], "fact": "OpenTelemetry injecte le contexte de trace dans les en-têtes HTTP sortants."},
+    {"answer": "REMOVE", "clue": "Supprimer une entité gérée par le `EntityManager` : `em.___(user);`", "alt": ["Méthode JPA ou `List` qui retire un élément, là où SQL dit `DELETE`"], "fact": "En JPA, l'entité supprimée reste lisible en mémoire jusqu'à la fin de la transaction."},
+    {"answer": "CIRCUIT", "clue": "Disjoncteur qui coupe les appels vers un service défaillant : `@___Breaker`", "alt": ["Mécanisme qui passe en mode dégradé après plusieurs échecs consécutifs"], "fact": "Il repasse en test après un délai, puis referme le disjoncteur si l'appel réussit."},
+    {"answer": "CRAC", "clue": "Points de contrôle JVM pour restaurer une appli déjà démarrée : `-XX:___CheckpointTo`", "alt": ["Restauration d'une application JVM déjà démarrée, pour un démarrage quasi instantané"], "fact": "Spring Framework 6.1 sait déclencher ce point de contrôle au démarrage."},
+    {"answer": "SCHEDULER", "clue": "Bean Spring qui lance les tâches périodiques : `ThreadPoolTask___`", "alt": ["Composant qui déclenche des tâches à intervalle fixe ou à heure fixe"], "fact": "Par défaut, Spring exécute toutes les tâches planifiées sur un seul thread."},
+    {"answer": "SANITIZE", "clue": "Avant un `th:utext`, il faut ainsi nettoyer le HTML saisi, avec jsoup par ex.", "alt": ["Ce qu'Actuator fait sur `/env` : masquer les secrets avant de les afficher"], "fact": "Le nettoyage se fait à l'entrée, et l'échappement à la sortie."},
+    {"answer": "IMPORTS", "clue": "`AutoConfiguration.___` : le fichier qui liste les configurations automatiques.", "alt": ["Extension du fichier de `META-INF/spring` qui liste les auto-configurations"], "fact": "Depuis Boot 3, ce fichier remplace `spring.factories` pour déclarer les auto-configurations."},
+    {"answer": "MAPPER", "clue": "Classe Jackson qui convertit objets Java et JSON : `new Object___()`", "alt": ["Objet qui sérialise un objet Java en texte JSON, et l'inverse"], "fact": "Spring Boot fournit déjà un bean de ce type, configuré pour Jackson."},
+    {"answer": "MARKER", "clue": "Étiquette de log SLF4J qui classe un message : `import org.slf4j.___;`", "alt": ["Étiquette qui permet de filtrer ou router des messages de journalisation"], "fact": "Un logger peut filtrer les messages selon leur étiquette."},
+    {"answer": "REDUCE", "clue": "Agrège les éléments d'un flux en une seule valeur : `.stream().___(0, Integer::sum)`", "alt": ["Opération qui combine tous les éléments d'une collection en un seul résultat"], "fact": "Avec Reactor, un opérateur de même idée n'émet qu'un seul élément à la fin."},
+    {"answer": "HOST", "clue": "Adresse du serveur : `spring.data.redis.___=127.0.0.1`", "alt": ["Nom ou adresse IP de la machine à laquelle l'application se connecte"], "fact": "Le port est une propriété distincte, souvent 6379 pour Redis."},
+    {"answer": "SCHEDULED", "clue": "`@___(fixedRate = 5000)` : exécute la méthode toutes les 5 secondes.", "alt": ["Tâche périodique : la méthode est relancée selon un délai fixe ou une expression cron."], "fact": "Avec plusieurs instances de l'application, chacune l'exécute : il faut un verrou."},
+    {"answer": "CONSUMES", "clue": "Format de requête accepté : `@PostMapping(___ = MediaType.APPLICATION_JSON_VALUE)`", "alt": ["Filtre HTTP qui n'accepte une requête que si son Content-Type correspond"], "fact": "Une requête avec un mauvais Content-Type reçoit une réponse 415 Unsupported Media Type."},
+    {"answer": "CONVERT", "clue": "Passer une valeur d'un type à un autre : `service.___(\"42\", Integer.class)`", "alt": ["Opération qui transforme une valeur String en type cible comme Integer"], "fact": "Spring fournit un ConversionService qui gère ces transformations de types."},
+    {"answer": "DEFER", "clue": "Ne crée le flux qu'au moment de l'abonnement : `Mono.___(() -> Mono.just(x))`", "alt": ["Reporter la création d'un publisher jusqu'à ce qu'un abonné arrive"], "fact": "Chaque abonnement recrée le flux, donc les valeurs sont recalculées."},
+    {"answer": "ACK", "clue": "Confirmer au broker qu'un message est traité : `channel.basic___(tag, false)`", "alt": ["Accusé de réception envoyé après le traitement, qui évite de perdre le message"], "fact": "Sans cet accusé, le broker renvoie le message si le consommateur plante."},
+    {"answer": "GRACEFUL", "clue": "`server.shutdown=___` : le serveur termine les requêtes en cours avant de s'arrêter.", "alt": ["Arrêt qui laisse finir les appels commencés, dans la limite d'un délai."], "fact": "Le délai se règle avec `spring.lifecycle.timeout-per-shutdown-phase`."},
+    {"answer": "LISTENER", "clue": "`@Event___` : la méthode réagit à un `ApplicationReadyEvent`", "alt": ["`@Kafka___(topics = \"orders\")` : méthode appelée à chaque message reçu"], "fact": "Par défaut, un événement Spring est traité dans le thread qui le publie."},
+    {"answer": "LOCALE", "clue": "`Accept-Language: fr-CA` : Spring MVC en tire quel objet pour les messages ?", "alt": ["`messages.getMessage(\"hi\", null, ___.FRENCH)` : lire le texte traduit"], "fact": "Pour ignorer l'en-tête du navigateur, il faut `spring.web.locale-resolver=fixed`."},
+    {"answer": "EXAMPLE", "clue": "`repo.findAll(___.of(probe))` : chercher à partir d'un objet modèle", "alt": ["`QueryBy___Executor` : interface Spring Data pour requêter avec un objet sonde"], "fact": "Les propriétés nulles de l'objet sonde sont ignorées par défaut dans la requête."},
+    {"answer": "TOMCAT", "clue": "« ___ started on port 8080 » : la ligne de log d'une appli web Boot qui démarre", "alt": ["`server.___.threads.max=200` : régler les threads du serveur embarqué"], "fact": "On peut le remplacer par Jetty en excluant son starter et en ajoutant celui de Jetty."},
+    {"answer": "TASK", "clue": "`spring.___.execution.pool.core-size` : taille du pool dans `application.yml`", "alt": ["`ThreadPool___Executor` : la classe Spring qui fournit des threads à `@Async`"], "fact": "Tant que la file d'attente est illimitée, le pool ne dépasse jamais sa taille de base."},
+    {"answer": "STOMP", "clue": "`registry.add___Endpoint(\"/ws\")` : ouvrir la messagerie WebSocket de Spring", "alt": ["`CONNECT`, `SUBSCRIBE`, `SEND` : protocole texte porté par WebSocket avec Spring"], "fact": "Spring peut relayer ces messages vers un broker externe comme RabbitMQ."},
+    {"answer": "JDBC", "clue": "`spring.datasource.url=___:postgresql://db/app` : le préfixe de l'adresse", "alt": ["`___Client.sql(\"select 1\")` : l'API SQL fluide arrivée avec Spring 6.1"], "fact": "`JdbcTemplate` ferme lui-même connexions et résultats, une source classique de fuites."},
+    {"answer": "SEED", "clue": "Contenu de départ que Boot charge avec `data.sql` : les « ___ data » de la base", "alt": ["« Database ___ing » : remplir la base au démarrage avec un `CommandLineRunner`"], "fact": "Hors base embarquée, Boot n'exécute `data.sql` qu'avec `spring.sql.init.mode=always`."},
+    {"answer": "EMIT", "clue": "`Sinks.___Result.FAIL_OVERFLOW` : échec d'un envoi manuel dans Reactor", "alt": ["Dans `Flux.create`, ce que fait `sink.next(x)` vers l'abonné (verbe anglais)"], "fact": "Avec un `Flux` froid, rien ne circule tant que personne ne s'abonne."}
+  ],
+  "layout": [
+    "4 9 down DEPENDENCY",
+    "7 5 across GRACEFUL",
+    "7 12 down LISTENER",
+    "5 6 down CIRCUIT",
+    "11 0 across CONVERT",
+    "9 2 down CONSUMES",
+    "14 2 across MAPPER",
+    "16 2 across SANITIZE",
+    "10 0 down SCHEDULER",
+    "18 0 across REMOVE",
+    "8 4 down DEFER",
+    "5 4 across LOCALE",
+    "0 4 down EXAMPLE",
+    "2 0 across TOMCAT",
+    "1 2 down IMPORTS",
+    "7 0 across HOST",
+    "2 0 down TASK",
+    "4 0 across STOMP",
+    "4 9 across DOWN",
+    "0 12 down STRING",
+    "2 7 across MARKER",
+    "0 8 down CRAC",
+    "0 10 down ACK",
+    "0 6 across ONCLASS",
+    "9 1 across SCHEDULED",
+    "12 7 down CARRIER",
+    "13 5 down UPTIME",
+    "18 7 across REDUCE",
+    "15 11 down JDBC",
+    "15 9 down SEED",
+    "10 9 across EMIT"
   ]
 }

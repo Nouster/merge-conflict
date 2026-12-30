@@ -2,7 +2,7 @@
 mot: TLS
 titre: TLS
 niveau: 1
-voir_aussi: [HTTPS, CERTIFICAT, CHIFFRER]
+voir_aussi: [HTTPS, CERT, ENCRYPT]
 docs:
   - titre: MDN – Transport Layer Security (TLS)
     url: https://developer.mozilla.org/fr/docs/Glossary/TLS

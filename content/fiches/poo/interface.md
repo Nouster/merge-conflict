@@ -2,7 +2,7 @@
 mot: INTERFACE
 titre: Interface
 niveau: 1
-voir_aussi: [ABSTRAITE, POLYMORPHISME, MIXIN, HERITAGE]
+voir_aussi: [MIXIN, INHERITANCE]
 docs:
   - titre: The Java Tutorials – Interfaces
     url: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html

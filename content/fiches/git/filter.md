@@ -1,8 +1,8 @@
 ---
 mot: FILTER
-titre: git filter-repo
+titre: "Filtres Git"
 niveau: 3
-voir_aussi: [SECRET, REECRITURE, FORCEPUSH]
+voir_aussi: [SECRET]
 docs:
   - titre: git-filter-repo – Documentation
     url: https://github.com/newren/git-filter-repo
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`git filter-repo`** **réécrit tout l'historique** pour en retirer un fichier, changer un chemin ou effacer un secret. Il remplace l'ancienne `filter-branch`, plus lente et fragile.
+Un **filtre** transforme un fichier à l'entrée et à la sortie du dépôt (`clean`, `smudge`), et `git clone --filter` allège un clone. **`git filter-repo`**, outil à part, **réécrit tout l'historique** pour en retirer un fichier ou un secret.
 
 ## Analogie
 

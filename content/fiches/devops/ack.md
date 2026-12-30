@@ -2,7 +2,7 @@
 mot: ACK
 titre: Acquitter (ack)
 niveau: 3
-voir_aussi: [ALERTE, ESCALADE, PAGER]
+voir_aussi: [PAGER]
 docs:
   - titre: PagerDuty – Incident acknowledgment
     url: https://support.pagerduty.com/main/docs/incidents

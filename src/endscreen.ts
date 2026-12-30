@@ -1,13 +1,14 @@
 // #514 Écran de fin « le pipeline » : la carte du run (les 3 checks en pastilles reliées, le score, la grille suivante),
-// puis « Défier un ami » et trois tuiles. Même langage visuel que la page Notions.
+// puis « Défier un ami » et les tuiles. Même langage visuel que la page Notions.
 import { avatarVersion, screenBar } from "./appbar";
 import { sound } from "./audio";
 import { checksLabel } from "./checks";
 import { h } from "./dom";
-import { checkDots, notionsLinkText, notionsTileText } from "./endcore";
+import { checkDots, maxErrors } from "./endcore";
 import { reducedMotion } from "./fx";
+import { homeTile } from "./hometile";
 import { muteButton } from "./mute";
-import { DECK, ENTER, roundEl } from "./notionspanel";
+import { ENTER, roundEl } from "./notionspanel";
 import { octicon } from "./octicons";
 import { fmtNumber } from "./runcore";
 import type { Grid, Result } from "./types";
@@ -19,49 +20,74 @@ const COUNT_MS = 800;
 const TYPE_MS = 26;
 
 export interface NextStep {
-  /** Branche de la grille suivante, ou `main` quand il n'y en a plus. */
+  /** Branche de la grille suivante. */
   branch: string;
-  /** Titre de la grille suivante, ou « Retour à l'accueil ». */
+  /** Titre de la grille suivante, précédé du nom court de sa branche quand elle change. */
   title: string;
-  /** « 2/5 », « niv. 2 · 1/5 » ; vide vers l'accueil. */
+  /** « 2/5 », « niv. 2 · 1/5 ». */
   counter: string;
   href: string;
+}
+
+/** #690 L'examen débloqué prend la place de la grille suivante. */
+export interface EndReveal {
+  command: HTMLButtonElement;
+  nodes: HTMLElement[];
+  /** Le score vient d'arriver ; `still` : sans animation. */
+  land: (root: HTMLElement, still: boolean) => void;
+  /** Termine tout de suite l'annonce en cours. */
+  finish: () => void;
+  /** Garde la grille suivante pour après l'examen. */
+  keepNext: () => void;
 }
 
 export interface EndPage {
   grid: Grid;
   result: Result;
-  theme: { id: string; color?: string; branch?: string };
+  theme: { id: string; color?: string; color2?: string; branch?: string };
   branch: string;
   newBest: boolean;
   release?: { from: string; to: string } | null;
-  next: NextStep;
+  /** null : tout est fini, il ne reste que la tuile de retour. */
+  next: NextStep | null;
   /** Le diff de fin de duel (ou son attente), entre le score et la grille suivante. */
   duelOut: HTMLElement;
   challenge: HTMLElement | null;
   /** Absent : le run n'est pas parti au classement. */
   leaderboard: (() => Promise<unknown>) | null;
   replay: () => void;
-  notions: { fresh: number; open: () => void };
+  reveal?: EndReveal | null;
+  /** #611 « ‹ » : revoir la grille remplie. */
+  review: () => void;
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 
-/** La grille suivante : la commande `git switch`, tapée une fois le score arrivé ; le bouton marche dès le début. */
-function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: boolean) => number } {
-  const cmd = "git switch ";
-  const n = cmd.length + next.branch.length;
+/** La commande de l'écran de fin, vide puis tapée : `type` écrit « cmd cible » et renvoie la durée. */
+export function commandButton(label: string, sub: Node, extra?: Node | null): { el: HTMLButtonElement; type: (still: boolean, cmd: string, target: string, ms?: number) => number } {
   const line = h("span", { class: "np-ln", "aria-hidden": "true" }, h("span", { class: "np-cur" }));
-  const counter = next.counter ? h("em", {}, next.counter) : null;
+  // hors-modele: la commande tapée de l'écran de fin, un geste signature
   const el = h(
     "button",
-    { class: "np-sh end-next", type: "button", "aria-label": next.counter ? `Grille suivante : ${next.title}, ${next.counter}` : next.title },
+    { class: "np-sh end-next", type: "button", "aria-label": label },
     h("span", { class: "end-next-txt" },
       h("span", { class: "end-next-cmd" }, h("span", { class: "np-ps", "aria-hidden": "true" }, "$"), line),
-      h("span", { class: "end-next-sub", "aria-hidden": "true" }, h("span", {}, next.title), counter),
+      h("span", { class: "end-next-sub", "aria-hidden": "true" }, sub, extra),
     ),
     h("span", { class: "np-ent", "aria-hidden": "true", html: ENTER }),
   ) as HTMLButtonElement;
+  const type = (still: boolean, cmd: string, target: string, ms = TYPE_MS) => {
+    const n = cmd.length + target.length;
+    line.prepend(h("span", { class: still ? "np-ty still" : "np-ty", style: `--n: ${n}` }, cmd, h("b", {}, target)));
+    return still ? 0 : n * ms;
+  };
+  return { el, type };
+}
+
+/** La grille suivante : la commande `git switch`, tapée une fois le score arrivé ; le bouton marche dès le début. */
+function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: boolean) => number } {
+  const counter = h("em", {}, next.counter);
+  const { el, type } = commandButton(`Grille suivante : ${next.title}, ${next.counter}`, h("span", {}, next.title), counter);
   el.addEventListener("click", () => {
     if (el.classList.contains("busy")) return;
     el.classList.add("busy");
@@ -70,12 +96,7 @@ function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: bool
     if (reducedMotion()) go();
     else window.setTimeout(go, 420);
   });
-  /** Tape la commande ; renvoie la durée. */
-  const type = (still: boolean) => {
-    line.prepend(h("span", { class: still ? "np-ty still" : "np-ty", style: `--n: ${n}` }, cmd, h("b", {}, next.branch)));
-    return still ? 0 : n * TYPE_MS;
-  };
-  return { el, type };
+  return { el, type: (still) => type(still, "git switch ", next.branch) };
 }
 
 function tile(cls: string, icon: string, label: string, attrs: Record<string, string> = {}): HTMLElement {
@@ -86,11 +107,11 @@ function tile(cls: string, icon: string, label: string, attrs: Record<string, st
 /** Construit la page ; `play()` lance l'animation une fois la page affichée. */
 export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void } {
   const { grid, result: r } = o;
-  const dots = checkDots(r);
+  const dots = checkDots(r, grid.words.length);
   const passed = dots.filter((d) => d.ok).length;
   const checks = [
     { name: "Grille finie", detail: plural(grid.words.length, "mot") },
-    { name: "2 erreurs max", detail: plural(r.errors, "erreur") },
+    { name: `${maxErrors(grid.words.length)} erreurs max`, detail: plural(r.errors, "erreur") },
     { name: "Merge anticipé", detail: r.mysteryEarly ? grid.mystery.answer : "après la fin" },
   ];
 
@@ -101,6 +122,15 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     o.theme.branch,
   );
   if (o.release) avatarVersion(bar, o.release.from, true);
+  // #611 Ici « ‹ » revient à la grille terminée ; l'accueil a sa tuile
+  const back = bar.querySelector<HTMLAnchorElement>(".back")!;
+  back.setAttribute("aria-label", "Revoir la grille");
+  back.addEventListener("click", (e) => {
+    e.preventDefault();
+    settle();
+    o.reveal?.finish();
+    o.review();
+  });
 
   const count = h("b", { class: "end-count" });
   const rows = checks.map((c, i) =>
@@ -108,11 +138,11 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   );
   const score = h("b", { class: "ci-score", "data-target": String(r.score) }, "0");
   const record = o.newBest ? h("em", { class: "end-record" }, h("span", { "aria-hidden": "true", html: octicon("trophy") }), "record") : null;
-  const next = nextButton(o.next);
+  const next = o.reveal || !o.next ? null : nextButton(o.next);
   const said = h("p", { class: "sr-only end-said", role: "status" });
   const card = h(
     "section",
-    { class: "end-card", style: `--c: ${o.theme.color ?? "var(--info)"}` },
+    { class: `end-card${o.theme.color2 ? " two" : ""}`, style: `--c: ${o.theme.color ?? "var(--info)"}${o.theme.color2 ? `; --c2: ${o.theme.color2}` : ""}` },
     h("p", { class: "end-cmd" }, h("span", {}, `$ git merge ${o.branch}`), count),
     h("h2", {}, grid.title),
     h("ul", { class: "end-checks", "aria-label": checksLabel(passed) }, ...rows),
@@ -124,7 +154,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
       record,
     ),
     o.duelOut,
-    next.el,
+    ...(o.reveal ? o.reveal.nodes : next ? [next.el] : []),
     said,
   );
 
@@ -143,11 +173,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     sound.sfx("type");
     o.replay();
   });
-  const notions = tile("end-notions", DECK, notionsTileText(o.notions.fresh), { href: "#/notions", ...(o.notions.fresh ? { "aria-label": notionsLinkText(o.notions.fresh) } : {}) });
-  if (o.notions.fresh) notions.append(h("i", { class: "dot", "aria-hidden": "true" }));
-  notions.addEventListener("click", () => o.notions.open());
-
-  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay, notions));
+  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay), homeTile({ href: "#/" }));
   // Le focus reste sur la page à l'ouverture : pas d'anneau sur « ‹ », et ↵ ne passe pas l'écran par accident
   const main = h("main", { class: "end-main", tabindex: "-1", autofocus: "" }, card, side);
   const el = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, bar, main) as HTMLDialogElement;
@@ -164,29 +190,35 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
 
   /** La commande est tapée : ↵ lance la grille suivante, sans voler le focus à qui s'est déjà déplacé. */
   const focusNext = () => {
-    if (el.isConnected && (document.activeElement === main || document.activeElement === document.body) && !document.querySelector("dialog:modal, .ab-menu")) next.el.focus({ preventScroll: true });
+    if (el.isConnected && (document.activeElement === main || document.activeElement === document.body) && !document.querySelector("dialog:modal, .ab-menu")) next?.el.focus({ preventScroll: true });
   };
 
   /** Le score est arrivé : record, version, annonce, puis la commande. */
+  let landed = false;
   const land = (still: boolean) => {
+    landed = true;
     score.textContent = fmtNumber(r.score);
     sound.sfx("ok", 0, 3);
     record?.classList.add("on");
     if (o.release) avatarVersion(bar, o.release.to);
     said.textContent = `${checksLabel(passed)}, ${fmtNumber(r.score)} points${o.newBest ? ", record" : ""}`;
-    const ms = next.type(still);
+    if (o.reveal) return o.reveal.land(el, still);
+    const ms = next?.type(still) ?? 0;
     for (let t = 60; t < ms; t += 95) sound.sfx("type", t);
     window.setTimeout(focusNext, ms);
   };
 
+  /** Montre tout de suite le résultat complet : sans animation, ou quand le joueur part revoir la grille. */
+  const settle = () => {
+    if (landed) return;
+    dots.forEach((_, i) => resolve(i));
+    count.textContent = `${passed}/3`;
+    land(true);
+  };
+
   const play = () => {
-    if (reducedMotion()) {
-      dots.forEach((_, i) => resolve(i));
-      count.textContent = `${passed}/3`;
-      land(true);
-      return;
-    }
-    const later = (ms: number, f: () => void) => window.setTimeout(() => el.isConnected && f(), ms);
+    if (reducedMotion()) return settle();
+    const later = (ms: number, f: () => void) => window.setTimeout(() => !landed && el.isConnected && f(), ms);
     run(0);
     dots.forEach((d, i) =>
       later((i + 1) * STEP, () => {
@@ -200,7 +232,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
       sound.sfx("rise");
       const t0 = performance.now();
       const tick = (now: number) => {
-        if (!el.isConnected) return;
+        if (landed || !el.isConnected) return;
         const k = Math.min(1, (now - t0) / COUNT_MS);
         if (k < 1) {
           score.textContent = fmtNumber(r.score * (1 - (1 - k) ** 3));

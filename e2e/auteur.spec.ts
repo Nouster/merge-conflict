@@ -35,14 +35,6 @@ test("avec un pseudo : commits signés, marqueurs de conflit et accueil à son n
   await expect(page.locator(".cf-mark.theirs")).toHaveText(">>>>>>> Zoé Martin");
 });
 
-test("profil : l'aperçu git log --author suit le pseudo tapé", async ({ page }) => {
-  await as(page);
-  await page.goto("./#/profil");
-  await expect(page.locator(".pf-author")).toHaveText("Author: ghost");
-  await page.getByLabel("name =").fill("Nouster");
-  await expect(page.locator(".pf-author")).toHaveText("Author: Nouster");
-});
-
 test("intro : la branche du joueur", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("merge-conflict:profile:v1", JSON.stringify({ name: "Nouster" })));
   await page.goto("./");

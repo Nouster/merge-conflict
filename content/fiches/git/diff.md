@@ -2,7 +2,7 @@
 mot: DIFF
 titre: git diff
 niveau: 1
-voir_aussi: [STATUS, ADD, LOG, CONFLIT]
+voir_aussi: [STATUS, ADD, LOG, CONFLICT]
 docs:
   - titre: Documentation Git – git diff
     url: https://git-scm.com/docs/git-diff

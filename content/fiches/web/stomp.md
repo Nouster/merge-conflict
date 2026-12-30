@@ -2,7 +2,7 @@
 mot: STOMP
 titre: STOMP
 niveau: 3
-voir_aussi: [WEBSOCKET, CANAL, ABONNEMENT]
+voir_aussi: []
 docs:
   - titre: STOMP – Spécification 1.2
     url: https://stomp.github.io/stomp-specification-1.2.html

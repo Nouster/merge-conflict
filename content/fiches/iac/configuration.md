@@ -2,7 +2,7 @@
 mot: CONFIGURATION
 titre: Configuration
 niveau: 1
-voir_aussi: [PROVISIONING, ANSIBLE, SCRIPT]
+voir_aussi: [ANSIBLE, SCRIPT]
 docs:
   - titre: Documentation d'Ansible – Pour commencer
     url: https://docs.ansible.com/ansible/latest/getting_started/index.html

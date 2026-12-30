@@ -1,8 +1,8 @@
 ---
 mot: AUTOWIRED
 titre: "@Autowired"
-niveau: 1
-voir_aussi: [INJECTION, BEAN, COMPONENT]
+niveau: 2
+voir_aussi: [INJECTION, BEAN]
 docs:
   - titre: Spring Framework – @Autowired
     url: https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html
@@ -38,7 +38,7 @@ class Facture {
 ## Pièges courants
 
 - Oublier que la classe doit elle-même être un bean : sinon rien n'est injecté.
-- Chercher du `new Horloge()` à côté : le champ reste alors écrasé ou inutile.
+- Créer l'objet soi-même avec `new` : Spring n'y injecte rien.
 
 ## À retenir
 

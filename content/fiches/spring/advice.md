@@ -2,7 +2,7 @@
 mot: ADVICE
 titre: ControllerAdvice
 niveau: 2
-voir_aussi: [CONTROLLER, STATUT, VALIDATION]
+voir_aussi: [CONTROLLER]
 docs:
   - titre: Spring Framework – Controller Advice
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-advice.html

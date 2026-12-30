@@ -2,7 +2,7 @@
 mot: NOT
 titre: NOT
 niveau: 1
-voir_aussi: [WHERE, AND, LIKE, PREDICAT]
+voir_aussi: [WHERE, AND, LIKE]
 docs:
   - titre: Documentation SQLite – Expressions
     url: https://www.sqlite.org/lang_expr.html

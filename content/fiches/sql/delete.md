@@ -2,7 +2,7 @@
 mot: DELETE
 titre: DELETE
 niveau: 1
-voir_aussi: [WHERE, UPDATE, ETRANGERE]
+voir_aussi: [WHERE, UPDATE]
 docs:
   - titre: Documentation PostgreSQL – DELETE
     url: https://www.postgresql.org/docs/current/sql-delete.html

@@ -2,7 +2,7 @@
 mot: RANSOMWARE
 titre: Rançongiciel
 niveau: 1
-voir_aussi: [MALWARE, CHIFFRER, MISEAJOUR]
+voir_aussi: [MALWARE, ENCRYPT]
 docs:
   - titre: Cybermalveillance.gouv.fr – Rançongiciels
     url: https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/rancongiciels-ransomwares

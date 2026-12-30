@@ -2,7 +2,7 @@
 mot: COOKIE
 titre: Cookie
 niveau: 2
-voir_aussi: [SESSION, STATELESS]
+voir_aussi: [STATELESS]
 docs:
   - titre: MDN – Cookies HTTP
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Cookies

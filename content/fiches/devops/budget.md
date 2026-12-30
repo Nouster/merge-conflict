@@ -1,43 +1,45 @@
 ---
 mot: BUDGET
 titre: Budget d'erreur
-niveau: 3
-voir_aussi: [SLO, SLI, FREEZE]
+niveau: 1
+voir_aussi: []
 docs:
-  - titre: Google SRE Workbook – Implementing SLOs (error budgets)
-    url: https://sre.google/workbook/implementing-slos/
+- titre: Documentation Budget d'erreur
+  url: https://sre.google/sre-book/embracing-risk/
 defis:
-  - affirmation: "Un budget d'erreur à zéro est l'objectif idéal."
-    reponse: faux
-    explication: "Il est fait pour être dépensé."
-    phrase: "Il est fait pour être dépensé : livrer vite tant qu'il en reste."
-  - affirmation: "Avec un SLO de 99,9 %, le budget est de 0,1 %."
-    reponse: vrai
-    explication: "Environ 43 minutes par mois."
-    phrase: "Avec un SLO de 99,9 %, le budget est de 0,1 %, environ 43 minutes par mois."
+- affirmation: Un SLO de 99,9 % laisse 0,1 % d'échecs tolérés.
+  reponse: vrai
+  explication: Le budget découle du SLO.
+  phrase: Le budget découle du SLO
+- affirmation: Un objectif de 100 % est idéal pour livrer souvent.
+  reponse: faux
+  explication: Il ne reste alors aucune marge pour livrer.
+  phrase: 'Viser 100 % de disponibilité : il ne reste alors aucune marge pour livrer.'
 ---
 
 ## Définition
 
-Le **budget d'erreur** est ce que le SLO **autorise à rater** : avec 99,9 %, on a droit à 0,1 % d'échec, environ 43 minutes par mois. Tant qu'il reste du budget, on livre ; s'il est épuisé, on fiabilise.
+Un budget d'erreur est la **part d'échecs autorisée par un objectif de service**. Tant qu'il en reste, on livre ; épuisé, on stabilise.
 
 ## Analogie
 
-Un forfait de données : on peut le consommer, mais une fois vide, on ralentit.
+L'argent de poche du mois, qu'on dépense en risques.
 
 ## En pratique
 
-```bash
-# minutes de panne autorisées sur 30 jours pour 99,9 %
-echo "30 * 24 * 60 * 0.001" | bc
+```text
+SLO : 99,9 % de succès sur 30 jours
+Budget : 0,1 %   <- échecs tolérés
+1 000 000 de requêtes => 1 000 erreurs
+Déjà 800 erreurs : ralentir les livraisons
 ```
 
 ## Pièges courants
 
-- Ne jamais le dépenser : on livre trop lentement.
-- Continuer à livrer des nouveautés alors qu'il est épuisé.
+- Viser 100 % de disponibilité : il ne reste alors aucune marge pour livrer.
+- Ignorer un budget épuisé : la priorité passe à la fiabilité.
 
 ## À retenir
 
-- Avec un SLO de 99,9 %, le budget est de 0,1 %, environ 43 minutes par mois.
-- Il est fait pour être dépensé : livrer vite tant qu'il en reste.
+- Le budget découle du SLO
+- Épuisé, il freine les mises en production

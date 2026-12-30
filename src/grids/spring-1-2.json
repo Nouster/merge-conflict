@@ -5,130 +5,58 @@
   "grid": 2,
   "title": "Injection",
   "branch": "feat/brancher",
-  "dense": true,
-  "width": 12,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "INVERSION",
     "clue": "Ce que fait l'IoC au contrôle du programme : le framework prend la main, pas ton code.",
     "fact": "Martin Fowler a popularisé « injection de dépendances » en 2004 pour nommer précisément cette technique.",
     "cells": [
       [
-        4,
-        10
+        14,
+        1
       ],
       [
-        13,
-        0
-      ],
-      [
-        12,
+        6,
         11
       ],
       [
         0,
-        5
+        9
       ],
       [
-        7,
-        3
-      ],
-      [
-        0,
+        18,
         10
+      ],
+      [
+        5,
+        4
       ],
       [
         12,
         7
       ],
       [
-        3,
-        1
+        10,
+        10
       ],
       [
-        14,
-        4
+        4,
+        8
+      ],
+      [
+        18,
+        3
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 1,
-      "answer": "PROPERTIES",
-      "clue": "`server.port=9090` : on l'écrit dans `application.___`.",
-      "alt": [
-        "Format de fichier de clés `a.b.c=valeur`, une par ligne."
-      ],
-      "fact": "Les valeurs n'ont pas besoin de guillemets : le texte entier après le `=` en fait partie."
-    },
-    {
-      "number": 3,
-      "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "CONTEXTE",
-      "clue": "Magasin des beans vivants ; leurs classes ne sont que les plans.",
-      "alt": [
-        "Rendu par `SpringApplication.run(...)` : il contient les beans de l'application."
-      ],
-      "fact": "Il est fermé à l'arrêt : c'est là que les beans sont détruits."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "AUTOWIRED",
-      "clue": "Demande à Spring de fournir l'objet dont une classe a besoin, sans écrire `new`.",
-      "alt": [
-        "Mot anglais pour « câblé » : le conteneur branche lui-même la dépendance."
-      ],
-      "fact": "Depuis Spring 4.3, un constructeur unique est injecté sans même cette annotation."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 10,
-      "col": 0,
-      "answer": "STEREOTYPE",
-      "clue": "Famille d'annotations (`@Component`, `@Service`…) qui dit le rôle d'une classe.",
-      "alt": [
-        "Paquet `org.springframework.___` : celui de `@Service` et `@Controller`."
-      ],
-      "fact": "Leurs noms évoquent les couches classiques : présentation, métier, accès aux données."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 12,
-      "col": 0,
-      "answer": "ANNOTATION",
-      "clue": "`@Component`, `@Autowired`, `@Override` : trois d'entre elles.",
-      "alt": [
-        "`@interface Log { }` : la façon de déclarer la tienne."
-      ],
-      "fact": "Elles se lisent par réflexion : Spring parcourt les classes et agit selon celles qu'il trouve."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "INJECTION",
-      "clue": "Le conteneur remet à une classe les objets dont elle dépend, au lieu qu'elle les crée.",
-      "alt": [
-        "Par constructeur ou par champ : deux de ses formes."
-      ],
-      "fact": "Par constructeur, c'est la forme conseillée : dépendances obligatoires, champ `final` possible."
-    },
-    {
       "number": 2,
-      "dir": "down",
+      "dir": "across",
       "row": 0,
-      "col": 10,
+      "col": 6,
       "answer": "SERVICE",
       "clue": "Annotation d'une classe de logique métier, entre contrôleur et accès aux données.",
       "alt": [
@@ -137,58 +65,202 @@
       "fact": "Techniquement, elle ne fait rien de plus que `@Component` : c'est un marqueur de lisibilité."
     },
     {
-      "number": 3,
-      "dir": "down",
-      "row": 2,
-      "col": 1,
-      "answer": "COMPONENT",
-      "clue": "Annotation générique qui dit au conteneur : crée un bean de cette classe.",
-      "alt": [
-        "`@___ class Horloge { }` : Spring la découvre au scan."
-      ],
-      "fact": "`@Service` et `@Repository` en sont des variantes : même idée, nom plus précis."
-    },
-    {
       "number": 4,
-      "dir": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "STARTER",
-      "clue": "Une ligne `spring-boot-___-data-jpa` dans le pom ajoute JPA et ses dépendances.",
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "IOC",
+      "clue": "Sigle du principe où le framework crée et appelle tes objets, plutôt que l'inverse.",
       "alt": [
-        "Au lieu de lister dix bibliothèques, on ajoute ce paquet cohérent."
+        "Principe d'Hollywood : « ne nous appelez pas, nous vous appelons »."
       ],
-      "fact": "Il fixe aussi des versions compatibles entre elles : plus de conflits de versions."
+      "fact": "Le conteneur met en œuvre ce principe ; l'injection de dépendances en est la technique la plus courante."
     },
     {
       "number": 5,
-      "dir": "down",
-      "row": 5,
-      "col": 6,
-      "answer": "TOMCAT",
-      "clue": "Il écoute le port 8080 et passe chaque requête HTTP reçue à ton code.",
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "DEBUG",
+      "clue": "`--___` : option de lancement qui affiche le rapport d'auto-configuration.",
       "alt": [
-        "`___ started on port 8080` dans la console : le serveur est prêt."
+        "Niveau de journal plus bavard que `info`, mais moins que `trace`."
       ],
-      "fact": "Le port se change avec `server.port` : utile quand le 8080 est déjà pris."
+      "fact": "Le rapport s'appelle « Conditions Evaluation Report » et liste positive et negative matches."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "JACKSON",
+      "clue": "Bibliothèque Java qui convertit des objets en JSON et inversement",
+      "alt": [
+        "Bibliothèque de sérialisation JSON utilisée par défaut par Spring Boot"
+      ],
+      "fact": "Spring Boot sérialise par défaut les réponses JSON avec une bibliothèque incluse dans le starter web."
     },
     {
       "number": 7,
-      "dir": "down",
-      "row": 9,
-      "col": 9,
-      "answer": "BEAN",
-      "clue": "`@___ Horloge horloge() { ... }` : l'objet renvoyé est géré par le conteneur.",
+      "dir": "across",
+      "row": 4,
+      "col": 7,
+      "answer": "LOCAL",
+      "clue": "Qui n'est visible que dans le bloc ou la méthode où il est déclaré",
       "alt": [
-        "Objet créé par le conteneur : `@Component class Chat {}` en devient un."
+        "Variable ou portée limitée à une seule méthode, pas à la classe"
       ],
-      "fact": "Ils sont uniques par défaut (singletons) : une seule instance pour toute l'application."
+      "fact": "En Java, une variable déclarée dans une méthode doit être initialisée avant d'être lue."
     },
     {
-      "number": 8,
-      "dir": "down",
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "OPTIONAL",
+      "clue": "Conteneur Java qui contient une valeur ou rien, pour éviter null",
+      "alt": [
+        "Type facultatif qui remplace le renvoi de null pour une valeur absente"
+      ],
+      "fact": "Introduit en Java 8, ce conteneur réduit les risques de NullPointerException."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 9,
+      "answer": "LOGS",
+      "clue": "Ce que Spring Boot fait défiler dans la console sous sa bannière",
+      "alt": [
+        "`docker ___ boutique` : relit ce que ton application Spring Boot a affiché"
+      ],
+      "fact": "Dans un journal d'exécution, chaque ligne commence souvent par la date et le niveau."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SETTER",
+      "clue": "Méthode qui écrit la valeur d'un attribut privé",
+      "alt": [
+        "Méthode d'accès en écriture, souvent nommée setNom()"
+      ],
+      "fact": "Lombok peut générer les méthodes d'écriture à partir d'une annotation de classe."
+    },
+    {
+      "number": 16,
+      "dir": "across",
       "row": 10,
+      "col": 7,
+      "answer": "WIRING",
+      "clue": "Mise en relation des composants entre eux, sans les créer soi-même",
+      "alt": [
+        "Assemblage des composants d'une application, confié ici à Spring"
+      ],
+      "fact": "Spring relie automatiquement les beans au démarrage, sans code manuel."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 11,
       "col": 0,
+      "answer": "GET",
+      "clue": "`@___Mapping` : méthode d'un contrôleur Spring qui lit sans rien modifier",
+      "alt": [
+        "`mockMvc.perform(___(\"/chats\"))` : requête de lecture dans un test Spring"
+      ],
+      "fact": "Un verbe de lecture HTTP doit rester sans effet de bord sur le serveur."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "INSTANCE",
+      "clue": "Exemplaire particulier : Félix en est un pour la classe `Chat`",
+      "alt": [
+        "Exemplaire concret d'une classe, créé en mémoire"
+      ],
+      "fact": "Une classe peut produire autant d'exemplaires concrets que nécessaire."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "LIST",
+      "clue": "Collection ordonnée d'éléments, dont les doublons sont permis",
+      "alt": [
+        "Structure indexée qui peut contenir plusieurs fois le même élément"
+      ],
+      "fact": "Les collections dynamiques de Java peuvent grandir, à l'inverse des tableaux à taille fixe."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "NEW",
+      "clue": "Mot-clé Java qui crée un objet en mémoire",
+      "alt": [
+        "Opérateur qui alloue un objet sur le tas et appelle son constructeur"
+      ],
+      "fact": "Un champ objet déclaré sans valeur vaut `null` : aucun objet n'est créé pour lui."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "TYPE",
+      "clue": "Ce que `@Autowired` compare d'abord pour choisir le bean Spring à injecter",
+      "alt": [
+        "`MethodArgument___MismatchException` : `/users/abc` alors que Spring attend un `Long`"
+      ],
+      "fact": "En Java, les génériques permettent de paramétrer une classe par un autre type."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "ARTIFACT",
+      "clue": "Fichier produit par un build, comme un jar ou un war",
+      "alt": [
+        "Livrable publié dans un dépôt Maven, identifié par ses coordonnées"
+      ],
+      "fact": "Dans Maven, un livrable est identifié par trois coordonnées : groupe, nom et version."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "INTERFACE",
+      "clue": "Contrat qui déclare des méthodes, sans leur donner de corps",
+      "alt": [
+        "Contrat qu'une classe s'engage à respecter en fournissant les méthodes"
+      ],
+      "fact": "Depuis Java 8, ce type peut contenir des méthodes par défaut avec un corps."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "PATCH",
+      "clue": "`@___Mapping` : route Spring qui ne modifie que certains champs",
+      "alt": [
+        "`restClient.___()` : envoie depuis Spring une mise à jour partielle"
+      ],
+      "fact": "Ce verbe HTTP ne modifie qu'une partie de la ressource, à l'inverse du remplacement complet."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
       "answer": "SCAN",
       "clue": "Parcours des paquets au démarrage pour trouver les classes annotées et en faire des beans.",
       "alt": [
@@ -197,28 +269,172 @@
       "fact": "`@SpringBootApplication` l'active déjà : il explore le paquet de la classe de départ et ses sous-paquets."
     },
     {
-      "number": 9,
+      "number": 3,
       "dir": "down",
-      "row": 10,
+      "row": 0,
       "col": 11,
-      "answer": "MAVEN",
-      "clue": "« `mvn: command not found` » : il manque cet outil de build sur la machine.",
+      "answer": "COUPLING",
+      "clue": "L'injection de dépendances de Spring le réduit : un service ignore la classe reçue",
       "alt": [
-        "Sans lui, `pom.xml` n'est qu'un fichier XML inerte : rien ne se télécharge ni ne compile."
+        "Un `new` dans un `@Service`, au lieu d'une injection Spring, le rend fort"
       ],
-      "fact": "Le wrapper `mvnw` du projet télécharge la bonne version : pas besoin de l'installer soi-même."
+      "fact": "Injecter une interface plutôt qu'une classe réduit la dépendance entre composants."
     },
     {
-      "number": 11,
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "INSERT",
+      "clue": "Instruction SQL qu'Hibernate émet quand `save()` reçoit une entité neuve",
+      "alt": [
+        "`SimpleJdbc___` : classe Spring qui ajoute une ligne sans écrire la requête"
+      ],
+      "fact": "En SQL, une seule instruction d'ajout peut créer plusieurs lignes à la fois."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "DAO",
+      "clue": "Objet qui isole l'accès aux données d'une base",
+      "alt": [
+        "Couche d'accès aux données, séparée de la logique métier"
+      ],
+      "fact": "Séparer l'accès à la base de la logique métier facilite les tests unitaires."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "LINK",
+      "clue": "Objet de Spring HATEOAS qui pointe vers une autre ressource, avec un `rel`",
+      "alt": [
+        "`WebMvc___Builder` : construit des adresses à partir d'un contrôleur Spring"
+      ],
+      "fact": "Une clé étrangère crée un lien entre deux tables relationnelles."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "CALL",
+      "clue": "`SimpleJdbc___` : classe Spring qui exécute une procédure stockée",
+      "alt": [
+        "`___NotPermittedException` : Resilience4j refuse, le disjoncteur du service est ouvert"
+      ],
+      "fact": "Un appel de méthode Java empile un cadre sur la pile d'exécution."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "OBJECT",
+      "clue": "Entité de mémoire créée à partir d'une classe, avec son état propre",
+      "alt": [
+        "Élément qui regroupe des données et des méthodes, créé à l'exécution"
+      ],
+      "fact": "Deux éléments créés depuis la même classe peuvent avoir des champs aux valeurs différentes."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "INJECTION",
+      "clue": "Le conteneur remet à une classe les objets dont elle dépend, au lieu qu'elle les crée.",
+      "alt": [
+        "Par constructeur ou par champ : deux de ses formes."
+      ],
+      "fact": "Par constructeur, c'est la forme conseillée : dépendances obligatoires, champ `final` possible."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "OPTION",
+      "clue": "Argument facultatif de `java -jar`, comme `--server.port=9090` pour Spring Boot",
+      "alt": [
+        "`--debug` en est une : au lancement, Spring Boot explique alors son auto-configuration"
+      ],
+      "fact": "Les arguments de la ligne de commande suivent souvent la forme --nom=valeur."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 12,
+      "answer": "SINGLE",
+      "clue": "Adjectif anglais : un seul, comme l'exemplaire d'un bean partagé par défaut",
+      "alt": [
+        "Mot anglais pour « unique » : un exemplaire et pas davantage"
+      ],
+      "fact": "Par défaut, Spring crée un seul exemplaire de chaque bean, partagé dans tout le contexte."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "EXISTS",
+      "clue": "Méthode de repository qui renvoie vrai si une entrée est présente",
+      "alt": [
+        "Méthode de test de présence, renvoyant un booléen sans charger l'entité"
+      ],
+      "fact": "Spring Data fournit une méthode dédiée au test de présence d'une entrée par son identifiant."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "ENTITY",
+      "clue": "Classe `@___` : chacun de ses objets correspond à une ligne d'une table.",
+      "alt": [
+        "`@___ class Chat { @Id Long id; }` : classe suivie par JPA."
+      ],
+      "fact": "Elle a besoin d'un constructeur sans paramètre et d'un champ `@Id` : JPA ne devine pas sa clé."
+    },
+    {
+      "number": 19,
       "dir": "down",
       "row": 12,
-      "col": 7,
-      "answer": "IOC",
-      "clue": "Sigle du principe où le framework crée et appelle tes objets, plutôt que l'inverse.",
+      "col": 3,
+      "answer": "PATTERN",
+      "clue": "`@JsonFormat(___ = \"dd/MM/yyyy\")` : fixe la forme d'une date dans le JSON Spring",
       "alt": [
-        "Principe d'Hollywood : « ne nous appelez pas, nous vous appelons »."
+        "`@___(regexp = \"[0-9]{5}\")` : valide la forme d'un champ reçu par Spring"
       ],
-      "fact": "Le conteneur met en œuvre ce principe ; l'injection de dépendances en est la technique la plus courante."
+      "fact": "En conception, un « design pattern » est une solution éprouvée, comme le Singleton des beans Spring."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 14,
+      "col": 6,
+      "answer": "ERROR",
+      "clue": "`/___` : chemin où Spring Boot affiche sa page « Whitelabel »",
+      "alt": [
+        "`___Response` : interface Spring qui décrit un échec au format `ProblemDetail`"
+      ],
+      "fact": "En Java, les problèmes graves de la machine virtuelle sont signalés par une sous-classe de Throwable."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 10,
+      "answer": "USAGE",
+      "clue": "`system.cpu.___` : métrique Actuator de la part de processeur occupée",
+      "alt": [
+        "`process.cpu.___` : mesure Micrometer du CPU pris par la JVM de ton appli Spring"
+      ],
+      "fact": "Ces mesures Micrometer sont des ratios compris entre 0 et 1."
     }
   ]
 }

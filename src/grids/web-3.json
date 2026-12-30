@@ -4,284 +4,448 @@
   "level": 3,
   "title": "En production",
   "branch": "chore/prod",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
-    "answer": "DISPONIBILITE",
-    "clue": "« 99,9 % » dans le contrat de service : la part du temps où l'API répond.",
-    "fact": "99,9 % autorise encore près de 9 heures de panne par an ; 99,99 %, moins d'une heure.",
+    "answer": "AVAILABILITY",
+    "clue": "Part des requêtes ou du temps où une API répond sans erreur `5xx` (anglais).",
+    "fact": "Trois neuf (99,9 %) autorisent environ 8 h 45 d'indisponibilité par an.",
     "cells": [
       [
-        1,
-        8
-      ],
-      [
-        15,
-        7
-      ],
-      [
         3,
-        0
+        11
+      ],
+      [
+        14,
+        10
       ],
       [
         8,
+        0
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        18,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        18,
         12
       ],
       [
         10,
-        8
-      ],
-      [
-        13,
-        9
-      ],
-      [
-        8,
-        4
-      ],
-      [
-        0,
-        2
-      ],
-      [
-        5,
-        10
-      ],
-      [
-        14,
-        2
-      ],
-      [
-        7,
-        10
-      ],
-      [
-        15,
-        12
-      ],
-      [
-        2,
-        12
+        11
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 5,
       "dir": "across",
-      "row": 0,
-      "col": 0,
-      "answer": "WEBHOOK",
-      "clue": "`POST https://monsite.fr/paiements` envoyé par le service de paiement quand c'est payé.",
-      "alt": [
-        "Le service t'appelle quand l'événement arrive, au lieu que tu l'interroges en boucle."
-      ],
-      "fact": "N'importe qui peut appeler ton URL : on vérifie la signature envoyée dans un en-tête avant d'y croire."
-    },
-    {
-      "number": 2,
-      "dir": "across",
-      "row": 0,
+      "row": 1,
       "col": 8,
-      "answer": "CORS",
-      "clue": "Console : `blocked by ___ policy: No 'Access-Control-Allow-Origin' header`",
+      "answer": "RESET",
+      "clue": "Paquet TCP `RST` qui coupe brutalement la connexion, sans fermeture propre (`FIN`).",
       "alt": [
-        "Règles qui autorisent une page à appeler une API d'une autre origine."
+        "Interruption brutale d'un flux ou d'une connexion, sans la fermeture normale attendue."
       ],
-      "fact": "Le blocage a lieu dans le navigateur, pas sur le serveur : curl reçoit la même réponse sans problème."
+      "fact": "En HTTP/2, `RST_STREAM` annule un seul flux sans fermer toute la connexion."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 7,
-      "answer": "CURL",
-      "clue": "`___ -i https://api.exemple.fr/livres` affiche la réponse et ses en-têtes.",
-      "alt": [
-        "Outil en ligne de commande qui envoie des appels HTTP."
-      ],
-      "fact": "Il existe depuis 1998 et tourne dans des milliards d'appareils : voitures, téléviseurs, téléphones."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 5,
+      "row": 2,
       "col": 0,
-      "answer": "CACHE",
-      "clue": "`___-Control: max-age=3600` : réutiliser la réponse une heure sans redemander.",
+      "answer": "BURST",
+      "clue": "Pic de requêtes en rafale : `429` déclenché alors que la moyenne reste sous le quota.",
       "alt": [
-        "Copie d'une réponse gardée et réutilisée tant qu'elle est fraîche."
+        "Nombre de requêtes admises d'un coup au-delà du débit moyen (`limit_req` dans nginx)."
       ],
-      "fact": "no-cache n'interdit pas de garder la réponse, il oblige à la revalider : c'est no-store qui interdit."
+      "fact": "Dans nginx, `limit_req` combine un débit moyen et un `burst` pour absorber les pics."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 7,
-      "col": 9,
-      "answer": "MIME",
-      "clue": "`Content-Type: application/json` : la valeur est un type ___.",
+      "row": 3,
+      "col": 6,
+      "answer": "HATEOAS",
+      "clue": "Contrainte REST : la réponse contient ses liens d'action, ex. `\"next\": \"/orders?page=2\"`.",
       "alt": [
-        "Type de contenu écrit type/sous-type, comme text/html ou image/png."
+        "Le client suit les liens fournis par le serveur au lieu de construire lui-même les URL."
       ],
-      "fact": "Le nom vient du courrier électronique (Multipurpose Internet Mail Extensions), bien avant le Web."
+      "fact": "Le sigle signifie « Hypermedia As The Engine Of Application State », une idée de Roy Fielding."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
-      "row": 8,
-      "col": 2,
-      "answer": "GZIP",
-      "clue": "`Content-Encoding: ___` : la réponse arrive compressée.",
+      "row": 4,
+      "col": 1,
+      "answer": "APOLLO",
+      "clue": "`new ___Client({ uri: '/graphql', cache: new InMemoryCache() })`",
       "alt": [
-        "Format de compression qui réduit souvent un JSON de plus de 70 %."
+        "`new ___Server({ typeDefs, resolvers })` : exposer une API GraphQL en Node"
       ],
-      "fact": "Le client annonce ce qu'il sait décompresser avec Accept-Encoding ; le serveur choisit."
+      "fact": "Son client range les objets dans un cache normalisé, repérés par `__typename` et `id`."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 10,
-      "col": 4,
-      "answer": "HATEOAS",
-      "clue": "`\"_links\": {\"payer\": {\"href\": \"/commandes/42/paiement\"}}` dans la réponse.",
+      "row": 6,
+      "col": 8,
+      "answer": "UNTIL",
+      "clue": "`GET /repos/{o}/{r}/commits?___=2026-01-31` : borne de fin chez GitHub",
       "alt": [
-        "Principe REST : la réponse contient les liens des actions possibles ensuite."
+        "`new URLSearchParams({ since: debut, ___: fin })` : filtrer une période"
       ],
-      "fact": "C'est le dernier niveau du modèle de maturité de Richardson ; peu d'API publiques l'atteignent vraiment."
+      "fact": "L'API GitHub attend pour ces dates le format ISO 8601, comme `2026-01-31T00:00:00Z`."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 12,
-      "col": 6,
-      "answer": "GATEWAY",
-      "clue": "`/commandes/*` → service commandes, `/comptes/*` → service comptes, jeton vérifié.",
+      "row": 8,
+      "col": 0,
+      "answer": "ANYCAST",
+      "clue": "Une même `IP` annoncée depuis plusieurs lieux ; `BGP` envoie au plus proche.",
       "alt": [
-        "API ___ : point d'entrée unique devant des microservices."
+        "Routage où plusieurs serveurs partagent une adresse, et le réseau choisit le plus proche."
       ],
-      "fact": "Le code 502 Bad Gateway signifie qu'un intermédiaire a reçu une réponse invalide du serveur derrière lui."
+      "fact": "Les résolveurs DNS publics comme `1.1.1.1` utilisent cette technique pour répondre depuis de nombreux points."
     },
     {
-      "number": 15,
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 9,
+      "answer": "SNI",
+      "clue": "Extension TLS qui annonce le nom d'hôte en clair : `server_name` du ClientHello.",
+      "alt": [
+        "Plusieurs sites HTTPS peuvent partager une IP : le certificat se choisit par nom demandé."
+      ],
+      "fact": "Le nom d'hôte part en clair dans le ClientHello, sauf avec ECH, qui chiffre aussi cette partie."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "FORMDATA",
+      "clue": "`fetch(url, { method: 'POST', body: new ___(form) })`",
+      "alt": [
+        "`d.append('avatar', input.files[0])` : quel objet part ensuite en multipart ?"
+      ],
+      "fact": "Avec ce type de corps, ne fixe pas `Content-Type` : le navigateur ajoute lui-même le `boundary`."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "CSRF",
+      "clue": "Un autre site fait envoyer à la victime `<form action=\"https://banque.example\">`.",
+      "alt": [
+        "Attaque qui réutilise le cookie de session de la victime ; `SameSite=Lax` la limite."
+      ],
+      "fact": "Le nom est l'abréviation de « Cross-Site Request Forgery »."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "JITTER",
+      "clue": "Variation du délai entre paquets : `ping` affiche 20, 85 puis 31 ms sur la même route.",
+      "alt": [
+        "Écart irrégulier de latence qui dégrade la voix et la vidéo en temps réel."
+      ],
+      "fact": "En VoIP, la gigue se compense avec un tampon qui retarde légèrement la lecture."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "IFRAME",
+      "clue": "`<___ src=\"https://…\" sandbox>` : une page intégrée dans une autre",
+      "alt": [
+        "Clickjacking : ton site est chargé, invisible, dans quelle balise d'une page piège ?"
+      ],
+      "fact": "La directive CSP `frame-ancestors` choisit quels sites peuvent intégrer ta page."
+    },
+    {
+      "number": 28,
       "dir": "across",
       "row": 15,
-      "col": 6,
-      "answer": "TIMEOUT",
-      "clue": "`AbortSignal.___(5000)` : abandonner l'appel après 5 secondes sans réponse.",
+      "col": 10,
+      "answer": "ALT",
+      "clue": "`<img src=\"chat.jpg\" ___=\"Un chat endormi\">`",
       "alt": [
-        "Délai maximal d'attente d'une réponse, au-delà duquel on abandonne."
+        "Image cassée : quel attribut fournit le texte affiché à sa place ?"
       ],
-      "fact": "Sans lui, un service lent bloque ceux qui l'appellent, qui ralentissent à leur tour : la panne se propage."
+      "fact": "Une image décorative reçoit un attribut vide : le lecteur d'écran l'ignore alors."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "PARTIAL",
+      "clue": "`206 ___ Content` : la réponse à une requête avec l'en-tête `Range`",
+      "alt": [
+        "GraphQL renvoie `data` et `errors` ensemble : réponse de quel genre (anglais) ?"
+      ],
+      "fact": "Les requêtes `Range` permettent d'avancer dans une vidéo sans la télécharger en entier."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 2,
+      "answer": "CDN",
+      "clue": "Serveurs-relais proches des utilisateurs ; `Via: 1.1 cloudfront` en témoigne.",
+      "alt": [
+        "Hébergement de fichiers statiques en périphérie, pour réduire la latence de l'utilisateur."
+      ],
+      "fact": "Un CDN peut répondre sans contacter l'origine, si la copie est encore valable dans le cache."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 5,
+      "answer": "FRAGMENT",
+      "clue": "`page.html#tarifs` : la partie après `#`, jamais envoyée au serveur",
+      "alt": [
+        "`document.createDocument___()` : préparer des nœuds hors de la page"
+      ],
+      "fact": "Insérer un tel conteneur dans la page y déplace ses enfants : il se retrouve vide."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "WEBSOCKET",
-      "clue": "`Upgrade: ___`, puis `101 Switching Protocols` : la connexion reste ouverte.",
+      "col": 6,
+      "answer": "WEBHOOK",
+      "clue": "Stripe appelle ton URL en `POST` dès qu'un paiement réussit : quel mécanisme ?",
       "alt": [
-        "Connexion permanente dans les deux sens, pour un chat ou un jeu en ligne."
+        "Au lieu d'interroger l'API sans cesse, tu lui laisses une URL qu'elle rappelle"
       ],
-      "fact": "Elle commence en HTTP puis change de protocole : d'où les adresses ws:// et wss://."
+      "fact": "Un même événement peut être livré deux fois : le récepteur doit reconnaître les doublons."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
       "col": 8,
-      "answer": "CDN",
-      "clue": "`x-cache: HIT` : l'image vient d'un serveur proche du visiteur, pas de l'origine.",
+      "answer": "PROTOBUF",
+      "clue": "`syntax = \"proto3\"; message User { int32 id = 1; }` : format binaire de gRPC",
       "alt": [
-        "Réseau de serveurs dans le monde entier qui gardent une copie des fichiers statiques."
+        "`Content-Type: application/x-___` : corps binaire, illisible sans le schéma"
       ],
-      "fact": "Même à la vitesse de la lumière dans la fibre, un aller-retour Paris–New York prend au moins 60 ms."
+      "fact": "Sur le réseau, ce format transmet le numéro de chaque champ, pas son nom."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 10,
-      "answer": "RATELIMIT",
-      "clue": "`429 Too Many Requests` : ce client a dépassé son quota d'appels par minute.",
+      "col": 12,
+      "answer": "MTLS",
+      "clue": "Rejet : le client n'a pas montré de certificat, exigé des deux côtés.",
       "alt": [
-        "Plafond d'appels par minute qu'une API accorde à chaque client."
+        "Client et serveur s'authentifient par certificat, courant entre microservices."
       ],
-      "fact": "L'en-tête Retry-After dit combien de secondes attendre : le respecter évite d'être bloqué plus longtemps."
+      "fact": "Avec mTLS, le certificat identifie aussi la machine ou le service appelant, pas seulement l'utilisateur."
     },
     {
       "number": 4,
       "dir": "down",
       "row": 1,
-      "col": 12,
-      "answer": "REVERSEPROXY",
-      "clue": "`location /api/ { proxy_pass http://app:8080; }` dans la configuration nginx.",
+      "col": 1,
+      "answer": "MUTATION",
+      "clue": "`___ { addUser(name: \"Ana\") { id } }` : opération GraphQL qui écrit",
       "alt": [
-        "Serveur placé devant l'application : il reçoit les appels et les lui transmet."
+        "`new ___Observer(cb).observe(el, { childList: true })` : surveiller la page"
       ],
-      "fact": "C'est souvent lui qui gère HTTPS : l'application derrière reçoit du HTTP simple et l'en-tête X-Forwarded-Proto."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "PREFLIGHT",
-      "clue": "`OPTIONS /api/commandes` envoyé seul par le navigateur avant un `PUT` vers un autre site.",
-      "alt": [
-        "Vérification CORS que le navigateur envoie avant la vraie demande."
-      ],
-      "fact": "`Access-Control-Max-Age` permet au navigateur de garder la réponse et d'éviter cet aller-retour à chaque fois."
+      "fact": "En GraphQL, les champs racine d'une écriture s'exécutent l'un après l'autre."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "ACCEPT",
-      "clue": "`___: application/json` : le client dit dans quel format il veut la réponse.",
+      "row": 1,
+      "col": 10,
+      "answer": "SEO",
+      "clue": "Page vide sans JavaScript, mal classée par Google : le rendu serveur aide ce sigle",
       "alt": [
-        "En-tête de la négociation de contenu, envoyé par le client."
+        "`<meta name=\"description\">` et liens explorables : des soins pour quel sigle ?"
       ],
-      "fact": "Si le serveur ne sait produire aucun des formats demandés, il peut répondre 406 Not Acceptable."
+      "fact": "Google n'utilise pas la balise `meta keywords` pour classer les pages."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SLO",
+      "clue": "Cible chiffrée : `99 %` des appels d'API sous 300 ms sur 30 jours (sigle).",
+      "alt": [
+        "Seuil interne visé par l'équipe d'une API, plus strict que le SLA signé (sigle)."
+      ],
+      "fact": "Un objectif interne est souvent fixé plus haut que le SLA contractuel, pour garder une marge."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "GRAPHQL",
-      "clue": "`query { client(id: 7) { nom } }` : le client choisit les champs qu'il reçoit.",
+      "row": 3,
+      "col": 11,
+      "answer": "AFFINITY",
+      "clue": "Fait d'envoyer un client toujours au même serveur, ex. cookie `SERVERID=s2`",
       "alt": [
-        "Langage de requêtes d'API : un seul point d'entrée, on demande exactement ses champs."
+        "Sticky session : une session reste sur une même instance, au lieu d'être répartie."
       ],
-      "fact": "Facebook l'a créé en 2012 pour son appli mobile, puis l'a rendu public en 2015."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 9,
-      "col": 6,
-      "answer": "ETAG",
-      "clue": "`___: \"33a64df5\"` dans la réponse, puis `If-None-Match` au prochain appel.",
-      "alt": [
-        "Empreinte d'une version : si elle n'a pas changé, le serveur répond 304."
-      ],
-      "fact": "Le 304 Not Modified n'a pas de corps : le client réutilise sa copie, le réseau ne transporte presque rien."
+      "fact": "Sans cette liaison, une session stockée en mémoire sur un serveur disparaît au prochain aiguillage."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 9,
-      "col": 9,
-      "answer": "LATENCE",
-      "clue": "`ping api.exemple.fr` : `time=48 ms` pour un aller-retour presque vide.",
+      "row": 6,
+      "col": 3,
+      "answer": "BACKOFF",
+      "clue": "Après un `429`, attendre 1 s, 2 s puis 4 s : « exponential ___ »",
       "alt": [
-        "Temps d'attente avant le premier octet, même pour une réponse minuscule."
+        "`delay = base * 2 ** attempt + jitter` : quelle stratégie de reprise (anglais) ?"
       ],
-      "fact": "Le débit dit combien de données passent, elle dit combien de temps met le trajet : une fibre plus rapide ne la réduit pas."
+      "fact": "Ethernet utilisait déjà un recul exponentiel pour gérer les collisions sur le câble."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "TLD",
+      "clue": "`https://api.exemple.dev` : quel sigle désigne la partie `.dev` ?",
+      "alt": [
+        "Un cookie avec `Domain=com` est refusé : on ne vise pas un ___ entier"
+      ],
+      "fact": "Tout le domaine `.dev` est préchargé en HSTS : les navigateurs n'y acceptent que HTTPS."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "STALE",
+      "clue": "Réponse périmée encore servie pendant qu'une copie fraîche est rechargée en arrière-plan.",
+      "alt": [
+        "Qualificatif d'une réponse en cache expirée, encore servie le temps de la remplacer"
+      ],
+      "fact": "Une page peut s'afficher tout de suite avec une copie un peu vieille, pendant que la nouvelle arrive."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 12,
+      "col": 1,
+      "answer": "SLI",
+      "clue": "`réponses 2xx / total` : l'indicateur mesuré sur une API (sigle).",
+      "alt": [
+        "Part des réponses d'une API servies sous 300 ms : un ___, avant tout objectif."
+      ],
+      "fact": "Un SLI est une mesure ; l'objectif fixé sur cette mesure est un objectif de niveau de service."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "ICE",
+      "clue": "Procédure WebRTC qui teste les `candidate` réseau pour choisir le chemin entre pairs.",
+      "alt": [
+        "Cadre STUN et TURN pour traverser les NAT et établir une connexion directe."
+      ],
+      "fact": "Le sigle signifie Interactive Connectivity Establishment, et la procédure teste plusieurs candidats."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 8,
+      "answer": "TRACING",
+      "clue": "L'en-tête W3C propagé d'API en API permet le « distributed ___ » d'une requête.",
+      "alt": [
+        "Il montre quel appel HTTP en cascade ralentit la réponse (anglais, en -ing)."
+      ],
+      "fact": "Le standard W3C `traceparent` transporte cet identifiant dans un en-tête HTTP."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 12,
+      "answer": "NETCAT",
+      "clue": "`nc -l 8080` : avec quel outil voit-on ainsi la requête HTTP brute d'un client ?",
+      "alt": [
+        "`nc api.local 80` puis `GET / HTTP/1.1` tapé à la main : nom complet de l'outil."
+      ],
+      "fact": "Le nom vient de « network cat », l'équivalent de cat pour le réseau."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "FETCH",
+      "clue": "`await ___('/api/users')` : appel HTTP natif du navigateur",
+      "alt": [
+        "Un 404 ne rejette pas sa promesse, il faut tester `res.ok` : quelle fonction ?"
+      ],
+      "fact": "Node.js l'intègre sans aucune bibliothèque depuis sa version 18."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 4,
+      "answer": "ALPN",
+      "clue": "Extension TLS : le client propose `h2` ou `http/1.1` pendant la poignée de main.",
+      "alt": [
+        "Négociation du protocole applicatif pendant le handshake TLS, sans aller-retour de plus."
+      ],
+      "fact": "Grâce à cette négociation, HTTP/2 s'active dès la poignée de main TLS, sans aller-retour de plus."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 10,
+      "answer": "VALUE",
+      "clue": "`input.___` renvoie une chaîne, même avec `type=\"number\"`",
+      "alt": [
+        "`<option ___=\"fr\">France</option>` : ce que le formulaire enverra"
+      ],
+      "fact": "Sur un champ numérique, `valueAsNumber` donne directement un nombre."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: BEAN
 titre: Bean
 niveau: 1
-voir_aussi: [CONTEXTE, COMPONENT, INJECTION]
+voir_aussi: [INJECTION]
 docs:
   - titre: Spring Framework – Introduction to the Spring IoC Container and Beans
     url: https://docs.spring.io/spring-framework/reference/core/beans/introduction.html

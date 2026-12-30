@@ -1,8 +1,8 @@
 ---
 mot: HOTFIX
 titre: Hotfix
-niveau: 2
-voir_aussi: [GITFLOW, MAIN, RELEASE, DEVELOP]
+niveau: 1
+voir_aussi: [MAIN, RELEASE]
 docs:
   - titre: Atlassian – Gitflow
     url: https://www.atlassian.com/fr/git/tutorials/comparing-workflows/gitflow-workflow

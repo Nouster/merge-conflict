@@ -5,57 +5,65 @@
   "grid": 2,
   "title": "Configurer l'application",
   "branch": "chore/config",
-  "dense": true,
-  "width": 11,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 18,
   "mystery": {
-    "answer": "PARAMETRAGE",
-    "clue": "Réglages extérieurs au code : adresse de la base, clés, options, lus au démarrage.",
-    "fact": "La méthode des douze facteurs demande de le ranger dans les variables d'environnement.",
+    "answer": "CONFIGURATION",
+    "clue": "Tout ce qui change d'un environnement à l'autre : adresses, secrets, options.",
+    "fact": "Les douze facteurs conseillent de la sortir du code.",
     "cells": [
       [
-        5,
-        3
-      ],
-      [
-        12,
-        9
-      ],
-      [
-        16,
-        1
-      ],
-      [
-        7,
-        8
-      ],
-      [
-        14,
-        9
-      ],
-      [
         10,
-        0
-      ],
-      [
-        3,
-        7
-      ],
-      [
-        13,
-        4
-      ],
-      [
-        16,
-        5
-      ],
-      [
-        2,
-        10
+        9
       ],
       [
         1,
+        11
+      ],
+      [
+        17,
+        3
+      ],
+      [
+        10,
         2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        17,
+        10
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        1,
+        4
       ]
     ]
   },
@@ -63,194 +71,374 @@
     {
       "number": 3,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "PREPROD",
-      "clue": "Environnement qui doit avoir les mêmes réglages que la prod, sauf les secrets.",
+      "row": 0,
+      "col": 5,
+      "answer": "CDN",
+      "clue": "Relais proches des visiteurs où le pipeline envoie les fichiers, puis purge le cache.",
       "alt": [
-        "Si ses réglages diffèrent de la prod, ses tests ne prouvent plus grand-chose."
+        "CloudFront ou Fastly : ce qu'on invalide après une mise en ligne."
       ],
-      "fact": "D'un environnement à l'autre, on change seulement les variables, jamais le paquet."
+      "fact": "Des noms de fichiers avec empreinte évitent la purge."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 2,
-      "col": 8,
-      "answer": "LOG",
-      "clue": "11e facteur : le traiter comme un flux d'événements, pas comme un fichier.",
+      "row": 1,
+      "col": 0,
+      "answer": "ENGINE",
+      "clue": "En anglais, le moteur de Docker, installé tel quel sur les serveurs Linux.",
       "alt": [
-        "Ligne horodatée écrite par l'appli à chaque événement important."
+        "Docker ___ tourne sur un serveur, Docker Desktop sur un poste."
       ],
-      "fact": "Un format JSON par ligne le rend facile à chercher dans un outil centralisé."
+      "fact": "Il s'appuie sur containerd."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "STDOUT",
-      "clue": "L'appli écrit ses journaux ici, simplement, et la plateforme les collecte.",
+      "row": 1,
+      "col": 10,
+      "answer": "JOB",
+      "clue": "Unité qui tourne sur son propre runner, à distinguer d'une étape.",
       "alt": [
-        "La sortie standard : `System.out` en Java, numéro 1 sous Unix."
+        "Deux ___s sans `needs` tournent en parallèle."
       ],
-      "fact": "Rediriger vers un fichier, archiver, faire tourner : c'est le travail de la plateforme."
+      "fact": "Chacun repart d'un système de fichiers vierge."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "PROPRIETES",
-      "clue": "Fichier `.properties` de Spring : des paires clé=valeur pour régler l'appli.",
-      "alt": [
-        "`server.port=8080` : une ligne d'un fichier de ce type, au format clé=valeur."
-      ],
-      "fact": "Une variable d'environnement `SERVER_PORT` l'emporte sur la valeur écrite dans ce fichier."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 7,
+      "row": 2,
       "col": 5,
-      "answer": "DEFAUT",
-      "clue": "Valeur utilisée quand rien n'est fourni : `${PORT:8080}` en Spring.",
+      "answer": "REMOTE",
+      "clue": "Qui est ailleurs que sur sa machine : un dépôt, un cache ou un moteur.",
       "alt": [
-        "Valeur de repli, prévue dans le code, si la variable n'existe pas."
+        "Un backend d'état Terraform est souvent ___."
       ],
-      "fact": "Un mot de passe ne doit jamais avoir de valeur de repli : mieux vaut refuser de démarrer."
+      "fact": "Avec un verrou, un état partagé évite deux `apply` en même temps."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "INJECT",
+      "clue": "Fournir un secret à l'exécution plutôt que de l'écrire dans l'image.",
+      "alt": [
+        "Vault sait ___er des secrets dans un pod."
+      ],
+      "fact": "Un secret écrit dans une couche reste lisible même supprimé ensuite."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 9,
+      "row": 5,
       "col": 0,
-      "answer": "DOTENV",
-      "clue": "Fichier `.env` local qui charge des variables, jamais commité.",
+      "answer": "WASTE",
+      "clue": "Attentes et reprises que la démarche lean cherche à supprimer.",
       "alt": [
-        "`DB_URL=…` ligne par ligne, dans un fichier caché à la racine du projet."
+        "Un build de 40 minutes relu à la main : du ___."
       ],
-      "fact": "Docker Compose lit automatiquement ce fichier s'il se trouve à côté du fichier compose."
+      "fact": "La cartographie de la chaîne de valeur le rend visible."
     },
     {
-      "number": 13,
+      "number": 14,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "SHARING",
+      "clue": "Valeur DevOps qui consiste à diffuser savoirs et outils entre équipes.",
+      "alt": [
+        "Des bibliothèques de pipeline communes en sont une forme."
+      ],
+      "fact": "Les retours d'incident publiés en interne en font partie."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "PROCESS",
+      "clue": "Ce qu'un conteneur exécute : un seul, idéalement.",
+      "alt": [
+        "Le facteur « ___es » veut une application sans état local."
+      ],
+      "fact": "Le PID 1 reçoit les signaux d'arrêt."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "SLIM",
+      "clue": "Variante d'image allégée, à mi-chemin entre complète et Alpine.",
+      "alt": [
+        "`FROM python:3.12-___`"
+      ],
+      "fact": "Elle garde la glibc, contrairement à Alpine."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 10,
+      "col": 7,
+      "answer": "MACOS",
+      "clue": "Système requis pour signer une application Apple en CI.",
+      "alt": [
+        "`runs-on: ___-15` : une version précise."
+      ],
+      "fact": "Fixer la version évite les surprises quand `latest` change."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 12,
-      "col": 3,
-      "answer": "SANSETAT",
-      "clue": "Se dit d'une appli qui ne garde rien en mémoire entre deux requêtes (stateless).",
+      "col": 5,
+      "answer": "ARTIFACT",
+      "clue": "Nom anglais du livrable versionné qu'on promeut d'un environnement à l'autre.",
       "alt": [
-        "Une instance peut mourir à tout moment : les sessions vont dans Redis, pas en mémoire."
+        "Contrairement au cache, on ne doit pas le perdre."
       ],
-      "fact": "C'est ce qui permet d'ajouter ou de retirer des copies de l'appli sans rien perdre."
+      "fact": "Son empreinte garantit qu'il n'a pas changé."
     },
     {
-      "number": 15,
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "SHADOW",
+      "clue": "Envoyer une copie du trafic à la nouvelle version sans servir ses réponses.",
+      "alt": [
+        "___ deployment : tester avec du vrai trafic sans risque visible."
+      ],
+      "fact": "Aussi appelé « trafic miroir »."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "QUEUE",
+      "clue": "Liste d'attente des fusions ou des jobs, traitée dans l'ordre.",
+      "alt": [
+        "Merge ___ : tester chaque fusion avant d'intégrer."
+      ],
+      "fact": "Elle évite que deux PR vertes cassent ensemble la branche."
+    },
+    {
+      "number": 27,
       "dir": "across",
       "row": 16,
-      "col": 1,
-      "answer": "RELEASE",
-      "clue": "5e facteur : build, ___, run. Le paquet plus les réglages d'un environnement.",
+      "col": 0,
+      "answer": "VERIFY",
+      "clue": "Phase Maven des tests d'intégration, avant `install`.",
       "alt": [
-        "Étape qui associe un paquet et ses réglages, avec un numéro unique."
+        "`mvn ___` en CI, plutôt que `install`."
       ],
-      "fact": "On ne la modifie jamais : on en crée une nouvelle à chaque changement."
+      "fact": "Le plugin Failsafe y vérifie ses résultats."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "SERVER",
+      "clue": "Dans `docker version`, le bloc opposé à « Client » : la partie qui exécute.",
+      "alt": [
+        "`docker version` affiche Client et ___."
+      ],
+      "fact": "Le client peut piloter un moteur distant."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "VERSION",
-      "clue": "Chaque paquet en a une unique, pour savoir exactement ce qui tourne.",
+      "col": 0,
+      "answer": "REVIEW",
+      "clue": "Approbation humaine qui peut bloquer un déploiement d'environnement.",
       "alt": [
-        "`/actuator/info` l'affiche : elle dit quel paquet est déployé."
+        "Required ___ers : qui doit valider avant la prod."
       ],
-      "fact": "L'afficher dans l'appli aide beaucoup pendant un incident."
+      "fact": "Une règle peut empêcher d'approuver sa propre demande."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 9,
-      "answer": "PROCESSUS",
-      "clue": "6e facteur : lancer l'appli comme un ou plusieurs ___ sans état.",
+      "col": 3,
+      "answer": "DIGEST",
+      "clue": "Empreinte `sha256:` qui désigne une image de façon immuable.",
       "alt": [
-        "Programme en cours d'exécution, avec son PID, que le système peut arrêter."
+        "`image@sha256:…` épingle ce ___."
       ],
-      "fact": "La commande `ps` liste ceux qui tournent sur une machine Linux."
+      "fact": "Un tag peut bouger, pas cette empreinte."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "CERT",
+      "clue": "`kubectl create secret tls --___=tls.crt --key=tls.key` : le fichier public.",
+      "alt": [
+        "`___-manager` renouvelle tout seul le TLS des Ingress dans Kubernetes."
+      ],
+      "fact": "Ceux de Let's Encrypt durent 90 jours, puis 64 à partir de février 2027."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 1,
-      "col": 6,
-      "answer": "DOUZE",
-      "clue": "The ___-Factor App : la méthode de Heroku pour des applis prêtes pour le cloud.",
+      "row": 0,
+      "col": 7,
+      "answer": "NPM",
+      "clue": "Dockerfile Node : `RUN ___ ci --omit=dev` écarte les outils de développement.",
       "alt": [
-        "Nombre de règles (facteurs) d'une méthode célèbre de 2011 pour le SaaS."
+        "`___ publish` : l'étape de release qui envoie le paquet au registre."
       ],
-      "fact": "Adam Wiggins, cofondateur de Heroku, l'a publiée en 2011."
+      "fact": "Publier une version déjà prise est refusé."
     },
     {
-      "number": 8,
+      "number": 6,
       "dir": "down",
-      "row": 7,
-      "col": 0,
-      "answer": "CODEBASE",
-      "clue": "1er facteur : une seule base de code suivie dans Git, déployée partout.",
+      "row": 1,
+      "col": 10,
+      "answer": "JENKINS",
+      "clue": "Serveur d'automatisation que l'on héberge soi-même, connu pour ses nombreux plugins.",
       "alt": [
-        "Un dépôt, plusieurs déploiements : c'est la règle du premier facteur."
+        "`___file` : la description du pipeline, dans le dépôt."
       ],
-      "fact": "Deux applis qui partagent du code en font une bibliothèque, pas un dépôt commun."
+      "fact": "Il est né en 2004 sous le nom de Hudson."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "BRIDGE",
+      "clue": "Réseau Docker par défaut, isolé de l'hôte.",
+      "alt": [
+        "`docker network create --driver ___`"
+      ],
+      "fact": "Sur un réseau créé à la main, les conteneurs se trouvent par leur nom."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 7,
-      "col": 5,
-      "answer": "DEV",
-      "clue": "Profil `___` : les réglages du poste local, avec une base de test.",
+      "row": 2,
+      "col": 8,
+      "answer": "OUTAGE",
+      "clue": "Interruption totale, plus grave qu'un service dégradé.",
       "alt": [
-        "L'environnement où les journaux sont bavards et les données fausses."
+        "La page de statut passe au rouge pendant une ___ majeure."
       ],
-      "fact": "Spring active un profil avec `spring.profiles.active`."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "FREEZE",
-      "clue": "Gel des changements : pendant cette période, même les réglages ne bougent plus.",
-      "alt": [
-        "Période sans mise en ligne, avant un gros événement commercial."
-      ],
-      "fact": "Une correction urgente peut passer quand même, avec une validation renforcée."
+      "fact": "Un déploiement mal préparé en est une cause classique."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 11,
-      "col": 4,
-      "answer": "PARITE",
-      "clue": "Garder les environnements semblables : même base, mêmes versions, livraisons fréquentes.",
+      "row": 5,
+      "col": 2,
+      "answer": "STATEFUL",
+      "clue": "Qui garde des données propres, donc plus dur à remplacer.",
       "alt": [
-        "Le 10e facteur : réduire l'écart entre là où l'on code et là où ça tourne."
+        "`___Set` : pods à identité stable."
       ],
-      "fact": "Utiliser H2 en local et PostgreSQL en prod est l'exemple classique d'écart à éviter."
+      "fact": "Une base de données en est l'exemple typique."
     },
     {
-      "number": 14,
+      "number": 13,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "EXPOSE",
+      "clue": "Instruction Dockerfile qui documente un port sans le publier.",
+      "alt": [
+        "`___ 8080`"
+      ],
+      "fact": "C'est `-p` au lancement qui ouvre réellement le port."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "PROGRESSIVE",
+      "clue": "Livraison ___ : ouvrir la nouveauté à une part croissante des utilisateurs.",
+      "alt": [
+        "Canari et drapeaux relèvent de la livraison ___."
+      ],
+      "fact": "On avance seulement si les mesures restent bonnes."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "COMMIT",
+      "clue": "Instantané dont l'empreinte identifie exactement le code construit.",
+      "alt": [
+        "Taguer une image avec le SHA du ___."
+      ],
+      "fact": "Relier l'image à ce point d'historique permet de savoir ce qui tourne."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "SYNC",
+      "clue": "Alignement du cluster sur l'état décrit dans Git.",
+      "alt": [
+        "Argo CD affiche « Out of ___ » en cas d'écart."
+      ],
+      "fact": "Il peut être automatique ou demandé à la main."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "SUCCESS",
+      "clue": "Résultat exigé des étapes précédentes pour que la suivante tourne par défaut.",
+      "alt": [
+        "`needs.test.result == '___'`"
+      ],
+      "fact": "Un job sauté n'a pas ce résultat."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "ALWAYS",
+      "clue": "Politique qui relance un conteneur quoi qu'il arrive.",
+      "alt": [
+        "`restart: ___`"
+      ],
+      "fact": "Avec Docker, un conteneur arrêté à la main repart au redémarrage du démon."
+    },
+    {
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 9,
-      "answer": "ADMIN",
-      "clue": "12e facteur : les tâches d'___ (migration, script) tournent comme l'appli.",
+      "answer": "FREEZE",
+      "clue": "Période où l'on suspend les livraisons, avant une date à risque.",
       "alt": [
-        "Tâche ponctuelle, comme une migration de base, lancée avec le même code que l'appli."
+        "Code ___ de fin d'année."
       ],
-      "fact": "On évite ainsi un script lancé à la main avec une ancienne version du code."
+      "fact": "Il réduit le risque mais empile les changements à livrer ensuite."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "ADMIN",
+      "clue": "12 facteurs : « ___ processes », les migrations lancées à part du service web.",
+      "alt": [
+        "`--clusterrole=cluster-___` : tous les droits, à éviter pour un pipeline."
+      ],
+      "fact": "Les douze facteurs nomment ainsi des tâches ponctuelles, comme les migrations."
     }
   ]
 }
