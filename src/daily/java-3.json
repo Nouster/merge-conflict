@@ -1,0 +1,196 @@
+{
+  "id": "daily-java-3",
+  "techno": "java",
+  "grid": 3,
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "METASPACE",
+    "clue": "Zone mémoire où la JVM range la description des classes.",
+    "fact": "Depuis Java 8, elle remplace la PermGen, dont la taille fixe causait des plantages célèbres.",
+    "cells": [
+      [
+        7,
+        6
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        6,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "VIRTUAL",
+      "clue": "`___ thread` : thread léger, géré par la JVM et non par le système.",
+      "fact": "On peut en créer un million. Inutile donc de les mettre en réserve pour les réutiliser."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "JDK",
+      "clue": "Kit complet du développeur : compilateur, outils et machine virtuelle.",
+      "fact": "Il en existe plusieurs distributions gratuites, construites presque toutes à partir du même code."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "ECLIPSE",
+      "clue": "IDE historique, au nom de phénomène céleste.",
+      "fact": "IBM l'a offert à la communauté en 2001."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "OOM",
+      "clue": "Sigle de l'erreur levée quand la mémoire est épuisée.",
+      "fact": "Une option de la JVM enregistre alors le tas dans un fichier, pour enquêter après coup."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "OAK",
+      "clue": "Premier nom du langage, celui d'un arbre.",
+      "fact": "Un chêne poussait devant le bureau de son créateur. Le nom était déjà déposé, il a fallu en changer."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "SLF",
+      "clue": "`___4J` : façade de journalisation la plus répandue.",
+      "fact": "Son message à trous `{}` évite de construire le texte si le niveau est désactivé."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "ANT",
+      "clue": "Ancien outil de build en XML, au nom d'insecte.",
+      "fact": "Il a été écrit pour construire Tomcat, puis il est devenu un projet à part."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 10,
+      "col": 4,
+      "answer": "GOSLING",
+      "clue": "Nom de famille du père du langage.",
+      "fact": "Prénommé James, ce Canadien avait auparavant écrit une version d'Emacs."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "LINKEDLIST",
+      "clue": "Collection dont chaque élément connaît ses deux voisins.",
+      "fact": "Son propre auteur, Joshua Bloch, a dit en public ne jamais s'en servir."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "DUKE",
+      "clue": "Mascotte du langage, au nez rouge.",
+      "fact": "Son dessin est open source depuis 2006 : chacun peut l'adapter."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "VALUEOF",
+      "clue": "Méthode qui convertit vers l'objet : `Integer.___(\"5\")`.",
+      "fact": "Elle réutilise les objets de -128 à 127 : `==` y semble marcher, puis échoue à 128."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "LOMBOK",
+      "clue": "Bibliothèque qui génère getters et constructeurs par annotations.",
+      "fact": "Son nom est celui d'une île indonésienne, voisine de Bali."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "JAKARTA",
+      "clue": "Nouveau nom de Java EE, celui d'une capitale.",
+      "fact": "Oracle a gardé la marque Java : les paquets `javax` ont dû changer de nom."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "PSVM",
+      "clue": "Raccourci d'IDE qui écrit la méthode de lancement du programme.",
+      "fact": "Ses quatre lettres sont les initiales de la signature la plus tapée du langage."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "KOTLIN",
+      "clue": "Langage de JetBrains, conseillé par Google pour le mobile.",
+      "fact": "Il porte le nom d'une île près de Saint-Pétersbourg. Java aussi est une île."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 10,
+      "answer": "ZGC",
+      "clue": "Ramasse-miettes aux pauses inférieures à la milliseconde.",
+      "fact": "Il travaille presque entièrement pendant que ton programme tourne."
+    }
+  ]
+}

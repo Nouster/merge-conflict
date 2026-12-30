@@ -1,0 +1,192 @@
+{
+  "id": "daily-python-2",
+  "techno": "python",
+  "grid": 2,
+  "width": 10,
+  "height": 12,
+  "mystery": {
+    "answer": "PYTHONIC",
+    "clue": "Se dit d'un code qui suit l'esprit et les usages du langage.",
+    "fact": "`for x in liste` l'est. Parcourir les indices un par un l'est rarement.",
+    "cells": [
+      [
+        9,
+        1
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "DUCK",
+      "clue": "`___ typing` : si l'objet cancane comme il faut, son type importe peu.",
+      "fact": "L'expression vient d'un dicton sur l'animal : s'il marche et cancane comme lui, c'en est un."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "LEN",
+      "clue": "Fonction qui donne le nombre d'éléments : `___([1, 2])` vaut 2.",
+      "fact": "Pour une liste, la réponse est immédiate : la taille est déjà enregistrée dans l'objet."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "DASK",
+      "clue": "Bibliothèque qui répartit de gros calculs sur plusieurs cœurs.",
+      "fact": "Elle prépare un plan de calcul et n'exécute rien avant l'appel à `compute()`."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "STR",
+      "clue": "Type du texte.",
+      "fact": "Il ne se modifie pas : chaque changement crée un nouvel objet. `join` évite d'en créer mille."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "DICT",
+      "clue": "Type qui associe des clés à des valeurs : `{\"a\": 1}`.",
+      "fact": "Depuis Python 3.7, il garde officiellement l'ordre d'ajout des clés."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "AST",
+      "clue": "Arbre qui représente la structure du code, et module du même nom.",
+      "fact": "Sa fonction `literal_eval` lit une donnée sans exécuter de code, contrairement à `eval`."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "CPYTHON",
+      "clue": "Interpréteur officiel du langage, écrit en C.",
+      "fact": "Quand on installe Python depuis le site officiel, c'est lui qu'on obtient."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "BOTO",
+      "clue": "SDK d'AWS, au nom de dauphin d'Amazonie.",
+      "fact": "Un animal qui nage dans l'Amazone : le clin d'œil est assumé."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "BDFL",
+      "clue": "Sigle humoristique du titre de « dictateur bienveillant à vie ».",
+      "fact": "À vie, ou presque : le titulaire a démissionné en juillet 2018."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "CONDA",
+      "clue": "Gestionnaire de paquets apprécié des scientifiques.",
+      "fact": "Il installe aussi des bibliothèques écrites dans d'autres langages, pas seulement du Python."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "ASGI",
+      "clue": "Interface serveur asynchrone, qui gère aussi les WebSockets.",
+      "fact": "Elle a donné naissance à des serveurs comme Uvicorn, et FastAPI l'a rendue populaire."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "SCRAPY",
+      "clue": "Framework pour aspirer le contenu de sites web.",
+      "fact": "Un projet neuf respecte par défaut les consignes du fichier `robots.txt`."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "ASYNCIO",
+      "clue": "Module standard de la boucle d'événements, lancée par `run()`.",
+      "fact": "Un simple `time.sleep` y bloque toutes les tâches : il faut la version à attendre."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "DJANGO",
+      "clue": "Framework web complet, avec administration et ORM.",
+      "fact": "Il porte le prénom du guitariste de jazz Reinhardt. Il est né dans un journal du Kansas."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "CYTHON",
+      "clue": "Outil qui compile du code annoté de types en extension C.",
+      "fact": "À ne pas confondre avec l'interpréteur officiel, dont le nom compte une lettre de plus."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "TAB",
+      "clue": "Caractère d'indentation à ne pas mélanger avec des espaces.",
+      "fact": "Python 3 refuse un mélange ambigu avec une erreur dédiée. Python 2 le laissait passer."
+    }
+  ]
+}

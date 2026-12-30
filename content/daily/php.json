@@ -1,0 +1,856 @@
+{
+  "techno": "php",
+  "words": [
+    {
+      "answer": "ECHO",
+      "clue": "Instruction qui affiche du texte.",
+      "fact": "Ce n'est pas une fonction : les parenthèses sont inutiles, et elle accepte plusieurs valeurs.",
+      "easy": true
+    },
+    {
+      "answer": "ZEND",
+      "clue": "Moteur qui exécute le langage, nommé d'après Zeev et Andi.",
+      "fact": "Ses deux auteurs, étudiants en Israël, ont réécrit le cœur du langage pour PHP 3."
+    },
+    {
+      "answer": "RASMUS",
+      "clue": "Prénom du créateur du langage.",
+      "fact": "Il voulait seulement suivre les visites sur son CV en ligne, en 1994."
+    },
+    {
+      "answer": "ISSET",
+      "clue": "Teste si une variable existe et n'est pas `null`.",
+      "fact": "Elle ne lève aucun avertissement, même sur une clé de tableau absente.",
+      "easy": true
+    },
+    {
+      "answer": "DIE",
+      "clue": "Arrête le script après un message, au nom dramatique.",
+      "fact": "C'est exactement la même chose que `exit`.",
+      "easy": true
+    },
+    {
+      "answer": "STRLEN",
+      "clue": "Fonction qui donne la taille d'un texte en octets.",
+      "fact": "Un « é » en UTF-8 compte pour deux : `mb_strlen` compte les vrais caractères.",
+      "easy": true
+    },
+    {
+      "answer": "RTRIM",
+      "clue": "Fonction qui retire les espaces à la fin d'un texte.",
+      "fact": "Elle a un alias étonnant, `chop`, emprunté à Perl."
+    },
+    {
+      "answer": "LTRIM",
+      "clue": "Fonction qui retire les espaces au début d'un texte.",
+      "fact": "Son deuxième argument est une liste de caractères à retirer, pas un préfixe."
+    },
+    {
+      "answer": "HEREDOC",
+      "clue": "Texte sur plusieurs lignes ouvert par `<<<`, avec variables remplacées.",
+      "fact": "Depuis PHP 7.3, le marqueur de fin peut être indenté avec le reste du code."
+    },
+    {
+      "answer": "NOWDOC",
+      "clue": "Texte sur plusieurs lignes ouvert par `<<<'FIN'`, sans variables remplacées.",
+      "fact": "Il se comporte comme les guillemets simples : rien n'est interprété."
+    },
+    {
+      "answer": "ELVIS",
+      "clue": "Surnom de l'opérateur `?:`, qui rappelle une célèbre banane.",
+      "fact": "Penche la tête à gauche : les deux points sont les yeux, le point d'interrogation la coiffure."
+    },
+    {
+      "answer": "KSORT",
+      "clue": "Trie un tableau par ses clés.",
+      "fact": "Comme les autres tris du langage, elle modifie le tableau reçu au lieu d'en renvoyer un nouveau."
+    },
+    {
+      "answer": "ASORT",
+      "clue": "Trie un tableau par valeurs en gardant les clés associées.",
+      "fact": "La première lettre vient de « associative » : sans elle, les clés sont perdues."
+    },
+    {
+      "answer": "USORT",
+      "clue": "Trie un tableau avec ta propre fonction de comparaison.",
+      "fact": "Depuis PHP 8, le tri est stable : deux éléments égaux restent dans leur ordre d'origine."
+    },
+    {
+      "answer": "RSORT",
+      "clue": "Trie un tableau du plus grand au plus petit.",
+      "fact": "Elle renumérote les clés au passage."
+    },
+    {
+      "answer": "PDO",
+      "clue": "Extension d'accès à plusieurs bases de données avec une même API.",
+      "fact": "Depuis PHP 8, elle lève une exception par défaut. Avant, une requête fausse échouait en silence.",
+      "easy": true
+    },
+    {
+      "answer": "MYSQLI",
+      "clue": "Extension réservée à une seule base, version « améliorée » de l'ancienne.",
+      "fact": "La dernière lettre veut dire « improved ». L'ancienne extension a disparu avec PHP 7."
+    },
+    {
+      "answer": "DRUPAL",
+      "clue": "CMS au logo de goutte, apprécié des grandes institutions.",
+      "fact": "Son nom vient du néerlandais « druppel », qui veut dire goutte.",
+      "easy": true
+    },
+    {
+      "answer": "JOOMLA",
+      "clue": "CMS né en 2005 d'une scission de Mambo.",
+      "fact": "Son nom vient d'un mot swahili qui signifie « tous ensemble »."
+    },
+    {
+      "answer": "YII",
+      "clue": "Framework dont le nom évoque le yin et le yang.",
+      "fact": "Ses auteurs le lisent aussi comme « Yes, it is! »."
+    },
+    {
+      "answer": "TWIG",
+      "clue": "Moteur de templates de Symfony, au nom de brindille.",
+      "fact": "Il échappe le HTML par défaut : une bonne partie des failles XSS disparaît d'office.",
+      "easy": true
+    },
+    {
+      "answer": "BLADE",
+      "clue": "Moteur de templates de Laravel, au nom de lame.",
+      "fact": "`{{ }}` échappe le contenu, `{!! !!}` non : la seconde forme mérite toujours une relecture."
+    },
+    {
+      "answer": "TINKER",
+      "clue": "Console interactive de Laravel, au nom de bricoleur.",
+      "fact": "Elle repose sur PsySH et permet d'essayer un modèle sans écrire de page."
+    },
+    {
+      "answer": "PEST",
+      "clue": "Outil de test à la syntaxe légère, au nom de nuisible.",
+      "fact": "Il fonctionne au-dessus de PHPUnit : les anciens tests continuent de tourner."
+    },
+    {
+      "answer": "PSALM",
+      "clue": "Analyseur statique né chez Vimeo, au nom de chant religieux.",
+      "fact": "Il sait suivre une donnée non fiable jusqu'à l'endroit où elle devient dangereuse."
+    },
+    {
+      "answer": "RECTOR",
+      "clue": "Outil qui modernise le code automatiquement.",
+      "fact": "Il peut faire passer un vieux projet d'une version du langage à la suivante en une commande."
+    },
+    {
+      "answer": "PINT",
+      "clue": "Formateur de code de Laravel, au nom de verre de bière.",
+      "fact": "Il s'appuie sur PHP CS Fixer et fonctionne sans configuration."
+    },
+    {
+      "answer": "FPM",
+      "clue": "Gestionnaire de processus placé derrière Nginx.",
+      "fact": "Il garde des processus prêts à répondre au lieu d'en créer un par visite.",
+      "easy": true
+    },
+    {
+      "answer": "CGI",
+      "clue": "Vieille norme : le serveur web lance un programme par requête.",
+      "fact": "Elle date de 1993. Lancer un processus à chaque visite coûtait très cher."
+    },
+    {
+      "answer": "XAMPP",
+      "clue": "Pack de développement local : Apache, MariaDB, PHP et Perl.",
+      "fact": "Le X indique qu'il fonctionne sur plusieurs systèmes.",
+      "easy": true
+    },
+    {
+      "answer": "WAMP",
+      "clue": "Pack de développement local réservé à Windows.",
+      "fact": "La première lettre désigne le système. La même idée existe sous d'autres initiales."
+    },
+    {
+      "answer": "MAMP",
+      "clue": "Pack de développement local né sur Mac.",
+      "fact": "Une version pour Windows existe depuis, malgré sa première lettre."
+    },
+    {
+      "answer": "LAMP",
+      "clue": "Pile classique du web : Linux, Apache, MySQL, PHP.",
+      "fact": "Le P peut aussi désigner Perl ou Python. L'acronyme date de 1998.",
+      "easy": true
+    },
+    {
+      "answer": "VALET",
+      "clue": "Environnement Laravel léger pour Mac, au nom de serviteur.",
+      "fact": "Il sert chaque dossier de projet sous une adresse en `.test`."
+    },
+    {
+      "answer": "HERD",
+      "clue": "Application de bureau qui installe PHP pour Laravel, au nom de troupeau.",
+      "fact": "Un troupeau d'éléphants, bien sûr : la mascotte du langage en est un."
+    },
+    {
+      "answer": "SAIL",
+      "clue": "Environnement Docker de Laravel, au nom de voile.",
+      "fact": "Ce n'est qu'un petit script devant Docker Compose."
+    },
+    {
+      "answer": "PHAR",
+      "clue": "Archive qui contient toute une application dans un seul fichier.",
+      "fact": "L'idée vient du JAR de Java. Composer lui-même est distribué ainsi."
+    },
+    {
+      "answer": "PECL",
+      "clue": "Dépôt des extensions du langage écrites en C.",
+      "fact": "Il se prononce « pickle ». Son successeur s'appelle PIE."
+    },
+    {
+      "answer": "PEAR",
+      "clue": "Ancien dépôt de bibliothèques, au nom de fruit.",
+      "fact": "Composer l'a remplacé : il installe par projet, et non pour toute la machine."
+    },
+    {
+      "answer": "PSR",
+      "clue": "Recommandation numérotée qui aide les frameworks à s'entendre.",
+      "fact": "La numéro 4 relie l'espace de noms d'une classe au chemin de son fichier.",
+      "easy": true
+    },
+    {
+      "answer": "FIG",
+      "clue": "Groupe qui rédige les standards communs aux frameworks, au nom de fruit.",
+      "fact": "Son nom complet est « Framework Interoperability Group »."
+    },
+    {
+      "answer": "MAGIC",
+      "clue": "`___ method` : `__get` ou `__call`, appelée toute seule par le langage.",
+      "fact": "Elles rendent service aux frameworks, mais compliquent la vie de l'éditeur de code."
+    },
+    {
+      "answer": "WAKEUP",
+      "clue": "Méthode `__` appelée quand un objet est désérialisé.",
+      "fact": "Désérialiser une donnée reçue d'un visiteur est une faille classique."
+    },
+    {
+      "answer": "INTVAL",
+      "clue": "Fonction qui convertit un texte en entier.",
+      "fact": "Elle renvoie 0 pour un texte sans chiffre, sans la moindre erreur."
+    },
+    {
+      "answer": "FOPEN",
+      "clue": "Ouvre un fichier : `___(\"a.txt\", \"r\")`.",
+      "fact": "Elle accepte aussi une adresse web si la configuration l'autorise.",
+      "easy": true
+    },
+    {
+      "answer": "FGETS",
+      "clue": "Lit une ligne d'un fichier ouvert.",
+      "fact": "Elle garde le retour à la ligne à la fin, ce qui surprend à la première comparaison."
+    },
+    {
+      "answer": "FCLOSE",
+      "clue": "Ferme un fichier ouvert.",
+      "fact": "Le langage le fait aussi tout seul à la fin du script."
+    },
+    {
+      "answer": "UNLINK",
+      "clue": "Fonction qui supprime un fichier.",
+      "fact": "Son nom vient d'Unix, où un fichier disparaît quand plus aucun nom n'y mène."
+    },
+    {
+      "answer": "RAND",
+      "clue": "Ancienne fonction de tirage aléatoire.",
+      "fact": "Depuis PHP 7.1, elle est un simple alias de `mt_rand`. Pour la sécurité, prends `random_int`.",
+      "easy": true
+    },
+    {
+      "answer": "CARBON",
+      "clue": "Bibliothèque de dates, au nom d'atome.",
+      "fact": "Elle sait écrire « il y a 3 heures » dans des dizaines de langues.",
+      "easy": true
+    },
+    {
+      "answer": "PREG",
+      "clue": "Préfixe des fonctions d'expressions régulières, placé avant `_match`.",
+      "fact": "Il signifie « Perl Regular Expressions »."
+    },
+    {
+      "answer": "ICONV",
+      "clue": "Fonction qui convertit un texte d'un encodage à un autre.",
+      "fact": "Avec `//TRANSLIT`, elle remplace un caractère impossible par un voisin ressemblant."
+    },
+    {
+      "answer": "GUZZLE",
+      "clue": "Client de requêtes web, au nom qui veut dire engloutir.",
+      "fact": "Il peut lancer plusieurs requêtes en même temps et attendre toutes les réponses."
+    },
+    {
+      "answer": "SWOOLE",
+      "clue": "Extension qui apporte coroutines et serveur intégré.",
+      "fact": "L'application reste en mémoire entre deux visites : une variable globale oubliée y survit aussi."
+    },
+    {
+      "answer": "OCTANE",
+      "clue": "Outil Laravel qui garde l'application en mémoire, au nom de carburant.",
+      "fact": "Il ne redémarre pas le framework à chaque requête, d'où le gain de vitesse."
+    },
+    {
+      "answer": "SPL",
+      "clue": "Bibliothèque standard de structures et d'itérateurs.",
+      "fact": "Elle contient aussi la fonction qui enregistre un chargeur de classes."
+    },
+    {
+      "answer": "MAIL",
+      "clue": "Fonction intégrée qui envoie un courriel.",
+      "fact": "Ses messages finissent souvent dans les indésirables : un service dédié est plus sûr.",
+      "easy": true
+    },
+    {
+      "answer": "SEEDER",
+      "clue": "Classe Laravel qui remplit la base avec des données d'exemple.",
+      "fact": "Associée aux factories, elle crée des centaines de faux utilisateurs en une commande."
+    },
+    {
+      "answer": "FORGE",
+      "clue": "Service de Laravel qui configure des serveurs, au nom d'atelier où l'on bat le fer.",
+      "fact": "Il installe Nginx, PHP et les certificats sans ouvrir de terminal."
+    },
+    {
+      "answer": "VAPOR",
+      "clue": "Hébergement Laravel sans serveur sur AWS, au nom de vapeur.",
+      "fact": "Il fait tourner l'application dans des fonctions AWS Lambda."
+    },
+    {
+      "answer": "NOVA",
+      "clue": "Panneau d'administration officiel et payant de Laravel, au nom d'étoile.",
+      "fact": "Filament, son concurrent open source, est devenu très populaire."
+    },
+    {
+      "answer": "VOTER",
+      "clue": "Classe Symfony qui dit oui ou non à un droit d'accès.",
+      "fact": "Par défaut, un seul avis favorable suffit à ouvrir l'accès."
+    },
+    {
+      "answer": "HACK",
+      "clue": "Langage dérivé de PHP, créé par Facebook.",
+      "fact": "Il a ajouté des types stricts à un code énorme, sans tout réécrire d'un coup."
+    },
+    {
+      "answer": "HHVM",
+      "clue": "Machine virtuelle de Facebook, qui exécutait autrefois PHP.",
+      "fact": "Sa vitesse a mis la pression sur l'équipe de PHP : la version 7 a presque doublé les performances."
+    },
+    {
+      "answer": "INTDIV",
+      "clue": "Fonction de division entière.",
+      "fact": "Diviser par zéro avec elle lève une erreur dédiée, `DivisionByZeroError`."
+    },
+    {
+      "answer": "DOLLAR",
+      "clue": "Signe qui commence chaque nom de variable.",
+      "fact": "Doublé, il crée une variable dont le nom est dans une autre variable. À éviter.",
+      "easy": true
+    },
+    {
+      "answer": "SIZEOF",
+      "clue": "Alias de `count`, repris du langage C.",
+      "fact": "En C, il mesure des octets. Ici, il compte des éléments : le nom induit en erreur."
+    },
+    {
+      "answer": "LERDORF",
+      "clue": "Nom de famille du père du langage.",
+      "fact": "Danois né au Groenland, il dit volontiers qu'il n'avait pas prévu de créer un langage."
+    },
+    {
+      "answer": "ELEPHPANT",
+      "clue": "Mascotte bleue du langage, dont le nom cache trois lettres célèbres.",
+      "fact": "Vincent Pontier l'a dessinée : il avait vu un animal dans les trois lettres du logo."
+    },
+    {
+      "answer": "PACKAGIST",
+      "clue": "Dépôt public où Composer trouve les bibliothèques.",
+      "fact": "Il ne stocke pas le code : il indique où le télécharger, souvent sur GitHub.",
+      "easy": true
+    },
+    {
+      "answer": "EXPLODE",
+      "clue": "Fonction qui coupe un texte en tableau selon un séparateur.",
+      "fact": "Un texte vide donne un tableau d'un élément vide, pas un tableau vide.",
+      "easy": true
+    },
+    {
+      "answer": "LARAVEL",
+      "clue": "Framework web de Taylor Otwell, le plus populaire du langage.",
+      "fact": "Son nom rappelle Cair Paravel, le château du monde de Narnia.",
+      "easy": true
+    },
+    {
+      "answer": "SYMFONY",
+      "clue": "Framework web français de SensioLabs, en composants réutilisables.",
+      "fact": "Beaucoup d'autres projets utilisent ses composants, Laravel et Drupal compris.",
+      "easy": true
+    },
+    {
+      "answer": "WORDPRESS",
+      "clue": "CMS qui fait tourner plus de 40 % des sites web.",
+      "fact": "Il est né en 2003 à partir d'un moteur de blog abandonné, b2/cafelog.",
+      "easy": true
+    },
+    {
+      "answer": "MAGENTO",
+      "clue": "Plateforme de boutique en ligne, au nom proche d'une couleur.",
+      "fact": "Adobe l'a rachetée en 2018 pour plus d'un milliard et demi de dollars."
+    },
+    {
+      "answer": "ELOQUENT",
+      "clue": "ORM de Laravel, au nom de beau parleur.",
+      "fact": "Chaque table a sa classe. Lire une relation dans une boucle peut lancer une requête par ligne."
+    },
+    {
+      "answer": "ARTISAN",
+      "clue": "Outil en ligne de commande de Laravel : `php ___ migrate`.",
+      "fact": "Elle peut aussi générer le squelette d'une classe, avec ses sous-commandes `make`.",
+      "easy": true
+    },
+    {
+      "answer": "PHPUNIT",
+      "clue": "Outil de test de référence, écrit par Sebastian Bergmann.",
+      "fact": "Il suit le modèle de JUnit, son équivalent dans le monde Java.",
+      "easy": true
+    },
+    {
+      "answer": "PHPSTAN",
+      "clue": "Analyseur statique à niveaux de sévérité, de 0 à 10.",
+      "fact": "On peut commencer au niveau 0 sur un vieux projet, puis monter peu à peu."
+    },
+    {
+      "answer": "XDEBUG",
+      "clue": "Extension qui exécute le code pas à pas, avec des points d'arrêt.",
+      "fact": "Elle ralentit beaucoup l'exécution : on ne la laisse jamais active en production."
+    }
+  ],
+  "finals": [
+    {
+      "answer": "AUTOLOAD",
+      "clue": "Mécanisme qui inclut le fichier d'une classe à sa première utilisation.",
+      "fact": "Avant lui, chaque fichier commençait par une longue liste d'inclusions à tenir à jour."
+    },
+    {
+      "answer": "NULLSAFE",
+      "clue": "Opérateur `?->` : s'arrête sans erreur si l'objet est absent.",
+      "fact": "Toute la suite de la chaîne est sautée : les appels suivants ne sont même pas évalués."
+    },
+    {
+      "answer": "SPACESHIP",
+      "clue": "Surnom de l'opérateur `<=>`, qui renvoie -1, 0 ou 1.",
+      "fact": "Le nom vient de Perl. Sa forme rappelait un vaisseau d'un vieux jeu Star Trek en mode texte."
+    },
+    {
+      "answer": "VISIBILITY",
+      "clue": "Portée d'une propriété : `public`, `protected` ou `private`.",
+      "fact": "Depuis PHP 8.4, une propriété peut être lisible par tous mais modifiable seulement par sa classe."
+    }
+  ],
+  "grids": [
+    {
+      "final": "AUTOLOAD",
+      "layout": [
+        {
+          "answer": "ARTISAN",
+          "row": 10,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "FPM",
+          "row": 6,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "OCTANE",
+          "row": 7,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "HERD",
+          "row": 0,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "TINKER",
+          "row": 1,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "ISSET",
+          "row": 1,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "FORGE",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "UNLINK",
+          "row": 7,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SEEDER",
+          "row": 3,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "USORT",
+          "row": 7,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "RSORT",
+          "row": 3,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "ELVIS",
+          "row": 3,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "LERDORF",
+          "row": 0,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "STRLEN",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "PSR",
+          "row": 6,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "LTRIM",
+          "row": 8,
+          "col": 3,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "SPACESHIP",
+      "layout": [
+        {
+          "answer": "KSORT",
+          "row": 1,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "ELOQUENT",
+          "row": 5,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "ECHO",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "VAPOR",
+          "row": 8,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "PEAR",
+          "row": 1,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "NOWDOC",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ZEND",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "WORDPRESS",
+          "row": 2,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "HACK",
+          "row": 1,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "PDO",
+          "row": 3,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "MAMP",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PECL",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "EXPLODE",
+          "row": 5,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "DOLLAR",
+          "row": 10,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "RECTOR",
+          "row": 1,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SAIL",
+          "row": 7,
+          "col": 6,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "NULLSAFE",
+      "layout": [
+        {
+          "answer": "FCLOSE",
+          "row": 3,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "DRUPAL",
+          "row": 3,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "SPL",
+          "row": 7,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "DIE",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "RASMUS",
+          "row": 3,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "MAGENTO",
+          "row": 6,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "FIG",
+          "row": 3,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "CGI",
+          "row": 1,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "MAIL",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "PREG",
+          "row": 3,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "GUZZLE",
+          "row": 3,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "MAGIC",
+          "row": 1,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "INTDIV",
+          "row": 5,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "PEST",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "INTVAL",
+          "row": 10,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "TWIG",
+          "row": 8,
+          "col": 3,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "VISIBILITY",
+      "layout": [
+        {
+          "answer": "WAKEUP",
+          "row": 6,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "FOPEN",
+          "row": 3,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "SWOOLE",
+          "row": 4,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "FGETS",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "NOVA",
+          "row": 9,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "VALET",
+          "row": 12,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "SIZEOF",
+          "row": 2,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "PHPUNIT",
+          "row": 6,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "YII",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "SYMFONY",
+          "row": 0,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "PINT",
+          "row": 9,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "WAMP",
+          "row": 6,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "PSALM",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "CARBON",
+          "row": 7,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "PHPSTAN",
+          "row": 6,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "ASORT",
+          "row": 11,
+          "col": 0,
+          "dir": "across"
+        }
+      ]
+    }
+  ]
+}

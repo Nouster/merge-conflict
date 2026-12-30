@@ -1,0 +1,200 @@
+{
+  "id": "daily-java-1",
+  "techno": "java",
+  "grid": 1,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "COMPARATOR",
+    "clue": "Interface qui définit un ordre de tri à part de l'objet.",
+    "fact": "`thenComparing` permet de départager les ex æquo sans écrire un seul `if`.",
+    "cells": [
+      [
+        2,
+        4
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "NIO",
+      "clue": "Paquet d'entrées-sorties moderne, avec `Path` et `Files`.",
+      "fact": "Son nom veut dire « New I/O ». Il date de 2002, mais `Path` et `Files` sont arrivés avec Java 7, en 2011."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "LOCALDATE",
+      "clue": "Classe d'un jour sans heure ni fuseau, comme un anniversaire.",
+      "fact": "Ses mois vont de 1 à 12. Dans l'ancienne API, janvier valait 0."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "LTS",
+      "clue": "Sigle d'une version maintenue longtemps, comme 17 ou 21.",
+      "fact": "Une telle version sort désormais tous les deux ans, les autres tous les six mois."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 8,
+      "answer": "EAR",
+      "clue": "Archive d'une application d'entreprise, au nom d'oreille.",
+      "fact": "Elle peut contenir plusieurs WAR et plusieurs JAR."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "TEMURIN",
+      "clue": "Distribution gratuite du JDK par Eclipse Adoptium.",
+      "fact": "Son nom contient les mêmes lettres que « runtime » : c'est une anagramme."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "JLINK",
+      "clue": "Outil qui fabrique une JVM réduite aux modules utiles.",
+      "fact": "L'image obtenue s'exécute sur une machine où Java n'est pas installé."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "GUAVA",
+      "clue": "Bibliothèque utilitaire de Google, au nom de fruit.",
+      "fact": "Plusieurs de ses idées, comme `Optional`, sont ensuite arrivées dans le JDK."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "ZONEID",
+      "clue": "Classe d'un fuseau horaire, comme `Europe/Paris`.",
+      "fact": "Préfère un nom de ville à un décalage fixe : lui seul connaît l'heure d'été."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "ENTRYSET",
+      "clue": "Méthode d'une `Map` pour parcourir clés et valeurs ensemble.",
+      "fact": "Elle évite une recherche par clé à chaque tour de boucle."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "INTELLIJ",
+      "clue": "IDE de JetBrains, base d'Android Studio.",
+      "fact": "Sa première version, en 2001, proposait déjà des refactorings automatiques."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "TOLIST",
+      "clue": "Méthode qui termine un stream par une collection ordonnée.",
+      "fact": "Celle ajoutée en Java 16 renvoie un résultat non modifiable."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "QUARKUS",
+      "clue": "Framework de Red Hat pensé pour les conteneurs, au nom de particule.",
+      "fact": "Il fait à la compilation une grande partie du travail que d'autres font au démarrage."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "CALENDAR",
+      "clue": "Ancienne classe de dates, remplacée par `java.time`.",
+      "fact": "Elle se modifie après création, ce qui a causé d'innombrables bugs."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "DEPRECATED",
+      "clue": "Annotation d'un élément à ne plus utiliser.",
+      "fact": "Elle peut préciser `forRemoval = true` : la disparition est alors vraiment prévue."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "INVOKE",
+      "clue": "Méthode qui appelle une autre méthode par réflexion : `m.___(obj)`.",
+      "fact": "Si la méthode appelée échoue, son exception arrive emballée dans une autre."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "GROOVY",
+      "clue": "Langage dynamique de la JVM, utilisé par les scripts Gradle.",
+      "fact": "Presque tout code Java simple est aussi du code valide dans ce langage."
+    }
+  ]
+}

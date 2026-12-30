@@ -1,0 +1,196 @@
+{
+  "id": "daily-rust-3",
+  "techno": "rust",
+  "grid": 3,
+  "width": 11,
+  "height": 11,
+  "mystery": {
+    "answer": "TURBOFISH",
+    "clue": "Surnom de la syntaxe `::<>`, qui ressemble à un animal marin rapide.",
+    "fact": "Il précise un type que le compilateur ne peut pas deviner, comme dans `parse::<i32>()`.",
+    "cells": [
+      [
+        9,
+        10
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        10,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "REFCELL",
+      "clue": "Type qui vérifie les emprunts à l'exécution.",
+      "fact": "Deux emprunts en écriture au même moment arrêtent le programme."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "RFC",
+      "clue": "Document public qui propose un grand changement du langage.",
+      "fact": "Tout le monde peut commenter. Certaines discussions comptent des centaines de messages."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "RAWPTR",
+      "clue": "Pointeur `*const T`, sans garantie, en abrégé.",
+      "fact": "En créer un est permis partout. C'est le lire qui demande un bloc spécial."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "COW",
+      "clue": "Type qui ne copie qu'en cas de modification, au nom de vache.",
+      "fact": "Le sigle veut dire « clone on write »."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "BEVY",
+      "clue": "Moteur de jeu open source, au nom de volée d'oiseaux.",
+      "fact": "Il range les données par composants plutôt que par objets."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "CRAB",
+      "clue": "Espèce de la mascotte du langage, en anglais.",
+      "fact": "Les adeptes s'appellent « Rustaceans », un jeu de mots avec « crustaceans »."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "AXUM",
+      "clue": "Framework web de l'équipe de Tokio.",
+      "fact": "Son nom est celui d'un ancien royaume d'Éthiopie."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "COHERENCE",
+      "clue": "Règle : un trait n'a qu'une seule implémentation par type.",
+      "fact": "Elle interdit d'implémenter un trait étranger pour un type étranger."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "SERVO",
+      "clue": "Moteur de navigateur expérimental écrit dans ce langage.",
+      "fact": "Son moteur de styles a été intégré à Firefox en 2017."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "ARC",
+      "clue": "Compteur de références partageable entre threads.",
+      "fact": "Son A veut dire « atomic ». `Rc`, plus rapide, est réservé à un seul thread."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "CLIPPY",
+      "clue": "Linter officiel, au nom d'un trombone célèbre.",
+      "fact": "Il emprunte son nom à l'assistant de Microsoft Office, en bien plus utile."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "CRATE",
+      "clue": "Unité de compilation et de partage du code, au nom de caisse.",
+      "fact": "Les bibliothèques publiques sont sur un site dont l'adresse finit par `.io`."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "TRANSMUTE",
+      "clue": "Fonction qui relit les mêmes octets comme un autre type.",
+      "fact": "Sa documentation la présente comme un tout dernier recours."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "WARP",
+      "clue": "Framework web à base de filtres, au nom de vitesse spatiale.",
+      "fact": "Une route y est un assemblage de petits filtres réutilisables."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "VTABLE",
+      "clue": "Table des méthodes d'un objet dont le type est connu à l'exécution.",
+      "fact": "En C++, son adresse est dans l'objet. En Rust, elle est dans le pointeur."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "BENCH",
+      "clue": "Sous-commande de mesure des performances.",
+      "fact": "La version stable du compilateur s'appuie souvent sur la bibliothèque Criterion pour cela."
+    }
+  ]
+}

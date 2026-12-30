@@ -1,0 +1,196 @@
+{
+  "id": "daily-css-1",
+  "techno": "css",
+  "grid": 1,
+  "width": 10,
+  "height": 12,
+  "mystery": {
+    "answer": "ANIMATION",
+    "clue": "Propriété qui fait jouer des étapes nommées, en boucle si on le souhaite.",
+    "fact": "Animer `transform` et `opacity` reste fluide : le navigateur n'a pas à recalculer la mise en page.",
+    "cells": [
+      [
+        5,
+        1
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "KERNING",
+      "clue": "Réglage de l'espace entre deux lettres précises, comme A et V.",
+      "fact": "Sans lui, « AV » paraît plus espacé que « HH », même à distance égale."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "OUTLINE",
+      "clue": "Contour tracé hors de la bordure, sans prendre de place.",
+      "fact": "Comme il ne décale rien, il convient très bien à l'indicateur de focus."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "TEAL",
+      "clue": "Couleur nommée bleu-vert, égale à `#008080`.",
+      "fact": "Le nom vient de la sarcelle, un petit canard dont la tête porte une bande de cette couleur."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "DARK",
+      "clue": "`prefers-color-scheme: ___` : le visiteur préfère un thème sombre.",
+      "fact": "Sur un écran OLED, un pixel noir est éteint : ce thème y économise de la batterie."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 5,
+      "answer": "OKLCH",
+      "clue": "Fonction de couleur récente : clarté perçue par l'œil, chroma, puis teinte.",
+      "fact": "Elle peut décrire des couleurs que `#rrggbb` ne sait pas écrire, visibles sur les écrans récents."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "RGB",
+      "clue": "Couleur décrite par ses parts de rouge, de vert et de bleu.",
+      "fact": "Ces trois lumières correspondent à peu près aux trois types de cônes de l'œil."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "ELLIPSIS",
+      "clue": "Valeur de `text-overflow` qui termine un texte coupé par « … ».",
+      "fact": "Elle n'agit que si le texte ne passe pas à la ligne et que le débordement est caché."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "MINMAX",
+      "clue": "Fonction de grille qui borne une piste : `___(200px, 1fr)`.",
+      "fact": "Avec 0 comme borne basse, une colonne peut devenir plus petite que son contenu."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "CENTER",
+      "clue": "Valeur qui place le contenu au milieu.",
+      "fact": "Centrer verticalement a longtemps été le casse-tête le plus célèbre de CSS."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "UNSET",
+      "clue": "Valeur : hérite si la propriété s'hérite, sinon reprend sa valeur initiale.",
+      "fact": "`all` avec cette valeur efface d'un coup presque tous les styles d'un élément."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "BORDER",
+      "clue": "Trait qui entoure un élément, entre `padding` et l'espace extérieur.",
+      "fact": "Avec une boîte de taille nulle et des côtés transparents, on s'en servait pour dessiner des triangles."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "CALC",
+      "clue": "Fonction qui mélange des unités : `___(100% - 20px)`.",
+      "fact": "Les signes `+` et `-` doivent être entourés d'espaces, sinon la règle est ignorée."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "MOTION",
+      "clue": "`prefers-reduced-___` : le visiteur veut moins d'animations.",
+      "fact": "Les grands déplacements à l'écran peuvent donner des vertiges à certaines personnes."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "HAS",
+      "clue": "Pseudo-classe qui cible un parent selon son contenu.",
+      "fact": "Les développeurs l'ont demandée pendant des années : on craignait qu'elle soit trop lente."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "BEM",
+      "clue": "Convention de nommage : `bloc__element--variante`.",
+      "fact": "Elle vient de Yandex. Ses noms à une seule classe évitent les guerres de spécificité."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "SNAP",
+      "clue": "`scroll-___-type` : le défilement s'arrête pile sur un élément.",
+      "fact": "Un carrousel peut ainsi fonctionner sans une ligne de JavaScript."
+    }
+  ]
+}

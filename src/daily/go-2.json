@@ -1,0 +1,196 @@
+{
+  "id": "daily-go-2",
+  "techno": "go",
+  "grid": 2,
+  "width": 10,
+  "height": 12,
+  "mystery": {
+    "answer": "WAITGROUP",
+    "clue": "Compteur de `sync` qui attend la fin de plusieurs tâches.",
+    "fact": "Le copier par erreur dans une fonction bloque le programme : on le passe par pointeur.",
+    "cells": [
+      [
+        1,
+        2
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "VARIADIC",
+      "clue": "Se dit d'une fonction au nombre d'arguments libre, avec `...`.",
+      "fact": "Passer un slice suivi de `...` transmet le tableau lui-même, sans le copier."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "PANIC",
+      "clue": "Arrêt brutal du programme, que `recover` peut intercepter.",
+      "fact": "Il est réservé aux cas sans issue : une erreur ordinaire se renvoie."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "RAT",
+      "clue": "Type `big.___` d'une fraction exacte, au nom de rongeur.",
+      "fact": "Un tiers y reste vraiment un tiers, sans arrondi."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "EXPORTED",
+      "clue": "Se dit d'un nom qui commence par une majuscule.",
+      "fact": "Aucun mot-clé `public` : la première lettre décide de tout."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "MUX",
+      "clue": "Abréviation du routeur HTTP : `Serve___`.",
+      "fact": "Depuis Go 1.22, il comprend la méthode et les paramètres d'URL sans bibliothèque."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "TIDY",
+      "clue": "`go mod ___` : ajoute les dépendances manquantes et retire les inutiles.",
+      "fact": "Le lancer avant un commit évite un échec en CI."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "BITS",
+      "clue": "Paquet `math/___`, qui compte les 1 d'un entier.",
+      "fact": "Le compilateur remplace souvent ses fonctions par une seule instruction du processeur."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "GOARCH",
+      "clue": "Variable du processeur visé à la compilation, comme `arm64`.",
+      "fact": "Un nom de fichier terminé par `_arm64.go` suffit à le réserver à ce processeur."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "VIPER",
+      "clue": "Bibliothèque de configuration, au nom de serpent venimeux.",
+      "fact": "Elle fusionne fichier, variables d'environnement et options. Son auteur a aussi créé Cobra."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "RWMUTEX",
+      "clue": "Verrou qui laisse passer plusieurs lecteurs ou un seul écrivain.",
+      "fact": "Il n'est pas toujours plus rapide qu'un verrou simple : il faut mesurer."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "CONN",
+      "clue": "Interface `net.___` : un lien réseau ouvert, en abrégé.",
+      "fact": "Ses délais sont des heures précises, pas des durées : il faut les repousser à chaque lecture."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "PGO",
+      "clue": "Sigle de l'optimisation guidée par un profil d'exécution.",
+      "fact": "Il suffit de poser un fichier `default.pgo` à côté du programme principal."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "CADDY",
+      "clue": "Serveur web qui obtient ses certificats tout seul.",
+      "fact": "Il a rendu le HTTPS automatique par défaut dès 2015."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "RETRACT",
+      "clue": "Directive qui signale une version publiée par erreur.",
+      "fact": "Une version publiée ne s'efface pas : on ne peut que la déconseiller."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "UNIX",
+      "clue": "Système né chez Bell Labs, et méthode qui donne les secondes depuis 1970.",
+      "fact": "Ce compteur ne tiendra plus dans un `int32` en janvier 2038."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "SLOG",
+      "clue": "Paquet standard de journaux structurés depuis Go 1.21.",
+      "fact": "Il peut écrire en JSON sans aucune bibliothèque extérieure."
+    }
+  ]
+}

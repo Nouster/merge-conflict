@@ -1,0 +1,870 @@
+{
+  "techno": "rust",
+  "words": [
+    {
+      "answer": "CARGO",
+      "clue": "Outil officiel de build et de dépendances, au nom de marchandise.",
+      "fact": "Il crée, compile, teste et publie un projet : beaucoup de langages lui envient cette unité.",
+      "easy": true
+    },
+    {
+      "answer": "CRATE",
+      "clue": "Unité de compilation et de partage du code, au nom de caisse.",
+      "fact": "Les bibliothèques publiques sont sur un site dont l'adresse finit par `.io`.",
+      "easy": true
+    },
+    {
+      "answer": "RUSTC",
+      "clue": "Le compilateur, appelé en direct.",
+      "fact": "Il a d'abord été écrit en OCaml, avant de savoir se compiler lui-même.",
+      "easy": true
+    },
+    {
+      "answer": "RUSTUP",
+      "clue": "Outil qui installe et met à jour les versions du langage.",
+      "fact": "Il gère aussi les cibles de compilation croisée, comme un Raspberry Pi.",
+      "easy": true
+    },
+    {
+      "answer": "CLIPPY",
+      "clue": "Linter officiel, au nom d'un trombone célèbre.",
+      "fact": "Il emprunte son nom à l'assistant de Microsoft Office, en bien plus utile.",
+      "easy": true
+    },
+    {
+      "answer": "FERRIS",
+      "clue": "Prénom de la mascotte du langage, un crustacé orange.",
+      "fact": "Il apparaît dans le livre officiel à côté des exemples qui ne compilent pas.",
+      "easy": true
+    },
+    {
+      "answer": "CRAB",
+      "clue": "Espèce de la mascotte du langage, en anglais.",
+      "fact": "Les adeptes s'appellent « Rustaceans », un jeu de mots avec « crustaceans »."
+    },
+    {
+      "answer": "HOARE",
+      "clue": "Nom de famille de Graydon, créateur du langage.",
+      "fact": "Un ascenseur en panne à cause d'un bug l'aurait motivé à créer un langage plus sûr."
+    },
+    {
+      "answer": "SERVO",
+      "clue": "Moteur de navigateur expérimental écrit dans ce langage.",
+      "fact": "Son moteur de styles a été intégré à Firefox en 2017."
+    },
+    {
+      "answer": "TOML",
+      "clue": "Format du fichier de configuration d'un projet.",
+      "fact": "Le T vient de Tom Preston-Werner, cofondateur de GitHub.",
+      "easy": true
+    },
+    {
+      "answer": "MUT",
+      "clue": "Mot-clé qui rend une variable modifiable.",
+      "fact": "Par défaut, rien ne change : le code signale lui-même les endroits à surveiller.",
+      "easy": true
+    },
+    {
+      "answer": "PUB",
+      "clue": "Mot-clé qui rend un élément visible hors de son module.",
+      "fact": "Les champs d'une structure restent privés, même si la structure ne l'est pas.",
+      "easy": true
+    },
+    {
+      "answer": "GUARD",
+      "clue": "Condition `if` ajoutée à une branche de `match`.",
+      "fact": "Le compilateur n'en tient pas compte pour vérifier que tous les cas sont couverts."
+    },
+    {
+      "answer": "IFLET",
+      "clue": "Test d'un seul motif sans `match` complet, en deux mots collés.",
+      "fact": "Il évite d'écrire une branche vide pour tous les autres cas."
+    },
+    {
+      "answer": "VEC",
+      "clue": "Tableau redimensionnable : `___![1, 2, 3]`.",
+      "fact": "Vide, il ne réserve aucune mémoire : la première réservation attend le premier élément.",
+      "easy": true
+    },
+    {
+      "answer": "USIZE",
+      "clue": "Type des indices, dont la taille dépend du processeur.",
+      "fact": "Il fait 64 bits sur un ordinateur récent, mais 32 bits en WebAssembly classique."
+    },
+    {
+      "answer": "SOME",
+      "clue": "Variante d'`Option` qui contient une valeur.",
+      "fact": "Une `Option` de référence n'occupe pas plus de place que la référence seule.",
+      "easy": true
+    },
+    {
+      "answer": "NONE",
+      "clue": "Variante d'`Option` qui signale une absence.",
+      "fact": "Tony Hoare a qualifié la référence nulle d'erreur à un milliard de dollars. Rust s'en passe.",
+      "easy": true
+    },
+    {
+      "answer": "ERR",
+      "clue": "Variante de `Result` qui porte l'échec.",
+      "fact": "Ignorer un `Result` déclenche un avertissement du compilateur.",
+      "easy": true
+    },
+    {
+      "answer": "BOX",
+      "clue": "Pointeur qui possède une valeur placée sur le tas.",
+      "fact": "Il est indispensable pour un type qui se contient lui-même, comme un arbre.",
+      "easy": true
+    },
+    {
+      "answer": "ARC",
+      "clue": "Compteur de références partageable entre threads.",
+      "fact": "Son A veut dire « atomic ». `Rc`, plus rapide, est réservé à un seul thread."
+    },
+    {
+      "answer": "CELL",
+      "clue": "Type qui se modifie même à travers une référence partagée, par copie.",
+      "fact": "Il fonctionne sans aucun contrôle à l'exécution, contrairement à `RefCell`."
+    },
+    {
+      "answer": "COW",
+      "clue": "Type qui ne copie qu'en cas de modification, au nom de vache.",
+      "fact": "Le sigle veut dire « clone on write »."
+    },
+    {
+      "answer": "WEAK",
+      "clue": "Référence qui ne garde pas la valeur en vie.",
+      "fact": "Elle casse les cycles, qui sinon fuiraient : deux objets qui se tiennent ne sont jamais libérés.",
+      "easy": true
+    },
+    {
+      "answer": "SEND",
+      "clue": "Trait d'une valeur qu'on peut donner à un autre thread.",
+      "fact": "Il n'a aucune méthode : c'est une simple promesse, vérifiée à la compilation."
+    },
+    {
+      "answer": "TOKIO",
+      "clue": "Moteur asynchrone le plus utilisé, au nom proche d'une capitale.",
+      "fact": "Le langage fournit `async`, mais aucun moteur : il faut en choisir un.",
+      "easy": true
+    },
+    {
+      "answer": "WAKER",
+      "clue": "Objet qui prévient qu'une tâche asynchrone peut reprendre.",
+      "fact": "Sans lui, le moteur devrait interroger chaque tâche en boucle."
+    },
+    {
+      "answer": "SPAWN",
+      "clue": "`thread::___` : lance un nouveau thread.",
+      "fact": "La fonction reçue doit souvent être précédée de `move`, pour emporter ses variables.",
+      "easy": true
+    },
+    {
+      "answer": "MPSC",
+      "clue": "Canal à plusieurs émetteurs et un seul récepteur.",
+      "fact": "Son nom est le sigle de « multiple producer, single consumer »."
+    },
+    {
+      "answer": "UNSAFE",
+      "clue": "Bloc où le compilateur te fait confiance sur cinq opérations.",
+      "fact": "Il ne coupe pas toutes les vérifications : les règles d'emprunt s'y appliquent encore.",
+      "easy": true
+    },
+    {
+      "answer": "RAWPTR",
+      "clue": "Pointeur `*const T`, sans garantie, en abrégé.",
+      "fact": "En créer un est permis partout. C'est le lire qui demande un bloc spécial."
+    },
+    {
+      "answer": "FFI",
+      "clue": "Sigle de l'appel de fonctions écrites dans un autre langage.",
+      "fact": "Il faut souvent `#[repr(C)]` : Rust réorganise sinon les champs à sa guise."
+    },
+    {
+      "answer": "EXTERN",
+      "clue": "Mot-clé d'un bloc de fonctions venues du C.",
+      "fact": "Le compilateur croit ta signature sur parole : une erreur y est très dangereuse."
+    },
+    {
+      "answer": "DBG",
+      "clue": "Macro qui affiche une expression, sa valeur et sa ligne.",
+      "fact": "Elle renvoie la valeur : on peut l'insérer au milieu d'un calcul.",
+      "easy": true
+    },
+    {
+      "answer": "ASREF",
+      "clue": "Trait de conversion bon marché vers une référence.",
+      "fact": "Il permet à une fonction d'accepter aussi bien un texte qu'un chemin de fichier."
+    },
+    {
+      "answer": "DYN",
+      "clue": "Mot-clé d'un trait choisi à l'exécution : `Box<___ Trait>`.",
+      "fact": "Un tel pointeur est double : une adresse pour la donnée, une pour ses méthodes.",
+      "easy": true
+    },
+    {
+      "answer": "VTABLE",
+      "clue": "Table des méthodes d'un objet dont le type est connu à l'exécution.",
+      "fact": "En C++, son adresse est dans l'objet. En Rust, elle est dans le pointeur."
+    },
+    {
+      "answer": "FNONCE",
+      "clue": "Trait d'une fermeture appelable une seule fois.",
+      "fact": "Toutes les fermetures le possèdent : chacune peut être appelée au moins une fois."
+    },
+    {
+      "answer": "FNMUT",
+      "clue": "Trait d'une fermeture qui modifie ce qu'elle capture.",
+      "fact": "`sort_by_key` ou `for_each` acceptent ce genre de fermeture."
+    },
+    {
+      "answer": "MIRI",
+      "clue": "Interpréteur qui détecte les comportements indéfinis.",
+      "fact": "Il exécute les tests bien plus lentement, mais voit ce que l'exécution normale cache."
+    },
+    {
+      "answer": "LLVM",
+      "clue": "Projet qui transforme le code en instructions machine.",
+      "fact": "Clang et Swift s'appuient aussi sur lui."
+    },
+    {
+      "answer": "NOSTD",
+      "clue": "Mode sans bibliothèque standard, pour les microcontrôleurs, sans tiret bas.",
+      "fact": "Il reste la bibliothèque `core`, qui n'a besoin d'aucun système."
+    },
+    {
+      "answer": "SERDE",
+      "clue": "Bibliothèque reine pour convertir des structures vers JSON, TOML et d'autres formats.",
+      "fact": "Son nom colle les débuts de « serialize » et « deserialize ».",
+      "easy": true
+    },
+    {
+      "answer": "CLAP",
+      "clue": "Bibliothèque d'arguments de ligne de commande, au nom d'applaudissement.",
+      "fact": "Une structure annotée suffit : l'aide `--help` s'écrit toute seule.",
+      "easy": true
+    },
+    {
+      "answer": "RAYON",
+      "clue": "Bibliothèque de calcul parallèle, au nom de tissu.",
+      "fact": "Remplacer `iter` par `par_iter` suffit souvent à utiliser tous les cœurs."
+    },
+    {
+      "answer": "ACTIX",
+      "clue": "`___-web` : framework web réputé pour sa vitesse.",
+      "fact": "Il est né d'une bibliothèque d'acteurs, un modèle dont il ne dépend plus vraiment."
+    },
+    {
+      "answer": "AXUM",
+      "clue": "Framework web de l'équipe de Tokio.",
+      "fact": "Son nom est celui d'un ancien royaume d'Éthiopie.",
+      "easy": true
+    },
+    {
+      "answer": "ROCKET",
+      "clue": "Framework web au nom de fusée.",
+      "fact": "Il a longtemps exigé une version expérimentale du compilateur.",
+      "easy": true
+    },
+    {
+      "answer": "WARP",
+      "clue": "Framework web à base de filtres, au nom de vitesse spatiale.",
+      "fact": "Une route y est un assemblage de petits filtres réutilisables."
+    },
+    {
+      "answer": "HYPER",
+      "clue": "Bibliothèque HTTP de bas niveau, socle de beaucoup d'autres.",
+      "fact": "On l'utilise souvent sans le savoir, à travers un framework."
+    },
+    {
+      "answer": "DIESEL",
+      "clue": "ORM vérifié à la compilation, au nom de carburant.",
+      "fact": "Une requête sur une colonne absente ne compile pas.",
+      "easy": true
+    },
+    {
+      "answer": "SQLX",
+      "clue": "Bibliothèque qui vérifie tes requêtes SQL à la compilation, sans ORM.",
+      "fact": "Elle peut interroger une vraie base pendant la compilation."
+    },
+    {
+      "answer": "BEVY",
+      "clue": "Moteur de jeu open source, au nom de volée d'oiseaux.",
+      "fact": "Il range les données par composants plutôt que par objets.",
+      "easy": true
+    },
+    {
+      "answer": "TAURI",
+      "clue": "Outil d'applis de bureau, rival léger d'Electron.",
+      "fact": "Il utilise le navigateur déjà présent dans le système, d'où des applis de quelques mégaoctets.",
+      "easy": true
+    },
+    {
+      "answer": "YEW",
+      "clue": "Framework web en WebAssembly, au nom d'if, l'arbre.",
+      "fact": "Ses composants rappellent beaucoup ceux de React."
+    },
+    {
+      "answer": "ZED",
+      "clue": "Éditeur de code rapide, au nom de dernière lettre.",
+      "fact": "Il a été créé par des anciens de l'éditeur Atom."
+    },
+    {
+      "answer": "ALLOW",
+      "clue": "Attribut qui fait taire un avertissement : `#[___(dead_code)]`.",
+      "fact": "`expect` fait pareil, mais prévient quand l'exception n'est plus utile.",
+      "easy": true
+    },
+    {
+      "answer": "SYN",
+      "clue": "Bibliothèque qui analyse du code dans une macro.",
+      "fact": "Elle rallonge les compilations de beaucoup de projets sans qu'ils l'aient choisie."
+    },
+    {
+      "answer": "YANK",
+      "clue": "`cargo ___` : retire une version publiée des nouveaux projets.",
+      "fact": "Les projets qui l'utilisent déjà continuent de compiler : rien n'est effacé."
+    },
+    {
+      "answer": "RFC",
+      "clue": "Document public qui propose un grand changement du langage.",
+      "fact": "Tout le monde peut commenter. Certaines discussions comptent des centaines de messages."
+    },
+    {
+      "answer": "BENCH",
+      "clue": "Sous-commande de mesure des performances.",
+      "fact": "La version stable du compilateur s'appuie souvent sur la bibliothèque Criterion pour cela."
+    },
+    {
+      "answer": "DEREF",
+      "clue": "Trait derrière l'opérateur `*`.",
+      "fact": "C'est lui qui permet de passer un `&String` là où un `&str` est attendu."
+    },
+    {
+      "answer": "UNWRAP",
+      "clue": "Méthode qui prend la valeur ou arrête le programme.",
+      "fact": "En production, `expect` est préférable : il explique ce qui était attendu.",
+      "easy": true
+    },
+    {
+      "answer": "SAFETY",
+      "clue": "`memory ___` : la promesse phare du langage.",
+      "fact": "Chez Microsoft, environ 70 % des failles corrigées venaient d'erreurs de mémoire.",
+      "easy": true
+    },
+    {
+      "answer": "RETAIN",
+      "clue": "Méthode qui garde les éléments répondant à un critère.",
+      "fact": "Elle travaille sur place, sans créer une seconde collection."
+    },
+    {
+      "answer": "CHECKER",
+      "clue": "`borrow ___` : partie du compilateur qui contrôle les références.",
+      "fact": "Depuis 2018, il comprend qu'une référence s'arrête à sa dernière utilisation.",
+      "easy": true
+    },
+    {
+      "answer": "ELISION",
+      "clue": "Règles qui dispensent d'écrire les durées de vie évidentes.",
+      "fact": "Au début, il fallait tout annoter. L'équipe a observé que les mêmes motifs revenaient sans cesse."
+    },
+    {
+      "answer": "REFCELL",
+      "clue": "Type qui vérifie les emprunts à l'exécution.",
+      "fact": "Deux emprunts en écriture au même moment arrêtent le programme."
+    },
+    {
+      "answer": "TRANSMUTE",
+      "clue": "Fonction qui relit les mêmes octets comme un autre type.",
+      "fact": "Sa documentation la présente comme un tout dernier recours."
+    },
+    {
+      "answer": "NEWTYPE",
+      "clue": "Structure à un seul champ qui emballe une valeur pour lui donner un sens précis.",
+      "fact": "Elle évite de confondre des mètres et des secondes, sans aucun coût à l'exécution."
+    },
+    {
+      "answer": "COHERENCE",
+      "clue": "Règle : un trait n'a qu'une seule implémentation par type.",
+      "fact": "Elle interdit d'implémenter un trait étranger pour un type étranger."
+    },
+    {
+      "answer": "EDITION",
+      "clue": "Version des règles du langage, comme 2021 ou 2024.",
+      "fact": "Des bibliothèques de versions différentes fonctionnent ensemble dans un même projet.",
+      "easy": true
+    },
+    {
+      "answer": "NIGHTLY",
+      "clue": "Version expérimentale publiée chaque nuit.",
+      "fact": "Une version stable sort toutes les six semaines, après un passage en bêta.",
+      "easy": true
+    },
+    {
+      "answer": "PRELUDE",
+      "clue": "Éléments importés d'office dans chaque fichier.",
+      "fact": "Sans lui, il faudrait importer `Option` et `Vec` partout."
+    },
+    {
+      "answer": "RUSTFMT",
+      "clue": "Outil officiel de mise en forme du code.",
+      "fact": "Presque tous les projets gardent ses réglages par défaut.",
+      "easy": true
+    },
+    {
+      "answer": "UNSIGNED",
+      "clue": "Se dit d'un entier sans signe, comme `u8`.",
+      "fact": "En mode debug, passer sous zéro arrête le programme. En release, la valeur fait le tour.",
+      "easy": true
+    },
+    {
+      "answer": "INFALLIBLE",
+      "clue": "Type d'une erreur qui ne peut pas arriver.",
+      "fact": "C'est une énumération sans aucune variante : impossible d'en créer une valeur."
+    },
+    {
+      "answer": "HYGIENE",
+      "clue": "Qualité des macros : leurs variables ne se mélangent pas aux tiennes.",
+      "fact": "En C, une macro peut écraser une variable du même nom sans prévenir."
+    },
+    {
+      "answer": "COLLECT",
+      "clue": "Méthode qui transforme un itérateur en `Vec` ou en `HashMap`.",
+      "fact": "Elle sait aussi transformer une suite de `Result` en un seul `Result`.",
+      "easy": true
+    },
+    {
+      "answer": "MOZILLA",
+      "clue": "Organisation derrière Firefox qui a soutenu le langage à ses débuts.",
+      "fact": "Une fondation dédiée a pris le relais en 2021.",
+      "easy": true
+    }
+  ],
+  "finals": [
+    {
+      "answer": "BORROWING",
+      "clue": "Utiliser une valeur par référence, avec `&`, sans en devenir propriétaire.",
+      "fact": "Plusieurs lecteurs ou un seul modificateur : cette règle suffit à empêcher les accès concurrents dangereux."
+    },
+    {
+      "answer": "LIFETIME",
+      "clue": "Durée pendant laquelle une référence reste valide, notée `'a`.",
+      "fact": "L'annotation ne prolonge rien : elle décrit seulement un lien que le compilateur vérifie."
+    },
+    {
+      "answer": "TURBOFISH",
+      "clue": "Surnom de la syntaxe `::<>`, qui ressemble à un animal marin rapide.",
+      "fact": "Il précise un type que le compilateur ne peut pas deviner, comme dans `parse::<i32>()`."
+    },
+    {
+      "answer": "SHADOWING",
+      "clue": "Redéclarer une variable du même nom avec `let`.",
+      "fact": "Le nouveau nom peut même changer de type, ce qu'une variable modifiable ne permet pas."
+    }
+  ],
+  "grids": [
+    {
+      "final": "BORROWING",
+      "layout": [
+        {
+          "answer": "CARGO",
+          "row": 5,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "UNSAFE",
+          "row": 2,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "EDITION",
+          "row": 6,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "CELL",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "PRELUDE",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ZED",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "INFALLIBLE",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "MOZILLA",
+          "row": 0,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "COLLECT",
+          "row": 6,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "FFI",
+          "row": 3,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "ACTIX",
+          "row": 0,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "DIESEL",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "FNONCE",
+          "row": 3,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "DEREF",
+          "row": 6,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "NEWTYPE",
+          "row": 12,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "CLAP",
+          "row": 9,
+          "col": 5,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "LIFETIME",
+      "layout": [
+        {
+          "answer": "EXTERN",
+          "row": 3,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "SAFETY",
+          "row": 9,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "SQLX",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SEND",
+          "row": 4,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "SPAWN",
+          "row": 7,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SYN",
+          "row": 8,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "SOME",
+          "row": 8,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "ELISION",
+          "row": 3,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "TOKIO",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "RETAIN",
+          "row": 11,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "NIGHTLY",
+          "row": 3,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "NONE",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "RUSTFMT",
+          "row": 7,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "IFLET",
+          "row": 6,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "MIRI",
+          "row": 0,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "TOML",
+          "row": 0,
+          "col": 5,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "TURBOFISH",
+      "layout": [
+        {
+          "answer": "ARC",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "TRANSMUTE",
+          "row": 2,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "COW",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SERVO",
+          "row": 0,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "CLIPPY",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "RAWPTR",
+          "row": 3,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "RFC",
+          "row": 2,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "REFCELL",
+          "row": 1,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "CRATE",
+          "row": 1,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "BEVY",
+          "row": 5,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "CRAB",
+          "row": 6,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "WARP",
+          "row": 4,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "BENCH",
+          "row": 6,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "COHERENCE",
+          "row": 10,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "VTABLE",
+          "row": 5,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "AXUM",
+          "row": 7,
+          "col": 7,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "SHADOWING",
+      "layout": [
+        {
+          "answer": "ASREF",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "RUSTUP",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "RUSTC",
+          "row": 2,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "HYGIENE",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "GUARD",
+          "row": 3,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "YANK",
+          "row": 5,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "WEAK",
+          "row": 2,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "TAURI",
+          "row": 0,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "CHECKER",
+          "row": 2,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "MPSC",
+          "row": 5,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "HYPER",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "DYN",
+          "row": 7,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "YEW",
+          "row": 7,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "ERR",
+          "row": 8,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "WAKER",
+          "row": 10,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "HOARE",
+          "row": 8,
+          "col": 6,
+          "dir": "down"
+        }
+      ]
+    }
+  ]
+}

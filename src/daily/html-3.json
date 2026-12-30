@@ -1,0 +1,184 @@
+{
+  "id": "daily-html-3",
+  "techno": "html",
+  "grid": 3,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "MARKUP",
+    "clue": "Famille de langages qui entourent le texte de balises : le M de HTML.",
+    "fact": "Le terme vient de l'imprimerie : on annotait le manuscrit à la main pour guider le typographe.",
+    "cells": [
+      [
+        6,
+        1
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "BDI",
+      "clue": "Balise qui isole un texte dont le sens de lecture est inconnu, comme un pseudo.",
+      "fact": "Sans elle, un pseudo en arabe peut déplacer les chiffres qui le suivent."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "AUTOPLAY",
+      "clue": "Attribut qui lance une vidéo sans clic.",
+      "fact": "C'est un attribut booléen : écrire `=\"false\"` le laisse actif. Il faut le retirer."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "CITE",
+      "clue": "Balise du titre d'une œuvre mentionnée : livre, film, chanson.",
+      "fact": "Le standard la réserve au titre de l'œuvre, pas au nom de son auteur."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "MENU",
+      "clue": "Balise d'une liste de commandes, comme une barre d'outils.",
+      "fact": "Les navigateurs l'affichent comme une liste à puces ordinaire."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "POSTER",
+      "clue": "Attribut de l'image affichée avant la lecture d'une vidéo.",
+      "fact": "Sans lui, le navigateur montre en général la première image de la vidéo, souvent toute noire."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "BLINK",
+      "clue": "Ancienne balise de Netscape qui faisait clignoter le texte.",
+      "fact": "Google a repris ce nom pour le moteur de rendu de Chrome, qui n'a jamais géré la balise."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "KBD",
+      "clue": "Balise d'une saisie de l'utilisateur, comme la touche `Ctrl`.",
+      "fact": "Pour un raccourci, on peut imbriquer cette balise : une pour l'ensemble, une pour chaque touche."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "RUBY",
+      "clue": "Balise des petites annotations de prononciation au-dessus des caractères japonais.",
+      "fact": "Le nom vient de l'imprimerie britannique, où il désignait une très petite taille de caractère."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "PICTURE",
+      "clue": "Balise qui propose plusieurs sources d'une même image selon l'écran ou le format.",
+      "fact": "Elle ne montre rien seule : elle doit contenir une balise d'image classique, qui sert aussi de secours."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "SAMP",
+      "clue": "Balise du texte affiché par un programme, comme un message de terminal.",
+      "fact": "Elle a une cousine pour ce que tape l'utilisateur : l'une montre la sortie, l'autre l'entrée."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "BLANK",
+      "clue": "Valeur de `target`, sans son tiret bas, qui ouvre un nouvel onglet.",
+      "fact": "Les navigateurs modernes empêchent la page ouverte de contrôler celle d'origine : `noopener` est implicite."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "ACCESSKEY",
+      "clue": "Attribut qui associe un raccourci clavier à un élément.",
+      "fact": "Il est peu conseillé : le raccourci change selon le navigateur et peut en masquer un autre."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "SUP",
+      "clue": "Balise de l'exposant, comme le 2 de `x²`.",
+      "fact": "Elle peut agrandir l'interligne de sa ligne. Un `line-height: 0` en CSS corrige ce décalage."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "THEAD",
+      "clue": "Groupe les lignes d'en-tête d'un tableau.",
+      "fact": "À l'impression, un navigateur peut répéter ces lignes en haut de chaque page."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "MAILTO",
+      "clue": "Préfixe d'un lien qui ouvre la messagerie : `___:bob@exemple.fr`.",
+      "fact": "Le lien peut aussi préremplir le sujet, avec `?subject=` après l'adresse."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "INERT",
+      "clue": "Attribut qui désactive toute une zone : ni clic, ni focus, ni lecture vocale.",
+      "fact": "Il est pratique derrière une fenêtre ouverte : la page du dessous ne répond plus."
+    }
+  ]
+}

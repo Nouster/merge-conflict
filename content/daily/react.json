@@ -1,0 +1,867 @@
+{
+  "techno": "react",
+  "words": [
+    {
+      "answer": "JSX",
+      "clue": "Syntaxe qui ressemble à du HTML dans du JavaScript.",
+      "fact": "Le navigateur ne la comprend pas : un outil la transforme en appels de fonctions.",
+      "easy": true
+    },
+    {
+      "answer": "PROPS",
+      "clue": "Données reçues d'un composant parent, en lecture seule.",
+      "fact": "Le mot est l'abréviation de « properties ». Les modifier dans l'enfant est une erreur.",
+      "easy": true
+    },
+    {
+      "answer": "USEREF",
+      "clue": "Hook qui garde une valeur sans provoquer de nouveau rendu.",
+      "fact": "Il sert aussi à atteindre un élément du DOM, par exemple pour lui donner le focus.",
+      "easy": true
+    },
+    {
+      "answer": "USEMEMO",
+      "clue": "Hook qui garde le résultat d'un calcul coûteux.",
+      "fact": "C'est une optimisation, pas une garantie : React peut jeter la valeur et la recalculer."
+    },
+    {
+      "answer": "USEID",
+      "clue": "Hook qui crée un identifiant unique, utile pour relier un label.",
+      "fact": "Il donne la même valeur sur le serveur et dans le navigateur. Il ne faut pas en faire une clé de liste."
+    },
+    {
+      "answer": "MEMO",
+      "clue": "Fonction qui évite un nouveau rendu si les données reçues n'ont pas changé.",
+      "fact": "Un objet créé à chaque rendu suffit à la rendre inutile : sa référence change à chaque fois.",
+      "easy": true
+    },
+    {
+      "answer": "REDUX",
+      "clue": "Bibliothèque d'état global : un seul store, des actions, des reducers.",
+      "fact": "Dan Abramov l'a présentée en 2015 pour montrer un débogage capable de remonter le temps.",
+      "easy": true
+    },
+    {
+      "answer": "JOTAI",
+      "clue": "Bibliothèque d'état par atomes, au nom japonais.",
+      "fact": "Son nom veut simplement dire « état ». Celui de Zustand aussi, mais en allemand."
+    },
+    {
+      "answer": "MOBX",
+      "clue": "Bibliothèque d'état à base d'objets observables.",
+      "fact": "Elle suit seule quelles données un composant a lues, pour ne mettre à jour que lui."
+    },
+    {
+      "answer": "REMIX",
+      "clue": "Framework web créé par les auteurs de React Router.",
+      "fact": "Shopify l'a racheté en 2022. Une grande partie a ensuite rejoint React Router 7."
+    },
+    {
+      "answer": "EXPO",
+      "clue": "Outillage qui simplifie la création d'applis avec React Native.",
+      "fact": "Son application de test charge ton projet sur un vrai téléphone grâce à un QR code.",
+      "easy": true
+    },
+    {
+      "answer": "OUTLET",
+      "clue": "Composant de React Router qui affiche la route enfant.",
+      "fact": "Il marque la place du contenu variable dans une mise en page partagée."
+    },
+    {
+      "answer": "RENDER",
+      "clue": "Étape où React appelle ton composant pour savoir quoi afficher.",
+      "fact": "Elle ne touche pas encore au DOM : la modification vient après, au commit.",
+      "easy": true
+    },
+    {
+      "answer": "VDOM",
+      "clue": "Abréviation de la copie de la page gardée en mémoire.",
+      "fact": "Svelte s'en passe : il prépare les mises à jour à la compilation.",
+      "easy": true
+    },
+    {
+      "answer": "FIBER",
+      "clue": "Nom du moteur interne de React depuis la version 16.",
+      "fact": "Il découpe le travail en petites unités, qu'il peut mettre en pause puis reprendre."
+    },
+    {
+      "answer": "RSC",
+      "clue": "Sigle des composants exécutés seulement sur le serveur.",
+      "fact": "Leur code n'est jamais envoyé au navigateur : une grosse bibliothèque n'y coûte rien au visiteur."
+    },
+    {
+      "answer": "HOC",
+      "clue": "Sigle d'une fonction qui reçoit un composant et en renvoie un autre.",
+      "fact": "Les hooks ont remplacé la plupart de ses usages, sans empiler les couches."
+    },
+    {
+      "answer": "ZOD",
+      "clue": "Bibliothèque de validation par schéma pensée pour TypeScript, rivale de Yup.",
+      "fact": "Avec TypeScript, le type se déduit du schéma : on ne l'écrit qu'une fois."
+    },
+    {
+      "answer": "AXIOS",
+      "clue": "Client de requêtes, alternative populaire à `fetch`.",
+      "fact": "Il traite une réponse 404 comme une erreur, alors que `fetch` la considère comme reçue.",
+      "easy": true
+    },
+    {
+      "answer": "IMMER",
+      "clue": "Bibliothèque qui laisse « modifier » un brouillon pour créer une copie.",
+      "fact": "Son nom veut dire « toujours » en allemand. Redux Toolkit l'utilise en coulisse."
+    },
+    {
+      "answer": "MUTATE",
+      "clue": "Modifier un objet sur place : à ne jamais faire avec l'état.",
+      "fact": "React compare les références : le même objet modifié passe pour inchangé.",
+      "easy": true
+    },
+    {
+      "answer": "CURLY",
+      "clue": "`___ braces` : signes `{}` qui insèrent du JavaScript dans le balisage.",
+      "fact": "Une paire doublée, comme dans `style={{}}`, n'a rien de spécial : c'est un objet dans une expression."
+    },
+    {
+      "answer": "RADIX",
+      "clue": "Bibliothèque de composants accessibles livrés sans style.",
+      "fact": "shadcn/ui s'est construit par-dessus, en y ajoutant des classes Tailwind."
+    },
+    {
+      "answer": "CHAKRA",
+      "clue": "Bibliothèque de composants nommée comme les centres d'énergie du yoga.",
+      "fact": "On y règle le style par des attributs, comme `p={4}` pour l'espacement."
+    },
+    {
+      "answer": "ANTD",
+      "clue": "Paquet npm de la bibliothèque de composants d'Alibaba, au nom proche de la fourmi.",
+      "fact": "Un 25 décembre, une surprise cachée a couvert ses boutons de neige chez des milliers de sites."
+    },
+    {
+      "answer": "FRAMER",
+      "clue": "`___ Motion` : ancien nom d'une bibliothèque d'animation.",
+      "fact": "Elle s'appelle désormais simplement Motion et fonctionne aussi sans React."
+    },
+    {
+      "answer": "PREACT",
+      "clue": "Alternative très légère, environ 3 ko, qui offre la même API.",
+      "fact": "Une couche de compatibilité permet d'y utiliser beaucoup de bibliothèques écrites pour React.",
+      "easy": true
+    },
+    {
+      "answer": "THUNK",
+      "clue": "Fonction renvoyée par une action Redux pour du code asynchrone.",
+      "fact": "Le mot est un vieux participe passé pour rire de « think », né dans les années 1960."
+    },
+    {
+      "answer": "ONEWAY",
+      "clue": "`___ data flow` : les données descendent du parent vers l'enfant.",
+      "fact": "Pour remonter une information, le parent donne une fonction que l'enfant appelle."
+    },
+    {
+      "answer": "LAYOUT",
+      "clue": "Dans Next.js, fichier qui entoure les pages et reste affiché.",
+      "fact": "Son état survit au changement de page, puisqu'il n'est pas démonté.",
+      "easy": true
+    },
+    {
+      "answer": "PAINT",
+      "clue": "Moment où le navigateur dessine les pixels à l'écran.",
+      "fact": "`useLayoutEffect` s'exécute juste avant, pour corriger une position sans clignotement."
+    },
+    {
+      "answer": "EJECT",
+      "clue": "Commande sans retour de Create React App qui expose sa configuration.",
+      "fact": "Beaucoup d'équipes l'ont regrettée : il fallait ensuite tout maintenir soi-même."
+    },
+    {
+      "answer": "CRA",
+      "clue": "Sigle de l'ancien outil officiel de démarrage d'un projet.",
+      "fact": "Il a été déprécié en 2025. La documentation conseille un framework ou un outil comme Vite."
+    },
+    {
+      "answer": "ONBLUR",
+      "clue": "Gestionnaire appelé quand un champ perd le focus.",
+      "fact": "Dans React, cet événement remonte vers les parents, contrairement à celui du navigateur."
+    },
+    {
+      "answer": "SCREEN",
+      "clue": "Objet de Testing Library pour chercher dans la page : `___.getByRole()`.",
+      "fact": "Chercher par rôle vérifie au passage que la page est accessible.",
+      "easy": true
+    },
+    {
+      "answer": "HERMES",
+      "clue": "Moteur JavaScript de React Native, au nom de dieu messager.",
+      "fact": "Il prépare le code à la compilation, pour que l'appli démarre plus vite."
+    },
+    {
+      "answer": "METRO",
+      "clue": "Bundler de React Native, au nom de transport souterrain.",
+      "fact": "Il choisit le bon fichier selon la plateforme, comme `Button.ios.js` ou `Button.android.js`."
+    },
+    {
+      "answer": "YOGA",
+      "clue": "Moteur de mise en page de React Native, au nom de discipline zen.",
+      "fact": "Il applique les règles de flexbox hors du navigateur, avec `column` comme direction par défaut."
+    },
+    {
+      "answer": "JSI",
+      "clue": "Sigle du lien direct entre JavaScript et le code natif mobile.",
+      "fact": "Il a remplacé un pont qui convertissait chaque message en texte JSON."
+    },
+    {
+      "answer": "AVATAR",
+      "clue": "Composant d'interface : petite photo ronde de l'utilisateur.",
+      "fact": "Prévois toujours les initiales en secours : une image distante peut manquer.",
+      "easy": true
+    },
+    {
+      "answer": "DRAWER",
+      "clue": "Composant d'interface : panneau qui glisse depuis un bord, comme un tiroir.",
+      "fact": "Le focus du clavier doit y rester tant que le panneau est ouvert."
+    },
+    {
+      "answer": "WIZARD",
+      "clue": "Formulaire en plusieurs étapes, au nom de magicien.",
+      "fact": "Garder les réponses dans le parent évite de les perdre en revenant en arrière."
+    },
+    {
+      "answer": "TABS",
+      "clue": "Composant d'interface : onglets qui affichent un panneau à la fois.",
+      "fact": "Au clavier, on passe d'un onglet à l'autre avec les flèches, pas avec la touche Tab.",
+      "easy": true
+    },
+    {
+      "answer": "SLIDER",
+      "clue": "Composant d'interface : curseur qui choisit une valeur en glissant.",
+      "fact": "Le champ natif de type `range` est déjà accessible au clavier : une version maison doit tout refaire.",
+      "easy": true
+    },
+    {
+      "answer": "NAVBAR",
+      "clue": "Composant d'interface : barre de liens en haut du site.",
+      "fact": "Placée dans une mise en page partagée, elle ne se remonte pas à chaque page.",
+      "easy": true
+    },
+    {
+      "answer": "VERCEL",
+      "clue": "Entreprise qui développe Next.js.",
+      "fact": "Elle s'appelait ZEIT, « temps » en allemand, jusqu'en 2020."
+    },
+    {
+      "answer": "JEST",
+      "clue": "Outil de test créé chez Facebook, au nom de plaisanterie.",
+      "fact": "Ses snapshots gardent le rendu d'un composant dans un fichier et signalent tout changement.",
+      "easy": true
+    },
+    {
+      "answer": "ENZYME",
+      "clue": "Ancienne bibliothèque de test d'Airbnb.",
+      "fact": "Elle inspectait l'intérieur des composants. Testing Library a imposé l'idée de tester comme un utilisateur."
+    },
+    {
+      "answer": "DEPS",
+      "clue": "Abréviation du tableau en deuxième argument d'un effet.",
+      "fact": "Un tableau vide lance l'effet au montage. Aucun tableau le lance après chaque rendu.",
+      "easy": true
+    },
+    {
+      "answer": "LANES",
+      "clue": "Voies de priorité internes de React, comme sur une autoroute.",
+      "fact": "Une frappe au clavier prend une voie plus rapide qu'une mise à jour de fond."
+    },
+    {
+      "answer": "PURITY",
+      "clue": "Qualité d'un composant : mêmes données reçues, même résultat affiché.",
+      "fact": "En développement, avec `StrictMode`, React appelle ton composant deux fois pour révéler ceux qui trichent."
+    },
+    {
+      "answer": "SVGR",
+      "clue": "Outil qui transforme un fichier d'icône vectorielle en composant.",
+      "fact": "L'icône peut ensuite recevoir une couleur ou une taille comme n'importe quel composant."
+    },
+    {
+      "answer": "STYLED",
+      "clue": "`___-components` : bibliothèque qui écrit le CSS dans des composants.",
+      "fact": "Ses mainteneurs l'ont placée en mode maintenance en 2025.",
+      "easy": true
+    },
+    {
+      "answer": "RECOIL",
+      "clue": "Bibliothèque d'état par atomes, créée chez Facebook.",
+      "fact": "Son dépôt a été archivé début 2025 : elle n'est plus maintenue."
+    },
+    {
+      "answer": "GATSBY",
+      "clue": "Générateur de sites statiques au nom de héros magnifique.",
+      "fact": "Il rassemble les données du site avec GraphQL au moment du build."
+    },
+    {
+      "answer": "FLIP",
+      "clue": "Technique d'animation : First, Last, Invert, Play.",
+      "fact": "Elle anime un changement de place avec `transform`, bien moins coûteux qu'une vraie mise en page."
+    },
+    {
+      "answer": "SHADCN",
+      "clue": "Collection de composants copiés dans ton projet au lieu d'être installés.",
+      "fact": "Le code t'appartient : tu peux le modifier, mais les corrections ne se font pas toutes seules."
+    },
+    {
+      "answer": "USEEFFECT",
+      "clue": "Hook qui synchronise un composant avec un système extérieur.",
+      "fact": "La documentation a une page entière pour expliquer quand on peut s'en passer.",
+      "easy": true
+    },
+    {
+      "answer": "USECONTEXT",
+      "clue": "Hook qui lit une donnée partagée sans la passer à chaque niveau.",
+      "fact": "Tout composant qui l'utilise se redessine quand la valeur partagée change."
+    },
+    {
+      "answer": "USEREDUCER",
+      "clue": "Hook qui regroupe les changements d'état dans une fonction `(state, action)`.",
+      "fact": "Il est utile quand plusieurs valeurs changent ensemble."
+    },
+    {
+      "answer": "FALLBACK",
+      "clue": "Contenu d'attente montré pendant un chargement.",
+      "fact": "Un squelette proche du contenu final évite que la page saute.",
+      "easy": true
+    },
+    {
+      "answer": "DRILLING",
+      "clue": "Passage de données à travers des composants qui ne s'en servent pas.",
+      "fact": "Passer directement des enfants en JSX règle souvent le problème sans outil de plus."
+    },
+    {
+      "answer": "UNMOUNT",
+      "clue": "Retirer un composant de l'écran, ce qui efface son état.",
+      "fact": "Changer la `key` d'un composant suffit à provoquer ce retrait et à repartir de zéro.",
+      "easy": true
+    },
+    {
+      "answer": "CLEANUP",
+      "clue": "Fonction renvoyée par un effet pour annuler ce qu'il a lancé.",
+      "fact": "L'oublier laisse tourner des minuteurs après la disparition du composant.",
+      "easy": true
+    },
+    {
+      "answer": "BATCHING",
+      "clue": "Regroupement de plusieurs changements d'état en un seul rendu.",
+      "fact": "Depuis React 18, il fonctionne aussi dans les promesses et les minuteurs."
+    },
+    {
+      "answer": "ONCLICK",
+      "clue": "Attribut d'un `<button>` : la fonction à appeler quand on appuie dessus.",
+      "fact": "Écrire `{go()}` au lieu de `{go}` lance la fonction pendant le rendu.",
+      "easy": true
+    },
+    {
+      "answer": "ONCHANGE",
+      "clue": "Attribut appelé à chaque frappe dans un champ.",
+      "fact": "Dans le navigateur, l'événement du même nom attend que le champ perde le focus.",
+      "easy": true
+    },
+    {
+      "answer": "SYNTHETIC",
+      "clue": "`___ event` : enveloppe de React autour de l'événement du navigateur.",
+      "fact": "L'événement d'origine reste accessible par `nativeEvent`."
+    },
+    {
+      "answer": "CLASSNAME",
+      "clue": "Attribut JSX qui remplace `class`.",
+      "fact": "`class` est un mot réservé de JavaScript, d'où ce nom, repris de l'API du DOM.",
+      "easy": true
+    },
+    {
+      "answer": "EMOTION",
+      "clue": "Bibliothèque de CSS-in-JS au nom de sentiment.",
+      "fact": "Elle offre deux styles d'écriture : une prop `css` ou des composants stylés."
+    },
+    {
+      "answer": "STORYBOOK",
+      "clue": "Outil qui présente chaque composant seul, comme un catalogue.",
+      "fact": "Chaque exemple enregistré peut aussi servir de test visuel.",
+      "easy": true
+    },
+    {
+      "answer": "STRICTMODE",
+      "clue": "Composant qui révèle des bugs en développement en doublant les rendus.",
+      "fact": "Il n'a aucun effet en production : le double affichage dans la console est donc normal.",
+      "easy": true
+    },
+    {
+      "answer": "FACEBOOK",
+      "clue": "Entreprise où React est né, en 2011, pour son fil d'actualité.",
+      "fact": "Le projet est devenu open source en 2013. L'accueil fut froid : mêler balises et code choquait.",
+      "easy": true
+    },
+    {
+      "answer": "SKELETON",
+      "clue": "Forme grise qui imite le contenu pendant le chargement.",
+      "fact": "Elle donne l'impression d'une attente plus courte qu'une roue qui tourne.",
+      "easy": true
+    },
+    {
+      "answer": "SPINNER",
+      "clue": "Roue qui tourne pendant un chargement.",
+      "fact": "L'afficher pour une attente très courte fait clignoter l'écran : mieux vaut patienter un peu avant.",
+      "easy": true
+    },
+    {
+      "answer": "TOOLTIP",
+      "clue": "Composant d'interface : bulle d'aide au survol.",
+      "fact": "Elle doit aussi apparaître au focus, sinon elle n'existe pas pour le clavier.",
+      "easy": true
+    },
+    {
+      "answer": "DROPDOWN",
+      "clue": "Composant d'interface : menu qui se déroule au clic.",
+      "fact": "Le fermer en cliquant ailleurs demande un écouteur sur tout le document.",
+      "easy": true
+    },
+    {
+      "answer": "ACCORDION",
+      "clue": "Composant d'interface : sections qui se plient et se déplient.",
+      "fact": "La balise HTML `<details>` en offre une version simple, sans JavaScript."
+    },
+    {
+      "answer": "IMPERATIVE",
+      "clue": "Style où l'on dit comment faire, étape par étape. React fait l'inverse.",
+      "fact": "`flushSync` ou un appel à `focus()` restent des échappées utiles vers ce style."
+    },
+    {
+      "answer": "HEURISTIC",
+      "clue": "Règle approximative mais rapide, comme celles qui comparent deux arbres.",
+      "fact": "Un algorithme exact serait en O(n³). React suppose que deux types différents donnent deux arbres différents."
+    }
+  ],
+  "finals": [
+    {
+      "answer": "SUSPENSE",
+      "clue": "Composant qui affiche une attente pendant qu'un enfant se charge.",
+      "fact": "Les composants enfants ne gèrent plus leur propre attente : elle remonte au parent le plus proche."
+    },
+    {
+      "answer": "VIRTUALDOM",
+      "clue": "Copie légère de la page en mémoire, comparée avant chaque mise à jour.",
+      "fact": "Le but n'est pas d'aller plus vite que tout : c'est de décrire la page sans gérer chaque changement."
+    },
+    {
+      "answer": "USESTATE",
+      "clue": "Hook qui renvoie une valeur et la fonction pour la changer.",
+      "fact": "La nouvelle valeur n'est visible qu'au rendu suivant, pas à la ligne d'après."
+    },
+    {
+      "answer": "CONTROLLED",
+      "clue": "Se dit d'un champ dont la valeur vient toujours de l'état du composant.",
+      "fact": "Passer `value` sans `onChange` donne un champ où l'on ne peut plus rien écrire."
+    }
+  ],
+  "grids": [
+    {
+      "final": "SUSPENSE",
+      "layout": [
+        {
+          "answer": "RENDER",
+          "row": 5,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "REMIX",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "IMMER",
+          "row": 1,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "AXIOS",
+          "row": 3,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "DROPDOWN",
+          "row": 5,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "USEREF",
+          "row": 2,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "USEID",
+          "row": 1,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "FLIP",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SKELETON",
+          "row": 3,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "PAINT",
+          "row": 12,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "MUTATE",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "UNMOUNT",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "EXPO",
+          "row": 5,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "PREACT",
+          "row": 8,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "ACCORDION",
+          "row": 10,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "CRA",
+          "row": 10,
+          "col": 3,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "VIRTUALDOM",
+      "layout": [
+        {
+          "answer": "TABS",
+          "row": 6,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "RADIX",
+          "row": 11,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "JEST",
+          "row": 9,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "USEMEMO",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "AVATAR",
+          "row": 7,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "LAYOUT",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "DEPS",
+          "row": 9,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "JSX",
+          "row": 9,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "CURLY",
+          "row": 3,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "IMPERATIVE",
+          "row": 3,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "USEEFFECT",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "OUTLET",
+          "row": 2,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "STYLED",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "ONEWAY",
+          "row": 2,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "METRO",
+          "row": 8,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "HEURISTIC",
+          "row": 0,
+          "col": 1,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "CONTROLLED",
+      "layout": [
+        {
+          "answer": "DRAWER",
+          "row": 5,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "FRAMER",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "DRILLING",
+          "row": 5,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "VERCEL",
+          "row": 6,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "REDUX",
+          "row": 5,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "WIZARD",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "ANTD",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "SPINNER",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "VDOM",
+          "row": 3,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "NAVBAR",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ZOD",
+          "row": 7,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "SCREEN",
+          "row": 1,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "RECOIL",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "FIBER",
+          "row": 0,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "CLEANUP",
+          "row": 11,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "ENZYME",
+          "row": 0,
+          "col": 9,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "USESTATE",
+      "layout": [
+        {
+          "answer": "JSI",
+          "row": 5,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "HERMES",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "JOTAI",
+          "row": 5,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "HOC",
+          "row": 0,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "GATSBY",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "ONBLUR",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "CLASSNAME",
+          "row": 3,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "ONCHANGE",
+          "row": 1,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "PURITY",
+          "row": 5,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "PROPS",
+          "row": 5,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "SYNTHETIC",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "EMOTION",
+          "row": 7,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "YOGA",
+          "row": 9,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "BATCHING",
+          "row": 12,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ONCLICK",
+          "row": 6,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "RSC",
+          "row": 11,
+          "col": 8,
+          "dir": "across"
+        }
+      ]
+    }
+  ]
+}

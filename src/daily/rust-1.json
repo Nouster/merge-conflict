@@ -1,0 +1,196 @@
+{
+  "id": "daily-rust-1",
+  "techno": "rust",
+  "grid": 1,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "BORROWING",
+    "clue": "Utiliser une valeur par référence, avec `&`, sans en devenir propriétaire.",
+    "fact": "Plusieurs lecteurs ou un seul modificateur : cette règle suffit à empêcher les accès concurrents dangereux.",
+    "cells": [
+      [
+        10,
+        7
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "MOZILLA",
+      "clue": "Organisation derrière Firefox qui a soutenu le langage à ses débuts.",
+      "fact": "Une fondation dédiée a pris le relais en 2021."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "PRELUDE",
+      "clue": "Éléments importés d'office dans chaque fichier.",
+      "fact": "Sans lui, il faudrait importer `Option` et `Vec` partout."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 7,
+      "answer": "FFI",
+      "clue": "Sigle de l'appel de fonctions écrites dans un autre langage.",
+      "fact": "Il faut souvent `#[repr(C)]` : Rust réorganise sinon les champs à sa guise."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "CARGO",
+      "clue": "Outil officiel de build et de dépendances, au nom de marchandise.",
+      "fact": "Il crée, compile, teste et publie un projet : beaucoup de langages lui envient cette unité."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "DIESEL",
+      "clue": "ORM vérifié à la compilation, au nom de carburant.",
+      "fact": "Une requête sur une colonne absente ne compile pas."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "CELL",
+      "clue": "Type qui se modifie même à travers une référence partagée, par copie.",
+      "fact": "Il fonctionne sans aucun contrôle à l'exécution, contrairement à `RefCell`."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "INFALLIBLE",
+      "clue": "Type d'une erreur qui ne peut pas arriver.",
+      "fact": "C'est une énumération sans aucune variante : impossible d'en créer une valeur."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "NEWTYPE",
+      "clue": "Structure à un seul champ qui emballe une valeur pour lui donner un sens précis.",
+      "fact": "Elle évite de confondre des mètres et des secondes, sans aucun coût à l'exécution."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "ZED",
+      "clue": "Éditeur de code rapide, au nom de dernière lettre.",
+      "fact": "Il a été créé par des anciens de l'éditeur Atom."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "ACTIX",
+      "clue": "`___-web` : framework web réputé pour sa vitesse.",
+      "fact": "Il est né d'une bibliothèque d'acteurs, un modèle dont il ne dépend plus vraiment."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "UNSAFE",
+      "clue": "Bloc où le compilateur te fait confiance sur cinq opérations.",
+      "fact": "Il ne coupe pas toutes les vérifications : les règles d'emprunt s'y appliquent encore."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "FNONCE",
+      "clue": "Trait d'une fermeture appelable une seule fois.",
+      "fact": "Toutes les fermetures le possèdent : chacune peut être appelée au moins une fois."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "EDITION",
+      "clue": "Version des règles du langage, comme 2021 ou 2024.",
+      "fact": "Des bibliothèques de versions différentes fonctionnent ensemble dans un même projet."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "DEREF",
+      "clue": "Trait derrière l'opérateur `*`.",
+      "fact": "C'est lui qui permet de passer un `&String` là où un `&str` est attendu."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "COLLECT",
+      "clue": "Méthode qui transforme un itérateur en `Vec` ou en `HashMap`.",
+      "fact": "Elle sait aussi transformer une suite de `Result` en un seul `Result`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "CLAP",
+      "clue": "Bibliothèque d'arguments de ligne de commande, au nom d'applaudissement.",
+      "fact": "Une structure annotée suffit : l'aide `--help` s'écrit toute seule."
+    }
+  ]
+}

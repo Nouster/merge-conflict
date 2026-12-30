@@ -1,0 +1,192 @@
+{
+  "id": "daily-css-2",
+  "techno": "css",
+  "grid": 2,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "GRADIENT",
+    "clue": "Dégradé de couleurs dessiné par le navigateur, sans fichier image.",
+    "fact": "Pour CSS, c'est une image : il se donne à `background-image`, pas à la couleur de fond.",
+    "cells": [
+      [
+        4,
+        4
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        10,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "TRANSLATE",
+      "clue": "Fonction qui décale un élément en X et en Y.",
+      "fact": "Son pourcentage se rapporte à l'élément lui-même, pas à son parent."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "BLEND",
+      "clue": "`mix-___-mode` : mélange les couleurs avec l'arrière-plan.",
+      "fact": "Les valeurs, comme `multiply` ou `screen`, viennent des logiciels de retouche photo."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "COLOR",
+      "clue": "Propriété de la teinte du texte.",
+      "fact": "Une bordure sans teinte précisée reprend celle du texte : c'est `currentColor`."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "DASHED",
+      "clue": "Style de bordure en tirets.",
+      "fact": "La longueur des tirets n'est pas fixée par le standard : elle varie selon le navigateur."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "INSET",
+      "clue": "Raccourci des quatre décalages d'un élément positionné.",
+      "fact": "Mis à 0 sur un élément `absolute`, il l'étire sur tout son parent."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "BLUR",
+      "clue": "Fonction de `filter` qui rend l'image floue.",
+      "fact": "Un grand rayon coûte cher à dessiner, surtout sur téléphone."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "WOFF",
+      "clue": "Format de police compressé fait pour le web.",
+      "fact": "Sa version 2 utilise la compression Brotli et suffit pour tous les navigateurs actuels."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "ITALIC",
+      "clue": "Valeur de `font-style` pour un texte penché.",
+      "fact": "Une vraie version penchée est redessinée. `oblique` se contente d'incliner les lettres."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "RADIAL",
+      "clue": "Dégradé qui part d'un point vers l'extérieur.",
+      "fact": "Sa forme par défaut est une ellipse, qui suit les proportions de la boîte."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "EASE",
+      "clue": "Courbe de vitesse par défaut : accélère vite, puis ralentit en douceur.",
+      "fact": "Un mouvement à vitesse constante paraît mécanique : rien ne démarre d'un coup dans la réalité."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SUBGRID",
+      "clue": "Valeur : l'enfant reprend les pistes de la grille parente.",
+      "fact": "Elle aligne enfin les titres et les boutons d'une rangée de cartes."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "DENSE",
+      "clue": "`grid-auto-flow` : la grille bouche les trous avec les éléments suivants.",
+      "fact": "L'ordre visuel peut alors s'éloigner de celui du code, ce qui perd les utilisateurs du clavier."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "OVERFLOW",
+      "clue": "Propriété qui décide du sort d'un contenu trop grand : caché, défilant…",
+      "fact": "Avec `hidden`, elle peut empêcher un élément `sticky` de fonctionner."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "MASONRY",
+      "clue": "Mise en page en briques de hauteurs variées, popularisée par Pinterest.",
+      "fact": "Longtemps, il a fallu du JavaScript pour l'obtenir correctement."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "DOTTED",
+      "clue": "Style de bordure en points ronds.",
+      "fact": "À 1 px d'épaisseur, les points deviennent de simples pixels carrés."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "SERIF",
+      "clue": "Famille de polices à empattements, comme Times.",
+      "fact": "Son contraire porte le préfixe `sans-`, repris du français."
+    }
+  ]
+}

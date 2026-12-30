@@ -1,0 +1,200 @@
+{
+  "id": "daily-react-3",
+  "techno": "react",
+  "grid": 3,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "CONTROLLED",
+    "clue": "Se dit d'un champ dont la valeur vient toujours de l'état du composant.",
+    "fact": "Passer `value` sans `onChange` donne un champ où l'on ne peut plus rien écrire.",
+    "cells": [
+      [
+        11,
+        1
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        7,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "FIBER",
+      "clue": "Nom du moteur interne de React depuis la version 16.",
+      "fact": "Il découpe le travail en petites unités, qu'il peut mettre en pause puis reprendre."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "SPINNER",
+      "clue": "Roue qui tourne pendant un chargement.",
+      "fact": "L'afficher pour une attente très courte fait clignoter l'écran : mieux vaut patienter un peu avant."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "VDOM",
+      "clue": "Abréviation de la copie de la page gardée en mémoire.",
+      "fact": "Svelte s'en passe : il prépare les mises à jour à la compilation."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "DRAWER",
+      "clue": "Composant d'interface : panneau qui glisse depuis un bord, comme un tiroir.",
+      "fact": "Le focus du clavier doit y rester tant que le panneau est ouvert."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "NAVBAR",
+      "clue": "Composant d'interface : barre de liens en haut du site.",
+      "fact": "Placée dans une mise en page partagée, elle ne se remonte pas à chaque page."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "ZOD",
+      "clue": "Bibliothèque de validation par schéma pensée pour TypeScript, rivale de Yup.",
+      "fact": "Avec TypeScript, le type se déduit du schéma : on ne l'écrit qu'une fois."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "RECOIL",
+      "clue": "Bibliothèque d'état par atomes, créée chez Facebook.",
+      "fact": "Son dépôt a été archivé début 2025 : elle n'est plus maintenue."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "CLEANUP",
+      "clue": "Fonction renvoyée par un effet pour annuler ce qu'il a lancé.",
+      "fact": "L'oublier laisse tourner des minuteurs après la disparition du composant."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "ANTD",
+      "clue": "Paquet npm de la bibliothèque de composants d'Alibaba, au nom proche de la fourmi.",
+      "fact": "Un 25 décembre, une surprise cachée a couvert ses boutons de neige chez des milliers de sites."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "FRAMER",
+      "clue": "`___ Motion` : ancien nom d'une bibliothèque d'animation.",
+      "fact": "Elle s'appelle désormais simplement Motion et fonctionne aussi sans React."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "ENZYME",
+      "clue": "Ancienne bibliothèque de test d'Airbnb.",
+      "fact": "Elle inspectait l'intérieur des composants. Testing Library a imposé l'idée de tester comme un utilisateur."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "SCREEN",
+      "clue": "Objet de Testing Library pour chercher dans la page : `___.getByRole()`.",
+      "fact": "Chercher par rôle vérifie au passage que la page est accessible."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "DRILLING",
+      "clue": "Passage de données à travers des composants qui ne s'en servent pas.",
+      "fact": "Passer directement des enfants en JSX règle souvent le problème sans outil de plus."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "WIZARD",
+      "clue": "Formulaire en plusieurs étapes, au nom de magicien.",
+      "fact": "Garder les réponses dans le parent évite de les perdre en revenant en arrière."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
+      "answer": "REDUX",
+      "clue": "Bibliothèque d'état global : un seul store, des actions, des reducers.",
+      "fact": "Dan Abramov l'a présentée en 2015 pour montrer un débogage capable de remonter le temps."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "VERCEL",
+      "clue": "Entreprise qui développe Next.js.",
+      "fact": "Elle s'appelait ZEIT, « temps » en allemand, jusqu'en 2020."
+    }
+  ]
+}

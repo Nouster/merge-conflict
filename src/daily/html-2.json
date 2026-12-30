@@ -1,0 +1,192 @@
+{
+  "id": "daily-html-2",
+  "techno": "html",
+  "grid": 2,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "SEMANTIC",
+    "clue": "Se dit d'une balise choisie pour le sens de son contenu, pas pour son apparence.",
+    "fact": "Un lecteur d'écran peut sauter de région en région quand la page utilise ces balises. Avec des blocs neutres partout, il doit tout lire dans l'ordre.",
+    "cells": [
+      [
+        8,
+        4
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "SITEMAP",
+      "clue": "Fichier XML qui liste les adresses d'un site pour les moteurs de recherche.",
+      "fact": "Un fichier est limité à 50 000 adresses. Au-delà, il faut en créer plusieurs."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "BLOCKQUOTE",
+      "clue": "Balise d'une longue citation présentée dans son propre bloc.",
+      "fact": "Beaucoup de sites l'ont détournée pour décaler du texte, à cause de sa marge par défaut."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "FIGURE",
+      "clue": "Balise d'un contenu autonome, comme un schéma, souvent accompagné d'une légende.",
+      "fact": "Elle n'est pas réservée aux images : un extrait de code ou une citation y ont aussi leur place."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "AREA",
+      "clue": "Balise d'une zone cliquable dans une image découpée en régions.",
+      "fact": "Ses coordonnées sont en pixels CSS : si l'image change de taille, les zones ne suivent pas."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "COLSPAN",
+      "clue": "Attribut qui étend une cellule sur plusieurs colonnes.",
+      "fact": "Le standard limite sa valeur à 1 000."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 4,
+      "answer": "CAPTION",
+      "clue": "Balise du titre d'un tableau, premier enfant de `<table>`.",
+      "fact": "Un lecteur d'écran l'annonce en entrant dans le tableau : on sait tout de suite de quoi il parle."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 8,
+      "answer": "DIV",
+      "clue": "Boîte neutre de type bloc : elle regroupe des éléments sans leur donner de sens.",
+      "fact": "Abuser de cette balise a un nom, la « divite ». Le standard conseille de ne l'utiliser qu'en dernier recours."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "SGML",
+      "clue": "Langage de balisage normalisé en 1986, ancêtre de HTML.",
+      "fact": "HTML5 a coupé ce lien : il possède ses propres règles d'analyse."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "TRACK",
+      "clue": "Balise qui ajoute des sous-titres à une vidéo.",
+      "fact": "Elle charge un fichier WebVTT, un simple fichier texte avec des horaires et des répliques."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "MARQUEE",
+      "clue": "Ancienne balise qui fait défiler un texte à l'écran.",
+      "fact": "Elle vient d'Internet Explorer. Elle est obsolète, mais la plupart des navigateurs l'affichent encore."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "FIELDSET",
+      "clue": "Balise qui entoure un groupe de champs liés dans un formulaire.",
+      "fact": "Lui ajouter `disabled` désactive d'un coup tous les champs qu'elle contient."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "ROWSPAN",
+      "clue": "Attribut qui étend une cellule sur plusieurs lignes.",
+      "fact": "La valeur 0 est permise : la cellule descend alors jusqu'à la fin de son groupe de lignes."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "HGROUP",
+      "clue": "Balise qui réunit un titre et son sous-titre.",
+      "fact": "Retirée du HTML5 du W3C en 2013, elle est restée dans le standard vivant du WHATWG."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "AMP",
+      "clue": "Entité à écrire entre `&` et `;` pour afficher une esperluette.",
+      "fact": "Dans l'adresse d'un lien, un `&` suivi de lettres peut être pris pour une entité. L'écrire ainsi évite toute surprise."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "KIND",
+      "clue": "Attribut du rôle d'une piste de texte : `subtitles`, `captions`…",
+      "fact": "La valeur `captions` décrit aussi les bruits, pour les personnes sourdes. `subtitles` ne traduit que les paroles."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "NAV",
+      "clue": "Balise qui entoure les principaux liens d'un site, comme son menu.",
+      "fact": "Tous les groupes de liens n'en ont pas besoin : les mentions légales en bas de page s'en passent très bien."
+    }
+  ]
+}

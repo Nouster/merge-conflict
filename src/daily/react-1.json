@@ -1,0 +1,192 @@
+{
+  "id": "daily-react-1",
+  "techno": "react",
+  "grid": 1,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "SUSPENSE",
+    "clue": "Composant qui affiche une attente pendant qu'un enfant se charge.",
+    "fact": "Les composants enfants ne gèrent plus leur propre attente : elle remonte au parent le plus proche.",
+    "cells": [
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        7,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 6,
+      "answer": "USEID",
+      "clue": "Hook qui crée un identifiant unique, utile pour relier un label.",
+      "fact": "Il donne la même valeur sur le serveur et dans le navigateur. Il ne faut pas en faire une clé de liste."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "UNMOUNT",
+      "clue": "Retirer un composant de l'écran, ce qui efface son état.",
+      "fact": "Changer la `key` d'un composant suffit à provoquer ce retrait et à repartir de zéro."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "AXIOS",
+      "clue": "Client de requêtes, alternative populaire à `fetch`.",
+      "fact": "Il traite une réponse 404 comme une erreur, alors que `fetch` la considère comme reçue."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "RENDER",
+      "clue": "Étape où React appelle ton composant pour savoir quoi afficher.",
+      "fact": "Elle ne touche pas encore au DOM : la modification vient après, au commit."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "FLIP",
+      "clue": "Technique d'animation : First, Last, Invert, Play.",
+      "fact": "Elle anime un changement de place avec `transform`, bien moins coûteux qu'une vraie mise en page."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "PREACT",
+      "clue": "Alternative très légère, environ 3 ko, qui offre la même API.",
+      "fact": "Une couche de compatibilité permet d'y utiliser beaucoup de bibliothèques écrites pour React."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "ACCORDION",
+      "clue": "Composant d'interface : sections qui se plient et se déplient.",
+      "fact": "La balise HTML `<details>` en offre une version simple, sans JavaScript."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "PAINT",
+      "clue": "Moment où le navigateur dessine les pixels à l'écran.",
+      "fact": "`useLayoutEffect` s'exécute juste avant, pour corriger une position sans clignotement."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "MUTATE",
+      "clue": "Modifier un objet sur place : à ne jamais faire avec l'état.",
+      "fact": "React compare les références : le même objet modifié passe pour inchangé."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "REMIX",
+      "clue": "Framework web créé par les auteurs de React Router.",
+      "fact": "Shopify l'a racheté en 2022. Une grande partie a ensuite rejoint React Router 7."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "IMMER",
+      "clue": "Bibliothèque qui laisse « modifier » un brouillon pour créer une copie.",
+      "fact": "Son nom veut dire « toujours » en allemand. Redux Toolkit l'utilise en coulisse."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "USEREF",
+      "clue": "Hook qui garde une valeur sans provoquer de nouveau rendu.",
+      "fact": "Il sert aussi à atteindre un élément du DOM, par exemple pour lui donner le focus."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "SKELETON",
+      "clue": "Forme grise qui imite le contenu pendant le chargement.",
+      "fact": "Elle donne l'impression d'une attente plus courte qu'une roue qui tourne."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "EXPO",
+      "clue": "Outillage qui simplifie la création d'applis avec React Native.",
+      "fact": "Son application de test charge ton projet sur un vrai téléphone grâce à un QR code."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "DROPDOWN",
+      "clue": "Composant d'interface : menu qui se déroule au clic.",
+      "fact": "Le fermer en cliquant ailleurs demande un écouteur sur tout le document."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "CRA",
+      "clue": "Sigle de l'ancien outil officiel de démarrage d'un projet.",
+      "fact": "Il a été déprécié en 2025. La documentation conseille un framework ou un outil comme Vite."
+    }
+  ]
+}

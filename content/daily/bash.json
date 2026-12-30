@@ -1,0 +1,870 @@
+{
+  "techno": "bash",
+  "words": [
+    {
+      "answer": "PWD",
+      "clue": "Commande qui affiche le dossier courant.",
+      "fact": "Après un lien symbolique, elle montre le chemin suivi. L'option `-P` donne le vrai.",
+      "easy": true
+    },
+    {
+      "answer": "MKDIR",
+      "clue": "Commande qui crée un dossier.",
+      "fact": "Avec `-p`, elle crée aussi les parents et ne se plaint pas si tout existe déjà.",
+      "easy": true
+    },
+    {
+      "answer": "RMDIR",
+      "clue": "Commande qui supprime un dossier, seulement s'il est vide.",
+      "fact": "Ce refus en fait une option bien plus sûre que `rm -r`."
+    },
+    {
+      "answer": "TOUCH",
+      "clue": "Commande qui crée un fichier vide ou change sa date.",
+      "fact": "Changer la date est son vrai métier : la création n'est qu'un effet pratique.",
+      "easy": true
+    },
+    {
+      "answer": "TAC",
+      "clue": "Commande qui affiche un fichier de la dernière à la première ligne.",
+      "fact": "Son nom est celui de `cat`, écrit à l'envers."
+    },
+    {
+      "answer": "MORE",
+      "clue": "Ancien afficheur page par page, qui ne savait qu'avancer.",
+      "fact": "Son successeur `less` porte ce nom à cause d'un proverbe : moins, c'est plus.",
+      "easy": true
+    },
+    {
+      "answer": "UNIQ",
+      "clue": "Commande qui retire les lignes identiques qui se suivent.",
+      "fact": "Elle ne voit que les lignes voisines : il faut souvent trier avant.",
+      "easy": true
+    },
+    {
+      "answer": "PASTE",
+      "clue": "Commande qui colle des fichiers côte à côte, en colonnes.",
+      "fact": "Avec `-s`, elle réunit toutes les lignes d'un fichier en une seule."
+    },
+    {
+      "answer": "XARGS",
+      "clue": "Commande qui transforme son entrée en arguments d'une autre.",
+      "fact": "Un nom de fichier avec une espace la trompe, sauf avec `find -print0` et son option `-0`.",
+      "easy": true
+    },
+    {
+      "answer": "LOCATE",
+      "clue": "Commande qui trouve un fichier grâce à un index préparé.",
+      "fact": "Très rapide, mais un fichier créé il y a une minute peut lui échapper."
+    },
+    {
+      "answer": "SED",
+      "clue": "Éditeur de flux : `___ 's/a/b/'`.",
+      "fact": "Sans le `g` final, il ne remplace que la première occurrence de chaque ligne.",
+      "easy": true
+    },
+    {
+      "answer": "AWK",
+      "clue": "Outil qui découpe les lignes en champs `$1`, `$2`…",
+      "fact": "Son nom réunit les initiales de ses auteurs : Aho, Weinberger et Kernighan.",
+      "easy": true
+    },
+    {
+      "answer": "CHGRP",
+      "clue": "Commande qui change le groupe d'un fichier.",
+      "fact": "`chown :equipe fichier` fait exactement la même chose."
+    },
+    {
+      "answer": "WHOAMI",
+      "clue": "Commande qui affiche ton nom d'utilisateur, en forme de question.",
+      "fact": "Après `sudo`, elle répond `root` : pratique pour savoir où l'on en est.",
+      "easy": true
+    },
+    {
+      "answer": "UNAME",
+      "clue": "Commande qui affiche le nom et la version du noyau.",
+      "fact": "Sur un Mac, elle répond Darwin et non macOS."
+    },
+    {
+      "answer": "WHICH",
+      "clue": "Commande qui montre quel programme sera lancé pour un nom.",
+      "fact": "Elle ignore souvent les alias et les fonctions. `type` est plus fiable.",
+      "easy": true
+    },
+    {
+      "answer": "MAN",
+      "clue": "Commande qui ouvre l'aide complète d'une autre : `___ ls`.",
+      "fact": "Le chiffre entre parenthèses, comme dans `printf(3)`, est le numéro de section.",
+      "easy": true
+    },
+    {
+      "answer": "TRAP",
+      "clue": "Commande qui exécute un nettoyage à la réception d'un signal.",
+      "fact": "Avec `EXIT`, le nettoyage se fait même si le script échoue en route."
+    },
+    {
+      "answer": "PKILL",
+      "clue": "Commande qui arrête des processus d'après leur nom.",
+      "fact": "Elle accepte un nom partiel : vérifie d'abord la liste avec sa voisine `pgrep`."
+    },
+    {
+      "answer": "PGREP",
+      "clue": "Commande qui trouve le numéro d'un processus d'après son nom.",
+      "fact": "Elle évite le vieux piège où la recherche se trouve elle-même dans la liste."
+    },
+    {
+      "answer": "HTOP",
+      "clue": "Moniteur de processus coloré et interactif.",
+      "fact": "Il se pilote au clavier et à la souris, contrairement à son ancêtre sans le H.",
+      "easy": true
+    },
+    {
+      "answer": "NOHUP",
+      "clue": "Commande qui laisse tourner un programme après la fermeture du terminal.",
+      "fact": "Sans redirection, elle écrit la sortie dans un fichier `.out` à son nom."
+    },
+    {
+      "answer": "DISOWN",
+      "clue": "Commande qui détache une tâche déjà lancée du shell.",
+      "fact": "Elle sauve la mise quand on a oublié d'y penser avant le lancement."
+    },
+    {
+      "answer": "ESAC",
+      "clue": "Mot qui ferme un bloc `case`.",
+      "fact": "C'est le mot d'ouverture écrit à l'envers, une idée reprise d'Algol 68."
+    },
+    {
+      "answer": "EXPR",
+      "clue": "Vieille commande de calcul : `___ 2 + 3`.",
+      "fact": "Les espaces y sont obligatoires, et `*` doit être protégé. `$(( ))` évite ces deux pièges."
+    },
+    {
+      "answer": "BRACE",
+      "clue": "Caractère `{` ou `}`, en anglais.",
+      "fact": "Dans `{a,b}`, il ne faut aucune espace : sinon le texte reste tel quel."
+    },
+    {
+      "answer": "STDIN",
+      "clue": "Entrée standard, de descripteur 0.",
+      "fact": "Beaucoup de commandes la lisent quand on leur donne `-` à la place d'un fichier.",
+      "easy": true
+    },
+    {
+      "answer": "FIFO",
+      "clue": "Tube nommé, visible comme un fichier.",
+      "fact": "Celui qui écrit attend qu'un lecteur ouvre l'autre bout."
+    },
+    {
+      "answer": "BASHRC",
+      "clue": "Fichier caché de réglages lu par un shell interactif.",
+      "fact": "Les deux dernières lettres viennent de « run commands », un usage des années 1960.",
+      "easy": true
+    },
+    {
+      "answer": "IFS",
+      "clue": "Variable des séparateurs utilisés pour découper les mots.",
+      "fact": "Elle contient par défaut l'espace, la tabulation et le retour à la ligne."
+    },
+    {
+      "answer": "LINENO",
+      "clue": "Variable du numéro de ligne en cours dans le script.",
+      "fact": "Dans un `trap` sur `ERR`, elle indique où le script a échoué."
+    },
+    {
+      "answer": "OLDPWD",
+      "clue": "Variable du dossier précédent.",
+      "fact": "C'est elle que lit `cd -` pour revenir en arrière."
+    },
+    {
+      "answer": "BOURNE",
+      "clue": "Auteur du shell Unix de 1979, présent dans le nom de Bash.",
+      "fact": "Le nom complet de Bash joue sur ce nom et sur « born again », né à nouveau."
+    },
+    {
+      "answer": "ZSH",
+      "clue": "Shell par défaut de macOS depuis 2019.",
+      "fact": "Son nom vient de l'identifiant de connexion d'un enseignant de Princeton, Zhong Shao.",
+      "easy": true
+    },
+    {
+      "answer": "FISH",
+      "clue": "Shell convivial au nom d'animal marin.",
+      "fact": "Il suggère la fin des commandes dès l'installation, mais ne suit pas la syntaxe habituelle.",
+      "easy": true
+    },
+    {
+      "answer": "POSIX",
+      "clue": "Norme qui rend les scripts portables entre systèmes Unix.",
+      "fact": "Richard Stallman a proposé ce nom, plus facile à retenir que le numéro IEEE."
+    },
+    {
+      "answer": "GNU",
+      "clue": "Projet dont Bash fait partie, au nom d'antilope.",
+      "fact": "Son sigle se contient lui-même : « GNU's Not Unix ».",
+      "easy": true
+    },
+    {
+      "answer": "CTRL",
+      "clue": "Touche à combiner avec `C` pour interrompre une commande.",
+      "fact": "Avec `R`, elle cherche dans l'historique : sans doute le raccourci le plus rentable du terminal.",
+      "easy": true
+    },
+    {
+      "answer": "SIGINT",
+      "clue": "Signal envoyé par le raccourci qui interrompt une commande.",
+      "fact": "Un programme peut l'attraper pour finir proprement son travail.",
+      "easy": true
+    },
+    {
+      "answer": "INODE",
+      "clue": "Fiche d'un fichier sur le disque : droits, taille, emplacement.",
+      "fact": "Elle ne contient pas le nom du fichier, qui est rangé dans le dossier."
+    },
+    {
+      "answer": "WGET",
+      "clue": "Commande qui télécharge un fichier et l'enregistre.",
+      "fact": "Elle peut aussi copier un site entier en suivant ses liens.",
+      "easy": true
+    },
+    {
+      "answer": "RSYNC",
+      "clue": "Commande qui copie en n'envoyant que les différences.",
+      "fact": "Une barre oblique à la fin du dossier source change tout : elle copie le contenu, pas le dossier.",
+      "easy": true
+    },
+    {
+      "answer": "SEQ",
+      "clue": "Commande qui affiche une suite de nombres : `___ 1 5`.",
+      "fact": "`{1..5}` fait pareil, mais n'accepte pas de variable comme borne.",
+      "easy": true
+    },
+    {
+      "answer": "YES",
+      "clue": "Commande qui répète `y` sans fin.",
+      "fact": "Placée avant un tube, elle répond à toutes les confirmations d'un vieux script."
+    },
+    {
+      "answer": "CMP",
+      "clue": "Commande qui compare deux fichiers octet par octet.",
+      "fact": "Elle s'arrête à la première différence, idéale pour des fichiers binaires."
+    },
+    {
+      "answer": "SHUF",
+      "clue": "Commande qui mélange les lignes au hasard.",
+      "fact": "`-n 1` en tire une seule : un tirage au sort en une commande."
+    },
+    {
+      "answer": "MKTEMP",
+      "clue": "Commande qui crée un fichier temporaire au nom unique.",
+      "fact": "Un nom prévisible dans `/tmp` peut être piégé par un autre utilisateur."
+    },
+    {
+      "answer": "VIM",
+      "clue": "Éditeur dont on sort avec `:q`.",
+      "fact": "La question « comment en sortir » a dépassé deux millions de vues sur Stack Overflow.",
+      "easy": true
+    },
+    {
+      "answer": "EMACS",
+      "clue": "Éditeur extensible en Lisp, rival historique d'un autre à trois lettres.",
+      "fact": "Ses raccourcis par défaut fonctionnent aussi dans Bash, comme `Ctrl+A` pour le début de ligne."
+    },
+    {
+      "answer": "TMUX",
+      "clue": "Multiplexeur de terminal : des panneaux et des sessions qui survivent.",
+      "fact": "Une connexion distante coupée n'arrête pas le travail : il suffit de se rattacher.",
+      "easy": true
+    },
+    {
+      "answer": "SHOPT",
+      "clue": "Commande interne qui active une option de Bash, comme `globstar`.",
+      "fact": "`set -o` règle d'autres options : la séparation est surtout historique."
+    },
+    {
+      "answer": "BANG",
+      "clue": "Surnom du caractère `!`.",
+      "fact": "`!!` rejoue la dernière commande. `sudo !!` est un classique."
+    },
+    {
+      "answer": "NICE",
+      "clue": "Commande qui baisse la priorité d'un processus, au nom gentil.",
+      "fact": "Plus la valeur est haute, plus le processus laisse passer les autres.",
+      "easy": true
+    },
+    {
+      "answer": "PID",
+      "clue": "Numéro d'un processus.",
+      "fact": "`$$` donne celui du shell, `$!` celui de la dernière tâche lancée avec `&`.",
+      "easy": true
+    },
+    {
+      "answer": "PPID",
+      "clue": "Numéro du processus parent.",
+      "fact": "Si le parent meurt, un autre processus adopte l'enfant, souvent le numéro 1."
+    },
+    {
+      "answer": "ZOMBIE",
+      "clue": "Processus terminé que son parent n'a pas encore relevé.",
+      "fact": "On ne peut pas le tuer, puisqu'il est déjà mort : c'est au parent d'agir.",
+      "easy": true
+    },
+    {
+      "answer": "PUSHD",
+      "clue": "Commande qui change de dossier en empilant l'ancien.",
+      "fact": "Elle permet de garder plusieurs dossiers en mémoire, là où `cd -` n'en garde qu'un."
+    },
+    {
+      "answer": "SETUID",
+      "clue": "Bit qui lance un programme avec les droits de son propriétaire.",
+      "fact": "Linux l'ignore sur les scripts, par sécurité."
+    },
+    {
+      "answer": "OCTAL",
+      "clue": "Base du nombre `755` donné à `chmod`.",
+      "fact": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1.",
+      "easy": true
+    },
+    {
+      "answer": "TPUT",
+      "clue": "Commande qui règle couleurs et curseur selon le terminal.",
+      "fact": "Elle interroge une base de données qui décrit des centaines de terminaux."
+    },
+    {
+      "answer": "ANSI",
+      "clue": "`___ escape` : codes comme `\\e[31m`, qui colorent le terminal.",
+      "fact": "Le terminal VT100 de 1978 les a rendus populaires. Windows ne les gère bien que depuis Windows 10."
+    },
+    {
+      "answer": "BREW",
+      "clue": "Gestionnaire de paquets de macOS, au vocabulaire de brasseur.",
+      "fact": "Ses paquets s'appellent des formules, rangées dans une cave.",
+      "easy": true
+    },
+    {
+      "answer": "PACMAN",
+      "clue": "Gestionnaire de paquets d'Arch Linux, au nom de glouton jaune.",
+      "fact": "L'option cachée `ILoveCandy` transforme sa barre de progression en petit personnage qui mange."
+    },
+    {
+      "answer": "PASSWD",
+      "clue": "Commande qui change ton code secret de connexion.",
+      "fact": "Le fichier du même nom ne contient plus les mots de passe depuis longtemps : ils sont ailleurs.",
+      "easy": true
+    },
+    {
+      "answer": "LSOF",
+      "clue": "Commande qui montre quel processus utilise un fichier ou un port.",
+      "fact": "Sous Unix, presque tout est fichier, y compris une connexion réseau."
+    },
+    {
+      "answer": "STRACE",
+      "clue": "Outil Linux qui montre les appels d'un programme au noyau.",
+      "fact": "Il révèle vite quel fichier de configuration un programme cherche en vain."
+    },
+    {
+      "answer": "SHEBANG",
+      "clue": "Première ligne `#!` d'un script, qui choisit l'interpréteur.",
+      "fact": "`#!/usr/bin/env bash` trouve Bash même s'il n'est pas dans `/bin`.",
+      "easy": true
+    },
+    {
+      "answer": "GETOPTS",
+      "clue": "Commande interne qui lit les options `-a -b` d'un script.",
+      "fact": "Elle ne connaît que les options courtes, à une lettre."
+    },
+    {
+      "answer": "PIPEFAIL",
+      "clue": "Option : un tube échoue si l'une de ses commandes échoue.",
+      "fact": "Par défaut, seule la dernière commande compte : une erreur au début passe inaperçue.",
+      "easy": true
+    },
+    {
+      "answer": "ERREXIT",
+      "clue": "Nom long de l'option `set -e`.",
+      "fact": "Elle ne s'applique pas dans la condition d'un `if`, ce qui surprend souvent."
+    },
+    {
+      "answer": "XTRACE",
+      "clue": "Nom long de l'option `set -x`, qui affiche chaque commande.",
+      "fact": "Attention en CI : elle peut écrire un mot de passe dans le journal."
+    },
+    {
+      "answer": "ASTERISK",
+      "clue": "Caractère `*`, en anglais.",
+      "fact": "Il ignore les fichiers cachés, dont le nom commence par un point.",
+      "easy": true
+    },
+    {
+      "answer": "DEVNULL",
+      "clue": "Trou noir du système, écrit sans barres : il avale tout ce qu'on y envoie.",
+      "fact": "Le lire donne aussitôt une fin de fichier : c'est une entrée vide idéale."
+    },
+    {
+      "answer": "SECONDS",
+      "clue": "Variable du temps écoulé depuis le lancement du shell.",
+      "fact": "La remettre à 0 en fait un chronomètre sans aucun outil.",
+      "easy": true
+    },
+    {
+      "answer": "SIGTERM",
+      "clue": "Signal de fin envoyé par défaut avec `kill`.",
+      "fact": "Il laisse au programme le temps de se fermer proprement, contrairement au numéro 9.",
+      "easy": true
+    },
+    {
+      "answer": "SIGKILL",
+      "clue": "Signal 9, qu'un programme ne peut ni attraper ni ignorer.",
+      "fact": "Le programme n'a pas le temps d'enregistrer son travail : à garder en dernier recours.",
+      "easy": true
+    },
+    {
+      "answer": "HARDLINK",
+      "clue": "Deuxième nom d'un même fichier, créé par `ln` sans `-s`.",
+      "fact": "Supprimer l'un des noms ne supprime pas le contenu tant que l'autre existe."
+    },
+    {
+      "answer": "COWSAY",
+      "clue": "Commande qui fait parler une vache en caractères.",
+      "fact": "Elle possède d'autres animaux, dont le manchot de Linux."
+    },
+    {
+      "answer": "READLINE",
+      "clue": "Bibliothèque qui gère l'édition de la ligne de commande.",
+      "fact": "D'autres programmes l'utilisent : un même réglage dans `.inputrc` vaut pour tous."
+    },
+    {
+      "answer": "DOTFILE",
+      "clue": "Fichier de configuration caché, au nom commençant par `.`.",
+      "fact": "Beaucoup de développeurs publient les leurs sur GitHub. Attention aux secrets.",
+      "easy": true
+    }
+  ],
+  "finals": [
+    {
+      "answer": "SUBSHELL",
+      "clue": "Copie de l'interpréteur créée par des parenthèses `( … )`.",
+      "fact": "Un `cd` ou une variable modifiée dedans disparaît à la parenthèse fermante."
+    },
+    {
+      "answer": "EXPANSION",
+      "clue": "Remplacement de `$var`, `*` ou `{1..3}` avant de lancer une commande.",
+      "fact": "La commande ne voit jamais l'étoile : elle reçoit déjà la liste des fichiers."
+    },
+    {
+      "answer": "BACKGROUND",
+      "clue": "Mode d'une commande lancée avec `&` : le terminal reste libre.",
+      "fact": "Son affichage continue pourtant d'arriver au milieu de ce que tu tapes."
+    },
+    {
+      "answer": "COMPLETION",
+      "clue": "Aide de la touche Tab, qui termine les noms à ta place.",
+      "fact": "Elle est programmable : des outils comme Git fournissent leurs propres règles."
+    }
+  ],
+  "grids": [
+    {
+      "final": "EXPANSION",
+      "layout": [
+        {
+          "answer": "HARDLINK",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "LINENO",
+          "row": 12,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "SIGINT",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "CTRL",
+          "row": 9,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "PACMAN",
+          "row": 1,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "MKDIR",
+          "row": 7,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "DISOWN",
+          "row": 7,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "READLINE",
+          "row": 5,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "CMP",
+          "row": 1,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "SHUF",
+          "row": 9,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "FIFO",
+          "row": 9,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "PPID",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "PUSHD",
+          "row": 8,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "OLDPWD",
+          "row": 3,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "ERREXIT",
+          "row": 5,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "MORE",
+          "row": 2,
+          "col": 1,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "SUBSHELL",
+      "layout": [
+        {
+          "answer": "NICE",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "PIPEFAIL",
+          "row": 0,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "PGREP",
+          "row": 5,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "PID",
+          "row": 5,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "BRACE",
+          "row": 3,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "SED",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "DEVNULL",
+          "row": 7,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "POSIX",
+          "row": 5,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "RMDIR",
+          "row": 5,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "BOURNE",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "CHGRP",
+          "row": 2,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "LSOF",
+          "row": 4,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "XTRACE",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "WHOAMI",
+          "row": 1,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "SETUID",
+          "row": 4,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "NOHUP",
+          "row": 0,
+          "col": 6,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "COMPLETION",
+      "layout": [
+        {
+          "answer": "SHOPT",
+          "row": 2,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "OCTAL",
+          "row": 4,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "HTOP",
+          "row": 1,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "EMACS",
+          "row": 2,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "TPUT",
+          "row": 1,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PKILL",
+          "row": 1,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "UNAME",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "SECONDS",
+          "row": 1,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "INODE",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SIGKILL",
+          "row": 0,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "IFS",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "RSYNC",
+          "row": 7,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "COWSAY",
+          "row": 7,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "WHICH",
+          "row": 9,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "TAC",
+          "row": 6,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "ANSI",
+          "row": 6,
+          "col": 7,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "BACKGROUND",
+      "layout": [
+        {
+          "answer": "PWD",
+          "row": 4,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "ZSH",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "TOUCH",
+          "row": 2,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "TRAP",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ASTERISK",
+          "row": 0,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "GETOPTS",
+          "row": 0,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "STRACE",
+          "row": 1,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "MKTEMP",
+          "row": 4,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "PASTE",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "BANG",
+          "row": 0,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "GNU",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "YES",
+          "row": 6,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "EXPR",
+          "row": 6,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "STDIN",
+          "row": 6,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "MAN",
+          "row": 4,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "BASHRC",
+          "row": 9,
+          "col": 5,
+          "dir": "across"
+        }
+      ]
+    }
+  ]
+}
