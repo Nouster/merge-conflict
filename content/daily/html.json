@@ -1,0 +1,862 @@
+{
+  "techno": "html",
+  "words": [
+    {
+      "answer": "DIV",
+      "clue": "Boîte neutre de type bloc : elle regroupe des éléments sans leur donner de sens.",
+      "fact": "Abuser de cette balise a un nom, la « divite ». Le standard conseille de ne l'utiliser qu'en dernier recours.",
+      "easy": true
+    },
+    {
+      "answer": "NAV",
+      "clue": "Balise qui entoure les principaux liens d'un site, comme son menu.",
+      "fact": "Tous les groupes de liens n'en ont pas besoin : les mentions légales en bas de page s'en passent très bien.",
+      "easy": true
+    },
+    {
+      "answer": "FIGURE",
+      "clue": "Balise d'un contenu autonome, comme un schéma, souvent accompagné d'une légende.",
+      "fact": "Elle n'est pas réservée aux images : un extrait de code ou une citation y ont aussi leur place.",
+      "easy": true
+    },
+    {
+      "answer": "FIGCAPTION",
+      "clue": "Balise de la légende d'un schéma ou d'une photo, placée en premier ou en dernier.",
+      "fact": "Elle ne remplace pas le texte alternatif : la légende complète l'image, l'alternative la remplace."
+    },
+    {
+      "answer": "ARTICLE",
+      "clue": "Contenu complet qui garde son sens hors de la page : billet, actualité, commentaire.",
+      "fact": "Un commentaire de blog peut utiliser cette balise, imbriquée dans celle du billet qu'il commente.",
+      "easy": true
+    },
+    {
+      "answer": "TBODY",
+      "clue": "Groupe les lignes de données d'un tableau, entre l'en-tête et le pied.",
+      "fact": "Même si tu l'oublies, le navigateur l'ajoute dans le DOM. Un sélecteur `table > tr` ne trouve donc rien."
+    },
+    {
+      "answer": "THEAD",
+      "clue": "Groupe les lignes d'en-tête d'un tableau.",
+      "fact": "À l'impression, un navigateur peut répéter ces lignes en haut de chaque page."
+    },
+    {
+      "answer": "TFOOT",
+      "clue": "Groupe les dernières lignes d'un tableau, comme celle des totaux.",
+      "fact": "En HTML 4, elle devait s'écrire avant les données, pour que le bas du tableau s'affiche sans attendre la suite."
+    },
+    {
+      "answer": "SVG",
+      "clue": "Format d'image vectorielle dont les balises s'écrivent directement dans la page.",
+      "fact": "Écrite dans la page, l'image se colore en CSS. Chargée par une balise d'image, elle ignore les styles de la page.",
+      "easy": true
+    },
+    {
+      "answer": "AUDIO",
+      "clue": "Balise qui lit un son ou une musique dans la page.",
+      "fact": "Sans l'attribut des boutons de lecture, elle est totalement invisible.",
+      "easy": true
+    },
+    {
+      "answer": "TRACK",
+      "clue": "Balise qui ajoute des sous-titres à une vidéo.",
+      "fact": "Elle charge un fichier WebVTT, un simple fichier texte avec des horaires et des répliques."
+    },
+    {
+      "answer": "HREF",
+      "clue": "Attribut de `<a>` qui contient l'adresse du lien.",
+      "fact": "Sans lui, `<a>` n'est plus un vrai lien : le clavier ne s'y arrête pas.",
+      "easy": true
+    },
+    {
+      "answer": "LANG",
+      "clue": "Attribut qui dit dans quel idiome est écrit le texte, par exemple `fr`.",
+      "fact": "Un lecteur d'écran s'en sert pour choisir sa voix. Sans lui, un texte français peut être lu avec l'accent anglais.",
+      "easy": true
+    },
+    {
+      "answer": "MARK",
+      "clue": "Balise qui surligne un passage pertinent, comme un mot recherché.",
+      "fact": "Le fond jaune par défaut imite le surligneur. La plupart des lecteurs d'écran ne l'annoncent pas.",
+      "easy": true
+    },
+    {
+      "answer": "SMALL",
+      "clue": "Balise des petites lignes : mentions légales, droits d'auteur.",
+      "fact": "Elle ne servait qu'à réduire la taille du texte. HTML5 lui a donné un sens : les remarques annexes.",
+      "easy": true
+    },
+    {
+      "answer": "CITE",
+      "clue": "Balise du titre d'une œuvre mentionnée : livre, film, chanson.",
+      "fact": "Le standard la réserve au titre de l'œuvre, pas au nom de son auteur."
+    },
+    {
+      "answer": "ABBR",
+      "clue": "Balise d'un sigle, dont l'attribut `title` donne la forme complète.",
+      "fact": "L'infobulle de `title` n'apparaît pas au doigt sur un téléphone : mieux vaut écrire la forme complète une fois."
+    },
+    {
+      "answer": "PRE",
+      "clue": "Balise qui conserve les espaces et les retours à la ligne du texte.",
+      "fact": "Un retour à la ligne placé juste après la balise ouvrante est ignoré par le navigateur.",
+      "easy": true
+    },
+    {
+      "answer": "KBD",
+      "clue": "Balise d'une saisie de l'utilisateur, comme la touche `Ctrl`.",
+      "fact": "Pour un raccourci, on peut imbriquer cette balise : une pour l'ensemble, une pour chaque touche."
+    },
+    {
+      "answer": "SAMP",
+      "clue": "Balise du texte affiché par un programme, comme un message de terminal.",
+      "fact": "Elle a une cousine pour ce que tape l'utilisateur : l'une montre la sortie, l'autre l'entrée."
+    },
+    {
+      "answer": "SUP",
+      "clue": "Balise de l'exposant, comme le 2 de `x²`.",
+      "fact": "Elle peut agrandir l'interligne de sa ligne. Un `line-height: 0` en CSS corrige ce décalage."
+    },
+    {
+      "answer": "DEL",
+      "clue": "Balise d'un texte retiré du document, affiché barré.",
+      "fact": "Son attribut `datetime` peut garder la date du retrait, utile pour un texte de loi modifié."
+    },
+    {
+      "answer": "INS",
+      "clue": "Balise d'un texte ajouté au document, affiché souligné.",
+      "fact": "Son style par défaut ressemble à celui d'un lien : beaucoup de sites le changent pour éviter la confusion."
+    },
+    {
+      "answer": "BDI",
+      "clue": "Balise qui isole un texte dont le sens de lecture est inconnu, comme un pseudo.",
+      "fact": "Sans elle, un pseudo en arabe peut déplacer les chiffres qui le suivent."
+    },
+    {
+      "answer": "RUBY",
+      "clue": "Balise des petites annotations de prononciation au-dessus des caractères japonais.",
+      "fact": "Le nom vient de l'imprimerie britannique, où il désignait une très petite taille de caractère."
+    },
+    {
+      "answer": "WBR",
+      "clue": "Balise qui propose un endroit où couper un mot trop long.",
+      "fact": "Contrairement au trait d'union conditionnel, elle n'affiche aucun tiret à la coupure."
+    },
+    {
+      "answer": "HIDDEN",
+      "clue": "Attribut qui rend un élément invisible et le retire de la lecture.",
+      "fact": "Un simple `display: block` en CSS suffit à annuler son effet.",
+      "easy": true
+    },
+    {
+      "answer": "INERT",
+      "clue": "Attribut qui désactive toute une zone : ni clic, ni focus, ni lecture vocale.",
+      "fact": "Il est pratique derrière une fenêtre ouverte : la page du dessous ne répond plus."
+    },
+    {
+      "answer": "AMP",
+      "clue": "Entité à écrire entre `&` et `;` pour afficher une esperluette.",
+      "fact": "Dans l'adresse d'un lien, un `&` suivi de lettres peut être pris pour une entité. L'écrire ainsi évite toute surprise."
+    },
+    {
+      "answer": "AREA",
+      "clue": "Balise d'une zone cliquable dans une image découpée en régions.",
+      "fact": "Ses coordonnées sont en pixels CSS : si l'image change de taille, les zones ne suivent pas."
+    },
+    {
+      "answer": "ISMAP",
+      "clue": "Attribut booléen d'une image : le lien envoie au serveur la position du clic.",
+      "fact": "Les coordonnées arrivent à la fin de l'adresse, par exemple `?12,40`. L'attribut date des débuts du web."
+    },
+    {
+      "answer": "MUTED",
+      "clue": "Attribut qui coupe le son d'une vidéo au départ.",
+      "fact": "Sans lui, la plupart des navigateurs refusent de lancer une vidéo toute seule.",
+      "easy": true
+    },
+    {
+      "answer": "POSTER",
+      "clue": "Attribut de l'image affichée avant la lecture d'une vidéo.",
+      "fact": "Sans lui, le navigateur montre en général la première image de la vidéo, souvent toute noire."
+    },
+    {
+      "answer": "DIR",
+      "clue": "Attribut du sens d'écriture : `ltr`, `rtl` ou `auto`.",
+      "fact": "Avec `auto`, le navigateur se fie au premier caractère qui possède un sens de lecture."
+    },
+    {
+      "answer": "RTL",
+      "clue": "Valeur du sens d'écriture de l'arabe et de l'hébreu.",
+      "fact": "Elle inverse aussi l'ordre des colonnes d'un tableau."
+    },
+    {
+      "answer": "BLINK",
+      "clue": "Ancienne balise de Netscape qui faisait clignoter le texte.",
+      "fact": "Google a repris ce nom pour le moteur de rendu de Chrome, qui n'a jamais géré la balise."
+    },
+    {
+      "answer": "HGROUP",
+      "clue": "Balise qui réunit un titre et son sous-titre.",
+      "fact": "Retirée du HTML5 du W3C en 2013, elle est restée dans le standard vivant du WHATWG."
+    },
+    {
+      "answer": "MENU",
+      "clue": "Balise d'une liste de commandes, comme une barre d'outils.",
+      "fact": "Les navigateurs l'affichent comme une liste à puces ordinaire.",
+      "easy": true
+    },
+    {
+      "answer": "BLANK",
+      "clue": "Valeur de `target`, sans son tiret bas, qui ouvre un nouvel onglet.",
+      "fact": "Les navigateurs modernes empêchent la page ouverte de contrôler celle d'origine : `noopener` est implicite."
+    },
+    {
+      "answer": "WIDTH",
+      "clue": "Attribut de la largeur d'une image, en pixels et sans unité.",
+      "fact": "Le donner avec la hauteur réserve la place de l'image : le texte ne saute plus pendant le chargement.",
+      "easy": true
+    },
+    {
+      "answer": "TEL",
+      "clue": "Type de champ prévu pour un numéro à appeler.",
+      "fact": "Il ne vérifie aucun format, car ils varient trop d'un pays à l'autre. Il affiche surtout le bon clavier.",
+      "easy": true
+    },
+    {
+      "answer": "MAILTO",
+      "clue": "Préfixe d'un lien qui ouvre la messagerie : `___:bob@exemple.fr`.",
+      "fact": "Le lien peut aussi préremplir le sujet, avec `?subject=` après l'adresse.",
+      "easy": true
+    },
+    {
+      "answer": "QUIRKS",
+      "clue": "Mode de rendu à l'ancienne quand le doctype manque : `___ mode`.",
+      "fact": "Il imite des défauts des navigateurs des années 1990, pour que les très vieux sites restent lisibles."
+    },
+    {
+      "answer": "IMG",
+      "clue": "Balise qui affiche une photo, avec `src` et `alt`.",
+      "fact": "Marc Andreessen l'a proposée en 1993. D'autres voulaient une balise plus générale, mais Mosaic l'a adoptée d'abord.",
+      "easy": true
+    },
+    {
+      "answer": "XHTML",
+      "clue": "Variante stricte de HTML écrite selon les règles de XML.",
+      "fact": "Si la page est servie comme du XML, une seule balise mal fermée suffit à afficher une erreur à la place du contenu."
+    },
+    {
+      "answer": "SGML",
+      "clue": "Langage de balisage normalisé en 1986, ancêtre de HTML.",
+      "fact": "HTML5 a coupé ce lien : il possède ses propres règles d'analyse."
+    },
+    {
+      "answer": "VTT",
+      "clue": "Extension des fichiers de sous-titres lus par `<video>`.",
+      "fact": "Le fichier doit commencer par le mot `WEBVTT`, sinon le navigateur l'ignore."
+    },
+    {
+      "answer": "KIND",
+      "clue": "Attribut du rôle d'une piste de texte : `subtitles`, `captions`…",
+      "fact": "La valeur `captions` décrit aussi les bruits, pour les personnes sourdes. `subtitles` ne traduit que les paroles."
+    },
+    {
+      "answer": "NOWRAP",
+      "clue": "Ancien attribut de cellule qui interdit le retour à la ligne.",
+      "fact": "Il est obsolète : la propriété CSS `white-space` fait le même travail."
+    },
+    {
+      "answer": "OPTGROUP",
+      "clue": "Balise qui regroupe des choix sous un titre dans une liste déroulante.",
+      "fact": "Son titre n'est pas sélectionnable, et un groupe entier se désactive avec un seul attribut."
+    },
+    {
+      "answer": "FIELDSET",
+      "clue": "Balise qui entoure un groupe de champs liés dans un formulaire.",
+      "fact": "Lui ajouter `disabled` désactive d'un coup tous les champs qu'elle contient."
+    },
+    {
+      "answer": "DATALIST",
+      "clue": "Balise qui fournit des suggestions à un champ de texte libre.",
+      "fact": "Contrairement à une liste déroulante, le visiteur garde le droit d'écrire autre chose."
+    },
+    {
+      "answer": "PROGRESS",
+      "clue": "Balise d'une barre d'avancement, avec `value` et `max`.",
+      "fact": "Sans `value`, la barre devient indéterminée : elle s'anime sans indiquer de pourcentage.",
+      "easy": true
+    },
+    {
+      "answer": "CAPTION",
+      "clue": "Balise du titre d'un tableau, premier enfant de `<table>`.",
+      "fact": "Un lecteur d'écran l'annonce en entrant dans le tableau : on sait tout de suite de quoi il parle.",
+      "easy": true
+    },
+    {
+      "answer": "COLSPAN",
+      "clue": "Attribut qui étend une cellule sur plusieurs colonnes.",
+      "fact": "Le standard limite sa valeur à 1 000."
+    },
+    {
+      "answer": "ROWSPAN",
+      "clue": "Attribut qui étend une cellule sur plusieurs lignes.",
+      "fact": "La valeur 0 est permise : la cellule descend alors jusqu'à la fin de son groupe de lignes."
+    },
+    {
+      "answer": "PICTURE",
+      "clue": "Balise qui propose plusieurs sources d'une même image selon l'écran ou le format.",
+      "fact": "Elle ne montre rien seule : elle doit contenir une balise d'image classique, qui sert aussi de secours.",
+      "easy": true
+    },
+    {
+      "answer": "CHARSET",
+      "clue": "Attribut de `<meta>` qui déclare l'encodage de la page : `utf-8`.",
+      "fact": "Il doit apparaître dans les 1 024 premiers octets, sinon le navigateur peut deviner de travers.",
+      "easy": true
+    },
+    {
+      "answer": "FAVICON",
+      "clue": "Petite icône du site affichée dans l'onglet.",
+      "fact": "Internet Explorer 5 l'a lancée en 1999, pour décorer les favoris : d'où son nom.",
+      "easy": true
+    },
+    {
+      "answer": "BLOCKQUOTE",
+      "clue": "Balise d'une longue citation présentée dans son propre bloc.",
+      "fact": "Beaucoup de sites l'ont détournée pour décaler du texte, à cause de sa marge par défaut."
+    },
+    {
+      "answer": "POPOVER",
+      "clue": "Attribut qui fait d'un élément un panneau flottant, ouvert sans JavaScript.",
+      "fact": "Le panneau passe au-dessus de tout, sans `z-index`, et se ferme avec Échap."
+    },
+    {
+      "answer": "ACCESSKEY",
+      "clue": "Attribut qui associe un raccourci clavier à un élément.",
+      "fact": "Il est peu conseillé : le raccourci change selon le navigateur et peut en masquer un autre."
+    },
+    {
+      "answer": "DRAGGABLE",
+      "clue": "Attribut qui permet de déplacer un élément à la souris.",
+      "fact": "Les images et les liens peuvent déjà être déplacés sans lui."
+    },
+    {
+      "answer": "SPELLCHECK",
+      "clue": "Attribut qui active ou coupe la correction orthographique d'un champ.",
+      "fact": "Il est utile de le couper sur un champ de code, sinon tout est souligné en rouge."
+    },
+    {
+      "answer": "AUTOFOCUS",
+      "clue": "Attribut qui place le curseur dans un champ dès l'ouverture de la page.",
+      "fact": "À utiliser avec prudence : un lecteur d'écran saute alors tout ce qui précède le champ.",
+      "easy": true
+    },
+    {
+      "answer": "READONLY",
+      "clue": "Attribut d'un champ non modifiable, mais envoyé avec le formulaire.",
+      "fact": "C'est la différence avec `disabled`, dont la valeur n'est pas envoyée.",
+      "easy": true
+    },
+    {
+      "answer": "MULTIPLE",
+      "clue": "Attribut qui autorise plusieurs fichiers ou plusieurs choix dans un même champ.",
+      "fact": "Il fonctionne aussi sur un champ d'e-mail : les adresses sont alors séparées par des virgules.",
+      "easy": true
+    },
+    {
+      "answer": "MAXLENGTH",
+      "clue": "Attribut qui limite le nombre de caractères saisis.",
+      "fact": "Il compte en unités UTF-16 : un seul emoji peut donc en valoir deux ou plus."
+    },
+    {
+      "answer": "LOADING",
+      "clue": "Attribut d'une image : avec `lazy`, elle attend d'approcher de l'écran.",
+      "fact": "Ne l'utilise pas sur la grande image du haut de page : elle s'afficherait plus tard."
+    },
+    {
+      "answer": "HEADING",
+      "clue": "Titre de section, de `<h1>` à `<h6>`.",
+      "fact": "Beaucoup d'utilisateurs de lecteurs d'écran parcourent une page en sautant d'un titre à l'autre.",
+      "easy": true
+    },
+    {
+      "answer": "NOSCRIPT",
+      "clue": "Balise du contenu affiché quand JavaScript est désactivé.",
+      "fact": "Elle ne s'affiche pas si le script plante : elle ne dépend que du réglage du navigateur."
+    },
+    {
+      "answer": "AUTOPLAY",
+      "clue": "Attribut qui lance une vidéo sans clic.",
+      "fact": "C'est un attribut booléen : écrire `=\"false\"` le laisse actif. Il faut le retirer.",
+      "easy": true
+    },
+    {
+      "answer": "PRELOAD",
+      "clue": "Valeur de `rel` qui demande de charger une ressource au plus tôt.",
+      "fact": "Une police chargée ainsi a besoin de `crossorigin`, sinon elle est téléchargée deux fois."
+    },
+    {
+      "answer": "CHECKBOX",
+      "clue": "Type de champ à cocher : plusieurs choix possibles.",
+      "fact": "Non coché, il n'envoie rien du tout au serveur, même pas une valeur vide.",
+      "easy": true
+    },
+    {
+      "answer": "STYLESHEET",
+      "clue": "Valeur de `rel` qui relie un fichier CSS à la page.",
+      "fact": "Par défaut, ce fichier bloque l'affichage de la page tant qu'il n'est pas chargé."
+    },
+    {
+      "answer": "MARQUEE",
+      "clue": "Ancienne balise qui fait défiler un texte à l'écran.",
+      "fact": "Elle vient d'Internet Explorer. Elle est obsolète, mais la plupart des navigateurs l'affichent encore."
+    },
+    {
+      "answer": "SITEMAP",
+      "clue": "Fichier XML qui liste les adresses d'un site pour les moteurs de recherche.",
+      "fact": "Un fichier est limité à 50 000 adresses. Au-delà, il faut en créer plusieurs."
+    },
+    {
+      "answer": "REVERSED",
+      "clue": "Attribut d'une liste `<ol>` numérotée à rebours.",
+      "fact": "Il ne change que les numéros : les éléments restent dans l'ordre où tu les as écrits."
+    },
+    {
+      "answer": "INPUTMODE",
+      "clue": "Attribut qui choisit le clavier virtuel affiché, sans changer le type du champ.",
+      "fact": "Pour un code reçu par SMS, `numeric` affiche les chiffres sans les flèches du type `number`."
+    },
+    {
+      "answer": "LTR",
+      "clue": "Valeur du sens d'écriture du français et de l'anglais.",
+      "fact": "C'est la valeur par défaut d'une page qui ne précise rien."
+    }
+  ],
+  "finals": [
+    {
+      "answer": "SEMANTIC",
+      "clue": "Se dit d'une balise choisie pour le sens de son contenu, pas pour son apparence.",
+      "fact": "Un lecteur d'écran peut sauter de région en région quand la page utilise ces balises. Avec des blocs neutres partout, il doit tout lire dans l'ordre."
+    },
+    {
+      "answer": "HYPERTEXT",
+      "clue": "Texte relié à d'autres par des liens : la première moitié du sigle HTML.",
+      "fact": "Ted Nelson a créé le mot dans les années 1960, bien avant le web."
+    },
+    {
+      "answer": "MARKUP",
+      "clue": "Famille de langages qui entourent le texte de balises : le M de HTML.",
+      "fact": "Le terme vient de l'imprimerie : on annotait le manuscrit à la main pour guider le typographe."
+    },
+    {
+      "answer": "PARAGRAPH",
+      "clue": "Bloc de texte ordinaire, créé par la balise `<p>`.",
+      "fact": "Un `<p>` ne peut pas contenir de `<div>` : le navigateur ferme le premier dès qu'il rencontre le second."
+    }
+  ],
+  "grids": [
+    {
+      "final": "PARAGRAPH",
+      "layout": [
+        {
+          "answer": "HIDDEN",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "DATALIST",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "MULTIPLE",
+          "row": 9,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "QUIRKS",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "INPUTMODE",
+          "row": 4,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "READONLY",
+          "row": 12,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "WIDTH",
+          "row": 0,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "PRELOAD",
+          "row": 6,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "SMALL",
+          "row": 6,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "MUTED",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "VTT",
+          "row": 1,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "SVG",
+          "row": 6,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "RTL",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "MARK",
+          "row": 0,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "TEL",
+          "row": 3,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "LANG",
+          "row": 3,
+          "col": 9,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "SEMANTIC",
+      "layout": [
+        {
+          "answer": "COLSPAN",
+          "row": 8,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "ROWSPAN",
+          "row": 2,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "AMP",
+          "row": 8,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "CAPTION",
+          "row": 10,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "BLOCKQUOTE",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "FIELDSET",
+          "row": 1,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "MARQUEE",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SGML",
+          "row": 0,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "FIGURE",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "NAV",
+          "row": 10,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "KIND",
+          "row": 9,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "DIV",
+          "row": 12,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "AREA",
+          "row": 7,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "SITEMAP",
+          "row": 0,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "TRACK",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "HGROUP",
+          "row": 5,
+          "col": 2,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "MARKUP",
+      "layout": [
+        {
+          "answer": "ACCESSKEY",
+          "row": 3,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "RUBY",
+          "row": 11,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "KBD",
+          "row": 9,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "INERT",
+          "row": 8,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "MENU",
+          "row": 6,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "AUTOPLAY",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "BLINK",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SUP",
+          "row": 5,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "POSTER",
+          "row": 7,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "BLANK",
+          "row": 1,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "MAILTO",
+          "row": 6,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "THEAD",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PICTURE",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "BDI",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "CITE",
+          "row": 5,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "SAMP",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "HYPERTEXT",
+      "layout": [
+        {
+          "answer": "OPTGROUP",
+          "row": 1,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "TBODY",
+          "row": 1,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "AUDIO",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "CHARSET",
+          "row": 6,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "INS",
+          "row": 2,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "FIGCAPTION",
+          "row": 0,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "HREF",
+          "row": 0,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "IMG",
+          "row": 2,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "XHTML",
+          "row": 12,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "DEL",
+          "row": 10,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PROGRESS",
+          "row": 4,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "LTR",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "WBR",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "REVERSED",
+          "row": 10,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "NOSCRIPT",
+          "row": 6,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "POPOVER",
+          "row": 4,
+          "col": 1,
+          "dir": "down"
+        }
+      ]
+    }
+  ]
+}

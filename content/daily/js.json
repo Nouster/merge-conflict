@@ -1,0 +1,876 @@
+{
+  "techno": "js",
+  "words": [
+    {
+      "answer": "LET",
+      "clue": "Mot-clé d'une variable modifiable, limitée à son bloc.",
+      "fact": "Dans une boucle `for`, il crée une variable neuve à chaque tour : les callbacks gardent la bonne valeur.",
+      "easy": true
+    },
+    {
+      "answer": "PROTO",
+      "clue": "Propriété historique entre doubles tirets bas : l'objet parent dans la chaîne.",
+      "fact": "Elle est restée dans le standard pour la compatibilité. `Object.getPrototypeOf` est la version propre."
+    },
+    {
+      "answer": "FALSY",
+      "clue": "Se dit d'une valeur traitée comme fausse dans un `if` : `0`, `\"\"`, `NaN`…",
+      "fact": "Un tableau vide n'en fait pas partie : `if ([])` est vrai.",
+      "easy": true
+    },
+    {
+      "answer": "TRUTHY",
+      "clue": "Se dit d'une valeur traitée comme vraie dans un `if`, comme `\"0\"` ou `{}`.",
+      "fact": "Le texte `\"false\"` en fait partie, car il n'est pas vide.",
+      "easy": true
+    },
+    {
+      "answer": "SYMBOL",
+      "clue": "Type primitif dont chaque valeur est unique, utile comme clé d'objet.",
+      "fact": "Deux valeurs créées avec la même description restent différentes."
+    },
+    {
+      "answer": "BIGINT",
+      "clue": "Type des entiers sans limite de taille : `10n`.",
+      "fact": "On ne peut pas l'additionner à un nombre ordinaire sans le convertir : JavaScript lève une erreur.",
+      "easy": true
+    },
+    {
+      "answer": "SPREAD",
+      "clue": "Syntaxe `...` qui étale un tableau ou un objet dans un autre.",
+      "fact": "La copie obtenue est superficielle : les objets imbriqués restent partagés.",
+      "easy": true
+    },
+    {
+      "answer": "EVERY",
+      "clue": "Méthode de tableau : vrai si tous les éléments passent le test.",
+      "fact": "Sur un tableau vide, elle répond toujours vrai, quel que soit le test.",
+      "easy": true
+    },
+    {
+      "answer": "SPLICE",
+      "clue": "Méthode qui retire ou insère des éléments en modifiant le tableau.",
+      "fact": "Sa presque jumelle `slice` ne modifie rien : une seule lettre les sépare."
+    },
+    {
+      "answer": "FLAT",
+      "clue": "Méthode qui aplatit un tableau de tableaux.",
+      "fact": "Elle devait s'appeler `flatten`, mais ce nom aurait cassé des sites utilisant la vieille bibliothèque MooTools.",
+      "easy": true
+    },
+    {
+      "answer": "ISNAN",
+      "clue": "Fonction qui teste si une valeur n'est pas un nombre valide.",
+      "fact": "La version globale convertit d'abord son argument : préfère celle de `Number`, plus stricte."
+    },
+    {
+      "answer": "MATH",
+      "clue": "Objet global des fonctions de calcul, comme `max` ou `random`.",
+      "fact": "Ce n'est pas une classe : écrire `new` devant provoque une erreur.",
+      "easy": true
+    },
+    {
+      "answer": "YARN",
+      "clue": "Gestionnaire de paquets lancé par Facebook en 2016.",
+      "fact": "Il a popularisé le fichier de verrouillage des versions, que npm a adopté l'année suivante.",
+      "easy": true
+    },
+    {
+      "answer": "PNPM",
+      "clue": "Gestionnaire de paquets qui partage les fichiers entre projets.",
+      "fact": "Il range chaque version une seule fois sur le disque, puis crée des liens vers elle."
+    },
+    {
+      "answer": "BUN",
+      "clue": "Environnement d'exécution rapide, rival de Node.js, au nom de petit pain.",
+      "fact": "Il utilise JavaScriptCore, le moteur de Safari, alors que Node.js utilise V8."
+    },
+    {
+      "answer": "DENO",
+      "clue": "Environnement créé par l'auteur de Node.js, sécurisé par défaut.",
+      "fact": "Son nom est une anagramme de Node. Un script y demande la permission de lire un fichier."
+    },
+    {
+      "answer": "VITE",
+      "clue": "Outil de build au nom français, créé par Evan You.",
+      "fact": "En développement, il sert les fichiers à la demande au lieu de tout assembler au démarrage.",
+      "easy": true
+    },
+    {
+      "answer": "BABEL",
+      "clue": "Transpileur qui rend le code récent lisible par d'anciens navigateurs.",
+      "fact": "Il s'appelait 6to5, car il traduisait ES6 en ES5. Le nom a vite été dépassé.",
+      "easy": true
+    },
+    {
+      "answer": "ESM",
+      "clue": "Sigle des modules officiels, avec `import` et `export`.",
+      "fact": "Leurs imports sont analysés avant l'exécution : un outil peut ainsi retirer le code inutilisé."
+    },
+    {
+      "answer": "IIFE",
+      "clue": "Sigle d'une fonction appelée dès sa définition : `(() => {})()`.",
+      "fact": "Avant les modules, c'était la façon courante d'éviter les variables globales."
+    },
+    {
+      "answer": "TDZ",
+      "clue": "Sigle de la zone où une variable existe mais ne peut pas encore être lue.",
+      "fact": "C'est un des rares cas où `typeof` peut lever une erreur."
+    },
+    {
+      "answer": "RAF",
+      "clue": "Sigle courant de la fonction qui prépare la prochaine image à l'écran.",
+      "fact": "Le navigateur la met en pause dans un onglet caché, ce qui économise la batterie."
+    },
+    {
+      "answer": "COMMA",
+      "clue": "Signe qui sépare les éléments d'un tableau.",
+      "fact": "Placé après le dernier élément, il rend les diffs Git plus propres.",
+      "easy": true
+    },
+    {
+      "answer": "ASI",
+      "clue": "Sigle de l'ajout automatique des points-virgules.",
+      "fact": "Un retour à la ligne après `return` suffit à faire renvoyer `undefined`."
+    },
+    {
+      "answer": "TAGGED",
+      "clue": "`___ template` : texte entre accents graves traité par une fonction.",
+      "fact": "styled-components s'en sert pour écrire du CSS dans du JavaScript."
+    },
+    {
+      "answer": "TRUNC",
+      "clue": "Méthode de calcul qui coupe la partie décimale.",
+      "fact": "Sur un nombre négatif, elle ne donne pas le même résultat que l'arrondi vers le bas."
+    },
+    {
+      "answer": "POW",
+      "clue": "Méthode qui élève à une puissance, comme l'opérateur `**`.",
+      "fact": "`-2 ** 2` est une erreur de syntaxe : JavaScript refuse l'ambiguïté et demande des parenthèses."
+    },
+    {
+      "answer": "SQRT",
+      "clue": "Méthode de la racine carrée.",
+      "fact": "Sur un nombre négatif, elle ne plante pas : elle renvoie `NaN`."
+    },
+    {
+      "answer": "HYPOT",
+      "clue": "Méthode qui calcule la longueur du grand côté d'un triangle rectangle.",
+      "fact": "Elle accepte plus de deux valeurs, pour mesurer une distance en trois dimensions."
+    },
+    {
+      "answer": "INTL",
+      "clue": "Objet global qui formate dates, nombres et monnaies selon la langue.",
+      "fact": "Il connaît même les règles du pluriel, qui sont six en arabe.",
+      "easy": true
+    },
+    {
+      "answer": "TYPED",
+      "clue": "`___ array` : tableau de nombres de taille fixe, comme `Uint8Array`.",
+      "fact": "Ces tableaux sont nés avec la 3D dans le navigateur, qui devait envoyer des données brutes à la carte graphique."
+    },
+    {
+      "answer": "WASM",
+      "clue": "Format binaire qui exécute du C ou du Rust dans le navigateur.",
+      "fact": "Son nom complet contient « Assembly », mais il se lit aussi sous une forme texte.",
+      "easy": true
+    },
+    {
+      "answer": "ECMA",
+      "clue": "Organisation qui publie le standard du langage.",
+      "fact": "Le comité chargé du langage y porte le nom TC39."
+    },
+    {
+      "answer": "MOCHA",
+      "clue": "Premier nom de code du langage, et nom d'un outil de test.",
+      "fact": "Le langage a porté ce nom, puis LiveScript, avant de prendre son nom actuel fin 1995.",
+      "easy": true
+    },
+    {
+      "answer": "EICH",
+      "clue": "Nom de famille du créateur du langage.",
+      "fact": "Il a écrit le premier prototype en dix jours, en mai 1995, chez Netscape."
+    },
+    {
+      "answer": "JQUERY",
+      "clue": "Bibliothèque célèbre pour son `$`, reine du web des années 2010.",
+      "fact": "Elle cachait les différences entre navigateurs. `querySelector` a repris son idée phare.",
+      "easy": true
+    },
+    {
+      "answer": "LODASH",
+      "clue": "Bibliothèque utilitaire au nom de tiret bas.",
+      "fact": "Son nom est un clin d'œil à Underscore, la bibliothèque dont elle est issue.",
+      "easy": true
+    },
+    {
+      "answer": "NUXT",
+      "clue": "Framework construit sur Vue pour le rendu côté serveur.",
+      "fact": "Son nom répond à celui de Next, qui fait le même travail avec React."
+    },
+    {
+      "answer": "VUE",
+      "clue": "Framework créé par Evan You, au nom qui se prononce comme « view ».",
+      "fact": "Son auteur travaillait chez Google sur des projets Angular et voulait en garder le meilleur, en plus léger.",
+      "easy": true
+    },
+    {
+      "answer": "WEBGL",
+      "clue": "API de dessin 3D dans une balise `<canvas>`.",
+      "fact": "Elle suit OpenGL ES, une version conçue pour les téléphones et les consoles.",
+      "easy": true
+    },
+    {
+      "answer": "ONCE",
+      "clue": "Option d'un écouteur qui se retire après le premier appel.",
+      "fact": "Elle évite d'écrire soi-même `removeEventListener`.",
+      "easy": true
+    },
+    {
+      "answer": "ATOB",
+      "clue": "Fonction qui décode du base64.",
+      "fact": "Son nom se lit « ASCII to binary », ce qui surprend tout le monde."
+    },
+    {
+      "answer": "BTOA",
+      "clue": "Fonction qui encode un texte en base64.",
+      "fact": "Elle échoue avec un emoji : elle n'accepte que des caractères codés sur un octet."
+    },
+    {
+      "answer": "CRYPTO",
+      "clue": "Objet qui fournit des valeurs aléatoires sûres et des UUID.",
+      "fact": "Le tirage aléatoire ordinaire ne convient pas à un mot de passe : sa suite peut être devinée."
+    },
+    {
+      "answer": "REPL",
+      "clue": "Console interactive : elle lit, évalue, affiche et recommence.",
+      "fact": "Dans celle de Node.js, `_` contient le dernier résultat.",
+      "easy": true
+    },
+    {
+      "answer": "ARITY",
+      "clue": "Nombre de paramètres attendus par une fonction.",
+      "fact": "La propriété `length` d'une fonction le donne, mais elle s'arrête au premier paramètre par défaut."
+    },
+    {
+      "answer": "XHR",
+      "clue": "Sigle de l'ancien objet de requête, avant `fetch`.",
+      "fact": "Il vient de Microsoft, qui l'a créé pour la version web de sa messagerie Outlook.",
+      "easy": true
+    },
+    {
+      "answer": "AJAX",
+      "clue": "Technique qui met à jour une page sans la recharger.",
+      "fact": "Le X désigne XML, mais presque tout le monde l'utilise aujourd'hui avec du JSON.",
+      "easy": true
+    },
+    {
+      "answer": "CHUNK",
+      "clue": "Morceau de bundle chargé séparément, à la demande.",
+      "fact": "Un `import()` dans le code suffit souvent à en créer un.",
+      "easy": true
+    },
+    {
+      "answer": "HMR",
+      "clue": "Sigle du remplacement d'un module à chaud, sans recharger la page.",
+      "fact": "Son intérêt : garder l'état de la page pendant qu'on modifie le code.",
+      "easy": true
+    },
+    {
+      "answer": "TRIPLE",
+      "clue": "`___ equals` : surnom anglais de l'opérateur `===`.",
+      "fact": "Même avec lui, `NaN` n'est pas égal à `NaN`. `Object.is` répond vrai.",
+      "easy": true
+    },
+    {
+      "answer": "UMD",
+      "clue": "Format de module qui marche dans le navigateur comme dans Node.js.",
+      "fact": "Son en-tête teste l'environnement avant de choisir comment exporter."
+    },
+    {
+      "answer": "PARCEL",
+      "clue": "Bundler sans configuration, au nom de colis.",
+      "fact": "Il suffit de lui donner une page HTML : il trouve seul les scripts et les styles.",
+      "easy": true
+    },
+    {
+      "answer": "GULP",
+      "clue": "Ancien lanceur de tâches à base de flux, au logo de gobelet.",
+      "fact": "Son rival Grunt décrivait les tâches par configuration, lui par du code.",
+      "easy": true
+    },
+    {
+      "answer": "NPX",
+      "clue": "Commande qui lance un outil sans l'installer globalement.",
+      "fact": "Attention aux fautes de frappe : elle peut télécharger et lancer un paquet inconnu.",
+      "easy": true
+    },
+    {
+      "answer": "NODEJS",
+      "clue": "Environnement qui exécute le langage côté serveur, sur le moteur V8.",
+      "fact": "Ryan Dahl l'a présenté en 2009. Il a regretté publiquement plusieurs choix neuf ans plus tard.",
+      "easy": true
+    },
+    {
+      "answer": "ESLINT",
+      "clue": "Analyseur qui signale les erreurs et mauvaises pratiques du code.",
+      "fact": "Chaque règle est un petit module : une équipe peut écrire les siennes.",
+      "easy": true
+    },
+    {
+      "answer": "UNDEFINED",
+      "clue": "Valeur d'une variable déclarée mais jamais remplie.",
+      "fact": "C'est aussi ce que renvoie une fonction sans `return`.",
+      "easy": true
+    },
+    {
+      "answer": "REFLECT",
+      "clue": "Objet global qui regroupe les opérations de base sur les objets.",
+      "fact": "Ses méthodes portent les mêmes noms que les pièges de `Proxy`, avec lequel il va de pair."
+    },
+    {
+      "answer": "WEAKMAP",
+      "clue": "Dictionnaire dont les clés n'empêchent pas le ramasse-miettes d'agir.",
+      "fact": "On ne peut pas parcourir son contenu : il pourrait changer à tout moment."
+    },
+    {
+      "answer": "STRINGIFY",
+      "clue": "`JSON.___()` : transforme un objet en texte.",
+      "fact": "Elle ignore sans prévenir les fonctions et les valeurs `undefined` d'un objet.",
+      "easy": true
+    },
+    {
+      "answer": "PARSEINT",
+      "clue": "Fonction qui lit un entier au début d'un texte : `\"42px\"` donne 42.",
+      "fact": "Son deuxième argument est la base. L'oublier avec `map` donne des résultats absurdes.",
+      "easy": true
+    },
+    {
+      "answer": "NAVIGATOR",
+      "clue": "Objet qui décrit le logiciel du visiteur : langue, connexion…",
+      "fact": "Son nom vient du produit vedette de Netscape."
+    },
+    {
+      "answer": "WEBPACK",
+      "clue": "Bundler historique, configuré par `entry`, `output` et des loaders.",
+      "fact": "Il traite tout comme un module : même une image peut s'importer dans le code.",
+      "easy": true
+    },
+    {
+      "answer": "POLYFILL",
+      "clue": "Code qui ajoute une fonction absente d'un ancien navigateur.",
+      "fact": "Le nom vient d'une marque anglaise d'enduit, qui bouche les trous dans les murs."
+    },
+    {
+      "answer": "COMMONJS",
+      "clue": "Ancien système de modules de Node.js.",
+      "fact": "Il charge les fichiers de façon synchrone, ce qui convient à un disque mais pas au réseau."
+    },
+    {
+      "answer": "REQUIRE",
+      "clue": "Fonction qui charge un module dans l'ancien système de Node.js.",
+      "fact": "Le module est mis en cache : le charger deux fois ne l'exécute qu'une seule fois.",
+      "easy": true
+    },
+    {
+      "answer": "SEMICOLON",
+      "clue": "Signe `;` qui termine une instruction.",
+      "fact": "Certains projets s'en passent. Une ligne qui commence par `(` ou `[` devient alors un piège.",
+      "easy": true
+    },
+    {
+      "answer": "BACKTICK",
+      "clue": "Accent grave qui entoure un texte à variables `${}`.",
+      "fact": "Il permet aussi d'écrire un texte sur plusieurs lignes sans `\\n`.",
+      "easy": true
+    },
+    {
+      "answer": "TOFIXED",
+      "clue": "Méthode qui affiche un nombre avec un nombre fixe de décimales.",
+      "fact": "Elle renvoie un texte, pas un nombre : l'additionner ensuite réserve une surprise."
+    },
+    {
+      "answer": "INFINITY",
+      "clue": "Résultat de `1 / 0`.",
+      "fact": "Aucune erreur n'est levée : JavaScript suit la norme des nombres à virgule flottante.",
+      "easy": true
+    },
+    {
+      "answer": "ELECTRON",
+      "clue": "Outil qui fait des applis de bureau avec des technologies web.",
+      "fact": "VS Code l'utilise. Il a d'abord été créé pour Atom, l'éditeur de GitHub.",
+      "easy": true
+    },
+    {
+      "answer": "CLOSEST",
+      "clue": "Méthode qui cherche le premier ancêtre correspondant à un sélecteur.",
+      "fact": "Elle teste d'abord l'élément lui-même, avant de remonter."
+    },
+    {
+      "answer": "KEYDOWN",
+      "clue": "Événement déclenché quand une touche s'enfonce.",
+      "fact": "Il se répète tant que la touche reste enfoncée.",
+      "easy": true
+    },
+    {
+      "answer": "BITWISE",
+      "clue": "Se dit des opérateurs qui travaillent bit à bit, comme `&` et `|`.",
+      "fact": "Ils convertissent d'abord le nombre en entier de 32 bits : les grandes valeurs sont abîmées."
+    },
+    {
+      "answer": "TEMPORAL",
+      "clue": "API moderne des dates, conçue pour remplacer `Date`.",
+      "fact": "Ses objets ne se modifient pas, et ses mois commencent enfin à 1."
+    },
+    {
+      "answer": "SOURCEMAP",
+      "clue": "Fichier qui relie le code minifié au code d'origine.",
+      "fact": "Le publier en ligne permet à n'importe qui de lire ton code source d'origine."
+    },
+    {
+      "answer": "ENTRIES",
+      "clue": "`Object.___()` : renvoie les paires clé et valeur d'un objet.",
+      "fact": "Son contraire, `fromEntries`, reconstruit un objet à partir des paires."
+    },
+    {
+      "answer": "SCROLL",
+      "clue": "Événement émis quand la page défile.",
+      "fact": "Il peut se déclencher des dizaines de fois par seconde : on limite souvent son traitement.",
+      "easy": true
+    },
+    {
+      "answer": "RESIZE",
+      "clue": "Événement émis quand la fenêtre change de taille.",
+      "fact": "Pour suivre un seul élément, il existe un observateur dédié.",
+      "easy": true
+    }
+  ],
+  "finals": [
+    {
+      "answer": "GENERATOR",
+      "clue": "Fonction notée `function*` qui se met en pause entre deux valeurs.",
+      "fact": "Elle peut décrire une suite infinie sans bloquer le programme : rien n'est calculé avant d'être demandé."
+    },
+    {
+      "answer": "HOISTING",
+      "clue": "Remontée des déclarations en haut de leur portée, avant l'exécution.",
+      "fact": "C'est grâce à elle qu'on peut appeler une fonction déclarée plus bas dans le fichier."
+    },
+    {
+      "answer": "COERCION",
+      "clue": "Conversion automatique d'un type vers un autre, comme dans `\"5\" * 2`.",
+      "fact": "`[] + {}` donne le texte `\"[object Object]\"` : la conversion suit des règles, mais elles surprennent."
+    },
+    {
+      "answer": "BUBBLING",
+      "clue": "Remontée d'un événement, de l'élément cliqué vers ses ancêtres.",
+      "fact": "Elle permet de poser un seul écouteur sur une liste entière au lieu d'un par ligne."
+    }
+  ],
+  "grids": [
+    {
+      "final": "GENERATOR",
+      "layout": [
+        {
+          "answer": "SCROLL",
+          "row": 1,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "LET",
+          "row": 5,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "TRIPLE",
+          "row": 5,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "PARSEINT",
+          "row": 8,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "INTL",
+          "row": 1,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "COMMONJS",
+          "row": 3,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "TRUTHY",
+          "row": 7,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "REFLECT",
+          "row": 3,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "STRINGIFY",
+          "row": 1,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "RESIZE",
+          "row": 7,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "ENTRIES",
+          "row": 10,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "RAF",
+          "row": 1,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "REPL",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ECMA",
+          "row": 9,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "ONCE",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "ARITY",
+          "row": 12,
+          "col": 1,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "HOISTING",
+      "layout": [
+        {
+          "answer": "PROTO",
+          "row": 7,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "NPX",
+          "row": 7,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "BUN",
+          "row": 5,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "BTOA",
+          "row": 5,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "VITE",
+          "row": 1,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "BIGINT",
+          "row": 0,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "CRYPTO",
+          "row": 9,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "TRUNC",
+          "row": 5,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "NAVIGATOR",
+          "row": 11,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "CHUNK",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SEMICOLON",
+          "row": 3,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "MATH",
+          "row": 5,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "WEAKMAP",
+          "row": 0,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "BACKTICK",
+          "row": 3,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "LODASH",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "HYPOT",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "BUBBLING",
+      "layout": [
+        {
+          "answer": "ESLINT",
+          "row": 7,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "YARN",
+          "row": 5,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "DENO",
+          "row": 7,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "ATOB",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "WASM",
+          "row": 0,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "SOURCEMAP",
+          "row": 1,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "KEYDOWN",
+          "row": 11,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SPREAD",
+          "row": 6,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "TYPED",
+          "row": 12,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "ESM",
+          "row": 3,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "ISNAN",
+          "row": 10,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "FALSY",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SYMBOL",
+          "row": 1,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "UNDEFINED",
+          "row": 4,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "EVERY",
+          "row": 1,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "WEBGL",
+          "row": 9,
+          "col": 2,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "COERCION",
+      "layout": [
+        {
+          "answer": "TEMPORAL",
+          "row": 1,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "CLOSEST",
+          "row": 5,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "SPLICE",
+          "row": 6,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "POLYFILL",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "BITWISE",
+          "row": 3,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "WEBPACK",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "VUE",
+          "row": 9,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "UMD",
+          "row": 9,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "MOCHA",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ELECTRON",
+          "row": 1,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "EICH",
+          "row": 1,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "ASI",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "TOFIXED",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "FLAT",
+          "row": 8,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "TAGGED",
+          "row": 11,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "BABEL",
+          "row": 1,
+          "col": 0,
+          "dir": "down"
+        }
+      ]
+    }
+  ]
+}

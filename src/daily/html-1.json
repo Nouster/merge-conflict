@@ -1,0 +1,196 @@
+{
+  "id": "daily-html-1",
+  "techno": "html",
+  "grid": 1,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "PARAGRAPH",
+    "clue": "Bloc de texte ordinaire, créé par la balise `<p>`.",
+    "fact": "Un `<p>` ne peut pas contenir de `<div>` : le navigateur ferme le premier dès qu'il rencontre le second.",
+    "cells": [
+      [
+        9,
+        6
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        4,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "MARK",
+      "clue": "Balise qui surligne un passage pertinent, comme un mot recherché.",
+      "fact": "Le fond jaune par défaut imite le surligneur. La plupart des lecteurs d'écran ne l'annoncent pas."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "DATALIST",
+      "clue": "Balise qui fournit des suggestions à un champ de texte libre.",
+      "fact": "Contrairement à une liste déroulante, le visiteur garde le droit d'écrire autre chose."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 7,
+      "answer": "TEL",
+      "clue": "Type de champ prévu pour un numéro à appeler.",
+      "fact": "Il ne vérifie aucun format, car ils varient trop d'un pays à l'autre. Il affiche surtout le bon clavier."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "HIDDEN",
+      "clue": "Attribut qui rend un élément invisible et le retire de la lecture.",
+      "fact": "Un simple `display: block` en CSS suffit à annuler son effet."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "SVG",
+      "clue": "Format d'image vectorielle dont les balises s'écrivent directement dans la page.",
+      "fact": "Écrite dans la page, l'image se colore en CSS. Chargée par une balise d'image, elle ignore les styles de la page."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "QUIRKS",
+      "clue": "Mode de rendu à l'ancienne quand le doctype manque : `___ mode`.",
+      "fact": "Il imite des défauts des navigateurs des années 1990, pour que les très vieux sites restent lisibles."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MULTIPLE",
+      "clue": "Attribut qui autorise plusieurs fichiers ou plusieurs choix dans un même champ.",
+      "fact": "Il fonctionne aussi sur un champ d'e-mail : les adresses sont alors séparées par des virgules."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "READONLY",
+      "clue": "Attribut d'un champ non modifiable, mais envoyé avec le formulaire.",
+      "fact": "C'est la différence avec `disabled`, dont la valeur n'est pas envoyée."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "WIDTH",
+      "clue": "Attribut de la largeur d'une image, en pixels et sans unité.",
+      "fact": "Le donner avec la hauteur réserve la place de l'image : le texte ne saute plus pendant le chargement."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "MUTED",
+      "clue": "Attribut qui coupe le son d'une vidéo au départ.",
+      "fact": "Sans lui, la plupart des navigateurs refusent de lancer une vidéo toute seule."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "RTL",
+      "clue": "Valeur du sens d'écriture de l'arabe et de l'hébreu.",
+      "fact": "Elle inverse aussi l'ordre des colonnes d'un tableau."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "VTT",
+      "clue": "Extension des fichiers de sous-titres lus par `<video>`.",
+      "fact": "Le fichier doit commencer par le mot `WEBVTT`, sinon le navigateur l'ignore."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "LANG",
+      "clue": "Attribut qui dit dans quel idiome est écrit le texte, par exemple `fr`.",
+      "fact": "Un lecteur d'écran s'en sert pour choisir sa voix. Sans lui, un texte français peut être lu avec l'accent anglais."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "INPUTMODE",
+      "clue": "Attribut qui choisit le clavier virtuel affiché, sans changer le type du champ.",
+      "fact": "Pour un code reçu par SMS, `numeric` affiche les chiffres sans les flèches du type `number`."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "PRELOAD",
+      "clue": "Valeur de `rel` qui demande de charger une ressource au plus tôt.",
+      "fact": "Une police chargée ainsi a besoin de `crossorigin`, sinon elle est téléchargée deux fois."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "SMALL",
+      "clue": "Balise des petites lignes : mentions légales, droits d'auteur.",
+      "fact": "Elle ne servait qu'à réduire la taille du texte. HTML5 lui a donné un sens : les remarques annexes."
+    }
+  ]
+}

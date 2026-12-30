@@ -1,0 +1,192 @@
+{
+  "id": "daily-js-2",
+  "techno": "js",
+  "grid": 2,
+  "width": 10,
+  "height": 12,
+  "mystery": {
+    "answer": "HOISTING",
+    "clue": "Remontée des déclarations en haut de leur portée, avant l'exécution.",
+    "fact": "C'est grâce à elle qu'on peut appeler une fonction déclarée plus bas dans le fichier.",
+    "cells": [
+      [
+        1,
+        0
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        11,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "HYPOT",
+      "clue": "Méthode qui calcule la longueur du grand côté d'un triangle rectangle.",
+      "fact": "Elle accepte plus de deux valeurs, pour mesurer une distance en trois dimensions."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 6,
+      "answer": "VITE",
+      "clue": "Outil de build au nom français, créé par Evan You.",
+      "fact": "En développement, il sert les fichiers à la demande au lieu de tout assembler au démarrage."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "BACKTICK",
+      "clue": "Accent grave qui entoure un texte à variables `${}`.",
+      "fact": "Il permet aussi d'écrire un texte sur plusieurs lignes sans `\\n`."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "MATH",
+      "clue": "Objet global des fonctions de calcul, comme `max` ou `random`.",
+      "fact": "Ce n'est pas une classe : écrire `new` devant provoque une erreur."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "BTOA",
+      "clue": "Fonction qui encode un texte en base64.",
+      "fact": "Elle échoue avec un emoji : elle n'accepte que des caractères codés sur un octet."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "CHUNK",
+      "clue": "Morceau de bundle chargé séparément, à la demande.",
+      "fact": "Un `import()` dans le code suffit souvent à en créer un."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "NPX",
+      "clue": "Commande qui lance un outil sans l'installer globalement.",
+      "fact": "Attention aux fautes de frappe : elle peut télécharger et lancer un paquet inconnu."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "CRYPTO",
+      "clue": "Objet qui fournit des valeurs aléatoires sûres et des UUID.",
+      "fact": "Le tirage aléatoire ordinaire ne convient pas à un mot de passe : sa suite peut être devinée."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "NAVIGATOR",
+      "clue": "Objet qui décrit le logiciel du visiteur : langue, connexion…",
+      "fact": "Son nom vient du produit vedette de Netscape."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "LODASH",
+      "clue": "Bibliothèque utilitaire au nom de tiret bas.",
+      "fact": "Son nom est un clin d'œil à Underscore, la bibliothèque dont elle est issue."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "BIGINT",
+      "clue": "Type des entiers sans limite de taille : `10n`.",
+      "fact": "On ne peut pas l'additionner à un nombre ordinaire sans le convertir : JavaScript lève une erreur."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "WEAKMAP",
+      "clue": "Dictionnaire dont les clés n'empêchent pas le ramasse-miettes d'agir.",
+      "fact": "On ne peut pas parcourir son contenu : il pourrait changer à tout moment."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "SEMICOLON",
+      "clue": "Signe `;` qui termine une instruction.",
+      "fact": "Certains projets s'en passent. Une ligne qui commence par `(` ou `[` devient alors un piège."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "TRUNC",
+      "clue": "Méthode de calcul qui coupe la partie décimale.",
+      "fact": "Sur un nombre négatif, elle ne donne pas le même résultat que l'arrondi vers le bas."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "BUN",
+      "clue": "Environnement d'exécution rapide, rival de Node.js, au nom de petit pain.",
+      "fact": "Il utilise JavaScriptCore, le moteur de Safari, alors que Node.js utilise V8."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "PROTO",
+      "clue": "Propriété historique entre doubles tirets bas : l'objet parent dans la chaîne.",
+      "fact": "Elle est restée dans le standard pour la compatibilité. `Object.getPrototypeOf` est la version propre."
+    }
+  ]
+}

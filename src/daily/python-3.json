@@ -1,0 +1,196 @@
+{
+  "id": "daily-python-3",
+  "techno": "python",
+  "grid": 3,
+  "width": 11,
+  "height": 11,
+  "mystery": {
+    "answer": "DATACLASS",
+    "clue": "Décorateur qui écrit `__init__` et `__repr__` à partir des champs typés.",
+    "fact": "Il refuse une liste comme valeur par défaut, car elle serait partagée entre tous les objets.",
+    "cells": [
+      [
+        4,
+        3
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        0,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "SUBPROCESS",
+      "clue": "Module qui lance un autre programme depuis un script.",
+      "fact": "Lui passer une liste d'arguments, sans `shell=True`, évite une injection de commandes."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "PATHLIB",
+      "clue": "Module qui manipule les chemins de fichiers comme des objets.",
+      "fact": "Il détourne l'opérateur `/` pour assembler des morceaux de chemin."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "PEP",
+      "clue": "Document numéroté qui propose une évolution du langage.",
+      "fact": "Le numéro 8 fixe le style du code. Le numéro 20 contient dix-neuf principes, dont le vingtième manque."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "GUIDO",
+      "clue": "Prénom du créateur du langage.",
+      "fact": "Il a commencé pendant les vacances de Noël 1989, pour s'occuper."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "WHEEL",
+      "clue": "Format de paquet déjà construit, extension `.whl`.",
+      "fact": "C'est une archive ZIP. Son nom évoque la meule de fromage, à cause du sketch qui a nommé PyPI."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "POETRY",
+      "clue": "Outil de gestion de dépendances, au nom littéraire.",
+      "fact": "Il garde les versions exactes dans un fichier de verrouillage à son nom."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "SPHINX",
+      "clue": "Générateur de documentation, au nom de créature à énigmes.",
+      "fact": "Il a été créé pour la documentation officielle du langage."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "PILLOW",
+      "clue": "Bibliothèque d'images, au nom d'oreiller.",
+      "fact": "Elle a repris PIL, abandonnée, et garde son nom d'import : `import PIL`."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "EAFP",
+      "clue": "Sigle du style « essaie d'abord, demande pardon ensuite ».",
+      "fact": "L'idée est souvent attribuée à Grace Hopper, pionnière de la programmation."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "SCIPY",
+      "clue": "Bibliothèque scientifique : intégrales, optimisation, signal.",
+      "fact": "Elle réutilise des routines Fortran écrites il y a plusieurs dizaines d'années."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "PYGAME",
+      "clue": "Bibliothèque pour créer des jeux en 2D.",
+      "fact": "Elle s'appuie sur SDL, utilisée aussi par de nombreux jeux commerciaux."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "TWINE",
+      "clue": "Outil qui publie un paquet, au nom de ficelle.",
+      "fact": "Sa commande `check` vérifie que la description s'affichera bien avant l'envoi."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "BISECT",
+      "clue": "Module de recherche dichotomique dans une liste triée.",
+      "fact": "Trouver la place est rapide, mais insérer oblige quand même à décaler les éléments suivants."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "LBYL",
+      "clue": "Sigle du style « vérifie avant d'agir », avec des `if`.",
+      "fact": "Entre la vérification et l'action, un fichier peut disparaître : ce style a ses failles."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 3,
+      "answer": "PYPY",
+      "clue": "Interpréteur rapide, écrit dans un sous-ensemble du langage.",
+      "fact": "Son logo est un serpent qui se mord la queue : le langage qui s'exécute lui-même."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "ELIF",
+      "clue": "Mot-clé d'une condition testée si la précédente est fausse.",
+      "fact": "La contraction évite d'indenter chaque nouveau cas un peu plus loin que le précédent."
+    }
+  ]
+}

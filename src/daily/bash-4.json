@@ -1,0 +1,200 @@
+{
+  "id": "daily-bash-4",
+  "techno": "bash",
+  "grid": 4,
+  "width": 11,
+  "height": 10,
+  "mystery": {
+    "answer": "BACKGROUND",
+    "clue": "Mode d'une commande lancée avec `&` : le terminal reste libre.",
+    "fact": "Son affichage continue pourtant d'arriver au milieu de ce que tu tapes.",
+    "cells": [
+      [
+        9,
+        5
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "BANG",
+      "clue": "Surnom du caractère `!`.",
+      "fact": "`!!` rejoue la dernière commande. `sudo !!` est un classique."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "STRACE",
+      "clue": "Outil Linux qui montre les appels d'un programme au noyau.",
+      "fact": "Il révèle vite quel fichier de configuration un programme cherche en vain."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "TOUCH",
+      "clue": "Commande qui crée un fichier vide ou change sa date.",
+      "fact": "Changer la date est son vrai métier : la création n'est qu'un effet pratique."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "TRAP",
+      "clue": "Commande qui exécute un nettoyage à la réception d'un signal.",
+      "fact": "Avec `EXIT`, le nettoyage se fait même si le script échoue en route."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "MKTEMP",
+      "clue": "Commande qui crée un fichier temporaire au nom unique.",
+      "fact": "Un nom prévisible dans `/tmp` peut être piégé par un autre utilisateur."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "STDIN",
+      "clue": "Entrée standard, de descripteur 0.",
+      "fact": "Beaucoup de commandes la lisent quand on leur donne `-` à la place d'un fichier."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 6,
+      "col": 8,
+      "answer": "YES",
+      "clue": "Commande qui répète `y` sans fin.",
+      "fact": "Placée avant un tube, elle répond à toutes les confirmations d'un vieux script."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "BASHRC",
+      "clue": "Fichier caché de réglages lu par un shell interactif.",
+      "fact": "Les deux dernières lettres viennent de « run commands », un usage des années 1960."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "ASTERISK",
+      "clue": "Caractère `*`, en anglais.",
+      "fact": "Il ignore les fichiers cachés, dont le nom commence par un point."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "GNU",
+      "clue": "Projet dont Bash fait partie, au nom d'antilope.",
+      "fact": "Son sigle se contient lui-même : « GNU's Not Unix »."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "ZSH",
+      "clue": "Shell par défaut de macOS depuis 2019.",
+      "fact": "Son nom vient de l'identifiant de connexion d'un enseignant de Princeton, Zhong Shao."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "PASTE",
+      "clue": "Commande qui colle des fichiers côte à côte, en colonnes.",
+      "fact": "Avec `-s`, elle réunit toutes les lignes d'un fichier en une seule."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "GETOPTS",
+      "clue": "Commande interne qui lit les options `-a -b` d'un script.",
+      "fact": "Elle ne connaît que les options courtes, à une lettre."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "PWD",
+      "clue": "Commande qui affiche le dossier courant.",
+      "fact": "Après un lien symbolique, elle montre le chemin suivi. L'option `-P` donne le vrai."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "MAN",
+      "clue": "Commande qui ouvre l'aide complète d'une autre : `___ ls`.",
+      "fact": "Le chiffre entre parenthèses, comme dans `printf(3)`, est le numéro de section."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "EXPR",
+      "clue": "Vieille commande de calcul : `___ 2 + 3`.",
+      "fact": "Les espaces y sont obligatoires, et `*` doit être protégé. `$(( ))` évite ces deux pièges."
+    }
+  ]
+}

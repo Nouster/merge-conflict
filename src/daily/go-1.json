@@ -1,0 +1,196 @@
+{
+  "id": "daily-go-1",
+  "techno": "go",
+  "grid": 1,
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "GOROUTINE",
+    "clue": "Fonction lancée avec le mot-clé `go`, sans attendre sa fin.",
+    "fact": "Elle démarre avec quelques kilo-octets de pile : un programme peut en lancer des centaines de milliers.",
+    "cells": [
+      [
+        10,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "COBRA",
+      "clue": "Bibliothèque de lignes de commande, au nom de serpent.",
+      "fact": "L'outil `kubectl` est construit avec elle."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "NAMED",
+      "clue": "`___ return` : résultat déclaré dans la signature.",
+      "fact": "Un `defer` peut alors modifier la valeur renvoyée au dernier moment."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "TIMER",
+      "clue": "Objet de `time` qui envoie un seul signal après un délai.",
+      "fact": "`time.After` en crée un en une ligne, pratique dans un `select`."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "STRCONV",
+      "clue": "Paquet qui convertit entre textes et nombres.",
+      "fact": "Il est nettement plus rapide que le paquet `fmt` pour ce travail."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "PIKE",
+      "clue": "Nom de famille de Rob, l'un des trois créateurs, au sens de brochet.",
+      "fact": "Il a aussi conçu l'encodage UTF-8 avec un collègue, sur un set de table de restaurant."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "PPROF",
+      "clue": "Outil de profilage du processeur et de la mémoire.",
+      "fact": "Son paquet HTTP ouvre des adresses de diagnostic : ne les expose pas au public."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "GOSUM",
+      "clue": "Fichier des empreintes de dépendances, écrit sans le point.",
+      "fact": "Il se commite : il garantit que tout le monde télécharge exactement le même code."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "LINKER",
+      "clue": "Outil qui assemble l'exécutable final.",
+      "fact": "Son option `-X` inscrit un numéro de version dans le programme."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "IOTA",
+      "clue": "Compteur automatique dans un bloc de constantes.",
+      "fact": "Il repart de 0 à chaque bloc. Son nom vient d'une lettre grecque, via le langage APL."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "PREEMPT",
+      "clue": "Interrompre une tâche trop longue pour laisser tourner les autres.",
+      "fact": "Avant Go 1.14, une simple boucle vide pouvait bloquer tout le programme."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "SPRINTF",
+      "clue": "`fmt.___` : renvoie un texte mis en forme sans l'afficher.",
+      "fact": "Le verbe `%v` affiche n'importe quelle valeur, `%+v` ajoute le nom des champs."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "NILMAP",
+      "clue": "Dictionnaire jamais initialisé, en deux mots collés.",
+      "fact": "Le lire fonctionne, mais y écrire arrête le programme."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "THOMPSON",
+      "clue": "Nom de famille de Ken, cocréateur du langage et d'Unix.",
+      "fact": "Il a reçu le prix Turing en 1983 avec Dennis Ritchie."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 1,
+      "answer": "ITOA",
+      "clue": "Fonction qui convertit un entier en texte.",
+      "fact": "Écrire `string(65)` ne fait pas la même chose : le résultat est « A »."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "RUNE",
+      "clue": "Type d'un caractère Unicode, alias de `int32`.",
+      "fact": "Parcourir un texte avec `range` donne ces caractères, alors que l'indexer donne des octets."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 4,
+      "answer": "XML",
+      "clue": "Format à balises lu par `encoding/___`.",
+      "fact": "Les étiquettes de champs y précisent si une donnée est un attribut ou un élément."
+    }
+  ]
+}
