@@ -5,6 +5,8 @@ import { sound } from "./audio";
 import { branchLogo as logo } from "./branchlogo";
 import { checkRow } from "./checks";
 import { ALL_GRIDS, THEMES } from "./config";
+import { dailyPoints } from "./dailycore";
+import { loadDays } from "./dailystore";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
@@ -121,6 +123,15 @@ function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, new
   return el;
 }
 
+/** #753 Les points du Daily, sur leur propre ligne : une grille par jour. */
+function dailyRow(pts: number, played: number) {
+  return h(
+    "div",
+    { class: "st-item st-daily" },
+    h("div", { class: "st-row" }, h("div", {}, h("b", {}, "Daily"), h("small", {}, plural(played, "grille"))), h("span", { class: "st-best" }, fmt(pts))),
+  );
+}
+
 const reason = (l: PointLine) => (l.at === 0 ? "record déjà gagné" : l.from === undefined ? "première partie" : `record battu : ${fmt(l.from)} → ${fmt(l.from + l.pts)}`);
 
 function historyRow(l: PointLine, g: Grid) {
@@ -223,7 +234,9 @@ export function pointsCard(): HTMLElement {
   const seen = takePointsSeen(progress);
   const news = newPoints(progress, seen);
   const list = branchesOf(progress, news, seen);
-  const total = totalPoints(progress);
+  const days = loadDays();
+  const daily = dailyPoints(days), played = Object.keys(days).length;
+  const total = totalPoints(progress) + daily; // #753 comme le solde du Setup
   const count = gridTotals(progress);
   const gain = Object.values(news).reduce((n, x) => n + x, 0);
 
@@ -239,7 +252,7 @@ export function pointsCard(): HTMLElement {
     h("a", { class: "st-spend", href: "#/setup" }, h("b", {}, fmt(wallet())), " à dépenser ›"),
     bar.el,
     ...tabbed([
-      ["Par grille", h("div", { class: "st-list" }, ...list.map((b) => branchItem(b, progress, news)))],
+      ["Par grille", h("div", { class: "st-list" }, ...list.map((b) => branchItem(b, progress, news)), played ? dailyRow(daily, played) : null)],
       ["Historique", historyList(list[0].all[0])],
     ]),
   );
