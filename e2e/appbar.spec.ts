@@ -2,7 +2,6 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { cell, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
-import { seedHotfix, startHotfix } from "./hotfix-helpers";
 import { fakeSupabase } from "./online-helpers";
 
 // #239 Barre du haut façon app : navigation, ligne HUD, menu de l'avatar, bulle de promotion en partie
@@ -166,19 +165,6 @@ test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » so
   await solveWord(page, g1, ordered(g1)[1]);
   await page.waitForTimeout(400);
   await expect(bub).toHaveCount(0);
-});
-
-test("Hotfix : le chrono remplace le sous-titre dans la barre, ‹ propose d'abandonner", async ({ page }) => {
-  await seedHotfix(page);
-  await page.goto("./#/");
-  await startHotfix(page);
-  const nav = page.locator(".topbar .nav-row");
-  await expect(nav.locator(".hf-ref")).toHaveText("hotfix/incident-12");
-  await expect(nav.locator(".hf-clock")).toHaveAttribute("role", "timer");
-  await expect(nav.locator(".nav-s")).toHaveCount(0);
-  await expect(nav.locator(".ab-av")).toBeVisible();
-  await nav.getByRole("link", { name: "Retour au git graph" }).click();
-  await expect(page.getByRole("alertdialog")).toContainText("Abandonner le hotfix ?");
 });
 
 // #370 « Classement » dans le menu : ouvre le classement face-à-face (sans onglets, sans bouton de défi)

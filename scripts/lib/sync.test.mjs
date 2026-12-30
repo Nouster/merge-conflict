@@ -168,29 +168,11 @@ test("#684 file : le rang et la formulation suivent la dernière fois posée, su
   assert.deepEqual(m, { seen: [0], tested: true, at: 20, asks: 2 });
 });
 
-const inc = (day, slot, status, more = {}) => ({ n: 1, day, slot, at: 1, level: 1, theme: "git", width: 5, height: 5, words: [], status, ...more });
-const hot = (device, incidents, more = {}) => ({ device, count: incidents.length, patch: 0, incidents, slots: incidents.map((i) => `${i.day}#${i.slot}`), hintSeen: false, ...more });
-
-test("hotfix : incidents réunis, une victoire l'emporte, mêmes heures d'incident", () => {
-  const m = merge(
-    { hotfix: hot("bbb", [inc("2026-12-20", 0, "lost", { shown: true }), inc("2026-12-20", 1, "pending")], { patch: 3, count: 9 }) },
-    { hotfix: hot("aaa", [inc("2026-12-20", 0, "won", { seconds: 50, tag: "v1.0.1" }), inc("2026-12-21", 0, "missed")], { patch: 1, hintSeen: true }) },
-  ).hotfix;
-  assert.equal(m.device, "aaa");
-  assert.deepEqual([m.count, m.patch, m.hintSeen], [9, 3, true]);
-  assert.deepEqual(m.incidents.map((i) => [i.n, i.day, i.slot, i.status]), [[7, "2026-12-20", 0, "won"], [8, "2026-12-20", 1, "pending"], [9, "2026-12-21", 0, "missed"]]);
-  assert.equal(m.incidents[0].shown, true, "fin déjà vue : pas rejouée");
-  assert.deepEqual(m.slots, ["2026-12-20#0", "2026-12-20#1", "2026-12-21#0"]);
-});
-
-test("hotfix : deux victoires, la plus rapide ; 6 incidents gardés au plus ; jamais ouvert d'un côté", () => {
-  const won = (seconds) => ({ hotfix: hot("a", [inc("2026-12-20", 0, "won", { seconds })]) });
-  assert.equal(merge(won(80), won(45)).hotfix.incidents[0].seconds, 45);
-  const days = (from) => [0, 1, 2, 3, 4].map((i) => inc(`2026-12-${from + i}`, 0, "missed"));
-  const m = merge({ hotfix: hot("a", days(10)) }, { hotfix: hot("b", days(13)) }).hotfix;
-  assert.deepEqual(m.incidents.map((i) => i.day.slice(-2)), ["12", "13", "14", "15", "16", "17"]);
-  assert.deepEqual(m.incidents.map((i) => i.n), [1, 2, 3, 4, 5, 6]);
-  assert.equal(merge({}, { hotfix: hot("a", []) }).hotfix.device, "a");
+test("ancienne sauvegarde : les données du mode Hotfix sont ignorées, le reste est relu", () => {
+  const r = parseSaveDoc({ ...save({ grade: 2 }), hotfix: { device: "a", incidents: [] } });
+  assert.equal(r.status, "ok");
+  assert.equal(r.save.grade, 2);
+  assert.ok(!("hotfix" in r.save));
 });
 
 test("pistes, aides et animations déjà vues : réunies ; git init terminé l'emporte sur passé", () => {
@@ -253,7 +235,6 @@ function randomSave(r) {
     cards: dict([..."abcdefghijkl"], () => one([{ seen: [int(2)], tested: true, last: last(), ...(r() < 0.5 ? { old: true, ...(r() < 0.5 ? { used: true } : {}) } : {}), at: int(3), asks: int(3) }, { seen: [int(2)], waiting: true, last: last(), at: int(3), asks: int(3) }, { seen: [int(2)] }])),
     counts: { by: dict(["d1", "d2", "d3"], () => ({ good: int(9), spent: int(3) })), extra: int(2) },
     cardHints: { hinted: r() < 0.5, failNoted: r() < 0.5 },
-    hotfix: r() < 0.3 ? null : hot(one(["x", "y", "z"]), Array.from({ length: int(5) }, () => inc(day(), int(2), one(["pending", "won", "lost", "missed"]), { seconds: int(3), ...(r() < 0.5 ? { shown: true } : {}), ...(r() < 0.5 ? { startedAt: int(3) } : {}) })), { count: int(12), patch: int(4) }),
     seen: { tracks: some(["git", "sql"]), tips: some(["a", "b"]), met: some(["a", "b"]), helpRead: [], titles: some(["t"]), merges: [], full: some(["git-1"]) },
     ...(r() < 0.6 ? { init: one(["done", "skipped"]) } : {}),
     choices: dict(["name", "head"], () => stamp(one(["p", "q"]))),
@@ -309,10 +290,9 @@ test("la fusion ne perd ni grille, ni notion, ni grade", () => {
 test("relecture : format plus récent refusé, document abîmé ignoré morceau par morceau", () => {
   assert.deepEqual(parseSaveDoc({ ...emptySave(), schema: SAVE_SCHEMA + 1 }), { status: "newer" });
   for (const bad of [null, "x", [], {}, { schema: "1" }, { schema: 0 }]) assert.deepEqual(parseSaveDoc(bad), { status: "broken" });
-  const s = save({ grids: { a: { best: -5, stars: 9, plays: "x" }, b: null }, words: { w: 3 }, cards: { k: null }, unlocked: { git: "X", sql: ["A", 2] }, hotfix: { device: 3 }, choices: { avatar: { v: "https://x", at: 1 }, name: { v: 3 } } });
+  const s = save({ grids: { a: { best: -5, stars: 9, plays: "x" }, b: null }, words: { w: 3 }, cards: { k: null }, unlocked: { git: "X", sql: ["A", 2] }, choices: { avatar: { v: "https://x", at: 1 }, name: { v: 3 } } });
   assert.deepEqual(s.grids, { a: { best: 0, stars: 3, plays: 0 }, b: { best: 0, stars: 0, plays: 0 } });
   assert.deepEqual(s.unlocked, { git: [], sql: ["A"] });
-  assert.equal(s.hotfix, null);
   assert.deepEqual(s.choices, {});
 });
 

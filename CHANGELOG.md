@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: The Hotfix mode is gone: no more incidents on your home graph or incident notifications, so the game now focuses on grids and promotion exams
 - feat: A new Daily tab: pick one of three technos, play a short grid with new words and light up your week, one square a day, with the weekend to catch up
 - feat: a small "FR" badge now tells you when the expected word is French; all other answers are in English
 - feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does

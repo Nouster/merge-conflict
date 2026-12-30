@@ -22,8 +22,6 @@
 .mcb-key { flex: none; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; }
 .mcb-key::before { content: "↵"; }
 .mcb-compact { flex: 1 1 0; justify-content: center; min-height: 48px; }
-.mcb-hotfix { border-color: var(--theirs); }
-.mcb-hotfix .mcb-prompt { color: #ff7b72; }
 /* La commande s'écrit : bordure grise, appuis ignorés */
 .mcb-wait { border-color: var(--line); }
 .mcb-wait .mcb-key { opacity: 0.25; }
@@ -46,7 +44,6 @@
 @media (hover: hover) {
   .mcb:hover:not([aria-disabled]) { background: #30363d; border-color: var(--muted); }
   .mcb-primary:hover:not([aria-disabled]) { background: #0d1a12; border-color: #56d364; }
-  .mcb-hotfix:hover:not([aria-disabled]) { background: #1f0d0f; border-color: #ff7b72; }
   .mcb-quiet:hover:not([aria-disabled]) { background: none; border-color: transparent; color: #fff; text-decoration: underline; }
   .mcb-risky:hover:not([aria-disabled]) { background: #f8514922; border-color: #ff7b72; }
   .mcb-confirm:hover:not([aria-disabled]) { background: #e5534b; border-color: #ff7b72; }

@@ -1,4 +1,4 @@
-/* #550 Examens de promotion. Les cartes reprennent celles du Hotfix (.hf-pr), les boutons suivent docs/boutons.md. */
+/* #550 Examens de promotion. Cartes `.hf-pr` (style.css), les boutons suivent docs/boutons.md. */
 
 /* Modèle « Principal terminal » : 56 px, ↵ sur ordinateur et › sur téléphone */
 .cmd-p { min-height: 56px; padding: 6px 10px 6px 14px; box-sizing: border-box; color: #e6edf3; }

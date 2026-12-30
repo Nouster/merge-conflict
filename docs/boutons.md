@@ -25,7 +25,6 @@ Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuva
 - Repère à droite : `↵` sur ordinateur, `›` sur téléphone.
 - Intro : `$ jouer` garde sa petite taille (96 × 44 px) dans la carte de la pull request, exception validée le 28/12/2026.
 - En pleine grille : version compacte sur une ligne (`$ commit`), 48 px.
-- Hotfix : même bouton en rouge (urgence), son `go` (les deux bips), vibration 40 ms.
 
 ## Règles communes
 
@@ -65,7 +64,6 @@ Validé le 26/12/2026 (piste C, « sélection de terminal »), planches `Boutons
 | Élément (famille de son) | À l'appui |
 |---|---|
 | Principal `$` (Lancer) | fond `#3fb950` ; texte, `$`, 2e ligne et repère `#010409` |
-| Principal hotfix (Événement) | idem, fond `#f85149` |
 | Événement | fond `#58a6ff`, texte et icône `#010409` |
 | Secondaire, autres réglages (Régler) | fond `#e6edf3`, texte `#0d1117` |
 | Risqué, ouverture et confirmation | fond `#ff7b72`, texte `#010409` |

@@ -47,7 +47,6 @@ export async function seedExam(page: Page, { exam, refused, missing = 0, before,
       set("notions:v1", unlocked);
       set("notions-read:v1", unlocked);
       set("grade-seen:v2", String(grade));
-      set("hotfix:v1", "{}");
       if (exams) set("exams:v1", exams);
       if (revealed) set("word-history:v1", Object.fromEntries(Object.entries(unlocked).flatMap(([t, words]) => words.map((w) => [`${t}:${w}`, { last: null, how: "revealed", seen: 1, errors: 0 }]))));
     },

@@ -1,31 +1,9 @@
-import { seedHotfix, startHotfix } from "../hotfix-helpers";
 import { exam, examGrid, playable, seedExam } from "../examen-helpers";
 import { guessMystery, selectWord } from "../helpers";
 import type { Grid } from "../../src/types";
 import { checkScreen, expect, quiet, safeAreas, submit, test, typeText } from "./sweep-helpers";
 
-// #200 Balayage : Hotfix, git init, git help et examens sur chaque taille d'écran
-
-test("hotfix : les 6 mots corrigés, PR mergée", async ({ page }, info) => {
-  await safeAreas(page, info);
-  await seedHotfix(page);
-  await page.goto("./#/");
-  await expect(page.locator("button.gg-hotfix")).toBeVisible();
-  await page.locator("button.gg-hotfix").click();
-  await expect(page.locator(".hf-card")).toBeVisible();
-  await checkScreen(page, info, "hotfix-alerte", { shot: true });
-  const inc = await startHotfix(page);
-  await checkScreen(page, info, "hotfix-partie", { shot: true });
-  const g = { words: inc.words } as unknown as Grid;
-  for (const [i, w] of inc.words.entries()) {
-    await selectWord(page, g, w);
-    await typeText(page, info, w.answer);
-    await submit(page, info);
-    if (i === 2) await checkScreen(page, info, "hotfix-milieu");
-  }
-  await expect(page.locator(".hf-pr.merged")).toBeVisible();
-  await checkScreen(page, info, "hotfix-merged", { shot: true });
-});
+// #200 Balayage : git init, git help et examens sur chaque taille d'écran
 
 test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) => {
   await quiet(page);
