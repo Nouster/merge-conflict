@@ -372,7 +372,7 @@
       "answer": "DEVICE",
       "clue": "`$ gh auth login\n! First copy your one-time code\n# flux OAuth « ___ »`",
       "alt": [
-        "`grant_type=urn:…:____code`"
+        "`https://github.com/login/___`"
       ],
       "fact": "Le flux « device » connecte un terminal sans navigateur intégré."
     },

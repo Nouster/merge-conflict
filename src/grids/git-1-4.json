@@ -100,7 +100,7 @@
       "answer": "TOKEN",
       "clue": "Jeton à créer chez l'hébergeur, qui remplace le mot de passe en HTTPS.",
       "alt": [
-        "En anglais : chaîne secrète à copier une seule fois, impossible à relire ensuite."
+        "`ghp_…` : chaîne secrète que GitHub n'affiche qu'une fois, à sa création."
       ],
       "fact": "On lui donne une durée de vie et des droits limités : s'il fuit, on le révoque."
     },
@@ -112,7 +112,7 @@
       "answer": "COMMAND",
       "clue": "En anglais : ce que l'on tape au terminal, comme `git status`.",
       "alt": [
-        "En anglais, un ordre donné à un programme."
+        "En anglais : dans l'aide de Git, ce qui suit `git`, comme `commit` ou `push`."
       ],
       "fact": "`git help -a` liste toutes celles de Git."
     },
@@ -244,7 +244,7 @@
       "answer": "DESKTOP",
       "clue": "GitHub ___ : application graphique pour valider et pousser sans commandes.",
       "alt": [
-        "Mot anglais pour le bureau d'un ordinateur."
+        "« Open with GitHub ___ » : cloner un dépôt dans l'application graphique."
       ],
       "fact": "Elle est libre et disponible sur Windows et macOS."
     },
@@ -376,7 +376,7 @@
       "answer": "ACCOUNT",
       "clue": "Ce qu'on crée sur GitHub ou GitLab pour posséder des dépôts.",
       "alt": [
-        "En anglais : le compte que l'on ouvre avec un nom d'utilisateur et un mot de passe."
+        "`gh auth switch` permet d'en changer quand on en a deux sur GitHub (mot anglais)."
       ],
       "fact": "Un même compte GitHub peut relier plusieurs adresses e-mail pour attribuer tes commits."
     },
