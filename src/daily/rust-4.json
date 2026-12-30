@@ -1,0 +1,196 @@
+{
+  "id": "daily-rust-4",
+  "techno": "rust",
+  "grid": 4,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "SHADOWING",
+    "clue": "Redéclarer une variable du même nom avec `let`.",
+    "fact": "Le nouveau nom peut même changer de type, ce qu'une variable modifiable ne permet pas.",
+    "cells": [
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "TAURI",
+      "clue": "Outil d'applis de bureau, rival léger d'Electron.",
+      "fact": "Il utilise le navigateur déjà présent dans le système, d'où des applis de quelques mégaoctets."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "RUSTC",
+      "clue": "Le compilateur, appelé en direct.",
+      "fact": "Il a d'abord été écrit en OCaml, avant de savoir se compiler lui-même."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "HYGIENE",
+      "clue": "Qualité des macros : leurs variables ne se mélangent pas aux tiennes.",
+      "fact": "En C, une macro peut écraser une variable du même nom sans prévenir."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "YANK",
+      "clue": "`cargo ___` : retire une version publiée des nouveaux projets.",
+      "fact": "Les projets qui l'utilisent déjà continuent de compiler : rien n'est effacé."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "MPSC",
+      "clue": "Canal à plusieurs émetteurs et un seul récepteur.",
+      "fact": "Son nom est le sigle de « multiple producer, single consumer »."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "DYN",
+      "clue": "Mot-clé d'un trait choisi à l'exécution : `Box<___ Trait>`.",
+      "fact": "Un tel pointeur est double : une adresse pour la donnée, une pour ses méthodes."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "HYPER",
+      "clue": "Bibliothèque HTTP de bas niveau, socle de beaucoup d'autres.",
+      "fact": "On l'utilise souvent sans le savoir, à travers un framework."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "WAKER",
+      "clue": "Objet qui prévient qu'une tâche asynchrone peut reprendre.",
+      "fact": "Sans lui, le moteur devrait interroger chaque tâche en boucle."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "ASREF",
+      "clue": "Trait de conversion bon marché vers une référence.",
+      "fact": "Il permet à une fonction d'accepter aussi bien un texte qu'un chemin de fichier."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "RUSTUP",
+      "clue": "Outil qui installe et met à jour les versions du langage.",
+      "fact": "Il gère aussi les cibles de compilation croisée, comme un Raspberry Pi."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "WEAK",
+      "clue": "Référence qui ne garde pas la valeur en vie.",
+      "fact": "Elle casse les cycles, qui sinon fuiraient : deux objets qui se tiennent ne sont jamais libérés."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "CHECKER",
+      "clue": "`borrow ___` : partie du compilateur qui contrôle les références.",
+      "fact": "Depuis 2018, il comprend qu'une référence s'arrête à sa dernière utilisation."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "GUARD",
+      "clue": "Condition `if` ajoutée à une branche de `match`.",
+      "fact": "Le compilateur n'en tient pas compte pour vérifier que tous les cas sont couverts."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 3,
+      "answer": "YEW",
+      "clue": "Framework web en WebAssembly, au nom d'if, l'arbre.",
+      "fact": "Ses composants rappellent beaucoup ceux de React."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "HOARE",
+      "clue": "Nom de famille de Graydon, créateur du langage.",
+      "fact": "Un ascenseur en panne à cause d'un bug l'aurait motivé à créer un langage plus sûr."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "ERR",
+      "clue": "Variante de `Result` qui porte l'échec.",
+      "fact": "Ignorer un `Result` déclenche un avertissement du compilateur."
+    }
+  ]
+}

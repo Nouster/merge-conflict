@@ -1,0 +1,196 @@
+{
+  "id": "daily-html-4",
+  "techno": "html",
+  "grid": 4,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "HYPERTEXT",
+    "clue": "Texte relié à d'autres par des liens : la première moitié du sigle HTML.",
+    "fact": "Ted Nelson a créé le mot dans les années 1960, bien avant le web.",
+    "cells": [
+      [
+        7,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        6,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 7,
+      "answer": "HREF",
+      "clue": "Attribut de `<a>` qui contient l'adresse du lien.",
+      "fact": "Sans lui, `<a>` n'est plus un vrai lien : le clavier ne s'y arrête pas."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "TBODY",
+      "clue": "Groupe les lignes de données d'un tableau, entre l'en-tête et le pied.",
+      "fact": "Même si tu l'oublies, le navigateur l'ajoute dans le DOM. Un sélecteur `table > tr` ne trouve donc rien."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "WBR",
+      "clue": "Balise qui propose un endroit où couper un mot trop long.",
+      "fact": "Contrairement au trait d'union conditionnel, elle n'affiche aucun tiret à la coupure."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "IMG",
+      "clue": "Balise qui affiche une photo, avec `src` et `alt`.",
+      "fact": "Marc Andreessen l'a proposée en 1993. D'autres voulaient une balise plus générale, mais Mosaic l'a adoptée d'abord."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "PROGRESS",
+      "clue": "Balise d'une barre d'avancement, avec `value` et `max`.",
+      "fact": "Sans `value`, la barre devient indéterminée : elle s'anime sans indiquer de pourcentage."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "NOSCRIPT",
+      "clue": "Balise du contenu affiché quand JavaScript est désactivé.",
+      "fact": "Elle ne s'affiche pas si le script plante : elle ne dépend que du réglage du navigateur."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "AUDIO",
+      "clue": "Balise qui lit un son ou une musique dans la page.",
+      "fact": "Sans l'attribut des boutons de lecture, elle est totalement invisible."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "REVERSED",
+      "clue": "Attribut d'une liste `<ol>` numérotée à rebours.",
+      "fact": "Il ne change que les numéros : les éléments restent dans l'ordre où tu les as écrits."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "XHTML",
+      "clue": "Variante stricte de HTML écrite selon les règles de XML.",
+      "fact": "Si la page est servie comme du XML, une seule balise mal fermée suffit à afficher une erreur à la place du contenu."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "LTR",
+      "clue": "Valeur du sens d'écriture du français et de l'anglais.",
+      "fact": "C'est la valeur par défaut d'une page qui ne précise rien."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "FIGCAPTION",
+      "clue": "Balise de la légende d'un schéma ou d'une photo, placée en premier ou en dernier.",
+      "fact": "Elle ne remplace pas le texte alternatif : la légende complète l'image, l'alternative la remplace."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "OPTGROUP",
+      "clue": "Balise qui regroupe des choix sous un titre dans une liste déroulante.",
+      "fact": "Son titre n'est pas sélectionnable, et un groupe entier se désactive avec un seul attribut."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "INS",
+      "clue": "Balise d'un texte ajouté au document, affiché souligné.",
+      "fact": "Son style par défaut ressemble à celui d'un lien : beaucoup de sites le changent pour éviter la confusion."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "POPOVER",
+      "clue": "Attribut qui fait d'un élément un panneau flottant, ouvert sans JavaScript.",
+      "fact": "Le panneau passe au-dessus de tout, sans `z-index`, et se ferme avec Échap."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "CHARSET",
+      "clue": "Attribut de `<meta>` qui déclare l'encodage de la page : `utf-8`.",
+      "fact": "Il doit apparaître dans les 1 024 premiers octets, sinon le navigateur peut deviner de travers."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 8,
+      "answer": "DEL",
+      "clue": "Balise d'un texte retiré du document, affiché barré.",
+      "fact": "Son attribut `datetime` peut garder la date du retrait, utile pour un texte de loi modifié."
+    }
+  ]
+}
