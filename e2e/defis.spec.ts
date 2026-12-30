@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, unaided } from "./helpers";
 import { answerQuestion, seed, stored } from "./defis-helpers";
 
 // #214 #475 #562 Test des notions : seulement dans le pipeline ; les fiches se lisent, sans question
@@ -57,6 +57,8 @@ test("5e bonne réponse : +1 ◆, ajouté aux jetons de la grille suivante", asy
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".tok-note")).toHaveText("+1 ◆ des notions");
+  expect((await stored(page)).bonus).toBe(1); // #755 débitée à la première lettre
+  await solveWord(page, g, unaided(g));
   expect((await stored(page)).bonus).toBe(0);
 });
 

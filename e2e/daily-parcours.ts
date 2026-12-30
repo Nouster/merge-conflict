@@ -110,6 +110,12 @@ export function daily() {
     await page.goto("./#/daily");
     await page.locator(".dl-play").click();
     await expect(gems(page)).toHaveCount(5);
+    // quittée sans rien jouer : la réserve est intacte
+    await page.locator(".game .back").click();
+    const reserve = () => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2") ?? localStorage.getItem("merge-conflict:defis:v1")!).bonus);
+    expect(await reserve()).toBe(2);
+    await page.locator(".dl-play").click();
+    await expect(gems(page)).toHaveCount(5);
     const techno = page.url().split("/").pop()!;
     await selectWord(page, gridOf(techno), gridOf(techno).words[0]);
     await joker(page, "Mot");
