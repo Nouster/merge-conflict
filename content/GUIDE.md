@@ -31,7 +31,7 @@ Un seul paramètre durcit d'un niveau à l'autre : la notion, la forme de la dé
 | 2 · distinguer | séparer des notions voisines | définition contrastive : le critère qui distingue | « Relation « a un » : la partie survit au tout. » → AGREGATION |
 | 3 · appliquer / analyser | utiliser la notion en situation | code, symptôme, sortie de commande | « `git ___ a1b2c3` : annuler un commit en créant un commit inverse. » → REVERT |
 
-**Code seul (#555)** : au niveau 3 de Git, POO et SQL (`CODE_ONLY` dans `scripts/lib/content.mjs`) et de toute nouvelle branche, chaque définition et chaque variante Hotfix est un extrait de code, de configuration, de log ou de terminal, sans phrase ni commentaire : 1 à 4 lignes, 38 caractères par ligne au plus, `___` à la place de la réponse. Une notion qui ne s'écrit pas en code est remplacée. La définition du merge final reste une phrase. *Vérifié (forme, `___`, longueur).* Dans les autres branches, au moins 8 définitions sur 10 en code, symptôme ou sortie de commande.
+**Code seul (#555)** : au niveau 3 de Git, POO et SQL (`CODE_ONLY` dans `scripts/lib/content.mjs`) et de toute nouvelle branche, chaque définition et chaque variante est un extrait de code, de configuration, de log ou de terminal, sans phrase ni commentaire : 1 à 4 lignes, 38 caractères par ligne au plus, `___` à la place de la réponse. Une notion qui ne s'écrit pas en code est remplacée. La définition du merge final reste une phrase. *Vérifié (forme, `___`, longueur).* Dans les autres branches, au moins 8 définitions sur 10 en code, symptôme ou sortie de commande.
 
 ## 3. Définitions
 
@@ -59,7 +59,7 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 
 **Paires confusables** (SURCHARGE / REDEFINITION, COMPOSITION / AGREGATION…) : la définition contient le critère qui les distingue. Les bulles et cartes de comparaison viennent de la liste des confusions (#185).
 
-**Variante Hotfix** : chaque mot a une deuxième définition (#177), au même niveau de difficulté mais sous un autre angle (code, situation, contraste), pour que le joueur reconnaisse la notion et pas la phrase. Elle suit les mêmes règles, diffère de la définition principale et **n'est jamais plus difficile** qu'elle : le chrono du Hotfix ajoute déjà la pression.
+**Variante** : chaque mot a une deuxième définition (#177), au même niveau de difficulté mais sous un autre angle (code, situation, contraste), pour que le joueur reconnaisse la notion et pas la phrase. Elle suit les mêmes règles, diffère de la définition principale et **n'est jamais plus difficile** qu'elle : le chrono des examens ajoute déjà la pression.
 
 **Extraits des examens** (`examens.json`) : les examens « En code » et « Release finale » ne montrent que du code. Un extrait par mot, avec un seul sens possible, `___` à la place de la réponse, aucune phrase, et la réponse jamais écrite ailleurs dans l'extrait.
 
@@ -86,3 +86,10 @@ Règles de relecture :
 ## 6. Fabriquer une grille
 
 Le parcours complet, de la réserve de notions à la PR, est dans [`docs/nouvelle-branche.md`](../docs/nouvelle-branche.md) ; la composition et le changement d'un mot, dans [`docs/grilles-croisees.md`](../docs/grilles-croisees.md). Repères de temps de jeu à mesurer sur le site de test : 70 à 85 % des mots trouvés sans debug ◆.
+
+## 7. Grille du jour
+
+Les grilles du jour (#748) ont leur propre réserve : `content/daily/<techno>.json` (80 mots, 4 merges finals et 4 placements par techno). Mêmes règles d'indices et de « Savais-tu » (§ 3 et 4), niveaux 1 et 2, sans fiche notion ni variante. `easy: true` marque un mot facile : 4 au moins par grille.
+
+- **Un mot de cette réserve ne sert nulle part ailleurs dans le jeu**, et inversement. Une branche qui en a besoin le remplace d'abord dans la réserve. *Vérifié (`npm run test:unit`).*
+- Après une correction d'indice : `npm run daily`. Pour recomposer les 4 grilles d'une techno : `npm run daily:compose -- <techno>`, puis `npm run daily` et une relecture.

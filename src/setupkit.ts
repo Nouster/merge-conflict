@@ -2,6 +2,8 @@
 import { h } from "./dom";
 import { octicon } from "./octicons";
 import { comboArt } from "./combofx";
+import { dailyPoints } from "./dailycore";
+import { loadDays } from "./dailystore";
 import { totalPoints } from "./pointscore";
 import { getProfile, setAutoLook } from "./profilestore";
 import { loadProgress } from "./storage";
@@ -47,7 +49,7 @@ export const kit = {
   arrival: null as Uni | null,
 };
 
-const earned = () => (testFlag("infinite-points") ? 9_999_999 : totalPoints(loadProgress()));
+const earned = () => (testFlag("infinite-points") ? 9_999_999 : totalPoints(loadProgress()) + dailyPoints(loadDays())); // #748 le Daily paie aussi les puces
 export const eq = (s: Slot): Uni => pluggedAll(loadSetup())[s];
 export const active = (s: Slot): Uni => kit.trial[s] ?? eq(s);
 /** L'univers dont toutes les puces sont branchées (essai compris), sinon null. */

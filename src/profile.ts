@@ -22,8 +22,8 @@ import { careerCard } from "./careerline";
 import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
-import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
+import { resetDaily } from "./dailystore";
 import { countReset, resetsAccount, signedIn } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
 import { NAME_MAX, clearLooks, getProfile, setAvatar, setLook, setName, type Profile } from "./profilestore";
@@ -276,7 +276,7 @@ export function statsPage(): HTMLElement {
   return h("main", { class: "home profile st" }, h("div", { class: "pf-one" }, pointsCard()));
 }
 
-/** #300 Écran Réglages : son, confort, aide, notifications, danger. */
+/** #300 Écran Réglages : son, confort, aide, danger. */
 export function settingsPage(): HTMLElement {
   return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards().filter((c) => c !== null)));
 }
@@ -299,27 +299,10 @@ function toggle(label: string, hint: string, get: () => boolean, set: (on: boole
   return h("div", { class: "pf-set" }, h("div", {}, label, h("small", {}, hint)), sw);
 }
 
-/**
- * #173 Notifications d'incident : coupées par défaut. Les activer demande la permission du système ;
- * refusée, l'interrupteur revient sur « non ».
- */
-function notificationsRow() {
-  const row = toggle("Incidents en prod", "Être prévenu·e quand un hotfix tombe", () => getPrefs().notifications, (on) => {
-    setPrefs({ notifications: on });
-    if (!on) return;
-    void askNotificationPermission().then((ok) => {
-      if (ok) return;
-      setPrefs({ notifications: false });
-      row.querySelector(".pf-switch")?.setAttribute("aria-checked", "false");
-    });
-  }, "Notifications d'incident");
-  return row;
-}
-
 const card = (id: string, title: string, ...rows: (HTMLElement | null)[]) =>
   h("section", { class: `pf-card pf-${id}`, "aria-labelledby": `pf-${id}` }, h("h2", { id: `pf-${id}`, class: "pf-sec" }, title), ...rows);
 
-/** #300 Réglages : [son], [confort], [aide], [notifications], [en ligne], [à propos], [danger]. */
+/** #300 Réglages : [son], [confort], [aide], [en ligne], [à propos], [danger]. */
 function settingsCards() {
   return [
     card(
@@ -336,7 +319,6 @@ function settingsCards() {
     ),
     // #300 venu de git help (git config advice.hints)
     card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
-    card("notifications", "[notifications]", notificationsRow()),
     // #544 site de test seulement (absent du build de production)
     IS_DEVELOP ? card("test", "[mode test]", ...testRows(toggle)) : null,
     onlineCard(),
@@ -455,9 +437,9 @@ function resetRow() {
       return;
     }
     resetProgress();
+    resetDaily(); // #748
     resetNotions();
     resetGrade();
-    resetHotfix();
     resetWordHistory();
     resetDefis();
     resetNgraph();

@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import { seed } from "./defis-helpers";
-import { commitWord, seedHotfix, startHotfix } from "./hotfix-helpers";
 
 // #255 « Voir aussi » en mini git graph : HEAD, branche latérale des notions voisines, merge quand tout est débloqué
 const log = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: { events: string[] } }).__mcSound.events);
@@ -87,17 +86,7 @@ test("toutes les voisines débloquées : merge dans HEAD une fois, avec son son"
   expect(await log(page)).not.toContain("ngmerge");
 });
 
-test("Hotfix : la fiche s'ouvre sans la carte des notions voisines", async ({ page }) => {
-  await seedHotfix(page);
-  await page.goto("./");
-  const inc = await startHotfix(page);
-  await commitWord(page, inc, 0);
-  await page.locator(".log .gitshow").first().click();
-  await expect(page.locator(".fiche-panel h2")).toBeVisible();
-  await expect(page.locator(".ngraph")).toHaveCount(0);
-});
-
-test("hors Hotfix : plus de puces « Voir aussi »", async ({ page }) => {
+test("plus de puces « Voir aussi »", async ({ page }) => {
   await seed(page, { git: ["REVERT"] });
   await openRevert(page);
   await expect(page.locator(".ngraph")).toHaveCount(1);

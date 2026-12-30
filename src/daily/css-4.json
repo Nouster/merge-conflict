@@ -1,0 +1,200 @@
+{
+  "id": "daily-css-4",
+  "techno": "css",
+  "grid": 4,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "TRANSITION",
+    "clue": "Passage progressif d'une valeur à une autre, par exemple au survol.",
+    "fact": "Longtemps, `display` ne pouvait pas en profiter : il passait d'un coup d'une valeur à l'autre.",
+    "cells": [
+      [
+        11,
+        8
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        10,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "HUE",
+      "clue": "`___-rotate()` : décale les couleurs sur le cercle chromatique.",
+      "fact": "Un tour complet de 360 degrés ramène aux couleurs de départ."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 7,
+      "answer": "WAVY",
+      "clue": "Style de `text-decoration` qui souligne en vagues.",
+      "fact": "C'est le trait des correcteurs d'orthographe."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "STRETCH",
+      "clue": "Valeur qui étire un élément sur toute la place disponible.",
+      "fact": "C'est la valeur par défaut en flexbox : voilà pourquoi des colonnes voisines ont la même hauteur."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "SIZING",
+      "clue": "`box-___` : choisit si la largeur inclut la bordure.",
+      "fact": "Avec `border-box`, une boîte de 200 px mesure vraiment 200 px, bordure comprise."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "CLEAR",
+      "clue": "Propriété qui place un élément sous les blocs flottants.",
+      "fact": "Avant flexbox, une astuce avec cette propriété fermait presque chaque bloc de mise en page."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "CLIP",
+      "clue": "`___-path` : découpe un élément selon une forme.",
+      "fact": "La partie découpée ne reçoit plus les clics."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "DVH",
+      "clue": "Unité de hauteur qui suit la barre d'adresse mobile quand elle se replie.",
+      "fact": "Elle corrige un vieux défaut : `100vh` dépassait souvent de l'écran sur téléphone."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 10,
+      "col": 6,
+      "answer": "ALIGN",
+      "clue": "`___-items` : place les éléments sur l'axe secondaire.",
+      "fact": "Si `flex-direction` passe à `column`, cet axe devient horizontal : la propriété semble changer de rôle."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "COLLAPSE",
+      "clue": "`border-___` : fusionne les bordures d'un tableau.",
+      "fact": "Dans ce mode, les coins arrondis du tableau ne fonctionnent plus."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "UPPERCASE",
+      "clue": "Valeur de `text-transform` qui affiche tout en majuscules.",
+      "fact": "Seul l'affichage change : le texte d'origine garde ses minuscules dans le HTML."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "FOCUS",
+      "clue": "Pseudo-classe de l'élément actif au clavier.",
+      "fact": "Supprimer son contour sans le remplacer rend le site inutilisable au clavier."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "VMIN",
+      "clue": "Unité : 1 % du plus petit côté de la fenêtre.",
+      "fact": "Elle est pratique pour un plateau de jeu carré qui doit tenir dans les deux orientations."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "TAILWIND",
+      "clue": "Framework de classes utilitaires, comme `mt-4` ou `flex`.",
+      "fact": "Son outil ne garde que les classes trouvées dans ton code : le fichier final reste petit."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "INFINITE",
+      "clue": "Valeur de répétition d'un mouvement qui ne s'arrête jamais.",
+      "fact": "Une boucle sans fin fatigue vite : les règles d'accessibilité demandent de pouvoir l'arrêter."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "CLAMP",
+      "clue": "Fonction à trois valeurs : minimum, idéal, maximum.",
+      "fact": "Elle donne une taille de texte fluide sans aucune media query."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "HSL",
+      "clue": "Couleur décrite par sa teinte, sa saturation et sa luminosité.",
+      "fact": "À luminosité égale, un jaune y paraît bien plus clair qu'un bleu : l'œil n'est pas d'accord avec le calcul."
+    }
+  ]
+}

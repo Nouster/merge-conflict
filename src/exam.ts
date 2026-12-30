@@ -13,7 +13,7 @@ import { openFiche } from "./fiche";
 import { vibrate } from "./fx";
 import { Game } from "./game";
 import { GRADES, gradeState, passExam, showPromotion } from "./grades";
-import { fmtMmss, hash32, rng, shuffle } from "./hotfixcore";
+import { fmtMmss, hash32, rng, shuffle } from "./gridgen";
 import { isNotionFound } from "./notions";
 import { octicon } from "./octicons";
 import { progressKey, type GameSave } from "./savecore";
@@ -117,16 +117,13 @@ export class ExamRun {
     };
     this.game = new Game(shown, () => {}, {
       branch: examBranch(i),
-      tokens: 0,
       clock: this.clock,
       ring: this.ring,
-      exam: {
-        abort: () => this.lose("abandonné"),
-        check: kind === "all" ? "all" : kind === "blind" || kind === "bug" ? "word" : "letter",
-        // toujours le même ordre pour une grille : une reprise ne rebat pas les définitions
-        order: kind === "arch" ? shuffle(words.map((_, k) => k), rng(hash32(words.map((w) => w.answer).join()))) : undefined,
-        prefill: kind === "bug" ? words.map((w) => w.bad ?? "") : undefined,
-      },
+      abort: () => this.lose("abandonné"),
+      check: kind === "all" ? "all" : kind === "blind" || kind === "bug" ? "word" : "letter",
+      // toujours le même ordre pour une grille : une reprise ne rebat pas les définitions
+      order: kind === "arch" ? shuffle(words.map((_, k) => k), rng(hash32(words.map((w) => w.answer).join()))) : undefined,
+      prefill: kind === "bug" ? words.map((w) => w.bad ?? "") : undefined,
       onWord: (ok) => this.onWord(ok),
       onSolved: () => this.solved(),
       onBack: () => (location.hash = "#/"),
@@ -136,7 +133,6 @@ export class ExamRun {
   mount() {
     this.game.mount(this.app);
     const root = this.game.root;
-    root.classList.add("exam");
     if (this.rule.kind === "arch") root.classList.add("exam-arch");
     if (this.rule.code) root.classList.add("exam-code");
     root.style.setProperty("--ex", GRADES[this.i].color);
@@ -219,7 +215,7 @@ export class ExamRun {
     if (this.running && !this.settled && !document.hidden && this.rule.perWord) this.end = Date.now() + this.left * 1000;
   }
 
-  /** 3, 2, 1, puis la branche : le même décompte que le Hotfix. */
+  /** 3, 2, 1, puis la branche : le décompte avant le chrono. */
   private countdown() {
     this.game.freeze(true);
     const n = h("span", { class: "hf-cdn" });
@@ -381,7 +377,7 @@ export class ExamRun {
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",
-        { class: "hf-pmr exam-w", type: "button", "aria-label": `git show ${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, hotfix: true }) },
+        { class: "hf-pmr exam-w", type: "button", "aria-label": `git show ${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, exam: true }) },
         h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, "aria-hidden": "true" }),
         h("span", { class: "hf-pmc" }, h("span", { class: "exam-wt" }, h("b", {}, w.answer), h("span", { class: "gitshow" }, "git show")), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
       );

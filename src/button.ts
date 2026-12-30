@@ -29,8 +29,6 @@ export interface PrimaryOptions extends Common {
   sub?: string;
   /** En pleine grille : une ligne, 48 px, sans repère. */
   compact?: boolean;
-  /** Urgence : en rouge, avec les deux bips. */
-  hotfix?: boolean;
   /**
    * Protection contre le double appui. Par défaut, elle se déclenche si le joueur vient d'appuyer quand le bouton
    * est créé (sauf en compact). `true` : toujours, `false` : jamais.
@@ -61,7 +59,7 @@ export interface ButtonHandle {
 /** Son et vibration de chaque modèle. */
 function feedback(o: ButtonOptions): { sfx?: SoundEvent; buzz?: number } {
   switch (o.model) {
-    case "primary": return o.hotfix ? { sfx: "go", buzz: 40 } : { sfx: "keyenter", buzz: 15 };
+    case "primary": return { sfx: "keyenter", buzz: 15 };
     case "event": return { sfx: "branch", buzz: 30 };
     case "secondary": return { sfx: "type" };
     case "quiet": return {};
@@ -102,7 +100,6 @@ export function button(o: ButtonOptions): ButtonHandle {
   let name = o.label;
   if (o.model === "primary") {
     if (o.compact) classes.push("mcb-compact");
-    if (o.hotfix) classes.push("mcb-hotfix");
     const sub = o.compact ? undefined : o.sub;
     name ??= sub ? `${o.text}, ${sub}` : o.text; // le nom reste entier pendant que la commande s'écrit
     kids.push(

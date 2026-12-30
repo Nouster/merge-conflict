@@ -4,7 +4,6 @@ import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { gradeState } from "./grades";
-import { HOTFIX_GRADE } from "./hotfixcore";
 import { HELP_CHANGE, SEEN_TIPS, loadOnboarding, markRead } from "./onboarding";
 import { branchName } from "./profile";
 import { partsHtml } from "./tips";
@@ -13,16 +12,15 @@ import { partsHtml } from "./tips";
 const THEME_IDS = {
   jouer: ["saisie", "croisement", "erreur", "niveau2", "niveau3", "combo"],
   compter: ["score", "prix", "jetons", "merge"],
-  progresser: ["checks", "defis", "hotfix"],
+  progresser: ["checks", "defis"],
   revoir: [] as string[],
 };
 type ThemeId = keyof typeof THEME_IDS;
 
-/** Entrée nouvelle : rencontrée en jouant (ou le hotfix tout juste débloqué), pas encore lue. */
+/** Entrée nouvelle : rencontrée en jouant, pas encore lue. */
 function isNew(id: string) {
   const s = loadOnboarding();
-  if (s.read.includes(id) || (id === "hotfix" && gradeState().index < HOTFIX_GRADE)) return false;
-  return s.met.includes(id) || id === "hotfix";
+  return !s.read.includes(id) && s.met.includes(id);
 }
 
 export const hasNew = () => Object.values(THEME_IDS).some((ids) => ids.some(isNew));
@@ -88,7 +86,6 @@ function progresser() {
     ),
     p(`${GRADE_DEFS.length - shown.length} autres grades ensuite, jusqu'à ${GRADE_DEFS[GRADE_DEFS.length - 1].name}.`, "gh-m"),
     p('<b class="gh-b2">Checks</b> : grille finie, 2 erreurs au plus (3 sur une grille de plus de 20 mots), merge trouvé avant le dernier mot.', "gh-m"),
-    p('<b class="gh-r">Hotfix</b> (dès Alternant·e) : 6 mots contre la montre, juste +10 s, erreur −5 s.', "gh-m"),
   ];
 }
 

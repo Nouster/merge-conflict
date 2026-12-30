@@ -76,8 +76,7 @@ function tellOffline() {
 
 /** Récupère et envoie si le joueur est connecté. `fetch` faux : envoi seul, après une grille. */
 export function requestSync(fetch = true): Promise<boolean> {
-  // Un incident en cours est relu par son numéro : la synchro attend la fin
-  if (!signedIn() || location.hash.startsWith("#/hotfix/")) return Promise.resolve(false);
+  if (!signedIn()) return Promise.resolve(false);
   const before = pending();
   return import("./sync")
     .then((m) => m.sync(fetch))

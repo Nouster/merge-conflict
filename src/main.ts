@@ -43,7 +43,7 @@ import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
-import { closeBubble, gameTips, tipOnce } from "./tips";
+import { closeBubble, gameTips } from "./tips";
 import { needsInit, loadOnboarding, markMet } from "./onboarding";
 import { countFirstGrid } from "./funnel";
 import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
@@ -51,9 +51,11 @@ import { openExam, type ExamRun } from "./exam";
 import { countForExam, examRow, examWait } from "./examcard";
 import { announcement, forgetAfter, keepAfter, keepsAfter } from "./examafter";
 import { examReveal } from "./examnext";
-import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
+import { celebrate, dailyPage, gridFor as dailyGridFor } from "./daily";
+import { choices, loadDays, markDailySeen, recordDay, saveChoices, today } from "./dailystore";
+import { target as dailyTarget, TECHNOS } from "./dailycore";
 import { initSound } from "./mute";
 import { loadRunQueue, queueResult } from "./runqueue";
 import { rebaseMessage } from "./runcore";
@@ -70,26 +72,17 @@ migrateWordHistory(); // #176 mots déjà débloqués : une entrée d'historique
 startOffline();
 startInstall();
 let game: Game | null = null;
-let hotfix: HotfixRun | null = null;
 let exam: ExamRun | null = null;
 let homeWatch = 0;
 
 let lastHash = location.hash;
 function route() {
-  // #173 Quitter un hotfix en cours (retour du navigateur) : confirmation d'abord, on reste sur la partie
-  if (hotfix?.active && location.hash !== hotfixHash) {
-    history.pushState(null, "", hotfixHash);
-    hotfix.guard();
-    return;
-  }
   const from = lastHash;
   lastHash = location.hash;
   kit.trial = {}; // un essai ne quitte pas le Setup
   setWonGrade(gradeState().index); // #551 les univers gagnés aux examens
   applyUni();
   if (from === "#/setup" && location.hash !== from) markChipsSeen(); // #693 acheter une puce n'en rend pas une autre « nouvelle »
-  hotfix?.destroy();
-  hotfix = null;
   document.querySelectorAll(".exam-ov").forEach((el) => el.remove());
   if (exam) {
     exam.destroy(); // #550 quitter un examen le met en pause
@@ -107,17 +100,17 @@ function route() {
   leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
   if (!keepsAfter(location.hash)) forgetAfter(); // #690 une grille ouverte ou l'accueil : plus rien n'attend
-  const hf = location.hash.match(/^#\/hotfix\/(\d+)$/);
   // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)(?:\/(\d+))?$/);
   const grid = m ? gridAt(m[1], Number(m[2]), m[3] ? Number(m[3]) : 1) : undefined;
   const duelCode = parseDuelHash(location.hash);
-  if (hf) playHotfix(Number(hf[1]));
-  else if (duelCode) openDuel(duelCode);
+  if (duelCode) openDuel(duelCode);
   else if (location.hash === "#/examen") playExam();
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
+  else if (location.hash === "#/daily") daily();
+  else if (location.hash.startsWith("#/daily/")) playDaily(location.hash.slice("#/daily/".length));
   else if (location.hash === "#/setup") {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
@@ -142,7 +135,6 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-let hotfixHash = "";
 let duelSeq = 0;
 
 /** #349 Un lien de duel `#/pr/<code>` : charge le run de l'ami·e, puis ouvre la grille avec son fantôme. */
@@ -171,19 +163,6 @@ const SCREENS: Record<string, [string, () => HTMLElement]> = {
 function menuMusic() {
   sound.mood("page", 0.6);
   sound.startMusic("home");
-}
-
-/** #173 Lance le hotfix n ; s'il n'est plus jouable (déjà joué, expiré), retour à l'accueil. */
-function playHotfix(n: number) {
-  document.title = `${IS_DEVELOP ? "[develop] " : ""}Incident #${n} · Merge Conflict`;
-  hotfixHash = `#/hotfix/${n}`;
-  sound.leaveMusic(); // #204 le Hotfix a sa propre musique
-  hotfix = openHotfix(app, n);
-  if (IS_DEVELOP && hotfix) testGameBar(hotfix.game, app, true);
-  if (!hotfix) {
-    history.replaceState(null, "", "#/");
-    home();
-  }
 }
 
 /** #550 Lance ou reprend l'examen du grade suivant ; s'il n'est pas ouvert, retour à l'accueil. */
@@ -225,13 +204,6 @@ function home() {
   sound.mood("home", 0.6); // #482 retour de Notions : la musique reprend ses couleurs, sans bruit
   sound.startMusic("home"); // #221 la piste de l'accueil, la plus calme
   const progress = loadProgress();
-  // #173 Incidents de prod : ceux qui viennent de tomber, et une vérification régulière tant que l'accueil est ouvert
-  const { state: hfState } = syncHotfix();
-  const hf = hotfixHome(hfState);
-  homeWatch = window.setInterval(() => {
-    if (!duelResultsBusy() && syncHotfix().created.length) route(); // jamais au milieu d'un résultat de défi
-  }, 15_000);
-
   const hero = h(
     "header",
     { class: "hero" },
@@ -249,7 +221,6 @@ function home() {
     h("div", { class: "homenav" }, installButton()),
     patchNotesBanner(),
     identityNotice(),
-    hf.top,
   );
 
   // #692 HEAD vise une grille à jouer : la dernière ouverte, ou la suivante quand elle est finie
@@ -264,9 +235,7 @@ function home() {
   const wonIn = ALL_GRIDS.filter((g) => since.just.includes(g.id) && !since.before[g.id]).map((g) => g.theme);
   if (wonIn.length) for (const id of [...wonIn, ...(head ? [head.theme] : [])]) folds[id] = false;
   saveFolds(folds);
-  // un incident à corriger ou à voir se merger : sa branche reste montrée le temps de cette visite
-  const forced = new Set(graphIncidents(hfState).filter((i) => i.playable || i.fresh).map((i) => i.theme));
-  const isFolded = (id: string) => folds[id] && !forced.has(id);
+  const isFolded = (id: string) => folds[id];
   const build = (first: boolean) =>
     gitGraph(progress, {
       head,
@@ -279,33 +248,16 @@ function home() {
         map.el.querySelector<HTMLElement>(`[data-head="${id}"] button`)?.focus({ preventScroll: true });
         turnChevron(map.el.querySelector<HTMLElement>(`[data-head="${id}"] button`));
       },
-      incidents: graphIncidents(hfState),
-      onIncident: (n, el) => {
-        document.querySelector(".gg-hfcard")?.remove();
-        const card = hf.card(n, () => {
-          card?.remove();
-          el.classList.remove("sel");
-          el.focus({ preventScroll: true });
-        });
-        if (!card) return;
-        card.classList.add("gg-hfcard");
-        el.classList.add("sel");
-        el.after(card);
-        card.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
-        card.querySelector<HTMLElement>(".hf-go")?.focus({ preventScroll: true });
-      },
       initDone: loadOnboarding().init === "done",
       duelMarks: loadDuelNews()?.marks,
     });
   let map = build(true);
-  markShown(hfState);
   /** Redessine la carte, sans rien rejouer. */
   const redraw = () => {
     const y = window.scrollY;
     const fresh = build(false);
     map.el.replaceWith(fresh.el);
     map = fresh;
-    hf.watch();
     window.scrollTo({ top: y });
     paintFoldAll();
   };
@@ -314,7 +266,6 @@ function home() {
     if (!set.length) return;
     set.forEach((id) => {
       folds[id] = fold;
-      forced.delete(id);
     });
     saveFolds(folds);
     redraw();
@@ -340,7 +291,7 @@ function home() {
   // #693 Des notions gagnées depuis la dernière visite : l'icône saute une fois
   const tabs = tabBar("#/", { hop: notionsWas !== null && gradeState().unlocked > notionsWas, again: () => map.arrive() });
   app.replaceChildren(
-    homeBar(muteButton(), hf.pill), // #239 #300 barre façon app : son et profil
+    homeBar(muteButton()), // #239 #300 barre façon app : son et profil
     tabs,
     h(
       "main",
@@ -351,8 +302,7 @@ function home() {
       h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité")),
     ),
   );
-  hf.watch();
-  void requestSync(false); // #405 notions lues, hotfix, profil : ce qui a changé depuis le dernier envoi
+  void requestSync(false); // #405 notions lues, profil : ce qui a changé depuis le dernier envoi
   // #384 Résultats de défi à ouvrir ; « git pull » déplie la branche de la grille, puis l'amène à l'écran
   const dotFor = (gridId: string) => {
     const g = ALL_GRIDS.find((x) => x.id === gridId);
@@ -383,10 +333,42 @@ function home() {
     showHomeTip(map.el.querySelector<HTMLElement>(".gg-init"));
   } else if (menuHint(Object.keys(progress).length)) {
     // la bulle de l'avatar, après la première grille
-  } else if (loadOnboarding().met.includes("hotfix-unlock")) {
-    // #459 Au déblocage seulement, hors partie ; l'incident s'il est sur le graphe, sinon le menu
-    tipOnce("hotfix", () => document.querySelector<HTMLElement>(".gg-hotfix") ?? document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av"));
+
   }
+}
+
+/** #748 Page Daily : ouverte, son point doré s'éteint pour la journée. */
+function daily() {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Daily · Merge Conflict`;
+  menuMusic();
+  markDailySeen();
+  app.replaceChildren(screenBar("Daily", muteButton(), null), tabBar("#/daily"), dailyPage());
+}
+
+/** #748 La grille du jour d'une des 3 technos proposées : elle compte pour le jour où elle a été ouverte. */
+function playDaily(techno: string) {
+  const days = loadDays(), now = today(), day = dailyTarget(days, now), chosen = choices(now);
+  const grid = day && chosen.ids.includes(techno) ? dailyGridFor(days, techno) : undefined;
+  if (!grid || !day) {
+    history.replaceState(null, "", "#/daily");
+    return daily();
+  }
+  saveChoices({ ...chosen, pick: techno });
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Daily · Merge Conflict`;
+  const { name, color } = TECHNOS[techno];
+  const tips = gameTips(() => game);
+  game = new Game(grid, (r) => {
+    clearGridSave(grid.id);
+    recordDay(day, { t: techno, g: grid.grid ?? 1, pts: r.score, errors: r.errors, on: now, at: Date.now() });
+    celebrate(day);
+    void requestSync(false);
+    location.hash = "#/daily";
+    // La grille du jour ne débloque pas de notion : la bulle qui en montre une n'a pas lieu d'être
+  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, branch: `daily/${techno}`, daily: { name, color } });
+  game.mount(app);
+  if (IS_DEVELOP) testGameBar(game, app);
+  seedCells(app);
+  dress(app.querySelector<HTMLElement>(".game") ?? app);
 }
 
 /** Page Notions (#169) : une branche et un niveau à la fois. */
@@ -564,7 +546,7 @@ window.addEventListener("hashchange", route);
 developBanner();
 // #405 Avant le premier écran : un retour de Google ou GitHub est lu dans l'adresse, puis elle est nettoyée
 const saveReady = startSave(function refresh() {
-  if ((game && !game.stale()) || hotfix || exam) return; // le prochain écran lira la progression à jour
+  if ((game && !game.stale()) || exam) return; // le prochain écran lira la progression à jour
   if (duelResultsBusy() || document.querySelector("dialog[open], .ab-menu")) window.setTimeout(refresh, 1000);
   else route();
 });

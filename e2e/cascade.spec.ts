@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import { cascadeTests, solveAll } from "./cascade-helpers";
-import { asGrid, incident, seedHotfix, startHotfix, commitWord } from "./hotfix-helpers";
 import { joker, loadGrid, open, openMerge, ordered, score, selectWord } from "./helpers";
 
 // #481 Cascade : bonus et explosions quand un mot croise des mots déjà trouvés
@@ -46,25 +45,6 @@ test("dernier mot : la saisie du merge final attend la fin de la cascade", async
   await expect(page.locator(".checks-banner")).toHaveCount(0);
   await expect(page.locator(".pr-card")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".cx-stamp, .cx-tag")).toHaveCount(0);
-});
-
-test("hotfix : ni pastille, ni cascade, ni bonus", async ({ page }) => {
-  await seedHotfix(page);
-  await page.goto("./#/");
-  await startHotfix(page);
-  const inc = await incident(page);
-  const cells = (w: (typeof inc.words)[number]) => [...w.answer].map((_, i) => (w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`));
-  const j = inc.words.findIndex((w, i) => i > 0 && cells(w).some((k) => cells(inc.words[0]).includes(k)));
-  await commitWord(page, inc, 0);
-  await expect(page.locator(".clue-list li.done")).toHaveCount(1);
-  await selectWord(page, asGrid(inc), inc.words[j]);
-  await page.waitForTimeout(1500); // une pastille arriverait après la pipeline du mot
-  await expect(page.locator(".cx-tag")).toHaveCount(0);
-  const before = await score(page);
-  await commitWord(page, inc, j);
-  await expect(page.locator(".clue-list li.done")).toHaveCount(2);
-  expect(await score(page)).toBe(before + Math.round((25 + 5 * inc.words[j].answer.length) * 1.5)); // #633 niveau 1
-  await expect(page.locator(".cx-layer, .cx-stamp")).toHaveCount(0);
 });
 
 test.describe("animations réduites", () => {

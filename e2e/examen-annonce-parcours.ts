@@ -25,7 +25,6 @@ async function seed(page: Page, i: number) {
       localStorage.setItem("merge-conflict:notions:v1", words);
       localStorage.setItem("merge-conflict:notions-read:v1", words);
       localStorage.setItem("merge-conflict:grade-seen:v2", grade);
-      localStorage.setItem("merge-conflict:hotfix:v1", "{}");
       localStorage.setItem("merge-conflict:exams:v1", "{}");
     },
     [JSON.stringify(known), String(i - 1)] as const,

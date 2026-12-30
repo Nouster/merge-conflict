@@ -17,7 +17,7 @@ Un mot de la grille est en conflit. On ne peut pas l'écrire tant que les mots q
 | 5 | 1 mot verrouillé, 3 mots clés (2 si la grille ne le permet pas) | 0, 33, 66, 100 % |
 
 - Un seul mot verrouillé par grille.
-- Rien dans les niveaux 2 et 3 pour l'instant. Rien dans le Hotfix ni dans les examens.
+- Rien dans les niveaux 2 et 3 pour l'instant. Rien dans les examens.
 - Aujourd'hui, 8 grilles 5 sur 10 acceptent 3 mots clés. Restent à 2 : `securite-1-5` et `spring-1-5`.
 
 ## 3. Choix du mot (vérifié automatiquement)

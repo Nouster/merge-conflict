@@ -1,0 +1,196 @@
+{
+  "id": "daily-python-1",
+  "techno": "python",
+  "grid": 1,
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "METACLASS",
+    "clue": "Modèle qui fabrique d'autres modèles d'objets, comme `type`.",
+    "fact": "Par défaut, c'est `type`. Tim Peters disait : si tu te demandes si tu en as besoin, tu n'en as pas besoin.",
+    "cells": [
+      [
+        0,
+        5
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        7,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "TIMEIT",
+      "clue": "Module qui mesure la durée d'un petit bout de code.",
+      "fact": "Il coupe le ramasse-miettes pendant la mesure, pour que le résultat varie moins."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "TYPING",
+      "clue": "Module des annotations avancées, comme `Protocol` ou `Literal`.",
+      "fact": "L'interpréteur ne vérifie pas ces annotations : c'est le travail d'un outil séparé."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "PYTEST",
+      "clue": "Outil qui vérifie ton code avec de simples `assert`, sans classe obligatoire.",
+      "fact": "Il réécrit les `assert` avant l'exécution pour afficher les valeurs en cas d'échec."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "CELERY",
+      "clue": "File de tâches en arrière-plan, au nom de légume.",
+      "fact": "Elle a besoin d'un intermédiaire pour ses messages, souvent Redis ou RabbitMQ."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "WSGI",
+      "clue": "Interface standard entre un serveur web et une application synchrone.",
+      "fact": "Une application peut se résumer à une fonction à deux paramètres."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "FSTRING",
+      "clue": "Texte précédé d'un `f`, avec des variables entre accolades.",
+      "fact": "Écrire `{x=}` affiche à la fois le nom et la valeur : parfait pour déboguer."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 5,
+      "answer": "SORTED",
+      "clue": "Fonction qui renvoie une nouvelle liste rangée.",
+      "fact": "Elle utilise Timsort, inventé pour Python en 2002 puis repris par Java pour les objets."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "TYPER",
+      "clue": "Outil de ligne de commande basé sur les annotations de fonctions.",
+      "fact": "Son auteur est aussi celui de FastAPI : c'est la même idée, appliquée au terminal."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "EGG",
+      "clue": "Ancien format de paquet, au nom d'œuf.",
+      "fact": "PyPI n'accepte plus son envoi depuis 2023."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "TURTLE",
+      "clue": "Module de dessin où un animal lent trace des lignes.",
+      "fact": "L'idée vient du langage Logo, créé dans les années 1960 pour les enfants."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "DOCSTRING",
+      "clue": "Texte placé en première ligne d'une fonction pour l'expliquer.",
+      "fact": "Contrairement à un commentaire, il reste lisible à l'exécution, avec `help()`."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "TRACEBACK",
+      "clue": "Liste des appels affichée quand une erreur arrête le programme.",
+      "fact": "Elle se lit par la fin : la dernière ligne donne l'erreur, celles du dessus le chemin."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "NUMPY",
+      "clue": "Bibliothèque de calcul sur des tableaux à plusieurs dimensions.",
+      "fact": "Ses boucles tournent en C : une opération sur tout le tableau est bien plus rapide qu'un `for`."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "RUFF",
+      "clue": "Linter et formateur très rapide, écrit en Rust.",
+      "fact": "Il remplace à lui seul plusieurs outils, avec des centaines de règles intégrées."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "SDIST",
+      "clue": "Paquet contenant le code source, à construire à l'installation.",
+      "fact": "Il sert de secours quand aucun paquet déjà construit ne convient à ta machine."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "SYS",
+      "clue": "Module de l'interpréteur : version, chemin des modules, sortie.",
+      "fact": "Changer son `path` à la main règle un import aujourd'hui et crée un mystère demain."
+    }
+  ]
+}

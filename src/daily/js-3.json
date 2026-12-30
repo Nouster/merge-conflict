@@ -1,0 +1,192 @@
+{
+  "id": "daily-js-3",
+  "techno": "js",
+  "grid": 3,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "BUBBLING",
+    "clue": "Remontée d'un événement, de l'élément cliqué vers ses ancêtres.",
+    "fact": "Elle permet de poser un seul écouteur sur une liste entière au lieu d'un par ligne.",
+    "cells": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        9,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SOURCEMAP",
+      "clue": "Fichier qui relie le code minifié au code d'origine.",
+      "fact": "Le publier en ligne permet à n'importe qui de lire ton code source d'origine."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 7,
+      "answer": "ESM",
+      "clue": "Sigle des modules officiels, avec `import` et `export`.",
+      "fact": "Leurs imports sont analysés avant l'exécution : un outil peut ainsi retirer le code inutilisé."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "YARN",
+      "clue": "Gestionnaire de paquets lancé par Facebook en 2016.",
+      "fact": "Il a popularisé le fichier de verrouillage des versions, que npm a adopté l'année suivante."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "FALSY",
+      "clue": "Se dit d'une valeur traitée comme fausse dans un `if` : `0`, `\"\"`, `NaN`…",
+      "fact": "Un tableau vide n'en fait pas partie : `if ([])` est vrai."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "DENO",
+      "clue": "Environnement créé par l'auteur de Node.js, sécurisé par défaut.",
+      "fact": "Son nom est une anagramme de Node. Un script y demande la permission de lire un fichier."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "WEBGL",
+      "clue": "API de dessin 3D dans une balise `<canvas>`.",
+      "fact": "Elle suit OpenGL ES, une version conçue pour les téléphones et les consoles."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 6,
+      "answer": "ISNAN",
+      "clue": "Fonction qui teste si une valeur n'est pas un nombre valide.",
+      "fact": "La version globale convertit d'abord son argument : préfère celle de `Number`, plus stricte."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "KEYDOWN",
+      "clue": "Événement déclenché quand une touche s'enfonce.",
+      "fact": "Il se répète tant que la touche reste enfoncée."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 6,
+      "answer": "TYPED",
+      "clue": "`___ array` : tableau de nombres de taille fixe, comme `Uint8Array`.",
+      "fact": "Ces tableaux sont nés avec la 3D dans le navigateur, qui devait envoyer des données brutes à la carte graphique."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "WASM",
+      "clue": "Format binaire qui exécute du C ou du Rust dans le navigateur.",
+      "fact": "Son nom complet contient « Assembly », mais il se lit aussi sous une forme texte."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SYMBOL",
+      "clue": "Type primitif dont chaque valeur est unique, utile comme clé d'objet.",
+      "fact": "Deux valeurs créées avec la même description restent différentes."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "EVERY",
+      "clue": "Méthode de tableau : vrai si tous les éléments passent le test.",
+      "fact": "Sur un tableau vide, elle répond toujours vrai, quel que soit le test."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 10,
+      "answer": "UNDEFINED",
+      "clue": "Valeur d'une variable déclarée mais jamais remplie.",
+      "fact": "C'est aussi ce que renvoie une fonction sans `return`."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "ATOB",
+      "clue": "Fonction qui décode du base64.",
+      "fact": "Son nom se lit « ASCII to binary », ce qui surprend tout le monde."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "SPREAD",
+      "clue": "Syntaxe `...` qui étale un tableau ou un objet dans un autre.",
+      "fact": "La copie obtenue est superficielle : les objets imbriqués restent partagés."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "ESLINT",
+      "clue": "Analyseur qui signale les erreurs et mauvaises pratiques du code.",
+      "fact": "Chaque règle est un petit module : une équipe peut écrire les siennes."
+    }
+  ]
+}

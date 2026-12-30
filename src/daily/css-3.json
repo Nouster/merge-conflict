@@ -1,0 +1,200 @@
+{
+  "id": "daily-css-3",
+  "techno": "css",
+  "grid": 3,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "RESPONSIVE",
+    "clue": "Se dit d'une page qui s'adapte à toutes les tailles d'écran.",
+    "fact": "Ethan Marcotte a lancé l'expression en 2010, dans un article du magazine A List Apart.",
+    "cells": [
+      [
+        7,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "BOTTOM",
+      "clue": "Propriété du décalage par rapport au bas.",
+      "fact": "Elle n'a aucun effet sur un élément `static`, la position par défaut."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "ACCENT",
+      "clue": "`___-color` : teinte des cases à cocher et des boutons radio.",
+      "fact": "Le navigateur choisit lui-même une coche claire ou foncée pour rester lisible."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "SIBLING",
+      "clue": "Élément qui a le même parent, visé avec `+` ou `~`.",
+      "fact": "Ces deux signes ne regardent que vers la suite du document, jamais en arrière."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "PLACE",
+      "clue": "`___-items` : raccourci pour aligner sur les deux axes à la fois.",
+      "fact": "Avec `display: grid` et `center`, il suffit à centrer un élément dans les deux sens."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "GROOVE",
+      "clue": "Style de bordure qui semble creusée dans la page.",
+      "fact": "Son contraire, `ridge`, semble en relief. Les deux font très années 1990."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "SPRITE",
+      "clue": "Image unique qui réunit plusieurs icônes, pour éviter des requêtes.",
+      "fact": "Le mot vient des jeux vidéo. HTTP/2 a rendu la technique beaucoup moins utile."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "RADIUS",
+      "clue": "`border-___` : arrondit les coins d'une boîte.",
+      "fact": "Avec 50 %, un carré devient un cercle."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "BASIS",
+      "clue": "`flex-___` : taille de départ d'un élément, avant partage de l'espace.",
+      "fact": "Si elle n'est pas `auto`, elle passe avant `width` dans une ligne flex."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "THUMB",
+      "clue": "Partie mobile d'un ascenseur ou d'un curseur, à faire glisser.",
+      "fact": "`scrollbar-color` prend deux couleurs : celle de cette partie, puis celle du rail."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "OPACITY",
+      "clue": "Transparence d'un élément, de 0 à 1.",
+      "fact": "À 0, l'élément est invisible mais reçoit encore les clics."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "IMPORTANT",
+      "clue": "Mot précédé de `!` qui fait passer une déclaration avant les autres.",
+      "fact": "Dans les couches `@layer`, il inverse l'ordre de priorité."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "GAP",
+      "clue": "Espace entre les éléments d'une grille ou d'un conteneur flex.",
+      "fact": "Il n'ajoute rien au bord extérieur, contrairement aux marges posées sur chaque élément."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "MARGIN",
+      "clue": "Espace extérieur d'un élément, au-delà de sa bordure.",
+      "fact": "Deux espaces verticaux voisins peuvent fusionner : seul le plus grand compte."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
+      "answer": "BEZIER",
+      "clue": "`cubic-___()` : courbe de vitesse réglée par quatre nombres.",
+      "fact": "Pierre a popularisé ces courbes chez Renault pour dessiner des carrosseries."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 3,
+      "answer": "CONIC",
+      "clue": "Dégradé qui tourne autour d'un point, comme un camembert.",
+      "fact": "Il suffit à dessiner un graphique circulaire sans image ni script."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "LESS",
+      "clue": "Préprocesseur CSS dont les variables commencent par `@`.",
+      "fact": "Bootstrap l'a utilisé jusqu'à sa version 3, avant de passer à Sass."
+    }
+  ]
+}

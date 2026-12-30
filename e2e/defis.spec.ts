@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, unaided } from "./helpers";
 import { answerQuestion, seed, stored } from "./defis-helpers";
 
 // #214 #475 #562 Test des notions : seulement dans le pipeline ; les fiches se lisent, sans question
@@ -57,6 +57,8 @@ test("5e bonne réponse : +1 ◆, ajouté aux jetons de la grille suivante", asy
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".tok-note")).toHaveText("+1 ◆ des notions");
+  expect((await stored(page)).bonus).toBe(1); // #755 débitée à la première lettre
+  await solveWord(page, g, unaided(g));
   expect((await stored(page)).bonus).toBe(0);
 });
 
@@ -82,16 +84,3 @@ test("fiche ouverte en pleine grille : lecture seule, puis retour à la grille",
   await expect(page.locator(".fiche-panel")).toHaveCount(0);
 });
 
-test("Hotfix : pas de QCM des notions, et les ◆ gagnées attendent une vraie grille", async ({ page }) => {
-  const { seedHotfix } = await import("./hotfix-helpers");
-  await seedHotfix(page);
-  await page.addInitScript(() => {
-    if (!localStorage.getItem("merge-conflict:defis:v1")) localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, bonus: 1, hinted: true }));
-  });
-  await page.goto("./#/");
-  await page.locator("button.gg-hotfix").click();
-  await page.locator(".hf-card .hf-go").click();
-  await expect(page.locator(".game.hotfix")).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1")!).bonus)).toBe(1); // pas touché
-  await expect(page.locator(".tok-note")).toHaveCount(0);
-});

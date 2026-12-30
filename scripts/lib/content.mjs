@@ -20,7 +20,7 @@ const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 export function readContentGrids(root) {
   const contentDir = join(root, "content");
   const out = [];
-  const themes = readdirSync(contentDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "fiches");
+  const themes = readdirSync(contentDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "fiches" && d.name !== "daily");
   for (const t of themes) {
     const dir = join(contentDir, t.name);
     for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -92,7 +92,7 @@ export const CODE_ONLY = { git: [3], poo: [3], sql: [3], data: [3] };
 export const CODE_LINES = 4;
 export const CODE_WIDTH = 38;
 
-/** Définitions et variantes Hotfix en code seul : un seul extrait, 4 lignes de 38 caractères au plus, avec `___`. */
+/** Définitions et variantes en code seul : un seul extrait, 4 lignes de 38 caractères au plus, avec `___`. */
 export function codeOnlyErrors(grids) {
   const errors = [];
   for (const { id, theme, level, src } of grids) {

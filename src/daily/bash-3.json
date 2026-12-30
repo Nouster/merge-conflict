@@ -1,0 +1,200 @@
+{
+  "id": "daily-bash-3",
+  "techno": "bash",
+  "grid": 3,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "COMPLETION",
+    "clue": "Aide de la touche Tab, qui termine les noms à ta place.",
+    "fact": "Elle est programmable : des outils comme Git fournissent leurs propres règles.",
+    "cells": [
+      [
+        9,
+        8
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "IFS",
+      "clue": "Variable des séparateurs utilisés pour découper les mots.",
+      "fact": "Elle contient par défaut l'espace, la tabulation et le retour à la ligne."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "HTOP",
+      "clue": "Moniteur de processus coloré et interactif.",
+      "fact": "Il se pilote au clavier et à la souris, contrairement à son ancêtre sans le H."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "EMACS",
+      "clue": "Éditeur extensible en Lisp, rival historique d'un autre à trois lettres.",
+      "fact": "Ses raccourcis par défaut fonctionnent aussi dans Bash, comme `Ctrl+A` pour le début de ligne."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "INODE",
+      "clue": "Fiche d'un fichier sur le disque : droits, taille, emplacement.",
+      "fact": "Elle ne contient pas le nom du fichier, qui est rangé dans le dossier."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "OCTAL",
+      "clue": "Base du nombre `755` donné à `chmod`.",
+      "fact": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "TAC",
+      "clue": "Commande qui affiche un fichier de la dernière à la première ligne.",
+      "fact": "Son nom est celui de `cat`, écrit à l'envers."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "RSYNC",
+      "clue": "Commande qui copie en n'envoyant que les différences.",
+      "fact": "Une barre oblique à la fin du dossier source change tout : elle copie le contenu, pas le dossier."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "WHICH",
+      "clue": "Commande qui montre quel programme sera lancé pour un nom.",
+      "fact": "Elle ignore souvent les alias et les fonctions. `type` est plus fiable."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "SIGKILL",
+      "clue": "Signal 9, qu'un programme ne peut ni attraper ni ignorer.",
+      "fact": "Le programme n'a pas le temps d'enregistrer son travail : à garder en dernier recours."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "UNAME",
+      "clue": "Commande qui affiche le nom et la version du noyau.",
+      "fact": "Sur un Mac, elle répond Darwin et non macOS."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SECONDS",
+      "clue": "Variable du temps écoulé depuis le lancement du shell.",
+      "fact": "La remettre à 0 en fait un chronomètre sans aucun outil."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "TPUT",
+      "clue": "Commande qui règle couleurs et curseur selon le terminal.",
+      "fact": "Elle interroge une base de données qui décrit des centaines de terminaux."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "PKILL",
+      "clue": "Commande qui arrête des processus d'après leur nom.",
+      "fact": "Elle accepte un nom partiel : vérifie d'abord la liste avec sa voisine `pgrep`."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "SHOPT",
+      "clue": "Commande interne qui active une option de Bash, comme `globstar`.",
+      "fact": "`set -o` règle d'autres options : la séparation est surtout historique."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "ANSI",
+      "clue": "`___ escape` : codes comme `\\e[31m`, qui colorent le terminal.",
+      "fact": "Le terminal VT100 de 1978 les a rendus populaires. Windows ne les gère bien que depuis Windows 10."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "COWSAY",
+      "clue": "Commande qui fait parler une vache en caractères.",
+      "fact": "Elle possède d'autres animaux, dont le manchot de Linux."
+    }
+  ]
+}

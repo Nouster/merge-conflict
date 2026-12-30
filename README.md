@@ -25,7 +25,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 
 **Points**
 - Mot trouvé : 25, 50 ou 75 selon le niveau, + 5 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
-- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10, 30, 60, 100, 150 ou 210 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
+- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10, 30, 60, 100, 150 ou 210 points pour 1 à 6 mots reliés. Rien en examen ni pour un mot révélé.
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 2 500 + jusqu'à 1 500 de bonus selon la part de la grille encore vide : toujours plus que n'importe quel mot. Mauvaise proposition : −200. La grille n'est terminée qu'une fois le merge final trouvé.
 - Debugs ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1 ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Une aide se paie seulement en ◆ et ne casse pas le combo. Chaque ◆ gardé vaut 100 points. On part avec 3, 2 ou 1 ◆ selon le niveau ; 5 mots d'affilée en rapportent un par grille (puis +100 points aux 12e, 16e, 20e… mots ; aux 8e, 12e… si le ◆ est déjà gagné) ; 5 ◆ au maximum, les ◆ des Notions en trop restent en réserve pour la grille suivante.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −50 en plus.
