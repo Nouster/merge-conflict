@@ -160,6 +160,22 @@ export function trio(history: DailyDays, date: string, branches: readonly string
   return out;
 }
 
+/** Une partie en pause, telle que la page Daily la lit. */
+interface Paused {
+  score?: number;
+  words?: { solved: boolean }[];
+  cells?: Record<string, readonly unknown[]>;
+}
+/** Grille commencée : mots trouvés sur le total ; null sinon (une grille abandonnée ne garde que ses erreurs). */
+export function startedWords(save: unknown): { found: number; total: number } | null {
+  const s = save as Paused | null | undefined;
+  if (!s?.words || !s.cells) return null;
+  const found = s.words.filter((w) => w.solved).length;
+  return found || s.score || Object.values(s.cells).some((c) => c[0] !== "") ? { found, total: s.words.length } : null;
+}
+/** Les commits de sa branche sur le graphe : un par quart de grille commencé, de 1 à 4. */
+export const commitsOf = (p: { found: number; total: number } | null) => (p ? Math.min(4, Math.max(1, Math.ceil((p.found / p.total) * 4))) : 0);
+
 /** Les points de toutes les grilles du jour : chaque jour compte une fois. */
 export const dailyPoints = (days: DailyDays) => Object.values(days).reduce((n, d) => n + d.pts, 0);
 

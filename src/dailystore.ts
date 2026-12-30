@@ -30,8 +30,6 @@ export interface Today {
   date: string;
   ids: string[];
   pick: string;
-  /** Techno ouverte aujourd'hui : verrouillée tant que sa grille est en pause. */
-  open?: string;
 }
 
 /** Le trio d'un jour, fixé à sa première lecture. */

@@ -1,6 +1,6 @@
 // #748 La page Daily : le mur des semaines, le graphe du jour, les labels des technos et l'allumage de la case jouée.
 import { sound } from "./audio";
-import { addDays, catchUpText, greenOf, labelStats, monday, nextGrid, nextPlayDay, playedTechnos, target, TECHNOS, weekday, weekNumber, weekOf, type DailyDays } from "./dailycore";
+import { addDays, catchUpText, commitsOf, greenOf, labelStats, monday, nextGrid, nextPlayDay, playedTechnos, startedWords, target, TECHNOS, weekday, weekNumber, weekOf, type DailyDays } from "./dailycore";
 import { logo } from "./dailylogos";
 import { choices, loadDays, previewTrio, saveChoices, today, COUNTS, dailyGrid, type Today } from "./dailystore";
 import { h } from "./dom";
@@ -19,8 +19,8 @@ export const celebrate = (key: string) => void (fresh = key);
 
 /** La grille d'une techno : la prochaine non jouée. */
 export const gridFor = (days: DailyDays, t: string) => dailyGrid(t, nextGrid(days, t, COUNTS[t]), TECHNOS[t].name);
-/** La grille ouverte aujourd'hui et laissée avant la fin verrouille la techno du jour. */
-export const lockedTechno = (days: DailyDays, t: Today) => (t.open && loadGridSave(gridFor(days, t.open)?.id ?? "") ? t.open : null);
+/** Commits déjà montrés : au retour d'une grille, seuls les nouveaux sautent. */
+const shown: Record<string, number> = {};
 
 interface View {
   days: DailyDays;
@@ -129,16 +129,16 @@ function graph(v: View, chosen: Today, lit: string | null) {
   const done = v.target === null;
   const week = weekOf(v.today), wd = weekday(v.today);
   const nextDay = done ? nextPlayDay(v.days, v.today) : v.today;
-  const lock = done ? null : lockedTechno(v.days, chosen);
   const ids = done ? previewTrio(nextDay) : chosen.ids;
-  let pick = lock && ids.includes(lock) ? lock : chosen.pick;
+  let pick = chosen.pick;
+  const progress = Object.fromEntries(ids.map((id) => [id, done ? null : startedWords(loadGridSave(gridFor(v.days, id)?.id ?? ""))]));
   const X = (i: number) => 9 + i * 20.5;
   const t = v.target ? weekday(v.target) : -1;
   const from = done ? (wd < 4 ? X(wd + 1) : 99) : X(t);
   const upto = done ? from : X(Math.min(4, Math.max(t, wd)));
   const root = done ? (nextDay === addDays(v.today, 1) ? "demain" : "lundi") : DAYS[t];
   const box = h("section", { class: `dl-g${done ? " done" : ""}`, "aria-label": done ? `Les technos de ${root}` : "La grille du jour" });
-  const play = h("a", { class: "gg-go dl-play" }, "Jouer ▸");
+  const play = h("a", { class: "gg-go dl-play" });
   const paint = () => {
     for (const o of box.querySelectorAll<HTMLElement>("button.dl-opt")) {
       const on = o.dataset.id === pick;
@@ -147,11 +147,13 @@ function graph(v: View, chosen: Today, lit: string | null) {
       box.querySelectorAll(`[data-b="${o.dataset.id}"]`).forEach((e) => e.classList.toggle("on", on));
     }
     play.setAttribute("href", `#/daily/${pick}`);
-    play.setAttribute("aria-label", `Jouer la grille ${TECHNOS[pick].name}`);
+    const verb = progress[pick] ? "Reprendre" : "Jouer";
+    play.textContent = `${verb} ▸`;
+    play.setAttribute("aria-label", `${verb} la grille ${TECHNOS[pick].name}`);
     box.querySelector(`.dl-row[data-b="${pick}"]`)?.append(play);
   };
   const select = (id: string) => {
-    if (id === pick || lock) return;
+    if (id === pick) return;
     pick = id;
     saveChoices({ ...chosen, pick });
     sound.sfx("tab");
@@ -161,8 +163,7 @@ function graph(v: View, chosen: Today, lit: string | null) {
     const kids = [h("span", { class: "dl-n" }, logo(id)), h("span", { class: "dl-nm" }, TECHNOS[id].name)];
     if (done) return h("div", { class: "dl-opt" }, ...kids);
     // hors-modele: nœud du graphe (radiogroup)
-    const b = h("button", { type: "button", class: "dl-opt", role: "radio", "data-id": id, "aria-label": TECHNOS[id].name, onclick: () => select(id) }, ...kids);
-    if (lock && id !== lock) b.setAttribute("aria-disabled", "true");
+    const b = h("button", { type: "button", class: "dl-opt", role: "radio", "data-id": id, "aria-label": progress[id] ? `${TECHNOS[id].name}, grille commencée, ${progress[id].found} mots sur ${progress[id].total}` : TECHNOS[id].name, onclick: () => select(id) }, ...kids);
     b.addEventListener("keydown", (e) => {
       const s = /Down|Right/.test(e.key) ? 1 : /Up|Left/.test(e.key) ? ids.length - 1 : 0;
       if (!s) return;
@@ -185,9 +186,19 @@ function graph(v: View, chosen: Today, lit: string | null) {
     // hors-modele: jour du graphe, touchable
     return tipped(h("button", { type: "button", class: `dl-st ${cls}`, "data-day": k, "aria-label": spoken(v, k), style: `left: ${X(i)}%; ${p && TECHNOS[p.t] ? styleOf(p.t) : ""}` }, h("small", {}, DAYS[i].slice(0, 3)), h("i", {})), () => dayRows(v, k));
   });
+  // Les commits d'une grille commencée, posés sur la courbe de sa branche (même Bézier que `fork`)
+  const commits = ids.flatMap((id, k) => {
+    const n = commitsOf(progress[id]), before = shown[id] ?? n, to = (100 / ids.length) * (k + 0.5);
+    if (!done) shown[id] = n;
+    return Array.from({ length: n }, (_, i) => {
+      const u = 0.36 + i * 0.145, w = 1 - u;
+      const x = (w ** 3 + 3 * w * w * u) * from + (3 * w * u * u + u ** 3) * to, y = w ** 3 * 52 + 3 * w * w * u * 92 + 3 * w * u * u * 76 + u ** 3 * 122;
+      return h("i", { class: `dl-ci${i >= before ? " new" : ""}`, "aria-hidden": "true", style: `${styleOf(id)}; left: ${x}%; top: ${y}px; --d: ${300 + (i - before) * 130}ms` });
+    });
+  });
   const rows = ids.map((id, i) => h("div", { class: "dl-row", "data-b": id, style: styleOf(id) }, option(id, i)));
   box.append(
-    h("div", { class: "dl-line" }, svg("0 0 100 122", `<path class="tr" ${V} d="M0 52H${upto}"/><path class="tr dash" ${V} d="M${upto} 52H100"/>${loops}${fork}`), ...stops),
+    h("div", { class: "dl-line" }, svg("0 0 100 122", `<path class="tr" ${V} d="M0 52H${upto}"/><path class="tr dash" ${V} d="M${upto} 52H100"/>${loops}${fork}`), ...commits, ...stops),
     h("div", { class: "dl-rows", ...(done ? {} : { role: "radiogroup", "aria-label": "Choisis ta branche" }) }, ...rows),
   );
   if (done) box.append(h("p", { class: "dl-when" }, root));
