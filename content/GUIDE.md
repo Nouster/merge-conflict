@@ -89,7 +89,7 @@ Le parcours complet, de la réserve de notions à la PR, est dans [`docs/nouvell
 
 ## 7. Grille du jour
 
-Les grilles du jour (#748) ont leur propre réserve : `content/daily/<techno>.json` (80 mots, 4 merges finals et 4 placements par techno). Mêmes règles d'indices et de « Savais-tu » (§ 3 et 4), niveaux 1 et 2, sans fiche notion ni variante Hotfix. `easy: true` marque un mot facile : 4 au moins par grille.
+Les grilles du jour (#748) ont leur propre réserve : `content/daily/<techno>.json` (80 mots, 4 merges finals et 4 placements par techno). Mêmes règles d'indices et de « Savais-tu » (§ 3 et 4), niveaux 1 et 2, sans fiche notion ni variante. `easy: true` marque un mot facile : 4 au moins par grille.
 
 - **Un mot de cette réserve ne sert nulle part ailleurs dans le jeu**, et inversement. Une branche qui en a besoin le remplace d'abord dans la réserve. *Vérifié (`npm run test:unit`).*
 - Après une correction d'indice : `npm run daily`. Pour recomposer les 4 grilles d'une techno : `npm run daily:compose -- <techno>`, puis `npm run daily` et une relecture.
