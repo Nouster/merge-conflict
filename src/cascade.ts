@@ -7,6 +7,7 @@ import { cascadePoints, linkShares, linksOf } from "./scorecore";
 import { sound } from "./audio";
 import { active } from "./setupkit";
 import { CASCADES, WAVE } from "./cascadefx";
+import { cascadeTier } from "./pipecore";
 
 interface CascadeCell {
   r: number;
@@ -26,6 +27,8 @@ export interface CascadeHost {
   root: HTMLElement;
   /** #550 Examen : les effets, sans annoncer de points. */
   quiet?: boolean;
+  /** #742 Grilles normales : la cascade grandit avec les étapes de la barre. */
+  tiers?: boolean;
   fx: FxLayer;
   cells: Map<string, CascadeCell>;
   words: CascadeWord[];
@@ -53,6 +56,16 @@ const OCTOPUS_AT = 520; // tampon, après la dernière explosion
 const VEIL_AT = 260, CTHULHU_AT = 760; // l'écran s'assombrit une demi-seconde, puis la grille se soulève
 const FADE = 350;
 const STAMP_MS = 1500, CTHULHU_STAMP_MS = 2300;
+
+// #742 Ce que chaque palier ajoute : hauteur du saut et portée (en cases), force de l'explosion, secousse (px)
+const TIERS = [
+  { up: 0, reach: 0, force: 0, shake: 0 },
+  { up: 0.75, reach: 3.5, force: 0.8, shake: 2 },
+  { up: 1.15, reach: 7, force: 1.7, shake: 5 },
+  { up: 1.5, reach: Infinity, force: 2.8, shake: 9 },
+];
+const HOP_STEP = 24; // ms par case de distance
+const hopMs = (tier: number) => 380 + 70 * tier;
 
 const NOTES = [72, 76, 79, 84, 88, 91];
 const EMBERS: [string, string][] = [["<", "#3fb950"], ["=", "#f0b429"], [">", "#f85149"], ["", "#f0883e"], ["", "#ffd58a"]];
@@ -222,6 +235,11 @@ export class Cascade {
     else if (n >= CTHULHU) total = last + CTHULHU_AT + CTHULHU_STAMP_MS + FADE;
     else if (n >= OCTOPUS) total = last + OCTOPUS_AT + STAMP_MS + FADE;
     else if (n) total = last + LAND;
+    // Le mot validé compte (déjà « trouvé » ici), comme sur la barre
+    const words = this.g.words;
+    const tier = this.g.tiers && n && !still ? cascadeTier(words.filter((x) => x.solved).length, words.length) : 0;
+    // Grande grille : les derniers sauts finissent avant la suite (le merge final)
+    if (tier) total = Math.max(total, last + this.farthest(links[n - 1].cell, TIERS[tier].reach) * HOP_STEP + hopMs(tier));
     this.quietUntil = Math.max(this.quietUntil, performance.now() + total);
     this.hideTag();
     if (!n) return total;
@@ -241,7 +259,7 @@ export class Cascade {
       root.classList.add("cx-clip"); // rien ne dépasse de l'écran pendant les secousses
       for (const l of links) cells.get(l.cell)!.el.append(h("span", { class: `cx-arm ${skin}`, "aria-hidden": "true" }));
     });
-    linkShares(n, mult).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts, links[i - 1])));
+    linkShares(n, mult).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts, tier, n, links[i - 1])));
     if (n >= CTHULHU) {
       const veil = h("span", { class: "cx-veil" });
       later(last + VEIL_AT, () => layer.prepend(veil));
@@ -259,11 +277,34 @@ export class Cascade {
     return total;
   }
 
+  /** Distance (en cases) de la case la plus lointaine qui saute. */
+  private farthest(key: string, reach: number) {
+    const from = this.g.cells.get(key)!;
+    return Math.max(...[...this.g.cells.values()].map((c) => Math.hypot(c.c - from.c, c.r - from.r)).filter((d) => d <= reach));
+  }
+
+  /** #742 Les cases sautent en cercles depuis l'explosion, et tout le mot relié avec elles. */
+  private hop(from: CascadeCell, other: CascadeWord, size: number, tier: number, n: number) {
+    const T = TIERS[tier];
+    for (const [k, c] of this.g.cells) {
+      const d = Math.hypot(c.c - from.c, c.r - from.r);
+      if (d > T.reach && !other.cells.includes(k)) continue;
+      const up = ((size * T.up) / (1 + 0.35 * (n - 1))) * Math.max(0.45, 1 - d / 22);
+      nudge(c.el, [
+        { transform: "translateY(0) scale(1)", easing: "cubic-bezier(.2,.7,.4,1)" },
+        { transform: `translateY(${-up}px) scale(${1 + 0.06 * tier})`, offset: 0.36, easing: "cubic-bezier(.6,0,.8,.4)" },
+        { transform: "translateY(0) scale(1)", offset: 0.74 },
+        { transform: `translateY(${-up * 0.18}px) scale(1)`, offset: 0.87 },
+        { transform: "translateY(0) scale(1)" },
+      ], hopMs(tier), d * HOP_STEP).id = "cx-hop";
+    }
+  }
+
   /** Une liaison explose ; `i` est son rang : chacune est plus forte que la précédente. */
-  private explode(layer: HTMLElement, { cell: key, other }: Link, i: number, pts: number, prev?: Link) {
+  private explode(layer: HTMLElement, { cell: key, other }: Link, i: number, pts: number, tier: number, n: number, prev?: Link) {
     const { fx, cells, score } = this.g;
     const cell = cells.get(key)!;
-    const force = 1 + i * 0.45;
+    const swell = 1 + i * 0.45, force = swell + TIERS[tier].force;
     cell.el.querySelector(".cx-arm")?.remove();
     const r = cell.el.getBoundingClientRect(), size = r.width;
     const at = { x: r.left + size / 2, y: r.top + size / 2 };
@@ -287,26 +328,27 @@ export class Cascade {
     }
 
     // La case enfle, ses voisines sont poussées
-    nudge(cell.el, [{ transform: "scale(1)", zIndex: 3 }, { transform: `scale(${1.25 + i * 0.07})`, zIndex: 3, offset: 0.25 }, { transform: "scale(1)", zIndex: 3 }], 380);
+    nudge(cell.el, [{ transform: "scale(1)", zIndex: 3 }, { transform: `scale(${1.25 + i * 0.07 + tier * 0.2})`, zIndex: 3, offset: 0.25 }, { transform: "scale(1)", zIndex: 3 }], 380);
     const reach = 1.6 + force;
     for (const c of cells.values()) {
       const dx = c.c - cell.c, dy = c.r - cell.r, d = Math.hypot(dx, dy);
       if (!d || d > reach) continue;
-      const push = (size * 0.17 * force * (1 - d / (reach + 0.6))) / d;
+      const push = (size * 0.17 * swell * (1 - d / (reach + 0.6))) / d;
       nudge(c.el, [{ transform: "translate(0, 0)" }, { transform: `translate(${dx * push}px, ${dy * push}px)`, offset: 0.3 }, { transform: "translate(0, 0)" }], 340, d * 22);
     }
+    if (tier) this.hop(cell, other, size, tier, n);
     // L'onde court le long du mot relié : on voit ce que la liaison connecte
     other.cells.forEach((k, j) => this.glow(cells.get(k)!.el, `cx-glow cxw-${world}`, 1, 460, Math.abs(j - from) * 45));
-    shake(fx.el.parentElement!, [0, 1, -0.8, 0.5, 0], 1.5 + i * 1.3, 260);
+    shake(fx.el.parentElement!, [0, 1, -0.8, 0.5, 0], 1.5 + i * 1.3 + TIERS[tier].shake, 260 + 60 * tier);
 
     if (pts && !this.g.quiet) {
       const b = fx.rel(cell.el);
       fx.float(`+${pts}`, "#ffb454", { x: b.left - 4, y: b.top - 14 }, score);
       window.setTimeout(() => this.g.land(pts), LAND);
     }
-    sound.sfx("boom", 0, i);
+    sound.sfx("boom", 0, i + tier);
     sound.sfx("pt", 30, NOTES[Math.min(i, NOTES.length - 1)]);
-    vibrate(12 + i * 10);
+    vibrate(12 + i * 10 + tier * 12);
   }
 
   /** Disque centré sur un point de l'écran. */

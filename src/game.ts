@@ -869,6 +869,7 @@ export class Game {
       this.cascade = new Cascade({
         root: this.root,
         quiet: Boolean(this.hotfix?.exam),
+        tiers: this.opts.aids, // #742 ni examen, ni tutoriel
         fx: this.fx,
         cells: this.cells,
         words: this.words,

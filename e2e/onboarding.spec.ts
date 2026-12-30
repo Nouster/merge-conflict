@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeSupabase, type FakeServer } from "./online-helpers";
+import { hops, watchHops } from "./paliers-parcours";
 import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #174 Prise en main : tutoriel git init, bulles « hint: » en partie et git help
@@ -67,6 +68,7 @@ test("git init commencé par BRANCH : la bulle de croisement ne dévoile aucune 
 test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
   const server = await fakeSupabase(page);
   await noIntro(page);
+  await watchHops(page);
   await page.goto("./#/init");
   await expect(bubble(page)).toContainText("1/9");
   await ok(page);
@@ -98,6 +100,8 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("7/9");
   await expect(bubble(page)).not.toContainText("MERGE");
   await commit(page, "EG");
+  await page.waitForTimeout(1500);
+  expect(await hops(page)).toEqual([]); // #742 la cascade du tutoriel ne change pas
   await expect(bubble(page)).toHaveCount(0);
   await expect(page.locator(".cx-stamp")).toContainText("octopus merge");
   await guessMystery(page, "INIT"); // la pull request s'est ouverte seule

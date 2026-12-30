@@ -518,6 +518,7 @@ class Sound {
         this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
         break;
       case "boom": // #481 une liaison explose, plus lourde à chaque fois (arg = son rang)
+        arg = Math.min(arg, 6); // #742 le palier monte le rang : au-delà, les sons deviennent stridents ou trop graves
         if (this.won("cascade")) { this.tones(this.won("cascade")!.boom(arg), t); break; }
         if (active("cascade") === "prod") { // tôle : les conteneurs s'entrechoquent
           for (let k = 0; k < 3 + arg; k++) this.hit(b, t + k * 0.05, 0.05, Math.min(0.4, 0.18 + arg * 0.04), "bandpass", 700 + ((k * 370) % 900), 7);
