@@ -52,6 +52,8 @@ import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint
 import { checksOf } from "./checkcore";
 import { octicon } from "./octicons";
 
+/** Après l'accroche du fantôme (3 s) et un court blanc. */
+const DUEL_NOTE_MS = 3250;
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
 const themeShort = (id: string) => THEMES.find((t) => t.id === id)?.short ?? id;
 
@@ -364,6 +366,13 @@ export class Game {
     if (!taken && !reserve) return;
     const lead = taken ? `+${taken} ◆ des notions` : "main pleine";
     const kept = reserve ? (taken ? `${reserve} en réserve` : `${reserve} ◆ en réserve`) : "";
+    // En duel, les ◆ parlent après le fantôme, dans sa bande
+    if (this.opts.duel) {
+      window.setTimeout(() => {
+        if (this.root.isConnected) this.opts.duel!.note(kept ? `${lead} · ${kept}` : lead);
+      }, DUEL_NOTE_MS);
+      return;
+    }
     const note = h("p", { class: "tok-note", role: "status" });
     this.tokNote = note;
     // le HUD n'est pas encore à l'écran : on place la bulle à l'image suivante, sous la pastille ◆

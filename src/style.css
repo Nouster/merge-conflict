@@ -1957,7 +1957,7 @@ html.reduce-motion .rebase-toast { animation: lbfade 2.4s linear forwards !impor
 .ghost-msg.me { color: var(--ours); }
 .ghost-msg.ghost { color: #a371f7; }
 .ghost-msg.gem { color: var(--gold); }
-.ghost-msg.intro { color: var(--info); }
+.ghost-msg.hook { color: var(--info); }
 @keyframes ghostmsg { from { opacity: 0; } to { opacity: 1; } }
 .ghost-band.flash-me { box-shadow: 0 0 0 2px var(--ours); }
 .ghost-band.flash-ghost { box-shadow: 0 0 0 2px #a371f7; }

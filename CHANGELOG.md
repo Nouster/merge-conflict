@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: When a duel opens, its messages now appear one at a time instead of covering each other
 - fix: Giving up a duel no longer erases the game you had paused on the same grid
 - fix: The ✗ tooltip now shows the real error limit of your grid or exam, explains the Daily square colour, and opens under its counter on computers
 - fix: On computers, the note about Debugs ◆ from Notions no longer covers the clue

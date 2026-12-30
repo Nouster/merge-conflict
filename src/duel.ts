@@ -21,6 +21,8 @@ export interface DuelHud {
   /** Lance le fantôme ; `elapsed` donne le temps de jeu (ms). */
   start(elapsed: () => number): void;
   stop(): void;
+  /** Un message du jeu (les ◆) à son tour dans la bande ; un dépassement affiché passe avant. */
+  note(text: string): void;
 }
 
 const DIAMOND = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6 11.4 6 6 11.4.6 6z"/></svg>';
@@ -55,7 +57,7 @@ export function duelHud(ghost: Ghost, total: number): DuelHud {
   });
 
   let msgTimer = 0;
-  const say = (text: string, kind: "intro" | "me" | "ghost" | "gem", ms: number) => {
+  const say = (text: string, kind: "hook" | "me" | "ghost" | "gem", ms: number) => {
     window.clearTimeout(msgTimer);
     el.classList.remove("flash-me", "flash-ghost");
     msg.className = `ghost-msg show ${kind}`;
@@ -124,12 +126,15 @@ export function duelHud(ghost: Ghost, total: number): DuelHud {
       window.clearInterval(timer);
       if (!started) {
         started = true;
-        say(`Face au fantôme de @${name} · son run rejoué à l'identique. Bats-le.`, "intro", 3000);
+        say(`Face au fantôme de @${name} · son run rejoué à l'identique. Bats-le.`, "hook", 3000);
       }
       tick(elapsed);
       timer = window.setInterval(() => tick(elapsed), 250);
     },
     stop: () => window.clearInterval(timer),
+    note(text) {
+      if (!msg.classList.contains("me") && !msg.classList.contains("ghost")) say(text, "gem", 3000);
+    },
   };
 }
 
