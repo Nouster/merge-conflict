@@ -198,7 +198,9 @@ test("#505 réserve annoncée sous les ◆, puis main déjà pleine à la repris
   await expect(note).toHaveText("+2 ◆ des notions · 2 en réserve");
   const pill = (await page.locator(".hc-tok").boundingBox())!;
   const box = (await note.boundingBox())!;
-  expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8); // sous la pastille (entrée en glissant)
+  const clue = (await page.locator(".cluebar").boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(clue.y); // jamais sur la définition
+  expect(box.x).toBeGreaterThanOrEqual(pill.x + pill.width);
   await expect(note).toHaveCount(0, { timeout: 6000 });
   await solveWord(page, g, ordered(g)[0]); // une grille entamée est gardée : la reprise repart avec 5 ◆ en main
   await page.reload();

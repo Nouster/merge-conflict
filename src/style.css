@@ -1743,6 +1743,11 @@ html.reduce-motion .track-toast { animation: none !important; }
 .tok-note { position: absolute; top: calc(100% + 2px); left: 8px; z-index: 30; width: max-content; max-width: calc(100vw - 16px); box-sizing: border-box; margin: 0; padding: .5rem .8rem; font: .85rem var(--mono); color: #c9d1d9; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid #d29922; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; animation: toknote 3.5s ease-out both; }
 .tok-note::before { content: ""; position: absolute; top: -6px; left: calc(var(--ax, 20px) - 8px); width: 10px; height: 10px; box-sizing: border-box; background: var(--bg); border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
 .tok-note:empty { display: none; }
+/* Ordinateur : sur la ligne des pastilles (ou au-dessus), jamais sur la définition */
+.tok-note.beside { top: 50%; translate: 0 -50%; white-space: nowrap; }
+.tok-note.beside::before { display: none; }
+.tok-note.above { top: auto; bottom: calc(100% + 2px); }
+.tok-note.above::before { top: auto; bottom: -6px; transform: rotate(225deg); }
 .tok-note b { color: #f0b429; }
 @keyframes toknote { 0% { opacity: 0; transform: translateY(-8px); } 9%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tok-note { animation: none; } }

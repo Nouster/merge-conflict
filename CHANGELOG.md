@@ -7,6 +7,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Daily
 
 - feat: Locked words are gone from level 1: every word can be played from the start, and they all count in your cascades
+- fix: Giving up a duel no longer erases the game you had paused on the same grid
+- fix: The ✗ tooltip now shows the real error limit of your grid or exam, explains the Daily square colour, and opens under its counter on computers
+- fix: On computers, the note about Debugs ◆ from Notions no longer covers the clue
+- fix: Branches now show their proper names in game, such as Sécurité or ML/Data
 - fix: Debugs ◆ from your reserve are no longer lost when you open a grid and leave without playing: they are only spent from your first letter or first help
 - feat: The Hotfix mode is gone: no more incidents on your home graph or incident notifications, so the game now focuses on grids and promotion exams
 - feat: A new Daily tab: pick one of three technos, switch freely between them, play a short grid with new words under the usual rules, resume it later if you leave it unfinished, and light up your week, one square a day, with the weekend to catch up. Its points buy Setup chips too

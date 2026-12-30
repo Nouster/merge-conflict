@@ -44,13 +44,15 @@ import { playerName } from "./profile";
 import { DebugGauge, burst, floatText, gemIcon, gemRow, paintGems, playDisc, replay } from "./debuggauge";
 import { GOAL, TOKEN_CAP, TOKEN_POINTS, openingTokens, roadToToken, seriesStep, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
-import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
+import { comboTip, errorsTip, scoreTip, tokensTip, type ErrorRule, type HudTip } from "./hudtipcore";
+import { maxErrors } from "./endcore";
 import { SAVE_VERSION, parseSave, progressKey, restarted, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint, saveGridState } from "./storage";
 import { checksOf } from "./checkcore";
 import { octicon } from "./octicons";
 
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
+const themeShort = (id: string) => THEMES.find((t) => t.id === id)?.short ?? id;
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
 
@@ -155,6 +157,8 @@ export interface ExamHooks {
   onSolved: () => void;
   /** Retour à l'accueil demandé (flèche). */
   onBack: () => void;
+  /** L'examen est refusé à cette erreur. */
+  errorLimit: number;
   /** « git merge --abort » maintenu : l'examen est refusé. */
   abort: () => void;
   /** Ce que dit le commit : les lettres fausses, juste ou faux, ou toute la grille d'un coup. */
@@ -378,6 +382,22 @@ export class Game {
       const hr = hud.getBoundingClientRect();
       const cr = chip.getBoundingClientRect();
       const center = cr.left + cr.width / 2 - hr.left;
+      // Ordinateur : à côté des pastilles, jamais sur la définition (faute de place, au-dessus de la ligne)
+      if (!window.matchMedia("(max-width: 640px)").matches) {
+        const after = hud.querySelector<HTMLElement>(".hc-err")!.getBoundingClientRect();
+        const limit = hud.querySelector<HTMLElement>(".abort")?.getBoundingClientRect().left ?? hr.right;
+        const x = after.right + 12;
+        if (x + note.offsetWidth <= limit - 8) {
+          note.classList.add("beside");
+          note.style.left = `${Math.round(x - hr.left)}px`;
+        } else {
+          note.classList.add("above");
+          note.style.left = `${Math.round(Math.max(8, cr.left - hr.left))}px`;
+          note.style.setProperty("--ax", `${Math.round(cr.width / 2)}px`);
+        }
+        window.setTimeout(() => this.dropTokenNote(), 3500);
+        return;
+      }
       const left = Math.max(8, Math.min(center - note.offsetWidth / 2, hr.width - note.offsetWidth - 8));
       note.style.left = `${Math.round(left)}px`;
       note.style.setProperty("--ax", `${Math.round(center - left)}px`);
@@ -687,8 +707,9 @@ export class Game {
   private abandon() {
     this.discarded = true;
     // #757 Grille du jour : les erreurs restent comptées, sinon recommencer verdirait la case
+    // Un duel ne touche pas à la partie normale en pause sur la même grille
     if (this.opts.daily && this.errors) saveGridState(this.grid.id, restarted(this.snapshot(), this.rules.tokens));
-    else clearGridSave(this.grid.id);
+    else if (!this.opts.duel) clearGridSave(this.grid.id);
     location.hash = this.opts.daily ? "#/daily" : "#/";
   }
 
@@ -886,7 +907,7 @@ export class Game {
         : h(
             "span",
             { class: "nav-t" },
-            h("i", { style: `color: ${theme?.color ?? "var(--info)"}` }, g.theme),
+            h("i", { style: `color: ${theme?.color ?? "var(--info)"}` }, themeShort(g.theme)),
             " · ",
             h("span", { class: "wide-only" }, "niveau "),
             h("span", { class: "narrow-only" }, "niv. "),
@@ -1037,7 +1058,7 @@ export class Game {
                 { onclick: show },
                 h("span", { class: "n" }, order ? this.clueLetter(at) : String(w.number)),
                 // #550 Examen : chaque définition porte la couleur et l'identifiant de sa branche
-                this.exam ? h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: w.theme, "aria-hidden": "true" }) : null,
+                this.exam ? h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: themeShort(w.theme), "aria-hidden": "true" }) : null,
                 h("span", { html: langBadge(w.answer) + clueHtml(w.clue) }),
               );
               w.clueEl = li;
@@ -1159,7 +1180,7 @@ export class Game {
     const clue = langBadge(shown.answer) + (order && shown.solved ? `<s class="muted">${clueHtml(shown.clue)}</s>` : clueHtml(shown.clue));
     const focused = this.clueBar.contains(document.activeElement);
     this.clueBar.innerHTML = this.exam
-      ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(shown.theme)}</span>${clue}</span>`
+      ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(themeShort(shown.theme))}</span>${clue}</span>`
       : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clue}`;
     if (!this.exam) this.paintSense(w);
     if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -2528,9 +2549,16 @@ export class Game {
     switch (kind) {
       case "combo": return comboTip(this.multiplier());
       case "tokens": return tokensTip(this.tokens, this.streak, this.comboTokenGiven);
-      case "errors": return errorsTip(this.errors);
+      case "errors": return errorsTip(this.errors, this.errorRule());
       default: return scoreTip(this.score);
     }
+  }
+
+  /** Ce que coûtent les erreurs ici : le check de la grille, le refus de l'examen ou le vert du Daily. */
+  private errorRule(): ErrorRule {
+    if (this.exam) return { kind: "exam", limit: this.exam.errorLimit };
+    if (this.opts.daily) return { kind: "daily" };
+    return { kind: "grid", max: maxErrors(this.words.length) };
   }
 
   /** Remplit la bulle et les aria-label des pastilles avec les valeurs réelles. */
@@ -2569,12 +2597,16 @@ export class Game {
       this.hudTip = { chip, pinned };
       this.refreshHudTip();
       const kind = chip.dataset.tip;
-      const right = kind === "errors" || (kind === "tokens" && phone());
+      const right = (kind === "errors" || kind === "tokens") && phone();
       bubble.classList.toggle("right", right);
       bubble.hidden = false;
       const hr = hud.getBoundingClientRect();
       const cr = chip.getBoundingClientRect();
-      bubble.style.setProperty("--ax", `${Math.round(cr.left + cr.width / 2 - hr.left)}px`);
+      // La bulle s'ouvre sous sa pastille : décalée si la flèche tomberait hors d'elle
+      const ax = cr.left + cr.width / 2 - hr.left;
+      const left = right ? 0 : Math.max(0, Math.round(ax - bubble.offsetWidth + 24));
+      bubble.style.left = left ? `${left}px` : "";
+      bubble.style.setProperty("--ax", `${Math.round(ax - left)}px`);
       bubble.style.setProperty("--ax-r", `${Math.round(hr.right - (cr.left + cr.width / 2))}px`);
       requestAnimationFrame(() => bubble.classList.add("show"));
       for (const c of chips) c.setAttribute("aria-expanded", String(c === chip));
