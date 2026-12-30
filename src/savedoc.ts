@@ -87,6 +87,7 @@ export function collect(): SaveDoc {
     setup: storedSetup(),
     pending: collectPaused(),
     exams: loadRefusals(),
+    daily: get("daily:v1"),
   });
   if (parsed.status !== "ok") throw new Error("progression illisible");
   return { ...parsed.save, pending: capPaused(parsed.save.pending) };
@@ -116,6 +117,7 @@ export function apply(doc: SaveDoc) {
   writeJson("titles-seen:v1", doc.seen.titles);
   writeJson("ngraph-merged:v1", doc.seen.merges);
   writeJson("notions-full:v1", doc.seen.full);
+  writeJson("daily:v1", doc.daily);
 
   const c = doc.choices;
   const profile = obj(get("profile:v1"));

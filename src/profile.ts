@@ -23,6 +23,7 @@ import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
 import { resetWordHistory } from "./wordhistory";
+import { resetDaily } from "./dailystore";
 import { countReset, resetsAccount, signedIn } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
 import { NAME_MAX, clearLooks, getProfile, setAvatar, setLook, setName, type Profile } from "./profilestore";
@@ -436,6 +437,7 @@ function resetRow() {
       return;
     }
     resetProgress();
+    resetDaily(); // #748
     resetNotions();
     resetGrade();
     resetWordHistory();

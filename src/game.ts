@@ -133,6 +133,8 @@ export interface GameOptions {
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
+  /** #748 Grille du jour (sa puce de techno) : ni ◆ ni bonus de grille finie, 3 aides gratuites puis des lettres offertes. */
+  daily?: HTMLElement;
 }
 
 /** #550 Examen de promotion : la même grille, avec un chrono tenu par exam.ts, sans points ni debugs, et sa propre règle. */
@@ -280,7 +282,7 @@ export class Game {
     this.rules = opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     if (exam) this.rules = { ...this.rules, tokens: 0, check: exam.check === "letter" ? "letter" : "word", penalty: 0 };
     this.tokens = this.rules.tokens;
-    this.root = h("div", { class: exam ? "game exam" : "game" });
+    this.root = h("div", { class: exam ? "game exam" : opts.daily ? "game daily" : "game" });
     this.build();
     this.placeHoles();
   }
@@ -881,9 +883,9 @@ export class Game {
       "div",
       { class: "nav-row" },
       h("a", {
-        href: "#/",
+        href: this.opts.daily ? "#/daily" : "#/",
         class: "back nav-b",
-        "aria-label": "Retour au git graph",
+        "aria-label": this.opts.daily ? "Retour au Daily" : "Retour au git graph",
         onclick: (e: Event) => {
           // #611 En relecture, « ‹ » revient à l'écran de fin, d'où l'on vient
           const back = this.onResult ?? this.exam?.onBack;
@@ -916,6 +918,7 @@ export class Game {
       h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.setupHudTips(hud);
+    if (this.opts.daily) hud.prepend(this.opts.daily);
     if (compact) {
       hud.append(muteButton());
       nav.append(hud);
@@ -939,6 +942,7 @@ export class Game {
     // #443 Les aides, dans la barre de définition : toujours à l'écran, même au-dessus du clavier du téléphone
     this.debug = new DebugMenu({
       linter: this.rules.linter,
+      daily: Boolean(this.opts.daily),
       onLetter: () => this.revealLetter(),
       onLint: () => this.lintCurrent(),
       onWord: () => this.revealWord(),
@@ -1715,7 +1719,7 @@ export class Game {
       const base = wordBase(w.answer.length, this.grid.level);
       pts = Math.round(anyRevealed ? base / 2 : base * this.multiplier());
     }
-    const earned = !this.exam && this.streak >= GOAL && this.seriesReward();
+    const earned = !this.exam && !this.opts.daily && this.streak >= GOAL && this.seriesReward();
     // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé), × le combo (#497)
     const links = mode === "revealed" ? [] : (this.cascade?.links(w) ?? []);
     const linkMult = this.multiplier();
@@ -2006,7 +2010,7 @@ export class Game {
   }
 
   private road() {
-    return this.exam ? null : roadToToken(this.streak, this.comboTokenGiven, this.tokens);
+    return this.exam || this.opts.daily ? null : roadToToken(this.streak, this.comboTokenGiven, this.tokens);
   }
 
   private paintDebugs() {
@@ -2144,6 +2148,14 @@ export class Game {
   /** Paie une aide : les ◆ volent vers `to`, puis l'aide agit. */
   private spend(cost: number, to: HTMLElement, help: () => void) {
     if (this.finished) return;
+    if (this.opts.daily) {
+      // #748 Une lettre ou un mot coûte une aide ; à 0, la lettre reste offerte
+      if (!this.tokens && cost > TOKEN_COST.letter) return;
+      if (!testFlag("infinite-tokens")) this.tokens = Math.max(0, this.tokens - 1);
+      sound.sfx("dbg");
+      help();
+      return this.refreshStats();
+    }
     if (this.tokens < cost) return this.showToast(`<span class="danger">Plus assez de debugs ◆.</span>`);
     const had = this.tokens;
     const paid = testFlag("infinite-tokens") ? 0 : cost;
@@ -2212,6 +2224,7 @@ export class Game {
 
   /** Une lettre offerte est arrivée dans la case pendant le vol : l'aide ne sert plus à rien, le ◆ revient. */
   private refund(cost: number) {
+    if (this.opts.daily) return;
     if (!testFlag("infinite-tokens")) this.tokens = Math.min(TOKEN_CAP, this.tokens + cost);
     this.refreshStats();
   }
@@ -2464,16 +2477,18 @@ export class Game {
     const durationMs = this.elapsedMs();
     this.opts.duel?.stop();
     // Les ◆ gardés sont déjà dans le score ; l'affichage les compte un par un
-    const kept = reducedMotion() ? 0 : this.tokens;
-    if (!this.exam) { this.score += SCORE.delivered; this.inFlight += SCORE.delivered; } // #732 la grille terminée
-    this.score += this.tokens * SCORE.tokenLeft;
+    const kept = reducedMotion() || this.opts.daily ? 0 : this.tokens;
+    if (!this.exam && !this.opts.daily) { this.score += SCORE.delivered; this.inFlight += SCORE.delivered; } // #732 la grille terminée
+    if (!this.opts.daily) this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
     this.inFlight += Math.min(this.score, kept * SCORE.tokenLeft);
     if (kept) endAfter = Math.max(endAfter, CASH_AT_MS + 500 + kept * CASH_STEP_MS + 900); // le total reste lisible un instant
     this.refreshStats();
     const checks = checksOf({ errors: this.errors, mysteryEarly: this.mysteryEarly }, this.words.length);
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
-    this.fx.later(delay, () => this.deployBanner());
+    // #748 Grille du jour : pas d'écran de points, retour à la page Daily après le merge
+    if (this.opts.daily) endAfter = 500;
+    else this.fx.later(delay, () => this.deployBanner());
     const end = () => {
       if (this.showEnd !== end) return;
       this.showEnd = null;

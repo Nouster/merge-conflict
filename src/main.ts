@@ -53,6 +53,10 @@ import { announcement, forgetAfter, keepAfter, keepsAfter } from "./examafter";
 import { examReveal } from "./examnext";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
+import { celebrate, dailyPage, gridFor as dailyGridFor, lockedTechno } from "./daily";
+import { choices, loadDays, markDailySeen, recordDay, saveChoices, today } from "./dailystore";
+import { target as dailyTarget, TECHNOS } from "./dailycore";
+import { logo } from "./dailylogos";
 import { initSound } from "./mute";
 import { loadRunQueue, queueResult } from "./runqueue";
 import { rebaseMessage } from "./runcore";
@@ -106,6 +110,8 @@ function route() {
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
+  else if (location.hash === "#/daily") daily();
+  else if (location.hash.startsWith("#/daily/")) playDaily(location.hash.slice("#/daily/".length));
   else if (location.hash === "#/setup") {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
@@ -330,6 +336,40 @@ function home() {
     // la bulle de l'avatar, après la première grille
 
   }
+}
+
+/** #748 Page Daily : ouverte, son point doré s'éteint pour la journée. */
+function daily() {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Daily · Merge Conflict`;
+  menuMusic();
+  markDailySeen();
+  app.replaceChildren(screenBar("Daily", muteButton(), null), tabBar("#/daily"), dailyPage());
+}
+
+/** #748 La grille du jour d'une des 3 technos proposées : elle compte pour le jour où elle a été ouverte. */
+function playDaily(techno: string) {
+  const days = loadDays(), now = today(), day = dailyTarget(days, now), chosen = choices(now);
+  const lock = lockedTechno(days, chosen);
+  const grid = day && chosen.ids.includes(techno) && (!lock || lock === techno) ? dailyGridFor(days, techno) : undefined;
+  if (!grid || !day) {
+    history.replaceState(null, "", "#/daily");
+    return daily();
+  }
+  saveChoices({ ...chosen, pick: techno, open: techno });
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Daily · Merge Conflict`;
+  const { name, color } = TECHNOS[techno];
+  const chip = h("span", { class: "stat hc dl-chip", role: "img", "aria-label": name, style: `--t: ${color}` }, h("span", { class: "dl-tile" }, logo(techno)), h("span", { class: "dl-nm", "aria-hidden": "true" }, name));
+  game = new Game(grid, (r) => {
+    clearGridSave(grid.id);
+    recordDay(day, { t: techno, g: grid.grid ?? 1, pts: r.score, errors: r.errors, on: now, at: Date.now() });
+    celebrate(day);
+    void requestSync(false);
+    location.hash = "#/daily";
+  }, undefined, { aids: true, resume: true, tokens: 3, branch: `daily/${techno}`, daily: chip });
+  game.mount(app);
+  if (IS_DEVELOP) testGameBar(game, app);
+  seedCells(app);
+  dress(app.querySelector<HTMLElement>(".game") ?? app);
 }
 
 /** Page Notions (#169) : une branche et un niveau à la fois. */

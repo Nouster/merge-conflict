@@ -103,3 +103,19 @@ test("examen de promotion : bouton, consigne, partie, refus et attente", async (
   await expect(page.getByRole("region", { name: /^Examen/ })).toBeVisible();
   await checkScreen(page, info, "examen-attente", { shot: true });
 });
+
+test("daily : la page, une bulle et une grille du jour", async ({ page }, info) => {
+  await quiet(page);
+  await safeAreas(page, info);
+  await page.clock.setFixedTime(new Date(2026, 11, 30, 12));
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:daily:v1", JSON.stringify({ "2026-12-28": { t: "react", g: 1, pts: 2701, errors: 1, on: "2026-12-28", at: 1 } })));
+  await page.goto("./#/daily");
+  await expect(page.locator(".dl-play")).toBeVisible();
+  await checkScreen(page, info, "daily", { shot: true });
+  await page.locator('.dl-wall [data-day="2026-12-28"]').click();
+  await expect(page.locator(".dl-tip")).toBeVisible();
+  await checkScreen(page, info, "daily-bulle", { shot: true });
+  await page.locator(".dl-play").click();
+  await expect(page.locator(".game.daily")).toBeVisible();
+  await checkScreen(page, info, "daily-grille", { shot: true });
+});
