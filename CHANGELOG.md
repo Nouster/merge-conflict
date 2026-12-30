@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Career Line & Cherry-pick
+## v2.6.0 · Career Line & Cherry-pick
 
 - feat: a small "FR" badge now tells you when the expected word is French; all other answers are in English
 - feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does
