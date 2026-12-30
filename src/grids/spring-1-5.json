@@ -412,13 +412,5 @@
       ],
       "fact": "Les dépendances changent rarement, le code souvent : on les range dans des étages séparés."
     }
-  ],
-  "lock": {
-    "word": 25,
-    "keys": [
-      7,
-      9,
-      11
-    ]
-  }
+  ]
 }

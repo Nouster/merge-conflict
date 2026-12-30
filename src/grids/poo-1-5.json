@@ -420,13 +420,5 @@
       ],
       "fact": "Il décrit un modèle avec plusieurs sortes de diagrammes, pas seulement des classes."
     }
-  ],
-  "lock": {
-    "word": 6,
-    "keys": [
-      21,
-      24,
-      22
-    ]
-  }
+  ]
 }

@@ -101,7 +101,7 @@ npm run grids:plan -- <id> --level 1 --notions <réserve> --uses 1
 
 Pour changer un mot ensuite : modifier `words`, puis `npm run grids:place -- <grille>` ([`grilles-croisees.md`](grilles-croisees.md), partie 3).
 
-**Ce qui se règle seul**, sans rien écrire dans le contenu : le mot verrouillé des grilles 3, 4 et 5 du niveau 1 ([`mot-verrouille.md`](mot-verrouille.md)), les deux mots gardés pour les cases spéciales dans les grilles 3 à 5 de chaque niveau, les mots à trous du départ (10, 8 ou 5 selon le niveau), les cases dorées (choisies par `seed`), les cherry-picks.
+**Ce qui se règle seul**, sans rien écrire dans le contenu : les deux mots gardés pour les cases spéciales dans les grilles 3 à 5 de chaque niveau, les mots à trous du départ (10, 8 ou 5 selon le niveau), les cases dorées (choisies par `seed`), les cherry-picks.
 
 ## 5. Écrire les fiches et les extraits d'examen
 

@@ -20,7 +20,7 @@ Vérifiée par `npm run validate` pour chaque grille avec `layout` (constantes `
 | Croisements d'un mot | 6 au plus (dernier palier du barème) |
 | Cases spéciales, grilles 3, 4 et 5 de chaque niveau | 2 mots au moins, à 2 ou 3 croisements, qui ne se croisent pas et ne croisent aucun mot relié à 4 mots ou plus |
 
-Les règles existantes restent : un seul mot de plus de 10 lettres, aucune suite de lettres imprévue, mot verrouillé du niveau 1 ([`mot-verrouille.md`](mot-verrouille.md)).
+Les règles existantes restent : un seul mot de plus de 10 lettres, aucune suite de lettres imprévue.
 
 Pourquoi 19 lignes : à 17, avec une centaine de notions de niveau 1, les grilles restent à 39 ou 41 croisements ; à 19, les 5 passent.
 

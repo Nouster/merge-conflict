@@ -448,13 +448,5 @@
       ],
       "fact": "Certaines cartes anciennes se copient avec un simple lecteur bon marché."
     }
-  ],
-  "lock": {
-    "word": 7,
-    "keys": [
-      24,
-      25,
-      26
-    ]
-  }
+  ]
 }

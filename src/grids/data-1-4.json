@@ -432,12 +432,5 @@
       ],
       "fact": "Le chapeau signale une estimation : confondre y et ŷ, c'est prendre la réponse de l'élève pour le corrigé."
     }
-  ],
-  "lock": {
-    "word": 0,
-    "keys": [
-      19,
-      20
-    ]
-  }
+  ]
 }
