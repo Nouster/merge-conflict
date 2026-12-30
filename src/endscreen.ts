@@ -44,7 +44,7 @@ export interface EndReveal {
 export interface EndPage {
   grid: Grid;
   result: Result;
-  theme: { id: string; color?: string; color2?: string; branch?: string };
+  theme: { id: string; short: string; color?: string; color2?: string; branch?: string };
   branch: string;
   newBest: boolean;
   release?: { from: string; to: string } | null;
@@ -116,7 +116,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   ];
 
   const bar = screenBar(
-    [h("i", { style: `color: ${o.theme.color ?? "var(--info)"}` }, o.theme.id), ` · niv. ${grid.level}`],
+    [h("i", { style: `color: ${o.theme.color ?? "var(--info)"}` }, o.theme.short), " · ", h("span", { class: "wide-only" }, "niveau "), h("span", { class: "narrow-only" }, "niv. "), String(grid.level)],
     muteButton(),
     "#/",
     o.theme.branch,

@@ -227,3 +227,13 @@ test("mouvement réduit : diff et verdict apparaissent d'un coup", async ({ page
   await expect(end.locator(".dl.tot")).toHaveClass(/sh/);
   await expect(end.locator(".dl:not(.tot)").first()).toHaveClass(/sh/);
 });
+
+test("abandonner un duel laisse intacte la partie en pause sur la même grille", async ({ page }) => {
+  const key = "merge-conflict:grid-saves:v1";
+  await page.addInitScript((k) => localStorage.setItem(k, JSON.stringify({ "poo-1": { gardée: true } })), key);
+  await playDuel(page);
+  await expect(page.locator(".ghost-band")).toBeVisible();
+  await page.locator(".hud .abort").click({ delay: 1500 });
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toContain("gardée");
+});

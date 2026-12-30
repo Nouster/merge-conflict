@@ -3,7 +3,6 @@ import { GOAL, TOKEN_CAP } from "./tokencore.ts";
 // #310 Infobulles de la barre du haut : textes et états, sans DOM (testé par node --test).
 
 export const COMBO_LADDER = [1, 1.5, 2, 2.5, 3];
-export const MAX_ERRORS_FOR_CHECK = 2;
 
 const fmt = (m: number) => String(m).replace(".", ",");
 const plural = (n: number, s: string) => `${n} ${s}${n > 1 ? "s" : ""}`;
@@ -44,12 +43,24 @@ export function tokensTip(tokens: number, streak: number, earned: boolean): HudT
   };
 }
 
-export function errorsTip(errors: number): HudTip {
-  const text = errors >= 3 ? "Check max-2-erreurs perdu." : errors === MAX_ERRORS_FOR_CHECK ? "Une de plus et tu perds le check." : "Maximum 2 pour garder le check.";
+export type ErrorRule = { kind: "grid"; max: number } | { kind: "exam"; limit: number } | { kind: "daily" };
+
+/** Les ronds vont jusqu'à la limite du contexte : 2 ou 3 sur une grille, celle de l'examen, 3 verts au Daily. */
+export function errorsTip(errors: number, rule: ErrorRule): HudTip {
+  const max = rule.kind === "grid" ? rule.max : rule.kind === "exam" ? rule.limit : 3;
+  const shown = `${Math.min(errors, max)} sur ${max}. `;
+  let text: string;
+  if (rule.kind === "daily") {
+    text = errors === 0 ? "Sans erreur, la case du jour sera du vert le plus vif." : errors < max ? "Chaque erreur fonce le vert de la case du jour." : "La case du jour sera du vert le plus foncé.";
+  } else if (rule.kind === "exam") {
+    text = shown + (errors >= max ? "Examen refusé." : errors === max - 1 ? "La prochaine refuse l'examen." : `Refusé à la ${max}e erreur.`);
+  } else {
+    text = shown + (errors > max ? `Check max-${max}-erreurs perdu.` : errors === max ? "Une de plus et tu perds le check." : `Maximum ${max} pour garder le check.`);
+  }
   return {
     title: plural(errors, "erreur"),
-    text: `${Math.min(errors, MAX_ERRORS_FOR_CHECK)} sur ${MAX_ERRORS_FOR_CHECK}. ${text}`,
-    pips: [errors >= 1, errors >= 2],
+    text,
+    pips: Array.from({ length: max }, (_, i) => errors > i),
     label: plural(errors, "erreur"),
   };
 }

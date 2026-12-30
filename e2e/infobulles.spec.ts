@@ -43,11 +43,23 @@ test("#310 une seule infobulle à la fois, debugs et erreurs avec leurs textes",
   await page.locator(".hc-err").click();
   await expect(tip(page)).toHaveCount(1);
   await expect(tip(page)).toContainText("0 erreur");
-  await expect(tip(page)).toContainText("Maximum 2 pour garder le check.");
+  await expect(tip(page)).toContainText("Maximum 3 pour garder le check.");
   await expect(page.locator(".hc-tok")).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator(".hc-tok")).not.toHaveAttribute("title", /.+/);
   await expect(page.locator(".hc-err")).not.toHaveAttribute("title", /.+/);
   await page.locator(".hc-err").evaluate((e) => (e as HTMLElement).blur());
   await page.locator(".combo").click();
   await expect(tip(page)).toContainText("Combo ×1");
+});
+
+test("ordinateur : l'infobulle des erreurs s'ouvre sous sa pastille", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  await page.locator(".hc-err").click();
+  await expect(tip(page)).toContainText("Maximum 3 pour garder le check.");
+  await expect(tip(page).locator(".ht-pips i")).toHaveCount(3);
+  const pill = (await page.locator(".hc-err").boundingBox())!;
+  const box = (await tip(page).boundingBox())!;
+  const center = pill.x + pill.width / 2;
+  expect(box.x).toBeLessThanOrEqual(center);
+  expect(box.x + box.width).toBeGreaterThanOrEqual(center);
 });

@@ -119,6 +119,7 @@ export class ExamRun {
       branch: examBranch(i),
       clock: this.clock,
       ring: this.ring,
+      errorLimit: this.rule.errors,
       abort: () => this.lose("abandonné"),
       check: kind === "all" ? "all" : kind === "blind" || kind === "bug" ? "word" : "letter",
       // toujours le même ordre pour une grille : une reprise ne rebat pas les définitions
