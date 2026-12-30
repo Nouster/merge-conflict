@@ -47,7 +47,7 @@ test("la reprise tient aussi après un rechargement de la page", async ({ page }
   expect(await stat(page, "erreurs")).toBe(1);
 });
 
-test("abandonner la grille efface la sauvegarde", async ({ page }) => {
+test("--abort relance la grille sur place et efface la sauvegarde", async ({ page }) => {
   await play(page);
   await page.goto("./#/");
   expect(Object.keys(await saves(page))).toEqual(["poo-1"]);
@@ -55,9 +55,11 @@ test("abandonner la grille efface la sauvegarde", async ({ page }) => {
   await page.goto("./#/poo/1");
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
   await page.locator(".hud .abort").click({ delay: 1500 });
-  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(page.locator(".clue-list li.done")).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/poo\/1$/);
+  expect(await score(page)).toBe(0);
   expect(await saves(page)).toEqual({});
-  await page.goto("./#/poo/1");
+  await page.reload();
   await expect(page.locator(".clue-list li.done")).toHaveCount(0);
   expect(await stat(page, "erreurs")).toBe(0);
 });
@@ -96,4 +98,17 @@ test("grille finie : la sauvegarde disparaît", async ({ page }) => {
   await page.locator("dialog.end").getByRole("link", { name: "Retour aux branches" }).click();
   await page.goto("./#/poo/1");
   await expect(page.locator(".clue-list li.done")).toHaveCount(0); // grille neuve, pas de reprise
+});
+
+test("sortir par la flèche : « grille gardée », seulement si quelque chose a été joué", async ({ page }) => {
+  await open(page, g);
+  const note = page.locator(".kept-msg");
+  await page.locator(".game .back").click();
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(note).toHaveCount(0);
+  await page.goto("./#/poo/1");
+  await typeWord(page, g, words[0], words[0].answer.slice(0, 2));
+  await expect(page.locator(".game .back")).toContainText("Branches");
+  await page.locator(".game .back").click();
+  await expect(note).toHaveText("✓ grille gardée");
 });

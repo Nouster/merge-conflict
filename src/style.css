@@ -2809,3 +2809,23 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
 .lang-hint { position: absolute; z-index: 12; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 92%; margin: 0; padding: .5rem .8rem; border: 1px solid var(--gold); border-radius: 10px; background: #0d1117; color: #e6edf3; font: .8rem var(--mono); pointer-events: none; }
 .lang-hint .h { color: var(--gold); font-weight: 700; }
 @media (pointer: coarse) { .lang-hint { top: auto; bottom: calc(100% + 8px); } }
+
+/* Relancer la grille sur place */
+.cell.rewind { animation: rewind .26s ease-in both; }
+.cell.rewind .letter { animation: rewind-l .26s ease-in both; }
+@keyframes rewind { 0% { background: #58a6ff; } 100% { background: #fff; } }
+@keyframes rewind-l { 0% { color: #fff; } 100% { color: #fff; opacity: 0; transform: translateY(-45%) scale(.5); } }
+/* Ordinateur : « ‹ Branches » ou « ‹ Daily » ; au téléphone, la flèche seule */
+.back.back-to { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; padding: 0 14px 0 12px; border-radius: 10px; }
+.back-n { font: 700 1rem var(--mono); }
+@media (max-width: 600px), (pointer: coarse) {
+  .back.back-to { width: 48px; padding: 0; border-radius: 50%; }
+  .back-n { display: none; }
+  .topbar.compact .back.back-to { width: 40px; }
+}
+@media (max-width: 340px) { .topbar.compact .back.back-to { width: 24px; } }
+.kept-msg { position: fixed; left: 50%; top: calc(76px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 70; margin: 0; padding: 10px 16px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--ours); color: var(--text); font: 700 .88rem var(--mono); white-space: nowrap; pointer-events: none; animation: kept 2.2s both; }
+.kept-msg b { color: var(--ours); }
+@keyframes kept { 0% { opacity: 0; transform: translate(-50%, -8px); } 8%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .cell.rewind, .cell.rewind .letter, .kept-msg { animation: none; } }
+.reduce-motion .kept-msg { animation: none; }

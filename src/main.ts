@@ -364,7 +364,7 @@ function playDaily(techno: string) {
     void requestSync(false);
     location.hash = "#/daily";
     // La grille du jour ne débloque pas de notion : la bulle qui en montre une n'a pas lieu d'être
-  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, branch: `daily/${techno}`, daily: { name, color } });
+  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, restart: route, branch: `daily/${techno}`, daily: { name, color } });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   seedCells(app);
@@ -384,7 +384,7 @@ function play(grid: Grid, ghost?: Ghost) {
   markGridStart(grid.id, grid.theme); // #272 version de départ, pour « release vA → vB » à la fin
   countFirstGrid(); // #593
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
-  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true }) });
+  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true, restart: route }) });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   // #493 Setup : cases, curseur et touches de la partie
