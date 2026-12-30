@@ -2,6 +2,7 @@
 // dans le graph, puis la feuille de résultat (course rejouée, scores, verdict, revanche). La logique pure est dans duelresultcore.ts.
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
+import { button } from "./button";
 import { shareDuel } from "./duel";
 import { verdictOf } from "./duelcore";
 import { GLYPH, firstNews, openResult, raceTimeline, senders, unseenResults, type RaceLane, type SealedResult } from "./duelresultcore";
@@ -117,7 +118,7 @@ export function showDuelResults(graph: HomeGraph) {
       "section",
       { class: `dr-card${n > 1 ? " many" : ""}`, role: "dialog", "aria-label": `Résultat${s} de défi à ouvrir` },
       h("p", {}, h("b", {}, `${n} commit${s} entrant${s}`), " de ", h("span", { class: "dr-them" }, senders(list)), h("small", {}, n > 1 ? "résultats scellés" : `ta grille ${themeOf(list[0].duel.gridId).name} · résultat scellé`)),
-      h("div", { class: "dr-btns" }, h("button", { class: "btn primary", type: "button", onclick: () => void pull(list[0]) }, "git pull"), h("button", { class: "btn", type: "button", onclick: postpone }, "Plus tard")),
+      h("div", { class: "dr-btns" }, button({ model: "primary", text: "git pull", onPress: () => void pull(list[0]) }).el, button({ model: "quiet", text: "Plus tard", onPress: postpone }).el),
     );
     el.addEventListener("keydown", (e) => e.key === "Escape" && postpone());
     document.body.append(el);

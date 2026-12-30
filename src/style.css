@@ -1267,7 +1267,9 @@ html.reduce-motion .gg-bar i.next { transition: none; }
 .update-bar { position: fixed; z-index: 50; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(40rem, calc(100% - 1.5rem)); display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; padding: .7rem .9rem; border-radius: 12px; background: #0c2033; border: 1px solid #1f6feb66; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); font: .85rem/1.45 var(--mono); color: #c9d1d9; animation: update-in .25s ease-out both; }
 /* jamais pendant une partie (grille, examen, duel, git init) : il couvrirait le clavier */
 body:has(#app .game) .update-bar { display: none; }
-.update-bar span { flex: 1; min-width: 14rem; }
+.update-bar > span { flex: 1; min-width: 14rem; }
+.update-bar .mcb { flex: 0 0 auto; width: auto; padding-inline: 18px; }
+@media (max-width: 600px) { .update-bar .mcb { width: 100%; } }
 .update-bar b { color: var(--info); }
 @keyframes update-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 
@@ -1607,7 +1609,6 @@ html.reduce-motion .hf-pr, html.reduce-motion .hf-badge.merged, html.reduce-moti
 .ib-ck .mck { width: 16px; height: 16px; }
 .ib-score { margin: 0; font: .85rem var(--mono); color: var(--muted); }
 .ib-score b { color: var(--text); }
-.ib-main { align-self: flex-start; min-height: 44px; font-family: var(--mono); }
 
 /* Animations réduites : des fondus, pas d'anneau qui pulse */
 html.reduce-motion .gh-term, html.reduce-motion .tip-bubble { animation: hf-fade .3s ease-out both !important; }
@@ -2848,3 +2849,6 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
 }
 @media (prefers-reduced-motion: reduce) { .emb, .emb.hit { transition: none; animation: none; } }
 .reduce-motion .emb, .reduce-motion .emb.hit { transition: none; animation: none; }
+
+.dr-card .dr-btns { flex-direction: column; gap: 4px; }
+.dr-card .dr-btns .mcb-quiet { margin: 0; }

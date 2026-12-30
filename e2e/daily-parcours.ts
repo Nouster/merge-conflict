@@ -84,7 +84,8 @@ export function daily() {
     await expect(page.locator(".dl-tags button img")).toHaveCount(1);
     await expect(page.getByRole("radio")).toHaveCount(0);
     await expect(page.locator(".dl-when")).toHaveText("demain");
-    await expect(page.locator(".tb-done")).toHaveCount(1);
+    await expect(page.locator(".tabbar .tb-done")).toHaveCount(1);
+    await expect(page.locator(".dl-head .tb-done")).toHaveCount(1);
     // jamais de points, de grade ni de notion
     const kept = await page.evaluate(() => ["progress:v1", "points-history:v1", "notions:v1", "word-history:v1"].map((k) => localStorage.getItem(`merge-conflict:${k}`)));
     expect(kept.map((x) => (x === null || x === "[]" || x === "{}" ? null : x))).toEqual([null, null, null, null]);

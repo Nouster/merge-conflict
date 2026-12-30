@@ -1,5 +1,6 @@
 // #174 git init : le tutoriel. Une vraie grille de 5 mots (COMMIT, GIT, BRANCH, HEAD, MERGE), les cases dorées forment INIT.
 // On apprend en jouant : 9 bulles « hint: » pointent l'élément réel au moment où il sert. Impossible de le rater.
+import { homeTile } from "./hometile";
 import { h } from "./dom";
 import { Game } from "./game";
 import { closeBubble, showBubble } from "./tips";
@@ -155,11 +156,13 @@ export function playInit(app: HTMLElement): Game {
       return h("li", { class: "ib-ck" }, c, name);
     };
     const checks = h("ul", { class: "checks ib-checks" }, check("grille-finie", 0), check("max-2-erreurs", 1), check("merge-anticipe", 2));
-    const back = h("button", { class: "btn primary ib-main", type: "button", onclick: () => {
-      overlay.remove();
-      closeBubble();
-      location.hash = "#/";
-    } }, "git checkout main");
+    const back = homeTile({
+      onPress: () => {
+        overlay.remove();
+        closeBubble();
+        location.hash = "#/";
+      },
+    });
     const overlay = h(
       "div",
       { class: "hf-overlay ib-overlay" },
