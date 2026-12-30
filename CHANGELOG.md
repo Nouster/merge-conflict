@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does
 - feat: The final merge is now a fill-the-gaps puzzle: golden letters you found are already placed, you earn up to 3 000 points for guessing the rest and 1 000 for finishing the grid, and leaderboards start over
 - feat: Once the final word is in, you press "Merge pull request" yourself, with the story behind the word and an example to read first
 - fix: Words that did not belong to their branch (such as agile ceremonies in DevOps or Docker terms in Git) have been replaced, the grids concerned were rebuilt, and more than 800 overly general clues now speak about their branch
