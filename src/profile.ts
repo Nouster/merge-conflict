@@ -308,7 +308,7 @@ function settingsCards() {
     card(
       "son",
       "[son]",
-      toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
+      toggle("Ambiance", "Musique lo-fi", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
       toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
     ),
     card(

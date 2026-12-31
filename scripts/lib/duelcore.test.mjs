@@ -107,5 +107,14 @@ test("verdict : victoire au score, défaite, victoire au temps à égalité, ég
 
 test("#382 le message de défi porte le score et la grille", async () => {
   const { challengeText } = await import("../../src/duelcore.ts");
-  assert.equal(challengeText(4610, "POO", 1), "J'ai fait 4610 sur POO niv. 1. Tu me bats ?");
+  assert.equal(challengeText(6480, "Git", 1, 3).replace(/\s/g, " "), "J'ai fait 6 480 sur Git, niveau 1, grille 3. Tu me bats ?");
+});
+
+test("inventaire : jours du calendrier, nuls et duels précédents", async () => {
+  const { relativeDay, draws, moreLabel } = await import("../../src/rankcore.ts");
+  const at = (d, h) => new Date(2026, 11, d, h).getTime();
+  assert.equal(relativeDay(new Date(at(29, 23)).toISOString(), at(30, 8)), "hier");
+  assert.equal(draws({ duels: [{ res: "d" }, { res: "w" }] }), 1);
+  assert.equal(moreLabel(1), "Voir le duel précédent");
+  assert.equal(moreLabel(14), "Voir les 10 duels précédents");
 });

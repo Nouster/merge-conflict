@@ -443,7 +443,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const theme = THEMES.find((t) => t.id === grid.theme);
   const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
   const clientId = sent?.clientId;
-  const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level), out: duelOut }) : null;
+  const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level, grid.grid ?? 1), out: duelOut }) : null;
   challenge?.classList.add("end-challenge");
   // #690 Cette grille ouvre l'examen : annoncé une fois, et pas pendant un duel
   const learned = takeGridNotions(grid.id, grid.theme);

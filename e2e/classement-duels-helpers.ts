@@ -80,7 +80,7 @@ export async function paging(page: Page) {
   const { lb } = await openFromEnd(page, MANY);
   await lb.locator(".lb-rv").click();
   await expect(lb.locator(".lb-du")).toHaveCount(10);
-  await lb.getByRole("button", { name: "Voir les 15 duels précédents" }).click();
+  await lb.getByRole("button", { name: "Voir les 10 duels précédents" }).click();
   await expect(lb.locator(".lb-du")).toHaveCount(20);
   await lb.getByRole("button", { name: "Voir les 5 duels précédents" }).click();
   await expect(lb.locator(".lb-du")).toHaveCount(25);

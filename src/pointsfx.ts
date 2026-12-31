@@ -1,5 +1,6 @@
 // #449 Les points volent vers la pastille score : icônes Git pour un mot, branches dorées au merge final.
 // Calque fixe sur la page : la pastille est dans la barre du haut, collante, même quand la grille défile.
+import { fmtMult } from "./scorecore";
 import { fmtNumber } from "./runcore";
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
@@ -64,7 +65,7 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
   const small = window.innerWidth < 700;
   const size = small ? 23 : 28;
   const xs = from.map((p) => p.x), top = Math.min(...from.map((p) => p.y));
-  const tag = at(h("span", { class: "pfx-tag" }, `+${pts}`, mult > 1 ? h("span", { class: "fx-mult" }, `×${mult}`) : ""), {
+  const tag = at(h("span", { class: "pfx-tag" }, `+${pts}`, mult > 1 ? h("span", { class: "fx-mult" }, `×${fmtMult(mult)}`) : ""), {
     x: (Math.min(...xs) + Math.max(...xs)) / 2,
     y: top - (small ? 32 : 45),
   });

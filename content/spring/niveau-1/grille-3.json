@@ -4,7 +4,7 @@
   "title": "Premier service web",
   "branch": "feat/web",
   "seed": 9,
-  "mystery": {"answer": "REQUEST", "clue": "`@___Mapping` : annotation Spring qui relie une URL à une méthode de contrôleur.", "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page : HTML, images, scripts…"},
+  "mystery": {"answer": "REQUEST", "clue": "`@___Mapping` : annotation Spring qui relie une URL à une méthode de contrôleur.", "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page (HTML, images, scripts…)."},
   "words": [
     {"answer": "SETTING", "clue": "Valeur fixée dans `application.yml`, comme `server.port`, qui adapte Spring Boot", "alt": ["`@Value(\"${app.taux}\")` injecte dans un bean Spring la valeur d'un tel réglage"], "fact": "Spring Boot lit ses réglages dans application.properties ou application.yml."},
     {"answer": "QUERY", "clue": "`@___(\"select u from User u\")` : écrit la requête d'une méthode Spring Data", "alt": ["`___ByExampleExecutor` : interface Spring Data qui cherche d'après un objet modèle"], "fact": "En SQL, l'instruction SELECT sert à lire des lignes d'une table."},

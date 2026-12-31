@@ -221,7 +221,7 @@ test("#605 téléphone : « git log » remplace la jauge et ouvre le panneau des
   await expect(btn).toHaveText("$ git log2");
   // l'anneau de la flamme suit la série : 2 mots sur 5
   await expect(page.locator(".hud .stat.combo")).toHaveAttribute("style", /--fill: ?0\.4/);
-  await expect(page.locator(".hud-msg .cg-msg.show")).toHaveText("combo ×1.5");
+  await expect(page.locator(".hud-msg .cg-msg.show")).toHaveText("combo ×1,5");
   await btn.tap();
   await expect(sheet).toContainText(w2.fact);
   await sheet.locator(".gitshow").first().tap();

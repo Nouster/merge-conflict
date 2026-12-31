@@ -67,7 +67,7 @@ export interface Tip {
 export const INIT_TIPS: Tip[] = [
   { id: "commit", help: "saisie", text: ["Tape le mot au clavier, puis ", ["commit", "k"], " pour le valider. Rien n'est vérifié avant."] },
   { id: "grille", help: "croisement", text: ["Les mots se croisent : le ", ["T", "k"], " de COMMIT est déjà en place dans 2↓."] },
-  { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1.5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
+  { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1,5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
   { id: "conflit", help: "erreur", text: ["Niveau 1 : les lettres fausses passent en ", ["rouge", "r"], ". Corrige et recommite. Une erreur remet le combo à zéro."] },
   { id: "jetons", help: "jetons", text: ["Touche ", ["Debug ◆", "k"], " puis ", ["Lettre", "k"], " : 1 debug ◆ par lettre. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus)."] },
   { id: "merge", help: "merge", text: ["Devine le mot caché dans les cases dorées avec « merge final » : ", ["jusqu'à 3 000 points", "g"], ". Plus il te manque de lettres, plus tu gagnes."] },

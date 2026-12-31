@@ -1,3 +1,4 @@
+import { fmtMult } from "./scorecore";
 import { colorAt } from "./branchcolor";
 import { langBadge } from "./lang";
 import { showLangHint } from "./langhint";
@@ -2878,7 +2879,7 @@ export class Game {
     const name = COMBO_TIERS[this.multiplier()] ?? "";
     this.gauge.tier.textContent = name;
     this.gauge.root.classList.toggle("max", this.multiplier() >= 3);
-    this.gauge.root.setAttribute("aria-label", `Série : ${this.streak} mot${this.streak > 1 ? "s" : ""} d'affilée, combo ×${this.multiplier()}${name ? `, palier ${name}` : ""}`);
+    this.gauge.root.setAttribute("aria-label", `Série : ${this.streak} mot${this.streak > 1 ? "s" : ""} d'affilée, combo ×${fmtMult(this.multiplier())}${name ? `, palier ${name}` : ""}`);
   }
 
   /** Message court à côté de la jauge, qui disparaît tout seul. */
@@ -2899,7 +2900,7 @@ export class Game {
     const val = this.stats.combo;
     const stat = val.parentElement!;
     const apply = () => {
-      val.textContent = `×${this.multiplier()}`;
+      val.textContent = `×${fmtMult(this.multiplier())}`;
       stat.classList.toggle("hot", this.multiplier() > 1);
       this.paintGauge();
       const tier = Object.keys(COMBO_TIERS).map(Number).filter((m) => this.multiplier() >= m).length; // 0 à 4
@@ -2968,7 +2969,7 @@ export class Game {
         this.gauge.tier.classList.remove("pop");
         void this.gauge.tier.offsetWidth;
         this.gauge.tier.classList.add("pop");
-        if (!bonusTold) this.flashGauge(`combo ×${this.multiplier()}`, "up");
+        if (!bonusTold) this.flashGauge(`combo ×${fmtMult(this.multiplier())}`, "up");
         this.emit({ type: "tier", mult: this.multiplier() });
       }, reducedMotion() ? 0 : delay);
     } else apply();

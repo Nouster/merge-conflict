@@ -19,6 +19,9 @@ export const SCORE = {
 /** #497 Points d'un mot de `length` lettres au niveau `level`, avant le combo. */
 export const wordBase = (length: number, level: number) => SCORE.levelBase[Math.min(Math.max(level, 1), SCORE.levelBase.length) - 1] + SCORE.perLetter * length;
 
+/** Un multiplicateur écrit à la française : « 1,5 ». */
+export const fmtMult = (m: number) => String(m).replace(".", ",");
+
 /** #732 Gain du merge final : linéaire, sans combo ; 0 si toutes les lettres sont déjà trouvées. */
 export const guessGain = (missing: number, length: number) => Math.round((SCORE.mysteryGuess * missing) / length);
 
