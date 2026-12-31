@@ -49,7 +49,7 @@ test("#382 défier sur téléphone : feuille de partage avec le score, puis « D
   const score = (await end.locator(".end-challenge .sub").innerText()).replace(" à battre", "").replace(/\s/g, "");
   const { shared, copied } = await sharedBy(page);
   expect(shared).toHaveLength(1);
-  expect(shared[0].text).toBe(`J'ai fait ${score} sur POO niv. 1. Tu me bats ?`);
+  expect(shared[0].text.replace(/\s/g, " ")).toBe(`J'ai fait ${Number(score).toLocaleString("fr-FR").replace(/\s/g, " ")} sur POO, niveau 1, grille 1. Tu me bats ?`);
   expect(shared[0].url).toMatch(/#\/pr\/K7Q2M$/);
   expect(copied).toHaveLength(0);
   const box = await end.locator(".end-challenge").boundingBox();
