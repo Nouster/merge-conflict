@@ -25,8 +25,8 @@ export const escapeHtml = (s: string) =>
 
 /** Texte d'une définition : les passages entre `accents graves` deviennent du code.
  *  #555 Une définition faite d'un seul extrait devient un bloc, sur plusieurs lignes. */
-/** Le trou « ___ » : un trait ; dans la barre de définition, le jeu y écrit les lettres (fillHoles). */
-const HOLE = '<span class="trou" role="img" aria-label="mot à trouver"></span>';
+/** Le trou « ___ » : un trait (le texte reste dans la page, invisible) ; dans la barre de définition, le jeu y écrit les lettres (fillHoles). */
+const HOLE = '<span class="trou" role="img" aria-label="mot à trouver">___</span>';
 
 export const clueHtml = (s: string) => {
   const html = splitBlanks(s).map((p) => escapeHtml(p.text) + (p.blank ? HOLE : "")).join("").replace(/`([^`]+)`/g, "<code>$1</code>");

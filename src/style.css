@@ -2858,8 +2858,8 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
 
 /* Le trou d'une définition : un trait ; rempli, un tiret par lettre */
 .trou { display: inline-block; white-space: nowrap; }
-.trou:empty { width: 2.6ch; height: 1em; margin: 0 .18em -.12em; border-bottom: 3px solid var(--info); border-radius: 1px; }
-.trou:not(:empty) { margin: 0 .2em; color: #fff; font-family: var(--mono); font-weight: 700; }
+.trou:not(:has(i)) { width: 2.6ch; height: 1em; overflow: hidden; color: transparent; line-height: 1em; margin: 0 .18em -.12em; border-bottom: 3px solid var(--info); border-radius: 1px; }
+.trou:has(i) { margin: 0 .2em; color: #fff; font-family: var(--mono); font-weight: 700; }
 .trou i { display: inline-block; width: 1.05ch; margin-right: 2px; line-height: 1.1; font-style: normal; text-align: center; border-bottom: 2px solid var(--info); }
 .trou i:last-child { margin-right: 0; }
 .trou.ok { color: var(--ours); } .trou.ok i { border-color: var(--ours); }
