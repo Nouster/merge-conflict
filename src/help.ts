@@ -2,6 +2,7 @@
 import { chevron } from "./chevron";
 import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
+import { SCORE, wordBase } from "./scorecore";
 import { reducedMotion } from "./fx";
 import { gradeState } from "./grades";
 import { HELP_CHANGE, SEEN_TIPS, loadOnboarding, markRead } from "./onboarding";
@@ -29,8 +30,9 @@ export const hasNew = () => Object.values(THEME_IDS).some((ids) => ids.some(isNe
 const html = (cls: string, s: string) => h("div", { class: cls, html: s });
 const p = (s: string, cls = "gh-t") => h("p", { class: cls, html: s });
 
-const COMBO_ALT =
-  "Combo : 1er mot ×1, 110 points ; 2e ×1,5, 165 ; 3e ×2, 220 ; 4e ×2,5, 275 ; 5e et suivants ×3, 330. Une erreur remet à ×1.";
+/** Les points de la démonstration : un mot de 6 lettres au niveau 1, selon le barème. */
+const COMBO_PTS = SCORE.combo.slice(1).map((m) => Math.round(wordBase(6, 1) * m));
+const COMBO_ALT = `Combo : 1er mot ×1, ${COMBO_PTS[0]} points ; 2e ×1,5, ${COMBO_PTS[1]} ; 3e ×2, ${COMBO_PTS[2]} ; 4e ×2,5, ${COMBO_PTS[3]} ; 5e et suivants ×3, ${COMBO_PTS[4]}. Une erreur remet à ×1.`;
 
 /** La démonstration du combo : elle joue seule, « Revoir » la relance. */
 function combo() {
@@ -39,7 +41,7 @@ function combo() {
       "gx",
       `<div class="gx-st" role="img" aria-label="${COMBO_ALT}">${["×1", "×1,5", "×2", "×2,5", "×3"].map((m) => `<div class="gx-s">${m}</div>`).join("")}</div>
 <div class="gx-l" aria-hidden="true"><span>1er mot</span><span>2e</span><span>3e</span><span>4e</span><span>5e et +</span></div>
-<div class="gx-l gx-pt" aria-hidden="true"><span>+110</span><span>+165</span><span>+220</span><span>+275</span><span>+330</span></div>
+<div class="gx-l gx-pt" aria-hidden="true">${COMBO_PTS.map((n) => `<span>+${n}</span>`).join("")}</div>
 <div class="gx-row"><span>Mot de 6 lettres. Une erreur : retour à ×1.</span><span class="gx-err" aria-hidden="true">✗ erreur</span></div>`,
     );
   let cur = demo();

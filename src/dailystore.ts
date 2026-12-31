@@ -57,9 +57,28 @@ export const dailyDone = () => {
   return target(days, now) === null && Object.values(days).some((d) => d.on === now);
 };
 
+// Jours dont les points ont déjà été vus dans Stats (gain vert depuis la dernière visite)
+const SEEN = "daily-points-seen:v1";
+
+/** Visite de Stats : les jours déjà vus ; ceux de maintenant les remplacent. La toute première fois, seul aujourd'hui est nouveau. */
+export function takeDailySeen(days: DailyDays): Set<string> {
+  const seen = readJson<string[] | null>(SEEN, null) ?? Object.keys(days).filter((k) => days[k].on !== today());
+  writeJson(SEEN, Object.keys(days));
+  return new Set(seen);
+}
+
+/** Avant d'écrire la sauvegarde en ligne : les jours venus d'un autre appareil comptent comme vus. */
+export function syncDailySeen(after: DailyDays) {
+  const seen = readJson<string[] | null>(SEEN, null);
+  if (!seen) return;
+  const local = loadDays();
+  writeJson(SEEN, [...seen, ...Object.keys(after).filter((k) => !local[k])]);
+}
+
 /** git reset --hard. */
 export function resetDaily() {
   writeJson("daily:v1", {});
   writeJson("daily-today:v1", null);
   writeJson("daily-seen:v1", "");
+  writeJson(SEEN, null);
 }

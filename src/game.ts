@@ -509,7 +509,7 @@ export class Game {
 
   /** #273 Remet la grille comme le joueur l'avait laissée, sans animation ni points. */
   private applySave(s: GameSave) {
-    this.score = s.score;
+    this.score = Math.max(0, s.score); // une partie sauvegardée avant le plancher à 0
     this.streak = s.streak;
     this.bestStreak = s.bestStreak;
     this.errors = s.errors;
@@ -1291,6 +1291,7 @@ export class Game {
       if (!this.exam) this.paintSense(w);
       if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
     }
+    this.fitClue();
     this.refreshValidate();
     this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
@@ -1303,6 +1304,16 @@ export class Game {
         side.scrollTop = top - side.clientHeight / 3;
     }
     this.refreshCascade();
+  }
+
+  /** Une définition plus haute que sa zone (petit téléphone) : texte réduit, puis zone agrandie, jamais de défilement caché. */
+  private fitClue() {
+    const el = this.clueBar;
+    el.style.fontSize = el.style.maxHeight = "";
+    const over = () => el.scrollHeight > el.clientHeight + 1;
+    if (!over()) return;
+    for (let size = 0.9; size >= 0.75 && over(); size -= 0.05) el.style.fontSize = `${size}rem`;
+    if (over()) el.style.maxHeight = "none";
   }
 
   /** #653 Sur un croisement, le numéro de la définition devient un sélecteur « 1→ | 2↓ ». */
@@ -1815,7 +1826,7 @@ export class Game {
     this.streak = 0;
     this.topRun = 0;
     this.seriesPaid = false;
-    this.score -= penalty;
+    this.score = Math.max(0, this.score - penalty); // le score ne descend jamais sous 0
     this.refreshStats(delay);
     this.refreshCascade(); // #497 la pastille montre le bonus au nouveau combo
   }
@@ -2529,7 +2540,7 @@ export class Game {
       this.prPending = true;
       this.showPr();
     } else {
-      this.score -= SCORE.mysteryWrong;
+      this.score = Math.max(0, this.score - SCORE.mysteryWrong);
       this.refreshStats();
       sound.sfx("err");
       vibrate([40, 30, 40]);

@@ -2459,6 +2459,8 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
 .st-card .nb-tab:focus-visible, .st-br:focus-visible, .st-go:focus-visible, .st-card .np-more:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
 .st-ic { align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; background: var(--bg); color: var(--c); }
 .st-ic svg { width: 18px; height: 18px; }
+.st-ic .tl { width: 100%; height: 100%; border-radius: inherit; }
+.st-ic .tl img { width: 70%; height: 70%; }
 /* Par grille : toute la ligne d'une branche la déplie */
 .st-item { border-bottom: 1px solid var(--bg3); }
 .st-br { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 6px 4px 6px 0; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
