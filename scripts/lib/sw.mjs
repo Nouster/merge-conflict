@@ -4,8 +4,9 @@
 // - Le site develop vit sous /develop/, dans la portée du site principal : on ne sert que nos propres fichiers.
 
 /** Source du service worker. `files` : chemins relatifs à sa portée ; `version` : identifiant de la build ;
- * `gated` : le site est derrière une connexion (site de test, Cloudflare Access). */
-export function serviceWorker({ files, version, cacheName, gated = false }) {
+ * `gated` : le site est derrière une connexion (site de test, Cloudflare Access) ; `notes` : les lignes de patch note
+ * de cette version, demandées par la page pour annoncer ce qu'apporte la mise à jour (#784). */
+export function serviceWorker({ files, version, cacheName, gated = false, notes = [] }) {
   return `// Généré au build : ne pas modifier.
 const VERSION = ${JSON.stringify(version)};
 const CACHE = ${JSON.stringify(cacheName)} + "-" + VERSION;
@@ -15,6 +16,7 @@ const scope = new URL(self.registration.scope);
 const URLS = new Set(FILES.map((f) => new URL(f, scope).href));
 const HOME = new URL("./", scope).href;
 const GATED = ${JSON.stringify(gated)};
+const NOTES = ${JSON.stringify(notes)};
 
 self.addEventListener("install", (event) => {
   event.waitUntil(install());
@@ -73,6 +75,7 @@ async function activate() {
 
 self.addEventListener("message", (event) => {
   if (event.data === "skip-waiting") self.skipWaiting();
+  if (event.data === "notes") event.ports[0].postMessage(NOTES);
 });
 
 self.addEventListener("fetch", (event) => {
