@@ -19,12 +19,12 @@ test("#143 mauvaise proposition : push refusé dans la saisie, pénalité, les l
   await expect(page.locator(".merge-err")).toHaveText(`! [rejected] (${"Z".repeat(n)}) · −200`);
   await expect(page.locator(".merge-bar .slot").first()).toHaveText("Z");
   await expect(page.locator(".push-bar")).toHaveAttribute("aria-disabled", "true"); // tant que rien ne change
-  expect(await score(page)).toBe(-200);
+  expect(await score(page)).toBe(0); // jamais sous 0
   await page.keyboard.type("Y"); // la correction repart du premier trou
   await expect(page.locator(".merge-bar .slot").first()).toHaveText("Y");
   await expect(page.locator(".push-bar")).toHaveAttribute("aria-disabled", "false");
   await page.keyboard.press("Enter");
-  expect(await score(page)).toBe(-400);
+  expect(await score(page)).toBe(0);
 });
 
 test("bonne proposition avec Entrée : pull request vers main, en attente du joueur", async ({ page }) => {
