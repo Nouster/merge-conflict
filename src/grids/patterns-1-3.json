@@ -440,12 +440,5 @@
       ],
       "fact": "Bertrand Meyer a formulé ce principe en 1988, avant que Robert C. Martin ne l'intègre à SOLID."
     }
-  ],
-  "lock": {
-    "word": 2,
-    "keys": [
-      15,
-      16
-    ]
-  }
+  ]
 }

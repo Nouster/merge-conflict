@@ -432,12 +432,5 @@
       ],
       "fact": "Les navigateurs mettent souvent en cache une redirection 301, donc la corriger demande parfois de vider ce cache."
     }
-  ],
-  "lock": {
-    "word": 0,
-    "keys": [
-      17,
-      18
-    ]
-  }
+  ]
 }

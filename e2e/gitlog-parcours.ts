@@ -31,7 +31,7 @@ export function gitLogTests(phone: boolean) {
 
     if (!phone) {
       // Après un clic, Entrée valide encore le mot de la grille et ne replie pas la carte
-      const next = ordered(g).find((w) => w !== coded && w !== plain && w !== g.words[g.lock?.word ?? -1])!;
+      const next = ordered(g).find((w) => w !== coded && w !== plain)!;
       await typeWord(page, g, next, next.answer);
       await b.click();
       await page.keyboard.press("Enter");

@@ -1,6 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lockErrors, pickLock } from "../../src/lockcore.ts";
 import { CROSSED, composeGrid, composeGrids, crossedErrors, crossedStats, hasLetters, layoutLines, readLayout, savedLayout, specialWords } from "./crossed.mjs";
 import { letterMap, number, pickMysteryCells, rng, validateGrid } from "./grid.mjs";
 import { gridNotions, planBranch, shortages } from "./plan.mjs";
@@ -26,7 +25,6 @@ for (const count of [30, 32, 34])
     const grid = { ...asGrid(res, 1, 5), words, mystery: { answer: "BATEAU", cells: pickMysteryCells(res.width, res.height, words, "BATEAU", 1) } };
     assert.deepEqual(validateGrid(grid), [], "croisements, mots collés, grille d'un seul tenant, merge final");
     assert.deepEqual(crossedErrors(grid), []);
-    assert.deepEqual(lockErrors({ ...grid, lock: pickLock(grid) }), [], "mot verrouillé");
   });
 
 test("même graine, même grille ; autre graine, autre grille", () => {

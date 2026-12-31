@@ -440,12 +440,5 @@
       ],
       "fact": "Elle dépend du contenu : un seul caractère changé modifie toute l'empreinte."
     }
-  ],
-  "lock": {
-    "word": 2,
-    "keys": [
-      19,
-      17
-    ]
-  }
+  ]
 }

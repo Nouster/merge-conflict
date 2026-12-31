@@ -456,12 +456,5 @@
       ],
       "fact": "C'est aussi le début du mot DevOps."
     }
-  ],
-  "lock": {
-    "word": 18,
-    "keys": [
-      1,
-      4
-    ]
-  }
+  ]
 }

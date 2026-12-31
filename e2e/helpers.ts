@@ -50,17 +50,14 @@ export const loadGridK = (theme: string, level: number, k: number): Grid =>
 export const ordered = (g: Grid): Word[] =>
   [...g.words].sort((a, b) => (a.dir === b.dir ? a.number - b.number : a.dir === "across" ? -1 : 1));
 
-/** Ordre de jeu : la liste des indices, le mot verrouillé (#601) en dernier, une fois ses mots-clés trouvés */
+/** Ordre de jeu : la liste des indices. */
+export const playable = ordered;
+
 /** Premier mot sans lettre de départ (#652) ni case dorée (qui a son propre son) : pour compter les frappes ou placer une faute à une case précise. */
 export const unaided = (g: Grid): Word => unaidedAll(g)[0];
 export const unaidedAll = (g: Grid): Word[] => {
   const busy = new Set([...pickHoles(g).cells, ...g.mystery.cells.map((c) => c.join())]);
   return ordered(g).filter((w) => ![...w.answer].some((_, i) => busy.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)));
-};
-
-export const playable = (g: Grid): Word[] => {
-  const locked = g.lock && g.words[g.lock.word];
-  return locked ? [...ordered(g).filter((w) => w !== locked), locked] : ordered(g);
 };
 
 export async function open(page: Page, g: Grid) {

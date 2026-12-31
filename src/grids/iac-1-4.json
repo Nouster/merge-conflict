@@ -420,12 +420,5 @@
       ],
       "fact": "Il ne garantit ni l'arrivée ni l'ordre : l'application doit s'en charger."
     }
-  ],
-  "lock": {
-    "word": 15,
-    "keys": [
-      27,
-      30
-    ]
-  }
+  ]
 }

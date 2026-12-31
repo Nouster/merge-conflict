@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Daily
 
 - feat: The blank in a clue now shows one dash per letter and fills as you type, and can no longer be confused with the underscores of the code
+- feat: Locked words are gone from level 1: every word can be played from the start, and they all count in your cascades
 - fix: Leaderboards count draws, use calendar days, and announce how many older duels really load
 - fix: Combo multipliers are written "×1,5" everywhere
 - fix: A shared challenge now names the grid and formats your score

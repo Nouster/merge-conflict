@@ -8,7 +8,7 @@ const answer = g.mystery.answer;
 /** Résout les mots qui allument des cases dorées, sans finir la grille. */
 async function findSomeGolds(page: Page) {
   const golds = new Set(g.mystery.cells.map(([r, c]) => `${r},${c}`));
-  const word = ordered(g).find((w) => [...w.answer].some((_, i) => golds.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)) && g.lock?.word !== g.words.indexOf(w))!;
+  const word = ordered(g).find((w) => [...w.answer].some((_, i) => golds.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)))!;
   await solveWord(page, g, word);
 }
 

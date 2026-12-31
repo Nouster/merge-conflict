@@ -440,12 +440,5 @@
       ],
       "fact": "Spring Boot DevTools inclut un serveur de rechargement qui rafraîchit le navigateur."
     }
-  ],
-  "lock": {
-    "word": 28,
-    "keys": [
-      11,
-      13
-    ]
-  }
+  ]
 }

@@ -452,13 +452,5 @@
       ],
       "fact": "Sous Linux, ceux sous 1024 demandent des droits particuliers."
     }
-  ],
-  "lock": {
-    "word": 15,
-    "keys": [
-      28,
-      29,
-      31
-    ]
-  }
+  ]
 }

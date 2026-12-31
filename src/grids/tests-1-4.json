@@ -420,12 +420,5 @@
       ],
       "fact": "Tony Hoare a qualifié son invention de la référence nulle d'« erreur à un milliard de dollars »."
     }
-  ],
-  "lock": {
-    "word": 15,
-    "keys": [
-      31,
-      29
-    ]
-  }
+  ]
 }

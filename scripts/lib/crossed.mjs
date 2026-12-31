@@ -2,7 +2,7 @@
 // Recherche locale : on retire quelques mots d'une grille, on complète avec les meilleurs candidats de la réserve, on garde si l'ensemble y gagne.
 // Plusieurs grilles se composent en même temps : elles se partagent les mots, un mot rendu par l'une sert aussitôt à une autre.
 // Le résultat ne dépend que de la graine et du nombre d'essais, jamais de la vitesse de la machine.
-import { crossings, lockSizes, pickLock } from "../../src/lockcore.ts";
+import { crossings } from "../../src/crossings.ts";
 import { LONG_WORD, fillRate, letterMap, rng } from "./grid.mjs";
 
 /** Cible d'une grille croisée, vérifiée par `npm run validate`. */
@@ -16,7 +16,7 @@ export const CROSSED = {
   maxCross: 6, // dernier palier de SCORE.links
   specials: 2, // mots réservés aux cases spéciales, dans les grilles 3 et suivantes de chaque niveau
 };
-/** À partir de ce nombre de croisements, un mot reste libre pour les grandes cascades (docs/mot-verrouille.md). */
+/** À partir de ce nombre de croisements, un mot reste libre pour les grandes cascades. */
 const CASCADE = 4;
 
 /** Mots réservés aux cases spéciales attendus dans cette grille. */
@@ -218,7 +218,7 @@ function complete(s, pool, index, { count, rows, free, wants }, rand, noise) {
 }
 
 /** Note d'une grille : plus elle est haute, mieux c'est. */
-function rate(s, pool, { count, needs, specials, locks, wants }) {
+function rate(s, pool, { count, needs, specials, wants }) {
   const cross = s.placed.map((w) => neighbours(s, pool, w));
   let cells = 0, r0 = Infinity, r1 = 0, c0 = Infinity, c1 = 0;
   const left = new Map(needs);
@@ -251,13 +251,10 @@ function rate(s, pool, { count, needs, specials, locks, wants }) {
   score -= Math.max(0, CROSSED.minCrossings + MARGIN.crossings - links / 2) * WEIGHT.cross;
   score -= (count - s.placed.length) * WEIGHT.missing + Math.max(0, isolated - CROSSED.maxIsolated) * WEIGHT.isolated + missingLetters * WEIGHT.letter;
   score -= Math.max(0, CROSSED.minHubs - hubs, hubs - CROSSED.maxHubs) * WEIGHT.hub + Math.max(0, CROSSED.minStandard - standard) * WEIGHT.standard;
-  if (specials || locks.length) {
+  if (specials) {
     const rank = new Map(s.placed.map((w, i) => [w, i]));
     const ranked = cross.map((own) => own.map((n) => rank.get(n)));
     score -= (specials - specialWords(ranked, specials).length) * WEIGHT.special;
-    // Mot verrouillé du niveau 1 : le nombre de mots clés préféré, sinon le repli, sinon une lourde perte
-    const size = locks.findIndex((n) => ranked.some((own) => own.length === n && own.every((k) => ranked[k].length < CASCADE)));
-    if (locks.length) score -= size < 0 ? WEIGHT.special : size * WEIGHT.cross;
   }
   return score;
 }
@@ -303,7 +300,7 @@ export function composeGrids(words, grids, seed, { maxUses = 1, steps = 3000, ma
     const needs = new Map(), no = new Set(banned);
     for (const ch of mystery) needs.set(ch.charCodeAt(0) - 64, (needs.get(ch.charCodeAt(0) - 64) ?? 0) + 1);
     const allowed = words.flatMap((w, i) => ((w.level ?? 0) > level || no.has(w.answer) || w.answer.length > Math.max(maxRows, CROSSED.maxCols) ? [] : [i]));
-    return { count, rows: maxRows, needs, specials, locks: lockSizes({ level, grid }), allowed, base: words.map((w) => wants.get(w.answer) ?? 0), wants: [], free: [] };
+    return { count, rows: maxRows, needs, specials, allowed, base: words.map((w) => wants.get(w.answer) ?? 0), wants: [], free: [] };
   });
   /** Mots disponibles pour une grille et intérêt de chacun, selon ce que les autres grilles utilisent. */
   const share = (goal, s) => {
@@ -401,10 +398,9 @@ export function hasLetters(grid, answer) {
   return [...answer].every((ch) => { const i = left.indexOf(ch); return i >= 0 && left.splice(i, 1).length > 0; });
 }
 
-/** Tout ce qu'une grille proposée ne respecte pas, mot verrouillé et merge final compris. */
+/** Tout ce qu'une grille proposée ne respecte pas, merge final compris. */
 export function layoutErrors(grid, mystery = "") {
   const errors = crossedErrors(grid);
-  if (lockSizes(grid).length && !pickLock(grid)) errors.push("aucun mot ne peut être verrouillé");
   if (!hasLetters(grid, mystery)) errors.push("il manque des lettres du merge final");
   return errors;
 }
