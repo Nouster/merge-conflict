@@ -81,7 +81,7 @@
       "row": 6,
       "col": 2,
       "answer": "STRCONV",
-      "clue": "Paquet qui convertit entre textes et nombres.",
+      "clue": "Paquet qui passe d'un texte à un nombre et inversement, avec `ParseInt`.",
       "fact": "Il est nettement plus rapide que le paquet `fmt` pour ce travail."
     },
     {

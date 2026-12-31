@@ -110,7 +110,7 @@
       "row": 2,
       "col": 5,
       "answer": "REMOTE",
-      "clue": "Qui est ailleurs que sur sa machine : un dépôt, un cache ou un moteur.",
+      "clue": "Se dit d'un cache de build ou d'un moteur Docker placé sur une autre machine.",
       "alt": [
         "Un backend d'état Terraform est souvent ___."
       ],

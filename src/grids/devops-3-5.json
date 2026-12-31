@@ -80,7 +80,7 @@
       "answer": "PING",
       "clue": "`livenessProbe` naïve : `GET /___`.",
       "alt": [
-        "`___ -c 3 db` : le réseau répond-il ?"
+        "`docker exec api ___ -c 3 db` : le conteneur joint-il l'autre service ?"
       ],
       "fact": "Une réponse « pong » ne prouve pas que la base suit."
     },
@@ -174,7 +174,7 @@
       "row": 10,
       "col": 0,
       "answer": "CHMOD",
-      "clue": "`RUN ___ 600 /root/.ssh/id_ed25519`",
+      "clue": "`COPY --___=755 entrypoint.sh /entrypoint.sh`",
       "alt": [
         "`___ +x gradlew` corrige `Permission denied`."
       ],
@@ -212,7 +212,7 @@
       "answer": "README",
       "clue": "`## Runbook` dans le ___ du service.",
       "alt": [
-        "Fichier d'accueil affiché sur la page principale d'un dépôt GitHub : le ___."
+        "Fichier du dépôt où l'on affiche le badge de la CI : le ___."
       ],
       "fact": "Une commande de démarrage testée en CI ne périme pas."
     },

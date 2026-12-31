@@ -197,7 +197,7 @@
       "row": 12,
       "col": 6,
       "answer": "SCP",
-      "clue": "Commande qui copie un fichier vers un serveur à travers SSH.",
+      "clue": "Commande qui copie l'artefact du build sur un serveur à travers SSH.",
       "alt": [
         "`___ app.jar deploy@srv:/opt/`"
       ],
@@ -293,9 +293,9 @@
       "row": 2,
       "col": 4,
       "answer": "FETCH",
-      "clue": "Télécharger les nouveautés d'un dépôt distant sans toucher à son travail.",
+      "clue": "Commande Git par laquelle le runner télécharge le code avant le build.",
       "alt": [
-        "`git ___ origin` : voir avant de fusionner."
+        "`___-depth: 0` avec `actions/checkout` : récupérer tout l'historique."
       ],
       "fact": "`git pull` enchaîne en réalité ce téléchargement puis une fusion."
     },
@@ -417,9 +417,9 @@
       "row": 14,
       "col": 5,
       "answer": "BLAME",
-      "clue": "Commande Git qui montre qui a écrit chaque ligne d'un fichier.",
+      "clue": "Commande Git qui retrouve, après un incident, le commit d'une ligne fautive.",
       "alt": [
-        "`git ___ app.js` affiche l'auteur et le commit de chaque ligne."
+        "`git ___ deploy.yml` : qui a changé cette ligne du pipeline ?"
       ],
       "fact": "Malgré son nom, elle sert surtout à retrouver le contexte d'un changement."
     },

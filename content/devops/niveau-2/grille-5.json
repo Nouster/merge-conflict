@@ -14,7 +14,7 @@
     {"answer": "INSTALL", "clue": "Phase Maven qui dépose l'artefact dans le dépôt local.", "alt": ["`apt-get ___ -y` en une seule couche avec `update`."], "fact": "Sous `apt-get`, le même mot doit suivre `update` dans le même `RUN`."},
     {"answer": "SILO", "clue": "Cloisonnement d'équipes qui allonge chaque livraison.", "alt": ["Passer un ticket d'un ___ à l'autre fait perdre des jours."], "fact": "La loi de Conway lie l'architecture à l'organisation."},
     {"answer": "SBOM", "clue": "Liste signable de tous les composants d'un livrable.", "alt": ["`syft` en génère une pour une image."], "fact": "Quand une faille sort, elle dit qui est touché."},
-    {"answer": "PREFIX", "clue": "Début commun de variables, comme `TF_VAR_` pour passer des valeurs en CI.", "alt": ["Cache Actions : `restore-keys` retrouve une clé par son ___."], "fact": "Tout ce qui porte ce préfixe finit public dans le bundle."},
+    {"answer": "PREFIX", "clue": "Début commun de variables, comme `TF_VAR_` pour passer des valeurs en CI.", "alt": ["Cache Actions : `restore-keys` retrouve une clé par son ___."], "fact": "Avec Vite, une variable qui commence par `VITE_` finit publique dans le bundle."},
     {"answer": "APT", "clue": "Gestionnaire de paquets Debian, à nettoyer après usage dans une image.", "alt": ["`___-get install --no-install-recommends`"], "fact": "Supprimer `/var/lib/apt/lists` dans la même couche allège l'image."},
     {"answer": "DORA", "clue": "Programme de recherche connu pour ses mesures de la performance de livraison.", "alt": ["Fréquence, délai, échecs, rétablissement, reprises : les mesures ___."], "fact": "Ses études montrent que vitesse et stabilité vont ensemble."},
     {"answer": "CHOWN", "clue": "Changer le propriétaire d'un fichier copié.", "alt": ["`COPY --___=app:app . /app`"], "fact": "Un `RUN chown` séparé duplique les fichiers dans une couche."},
@@ -36,7 +36,7 @@
     {"answer": "MANUAL", "clue": "Qui exige un geste humain avant la prod, à l'inverse du déploiement continu.", "alt": ["La livraison continue garde une décision ___."], "fact": "Le déploiement continu, lui, n'en a aucune."},
     {"answer": "KILL", "clue": "Arrêt forcé par SIGKILL, sans laisser le temps de finir.", "alt": ["`docker ___ web`"], "fact": "`stop` demande d'abord poliment avec SIGTERM."},
     {"answer": "DELIVERY", "clue": "Livraison continue : toujours prêt à déployer, sur décision humaine.", "alt": ["Continuous ___, à distinguer de Continuous Deployment."], "fact": "Le livrable est validé à chaque commit."},
-    {"answer": "TEAM", "clue": "Groupe qui porte un service de bout en bout.", "alt": ["Une ___ de deux pizzas."], "fact": "La règle des deux pizzas est attribuée à Jeff Bezos."},
+    {"answer": "TEAM", "clue": "Groupe qui porte un service de bout en bout.", "alt": ["« Platform ___ » : elle fournit pipelines et outils aux développeurs."], "fact": "La règle des deux pizzas est attribuée à Jeff Bezos."},
     {"answer": "NODE", "clue": "Environnement JavaScript dont l'image officielle existe en variantes slim et alpine.", "alt": ["`FROM ___:22-alpine`"], "fact": "Lancer `node` directement plutôt que `npm` transmet bien les signaux."}
   ],
   "layout": [

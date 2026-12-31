@@ -146,7 +146,7 @@
       "alt": [
         "Cache Actions : `restore-keys` retrouve une clé par son ___."
       ],
-      "fact": "Tout ce qui porte ce préfixe finit public dans le bundle."
+      "fact": "Avec Vite, une variable qui commence par `VITE_` finit publique dans le bundle."
     },
     {
       "number": 17,
@@ -276,7 +276,7 @@
       "answer": "TEAM",
       "clue": "Groupe qui porte un service de bout en bout.",
       "alt": [
-        "Une ___ de deux pizzas."
+        "« Platform ___ » : elle fournit pipelines et outils aux développeurs."
       ],
       "fact": "La règle des deux pizzas est attribuée à Jeff Bezos."
     },

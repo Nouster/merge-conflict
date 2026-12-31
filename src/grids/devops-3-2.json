@@ -138,7 +138,7 @@
       "alt": [
         "`listen: address already in use` : quelle opération sur le port échoue ?"
       ],
-      "fact": "Un port déjà pris produit ce message."
+      "fact": "`address already in use` : un autre programme occupe déjà le port demandé."
     },
     {
       "number": 16,
@@ -196,7 +196,7 @@
       "answer": "DOCS",
       "clue": "`adr/0007-queue.md`, `runbooks/api.md` : quel dossier les range ?",
       "alt": [
-        "Le dossier `___/` du dépôt, publié en site avec ses guides."
+        "Dossier `___/` du dépôt : la CI publie ses guides en site à chaque fusion."
       ],
       "fact": "Une décision d'architecture notée évite de la rediscuter."
     },
@@ -268,7 +268,7 @@
       "answer": "COMMENT",
       "clue": "`# syntax=docker/dockerfile:1` ressemble à un ___.",
       "alt": [
-        "`gh pr ___ 42 --body \"LGTM\"`"
+        "`gh pr ___ 42 --body \"Préversion déployée\"` : la CI prévient les relecteurs."
       ],
       "fact": "Une directive cachée dans ce format modifie le build."
     },
@@ -366,7 +366,7 @@
       "alt": [
         "Couper une alerte pendant une maintenance prévue."
       ],
-      "fact": "Un silence sans date de fin fait oublier le problème."
+      "fact": "`amtool` lui donne une heure par défaut. Trop long, il peut cacher une vraie panne."
     },
     {
       "number": 19,

@@ -203,7 +203,7 @@
     },
     {
       "answer": "VTABLE",
-      "clue": "Table des méthodes d'un objet dont le type est connu à l'exécution.",
+      "clue": "Liste des méthodes d'un objet dont le type est connu à l'exécution.",
       "fact": "En C++, son adresse est dans l'objet. En Rust, elle est dans le pointeur."
     },
     {
@@ -412,7 +412,7 @@
     },
     {
       "answer": "UNSIGNED",
-      "clue": "Se dit d'un entier sans signe, comme `u8`.",
+      "clue": "Se dit d'un entier qui ne peut pas être négatif, comme `u8`.",
       "fact": "En mode debug, passer sous zéro arrête le programme. En release, la valeur fait le tour.",
       "easy": true
     },
