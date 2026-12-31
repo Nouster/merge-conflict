@@ -444,12 +444,5 @@
       ],
       "fact": "Quand les clients signalent la panne avant les alertes, c'est ce délai qui en souffre."
     }
-  ],
-  "lock": {
-    "word": 0,
-    "keys": [
-      18,
-      19
-    ]
-  }
+  ]
 }

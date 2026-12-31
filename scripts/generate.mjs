@@ -6,7 +6,6 @@ import { join } from "node:path";
 import { denseLayout, fillRate, layout, number, pickMysteryCells, validateGrid } from "./lib/grid.mjs";
 import { savedLayout } from "./lib/crossed.mjs";
 import { readContentGrids } from "./lib/content.mjs";
-import { lockErrors, pickLock } from "../src/lockcore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const outDir = join(root, "src", "grids");
@@ -47,9 +46,7 @@ for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContent
       mystery: { ...src.mystery, cells: pickMysteryCells(width, height, words, src.mystery.answer, seed) },
       words,
     };
-    const lock = pickLock(grid);
-    if (lock) grid.lock = lock;
-    const errors = [...validateGrid(grid), ...lockErrors(grid)];
+    const errors = validateGrid(grid);
     if (errors.length) {
       failed = true;
       console.error(`✗ ${id}\n  - ${errors.join("\n  - ")}`);

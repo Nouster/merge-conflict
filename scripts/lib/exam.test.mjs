@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { LAST, thresholds } from "../../src/careercore.ts";
 import { EXAMS, buildExam, codeSpans, countGrid, gradeHeld, nextAttempt, openExamFor, parseExamSave, parseRefusals, refuse, retryLeft, retryNeed, startTime } from "../../src/examcore.ts";
 import { checkCrossword } from "../../src/gridgen.ts";
-import { crossings } from "../../src/lockcore.ts";
+import { crossings } from "../../src/crossings.ts";
 import { canonical, capPaused, emptySave, mergeSaves, parseSaveDoc } from "../../src/synccore.ts";
 
 // #550 Examens de promotion

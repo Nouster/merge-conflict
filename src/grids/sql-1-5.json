@@ -432,13 +432,5 @@
       ],
       "fact": "En français, on écrit SGBD."
     }
-  ],
-  "lock": {
-    "word": 12,
-    "keys": [
-      27,
-      28,
-      31
-    ]
-  }
+  ]
 }

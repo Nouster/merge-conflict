@@ -420,12 +420,5 @@
       ],
       "fact": "Voir le test échouer d'abord prouve qu'il est capable de détecter l'absence du code."
     }
-  ],
-  "lock": {
-    "word": 13,
-    "keys": [
-      27,
-      29
-    ]
-  }
+  ]
 }

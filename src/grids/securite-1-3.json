@@ -432,12 +432,5 @@
       ],
       "fact": "La norme TOTP, qui le calcule à partir de l'heure, est la RFC 6238."
     }
-  ],
-  "lock": {
-    "word": 1,
-    "keys": [
-      17,
-      18
-    ]
-  }
+  ]
 }

@@ -7,7 +7,6 @@ import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
 import { pipeline } from "./pipeline";
 import { Cascade } from "./cascade";
-import { LockedWord, type ConflictMarks } from "./lockedword";
 import { button } from "./button";
 import { almostDone, arrivalPitch, cherryPick, giftsFor, type DepBoard, type Pick } from "./depcore";
 import { DROP_MS, drop, frameWord } from "./dropfx";
@@ -84,6 +83,13 @@ interface Cell {
   mystery: number[]; // positions dans le mot mystère
   el: HTMLElement;
   letterEl: HTMLElement;
+}
+
+/** Cadre rouge et repères du conflit. */
+interface ConflictMarks {
+  frame: HTMLElement;
+  ours: HTMLElement;
+  theirs: HTMLElement;
 }
 
 interface WordState {
@@ -262,7 +268,6 @@ export class Game {
   private subCount!: HTMLElement;
   private circuit?: ReturnType<typeof circuit>; // #463 absent en examen
   private cascade?: Cascade; // #481 absente sans grille
-  private lock?: LockedWord; // #601 docs/mot-verrouille.md, absent en examen
   private topObserver?: ResizeObserver;
   private hudPrev = { score: 0, errors: 0 };
   private live!: HTMLElement;
@@ -543,7 +548,6 @@ export class Game {
     if (s.mysteryFound) for (const c of this.cells.values()) c.golden = c.mystery.length > 0 && c.value === c.answer;
     this.placeHoles();
     for (const c of this.cells.values()) this.paintCell(c);
-    this.lock?.resume();
     // #655 Les mots déjà signalés gardent leur cadre
     for (const i of s.almost ?? []) {
       const w = this.words[i];
@@ -676,7 +680,6 @@ export class Game {
   destroy() {
     this.finaleLayer?.remove();
     this.cascade?.destroy();
-    this.lock?.destroy();
     this.stopDeps();
     window.clearTimeout(this.closeOutTimer);
     window.clearTimeout(this.restartTimer);
@@ -927,7 +930,6 @@ export class Game {
     // Les marqueurs de conflit suivent la grille quand sa taille change (rotation, redimensionnement)
     this.conflictObserver = new ResizeObserver(() => {
       this.words.forEach((w) => this.layoutConflict(w));
-      this.lock?.layout();
       this.cascade?.layout();
     });
     this.conflictObserver.observe(boardWrap);
@@ -963,7 +965,6 @@ export class Game {
         fx: this.fx,
         cells: this.cells,
         words: this.words,
-        skip: (w) => this.lock?.word === w,
         score: this.stats.score,
         mult: () => SCORE.combo[Math.min(this.streak + 1, SCORE.combo.length - 1)],
         typing: () => (getComputedStyle(this.typing).position === "fixed" ? this.typing : null),
@@ -1201,26 +1202,6 @@ export class Game {
       ...(this.logSheet ? [this.logSheet] : []),
     );
     if (this.exam?.prefill) this.prefill(this.exam.prefill);
-    if (g.lock && !this.exam)
-      this.lock = new LockedWord(
-        {
-          root: this.root,
-          fx: this.fx,
-          cells: this.cells,
-          words: this.words,
-          clueBar: this.clueBar,
-          wide: g.grid === 5,
-          current: () => this.current,
-          isLocked: (key) => this.isLocked(key),
-          label: (w) => this.wordLabel(this.words[w.index]),
-          select: (i) => this.selectWord(i),
-          say: (msg) => this.say(msg),
-          placeMarks: (w, marks) => this.placeMarks(this.words[w.index], marks),
-          typing: () => (getComputedStyle(this.typing).position === "fixed" ? this.typing : null),
-          scroller: () => this.scroller(),
-        },
-        g.lock,
-      );
     this.refreshStats();
   }
 
@@ -1285,13 +1266,11 @@ export class Game {
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === shown.index);
     const clue = langBadge(shown.answer) + (order && shown.solved ? `<s class="muted">${clueHtml(shown.clue)}</s>` : clueHtml(shown.clue));
     const focused = this.clueBar.contains(document.activeElement);
-    if (!this.lock?.select(w)) {
-      this.clueBar.innerHTML = this.exam
-        ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(themeShort(shown.theme))}</span>${clue}</span>`
-        : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clue}`;
-      if (!this.exam) this.paintSense(w);
-      if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
-    }
+    this.clueBar.innerHTML = this.exam
+      ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(themeShort(shown.theme))}</span>${clue}</span>`
+      : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clue}`;
+    if (!this.exam) this.paintSense(w);
+    if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
     this.fitClue();
     this.refreshValidate();
     this.keepCellVisible();
@@ -1384,7 +1363,7 @@ export class Game {
 
   /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
   private keepCellVisible() {
-    if (getComputedStyle(this.typing).position !== "fixed" || this.lock?.holdsView) return;
+    if (getComputedStyle(this.typing).position !== "fixed") return;
     const el = this.cells.get(this.current.cell)?.el;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -1421,7 +1400,7 @@ export class Game {
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
-    if ((key === "Enter" || key === " ") && t?.closest?.(".lw-keys, .sense, .log")) return; // le bouton d'un mot clé, de sens ou du git log fait son travail
+    if ((key === "Enter" || key === " ") && t?.closest?.(".sense, .log")) return; // le bouton de sens ou du git log fait son travail
     if (this.merging) return this.mergeKey(e);
     if (this.debug.isOpen) {
       // Panneau ouvert : Entrée, Espace et Tab servent à y choisir ; toute autre touche le ferme et reprend la saisie
@@ -1663,7 +1642,6 @@ export class Game {
       if (!this.opts.autoNext) return;
       this.nextWord(1);
     }
-    if (this.refused()) return;
     let key = this.current.cell;
     if (this.isLocked(key)) {
       // Case déjà validée : si on retape sa lettre, on avance ; sinon on écrit dans la prochaine case libre du mot
@@ -1699,7 +1677,6 @@ export class Game {
     }
     if (this.cardPending) return;
     this.hideConfusion();
-    if (this.refused()) return;
     sound.sfx("erase");
     const key = this.current.cell;
     const cell = this.cells.get(key)!;
@@ -1732,14 +1709,6 @@ export class Game {
     cell.el.classList.toggle("gift", !!cell.gift);
     cell.el.classList.toggle("given", !!cell.given);
     cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
-    if (this.lock?.word.cells.includes(cell.key)) this.lock.paint();
-  }
-
-  /** #601 Mot encore verrouillé : ni lettre, ni commit, ni aide, et rien ne se paie. */
-  private refused() {
-    if (!this.lock?.closed(this.words[this.current.word])) return false;
-    this.lock.refuse();
-    return true;
   }
 
   private afterChange(_cell: Cell) {
@@ -1757,7 +1726,7 @@ export class Game {
     if (!this.validateBtn) return;
     this.refreshGold();
     const w = this.words[this.current.word];
-    const ready = this.exam?.check === "all" ? [...this.cells.values()].every((c) => c.value) : !w.solved && !this.lock?.closed(w) && this.isFull(w);
+    const ready = this.exam?.check === "all" ? [...this.cells.values()].every((c) => c.value) : !w.solved && this.isFull(w);
     this.validateBtn.classList.toggle("ready", ready);
     this.root.querySelector(".key.enter")?.classList.toggle("ready", ready);
   }
@@ -1770,7 +1739,6 @@ export class Game {
     if (this.exam?.check === "all") return this.commitAll();
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
-    if (this.refused()) return;
     const cells = w.cells.map((c) => this.cells.get(c)!);
     const missing = cells.filter((c) => !c.value).length;
     if (missing) return this.showToast(`Complète le mot avant de le commit (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
@@ -1780,7 +1748,6 @@ export class Game {
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
     window.clearTimeout(this.closeOutTimer); // le résultat du commit passe avant le rappel
-    if (this.lock?.word === w) this.lock.cut(); // libéré puis faux avant la fin de l'explosion : la place est au nouveau conflit
     const label = this.wordLabel(w);
     const penalty = this.rules.penalty;
     if (this.rules.check === "letter") {
@@ -1876,11 +1843,8 @@ export class Game {
     w.clueEl?.classList.add("done");
     this.commit(w, pts + linkPts); // le git log montre les points réellement gagnés, cascade comprise
     this.pipe?.set(this.words.filter((x) => x.solved).length, true);
-    const freed = this.lock?.word === w;
-    this.resolveConflict(w, freed);
+    this.resolveConflict(w);
     const end = this.pipeline(w, -1, pts);
-    if (freed) this.lock!.join(end);
-    const lockNews = this.lock?.found(w, !reducedMotion());
     // #144 L'icône merge remplace le ✓ de la pipeline, case par case, et reste dans le coin
     const still = reducedMotion();
     w.cells.forEach((key, i) => this.mergeIcon(this.cells.get(key)!, still ? null : i * STEP + RUN - 40));
@@ -1915,7 +1879,6 @@ export class Game {
       this.closeOut();
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
-    if (lockNews) this.say(`${this.live.textContent} ${lockNews}`);
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
   }
 
@@ -1936,7 +1899,7 @@ export class Game {
       if (!this.root.isConnected) return;
       if (this.frozen || this.cardPending || this.gifting.size || (this.cascade?.wait() ?? 0) > 0) return this.closeOut();
       const left = this.uncommitted();
-      const next = left.find((w) => !this.lock?.closed(w));
+      const next = left[0];
       if (!next) return;
       if (this.mysteryFound && left.every((w) => w.cells.every((c) => this.isLocked(c)))) {
         this.selectWord(next.index);
@@ -2019,11 +1982,9 @@ export class Game {
     if (helped || !this.opts.aids) return 0;
     this.quietUntil = performance.now() + (still ? 0 : cascadeMs);
     const count = giftsFor(this.streak), speed = count > 1 ? 1 : CHERRY_SPEED;
-    const { lock } = this.grid;
-    const locked = lock && this.lock?.closed(this.words[lock.word]) ? [lock.word, ...lock.keys] : [];
     const served: WordState[] = [];
     for (let i = 0; i < count; i++) {
-      const pick = cherryPick<WordState>(w, this.words, ficheData(w.theme, w.answer)?.voirAussi ?? [], this.board, (x) => locked.includes(x.index) || served.includes(x));
+      const pick = cherryPick<WordState>(w, this.words, ficheData(w.theme, w.answer)?.voirAussi ?? [], this.board, (x) => served.includes(x));
       if (!pick) break;
       served.push(pick.word);
       this.cherry(w, pick, still ? 0 : CHERRY_AT + (i * LAND_MS) / speed, still, speed, arrivalPitch(this.streak, i));
@@ -2098,6 +2059,7 @@ export class Game {
 
   /** La case servie est hors de l'écran : une pastille le dit et permet d'y aller, la vue ne bouge pas seule. */
   private offScreenChip(word: WordState, cell: Cell, ref: string) {
+    if (this.finished) return; // la pastille couvrirait les boutons de fin
     const r = cell.el.getBoundingClientRect();
     const { top, bottom } = this.playZone();
     const above = r.top < top;
@@ -2250,15 +2212,14 @@ export class Game {
     theirs.style.top = `${clampY(box.bottom + 2, theirs)}px`;
   }
 
-  /** `quiet` : sans « ✓ resolved » (#601 le mot libéré a le sien). */
-  private resolveConflict(w: WordState, quiet = false) {
+  private resolveConflict(w: WordState) {
     const c = w.conflict;
     if (!c) return;
     w.conflict = undefined;
     c.pill.textContent = "✓ resolved";
     c.pill.classList.add("ok");
     w.clueEl?.classList.remove("conflict");
-    if (quiet || reducedMotion()) {
+    if (reducedMotion()) {
       c.frame.remove(); c.ours.remove(); c.theirs.remove();
       return;
     }
@@ -2310,7 +2271,7 @@ export class Game {
     this.settleHelp();
     if (this.finished || this.frozen) return;
     const from = this.current.word;
-    const w = [...this.words.slice(from), ...this.words.slice(0, from)].find((x) => !x.solved && !this.lock?.closed(x));
+    const w = [...this.words.slice(from), ...this.words.slice(0, from)].find((x) => !x.solved);
     if (!w) return;
     for (const key of w.cells) {
       const c = this.cells.get(key)!;
@@ -2332,7 +2293,6 @@ export class Game {
   /** Aide « Lettre » ; aussi appelé par le tutoriel git init. */
   revealLetter() {
     this.settleHelp();
-    if (this.refused()) return;
     const cell = this.cells.get(this.current.cell)!;
     if (this.isLocked(cell.key)) return this.showToast("Cette case est déjà validée : sélectionne-en une autre.");
     this.spend(TOKEN_COST.letter, cell.el, () => this.putLetter(cell));
@@ -2360,7 +2320,7 @@ export class Game {
   /** #443 Linter : juste ou faux sur les lettres tapées, sans erreur comptée ni combo cassé. */
   private lintCurrent() {
     this.settleHelp();
-    if (this.finished || this.refused()) return;
+    if (this.finished) return;
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     if (!this.typedCells(w).length) return this.showToast("Remplis au moins une lettre avant de linter.");
@@ -2390,7 +2350,6 @@ export class Game {
 
   private revealWord() {
     this.settleHelp();
-    if (this.refused()) return;
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     this.spend(TOKEN_COST.word, this.cells.get(w.cells[0])!.el, () => this.fillWord(w));
@@ -2604,6 +2563,7 @@ export class Game {
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.closeMerge();
     this.finished = true;
+    this.depChip?.remove();
     const durationMs = this.elapsedMs();
     this.opts.duel?.stop();
     // Les ◆ gardés sont déjà dans le score ; l'affichage les compte un par un

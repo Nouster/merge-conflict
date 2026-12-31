@@ -23,15 +23,17 @@ test("toutes les grilles : le bon nombre de mots, aux bonnes places, sans case i
     const { words, cells } = pickHoles(g);
     assert.equal(words.length, holeWords(g), `${g.id} : nombre de mots à trous`);
     const gold = g.mystery.cells.map(([r, c]) => `${r},${c}`);
-    const closed = g.lock ? [g.lock.word, ...g.lock.keys].flatMap((i) => cellsOf(g.words[i])) : [];
     const paired = g.words.filter((w) => w.confusion).flatMap(cellsOf);
     for (const c of cells) {
       assert.ok(!paired.includes(c), `${g.id} : lettre donnée à un mot à ne pas confondre`);
       assert.ok(!gold.includes(c), `${g.id} : case dorée donnée`);
-      assert.ok(!closed.includes(c), `${g.id} : lettre donnée au mot verrouillé ou à ses clés`);
       assert.ok(words.some((i) => holePattern(g.words[i].answer.length).includes(cellsOf(g.words[i]).indexOf(c))), `${g.id} : lettre hors motif`);
     }
     for (const w of g.words) assert.ok(cellsOf(w).filter((c) => !cells.includes(c)).length >= 2, `${g.id} : un mot presque fini au départ`);
     assert.deepEqual(pickHoles(g), { words, cells }, `${g.id} : toujours les mêmes`);
   }
+});
+
+test("aucune grille n'a de mot verrouillé", () => {
+  for (const g of grids) assert.equal("lock" in g, false, g.id);
 });

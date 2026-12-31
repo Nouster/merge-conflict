@@ -448,12 +448,5 @@
       ],
       "fact": "Pour obtenir la dernière ligne, on inverse le tri et on en garde une."
     }
-  ],
-  "lock": {
-    "word": 8,
-    "keys": [
-      25,
-      21
-    ]
-  }
+  ]
 }

@@ -420,12 +420,5 @@
       ],
       "fact": "Depuis Java 7, il peut fermer les ressources tout seul."
     }
-  ],
-  "lock": {
-    "word": 14,
-    "keys": [
-      30,
-      29
-    ]
-  }
+  ]
 }

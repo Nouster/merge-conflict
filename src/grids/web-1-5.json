@@ -424,13 +424,5 @@
       ],
       "fact": "Sur un tableau vide, pop() renvoie undefined sans lever d'erreur."
     }
-  ],
-  "lock": {
-    "word": 8,
-    "keys": [
-      22,
-      24,
-      23
-    ]
-  }
+  ]
 }

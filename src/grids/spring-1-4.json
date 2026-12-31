@@ -416,12 +416,5 @@
       ],
       "fact": "Sans profil déclaré, Spring Boot utilise le profil default."
     }
-  ],
-  "lock": {
-    "word": 14,
-    "keys": [
-      1,
-      3
-    ]
-  }
+  ]
 }
