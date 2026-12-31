@@ -91,7 +91,7 @@
       "col": 4,
       "answer": "WHEEL",
       "clue": "Format de paquet déjà construit, extension `.whl`.",
-      "fact": "C'est une archive ZIP. Son nom évoque la meule de fromage, à cause du sketch qui a nommé PyPI."
+      "fact": "C'est une archive ZIP. Son nom évoque une meule, car PyPI est surnommé « Cheese Shop »."
     },
     {
       "number": 12,
@@ -136,7 +136,7 @@
       "col": 10,
       "answer": "SCIPY",
       "clue": "Bibliothèque scientifique : intégrales, optimisation, signal.",
-      "fact": "Elle réutilise des routines Fortran écrites il y a plusieurs dizaines d'années."
+      "fact": "Ses vieilles routines Fortran ont été réécrites en C, un chantier terminé en 2026."
     },
     {
       "number": 5,

@@ -105,7 +105,7 @@
       "col": 2,
       "answer": "ARTISAN",
       "clue": "Outil en ligne de commande de Laravel : `php ___ migrate`.",
-      "fact": "Elle peut aussi générer le squelette d'une classe, avec ses sous-commandes `make`."
+      "fact": "Il peut aussi générer le squelette d'une classe, avec ses sous-commandes `make`."
     },
     {
       "number": 1,

@@ -66,9 +66,9 @@
       "row": 0,
       "col": 4,
       "answer": "APACHE",
-      "clue": "Serveur web historique, `httpd`.",
+      "clue": "Serveur web historique, dont l'image Docker officielle s'appelle `httpd`.",
       "alt": [
-        "Son nom est aussi celui d'une fondation open source."
+        "Concurrent de Nginx : `FROM httpd:2.4` met ce serveur en conteneur."
       ],
       "fact": "Il a longtemps été le serveur web le plus utilisé au monde."
     },
@@ -102,7 +102,7 @@
       "row": 3,
       "col": 3,
       "answer": "COMMIT",
-      "clue": "Enregistrement d'un état du projet, avec auteur et date.",
+      "clue": "Enregistrement Git qui, une fois poussé sur le dépôt, déclenche la CI.",
       "alt": [
         "`git ___ -m \"ci: cache\"`"
       ],
@@ -188,7 +188,7 @@
       "answer": "START",
       "clue": "Commande Docker qui relance un conteneur arrêté.",
       "alt": [
-        "`npm ___` lance l'application."
+        "`systemctl ___ nginx` : lancer un service sur le serveur."
       ],
       "fact": "`docker run` crée un nouveau conteneur, celui-ci en reprend un existant."
     },
@@ -212,7 +212,7 @@
       "answer": "PACKAGE",
       "clue": "Phase Maven qui produit le JAR ou le WAR.",
       "alt": [
-        "`npm` installe ce que décrit un fichier `___.json`."
+        "`mvn ___ -DskipTests` dans un Dockerfile : produire le JAR sans lancer les tests."
       ],
       "fact": "Les tests unitaires ont déjà tourné quand elle s'exécute."
     },
@@ -222,7 +222,7 @@
       "row": 13,
       "col": 3,
       "answer": "MANUAL",
-      "clue": "Qui attend un clic humain avant de s'exécuter.",
+      "clue": "Se dit d'un job qui attend un clic humain avant de s'exécuter.",
       "alt": [
         "`when: ___` dans GitLab CI."
       ],
@@ -234,9 +234,9 @@
       "row": 15,
       "col": 0,
       "answer": "ISSUE",
-      "clue": "Fiche ouverte sur la forge pour signaler un défaut avant de le corriger.",
+      "clue": "Ticket GitHub que le pipeline peut ouvrir tout seul quand un build échoue.",
       "alt": [
-        "`Closes #12` dans la PR la referme à la fusion."
+        "`gh ___ create` : le job ouvre un ticket quand le build de nuit échoue."
       ],
       "fact": "On peut proposer des formulaires pour la remplir correctement."
     },
@@ -270,9 +270,9 @@
       "row": 18,
       "col": 7,
       "answer": "REVERT",
-      "clue": "Commande Git qui crée un commit inverse pour annuler un autre.",
+      "clue": "Commande Git qui annule, par un commit inverse, la version qui a cassé la prod.",
       "alt": [
-        "`git ___ a1b2c3`"
+        "`git ___ a1b2c3` puis push : la CI redéploie le code d'avant."
       ],
       "fact": "Contrairement à un reset, elle ne réécrit pas l'historique partagé."
     },
@@ -342,11 +342,11 @@
       "row": 5,
       "col": 3,
       "answer": "NEEDS",
-      "clue": "Mot-clé qui ordonne les jobs : `___: build` attend la fin de ce job.",
+      "clue": "Clé GitHub Actions qui enchaîne des jobs, sinon lancés tous en parallèle.",
       "alt": [
         "Sorties d'un job précédent : `${{ ___.build.outputs.tag }}`."
       ],
-      "fact": "Sans cette clé, les jobs d'un workflow GitHub Actions démarrent en parallèle."
+      "fact": "Avec une liste comme `[build, test]`, le job attend que tous aient réussi."
     },
     {
       "number": 12,
@@ -356,7 +356,7 @@
       "answer": "TRUST",
       "clue": "La confiance entre équipes, socle de la culture DevOps.",
       "alt": [
-        "___ but verify : faire confiance, mais vérifier."
+        "Rôle AWS pour la CI : sa « ___ policy » dit quel dépôt peut l'endosser."
       ],
       "fact": "Sans elle, les erreurs sont cachées au lieu d'être discutées."
     },
@@ -368,7 +368,7 @@
       "answer": "INSTALL",
       "clue": "Phase Maven qui copie le paquet dans le dépôt local `~/.m2`.",
       "alt": [
-        "`npm ___ lodash` ajoute une dépendance."
+        "`helm ___ web ./chart` : déployer un chart dans le cluster."
       ],
       "fact": "Les autres projets de la machine peuvent ensuite l'utiliser."
     },
@@ -382,7 +382,7 @@
       "alt": [
         "12 facteurs, « Admin ___es » : les tâches ponctuelles comme une migration."
       ],
-      "fact": "Un conteneur ne vit que tant que son processus principal tourne."
+      "fact": "Vu de l'hôte, ce PID 1 est un programme ordinaire, avec un autre numéro."
     },
     {
       "number": 20,
@@ -416,7 +416,7 @@
       "answer": "INDENT",
       "clue": "Décalage en début de ligne qui structure un fichier YAML.",
       "alt": [
-        "Deux espaces de plus : un niveau de plus. En anglais."
+        "Deux espaces de trop dans un workflow YAML, et la clé change de parent. En anglais."
       ],
       "fact": "YAML interdit les tabulations pour ce décalage."
     },
@@ -452,7 +452,7 @@
       "answer": "DEV",
       "clue": "Environnement de travail où le code naît, avant les autres.",
       "alt": [
-        "`npm run ___` lance souvent le serveur local."
+        "`environment: ___` : la première cible du pipeline, avant staging et prod."
       ],
       "fact": "C'est aussi le début du mot DevOps."
     }

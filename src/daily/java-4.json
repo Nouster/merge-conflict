@@ -54,7 +54,7 @@
       "row": 0,
       "col": 3,
       "answer": "JAVADOC",
-      "clue": "Documentation générée à partir des commentaires `/** */`.",
+      "clue": "Pages de référence générées à partir des commentaires `/** */`.",
       "fact": "Celle du JDK lui-même est produite avec cet outil."
     },
     {

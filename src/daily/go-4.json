@@ -104,7 +104,7 @@
       "col": 6,
       "answer": "MAKE",
       "clue": "Fonction qui prépare un slice, une map ou un canal.",
-      "fact": "Sa voisine `new` ne fait que réserver une valeur zéro et renvoyer son adresse."
+      "fact": "Sa voisine `new` crée une variable et renvoie son adresse, pas la valeur elle-même."
     },
     {
       "number": 13,

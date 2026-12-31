@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Le **MTTR** (Mean Time To Restore) est le **temps moyen pour rétablir** le service après une panne. C'est l'une des quatre métriques DORA.
+Le **MTTR** (Mean Time To Restore) est le **temps moyen pour rétablir** le service après une panne. Ancienne métrique DORA, il y a été remplacé par le temps de reprise après un déploiement raté.
 
 ## Analogie
 

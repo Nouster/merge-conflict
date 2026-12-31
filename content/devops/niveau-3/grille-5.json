@@ -11,7 +11,7 @@
     {"answer": "FREEZE", "clue": "`deploy: ___ 20/12 → 02/01`", "alt": ["Gel des livraisons pendant les soldes : code ___."], "fact": "Il faut prévoir quand même les correctifs urgents."},
     {"answer": "MINIFY", "clue": "`esbuild app.js --bundle --___` : le job produit un fichier compact pour la prod.", "alt": ["`build.___: true` dans la config Vite, avant le déploiement."], "fact": "Les source maps restent utiles pour lire les erreurs."},
     {"answer": "EPHEMERAL", "clue": "`emptyDir: {}` : un stockage ___.", "alt": ["`kubectl debug` ajoute un conteneur ___."], "fact": "Il disparaît avec le pod."},
-    {"answer": "README", "clue": "`## Runbook` dans le ___ du service.", "alt": ["Fichier d'accueil affiché sur la page principale d'un dépôt GitHub : le ___."], "fact": "Une commande de démarrage testée en CI ne périme pas."},
+    {"answer": "README", "clue": "`## Runbook` dans le ___ du service.", "alt": ["Fichier du dépôt où l'on affiche le badge de la CI : le ___."], "fact": "Une commande de démarrage testée en CI ne périme pas."},
     {"answer": "EXPORTER", "clue": "`node____:9100/metrics`", "alt": ["Composant qui expose les métriques d'un tiers à Prometheus."], "fact": "Il traduit les statistiques d'une base ou d'un serveur."},
     {"answer": "SCRAPE", "clue": "`____interval: 15s`", "alt": ["`up == 0` : la ___ de la cible a échoué. En anglais."], "fact": "Prometheus marque la cible à zéro quand il ne la joint pas."},
     {"answer": "SHARING", "clue": "`git subtree` ou bibliothèque de pipeline commune : quel principe DevOps ?", "alt": ["Le S de CALMS."], "fact": "Les bibliothèques communes évitent cent copies divergentes."},
@@ -36,8 +36,8 @@
     {"answer": "PAGES", "clue": "`actions/deploy-___@v4`", "alt": ["`environment: name: github-___`"], "fact": "Le site publié est statique."},
     {"answer": "CHECKSUM", "clue": "`sha256sum -c app.jar.sha256` vérifie quoi ?", "alt": ["`___/config` en annotation force le redémarrage quand la config change."], "fact": "Comparer avant d'installer évite un fichier abîmé ou remplacé."},
     {"answer": "FACTOR", "clue": "The Twelve-___ App.", "alt": ["« III. Config » : quel terme numérote ces règles ? En anglais."], "fact": "Cette méthode vient d'Heroku."},
-    {"answer": "PING", "clue": "`livenessProbe` naïve : `GET /___`.", "alt": ["`___ -c 3 db` : le réseau répond-il ?"], "fact": "Une réponse « pong » ne prouve pas que la base suit."},
-    {"answer": "CHMOD", "clue": "`RUN ___ 600 /root/.ssh/id_ed25519`", "alt": ["`___ +x gradlew` corrige `Permission denied`."], "fact": "Git garde le droit d'exécution d'un fichier."}
+    {"answer": "PING", "clue": "`livenessProbe` naïve : `GET /___`.", "alt": ["`docker exec api ___ -c 3 db` : le conteneur joint-il l'autre service ?"], "fact": "Une réponse « pong » ne prouve pas que la base suit."},
+    {"answer": "CHMOD", "clue": "`COPY --___=755 entrypoint.sh /entrypoint.sh`", "alt": ["`___ +x gradlew` corrige `Permission denied`."], "fact": "Git garde le droit d'exécution d'un fichier."}
   ],
   "layout": [
     "12 5 down SERIES",

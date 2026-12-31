@@ -102,7 +102,7 @@
       "alt": [
         "`on:` liste ceux qui lancent la chaîne."
       ],
-      "fact": "Le même fichier peut réagir à plusieurs de ces déclencheurs."
+      "fact": "`workflow_dispatch` en est un aussi : il ajoute un bouton pour lancer le run."
     },
     {
       "number": 10,
@@ -148,7 +148,7 @@
       "answer": "STATUS",
       "clue": "État affiché d'un run : en attente, en cours, réussi ou échoué.",
       "alt": [
-        "`git ___` montre les fichiers modifiés."
+        "`kubectl rollout ___ deployment/web` : suivre un déploiement en cours."
       ],
       "fact": "Une branche protégée peut exiger qu'il soit vert avant de fusionner."
     },
@@ -170,9 +170,9 @@
       "row": 10,
       "col": 2,
       "answer": "APT",
-      "clue": "Gestionnaire de paquets de Debian et Ubuntu.",
+      "clue": "Gestionnaire de paquets d'une image Debian ou Ubuntu, appelé dans un `RUN`.",
       "alt": [
-        "`sudo ___ install curl`"
+        "`RUN ___-get install -y curl` : ajouter un outil à l'image Docker."
       ],
       "fact": "Il résout seul les dépendances entre paquets."
     },
@@ -182,11 +182,11 @@
       "row": 11,
       "col": 7,
       "answer": "ISSUE",
-      "clue": "Ticket d'un dépôt pour un bug ou une idée.",
+      "clue": "Ticket du dépôt où l'on suit une action décidée après un incident.",
       "alt": [
-        "`Closes #12` la ferme à la fusion."
+        "`on: ___s` : un workflow qui se lance à l'ouverture d'un ticket."
       ],
-      "fact": "On peut proposer des formulaires pour la remplir correctement."
+      "fact": "Un workflow peut en ouvrir une tout seul quand un scan trouve une faille."
     },
     {
       "number": 21,
@@ -208,7 +208,7 @@
       "answer": "HOST",
       "clue": "Machine qui fait tourner des services ou des conteneurs.",
       "alt": [
-        "`-H` ou `ssh user@___` : on désigne cette machine."
+        "`docker -H ssh://user@___` : piloter le moteur de cette machine."
       ],
       "fact": "Plusieurs conteneurs d'un même hôte partagent son noyau."
     },
@@ -256,9 +256,9 @@
       "answer": "CONTEXT",
       "clue": "Objet d'Actions qui donne des informations : `github`, `env`.",
       "alt": [
-        "`docker build .` : le `.` désigne ce « build ___ »."
+        "`${{ github.ref }}` lit une valeur de l'objet `github`, un ___ du workflow."
       ],
-      "fact": "`.dockerignore` sert à l'alléger."
+      "fact": "Dans Actions, `github` donne la branche, le commit et l'auteur du run."
     },
     {
       "number": 1,
@@ -280,7 +280,7 @@
       "answer": "CHECK",
       "clue": "Contrôle affiché sur une pull request : vert ou rouge.",
       "alt": [
-        "`npm run ___:changelog` : une vérification."
+        "`gh pr ___s 42` : voir les contrôles de la CI sur une pull request."
       ],
       "fact": "Une règle de branche peut le rendre obligatoire."
     },
@@ -398,7 +398,7 @@
       "row": 11,
       "col": 8,
       "answer": "SSH",
-      "clue": "Connexion chiffrée à un serveur distant en ligne de commande.",
+      "clue": "Connexion chiffrée par laquelle un pipeline déploie sur un serveur distant.",
       "alt": [
         "`___ -i key.pem deploy@host`"
       ],
@@ -446,7 +446,7 @@
       "row": 14,
       "col": 12,
       "answer": "PORT",
-      "clue": "Numéro qui désigne un service sur une machine.",
+      "clue": "Numéro sur lequel un conteneur écoute, à publier pour le joindre.",
       "alt": [
         "`-p 8080:80` associe deux d'entre eux."
       ],

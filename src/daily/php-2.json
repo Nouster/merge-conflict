@@ -108,7 +108,7 @@
       "row": 8,
       "col": 5,
       "answer": "VAPOR",
-      "clue": "Hébergement Laravel sans serveur sur AWS, au nom de vapeur.",
+      "clue": "Hébergement Laravel sans serveur sur AWS.",
       "fact": "Il fait tourner l'application dans des fonctions AWS Lambda."
     },
     {
