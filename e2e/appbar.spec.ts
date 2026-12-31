@@ -29,7 +29,7 @@ const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
 test("partie : barre ‹ titre son avatar (#300 plus de « ? »), sous-titre de la branche et compteur de mots", async ({ page }) => {
   await open(page, g1);
   const nav = page.locator(".topbar .nav-row");
-  await expect(nav.getByRole("link", { name: "Retour au git graph" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Branches, la grille est gardée" })).toBeVisible();
   await expect(nav.locator(".nav-t")).toContainText("POO · niveau 1", { useInnerText: true });
   const total = g1.words.length;
   await expect(nav.locator(".nav-s")).toContainText(`0/${total} mots`);
@@ -79,15 +79,15 @@ test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, g
   await menu.getByRole("menuitem", { name: /git log/ }).click();
   await expect(page.locator("#git-log")).toHaveClass(/flash/);
   await expect(page.locator("#git-log")).toBeInViewport();
-  // git merge --abort : un appui court ne fait rien, maintenir abandonne et revient au git graph
+  // git merge --abort : un appui court ne fait rien, maintenir relance la grille sur place
   const abort = page.locator(".hud .abort");
   await abort.click();
-  await expect(page.locator(".abort-msg")).toHaveText("Maintiens pour abandonner");
+  await expect(page.locator(".abort-msg")).toHaveText("Maintiens pour recommencer");
   await expect(cell(page, w.row, w.col)).toHaveCount(1);
   await abort.click({ delay: 1500 });
-  await expect(page).toHaveURL(/#\/$/);
-  await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(cell(page, w.row, w.col)).toHaveCount(0);
+  await expect(page.locator(".abort-msg")).toContainText("grille remise à zéro");
+  await expect(cell(page, w.row, w.col)).toHaveCount(1);
+  await expect(page).toHaveURL(/#\/poo\/1$/);
 });
 
 test("accueil et autres écrans : pastille complète, menu Réglages, Patch notes dans Réglages, barre ‹ titre avatar", async ({ page }) => {

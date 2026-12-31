@@ -3,6 +3,7 @@
 // - Quand une nouvelle version est prête, un bandeau propose « git pull » ; jamais pendant une partie (caché par le CSS),
 //   et jamais de rechargement sans que le joueur le demande.
 import { h } from "./dom";
+import { button } from "./button";
 import { IS_DEVELOP } from "./env";
 
 let waiting: ServiceWorker | null = null;
@@ -12,7 +13,7 @@ let bar: HTMLElement | null = null;
 function paint() {
   bar?.remove();
   const branch = IS_DEVELOP ? "origin/develop" : "origin/main";
-  const btn = h("button", { class: "btn primary", type: "button" }, "git pull");
+  const btn = button({ model: "primary", compact: true, text: "git pull" }).el as HTMLButtonElement;
   const msg = h("span", {}, "Your branch is behind ", h("b", {}, `'${branch}'`), " by 1 commit.");
   btn.addEventListener("click", () => {
     if (!waiting) return;

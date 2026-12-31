@@ -11,7 +11,7 @@
   "mystery": {
     "answer": "REQUEST",
     "clue": "`@___Mapping` : annotation Spring qui relie une URL à une méthode de contrôleur.",
-    "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page : HTML, images, scripts…",
+    "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page (HTML, images, scripts…).",
     "cells": [
       [
         0,

@@ -1,7 +1,8 @@
 /* #748 La grille du jour : mur des semaines, graphe, labels, bulles et puce de la grille. */
-.dl { --h: 34px; --gap: 5px; max-width: 520px; margin: 0 auto; padding: 14px 20px 30px; }
-.dl h1 { margin: 4px 0 10px; font: 800 1.6rem var(--sans); }
-@media (max-width: 899px) { .dl h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+main.dl { --h: 34px; --gap: 5px; max-width: 520px; margin: 0 auto; padding: 14px 20px 30px; }
+main.dl .dl-head { margin-bottom: 18px; }
+.dl-head h1 { font: 800 2.2rem/1.1 var(--mono); }
+@media (max-width: 600px) { .dl-head h1 { font-size: 1.75rem; } }
 .dl-wall { display: grid; grid-template-columns: 30px repeat(8, minmax(0, var(--h))); justify-content: space-between; margin-bottom: 8px; }
 .dl-days { display: grid; gap: var(--gap); align-content: start; }
 .dl-days span { height: var(--h); font: 600 .8rem/var(--h) var(--mono); color: #a8b1bb; }
@@ -104,12 +105,12 @@ button.dl-opt:hover { color: var(--text); }
 @keyframes dl-draw { from { clip-path: inset(-50% 100% -50% -10%); } to { clip-path: inset(-50% -10% -50% -10%); } }
 
 @media (min-width: 900px) {
-  .dl { --h: 44px; max-width: 980px; padding-top: 30px; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto 1fr; gap: 0 56px; align-items: start; }
-  .dl h1 { grid-column: 1 / -1; }
+  main.dl { --h: 44px; max-width: 980px; padding-top: 30px; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto 1fr; gap: 0 56px; align-items: start; }
+  main.dl .dl-head { grid-column: 1 / -1; }
   .dl-days span { font-size: .85rem; }
   .dl-g { grid-column: 2; grid-row: 2 / span 2; }
   .dl-tags { grid-column: 1; margin-left: 30px; }
 }
-@media (max-width: 370px) { .dl { padding-inline: 14px; --h: 30px; } }
+@media (max-width: 370px) { main.dl { padding-inline: 14px; --h: 30px; } }
 @media (prefers-reduced-motion: reduce) { .dl-tip, .dl-play, .dl-ci, .tl img, .dl-n { animation: none !important; transition: none !important; } }
 .reduce-motion :is(.dl-tip, .dl-play, .dl-ci, .tl img, .dl-n) { animation: none !important; transition: none !important; }

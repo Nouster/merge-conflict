@@ -77,7 +77,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("2/9");
   await ok(page);
   await commit(page, "GIT");
-  await expect(bubble(page)).toContainText("fast-forward ×1.5");
+  await expect(bubble(page)).toContainText("fast-forward ×1,5");
   await expect(bubble(page)).toContainText("3/9");
   await ok(page);
   await expect(bubble(page)).toContainText("Niveau 1 : les lettres fausses passent en rouge.");
@@ -113,7 +113,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(card).toContainText("merge-anticipe");
   await expect.poll(() => counted(server)).toEqual(["init_done"]); // #593
   await expect(bubble(page)).toContainText("8/9");
-  await card.getByRole("button", { name: "git checkout main" }).click();
+  await card.getByRole("button", { name: "Retour aux branches" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gg-init")).toContainText("git init ✓");
   // #213 la promotion passe d'abord, et attend « Continuer »
@@ -195,7 +195,7 @@ test("#487 la bulle combo attend la fin de la première cascade", async ({ page 
   await commit(page, "GIT");
   await page.waitForTimeout(500);
   await expect(bubble(page)).toHaveCount(0);
-  await expect(bubble(page)).toContainText("fast-forward ×1.5");
+  await expect(bubble(page)).toContainText("fast-forward ×1,5");
 });
 
 test("#487 animations réduites : la bulle cascade parle de bonus, sans explosion", async ({ page }) => {

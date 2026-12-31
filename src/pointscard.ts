@@ -5,8 +5,9 @@ import { sound } from "./audio";
 import { branchLogo as logo } from "./branchlogo";
 import { checkRow } from "./checks";
 import { ALL_GRIDS, THEMES } from "./config";
-import { dailyPoints } from "./dailycore";
-import { loadDays } from "./dailystore";
+import { dailyPoints, TECHNOS, type DailyDay, type DailyDays } from "./dailycore";
+import { logo as dailyLogo } from "./dailylogos";
+import { loadDays, takeDailySeen } from "./dailystore";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
@@ -124,15 +125,15 @@ function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, new
 }
 
 /** #753 Les points du Daily, sur leur propre ligne : une grille par jour. */
-function dailyRow(pts: number, played: number) {
+function dailyRow(pts: number, played: number, gain: number) {
   return h(
     "div",
     { class: "st-item st-daily" },
-    h("div", { class: "st-row" }, h("div", {}, h("b", {}, "Daily"), h("small", {}, plural(played, "grille"))), h("span", { class: "st-best" }, fmt(pts))),
+    h("div", { class: "st-row" }, h("div", {}, h("b", {}, "Daily"), h("small", {}, plural(played, "grille"))), h("span", { class: "st-right" }, h("span", { class: "st-best" }, fmt(pts)), gain ? h("small", { class: "st-up" }, `+${fmt(gain)}`) : null)),
   );
 }
 
-const reason = (l: PointLine) => (l.at === 0 ? "record déjà gagné" : l.from === undefined ? "première partie" : `record battu : ${fmt(l.from)} → ${fmt(l.from + l.pts)}`);
+const reason = (l: PointLine) => (l.at === 0 ? "record déjà gagné" : !l.from ? "première partie" : `record battu : ${fmt(l.from)} → ${fmt(l.from + l.pts)}`);
 
 function historyRow(l: PointLine, g: Grid) {
   const t = THEMES.find((x) => x.id === g.theme)!;
@@ -151,6 +152,18 @@ function historyRow(l: PointLine, g: Grid) {
   );
 }
 
+/** Une grille du jour finie. */
+function dayRow(d: DailyDay) {
+  const t = TECHNOS[d.t];
+  return h(
+    "div",
+    { class: "st-row", role: "listitem", style: `--c: ${t?.color}` },
+    h("span", { class: "st-ic" }, dailyLogo(d.t)),
+    h("div", {}, h("b", {}, `Daily · ${t?.name ?? d.t}`), h("small", {}, "grille du jour")),
+    h("span", { class: "st-gain" }, `+${fmt(d.pts)}`),
+  );
+}
+
 /** #493 Une puce débloquée au Setup : une ligne grise, ce qu'elle a coûté. */
 function chipRow(it: Item) {
   return h(
@@ -165,12 +178,15 @@ function chipRow(it: Item) {
 type Line = { at: number; i: number; row: () => HTMLElement };
 
 /** Du plus récent au plus ancien, sans date, 20 lignes à la fois. */
-function historyList(first: Grid) {
+function historyList(first: Grid, days: DailyDays) {
   const order = new Map(THEMES.flatMap((t) => ALL_GRIDS.filter((g) => g.theme === t.id)).map((g, i) => [g.id, { g, i }]));
   const lines: Line[] = [
     ...loadHistory()
       .filter((l) => order.has(l.grid)) // grille retirée du jeu
       .map((l) => ({ at: l.at, i: order.get(l.grid)!.i, row: () => historyRow(l, order.get(l.grid)!.g) })),
+    ...Object.values(days)
+      .filter((d) => d.pts > 0)
+      .map((d) => ({ at: d.at, i: -1, row: () => dayRow(d) })),
     ...unlockLines(storedSetup()).map(({ it, at }) => ({ at, i: -1, row: () => chipRow(it) })),
   ].sort((a, b) => b.at - a.at || a.i - b.i); // les records d'avant l'historique suivent l'ordre de l'accueil
   if (!lines.length) return h("div", { class: "st-hist st-empty" }, h("p", {}, "Chaque grille finie s'inscrit ici, avec ses points."), goPill(first, "Jouer", `Jouer ${place(first)}`));
@@ -237,8 +253,10 @@ export function pointsCard(): HTMLElement {
   const days = loadDays();
   const daily = dailyPoints(days), played = Object.keys(days).length;
   const total = totalPoints(progress) + daily; // #753 comme le solde du Setup
+  const daySeen = takeDailySeen(days);
+  const dailyGain = Object.entries(days).reduce((n, [k, d]) => n + (daySeen.has(k) ? 0 : d.pts), 0);
+  const gain = Object.values(news).reduce((n, x) => n + x, dailyGain);
   const count = gridTotals(progress);
-  const gain = Object.values(news).reduce((n, x) => n + x, 0);
 
   const num = h("b", { class: "st-num" }, fmt(total));
   const bar = branchBar(list);
@@ -252,8 +270,8 @@ export function pointsCard(): HTMLElement {
     h("a", { class: "st-spend", href: "#/setup" }, h("b", {}, fmt(wallet())), " à dépenser ›"),
     bar.el,
     ...tabbed([
-      ["Par grille", h("div", { class: "st-list" }, ...list.map((b) => branchItem(b, progress, news)), played ? dailyRow(daily, played) : null)],
-      ["Historique", historyList(list[0].all[0])],
+      ["Par grille", h("div", { class: "st-list" }, ...list.map((b) => branchItem(b, progress, news)), played ? dailyRow(daily, played, dailyGain) : null)],
+      ["Historique", historyList(list[0].all[0], days)],
     ]),
   );
   if (!gain || reducedMotion()) {

@@ -62,7 +62,7 @@ export function screen() {
   const flame = h("span", { class: "stat hc combo t0" }, h("span", { class: "flame", "aria-hidden": "true", html: comboIcon() }), mult);
   /** Le combo monte d'un palier (0 à 4), ou casse. */
   const tier = (n: number) => {
-    mult.textContent = ["×1", "×1.5", "×2", "×2.5", "×3"][n];
+    mult.textContent = ["×1", "×1,5", "×2", "×2,5", "×3"][n];
     flame.className = `stat hc combo t${n}${n ? " hot surge" : ""}`;
   };
   const el = h("div", { class: "su-screen", role: "img", "aria-label": "Aperçu en jeu" },

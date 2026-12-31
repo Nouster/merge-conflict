@@ -76,9 +76,13 @@ let exam: ExamRun | null = null;
 let homeWatch = 0;
 
 let lastHash = location.hash;
+/** Le dernier onglet vu : la flèche ‹ d'un écran (Profil, Stats, Réglages, Patch notes) y ramène. */
+let lastTab = "#/";
+const TABS = ["#/", "#/daily", "#/notions", "#/setup"];
 function route() {
   const from = lastHash;
   lastHash = location.hash;
+  if (!SCREENS[location.hash] && location.hash !== "#/patch-notes") lastTab = TABS.includes(location.hash) ? location.hash : "#/";
   kit.trial = {}; // un essai ne quitte pas le Setup
   setWonGrade(gradeState().index); // #551 les univers gagnés aux examens
   applyUni();
@@ -124,12 +128,12 @@ function route() {
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran puis la barre et le point de l'avatar
     // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
-    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : "#/"), main);
+    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : lastTab), main);
   }
   else if (location.hash === "#/patch-notes") {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
-    app.replaceChildren(screenBar("Patch notes", muteButton()), patchNotesPage());
+    app.replaceChildren(screenBar("Patch notes", muteButton(), lastTab), patchNotesPage());
   }
   else home();
   window.scrollTo(0, 0);
@@ -364,7 +368,7 @@ function playDaily(techno: string) {
     void requestSync(false);
     location.hash = "#/daily";
     // La grille du jour ne débloque pas de notion : la bulle qui en montre une n'a pas lieu d'être
-  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, branch: `daily/${techno}`, daily: { name, color } });
+  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, restart: route, branch: `daily/${techno}`, daily: { name, color } });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   seedCells(app);
@@ -384,7 +388,7 @@ function play(grid: Grid, ghost?: Ghost) {
   markGridStart(grid.id, grid.theme); // #272 version de départ, pour « release vA → vB » à la fin
   countFirstGrid(); // #593
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
-  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true }) });
+  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true, restart: route }) });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   // #493 Setup : cases, curseur et touches de la partie
@@ -392,13 +396,22 @@ function play(grid: Grid, ghost?: Ghost) {
   dress(app.querySelector<HTMLElement>(".game") ?? app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
-  if (found) trackToast(found);
+  // En duel, la piste attend son tour : après le fantôme et les ◆
+  const opened = game;
+  if (found) {
+    if (ghost) window.setTimeout(() => opened?.root.isConnected && trackToast(found), 6500);
+    else trackToast(found);
+  }
 }
 
-/** #221 « ♪ Nouvelle piste : feature/<branche> » en haut de l'écran, 3,5 s, sans bloquer le jeu. */
-function trackToast(track: string) {
+/** #221 « ♪ Nouvelle piste : feature/<branche> » sous la barre, 3,5 s, sans bloquer le jeu. */
+function trackToast(track: string, tries = 30) {
+  // Un message à la fois : la piste attend que la bulle ◆ ou hint soit partie
+  if (tries && document.querySelector(".tok-note:not(:empty), .tip-bubble")) return void window.setTimeout(() => trackToast(track, tries - 1), 500);
   document.querySelector(".track-toast")?.remove();
   const t = h("p", { class: "track-toast", role: "status", "aria-live": "polite" }, "♪ Nouvelle piste : ", h("b", {}, `feature/${track}`));
+  const bar = document.querySelector(".game .topbar, .appnav")?.getBoundingClientRect();
+  if (bar) t.style.top = `${Math.round(bar.bottom + 8)}px`;
   document.body.append(t);
   window.setTimeout(() => t.remove(), 3500);
 }
@@ -430,7 +443,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const theme = THEMES.find((t) => t.id === grid.theme);
   const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
   const clientId = sent?.clientId;
-  const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level), out: duelOut }) : null;
+  const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level, grid.grid ?? 1), out: duelOut }) : null;
   challenge?.classList.add("end-challenge");
   // #690 Cette grille ouvre l'examen : annoncé une fois, et pas pendant un duel
   const learned = takeGridNotions(grid.id, grid.theme);

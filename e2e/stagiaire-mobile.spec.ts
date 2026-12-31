@@ -35,7 +35,7 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await expect(tip).toContainText("7/9");
   await commit("EG");
   await guessMystery(page, "INIT");
-  await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Retour aux branches" }).tap({ timeout: 20_000 });
 
   const promo = page.getByRole("alertdialog");
   await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");

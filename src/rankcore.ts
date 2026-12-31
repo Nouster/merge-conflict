@@ -116,14 +116,22 @@ export function shortHash(d: DuelLine): string {
   return x.toString(16).padStart(8, "0").slice(0, 7);
 }
 
+/** Les nuls d'un adversaire, d'après les duels reçus. */
+export const draws = (o: Opponent): number => o.duels.filter((d) => d.res === "d").length;
+
+/** Le bouton sous le détail : le nombre réellement chargé au prochain appui. */
+export const moreLabel = (left: number): string => (left > 1 ? `Voir les ${Math.min(left, DUEL_PAGE)} duels précédents` : "Voir le duel précédent");
+
 /** « kira#42, 3 victoires, 2 défaites » : la phrase lue par un lecteur d'écran. */
-export const opponentLabel = (o: Opponent): string => `${o.pseudo}#${o.tag}${o.verified ? ", compte vérifié" : ""}, ${o.wins} victoire${o.wins > 1 ? "s" : ""}, ${o.losses} défaite${o.losses > 1 ? "s" : ""}`;
+export const opponentLabel = (o: Opponent): string => `${o.pseudo}#${o.tag}${o.verified ? ", compte vérifié" : ""}, ${o.wins} victoire${o.wins > 1 ? "s" : ""}, ${o.losses} défaite${o.losses > 1 ? "s" : ""}${draws(o) ? `, ${draws(o)} nul${draws(o) > 1 ? "s" : ""}` : ""}`;
 
 /** « hier », « il y a 3 j », ou la date courte au-delà d'une semaine. */
 export function relativeDay(iso: string, now = Date.now()): string {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return "";
-  const days = Math.floor((now - t) / 86_400_000);
+  // jours du calendrier de l'appareil : hier soir est « hier », même à moins de 24 h
+  const day = (ms: number) => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const days = Math.round((day(now) - day(t)) / 86_400_000);
   if (days < 1) return "aujourd'hui";
   if (days === 1) return "hier";
   if (days < 7) return `il y a ${days} j`;

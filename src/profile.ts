@@ -308,7 +308,7 @@ function settingsCards() {
     card(
       "son",
       "[son]",
-      toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
+      toggle("Ambiance", "Musique lo-fi", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
       toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
     ),
     card(
@@ -461,7 +461,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions, grade, semaines Daily et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

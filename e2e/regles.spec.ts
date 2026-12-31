@@ -92,11 +92,15 @@ test.describe("#3 Validation par bouton", () => {
       const g = loadGrid("poo", level);
       const w = ordered(g)[0];
       await open(page, g);
+      // des points d'abord (mot sans case commune), sinon le score reste à 0
+      const cells = (x: typeof w) => Array.from(x.answer, (_, i) => (x.dir === "across" ? `${x.row},${x.col + i}` : `${x.row + i},${x.col}`));
+      await solveWord(page, g, ordered(g).find((x) => !cells(x).some((c) => cells(w).includes(c)))!);
+      const before = await score(page);
       await typeWord(page, g, w, w.answer.slice(0, -1) + (w.answer.endsWith("Z") ? "Y" : "Z"));
       expect(await stat(page, "erreurs")).toBe(0);
       await page.keyboard.press("Enter");
       expect(await stat(page, "erreurs")).toBe(1);
-      expect(await score(page)).toBe(-50);
+      expect(await score(page)).toBe(before - 50);
       await expect(page.locator(".cell.wrong")).toHaveCount(red);
       if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −50.");
       await solveWord(page, g, w);

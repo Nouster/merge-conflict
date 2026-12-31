@@ -1,3 +1,4 @@
+import { fmtMult } from "./scorecore";
 import { colorAt } from "./branchcolor";
 import { langBadge } from "./lang";
 import { showLangHint } from "./langhint";
@@ -21,7 +22,8 @@ import { trackFor } from "./musiccore";
 import { reservedTokens, takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
-import { circuit } from "./circuit";
+import { circuit, emblem } from "./circuit";
+import { TECHNOS } from "./dailycore";
 import { badge, crash, decrypt } from "./univers";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
@@ -51,6 +53,12 @@ import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint
 import { checksOf } from "./checkcore";
 import { octicon } from "./octicons";
 
+/** Après l'accroche du fantôme (3 s) et un court blanc. */
+const DUEL_NOTE_MS = 3250;
+/** Relance : balayage de la grille, puis durée de l'effacement d'une case (ms). */
+const RESTART_SWEEP_MS = 520, RESTART_CELL_MS = 260;
+const KEPT_MS = 2200;
+const DAILY_SHAPES = { web: "curves", server: "tables", system: "chips" } as const;
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
 const themeShort = (id: string) => THEMES.find((t) => t.id === id)?.short ?? id;
 
@@ -141,6 +149,8 @@ export interface GameOptions {
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
+  /** « git merge --abort » relance la grille sur place : rouvre la même grille à neuf. Absent : il ramène à l'accueil. */
+  restart?: () => void;
   /** #748 Grille du jour (nom et couleur de sa techno) : mêmes règles et même barre qu'une grille normale, mais retour à la page Daily. */
   daily?: { name: string; color: string };
 }
@@ -369,6 +379,13 @@ export class Game {
     if (!taken && !reserve) return;
     const lead = taken ? `+${taken} ◆ des notions` : "main pleine";
     const kept = reserve ? (taken ? `${reserve} en réserve` : `${reserve} ◆ en réserve`) : "";
+    // En duel, les ◆ parlent après le fantôme, dans sa bande
+    if (this.opts.duel) {
+      window.setTimeout(() => {
+        if (this.root.isConnected) this.opts.duel!.note(kept ? `${lead} · ${kept}` : lead);
+      }, DUEL_NOTE_MS);
+      return;
+    }
     const note = h("p", { class: "tok-note", role: "status" });
     this.tokNote = note;
     // le HUD n'est pas encore à l'écran : on place la bulle à l'image suivante, sous la pastille ◆
@@ -498,7 +515,7 @@ export class Game {
 
   /** #273 Remet la grille comme le joueur l'avait laissée, sans animation ni points. */
   private applySave(s: GameSave) {
-    this.score = s.score;
+    this.score = Math.max(0, s.score); // une partie sauvegardée avant le plancher à 0
     this.streak = s.streak;
     this.bestStreak = s.bestStreak;
     this.errors = s.errors;
@@ -665,6 +682,7 @@ export class Game {
     this.cascade?.destroy();
     this.stopDeps();
     window.clearTimeout(this.closeOutTimer);
+    window.clearTimeout(this.restartTimer);
     this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
@@ -703,13 +721,56 @@ export class Game {
     return Boolean(this.exam) || !this.opts.branch || Boolean(this.opts.daily);
   }
 
+  /** Au moins un mot trouvé ou une lettre tapée : de quoi dire « grille gardée ». */
+  private hasProgress() {
+    return !this.finished && !this.discarded && (this.words.some((w) => w.solved) || [...this.cells.values()].some((c) => c.value && !c.given));
+  }
+
+  /** La grille se vide en diagonale sous les yeux du joueur, puis repart sans quitter l'écran. */
+  private restart() {
+    if (this.finished || this.discarded) return;
+    this.forget();
+    this.frozen = true;
+    const full = [...this.cells.values()].filter((c) => c.value && !c.given);
+    const pos = (c: Cell) => Number(c.el.dataset.r) + Number(c.el.dataset.c);
+    const far = Math.max(...full.map(pos)), near = Math.min(...full.map(pos));
+    const sweep = reducedMotion() || !full.length ? 0 : RESTART_SWEEP_MS;
+    sound.sfx("erase");
+    if (sweep) {
+      for (const c of full) {
+        window.setTimeout(() => {
+          c.el.classList.remove("locked", "correct", "wrong", "revealed", "filled");
+          c.el.classList.add("rewind");
+        }, (sweep * (far - pos(c))) / Math.max(1, far - near));
+      }
+      for (const bar of this.root.querySelectorAll<HTMLElement>(".pipe .ln i")) {
+        bar.style.transition = `width ${sweep}ms linear`;
+        bar.style.width = "0";
+      }
+      const from = this.score, t0 = performance.now();
+      const roll = () => {
+        const p = Math.min(1, (performance.now() - t0) / sweep);
+        this.stats.score.textContent = String(Math.round(from * (1 - p)));
+        if (p < 1 && this.root.isConnected) requestAnimationFrame(roll);
+      };
+      requestAnimationFrame(roll);
+    }
+    this.restartTimer = window.setTimeout(() => this.opts.restart!(), sweep ? sweep + RESTART_CELL_MS : 0);
+  }
+
+  private restartTimer = 0;
+
+  /** Jette la partie en cours. #757 Grille du jour : les erreurs restent comptées, sinon recommencer verdirait la case. */
+  private forget() {
+    this.discarded = true;
+    if (this.opts.daily && this.errors) saveGridState(this.grid.id, restarted(this.snapshot(), this.rules.tokens));
+    // Un duel ne touche pas à la partie normale en pause sur la même grille
+    else if (!this.opts.duel) clearGridSave(this.grid.id);
+  }
+
   /** #273 Abandonner est la remise à zéro voulue : rien n'est gardé. */
   private abandon() {
-    this.discarded = true;
-    // #757 Grille du jour : les erreurs restent comptées, sinon recommencer verdirait la case
-    // Un duel ne touche pas à la partie normale en pause sur la même grille
-    if (this.opts.daily && this.errors) saveGridState(this.grid.id, restarted(this.snapshot(), this.rules.tokens));
-    else if (!this.opts.duel) clearGridSave(this.grid.id);
+    this.forget();
     location.hash = this.opts.daily ? "#/daily" : "#/";
   }
 
@@ -807,12 +868,30 @@ export class Game {
 
   /** #463 Zone de la grille : teintée à la couleur de la branche, sauf en examen. */
   private gridPanel(boardWrap: HTMLElement, theme: (typeof THEMES)[number] | undefined) {
+    if (this.opts.daily) return this.dailyPanel(boardWrap);
     if (this.exam || !theme) return h("div", { class: "grid-wrap" }, boardWrap);
     this.circuit = circuit(theme.id);
     this.circuit.update(0, this.words.length, false);
     // #720 Deux couleurs : bord en dégradé, fond à mi-chemin (les zones du circuit ont chacune la leur)
     const style = theme.color2 ? `--c1: ${theme.color}; --c2: ${theme.color2}; --br: ${colorAt(theme, 0.5)}` : `--br: ${theme.color}`;
     return h("div", { class: `grid-wrap tinted${theme.color2 ? " two" : ""}`, style }, this.circuit.el, boardWrap);
+  }
+
+  /** Le panneau des grilles normales à la couleur de la techno, avec son écusson sur le bord haut. */
+  private dailyPanel(boardWrap: HTMLElement) {
+    const id = this.grid.theme.replace("daily-", "");
+    const { color, family } = TECHNOS[id];
+    const paths = circuit(this.grid.theme, DAILY_SHAPES[family]);
+    const badge = emblem(id);
+    this.circuit = {
+      el: paths.el,
+      update: (solved, total, flash) => {
+        paths.update(solved, total, flash);
+        badge.update(solved, total, flash);
+      },
+    };
+    this.circuit.update(0, this.words.length, false);
+    return h("div", { class: "grid-wrap tinted emblemed", style: `--br: ${color}` }, paths.el, badge.el, boardWrap);
   }
 
   private build() {
@@ -918,21 +997,27 @@ export class Game {
       : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch && !this.opts.daily ? null : " · ", this.opts.branch && !this.opts.daily ? null : this.subCount);
     // #619 Téléphone : la barre tient sur une ligne, sans titre ni menu du profil (l'examen et le tutoriel gardent la leur)
     const compact = !this.exam && !this.opts.topExtra && matchMedia("(pointer: coarse) and (max-width: 600px)").matches;
+    // Ordinateur : la flèche dit où elle mène (ni examen, ni tutoriel)
+    const named = !this.exam && !this.opts.topExtra && !(this.opts.branch && !this.opts.daily);
     const nav = h(
       "div",
       { class: "nav-row" },
       h("a", {
         href: this.opts.daily ? "#/daily" : "#/",
-        class: "back nav-b",
-        "aria-label": this.opts.daily ? "Retour au Daily" : "Retour au git graph",
+        class: `back nav-b${named ? " back-to" : ""}`,
+        // Partie gardée en sortant : le nom du lien le dit (jamais en duel, rien n'y est enregistré)
+        "aria-label": this.opts.restart ? `${this.opts.daily ? "Daily" : "Branches"}, la grille est gardée` : this.opts.daily ? "Retour au Daily" : "Retour aux branches",
         onclick: (e: Event) => {
           // #611 En relecture, « ‹ » revient à l'écran de fin, d'où l'on vient
           const back = this.onResult ?? this.exam?.onBack;
-          if (!back) return;
+          if (!back) {
+            if (this.opts.restart && this.hasProgress()) keptNote();
+            return;
+          }
           e.preventDefault();
           back();
         },
-      }, "‹"),
+      }, "‹", named ? h("span", { class: "back-n", "aria-hidden": "true" }, this.opts.daily ? "Daily" : "Branches") : null),
       compact ? null : h("div", { class: `nav-ttl${this.exam ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
       compact ? null : capsule(muteButton(), avatarButton(() => this.menuItems())), // #304
@@ -966,7 +1051,9 @@ export class Game {
     if (this.hasAbortButton) {
       const ready = () => !this.finished && !this.frozen && !this.cardPending;
       const exam = this.exam;
-      this.abortHold = exam ? abortButton(ready, exam.abort, "l'examen", "merge annulé · examen refusé") : abortButton(ready, () => this.abandon());
+      this.abortHold = exam ? abortButton(ready, exam.abort, "l'examen", "merge annulé · examen refusé") : this.opts.restart && !this.opts.duel
+        ? abortButton(ready, () => this.restart(), "la grille", "merge annulé · grille remise à zéro", "recommencer")
+        : abortButton(ready, () => this.abandon());
       hud.append(this.abortHold.el);
     }
     this.logCount = h("span", { class: "gl-n" });
@@ -1184,6 +1271,7 @@ export class Game {
       : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clue}`;
     if (!this.exam) this.paintSense(w);
     if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    this.fitClue();
     this.refreshValidate();
     this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
@@ -1196,6 +1284,16 @@ export class Game {
         side.scrollTop = top - side.clientHeight / 3;
     }
     this.refreshCascade();
+  }
+
+  /** Une définition plus haute que sa zone (petit téléphone) : texte réduit, puis zone agrandie, jamais de défilement caché. */
+  private fitClue() {
+    const el = this.clueBar;
+    el.style.fontSize = el.style.maxHeight = "";
+    const over = () => el.scrollHeight > el.clientHeight + 1;
+    if (!over()) return;
+    for (let size = 0.9; size >= 0.75 && over(); size -= 0.05) el.style.fontSize = `${size}rem`;
+    if (over()) el.style.maxHeight = "none";
   }
 
   /** #653 Sur un croisement, le numéro de la définition devient un sélecteur « 1→ | 2↓ ». */
@@ -1696,7 +1794,7 @@ export class Game {
     this.streak = 0;
     this.topRun = 0;
     this.seriesPaid = false;
-    this.score -= penalty;
+    this.score = Math.max(0, this.score - penalty); // le score ne descend jamais sous 0
     this.refreshStats(delay);
     this.refreshCascade(); // #497 la pastille montre le bonus au nouveau combo
   }
@@ -1743,7 +1841,7 @@ export class Game {
       this.paintCell(c);
     }
     w.clueEl?.classList.add("done");
-    this.commit(w, pts);
+    this.commit(w, pts + linkPts); // le git log montre les points réellement gagnés, cascade comprise
     this.pipe?.set(this.words.filter((x) => x.solved).length, true);
     this.resolveConflict(w);
     const end = this.pipeline(w, -1, pts);
@@ -2402,7 +2500,7 @@ export class Game {
       this.prPending = true;
       this.showPr();
     } else {
-      this.score -= SCORE.mysteryWrong;
+      this.score = Math.max(0, this.score - SCORE.mysteryWrong);
       this.refreshStats();
       sound.sfx("err");
       vibrate([40, 30, 40]);
@@ -2741,7 +2839,7 @@ export class Game {
     const name = COMBO_TIERS[this.multiplier()] ?? "";
     this.gauge.tier.textContent = name;
     this.gauge.root.classList.toggle("max", this.multiplier() >= 3);
-    this.gauge.root.setAttribute("aria-label", `Série : ${this.streak} mot${this.streak > 1 ? "s" : ""} d'affilée, combo ×${this.multiplier()}${name ? `, palier ${name}` : ""}`);
+    this.gauge.root.setAttribute("aria-label", `Série : ${this.streak} mot${this.streak > 1 ? "s" : ""} d'affilée, combo ×${fmtMult(this.multiplier())}${name ? `, palier ${name}` : ""}`);
   }
 
   /** Message court à côté de la jauge, qui disparaît tout seul. */
@@ -2762,7 +2860,7 @@ export class Game {
     const val = this.stats.combo;
     const stat = val.parentElement!;
     const apply = () => {
-      val.textContent = `×${this.multiplier()}`;
+      val.textContent = `×${fmtMult(this.multiplier())}`;
       stat.classList.toggle("hot", this.multiplier() > 1);
       this.paintGauge();
       const tier = Object.keys(COMBO_TIERS).map(Number).filter((m) => this.multiplier() >= m).length; // 0 à 4
@@ -2831,7 +2929,7 @@ export class Game {
         this.gauge.tier.classList.remove("pop");
         void this.gauge.tier.offsetWidth;
         this.gauge.tier.classList.add("pop");
-        if (!bonusTold) this.flashGauge(`combo ×${this.multiplier()}`, "up");
+        if (!bonusTold) this.flashGauge(`combo ×${fmtMult(this.multiplier())}`, "up");
         this.emit({ type: "tier", mult: this.multiplier() });
       }, reducedMotion() ? 0 : delay);
     } else apply();
@@ -3133,4 +3231,14 @@ export class Game {
   private say(msg: string) {
     this.live.textContent = msg;
   }
+}
+
+/** « ✓ grille gardée », 2,2 s, à l'arrivée sur l'accueil ou le Daily. */
+function keptNote() {
+  window.setTimeout(() => {
+    document.querySelector(".kept-msg")?.remove();
+    const el = h("p", { class: "kept-msg", role: "status" }, h("b", { "aria-hidden": "true" }, "✓ "), "grille gardée");
+    document.body.append(el);
+    window.setTimeout(() => el.remove(), KEPT_MS);
+  }, 250);
 }

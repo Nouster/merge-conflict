@@ -12,7 +12,7 @@ import { newChips } from "./setupkit";
 type Tab = "#/" | "#/daily" | "#/notions" | "#/setup";
 
 /** #748 Quatre petits carrés ; le premier devient vert une fois la grille du jour faite. */
-const squares = (done: boolean) =>
+export const squares = (done: boolean) =>
   `<svg viewBox="0 0 16 16">${[[1, 1], [9, 1], [1, 9], [9, 9]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="6" height="6" rx="1.3" ${done && !i ? 'class="tb-done" fill="#3fb950" stroke="#3fb950"' : 'fill="none" stroke="#8b949e"'} stroke-width="1.3"/>`).join("")}</svg>`;
 
 const ICONS: Record<Tab, string> = {

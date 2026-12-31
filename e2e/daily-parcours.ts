@@ -84,7 +84,8 @@ export function daily() {
     await expect(page.locator(".dl-tags button img")).toHaveCount(1);
     await expect(page.getByRole("radio")).toHaveCount(0);
     await expect(page.locator(".dl-when")).toHaveText("demain");
-    await expect(page.locator(".tb-done")).toHaveCount(1);
+    await expect(page.locator(".tabbar .tb-done")).toHaveCount(1);
+    await expect(page.locator(".dl-head .tb-done")).toHaveCount(1);
     // jamais de points, de grade ni de notion
     const kept = await page.evaluate(() => ["progress:v1", "points-history:v1", "notions:v1", "word-history:v1"].map((k) => localStorage.getItem(`merge-conflict:${k}`)));
     expect(kept.map((x) => (x === null || x === "[]" || x === "{}" ? null : x))).toEqual([null, null, null, null]);
@@ -187,7 +188,9 @@ export function daily() {
     await expect(errors).toHaveText("1");
     await expect(page.locator(".cell.revealed").first()).toBeVisible();
     await page.locator(".hud .abort").click({ delay: 1500 });
-    await expect(page).toHaveURL(/#\/daily$/);
+    await expect(page.locator(".cell.revealed")).toHaveCount(0); // relancée sur place, erreur gardée
+    await expect(errors).toHaveText("1");
+    await back();
     await expect(page.locator(".dl-ci")).toHaveCount(1);
     await expect(page.locator(".dl-play")).toHaveText("Jouer ▸");
     await page.reload();
@@ -201,6 +204,22 @@ export function daily() {
     await expect(page).toHaveURL(/#\/daily$/);
     await expect(radios).toHaveCount(0);
     await expect(page.locator(".dl-ci")).toHaveCount(0);
+  });
+
+  test("écusson : le logo de la techno, un anneau qui suit les mots, aucune case couverte", async ({ page }) => {
+    await seed(page);
+    await page.goto("./#/daily");
+    const techno = (await page.locator(".dl-play").getAttribute("href"))!.split("/").pop()!;
+    await page.locator(".dl-play").click();
+    const badge = page.locator(".grid-wrap .emb");
+    await expect(badge.locator(`.tl[data-k="${techno}"] img`)).toBeVisible();
+    await selectWord(page, gridOf(techno), gridOf(techno).words[0]);
+    await joker(page, "Mot");
+    await expect.poll(() => badge.evaluate((e) => Number(e.style.getPropertyValue("--p")))).toBeGreaterThan(0);
+    const box = (await badge.boundingBox())!;
+    const top = (await page.locator(".cell").first().boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(top.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test("grille pas finie : gardée, reprise le jour où sa techno est reproposée", async ({ page }) => {

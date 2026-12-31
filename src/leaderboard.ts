@@ -7,7 +7,7 @@ import { reducedMotion } from "./fx";
 import { fmtNumber } from "./runcore";
 import { duelButton } from "./duel";
 import { octicon, type Octicon } from "./octicons";
-import { DUEL_PAGE, diffSquares, lastFive, opponentHint, opponentLabel, relativeDay, shortHash, sortOpponents, sumOpponents, visibleDuels, type DuelRes, type Opponent } from "./rankcore";
+import { DUEL_PAGE, diffSquares, lastFive, opponentHint, opponentLabel, relativeDay, shortHash, sortOpponents, sumOpponents, visibleDuels, type DuelRes, type Opponent, draws, moreLabel } from "./rankcore";
 
 export interface LeaderboardOptions {
   /** Identifiant d'envoi du run qui vient d'être joué : sert à « Revanche · Défier … » et à « Défier un ami » (lien de duel). */
@@ -25,7 +25,7 @@ const verified = (on: boolean | undefined) => (on ? h("span", { class: "lb-ok", 
 
 const gridLabel = (id: string) => {
   const g = ALL_GRIDS.find((x) => x.id === id);
-  return g ? `${THEMES.find((t) => t.id === g.theme)?.short ?? g.theme} · grille ${g.grid ?? 1}` : id;
+  return g ? `${THEMES.find((t) => t.id === g.theme)?.short ?? g.theme} · niveau ${g.level} · grille ${g.grid ?? 1}` : id;
 };
 
 export function openLeaderboard(opts: LeaderboardOptions = {}) {
@@ -106,7 +106,7 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
         { class: "lb-empty" },
         ico("people", "oc big"),
         h("p", { class: "lb-cmd" }, h("b", {}, "0 duel"), " · rien à comparer"),
-        h("p", {}, "Défie quelqu'un sur la grille que tu viens de finir : son score apparaîtra ici face au tien."),
+        h("p", {}, challenge ? "Défie quelqu'un sur la grille que tu viens de finir : son score apparaîtra ici face au tien." : "Finis une grille, puis défie quelqu'un : son score apparaîtra ici face au tien."),
         challenge,
         out,
       ),
@@ -141,11 +141,19 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
         },
         h("span", { class: "av", "aria-hidden": "true" }, o.pseudo.slice(0, 1).toUpperCase()),
         h("span", { class: "who", "aria-hidden": "true" }, h("span", { class: "nm" }, handle, verified(o.verified)), graph(lastFive(o), i)),
-        h("span", { class: "wl", "aria-hidden": "true" }, h("b", {}, h("span", { class: "w" }, `+${o.wins}`), " ", h("span", { class: "l" }, `−${o.losses}`)), hint ? h("span", { class: "lb-tag" }, hint) : null),
+        h("span", { class: "wl", "aria-hidden": "true" }, h("b", {}, ...score(o)), hint ? h("span", { class: "lb-tag" }, hint) : null),
       );
     });
     return [summary, ...rows];
   }
+
+  /** « +3 −2 », avec « =1 » pour les nuls ; des nuls seuls n'affichent pas « +0 −0 ». */
+  const score = (o: Opponent): (string | HTMLElement)[] => {
+    const d = draws(o);
+    const tie = d ? h("span", { class: "d" }, `=${d}`) : null;
+    if (tie && !o.wins && !o.losses) return [tie];
+    return [h("span", { class: "w" }, `+${o.wins}`), " ", h("span", { class: "l" }, `−${o.losses}`), ...(tie ? [" ", tie] : [])];
+  };
 
   /** Mini graphe git : un trait et des commits ✓ / ✗ / = (jamais la couleur seule). */
   const graph = (last: DuelRes[], row: number) =>
@@ -175,7 +183,7 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
     const left = o.duels.length - shown;
     const more =
       left > 0
-        ? h("button", { type: "button", class: "lb-link", onclick: () => (pages++, void paint()) }, `Voir les ${left} duels précédents`)
+        ? h("button", { type: "button", class: "lb-link", onclick: () => (pages++, void paint()) }, moreLabel(left))
         : null;
     return [vs, h("ul", { class: "lb-duels", "aria-label": `Duels contre ${handle}` }, ...lines), more, opts.clientId ? rematch(handle, out) : null, out].filter(Boolean) as HTMLElement[];
   }
