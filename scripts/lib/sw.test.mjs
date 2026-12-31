@@ -58,3 +58,11 @@ test("production et develop ne partagent pas de préfixe de cache", () => {
   const prefix = (name) => serviceWorker({ files: [], version: "v", cacheName: name }).match(/const PREFIX = (".*?") \+ "-"/)[1];
   assert.ok(!JSON.parse(prefix('mc-develop')).startsWith(JSON.parse(prefix('mc-prod')) + "-"));
 });
+
+test("#784 le service worker donne à la page les lignes de patch note de sa version", () => {
+  const notes = [{ kind: "feat", text: "A \"quoted\" line" }];
+  const on = {}, sent = [];
+  new Function("self", "caches", serviceWorker({ files: [], version: "v", cacheName: "mc-prod", notes }))({ registration: { scope: "https://x.dev/" }, addEventListener: (k, f) => (on[k] = f) }, {});
+  on.message({ data: "notes", ports: [{ postMessage: (m) => sent.push(m) }] });
+  assert.deepEqual(sent, [notes]);
+});
