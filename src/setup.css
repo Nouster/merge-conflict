@@ -204,7 +204,7 @@ button.su-cpu { padding: 0; cursor: pointer; color: #e6edf3; font: inherit; flex
 [data-uni="os98"] main.home:not(.setup) { margin-block: 14px; }
 [data-uni="os98"] :is(.gg-layout, .sv-card-slot) > * { --bg: #000; --bg2: #101010; --bg3: #262626; --line: #5a5a5a; --text: #fff; --muted: #c0c0c0; --ours: #55ff55; --theirs: #ff7b7b; --info: #7fb2ff; --gold: #ffff55; background-color: #000; color: #fff; }
 [data-uni="os98"] #app .gg-layout code { background: none; color: #ffff55; }
-[data-uni="os98"] .pn-banner { background: #ffffe1; border-color: #000; color: #000; } [data-uni="os98"] .pn-banner * { color: #000 !important; }
+[data-uni="os98"] .nv { background: #ffffe1; border-color: #000; } [data-uni="os98"] .nv :is(strong, b, small, .nv-t, .nv-see, .nv-all) { color: #000 !important; }
 [data-uni="os98"] :is(dialog.end, dialog.lb) *, [data-uni="os98"] .fiche-panel, [data-uni="os98"] .ab-menu * { border-radius: 0 !important; }
 [data-uni="os98"] .end-card, [data-uni="os98"] .end-tile { --bg2: #fff; --bg3: #dfdfdf; --line: #808080; --text: #000; --muted: #404040; --gold: #7a5200; }
 [data-uni="os98"] :is(dialog.end .end-tile, dialog.end .btn, dialog.lb .btn) { background: #c0c0c0; color: #000; box-shadow: var(--up); border: 0; }

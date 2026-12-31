@@ -1152,12 +1152,46 @@ html.reduce-motion .gg-bar i.next { transition: none; }
 @media (prefers-reduced-motion: reduce) { .gg-bar i.next { transition: none; } }
 .homenav { display: flex; gap: .6rem; flex-wrap: wrap; }
 @keyframes pnpop { from { transform: scale(0); } }
-.pn-banner { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 0; padding: .7rem 1rem; border: 1px solid rgba(247, 129, 102, .35); border-radius: 12px; background: var(--bg2); color: #c9d1d9; text-decoration: none; }
-.pn-banner:hover { border-color: #f78166; }
-.pn-banner strong { color: var(--text); }
-.pn-banner-txt { flex: 1; min-width: 0; }
-.pn-dot { width: 8px; height: 8px; border-radius: 50%; background: #f78166; flex: none; }
-.pn-voir { color: var(--info); font-weight: 600; white-space: nowrap; }
+/* #788 Bandeau des nouveautés : une carte qui se déplie comme un diff, et la fenêtre de sa démo. */
+.nv { margin: 1rem 0 0; max-width: 560px; border: 1px solid rgba(63, 185, 80, .45); border-radius: 12px; background: var(--bg2); overflow: hidden; text-align: left; }
+.nv-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 14px; border: 0; background: none; color: var(--text); font: 600 1rem var(--sans); text-align: left; cursor: pointer; }
+.nv-head strong { flex: 1; min-width: 0; }
+.nv :is(button, a):focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.nv-tag { font: 700 .82rem var(--mono); padding: 3px 9px; border-radius: 999px; background: #238636; color: #fff; }
+.nv-signs { color: #3fb950; font: 800 1.15rem var(--mono); letter-spacing: 1px; }
+.nv-signs i { display: inline-block; font-style: normal; }
+.nv-body { overflow: hidden; border-top: 1px solid var(--line); }
+.nv-row { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 9px 14px; border: 0; background: rgba(63, 185, 80, .12); color: var(--text); font: 400 1rem var(--sans); text-align: left; }
+.nv-row + .nv-row { border-top: 1px solid var(--line); }
+button.nv-row { cursor: pointer; }
+button.nv-row:hover { background: rgba(63, 185, 80, .2); }
+.nv-head:hover { background: rgba(88, 166, 255, .07); }
+:is(.nv-head, button.nv-row):active { background: rgba(88, 166, 255, .2); }
+.nv-sign { color: #3fb950; font: 800 1.2rem var(--mono); }
+.nv-t { flex: 1; min-width: 0; }
+.nv-t b, .nv-t small { display: block; }
+.nv-t small { color: #a8b1bb; font-size: .88rem; line-height: 1.4; }
+.nv-see { color: var(--info); font-weight: 600; padding-right: 4px; }
+.nv-all { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-top: 1px solid var(--line); color: #a8b1bb; font-size: .95rem; text-decoration: none; }
+.nv-all:hover { color: #fff; text-decoration: underline; }
+.nv-all span { display: grid; } .nv-all svg { width: 16px; height: 16px; fill: currentColor; }
+.nv-dlg { width: 402px; max-width: 100%; box-sizing: border-box; padding: 8px 20px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); color: var(--text); }
+.nv-dlg::backdrop { background: rgba(1, 4, 9, .72); }
+.nv-dlg[open] { animation: nv-up .24s ease-out; }
+@keyframes nv-up { from { transform: translateY(40px); opacity: 0; } }
+.nv-dlg button:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.nv-top { display: flex; align-items: center; gap: 10px; min-height: 48px; } .nv-top strong { flex: 1; }
+.nv-x { width: 48px; height: 48px; margin-right: -14px; border: 0; background: none; color: #a8b1bb; font-size: 1.1rem; cursor: pointer; }
+.nv-stage { position: relative; display: grid; place-items: center; height: 170px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.nv-stage .nv-again { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 1.3rem; }
+.nv-say { padding: 16px 0 20px; } .nv-say h2 { margin: 0; font: 700 1.25rem var(--sans); color: var(--text); } .nv-say h2::before { content: none; }
+.nv-say p { margin: 4px 0 0; color: #c9d1d9; }
+.nv-dlg .mcb { width: 100%; }
+.nv-week { display: flex; gap: 9px; } .nv-day { display: grid; gap: 6px; text-align: center; } .nv-day .dl-c { width: 44px; height: 44px; } .nv-day small { color: #a8b1bb; font: 600 .82rem var(--mono); }
+.nv-clue { margin: 0; padding: 0 14px; font-size: 1.12rem; text-align: center; } .nv-clue code { white-space: nowrap; font-size: 1.1em; padding: .25em .5em; }
+@media (max-width: 600px) { .nv-dlg { width: 100%; margin: auto 0 0; border-width: 1px 0 0; border-radius: 18px 18px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .nv-dlg[open] { animation: none; } }
+.reduce-motion .nv-dlg[open] { animation: none; }
 .patchnotes .back { color: var(--muted); text-decoration: none; }
 .patchnotes h1 { font: 800 2.2rem var(--mono); margin: .2rem 0; }
 .pn-sub { font: .85rem var(--mono); color: var(--muted); margin: 0 0 1.4rem; }
