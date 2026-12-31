@@ -7,8 +7,8 @@ import { ALL_GRIDS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { stepToPlay } from "./graph";
 import { homeTile } from "./hometile";
-import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
-import { RETRY_NEED, badge, checkLine, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
+import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, retryNeed, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
+import { badge, checkLine, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
 import { openFiche } from "./fiche";
 import { vibrate } from "./fx";
 import { Game } from "./game";
@@ -386,7 +386,7 @@ export class ExamRun {
       h("div", { class: "hf-prh" }, badge("reverted", "x", "Changes requested"), h("strong", { class: "hf-prt" }, `Examen ${g.name}`)),
       h("p", { class: "hf-prb hf-ko" }, h("span", { "aria-hidden": "true", html: octicon("x") }), `${why} · ${this.found}/${this.total} mots`),
       missed.length ? h("div", { class: "hf-pm" }, h("h3", {}, "## À revoir"), ...missed.map(row)) : null,
-      h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${RETRY_NEED} grilles`), waitBar(this.i)),
+      h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${retryNeed(this.i)} grilles`), waitBar(this.i)),
       go,
       home,
     ]);

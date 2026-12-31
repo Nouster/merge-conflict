@@ -71,9 +71,8 @@ export const openExamFor = (held: number, earned: number) => (held >= 0 && held 
 
 // ───────────────────────────── nouvel essai
 
-/** Part des grilles du jeu à terminer avant de repasser un examen refusé. */
-export const RETRY_SHARE = 0.05;
-export const retryNeed = (grids: number) => Math.ceil(grids * RETRY_SHARE);
+/** #781 Grilles à terminer avant de repasser l'examen `i` refusé : 2 pour les 4 premiers, 3 ensuite, quelle que soit la taille du jeu. */
+export const retryNeed = (i: number) => (i <= 4 ? 2 : 3);
 
 /** Le dernier refus d'un examen : numéro de la tentative et grilles différentes terminées depuis. */
 export interface Refusal {
@@ -85,7 +84,7 @@ export type Refusals = Record<string, Refusal>;
 
 export const nextAttempt = (all: Refusals, i: number) => (all[i]?.attempt ?? 0) + 1;
 /** Grilles qui manquent encore, 0 si l'examen peut être passé. */
-export const retryLeft = (all: Refusals, i: number, need: number) => (all[i] ? Math.max(0, need - all[i].done.length) : 0);
+export const retryLeft = (all: Refusals, i: number) => (all[i] ? Math.max(0, retryNeed(i) - all[i].done.length) : 0);
 /** Refuse une tentative ; déjà refusée (ou dépassée) ailleurs : rien ne change. */
 export const refuse = (all: Refusals, i: number, attempt: number): Refusals => (attempt > (all[i]?.attempt ?? 0) ? { ...all, [i]: { attempt, done: [] } } : all);
 /** Une grille terminée compte une fois. */
