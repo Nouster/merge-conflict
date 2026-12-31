@@ -8,6 +8,7 @@ import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, type Choices, type Lat
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
 import { storedSetup, writeStoredSetup } from "./setupkit";
 import { applyExams, applyPaused, clearGridSaves, collectPaused, loadHistory, loadRefusals, saveHistory, syncPointsSeen } from "./storage";
+import { syncDailySeen } from "./dailystore";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 const get = (name: string) => readJson<unknown>(name, null);
@@ -117,6 +118,7 @@ export function apply(doc: SaveDoc) {
   writeJson("titles-seen:v1", doc.seen.titles);
   writeJson("ngraph-merged:v1", doc.seen.merges);
   writeJson("notions-full:v1", doc.seen.full);
+  syncDailySeen(doc.daily);
   writeJson("daily:v1", doc.daily);
 
   const c = doc.choices;

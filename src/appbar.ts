@@ -236,17 +236,19 @@ function repaint(glow: boolean) {
 
 /**
  * Promotion pendant une partie : l'anneau brille deux fois et une bulle sous l'avatar montre
- * « ⬆ Promu Alternant·e · v2.0.0 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran.
+ * « ⬆ Promu Alternant·e · v2.0.0 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran,
+ * sauf avec `orBar` : la bulle s'accroche alors à la barre de jeu (téléphone, sans avatar).
  */
-export function promoBubble(gradeName: string, gradeTag: string, color: string, lead = "⬆ Promu "): boolean {
+export function promoBubble(gradeName: string, gradeTag: string, color: string, lead = "⬆ Promu ", orBar = false): boolean {
   const btn = [...document.querySelectorAll<HTMLElement>(".game .ab-av")].find((b) => b.isConnected && b.getClientRects().length);
-  if (!btn) return false;
+  const anchor = btn ?? (orBar ? document.querySelector<HTMLElement>(".game .topbar") : null);
+  if (!anchor) return false;
   repaint(true);
   document.querySelector(".ab-bub")?.remove();
-  const r = btn.getBoundingClientRect();
+  const r = anchor.getBoundingClientRect();
   const bub = h(
     "div",
-    { class: "ab-bub", role: "status", style: `--g: ${color}; top: ${Math.round(r.bottom + 8)}px; right: ${Math.max(8, Math.round(innerWidth - r.right))}px` },
+    { class: "ab-bub", role: "status", style: `--g: ${color}; top: ${Math.round(r.bottom + 8)}px; right: ${btn ? Math.max(8, Math.round(innerWidth - r.right)) : 8}px` },
     lead,
     h("b", {}, `${gradeName} · ${gradeTag}`),
   );

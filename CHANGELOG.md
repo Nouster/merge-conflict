@@ -6,6 +6,11 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: On phones, the promotion exam that opens in the middle of a grid is now announced, not just heard
+- fix: In Stats, Daily grid points now show in the history and in the green gain since your last visit
+- fix: The score of a grid never drops below zero
+- fix: "git help" now shows the combo points the game really gives
+- fix: On small phones, long clues now fit entirely without scrolling
 - fix: The duel result table is lined up again on computers
 - fix: Buttons now look the same on the duel, git init and update screens, and "git revert" is labelled as a rematch
 - feat: Holding `git merge --abort` now restarts the grid right where you are, instead of sending you back

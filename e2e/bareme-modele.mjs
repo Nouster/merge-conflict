@@ -42,7 +42,7 @@ export function partie(G, S, banque = 0) {
     src: { mots: 0, cascade: 0, merge: 0, serie: 0, jetons: 0, malus: 0 }, gainMaxMot: 0, bonusMerge: 0 };
   p.src.jetons += p.score;
   const mult = () => S.combo[Math.min(p.streak, S.combo.length - 1)];
-  const add = (k, v) => { p.score += v; p.src[k] += v; };
+  const add = (k, v) => { p.score = Math.max(0, p.score + v); p.src[k] += v; }; // jamais sous 0
   p.mult = mult;
   // #671 Le ◆ de la grille au 5e mot d'affilée (100 points si la main est pleine), à la place de la récompense du 8e ; puis tous les 4 mots
   const serie = () => {

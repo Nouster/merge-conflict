@@ -217,7 +217,7 @@ export function checkPromotion(opts: PromoOpts = {}): Grade | null {
     if (s.exam && s.exam !== announced) {
       announced = s.exam;
       sound.sfx("promo");
-      promoBubble(`Examen ${GRADES[s.exam].name}`, "prêt", GRADES[s.exam].color, "");
+      promoBubble(`Examen ${GRADES[s.exam].name}`, "prêt", GRADES[s.exam].color, "", true);
     }
     return null;
   }
