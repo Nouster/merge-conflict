@@ -1119,7 +1119,14 @@ export class Game {
     this.typing = h("div", { class: "typing" }, this.mergeBar, clueNav, keyboard, this.pushBar);
     this.stowKeyboard(false);
     if (!this.exam) showLangHint(clueNav);
-    this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
+    // #786 Un clavier qui grandit (définition sur une ligne de plus) ne doit pas recouvrir la case active
+    let typingH = 0;
+    this.typingObserver = new ResizeObserver(() => {
+      const height = this.typing.offsetHeight;
+      document.documentElement.style.setProperty("--typing-h", `${height}px`);
+      if (height > typingH) this.keepCellVisible();
+      typingH = height;
+    });
     this.typingObserver.observe(this.typing);
 
     // Définitions

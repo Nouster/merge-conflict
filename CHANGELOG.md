@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: On phones, the selected cell no longer slips under the keyboard when the clue takes one more line
 - fix: More than 80 DevOps texts are clearer: overly general clues now speak about DevOps, and a few inaccurate or repeated facts are corrected
 - feat: The blank in a clue now shows one dash per letter and fills as you type, and can no longer be confused with the underscores of the code
 - feat: Locked words are gone from level 1: every word can be played from the start, and they all count in your cascades
