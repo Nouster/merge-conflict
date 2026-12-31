@@ -1,7 +1,6 @@
 // #550 Examens de promotion hors partie : le bouton ★, l'attente après un refus et la consigne.
 import { sound } from "./audio";
 import { button } from "./button";
-import { ALL_GRIDS } from "./config";
 import { h } from "./dom";
 import { EXAMS, countGrid, nextAttempt, parseExamSave, pausedAttempt, retryLeft, retryNeed, type ExamSave } from "./examcore";
 import { waitCard, waitTrack } from "./examwait";
@@ -10,14 +9,11 @@ import { GRADES, gradeState } from "./grades";
 import { octicon, type Octicon } from "./octicons";
 import { currentRefusals, examSaveId, examShown, loadGridSave, saveRefusals, takeExamShown } from "./storage";
 
-/** Grilles à terminer après un refus : 5 % des grilles du jeu, nouvelles branches comprises. */
-export const RETRY_NEED = retryNeed(ALL_GRIDS.length);
-
 /** Branche de l'examen : la version qu'il donne. */
 export const examBranch = (i: number) => `exam/v${i + 1}`;
 /** Grilles qui manquent encore pour passer l'examen du grade `i`, 0 s'il est ouvert. */
-export const examWait = (i: number) => retryLeft(currentRefusals(), i, RETRY_NEED);
-const doneSince = (i: number) => Math.min(RETRY_NEED, currentRefusals()[i]?.done.length ?? 0);
+export const examWait = (i: number) => retryLeft(currentRefusals(), i);
+const doneSince = (i: number) => Math.min(retryNeed(i), currentRefusals()[i]?.done.length ?? 0);
 
 /** L'examen en pause, s'il est lisible et que sa tentative n'a pas été refusée ailleurs. */
 export function examPause(i: number): ExamSave | null {
@@ -32,7 +28,7 @@ export function countForExam(gridId: string) {
 }
 
 /** L'attente seule (fin de grille, refus, profil) ; `fresh` : la dernière grille vient d'être gagnée et s'anime. */
-export const waitBar = (i: number, fresh = false) => waitTrack(RETRY_NEED, doneSince(i), fresh);
+export const waitBar = (i: number, fresh = false) => waitTrack(retryNeed(i), doneSince(i), fresh);
 
 /** Modèle « Événement » de docs/boutons.md : la couleur du grade sur l'étoile seulement. */
 export function eventButton(i: number): HTMLElement {
@@ -58,15 +54,15 @@ export function examCard(): HTMLElement | null {
   const button = () => eventButton(i);
   if (!refusal) return button();
   const key = `${i}.${refusal.attempt}`;
-  if (!examWait(i) && examShown(key) >= RETRY_NEED) return button();
+  if (!examWait(i) && examShown(key) >= retryNeed(i)) return button();
   const to = doneSince(i);
   const from = takeExamShown(key, to);
-  if (to >= RETRY_NEED && (reducedMotion() || from >= to)) return button();
+  if (to >= retryNeed(i) && (reducedMotion() || from >= to)) return button();
   return h(
     "section",
     { class: "exam-card", style: `--c: ${GRADES[i].color}`, "aria-label": `Examen ${GRADES[i].name}` },
     h("h2", {}, "Examen ", h("span", {}, GRADES[i].name)),
-    waitCard({ need: RETRY_NEED, from, to, still: reducedMotion(), go: button }),
+    waitCard({ need: retryNeed(i), from, to, still: reducedMotion(), go: button }),
   );
 }
 
@@ -140,7 +136,7 @@ export function openBrief(i: number) {
         { class: "hf-checks" },
         checkLine("no", "x", rule.errors === 1 ? "Aucune erreur permise" : `Refusé à la ${rule.errors}ᵉ erreur`),
         checkLine("mut", "lock", "Sans debug ◆"),
-        checkLine("mut", "history", `Échec : ${RETRY_NEED} grilles avant de réessayer`),
+        checkLine("mut", "history", `Échec : ${retryNeed(i)} grilles avant de réessayer`),
       ),
       go.el,
       h("button", { class: "exam-ghost", type: "button", onclick: close }, "Plus tard"),

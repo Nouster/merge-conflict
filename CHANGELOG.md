@@ -36,6 +36,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: Branches now show their proper names in game, such as Sécurité or ML/Data
 - fix: Debugs ◆ from your reserve are no longer lost when you open a grid and leave without playing: they are only spent from your first letter or first help
 - feat: The Hotfix mode is gone: no more incidents on your home graph or incident notifications, so the game now focuses on grids and promotion exams
+- feat: After a failed promotion exam, you can try again much sooner: 2 grids for the first four exams, 3 for the next ones, instead of 8. If you are already waiting, the grids you have finished count
 - feat: A new Daily tab: pick one of three technos, switch freely between them, play a short grid with new words under the usual rules, resume it later if you leave it unfinished, and light up your week, one square a day, with the weekend to catch up. Its points buy Setup chips too. Each grid has its techno's emblem, with a ring that fills as you find words
 
 ## v2.6.0 · Career Line & Cherry-pick

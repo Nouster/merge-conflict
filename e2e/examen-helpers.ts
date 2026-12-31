@@ -7,8 +7,8 @@ export const GRADES = ["Stagiaire", "Alternant·e", "Junior", "Développeur·se"
 /** #633 Les seuils suivent la taille du catalogue : une notion par mot des branches ouvertes, plus GIT (tutoriel). */
 const CATALOGUE = new Set(everyGrid().flatMap((g) => [...g.words, g.mystery].map((w) => `${g.theme}/${w.answer}`))).size + 1;
 export const AT = thresholds(CATALOGUE);
-/** 5 % des grilles du jeu. */
-export const NEED = Math.ceil(everyGrid().length * 0.05);
+/** #781 Grilles à terminer après un refus, pour les 4 premiers examens. */
+export const NEED = 2;
 
 /** Les `n` premières notions du jeu, branche par branche. */
 function notions(n: number): Record<string, string[]> {

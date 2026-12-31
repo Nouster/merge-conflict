@@ -169,6 +169,21 @@ export function examJourneys() {
     await expect(exam.card(page)).toContainText("Code review");
   });
 
+  test("#781 l'attente est de 3 grilles à partir du 5ᵉ examen", async ({ page }) => {
+    await seedExam(page, { exam: 5, refused: { attempt: 1, done: ids(1) } });
+    await page.goto("./#/");
+    const wait = page.getByRole("region", { name: "Examen Senior" });
+    await expect(wait).toContainText("Encore 2 grilles");
+    await expect(wait.locator(".wx-n")).toHaveCount(3);
+    await noSideScroll(page);
+  });
+
+  test("#781 déjà en attente avec l'ancienne règle : les grilles finies comptent, l'examen rouvre", async ({ page }) => {
+    await seedExam(page, { exam: 4, refused: { attempt: 1, done: ids(5) } });
+    await page.goto("./#/");
+    await expect(exam.star(page, 4)).toBeVisible({ timeout: 20_000 });
+  });
+
   test("un seul examen à la fois : plusieurs seuils passés n'ouvrent que le grade suivant", async ({ page }) => {
     await seedExam(page, { exam: 4 });
     await page.addInitScript(() => localStorage.setItem("merge-conflict:grade-seen:v2", "0"));
@@ -340,10 +355,10 @@ export function examJourneys() {
 
   test("animations réduites : l'attente et les cartes sont là sans mouvement", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await seedExam(page, { exam: 1, refused: { attempt: 1, done: ids(3) } });
+    await seedExam(page, { exam: 1, refused: { attempt: 1, done: ids(1) } });
     await page.goto("./#/");
     const wait = page.getByRole("region", { name: "Examen Alternant·e" });
-    await expect(wait).toContainText(`${NEED - 3} grilles`);
+    await expect(wait).toContainText("Encore 1 grille");
     const moving = () => page.evaluate(() => document.getAnimations().filter((a) => (a.effect as KeyframeEffect).target?.closest(".exam-card, .exam-ov") && a.playState === "running" && Number(a.effect!.getComputedTiming().duration) > 50).length);
     expect(await moving()).toBe(0);
     await page.evaluate((done) => localStorage.setItem("merge-conflict:exams:v1", JSON.stringify({ 1: { attempt: 1, done } })), ids(NEED));
