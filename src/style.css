@@ -1270,7 +1270,25 @@ body:has(#app .game) .update-bar { display: none; }
 .update-bar > span { flex: 1; min-width: 14rem; }
 .update-bar .mcb { flex: 0 0 auto; width: auto; padding-inline: 18px; }
 @media (max-width: 600px) { .update-bar .mcb { width: 100%; } }
-.update-bar b { color: var(--info); }
+/* #784 Message de mise à jour : titre, nombre, 5 carrés ; puis « Jeu à jour » */
+.upd strong { color: #fff; font: 700 1rem/1.35 var(--sans); }
+.upd > span { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
+.upd-plus, .upd-ok { color: #56d364; font-weight: 700; }
+.upd-bits { display: inline-flex; gap: 3px; }
+.upd-bits i { width: 10px; height: 10px; border-radius: 2px; background: #30363d; }
+.upd-bits i.on { background: var(--ours); box-shadow: 0 0 8px #3fb950aa; }
+.upd.run .upd-bits i.on { animation: upd-pop .26s ease-out; }
+@keyframes upd-pop { 40% { transform: scale(1.7); } }
+.upd .mcb { position: relative; overflow: hidden; min-width: 13rem; }
+.upd .mcb > * { position: relative; }
+.upd .mcb::before { content: ""; position: absolute; inset: 0; background: var(--ours); opacity: .38; transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.4, 0, .3, 1); }
+.upd.run .mcb.mcb { opacity: 1; }
+.upd.run .mcb::before { transform: none; }
+.upd-see { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; white-space: nowrap; color: var(--info); font: 600 1rem var(--sans); text-decoration: none; }
+.upd:has(.upd-see) { flex-wrap: nowrap; }
+.upd:has(.upd-see) > span { min-width: 0; }
+.upd.out { opacity: 0; animation: none; transition: opacity .3s; }
+@media (max-width: 600px) { .upd-bits { flex-basis: 100%; margin: .25rem 0 .1rem; } }
 @keyframes update-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 
 /* ───────── Installer l'app, Android seulement (#119) */
