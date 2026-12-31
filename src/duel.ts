@@ -143,7 +143,7 @@ export function duelMessageScreen(status: DuelStatus, owner: string | undefined,
   return h(
     "main",
     { class: "duel-msg" },
-    h("h2", {}, "Duel introuvable"),
+    h("h2", {}, status === "offline" ? "Serveur injoignable" : "Duel introuvable"),
     h("p", { role: "status" }, duelMessage(status, owner)),
     h("div", { class: "actions" }, status === "offline" ? button({ model: "primary", text: "réessayer", onPress: retry }).el : null, homeTile({ href: "#/" })),
   );

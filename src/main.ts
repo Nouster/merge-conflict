@@ -76,9 +76,13 @@ let exam: ExamRun | null = null;
 let homeWatch = 0;
 
 let lastHash = location.hash;
+/** Le dernier onglet vu : la flèche ‹ d'un écran (Profil, Stats, Réglages, Patch notes) y ramène. */
+let lastTab = "#/";
+const TABS = ["#/", "#/daily", "#/notions", "#/setup"];
 function route() {
   const from = lastHash;
   lastHash = location.hash;
+  if (!SCREENS[location.hash] && location.hash !== "#/patch-notes") lastTab = TABS.includes(location.hash) ? location.hash : "#/";
   kit.trial = {}; // un essai ne quitte pas le Setup
   setWonGrade(gradeState().index); // #551 les univers gagnés aux examens
   applyUni();
@@ -124,12 +128,12 @@ function route() {
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran puis la barre et le point de l'avatar
     // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
-    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : "#/"), main);
+    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : lastTab), main);
   }
   else if (location.hash === "#/patch-notes") {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
-    app.replaceChildren(screenBar("Patch notes", muteButton()), patchNotesPage());
+    app.replaceChildren(screenBar("Patch notes", muteButton(), lastTab), patchNotesPage());
   }
   else home();
   window.scrollTo(0, 0);
@@ -400,10 +404,14 @@ function play(grid: Grid, ghost?: Ghost) {
   }
 }
 
-/** #221 « ♪ Nouvelle piste : feature/<branche> » en haut de l'écran, 3,5 s, sans bloquer le jeu. */
-function trackToast(track: string) {
+/** #221 « ♪ Nouvelle piste : feature/<branche> » sous la barre, 3,5 s, sans bloquer le jeu. */
+function trackToast(track: string, tries = 30) {
+  // Un message à la fois : la piste attend que la bulle ◆ ou hint soit partie
+  if (tries && document.querySelector(".tok-note:not(:empty), .tip-bubble")) return void window.setTimeout(() => trackToast(track, tries - 1), 500);
   document.querySelector(".track-toast")?.remove();
   const t = h("p", { class: "track-toast", role: "status", "aria-live": "polite" }, "♪ Nouvelle piste : ", h("b", {}, `feature/${track}`));
+  const bar = document.querySelector(".game .topbar, .appnav")?.getBoundingClientRect();
+  if (bar) t.style.top = `${Math.round(bar.bottom + 8)}px`;
   document.body.append(t);
   window.setTimeout(() => t.remove(), 3500);
 }

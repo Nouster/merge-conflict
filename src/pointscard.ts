@@ -133,7 +133,7 @@ function dailyRow(pts: number, played: number, gain: number) {
   );
 }
 
-const reason = (l: PointLine) => (l.at === 0 ? "record déjà gagné" : l.from === undefined ? "première partie" : `record battu : ${fmt(l.from)} → ${fmt(l.from + l.pts)}`);
+const reason = (l: PointLine) => (l.at === 0 ? "record déjà gagné" : !l.from ? "première partie" : `record battu : ${fmt(l.from)} → ${fmt(l.from + l.pts)}`);
 
 function historyRow(l: PointLine, g: Grid) {
   const t = THEMES.find((x) => x.id === g.theme)!;

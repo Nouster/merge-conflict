@@ -1873,7 +1873,7 @@ export class Game {
       this.paintCell(c);
     }
     w.clueEl?.classList.add("done");
-    this.commit(w, pts);
+    this.commit(w, pts + linkPts); // le git log montre les points réellement gagnés, cascade comprise
     this.pipe?.set(this.words.filter((x) => x.solved).length, true);
     const freed = this.lock?.word === w;
     this.resolveConflict(w, freed);

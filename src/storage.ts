@@ -32,7 +32,7 @@ export function saveResult(gridId: string, r: Result, duel?: string): { newBest:
   const p = loadProgress();
   const history = loadHistory(); // avant d'écrire le nouveau record : un ancien joueur garde l'ancien
   const prev = p[gridId];
-  const newBest = !prev || r.score > prev.best;
+  const newBest = Boolean(prev?.best) && r.score > prev!.best; // une première partie ne bat aucun record
   p[gridId] = {
     best: Math.max(prev?.best ?? 0, r.score),
     ...afterGame(prev, r),

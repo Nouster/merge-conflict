@@ -6,6 +6,13 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: The git log now shows the points each word really earned, cascade bonus included
+- fix: A first game on a grid is no longer announced as a beaten record
+- fix: The "new track" message now waits its turn and sits under the top bar
+- fix: The back arrow of your profile, Stats, Settings and patch notes returns to the tab you came from
+- fix: Leaderboards now tell the level of each grid
+- fix: A duel link opened offline now says the server cannot be reached, instead of "duel not found"
+- fix: The reset warning in Settings now mentions your grade and Daily weeks
 - fix: On phones, the promotion exam that opens in the middle of a grid is now announced, not just heard
 - fix: In Stats, Daily grid points now show in the history and in the green gain since your last visit
 - fix: The score of a grid never drops below zero

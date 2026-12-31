@@ -27,12 +27,19 @@ async function play(page: Page, opts: { errors?: number; early?: boolean; grid?:
   return end;
 }
 
+/** Un record à battre : une première partie n'en bat aucun. */
+const oldRecord = (page: Page) =>
+  page.addInitScript(([id]) => {
+    if (!localStorage.getItem("merge-conflict:progress:v1")) localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ [id]: { best: 1, plays: 1 } }));
+  }, [g.id]);
+
 const states = (end: ReturnType<Page["locator"]>) =>
   end.locator(".end-checks li").evaluateAll((els) => els.map((el) => (el.classList.contains("ok") ? "ok" : el.classList.contains("ko") ? "ko" : "?")));
 const sounds = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: { events: string[] } }).__mcSound.events);
 const nextButton = (end: ReturnType<Page["locator"]>) => end.locator(".end-next");
 
 test("3/3 : barre, carte du run, checks, score, record, commande tapée puis focus", async ({ page }) => {
+  await oldRecord(page);
   const end = await play(page);
   await expect(end.locator(".appnav .nav-t")).toHaveText("POO · niveau 1", { useInnerText: true });
   await expect(end.locator(".appnav .nav-s")).toHaveText("feature/poo");
@@ -97,6 +104,7 @@ test("#718 plus de grille suivante ici : la commande revient à la première gri
 });
 
 test("animations réduites : état final tout de suite", async ({ page }) => {
+  await oldRecord(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const end = await play(page);
   await expect(end.locator(".end-count")).toHaveText("3/3", { timeout: 300 });
