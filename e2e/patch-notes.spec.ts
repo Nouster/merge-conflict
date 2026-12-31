@@ -11,22 +11,73 @@ const versions = changelog
   .map((x) => ({ v: x.m![1], titre: x.m![2] }));
 const lines = (changelog.match(/^- (feat|fix): /gm) ?? []).length;
 
+// Un joueur qui n'a pas encore vu la version (les autres tests partent carte vue, voir playwright.config.ts)
+const done = JSON.stringify({ init: "done", hintsOff: true, tips: [], met: [], read: [] });
+test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }] }] } });
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
 });
 
-test("bandeau tant que la dernière version n'a pas été vue, puis plus rien", async ({ page }) => {
+// #788 Bandeau des nouveautés
+const entries = JSON.parse(readFileSync("content/nouveautes.json", "utf8")) as { version: string; news?: { title: string; demo?: string }[] }[];
+const news = entries.find((e) => e.version === versions[0].v)?.news ?? [];
+
+for (const [nom, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["390 px", { width: 390, height: 844 }], ["360 px", { width: 360, height: 640 }]] as const) {
+  test(`#788 la carte se déplie, « Voir » joue la démo, puis elle ne revient pas (${nom})`, async ({ page }) => {
+    test.skip(!news.length, "la dernière version n'a pas de nouveautés en français");
+    await page.setViewportSize(viewport);
+    await page.goto("./#/");
+    const card = page.locator(".wn");
+    const head = card.locator(".wn-head");
+    await expect(head).toContainText(versions[0].titre);
+    await expect(head).toHaveAttribute("aria-expanded", "false");
+    await expect(card.getByRole("img", { name: `${news.length} nouveautés` })).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => scrollY)).toBe(0); // la page reste en haut tant que la carte est là
+    await head.click();
+    await expect(head).toHaveAttribute("aria-expanded", "true");
+    await expect(card.locator(".wn-row")).toHaveCount(news.length);
+    await expect(card.locator("button.wn-row")).toHaveCount(news.filter((n) => n.demo).length);
+    await expect(card.locator(".wn-see")).toHaveCount(news.filter((n) => n.demo).length);
+    await expect(card.locator(".wn-all")).toHaveAttribute("href", "#/patch-notes");
+    for (const el of await card.locator(".wn-head, button.wn-row, .wn-all").all()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+    const line = card.getByRole("button", { name: new RegExp(news[0].title) });
+    await line.click();
+    const dialog = page.getByRole("dialog", { name: news[0].title });
+    await expect(dialog.locator(".wn-week .dl-c.next")).toHaveCount(0); // la scène s'est jouée
+    await dialog.getByRole("button", { name: "Rejouer la démo" }).click();
+    await expect(dialog.locator(".wn-week .dl-c.next")).not.toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(line).toBeFocused();
+    await line.click();
+    await dialog.getByRole("button", { name: "Fermer" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(head).toHaveAttribute("aria-expanded", "true"); // la carte reste ouverte
+    await line.click();
+    await dialog.getByRole("button", { name: /essayer/ }).click();
+    await expect(page).toHaveURL(/#\/daily$/);
+    await page.goto("./#/");
+    await expect(page.locator(".gitgraph")).toBeVisible();
+    await expect(page.locator(".wn")).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator(".gitgraph")).toBeVisible();
+    await expect(page.locator(".wn")).toHaveCount(0);
+  });
+}
+
+test("#788 mouvement réduit : la démo montre son état final, « essayer » ouvre la grille de HEAD", async ({ page }) => {
+  test.skip(!news.some((n) => n.demo === "trou"), "pas de démo du trou dans cette version");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /Patch notes/ })).toHaveCount(0);
-  const banner = page.locator(".pn-banner");
-  await expect(banner).toContainText(versions[0].titre);
-  await banner.click();
-  await expect(page).toHaveURL(/#\/patch-notes$/);
-  await page.getByRole("link", { name: "Retour aux branches" }).click();
-  await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".pn-banner")).toHaveCount(0);
-  await page.reload();
-  await expect(page.locator(".pn-banner")).toHaveCount(0);
+  await page.locator(".wn-head").click();
+  await page.getByRole("button", { name: /Le trou se remplit/ }).click();
+  await expect(page.locator(".wn-clue .trou.ok")).toHaveText("COMMIT", { timeout: 500 });
+  await page.locator(".wn-dlg").getByRole("button", { name: /essayer/ }).click();
+  await expect(page).toHaveURL(/#\/[a-z]+\/\d\/\d+$|#\/init$/);
 });
 
 test("la page liste chaque version du CHANGELOG, sans date, avec Latest and Upcoming", async ({ page }) => {

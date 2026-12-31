@@ -1,0 +1,10 @@
+[
+  {
+    "version": "Upcoming",
+    "news": [
+      { "title": "Une petite grille par jour", "text": "Trois technos au choix, une case allumée par jour.", "demo": "daily", "to": "#/daily" },
+      { "title": "Le trou se remplit", "text": "Un tiret par lettre, et ton mot s'écrit dans la définition.", "demo": "trou", "to": "head" },
+      { "title": "Un examen raté se retente plus vite", "text": "2 ou 3 grilles à finir avant de réessayer, au lieu de 8." }
+    ]
+  }
+]

@@ -1152,12 +1152,46 @@ html.reduce-motion .gg-bar i.next { transition: none; }
 @media (prefers-reduced-motion: reduce) { .gg-bar i.next { transition: none; } }
 .homenav { display: flex; gap: .6rem; flex-wrap: wrap; }
 @keyframes pnpop { from { transform: scale(0); } }
-.pn-banner { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 0; padding: .7rem 1rem; border: 1px solid rgba(247, 129, 102, .35); border-radius: 12px; background: var(--bg2); color: #c9d1d9; text-decoration: none; }
-.pn-banner:hover { border-color: #f78166; }
-.pn-banner strong { color: var(--text); }
-.pn-banner-txt { flex: 1; min-width: 0; }
-.pn-dot { width: 8px; height: 8px; border-radius: 50%; background: #f78166; flex: none; }
-.pn-voir { color: var(--info); font-weight: 600; white-space: nowrap; }
+/* #788 Bandeau des nouveautés : une carte qui se déplie comme un diff, et la fenêtre de sa démo. */
+.wn { margin: 1rem 0 0; max-width: 560px; border: 1px solid rgba(63, 185, 80, .45); border-radius: 12px; background: var(--bg2); overflow: hidden; text-align: left; }
+.wn-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 14px; border: 0; background: none; color: var(--text); font: 600 1rem var(--sans); text-align: left; cursor: pointer; }
+.wn-head strong { flex: 1; min-width: 0; }
+.wn :is(button, a):focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.wn-tag { font: 700 .82rem var(--mono); padding: 3px 9px; border-radius: 999px; background: #238636; color: #fff; }
+.wn-signs { color: #3fb950; font: 800 1.15rem var(--mono); letter-spacing: 1px; }
+.wn-signs i { display: inline-block; font-style: normal; }
+.wn-body { overflow: hidden; border-top: 1px solid var(--line); }
+.wn-row { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 9px 14px; border: 0; background: rgba(63, 185, 80, .12); color: var(--text); font: 400 1rem var(--sans); text-align: left; }
+.wn-row + .wn-row { border-top: 1px solid var(--line); }
+button.wn-row { cursor: pointer; }
+button.wn-row:hover { background: rgba(63, 185, 80, .2); }
+.wn-head:hover { background: rgba(88, 166, 255, .07); }
+:is(.wn-head, button.wn-row):active { background: rgba(88, 166, 255, .2); }
+.wn-sign { color: #3fb950; font: 800 1.2rem var(--mono); }
+.wn-t { flex: 1; min-width: 0; }
+.wn-t b, .wn-t small { display: block; }
+.wn-t small { color: #a8b1bb; font-size: .88rem; line-height: 1.4; }
+.wn-see { color: var(--info); font-weight: 600; padding-right: 4px; }
+.wn-all { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-top: 1px solid var(--line); color: #a8b1bb; font-size: .95rem; text-decoration: none; }
+.wn-all:hover { color: #fff; text-decoration: underline; }
+.wn-all span { display: grid; } .wn-all svg { width: 16px; height: 16px; fill: currentColor; }
+.wn-dlg { width: 402px; max-width: 100%; box-sizing: border-box; padding: 8px 20px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); color: var(--text); }
+.wn-dlg::backdrop { background: rgba(1, 4, 9, .72); }
+.wn-dlg[open] { animation: wn-up .24s ease-out; }
+@keyframes wn-up { from { transform: translateY(40px); opacity: 0; } }
+.wn-dlg button:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.wn-top { display: flex; align-items: center; gap: 10px; min-height: 48px; } .wn-top strong { flex: 1; }
+.wn-x { width: 48px; height: 48px; margin-right: -14px; border: 0; background: none; color: #a8b1bb; font-size: 1.1rem; cursor: pointer; }
+.wn-stage { position: relative; display: grid; place-items: center; height: 170px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.wn-stage .wn-again { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 1.3rem; }
+.wn-say { padding: 16px 0 20px; } .wn-say h2 { margin: 0; font: 700 1.25rem var(--sans); color: var(--text); } .wn-say h2::before { content: none; }
+.wn-say p { margin: 4px 0 0; color: #c9d1d9; }
+.wn-dlg .mcb { width: 100%; }
+.wn-week { display: flex; gap: 9px; } .wn-day { display: grid; gap: 6px; text-align: center; } .wn-day .dl-c { width: 44px; height: 44px; } .wn-day small { color: #a8b1bb; font: 600 .82rem var(--mono); }
+.wn-clue { margin: 0; padding: 0 14px; font-size: 1.12rem; text-align: center; } .wn-clue code { white-space: nowrap; font-size: 1.1em; padding: .25em .5em; }
+@media (max-width: 600px) { .wn-dlg { width: 100%; margin: auto 0 0; border-width: 1px 0 0; border-radius: 18px 18px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .wn-dlg[open] { animation: none; } }
+.reduce-motion .wn-dlg[open] { animation: none; }
 .patchnotes .back { color: var(--muted); text-decoration: none; }
 .patchnotes h1 { font: 800 2.2rem var(--mono); margin: .2rem 0; }
 .pn-sub { font: .85rem var(--mono); color: var(--muted); margin: 0 0 1.4rem; }

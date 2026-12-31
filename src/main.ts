@@ -209,6 +209,8 @@ function home() {
   sound.mood("home", 0.6); // #482 retour de Notions : la musique reprend ses couleurs, sans bruit
   sound.startMusic("home"); // #221 la piste de l'accueil, la plus calme
   const progress = loadProgress();
+  // #788 « essayer » depuis le bandeau des nouveautés ouvre la grille de HEAD
+  const news = patchNotesBanner(() => (head ? `#/${head.theme}/${head.level}/${head.grid}` : "#/"));
   const hero = h(
     "header",
     { class: "hero" },
@@ -224,7 +226,7 @@ function home() {
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     tagline(),
     h("div", { class: "homenav" }, installButton()),
-    patchNotesBanner(),
+    news,
     identityNotice(),
   );
 
@@ -332,7 +334,8 @@ function home() {
   const initTip = takeInitHomeTip();
   // La page s'ouvre sur HEAD ; le retour d'une grille gagnée se joue une fois l'intro passée (après le retour en haut de route())
   const here = map;
-  requestAnimationFrame(() => here.el.isConnected && !initTip && here.arrive());
+  // #788 Sauf quand le bandeau est là : la page reste en haut, sinon il file sous la barre. Une grille gagnée se suit quand même.
+  requestAnimationFrame(() => here.el.isConnected && !initTip && (!news || since.just.length > 0) && here.arrive());
   void introClosed().then(() => here.play());
   if (initTip) {
     showHomeTip(map.el.querySelector<HTMLElement>(".gg-init"));

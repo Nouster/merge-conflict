@@ -7,6 +7,7 @@ import releases from "virtual:changelog";
 import { h } from "./dom";
 import { button } from "./button";
 import { sound } from "./audio";
+import { unfoldNews } from "./patchnotes";
 import { reducedMotion } from "./fx";
 import { IS_DEVELOP } from "./env";
 import { updateCount, type Note } from "./updatecore";
@@ -103,7 +104,7 @@ function paintDone() {
     setTimeout(() => el.remove(), 300);
   };
   el.append(h("span", {}, h("strong", {}, h("span", { class: "upd-ok" }, "✓ "), "Jeu à jour"), plus(count)));
-  if (count) el.append(h("a", { class: "upd-see", href: "#/patch-notes", onclick: leave }, "Voir →"));
+  if (count) el.append(h("a", { class: "upd-see", href: "#/patch-notes", onclick: (e: Event) => { if (unfoldNews()) e.preventDefault(); leave(); } }, "Voir →"));
   show(el);
   setTimeout(leave, DONE_MS);
 }

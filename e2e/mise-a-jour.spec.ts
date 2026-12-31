@@ -237,7 +237,9 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
     expect(box.x).toBeGreaterThan(text.x + text.width); // sur la même ligne que le texte
     expect(Math.abs(box.y + box.height / 2 - (text.y + text.height / 2))).toBeLessThan(24);
     await link.click();
-    await expect(page).toHaveURL(/#\/patch-notes$/);
+    // #788 Sur l'accueil, la carte des nouveautés se déplie au lieu d'ouvrir les patch notes
+    await expect(page.locator(".wn-head")).toHaveAttribute("aria-expanded", "true");
+    await expect(page).not.toHaveURL(/#\/patch-notes$/);
     await expect(bar).toHaveCount(0);
     await page.reload();
     await expect(page.locator("#app > *").first()).toBeVisible();
