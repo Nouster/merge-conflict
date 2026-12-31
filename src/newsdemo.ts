@@ -13,9 +13,9 @@ export const animate = (el: Element, frames: Keyframe[], o: KeyframeAnimationOpt
 type Scene = { el: HTMLElement; play: (live: () => boolean) => Promise<void> };
 const SCENES: Record<string, () => Scene> = {
   daily: () => {
-    const days = ["lun", "mar", "mer", "jeu", "ven"].map((d) => h("div", { class: "nv-day" }, h("span", { class: "dl-c next" }), h("small", {}, d)));
+    const days = ["lun", "mar", "mer", "jeu", "ven"].map((d) => h("div", { class: "wn-day" }, h("span", { class: "dl-c next" }), h("small", {}, d)));
     return {
-      el: h("div", { class: "nv-week" }, ...days),
+      el: h("div", { class: "wn-week" }, ...days),
       play: async (live) => {
         for (const [i, day] of days.entries()) {
           await wait(i ? 380 : 350);
@@ -32,7 +32,7 @@ const SCENES: Record<string, () => Scene> = {
     const word = [..."COMMIT"];
     const hole = h("span", { class: "trou" }, ...word.map(() => h("i", {}, "\u00a0")));
     return {
-      el: h("p", { class: "nv-clue" }, "Enregistrer son travail : ", h("code", {}, "git ", hole)),
+      el: h("p", { class: "wn-clue" }, "Enregistrer son travail : ", h("code", {}, "git ", hole)),
       play: async (live) => {
         await wait(500);
         for (const [i, letter] of word.entries()) {
@@ -54,17 +54,17 @@ const SCENES: Record<string, () => Scene> = {
 export function openDemo(o: { tag: string; title: string; news: News; href: string; from: HTMLElement }) {
   const { news } = o;
   let seq = 0;
-  const stage = h("div", { class: "nv-stage" });
+  const stage = h("div", { class: "wn-stage" });
   // hors-modele: icône seule ↻ (rejouer la scène)
-  const again = h("button", { type: "button", class: "nv-x nv-again", "aria-label": "Rejouer la démo" }, "↻");
+  const again = h("button", { type: "button", class: "wn-x wn-again", "aria-label": "Rejouer la démo" }, "↻");
   // hors-modele: icône seule ✕ (fermer)
-  const close = h("button", { type: "button", class: "nv-x", "aria-label": "Fermer" }, "✕");
+  const close = h("button", { type: "button", class: "wn-x", "aria-label": "Fermer" }, "✕");
   const dlg = h(
     "dialog",
-    { class: "nv-dlg", "aria-label": news.title },
-    h("div", { class: "nv-top" }, h("span", { class: "nv-tag" }, o.tag), h("strong", {}, o.title), close),
+    { class: "wn-dlg", "aria-label": news.title },
+    h("div", { class: "wn-top" }, h("span", { class: "wn-tag" }, o.tag), h("strong", {}, o.title), close),
     stage,
-    h("div", { class: "nv-say" }, h("h2", {}, news.title), h("p", {}, news.text)),
+    h("div", { class: "wn-say" }, h("h2", {}, news.title), h("p", {}, news.text)),
     button({ model: "primary", text: "essayer", guard: false, onPress: () => { dlg.close(); location.hash = o.href; } }).el,
   ) as HTMLDialogElement;
   const run = () => {

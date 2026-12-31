@@ -28,8 +28,8 @@ for (const [nom, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["3
     test.skip(!news.length, "la dernière version n'a pas de nouveautés en français");
     await page.setViewportSize(viewport);
     await page.goto("./#/");
-    const card = page.locator(".nv");
-    const head = card.locator(".nv-head");
+    const card = page.locator(".wn");
+    const head = card.locator(".wn-head");
     await expect(head).toContainText(versions[0].titre);
     await expect(head).toHaveAttribute("aria-expanded", "false");
     await expect(card.getByRole("img", { name: `${news.length} nouveautés` })).toBeVisible();
@@ -37,19 +37,19 @@ for (const [nom, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["3
     expect(await page.evaluate(() => scrollY)).toBe(0); // la page reste en haut tant que la carte est là
     await head.click();
     await expect(head).toHaveAttribute("aria-expanded", "true");
-    await expect(card.locator(".nv-row")).toHaveCount(news.length);
-    await expect(card.locator("button.nv-row")).toHaveCount(news.filter((n) => n.demo).length);
-    await expect(card.locator(".nv-see")).toHaveCount(news.filter((n) => n.demo).length);
-    await expect(card.locator(".nv-all")).toHaveAttribute("href", "#/patch-notes");
-    for (const el of await card.locator(".nv-head, button.nv-row, .nv-all").all()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(card.locator(".wn-row")).toHaveCount(news.length);
+    await expect(card.locator("button.wn-row")).toHaveCount(news.filter((n) => n.demo).length);
+    await expect(card.locator(".wn-see")).toHaveCount(news.filter((n) => n.demo).length);
+    await expect(card.locator(".wn-all")).toHaveAttribute("href", "#/patch-notes");
+    for (const el of await card.locator(".wn-head, button.wn-row, .wn-all").all()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
     const line = card.getByRole("button", { name: new RegExp(news[0].title) });
     await line.click();
     const dialog = page.getByRole("dialog", { name: news[0].title });
-    await expect(dialog.locator(".nv-week .dl-c.next")).toHaveCount(0); // la scène s'est jouée
+    await expect(dialog.locator(".wn-week .dl-c.next")).toHaveCount(0); // la scène s'est jouée
     await dialog.getByRole("button", { name: "Rejouer la démo" }).click();
-    await expect(dialog.locator(".nv-week .dl-c.next")).not.toHaveCount(0);
+    await expect(dialog.locator(".wn-week .dl-c.next")).not.toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(line).toBeFocused();
@@ -62,10 +62,10 @@ for (const [nom, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["3
     await expect(page).toHaveURL(/#\/daily$/);
     await page.goto("./#/");
     await expect(page.locator(".gitgraph")).toBeVisible();
-    await expect(page.locator(".nv")).toHaveCount(0);
+    await expect(page.locator(".wn")).toHaveCount(0);
     await page.reload();
     await expect(page.locator(".gitgraph")).toBeVisible();
-    await expect(page.locator(".nv")).toHaveCount(0);
+    await expect(page.locator(".wn")).toHaveCount(0);
   });
 }
 
@@ -73,10 +73,10 @@ test("#788 mouvement réduit : la démo montre son état final, « essayer » ou
   test.skip(!news.some((n) => n.demo === "trou"), "pas de démo du trou dans cette version");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./#/");
-  await page.locator(".nv-head").click();
+  await page.locator(".wn-head").click();
   await page.getByRole("button", { name: /Le trou se remplit/ }).click();
-  await expect(page.locator(".nv-clue .trou.ok")).toHaveText("COMMIT", { timeout: 500 });
-  await page.locator(".nv-dlg").getByRole("button", { name: /essayer/ }).click();
+  await expect(page.locator(".wn-clue .trou.ok")).toHaveText("COMMIT", { timeout: 500 });
+  await page.locator(".wn-dlg").getByRole("button", { name: /essayer/ }).click();
   await expect(page).toHaveURL(/#\/[a-z]+\/\d\/\d+$|#\/init$/);
 });
 

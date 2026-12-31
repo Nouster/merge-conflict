@@ -50,26 +50,26 @@ export function patchNotesBanner(headHref: () => string): HTMLElement | null {
   const lines = e.news?.length ?? e.fixes!.length;
   const rows = e.news
     ? e.news.map((n) => {
-        const kids = [h("span", { class: "nv-sign", "aria-hidden": "true" }, sign), h("span", { class: "nv-t" }, h("b", {}, n.title), h("small", {}, n.text))];
-        if (!n.demo) return h("div", { class: "nv-row" }, ...kids);
+        const kids = [h("span", { class: "wn-sign", "aria-hidden": "true" }, sign), h("span", { class: "wn-t" }, h("b", {}, n.title), h("small", {}, n.text))];
+        if (!n.demo) return h("div", { class: "wn-row" }, ...kids);
         // hors-modele: ligne entière à presser (Explorer), « Voir » à droite
-        const row = h("button", { type: "button", class: "nv-row" }, ...kids, h("span", { class: "nv-see" }, "Voir"));
+        const row = h("button", { type: "button", class: "wn-row" }, ...kids, h("span", { class: "wn-see" }, "Voir"));
         row.addEventListener("click", () => {
           sound.sfx("type");
           openDemo({ tag: r.version, title, news: n, href: n.to === "head" ? headHref() : n.to!, from: row });
         });
         return row;
       })
-    : e.fixes!.map((text) => h("div", { class: "nv-row" }, h("span", { class: "nv-sign", "aria-hidden": "true" }, sign), h("span", { class: "nv-t" }, text)));
+    : e.fixes!.map((text) => h("div", { class: "wn-row" }, h("span", { class: "wn-sign", "aria-hidden": "true" }, sign), h("span", { class: "wn-t" }, text)));
   const signs = h(
     "span",
-    { class: "nv-signs", role: "img", "aria-label": `${lines} ${e.news ? "nouveauté" : "correction"}${lines > 1 ? "s" : ""}` },
+    { class: "wn-signs", role: "img", "aria-label": `${lines} ${e.news ? "nouveauté" : "correction"}${lines > 1 ? "s" : ""}` },
     ...Array.from({ length: lines }, () => h("i", {}, sign)),
   );
   // hors-modele: en-tête à déplier (Explorer), avec le chevron commun
-  const head = h("button", { type: "button", class: "nv-head", "aria-expanded": "false" }, h("span", { class: "nv-tag" }, r.version), h("strong", {}, title), signs, chevron());
-  const foot = h("a", { class: "nv-all", href: "#/patch-notes" }, footerText(e, r), h("span", { "aria-hidden": "true", html: octicon("chevron-right") }));
-  const body = h("div", { class: "nv-body", hidden: "" }, ...rows, foot);
+  const head = h("button", { type: "button", class: "wn-head", "aria-expanded": "false" }, h("span", { class: "wn-tag" }, r.version), h("strong", {}, title), signs, chevron());
+  const foot = h("a", { class: "wn-all", href: "#/patch-notes" }, footerText(e, r), h("span", { "aria-hidden": "true", html: octicon("chevron-right") }));
+  const body = h("div", { class: "wn-body", hidden: "" }, ...rows, foot);
   // Les signes arrivent un à un, une fois l'intro passée
   void introClosed().then(() => {
     [...signs.children].forEach((s, i) => animate(s, [{ opacity: 0, transform: "scale(2.2)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 700 + i * 140, fill: "backwards", easing: "ease-out" }));
@@ -90,12 +90,12 @@ export function patchNotesBanner(headHref: () => string): HTMLElement | null {
       sound.sfx("day", at, i * 2);
     });
   });
-  return h("section", { class: "nv", "aria-label": `Version ${r.version}` }, head, body);
+  return h("section", { class: "wn", "aria-label": `Version ${r.version}` }, head, body);
 }
 
 /** Le « Voir » du message de mise à jour : sur l'accueil, il déplie la carte au lieu d'ouvrir les patch notes. */
 export function unfoldNews(): boolean {
-  const head = document.querySelector<HTMLButtonElement>(".nv-head");
+  const head = document.querySelector<HTMLButtonElement>(".wn-head");
   if (!head) return false;
   if (head.getAttribute("aria-expanded") !== "true") head.click();
   window.scrollTo({ top: 0 });
