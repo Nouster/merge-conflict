@@ -6,6 +6,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: Leaderboards count draws, use calendar days, and announce how many older duels really load
+- fix: Combo multipliers are written "×1,5" everywhere
+- fix: A shared challenge now names the grid and formats your score
+- fix: The music setting, the privacy page and two "Did you know?" facts are more accurate
 - fix: The git log now shows the points each word really earned, cascade bonus included
 - fix: A first game on a grid is no longer announced as a beaten record
 - fix: The "new track" message now waits its turn and sits under the top bar
@@ -33,7 +37,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## v2.6.0 · Career Line & Cherry-pick
 
-- feat: a small "FR" badge now tells you when the expected word is French; all other answers are in English
+- feat: A small "FR" badge now tells you when the expected word is French; all other answers are in English
 - feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does
 - feat: The final merge is now a fill-the-gaps puzzle: golden letters you found are already placed, you earn up to 3 000 points for guessing the rest and 1 000 for finishing the grid, and leaderboards start over
 - feat: Once the final word is in, you press "Merge pull request" yourself, with the story behind the word and an example to read first
@@ -67,11 +71,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: All 15 Spring Boot grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
-- feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
-- feat: OOP level 2 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
-- feat: OOP level 3 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers in code-only clues
-- feat: SQL level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
-- feat: SQL level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: All 15 OOP grids are rebuilt: 32 words each, many more crossings and cascades, and English answers (in code-only clues at level 3)
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
@@ -103,7 +103,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: The locked word now has its own look and sound in each universe of your Setup
 - feat: On a crossing square, the clue now shows both word numbers: tap one to pick the direction and jump to its first empty letter.
 - fix: The intro button now looks like the rest of the game: "$ jouer" replaces the green button
-- feat: a "Retour aux branches" button takes you home from every end screen, and "git switch" now always leads to your next grid, even on another branch.
+- feat: A "Retour aux branches" button takes you home from every end screen, and "git switch" now always leads to your next grid, even on another branch.
 
 ## v2.5.0 · Promotion Exams & New Worlds
 

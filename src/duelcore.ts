@@ -183,4 +183,5 @@ export function shareText(r: DuelResult): string {
 }
 
 /** #382 Le message qui accompagne le lien de défi, depuis l'écran de fin. */
-export const challengeText = (score: number, theme: string, level: number) => `J'ai fait ${score} sur ${theme} niv. ${level}. Tu me bats ?`;
+export const challengeText = (score: number, theme: string, level: number, grid: number) =>
+  `J'ai fait ${score.toLocaleString("fr-FR")} sur ${theme}, niveau ${level}, grille ${grid}. Tu me bats ?`;

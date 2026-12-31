@@ -2077,7 +2077,7 @@ dialog.lb::backdrop { background: rgba(1, 4, 9, .75); }
 .lb-rv .av { width: 40px; height: 40px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 800; color: var(--info); }
 .lb-rv .who { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; }
 .lb-rv .wl { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.lb-rv .wl b { font-size: .95rem; } .lb-rv .wl .w, .lb-vs .w { color: var(--ours); } .lb-rv .wl .l, .lb-vs .l { color: var(--theirs); }
+.lb-rv .wl b { font-size: .95rem; } .lb-rv .wl .d { color: var(--muted); } .lb-rv .wl .w, .lb-vs .w { color: var(--ours); } .lb-rv .wl .l, .lb-vs .l { color: var(--theirs); }
 .lb-tag { font: 700 .64rem var(--mono); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); white-space: nowrap; }
 /* mini graphe git : un trait et des commits ✓ / ✗ / = */
 .lb-gr { position: relative; display: flex; gap: 10px; margin-top: 6px; padding-left: 2px; }
