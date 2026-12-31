@@ -101,6 +101,7 @@ function route() {
     void requestSync(false); // la partie en pause part avec le compte
   }
   window.clearInterval(homeWatch);
+  dropTrackToast();
   leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
   if (!keepsAfter(location.hash)) forgetAfter(); // #690 une grille ouverte ou l'accueil : plus rien n'attend
@@ -404,16 +405,24 @@ function play(grid: Grid, ghost?: Ghost) {
   }
 }
 
-/** #221 « ♪ Nouvelle piste : feature/<branche> » sous la barre, 3,5 s, sans bloquer le jeu. */
+/** #221 « ♪ Nouvelle piste : feature/<branche> », 3,5 s, sans bloquer le jeu : dans le vide de la barre sur ordinateur, sous elle sur téléphone. */
 function trackToast(track: string, tries = 30) {
-  // Un message à la fois : la piste attend que la bulle ◆ ou hint soit partie
-  if (tries && document.querySelector(".tok-note:not(:empty), .tip-bubble")) return void window.setTimeout(() => trackToast(track, tries - 1), 500);
-  document.querySelector(".track-toast")?.remove();
+  if (!document.querySelector(".game")) return;
+  // Un message à la fois : la piste attend que la bulle ◆, la bulle hint ou l'infobulle soit partie
+  if (tries && document.querySelector(".tok-note:not(:empty), .tip-bubble, .hud-tip:not([hidden])")) return void (trackTimer = window.setTimeout(() => trackToast(track, tries - 1), 500));
+  dropTrackToast();
   const t = h("p", { class: "track-toast", role: "status", "aria-live": "polite" }, "♪ Nouvelle piste : ", h("b", {}, `feature/${track}`));
-  const bar = document.querySelector(".game .topbar, .appnav")?.getBoundingClientRect();
+  const bar = matchMedia("(max-width: 640px)").matches && document.querySelector(".game .topbar")?.getBoundingClientRect();
   if (bar) t.style.top = `${Math.round(bar.bottom + 8)}px`;
   document.body.append(t);
-  window.setTimeout(() => t.remove(), 3500);
+  trackTimer = window.setTimeout(() => t.remove(), 3500);
+}
+
+let trackTimer = 0;
+/** Le message ne survit pas à sa grille. */
+function dropTrackToast() {
+  clearTimeout(trackTimer);
+  document.querySelector(".track-toast")?.remove();
 }
 
 /** #514 Écran de fin « le pipeline » : une page sous la barre habituelle (voir endscreen.ts). */

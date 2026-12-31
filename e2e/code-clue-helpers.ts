@@ -8,7 +8,9 @@ export async function checkCodeClue(page: Page) {
   await open(page, g);
   await selectWord(page, g, w);
   const code = page.locator(".clue-text code.code-block");
-  await expect(code).toHaveText(w.clue.slice(1, -1), { useInnerText: true });
+  // le trou est dessiné : on le relit comme « ___ » pour comparer l'extrait
+  const source = () => code.evaluate((e) => { const c = e.cloneNode(true) as Element; c.querySelectorAll(".trou").forEach((t) => (t.textContent = "___")); return c.textContent; });
+  await expect.poll(source).toBe(w.clue.slice(1, -1));
   await expect(code).toHaveCSS("white-space", "pre-wrap");
   // tout l'extrait est visible : ni coupé ni à faire défiler
   const [scroll, client] = await page.locator(".clue-text").evaluate((e) => [e.scrollHeight, e.clientHeight]);
