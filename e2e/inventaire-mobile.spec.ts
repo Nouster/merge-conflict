@@ -28,5 +28,9 @@ test("première grille d'une branche : la nouvelle piste passe sous la barre", a
   const bar = (await page.locator(".game .topbar").boundingBox())!;
   const toast = page.locator(".track-toast");
   await expect(toast).toBeVisible({ timeout: 20_000 });
-  expect((await toast.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  const box = (await toast.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  expect(box.y + box.height).toBeLessThanOrEqual((await page.locator(".cluebar").boundingBox())!.y);
+  await page.evaluate(() => (location.hash = "#/"));
+  await expect(toast).toHaveCount(0);
 });

@@ -1666,6 +1666,7 @@ html.reduce-motion .tip-bubble .tp-life { display: none; }
 /* #221 Nouvelle piste découverte : en haut de l'écran, 3,5 s, sans bloquer le jeu */
 .track-toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + .75rem); z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); margin: 0; font: .85rem var(--mono); color: #c9d1d9; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid #d29922; border-radius: 8px; padding: .5rem .8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; animation: tracktoast 3.5s ease-out both; }
 .track-toast b { color: #f0b429; }
+body:has(.hud-tip:not([hidden])) .track-toast { visibility: hidden; } /* l'infobulle ouverte par le joueur passe avant */
 @keyframes tracktoast { 0% { opacity: 0; transform: translate(-50%, -8px); } 9%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .track-toast { animation: none !important; } }
 html.reduce-motion .track-toast { animation: none !important; }
@@ -2854,3 +2855,11 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
 
 .dr-card .dr-btns { flex-direction: column; gap: 4px; }
 .dr-card .dr-btns .mcb-quiet { margin: 0; }
+
+/* Le trou d'une définition : un trait ; rempli, un tiret par lettre */
+.trou { display: inline-block; white-space: nowrap; }
+.trou:empty { width: 2.6ch; height: 1em; margin: 0 .18em -.12em; border-bottom: 3px solid var(--info); border-radius: 1px; }
+.trou:not(:empty) { margin: 0 .2em; color: #fff; font-family: var(--mono); font-weight: 700; }
+.trou i { display: inline-block; width: 1.05ch; margin-right: 2px; line-height: 1.1; font-style: normal; text-align: center; border-bottom: 2px solid var(--info); }
+.trou i:last-child { margin-right: 0; }
+.trou.ok { color: var(--ours); } .trou.ok i { border-color: var(--ours); }

@@ -46,3 +46,17 @@ test("git log : les points des commits font le score, cascade comprise", async (
   expect(points).toHaveLength(10);
   expect(points.reduce((n, t) => n + Number(t.replace(/\D/g, "")), 0)).toBe(await score(page));
 });
+
+test("la nouvelle piste ne touche ni la définition ni les pastilles, et part avec la grille", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, loadGrid("sql", 1));
+  const toast = page.locator(".track-toast");
+  await expect(toast).toBeVisible({ timeout: 20_000 });
+  const a = (await toast.boundingBox())!;
+  for (const other of await page.locator(".cluebar, .topbar .hc").all()) {
+    const b = (await other.boundingBox())!;
+    expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+  }
+  await page.evaluate(() => (location.hash = "#/"));
+  await expect(toast).toHaveCount(0);
+});

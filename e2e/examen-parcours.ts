@@ -300,6 +300,10 @@ export function examJourneys() {
     await page.getByRole("button", { name: "Définition précédente" }).click();
     await page.getByRole("button", { name: "Définition précédente" }).click();
     await expect(bar).toHaveText("AF"); // 32 définitions : après Z, AA, AB…
+    // le trou d'une définition reste un trait : ses tirets donneraient la longueur du mot
+    const trou = page.locator(".cluebar .trou");
+    for (let k = 0; k < 31 && !(await trou.count()); k++) await page.getByRole("button", { name: "Définition suivante" }).click();
+    await expect(page.locator(".cluebar .trou i")).toHaveCount(0);
     await commit(page, g.words[3]);
     await expect(page.locator(".hf-count")).toHaveText("1/32");
   });

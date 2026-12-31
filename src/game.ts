@@ -1292,6 +1292,7 @@ export class Game {
       if (!this.exam) this.paintSense(w);
       if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
     }
+    this.fillHoles();
     this.fitClue();
     this.refreshValidate();
     this.keepCellVisible();
@@ -1305,6 +1306,17 @@ export class Game {
         side.scrollTop = top - side.clientHeight / 3;
     }
     this.refreshCascade();
+  }
+
+  /** Le trou de la définition montre les lettres posées dans la grille, un tiret par lettre. Jamais sur « Plan perdu » : la définition n'y est pas reliée aux cases. */
+  private fillHoles() {
+    const w = this.words?.[this.current?.word];
+    if (!w || !this.clueBar || this.exam?.order) return;
+    for (const t of this.clueBar.querySelectorAll<HTMLElement>(".trou")) {
+      t.classList.toggle("ok", w.solved);
+      t.setAttribute("aria-label", w.solved ? w.answer : "mot à trouver");
+      t.replaceChildren(...w.cells.map((k) => h("i", {}, this.cells.get(k)!.value || "\u00a0")));
+    }
   }
 
   /** Une définition plus haute que sa zone (petit téléphone) : texte réduit, puis zone agrandie, jamais de défilement caché. */
@@ -1733,6 +1745,7 @@ export class Game {
     cell.el.classList.toggle("given", !!cell.given);
     cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
     if (this.lock?.word.cells.includes(cell.key)) this.lock.paint();
+    this.fillHoles();
   }
 
   /** #601 Mot encore verrouillé : ni lettre, ni commit, ni aide, et rien ne se paie. */
