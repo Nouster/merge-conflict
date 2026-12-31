@@ -461,7 +461,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions, grade, semaines Daily et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

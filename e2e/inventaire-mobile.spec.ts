@@ -22,3 +22,11 @@ test("petit téléphone : chaque définition se lit en entier, sans défiler", a
     expect(hidden, w.answer).toBeLessThanOrEqual(1);
   }
 });
+
+test("première grille d'une branche : la nouvelle piste passe sous la barre", async ({ page }) => {
+  await open(page, loadGrid("sql", 1));
+  const bar = (await page.locator(".game .topbar").boundingBox())!;
+  const toast = page.locator(".track-toast");
+  await expect(toast).toBeVisible({ timeout: 20_000 });
+  expect((await toast.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+});

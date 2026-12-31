@@ -25,7 +25,7 @@ const verified = (on: boolean | undefined) => (on ? h("span", { class: "lb-ok", 
 
 const gridLabel = (id: string) => {
   const g = ALL_GRIDS.find((x) => x.id === id);
-  return g ? `${THEMES.find((t) => t.id === g.theme)?.short ?? g.theme} · grille ${g.grid ?? 1}` : id;
+  return g ? `${THEMES.find((t) => t.id === g.theme)?.short ?? g.theme} · niveau ${g.level} · grille ${g.grid ?? 1}` : id;
 };
 
 export function openLeaderboard(opts: LeaderboardOptions = {}) {
