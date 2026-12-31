@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- feat: The blank in a clue now shows one dash per letter and fills as you type, and can no longer be confused with the underscores of the code
 - feat: Locked words are gone from level 1: every word can be played from the start, and they all count in your cascades
 - fix: Leaderboards count draws, use calendar days, and announce how many older duels really load
 - fix: Combo multipliers are written "×1,5" everywhere
@@ -13,7 +14,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: The music setting, the privacy page and two "Did you know?" facts are more accurate
 - fix: The git log now shows the points each word really earned, cascade bonus included
 - fix: A first game on a grid is no longer announced as a beaten record
-- fix: The "new track" message now waits its turn and sits under the top bar
+- fix: The "new track" message now waits its turn, never covers the clue or your counters, and leaves with the grid
 - fix: The back arrow of your profile, Stats, Settings and patch notes returns to the tab you came from
 - fix: Leaderboards now tell the level of each grid
 - fix: A duel link opened offline now says the server cannot be reached, instead of "duel not found"
