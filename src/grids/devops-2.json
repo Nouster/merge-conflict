@@ -121,7 +121,7 @@
       "row": 5,
       "col": 0,
       "answer": "HOSTED",
-      "clue": "Qui est fourni par le service, à l'opposé de « self-managed ».",
+      "clue": "Se dit d'un runner fourni par GitHub, à l'opposé d'une machine à soi.",
       "alt": [
         "GitHub-___ runners : machines jetables après chaque job."
       ],
@@ -161,7 +161,7 @@
       "alt": [
         "`2>&1` dans une étape CI envoie ce flux avec la sortie standard."
       ],
-      "fact": "Docker capture les deux flux et `docker logs` les affiche."
+      "fact": "`docker logs web 2>/dev/null` masque ce flux : Docker garde les deux séparés."
     },
     {
       "number": 18,

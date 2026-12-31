@@ -313,7 +313,7 @@
     },
     {
       "answer": "VAPOR",
-      "clue": "Hébergement Laravel sans serveur sur AWS, au nom de vapeur.",
+      "clue": "Hébergement Laravel sans serveur sur AWS.",
       "fact": "Il fait tourner l'application dans des fonctions AWS Lambda."
     },
     {
@@ -405,7 +405,7 @@
     {
       "answer": "ARTISAN",
       "clue": "Outil en ligne de commande de Laravel : `php ___ migrate`.",
-      "fact": "Elle peut aussi générer le squelette d'une classe, avec ses sous-commandes `make`.",
+      "fact": "Il peut aussi générer le squelette d'une classe, avec ses sous-commandes `make`.",
       "easy": true
     },
     {

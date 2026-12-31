@@ -34,7 +34,7 @@
     {
       "answer": "MAKE",
       "clue": "Fonction qui prépare un slice, une map ou un canal.",
-      "fact": "Sa voisine `new` ne fait que réserver une valeur zéro et renvoyer son adresse.",
+      "fact": "Sa voisine `new` crée une variable et renvoie son adresse, pas la valeur elle-même.",
       "easy": true
     },
     {
@@ -370,7 +370,7 @@
     },
     {
       "answer": "STRCONV",
-      "clue": "Paquet qui convertit entre textes et nombres.",
+      "clue": "Paquet qui passe d'un texte à un nombre et inversement, avec `ParseInt`.",
       "fact": "Il est nettement plus rapide que le paquet `fmt` pour ce travail."
     },
     {

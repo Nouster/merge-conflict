@@ -200,7 +200,7 @@
       "answer": "ETCD",
       "clue": "Base clé-valeur qui garde l'état du cluster.",
       "alt": [
-        "`___ctl snapshot save`"
+        "`https://127.0.0.1:2379` : l'API server y garde l'état du cluster. Quelle base ?"
       ],
       "fact": "La perdre sans sauvegarde, c'est perdre le cluster."
     },
@@ -272,7 +272,7 @@
       "answer": "QUERY",
       "clue": "`PromQL` : `sum(rate(x[5m]))` est une ___.",
       "alt": [
-        "`EXPLAIN ANALYZE` étudie une ___ lente."
+        "Dans Grafana, chaque panneau envoie une ___ à Prometheus."
       ],
       "fact": "Une requête lente est une cause fréquente d'incident."
     },
@@ -320,7 +320,7 @@
       "answer": "PAGER",
       "clue": "`___Duty` réveille la personne d'astreinte.",
       "alt": [
-        "`--no-___` pour éviter que git bloque un script."
+        "Petit boîtier qui bipe la personne d'astreinte quand la production tombe."
       ],
       "fact": "Avant les smartphones, les médecins de garde en portaient un à la ceinture."
     },

@@ -141,7 +141,7 @@
       "alt": [
         "`all-in-one` sur le port 16686 : quel outil de tracing ?"
       ],
-      "fact": "Créé chez Uber, il est passé à la CNCF."
+      "fact": "Une seule image Docker suffit pour l'essayer en local."
     },
     {
       "number": 13,
@@ -187,7 +187,7 @@
       "answer": "WAR",
       "clue": "Archive qu'on dépose dans un Tomcat existant.",
       "alt": [
-        "`<packaging>___</packaging>`"
+        "`<packaging>___</packaging>` : Maven livre une archive web à déposer dans Tomcat."
       ],
       "fact": "Spring Boot préfère un JAR qui embarque son serveur."
     },
@@ -199,7 +199,7 @@
       "answer": "SIGN",
       "clue": "`cosign ___ registry/app@sha256:…`",
       "alt": [
-        "`git tag -s` demande de ___er le tag."
+        "Avant de publier l'image, la CI doit la ___er avec sa clé : Cosign s'en charge."
       ],
       "fact": "La signature prouve l'origine, pas la qualité."
     },
@@ -415,7 +415,7 @@
       "answer": "DIGEST",
       "clue": "`app@sha256:9b2c…` : que suit le `@` ?",
       "alt": [
-        "`docker inspect --format='{{index .RepoDigests 0}}'` donne le ___."
+        "`docker buildx imagetools inspect app:1.4` affiche le ___ `sha256:…` du tag."
       ],
       "fact": "Épingler dessus garantit la même image partout."
     },

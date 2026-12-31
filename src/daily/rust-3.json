@@ -180,7 +180,7 @@
       "row": 5,
       "col": 7,
       "answer": "VTABLE",
-      "clue": "Table des méthodes d'un objet dont le type est connu à l'exécution.",
+      "clue": "Liste des méthodes d'un objet dont le type est connu à l'exécution.",
       "fact": "En C++, son adresse est dans l'objet. En Rust, elle est dans le pointeur."
     },
     {

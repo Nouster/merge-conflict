@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **remote** est un autre exemplaire du dépôt, sur un serveur. `origin` est son nom habituel.
+**Remote** qualifie ce qui vit sur une autre machine : un dépôt Git (`origin`), un cache de build, un moteur Docker ou un état Terraform partagé.
 
 ## Analogie
 

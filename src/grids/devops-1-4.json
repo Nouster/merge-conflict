@@ -62,9 +62,9 @@
       "row": 1,
       "col": 0,
       "answer": "BACKUP",
-      "clue": "Copie de secours des données.",
+      "clue": "Copie de secours des données, à faire avant une migration en production.",
       "alt": [
-        "`pg_dump` en crée un pour PostgreSQL."
+        "Un CronJob Kubernetes lance `pg_dump` chaque nuit pour en créer un."
       ],
       "fact": "Une copie jamais restaurée est une copie dont on ne sait rien."
     },
@@ -158,9 +158,9 @@
       "row": 9,
       "col": 0,
       "answer": "DNS",
-      "clue": "Système qui traduit un nom de site en adresse IP.",
+      "clue": "Système à mettre à jour pour qu'un nom de site mène au nouveau serveur.",
       "alt": [
-        "`dig example.com` l'interroge."
+        "Dans Kubernetes, il permet à un pod de joindre un service par son nom."
       ],
       "fact": "Ses réponses sont mises en cache : un changement peut mettre du temps."
     },
@@ -208,7 +208,7 @@
       "answer": "GITHUB",
       "clue": "Plateforme qui héberge des dépôts Git et propose Actions.",
       "alt": [
-        "`___.com/org/repo`"
+        "`${{ ___.sha }}` dans un workflow Actions : l'empreinte du commit construit."
       ],
       "fact": "Microsoft l'a rachetée en 2018."
     },
@@ -256,7 +256,7 @@
       "answer": "BASH",
       "clue": "Le shell par défaut des runners Linux.",
       "alt": [
-        "`#!/usr/bin/env ___`"
+        "`shell: ___` : le choix courant pour les étapes d'une action composite."
       ],
       "fact": "Son nom signifie « Bourne-Again SHell »."
     },
@@ -294,7 +294,7 @@
       "row": 1,
       "col": 5,
       "answer": "PROXY",
-      "clue": "Intermédiaire qui relaie les requêtes entre client et serveur.",
+      "clue": "Intermédiaire placé devant les conteneurs pour leur relayer les requêtes.",
       "alt": [
         "Nginx en « reverse » reçoit les requêtes et les passe aux serveurs."
       ],
@@ -390,9 +390,9 @@
       "row": 10,
       "col": 6,
       "answer": "PUSH",
-      "clue": "Envoyer ses commits vers le dépôt distant.",
+      "clue": "Envoyer ses commits au dépôt distant, ce qui lance la CI.",
       "alt": [
-        "`git ___ origin main`"
+        "`docker ___ ghcr.io/org/app:1.4` : envoyer l'image au registre."
       ],
       "fact": "Le serveur le refuse s'il possède des commits absents de votre dépôt."
     },

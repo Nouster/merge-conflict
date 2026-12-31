@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "AUTOMATION",
-    "clue": "Faire exécuter par des machines les tâches répétitives, à la place des humains.",
+    "clue": "Le A de CALMS : confier aux machines les tâches répétitives de la livraison.",
     "fact": "Une tâche manuelle répétée est une source d'oublis : le script, lui, n'oublie pas.",
     "cells": [
       [
@@ -100,7 +100,7 @@
       "answer": "VERSION",
       "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
       "alt": [
-        "`node --___` affiche ce numéro."
+        "`helm package --___ 2.4.1` : numéroter le chart avant de le publier."
       ],
       "fact": "Deux livraisons différentes ne doivent jamais porter le même."
     },
@@ -182,9 +182,9 @@
       "row": 12,
       "col": 7,
       "answer": "TLS",
-      "clue": "Protocole qui chiffre les échanges, successeur de SSL.",
+      "clue": "Protocole de chiffrement qu'un Ingress active avec un certificat et sa clé.",
       "alt": [
-        "C'est lui qui se cache derrière le cadenas HTTPS."
+        "`kubectl create secret ___` range un certificat et sa clé pour l'Ingress."
       ],
       "fact": "Sa version 1.3 ouvre une connexion avec un seul aller-retour."
     },
@@ -206,9 +206,9 @@
       "row": 13,
       "col": 9,
       "answer": "TEST",
-      "clue": "Vérification automatique que le code fait ce qu'on attend.",
+      "clue": "Étape du pipeline qui vérifie que le code fait ce qu'on attend avant de livrer.",
       "alt": [
-        "`npm ___` lance ceux du projet."
+        "`mvn ___` : la phase Maven que la CI lance après la compilation."
       ],
       "fact": "En CI, un échec bloque la suite de la pipeline."
     },
@@ -376,7 +376,7 @@
       "answer": "WINDOWS",
       "clue": "Système de Microsoft, proposé comme runner par `___-latest`.",
       "alt": [
-        "Ses fins de ligne sont CRLF, contrairement à Linux."
+        "`runs-on: ___-2025` : un runner GitHub au système de Microsoft."
       ],
       "fact": "Des chemins avec `\\` cassent souvent les scripts écrits pour Linux."
     },
@@ -422,9 +422,9 @@
       "row": 13,
       "col": 1,
       "answer": "REMOTE",
-      "clue": "Dépôt Git distant, souvent nommé `origin`.",
+      "clue": "Dépôt Git hébergé, alias `origin`, dont chaque push déclenche le pipeline.",
       "alt": [
-        "`git ___ -v` les liste avec leurs adresses."
+        "`git ___ add prod ssh://srv/app.git` : pouvoir pousser vers `prod` pour déployer."
       ],
       "fact": "Un même dépôt local peut en avoir plusieurs."
     },

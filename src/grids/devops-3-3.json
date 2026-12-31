@@ -84,7 +84,7 @@
       "answer": "EXPIRE",
       "clue": "`x509: certificate has ___d`",
       "alt": [
-        "`Cache-Control: max-age=600` : quand la copie va-t-elle ___r ?"
+        "Jeton de déploiement créé pour 90 jours : passé ce délai, il va ___r et bloquer la CI."
       ],
       "fact": "Surveiller la date de fin évite la panne la plus évitable."
     },
@@ -192,7 +192,7 @@
       "answer": "SCRIPT",
       "clue": "`before____:` en GitLab CI : les commandes de préparation.",
       "alt": [
-        "`#!/bin/sh` en tête : quel fichier ?"
+        "`___: [npm ci, npm test]` : les commandes d'un job GitLab CI."
       ],
       "fact": "Un script long mérite d'être testé comme du code."
     },
@@ -382,7 +382,7 @@
       "row": 10,
       "col": 9,
       "answer": "MERGE",
-      "clue": "`git ___ --no-ff release/2.4`",
+      "clue": "CI verte et revue faite : quelle action envoie la pull request dans `main` ?",
       "alt": [
         "`___ queue` : tester la fusion avant d'intégrer."
       ],
