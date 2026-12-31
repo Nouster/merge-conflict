@@ -408,3 +408,15 @@ test("au doigt, ni règles ni listes de définitions sous la grille", async ({ p
   for (const list of await page.locator(".clue-list").all()) await expect(list).toBeHidden();
   await expect(page.locator(".log-wrap")).toBeHidden(); // #605 il s'ouvre par le bouton « git log »
 });
+
+// #786 Le clavier qui grandit (définition plus longue) ne recouvre pas la case active
+test("la case active remonte quand le clavier grandit", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const lowest = ordered(g).reduce((a, b) => (b.row > a.row ? b : a));
+  await selectWord(page, g, lowest);
+  await page.locator(".typing .cluebar").evaluate((el) => (el.style.minHeight = "300px"));
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector(".cell.selected")!.getBoundingClientRect().bottom - document.querySelector(".typing")!.getBoundingClientRect().top))
+    .toBeLessThanOrEqual(0);
+});
