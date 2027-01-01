@@ -20,7 +20,7 @@ export async function checkCapsule(page: Page, barSel: string) {
   await expect(cap.locator(":scope > .mutebtn")).toHaveCount(1);
   const line = barSel === ".appnav";
   await expect(cap.locator(":scope > .ab-sep")).toHaveCount(line ? 0 : 1);
-  await expect((line ? bar.locator(".cb-line") : cap).locator(":scope > .ab-av")).toHaveCount(1);
+  await expect(line ? bar.locator(".cb-line .cb-me > .ab-av") : cap.locator(":scope > .ab-av")).toHaveCount(1);
   await expect(bar.locator(".mutebtn")).toHaveCount(1);
   const c = (await cap.boundingBox())!;
   const b = (await bar.boundingBox())!;
