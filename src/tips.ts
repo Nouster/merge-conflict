@@ -17,7 +17,8 @@ export interface BubbleOpts {
   avoid?: () => Target[];
   /** « 3/8 » */
   count?: string;
-  ok?: string;
+  /** `null` : pas de bouton, la bulle se ferme avec l'action qu'elle demande. */
+  ok?: string | null;
   /** #206 Libellé court du bouton sur téléphone, et son nom accessible. */
   okNarrow?: string;
   okAria?: string;
@@ -69,7 +70,9 @@ function uncovered(r: DOMRect, t: Target): DOMRect {
 /** Affiche une bulle (et ferme la précédente). */
 export function showBubble(o: BubbleOpts) {
   current?.close();
-  const ok = o.okNarrow
+  const ok = o.ok === null
+    ? null
+    : o.okNarrow
     ? h("button", { class: "tp-ok", type: "button", "aria-label": o.okAria }, h("span", { class: "wide-only" }, o.ok ?? "Compris"), h("span", { class: "narrow-only" }, o.okNarrow))
     : h("button", { class: "tp-ok", type: "button", "aria-label": o.okAria }, o.ok ?? "Compris");
   const life = o.lifeMs ? h("span", { class: "tp-life", "aria-hidden": "true", style: `--life: ${o.lifeMs}ms` }) : null;
@@ -170,7 +173,7 @@ export function showBubble(o: BubbleOpts) {
     ring.remove();
     if (current === handle) current = null;
   };
-  ok.addEventListener("click", () => {
+  ok?.addEventListener("click", () => {
     close();
     o.onOk?.();
   });
