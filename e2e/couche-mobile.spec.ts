@@ -43,3 +43,67 @@ test("pivoter garde les lettres ; en portrait rien ne change", async ({ page }) 
   await expect(page.locator(".kb-fold")).toBeHidden();
   expect(await letters()).toBe(typed);
 });
+
+const clear = async (page: Page, sel: string) => {
+  const a = await box(page, sel);
+  for (const other of [".typing", ".typing .clue-text", ".cell.selected"]) {
+    const b = await box(page, other);
+    const over = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+    expect(over, `${sel} recouvre ${other}`).toBe(0);
+  }
+};
+
+for (const [width, height] of [[667, 330], [844, 390]]) {
+  test(`${width} × ${height} couché : les bulles de git init ne cachent ni la définition ni la case active`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+    await page.goto("./#/init");
+    await expect(page.locator(".tip-bubble")).toBeVisible();
+    await page.waitForTimeout(600);
+    await clear(page, ".tip-bubble");
+  });
+
+  test(`${width} × ${height} couché : l'indice du son et celui de l'anglais restent du côté de la grille`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, loadGrid("git", 1));
+    await page.locator(".key").first().click();
+    for (const sel of [".lang-hint", ".snd-hint"]) {
+      await expect(page.locator(sel)).toBeVisible();
+      await clear(page, sel);
+    }
+  });
+}
+
+for (const [width, height] of [[667, 330], [844, 390]])
+  test(`${width} × ${height} couché : les 9 bulles de git init restent du côté de la grille`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() => {
+      sessionStorage.setItem("merge-conflict:intro-seen", "1");
+      localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: false, asked: true }));
+    });
+    await page.goto("./#/init");
+    const tip = page.locator(".tip-bubble");
+    const seen = new Set<string>();
+    const check = async (n: number) => {
+      await expect(tip).toContainText(`${n}/9`, { timeout: 20_000 });
+      await page.waitForTimeout(500);
+      await clear(page, ".tip-bubble");
+      const ok = (await tip.locator(".tp-ok").boundingBox())!;
+      expect(ok.y + ok.height, `bulle ${n}`).toBeLessThanOrEqual(height);
+      seen.add(String(n));
+    };
+    const word = async (w: string) => {
+      await page.keyboard.type(w);
+      await page.keyboard.press("Enter");
+    };
+    const next = () => tip.locator(".tp-ok").tap();
+    await check(1); await next(); await word("COMMIT");
+    await check(2); await next(); await word("GIT");
+    await check(3); await next();
+    await check(4); await next(); await word("BRANCH");
+    await expect(tip).toContainText("5/9");
+    await check(5); await word("HEAD");
+    await check(6); await next();
+    await check(7);
+    console.log("vues", [...seen].join(","));
+  });
