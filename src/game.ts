@@ -329,6 +329,7 @@ export class Game {
       window.addEventListener("pagehide", this.persist);
       // Appli mise en arrière-plan : la partie est gardée avant l'envoi au compte
       document.addEventListener("visibilitychange", this.persist);
+      window.addEventListener("blur", this.persist); // deux fenêtres côte à côte
     }
     const saved = this.opts.resume && !this.exam ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length, this.cells) : null;
     // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux debugs de la grille (ni examen, ni git init).
@@ -687,6 +688,7 @@ export class Game {
     this.persist();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("visibilitychange", this.persist);
+    window.removeEventListener("blur", this.persist);
     document.removeEventListener("keydown", this.onKey);
     document.removeEventListener("pointerup", this.onOutside);
     this.hudTipCleanup?.();
@@ -1118,7 +1120,8 @@ export class Game {
     }
     this.typing = h("div", { class: "typing" }, this.mergeBar, clueNav, keyboard, this.pushBar);
     this.stowKeyboard(false);
-    if (!this.exam) showLangHint(clueNav);
+    // pas dans git init (ses bulles le cacheraient) : il attend la première vraie grille
+    if (!this.exam && this.opts.tokens === undefined) showLangHint(clueNav);
     // #786 Un clavier qui grandit (définition sur une ligne de plus) ne doit pas recouvrir la case active
     let typingH = 0;
     this.typingObserver = new ResizeObserver(() => {
@@ -1628,6 +1631,11 @@ export class Game {
     this.say("Remplis toutes les cases avant de pousser.");
   }
 
+  /** Les points qu'un merge final raté retire vraiment : le score ne descend pas sous 0. */
+  private mysteryLoss() {
+    return Math.min(this.score, SCORE.mysteryWrong);
+  }
+
   private tryPush() {
     if (!this.merging) return;
     const given = this.givenLetters(), guess = gapWord(given, this.typed);
@@ -1636,7 +1644,7 @@ export class Game {
     else {
       this.refusedGuess = guess; // les lettres restent, la correction repart du premier trou
       this.activeGap = given.findIndex((g) => !g);
-      this.mergeErr.textContent = `! [rejected] (${guess}) · −${SCORE.mysteryWrong}`;
+      this.mergeErr.textContent = `! [rejected] (${guess})${this.mysteryLoss() ? ` · −${this.mysteryLoss()}` : ""}`;
       this.paintMerge();
     }
     this.guessMystery(guess);
@@ -1861,6 +1869,7 @@ export class Game {
       this.paintCell(c);
     }
     w.clueEl?.classList.add("done");
+    queueMicrotask(this.persist); // un mot trouvé est gardé tout de suite, pour un autre onglet ouvert sur la même grille
     this.commit(w, pts + linkPts); // le git log montre les points réellement gagnés, cascade comprise
     this.pipe?.set(this.words.filter((x) => x.solved).length, true);
     this.resolveConflict(w);
@@ -2520,11 +2529,12 @@ export class Game {
       this.prPending = true;
       this.showPr();
     } else {
-      this.score = Math.max(0, this.score - SCORE.mysteryWrong);
+      const lost = this.mysteryLoss();
+      this.score -= lost;
       this.refreshStats();
       sound.sfx("err");
       vibrate([40, 30, 40]);
-      this.say(`${guess} : push refusé, −${SCORE.mysteryWrong}.`);
+      this.say(`${guess} : push refusé${lost ? `, −${lost}` : ""}.`);
     }
   }
 

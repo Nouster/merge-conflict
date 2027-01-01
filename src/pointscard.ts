@@ -27,7 +27,7 @@ const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 const place = (g: Grid) => `Niveau ${g.level} · grille ${g.grid ?? 1}`;
 const link = (g: Grid) => `#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`;
-const goPill = (g: Grid, text: string, label: string) => h("a", { class: "np-go st-go", href: link(g), "aria-label": label }, `${text} ▸`);
+const goPill = (g: Grid, text: string, label: string) => h("a", { class: `np-go st-go${text === "Rejouer" ? " again" : ""}`, href: link(g), "aria-label": label }, `${text} ▸`);
 
 interface Branch {
   t: Theme;

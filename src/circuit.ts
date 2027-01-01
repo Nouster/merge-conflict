@@ -34,7 +34,7 @@ export function emblem(techno: string) {
     el,
     update(solved: number, total: number, flash: boolean) {
       if (!total) return;
-      el.style.setProperty("--p", String(solved / total));
+      el.style.setProperty("--emb-p", String(solved / total));
       el.classList.toggle("full", solved >= total);
       if (!flash) return;
       el.classList.remove("hit");
