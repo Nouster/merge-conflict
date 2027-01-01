@@ -124,7 +124,7 @@
       "answer": "RIGHT",
       "clue": "Jointure qui garde toutes les lignes de la seconde table citée.",
       "alt": [
-        "`a ___ JOIN b ON …`"
+        "`client ___ JOIN commande` : toutes les commandes, même sans client."
       ],
       "fact": "On peut toujours la réécrire en LEFT en inversant les tables."
     },
@@ -138,7 +138,7 @@
       "alt": [
         "`CREATE ___` : PostgreSQL permet de définir son propre symbole de calcul."
       ],
-      "fact": "PostgreSQL permet de définir les siens avec CREATE OPERATOR."
+      "fact": "Le même symbole peut changer de sens : `-` soustrait des nombres ou retire une clé d'un `jsonb`."
     },
     {
       "number": 19,
@@ -268,7 +268,7 @@
       "answer": "FULL",
       "clue": "Jointure qui garde les lignes sans correspondance des deux côtés.",
       "alt": [
-        "`a ___ OUTER JOIN b ON …`"
+        "`a ___ OUTER JOIN b ON …` : des `NULL` possibles des deux côtés."
       ],
       "fact": "MySQL ne la propose pas : on unit une LEFT et une RIGHT."
     },

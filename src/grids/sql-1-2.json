@@ -96,7 +96,7 @@
       "answer": "SUM",
       "clue": "Fonction qui additionne les valeurs d'une colonne.",
       "alt": [
-        "`SELECT ___(montant) FROM commande;`"
+        "`SELECT ___(montant) FROM commande;` : le chiffre d'affaires."
       ],
       "fact": "Sur aucune ligne, elle renvoie NULL et non 0."
     },
@@ -170,7 +170,7 @@
       "alt": [
         "`actif BOOLEAN DEFAULT ___` : le compte est actif dès sa création."
       ],
-      "fact": "Seules les lignes dont la condition vaut ainsi sont gardées par WHERE."
+      "fact": "`NULL = NULL` ne donne pas ce résultat, mais inconnu : il faut écrire `IS NULL`."
     },
     {
       "number": 18,
