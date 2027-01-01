@@ -2892,3 +2892,96 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
 .trou i { display: inline-block; width: 1.05ch; margin-right: 2px; line-height: 1.1; font-style: normal; text-align: center; border-bottom: 2px solid var(--info); }
 .trou i:last-child { margin-right: 0; }
 .trou.ok { color: var(--ours); } .trou.ok i { border-color: var(--ours); }
+
+/* ───────── #38 #41 Écran tactile couché : la grille à gauche, la définition et le clavier à droite */
+@media (pointer: coarse) and (orientation: landscape) {
+  .game:not(:has(dialog.end[open])) { --pane: clamp(330px, 48vw, 460px); }
+  .game .typing { left: auto; right: 0; top: var(--top-h); bottom: 0; width: var(--pane); box-sizing: border-box; justify-content: flex-end; border-top: 0; border-left: 1px solid var(--line); padding: 8px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) 10px; }
+  html:not(.typing-off) .game .layout { display: block; max-width: none; margin: 0; padding: 8px calc(var(--pane) + 8px) 8px max(8px, env(safe-area-inset-left)); }
+  html:not(.typing-off) .game > :not(.topbar):not(.layout):not(dialog) { margin-right: var(--pane); }
+  .game .typing.stowed .keyboard { display: flex; } /* rangé debout : il reste sorti couché, il ne cache rien */
+  .game .typing.merging.all-given .keyboard { display: none; }
+  .typing .kb-fold { display: none; }
+  .typing .merge-chip, .typing .merge-chip:has(+ .kb-fold) { margin-right: 0; margin-left: auto; }
+  html:not(.typing-off) .game .toast { right: calc(var(--pane) + .6rem); bottom: .6rem; }
+  html:not(.typing-off) .envtag { bottom: 8px; }
+  .keyboard { margin-top: 8px; }
+  .key { max-width: none; }
+  html:not(.typing-off) .game:not(.typing-off) .grid-wrap.tinted { margin: 0; padding: 14px 6px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  html:not(.typing-off) .game .topbar { display: flex; align-items: center; gap: 6px; min-height: 46px; padding-block: 0; padding-inline: max(4px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  html:not(.typing-off) .game .topbar:not(.compact) .nav-row { display: contents; }
+  html:not(.typing-off) .game .topbar:not(.compact) .nav-ttl { display: none; }
+  html:not(.typing-off) .game .topbar:not(.compact) .hud { order: 1; flex: 1; justify-content: flex-start; padding: 0; }
+  html:not(.typing-off) .game .topbar:not(.compact) .hud .abort { margin-left: auto; }
+  html:not(.typing-off) .game .topbar:not(.compact) .ab-cap { order: 2; height: 44px; border: 0; background: none; }
+  .game .typing .cluebar { flex: 1; min-height: 0; align-items: flex-start; }
+  .game .typing .clue-main { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
+  .game .typing .clue-text { flex: 1; min-height: 0; max-height: none; overflow-y: auto; }
+  .game .typing .clue-foot { flex: none; margin-inline: -1.5rem; gap: 6px; }
+  .game .typing :is(.gl-btn, .dbg-btn, .merge-chip) { padding-inline: .5rem; margin-inline: 0; }
+  .game .typing .merge-chip { margin-left: auto; }
+  .game .typing .dbg-menu { top: calc(100% + 6px); bottom: auto; }
+  .game .typing.merging { justify-content: space-between; }
+  /* l'en-tête et les cases restent entiers ; si la définition est trop longue pour la place (police plus large), elle seule défile */
+  .game .typing.merging .merge-bar { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; border-top: 0; padding: 0; }
+  .game .typing.merging .merge-bar > * { flex: none; }
+  .game .typing.merging .merge-bar > .merge-clue { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  .game .typing.merging .merge-clue { margin: 2px 0; font-size: .875rem; line-height: 1.3; }
+  .game .typing.merging .slots { margin: 2px 0 12px; flex-wrap: nowrap; }
+  .game .typing.merging .slot { height: 1.9rem; min-width: 0; flex: 0 1 2.1rem; }
+  .game .typing.merging .merge-err { margin: 0; }
+  .game .typing.merging .keyboard { margin: 4px 0; gap: 4px; }
+  .game .typing.merging .key { height: 2.5rem; }
+  .game .typing.merging .push-bar { flex: none; min-height: 40px; padding: 2px 8px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
+  .keyboard { margin-top: 5px; gap: 4px; }
+  .key { height: 2.5rem; }
+  .game .typing .cluebar { padding-block: 2px; }
+  .game .typing .clue-text { font-size: .875rem; line-height: 1.3; }
+  .game .typing :is(.gl-btn, .dbg-btn, .merge-chip) { font-size: .7rem; padding-inline: .35rem; }
+  .game .typing.merging .key { height: 2.15rem; }
+  .game .typing.merging .push-bar { min-height: 34px; }
+  .game .typing.merging .merge-head { min-height: 28px; white-space: nowrap; font-size: .7rem; }
+  .game .typing.merging .merge-head .icon { margin-block: 0 -8px; }
+  .game .typing.merging .merge-clue { font-size: .8rem; line-height: 1.25; }
+  .game .typing.merging .merge-err { min-height: 0; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (min-height: 521px) {
+  html:not(.typing-off) .game .clue-list.fine-only { display: block; }
+  /* toute la grille tient (cases d'au moins 28 px), la liste est au-dessus de la définition */
+  html:not(.typing-off) .game .board-wrap { max-width: min(100%, max(calc(var(--cols) * 28px), calc((100dvh - var(--top-h) - 46px) * var(--cols) / var(--rows)))); }
+  .game .typing { top: auto; }
+  html:not(.typing-off) .game .side { position: fixed; z-index: 4; right: 0; top: var(--top-h); bottom: var(--typing-h); width: var(--pane); max-height: none; box-sizing: border-box; padding: 12px; border-left: 1px solid var(--line); background: var(--bg); }
+  .key { height: 3.1rem; }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  /* le ✕ reste toujours dans le panneau (667 × 330) */
+  .typing.merging .merge-head { gap: .3rem; }
+  .typing.merging .merge-head > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .typing.merging .merge-head > .icon { flex: none; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
+  .game .typing.merging { padding-block: 4px; }
+  .game .typing.merging .keyboard { margin: 2px 0; }
+  .game .typing.merging .merge-head, .game .typing.merging .merge-bar { padding-top: 0; }
+  .game .typing.merging .slots { margin: 1px 0 13px; }
+  .game .typing.merging .slot { height: 1.6rem; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .game .typing.merging .merge-head .icon { margin-block: 0 -6px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
+  .game .typing.merging .merge-head .icon { margin-block: 0 -8px; }
+  .game .typing.merging .merge-clue { font-size: .75rem; line-height: 1.15; margin: 0; }
+  .game .typing.merging .slots { margin-top: 0; }
+  .game .typing.merging .slot { height: 1.5rem; }
+  .game .typing.merging .slot::after { bottom: -1.25em; }
+  .game .typing.merging .keyboard { gap: 3px; }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  /* l'écusson du Daily, à cheval sur le haut de la grille, reste entier */
+  html:not(.typing-off) .game:has(.emb) .layout { padding-top: 30px; }
+}
