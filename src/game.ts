@@ -1378,8 +1378,7 @@ export class Game {
   private floor(): number {
     const st = getComputedStyle(this.typing);
     if (st.position !== "fixed" || st.display === "none") return window.innerHeight;
-    const r = this.typing.getBoundingClientRect();
-    return r.width < window.innerWidth - 1 ? window.innerHeight : r.top;
+    return matchMedia("(pointer: coarse) and (orientation: landscape)").matches ? window.innerHeight : this.typing.getBoundingClientRect().top;
   }
 
   /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */

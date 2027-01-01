@@ -21,7 +21,13 @@ for (const [width, height] of [[667, 330], [844, 390], [1180, 820]])
     }
     await expect(page.locator(".merge-head .icon")).toBeInViewport({ ratio: 1 });
     // ni l'en-tête ni les cases à remplir ne sont rognés
-    expect(await page.locator(".merge-bar").evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+    const bar = await box(page, ".merge-bar"), slots = await box(page, ".merge-bar .slots");
+    expect(slots.y + slots.height).toBeLessThanOrEqual(bar.y + bar.height);
+    expect((await box(page, ".merge-clue")).height).toBeGreaterThanOrEqual(24);
+    // même avec une police plus large, qui replie la définition sur plus de lignes
+    await page.addStyleTag({ content: ".merge-clue { letter-spacing: .06em }" });
+    const wide = await box(page, ".merge-bar .slots");
+    expect(wide.y + wide.height).toBeLessThanOrEqual(bar.y + bar.height);
   });
 
 test("pivoter garde les lettres ; en portrait rien ne change", async ({ page }) => {
