@@ -366,7 +366,7 @@
       "row": 13,
       "col": 1,
       "answer": "SERVER",
-      "clue": "Programme qui attend les requêtes ; Playwright peut le démarrer avant les tests.",
+      "clue": "Machine ou programme qui attend les requêtes ; Playwright peut le démarrer avant les tests.",
       "alt": [
         "`web___` : clé de `playwright.config` qui lance l'application à tester."
       ],

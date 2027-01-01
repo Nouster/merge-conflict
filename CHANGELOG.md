@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: The "server" clues in Web and Testing now describe what a server does, as a machine or a program that answers requests, instead of only a program
 - feat: The home screen now shows what is new in a card you can unfold, with a short demo of the main novelties
 - fix: On phones, the selected cell no longer slips under the keyboard when the clue takes one more line
 - feat: When a new version is ready, the game now says so in French with how much is new, then confirms the update with a link to the patch notes
