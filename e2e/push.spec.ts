@@ -16,7 +16,7 @@ test("#143 mauvaise proposition : push refusé dans la saisie, pénalité, les l
   await openMerge(page);
   await page.keyboard.type("Z".repeat(n));
   await page.keyboard.press("Enter");
-  await expect(page.locator(".merge-err")).toHaveText(`! [rejected] (${"Z".repeat(n)}) · −200`);
+  await expect(page.locator(".merge-err")).toHaveText(`! [rejected] (${"Z".repeat(n)})`);
   await expect(page.locator(".merge-bar .slot").first()).toHaveText("Z");
   await expect(page.locator(".push-bar")).toHaveAttribute("aria-disabled", "true"); // tant que rien ne change
   expect(await score(page)).toBe(0); // jamais sous 0

@@ -178,9 +178,9 @@ export function boutonsClavier() {
 
   test("un lien garde la même apparence et navigue", async ({ page }) => {
     await openBench(page);
-    await mount(page, [{ model: "primary", text: "git switch poo", href: "#/essai", guard: false }]);
+    await mount(page, [{ model: "primary", text: "git switch poo", href: "#/reglages", guard: false }]);
     await page.getByRole("link", { name: "git switch poo" }).click();
-    await expect(page).toHaveURL(/#\/essai$/);
+    await expect(page).toHaveURL(/#\/reglages$/);
   });
 
   test("le contrôle des tailles voit un écart", async ({ page }) => {
