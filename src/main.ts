@@ -44,11 +44,12 @@ import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
-import { closeBubble, gameTips } from "./tips";
+import { closeBubble } from "./tips";
+import { gameTips, guideHome } from "./guide";
 import { needsInit, loadOnboarding, markMet } from "./onboarding";
 import { countFirstGrid } from "./funnel";
 import { finishGrid, launchGrid, startMetrics } from "./metrics";
-import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
+import { initPromotion, playInit, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
 import { countForExam, examRow, examWait } from "./examcard";
 import { announcement, forgetAfter, keepAfter, keepsAfter } from "./examafter";
@@ -337,19 +338,15 @@ function home() {
       return dot;
     },
   });
-  // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
+  // #174 Juste après git init : la promotion Stagiaire
   const initTip = takeInitHomeTip();
   // La page s'ouvre sur HEAD ; le retour d'une grille gagnée se joue une fois l'intro passée (après le retour en haut de route())
   const here = map;
   // #788 Sauf quand le bandeau est là : la page reste en haut, sinon il file sous la barre. Une grille gagnée se suit quand même.
   requestAnimationFrame(() => here.el.isConnected && !initTip && (!news || since.just.length > 0) && here.arrive());
   void introClosed().then(() => here.play());
-  if (initTip) {
-    showHomeTip(map.el.querySelector<HTMLElement>(".gg-init"));
-  } else if (menuHint(Object.keys(progress).length)) {
-    // la bulle de l'avatar, après la première grille
-
-  }
+  if (initTip) initPromotion();
+  guideHome();
 }
 
 /** #748 Page Daily : ouverte, son point doré s'éteint pour la journée. */
@@ -378,8 +375,7 @@ function playDaily(techno: string) {
     celebrate(day);
     void requestSync(false);
     location.hash = "#/daily";
-    // La grille du jour ne débloque pas de notion : la bulle qui en montre une n'a pas lieu d'être
-  }, undefined, { onEvent: (e) => e.type !== "solved" && tips(e), aids: true, resume: true, restart: route, branch: `daily/${techno}`, daily: { name, color } });
+  }, undefined, { onEvent: tips, aids: true, resume: true, restart: route, branch: `daily/${techno}`, daily: { name, color } });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   seedCells(app);
@@ -420,7 +416,7 @@ function play(grid: Grid, ghost?: Ghost) {
 function trackToast(track: string, tries = 30) {
   if (!document.querySelector(".game")) return;
   // Un message à la fois : la piste attend que la bulle ◆, la bulle hint ou l'infobulle soit partie
-  if (tries && document.querySelector(".tok-note:not(:empty), .tip-bubble, .hud-tip:not([hidden])")) return void (trackTimer = window.setTimeout(() => trackToast(track, tries - 1), 500));
+  if (tries && document.querySelector(".lang-hint, .tok-note:not(:empty), .tip-bubble, .hud-tip:not([hidden])")) return void (trackTimer = window.setTimeout(() => trackToast(track, tries - 1), 500));
   dropTrackToast();
   const t = h("p", { class: "track-toast", role: "status", "aria-live": "polite" }, "♪ Nouvelle piste : ", h("b", {}, `feature/${track}`));
   const bar = matchMedia("(max-width: 640px)").matches && document.querySelector(".game .topbar")?.getBoundingClientRect();

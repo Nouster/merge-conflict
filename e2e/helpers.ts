@@ -161,3 +161,6 @@ export const stat = async (page: Page, name: "score" | "erreurs") => {
   const m = text.match(new RegExp(`${name === "erreurs" ? "(?:erreurs|✗)" : name}\\s+(-?\\d+(?:\u202f\\d{3})*)`));
   return m ? Number(m[1].replace(/\s/g, "")) : NaN;
 };
+
+/** #818 « réponses en anglais » déjà dit : il ne retient ni les bulles ni « Encore 2 mots ». */
+export const langSeen = (page: Page) => page.addInitScript(() => localStorage.setItem("merge-conflict:lang-hint:v1", "1"));

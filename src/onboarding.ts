@@ -63,35 +63,31 @@ export interface Tip {
   text: Part[];
 }
 
-/** Les 9 étapes de git init, dans l'ordre. */
-export const INIT_TIPS: Tip[] = [
-  { id: "commit", help: "saisie", text: ["Tape le mot au clavier, puis ", ["commit", "k"], " pour le valider. Rien n'est vérifié avant."] },
-  { id: "grille", help: "croisement", text: ["Les mots se croisent : le ", ["T", "k"], " de COMMIT est déjà en place dans 2↓."] },
-  { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1,5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
-  { id: "conflit", help: "erreur", text: ["Niveau 1 : les lettres fausses passent en ", ["rouge", "r"], ". Corrige et recommite. Une erreur remet le combo à zéro."] },
-  { id: "jetons", help: "jetons", text: ["Touche ", ["Debug ◆", "k"], " puis ", ["Lettre", "k"], " : 1 debug ◆ par lettre. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus)."] },
-  { id: "merge", help: "merge", text: ["Devine le mot caché dans les cases dorées avec « merge final » : ", ["jusqu'à 3 000 points", "g"], ". Plus il te manque de lettres, plus tu gagnes."] },
-  { id: "cascade", help: "croisement", text: ["Un mot qui relie des ", ["mots déjà trouvés", "g"], " fait exploser chaque case partagée. Plus il en relie, plus ça rapporte."] },
-  { id: "checks", help: "checks", text: ["Ta CI vérifie 3 checks : ", ["grille-finie", "v"], ", ", ["max-2-erreurs", "v"], ", ", ["merge-anticipe", "v"], "."] },
-  { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help", "k"], "."] },
-];
+/** #818 git init : 3 bulles courtes, le reste s'explique en jouant. */
+export const INIT_TIPS = {
+  commit: { id: "commit", help: "saisie", text: ["Tape le mot, puis ", ["commit", "k"], "."] },
+  merge: { id: "merge", help: "merge", text: ["Devine le ", ["mot doré", "g"], " avant la fin."] },
+  jetons: { id: "jetons", help: "jetons", text: ["Bloqué ? Touche ", ["Debug ◆", "k"], "."] },
+} satisfies Record<string, Tip>;
 
-/** #300 Fin de git init : une seule fois, sur l'avatar. */
-export const MENU_TIP: Tip = { id: "menu", help: "saisie", text: [["git help", "k"], ", ton profil et tes réglages sont dans ce menu."] };
+/** #818 Vraies parties : une seule fois chacune, au rythme de guidecore.ts. */
+export const GAME_TIPS = {
+  combo: { id: "combo", help: "combo", text: ["Sans faute, ", ["tes points grimpent", "g"], "."] },
+  cascade: { id: "cascade", help: "croisement", text: ["Relier des ", ["mots trouvés", "g"], " rapporte."] },
+  linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " ne casse pas le combo."] },
+  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions piégées."] },
+  niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : définitions en code."] },
+} satisfies Record<string, Tip>;
 
-/** Bulles des vraies parties : une seule fois, la première fois que la mécanique arrive. */
-export const GAME_TIPS: Record<string, Tip> = {
-  conflit: INIT_TIPS[3],
-  combo: INIT_TIPS[2],
-  token: { id: "token", help: "jetons", text: ["5 mots d'affilée, ", ["git push --force ×3", "g"], " : ", ["+1 debug ◆", "g"], ". Garde-le (+100 à la fin) ou dépense-le."] },
-  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions détournées. Au commit, les lettres fausses passent en ", ["rouge", "r"], ". Mot faux : ", ["−50", "r"], " et combo à zéro."] },
-  niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : définitions en code. Au commit, juste ou faux, sans détail. Mot faux : ", ["−50", "r"], ". Pour voir les lettres : ", ["Debug ◆", "k"], " puis ", ["Linter", "k"], "."] },
-};
+/** #818 Accueil : une bulle au plus par visite. */
+export const HOME_TIPS = {
+  "premiere-grille": { id: "premiere-grille", help: "saisie", text: ["Ta première grille est ici."] },
+  profil: { id: "profil", help: "saisie", text: ["Ton ", ["profil", "k"], " est ici, touche-le."] },
+  "onglet-notions": { id: "onglet-notions", help: "checks", text: ["Tes fiches sont dans ", ["Notions", "k"], "."] },
+} satisfies Record<string, Tip>;
 
-/** #459 Infobulles des mécaniques arrivées après git init : une seule fois, jamais deux à la fois. */
+/** #459 Infobulles des mécaniques hors grille : une seule fois, jamais deux à la fois. */
 export const EXTRA_TIPS = {
-  notion: { id: "notion", help: "checks", text: ["Première ", ["notion", "g"], " débloquée ! Sa fiche t'attend dans ", ["Notions", "k"], ", et chaque notion te rapproche du grade suivant."] },
-  linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " vérifie les lettres déjà tapées, sans compter d'erreur ni casser le combo. Il coûte ", ["1 debug ◆", "g"], "."] },
   defis: { id: "defis", help: "defis", text: ["Teste les notions trouvées dans ", ["Notions", "k"], ". 5 bonnes réponses = ", ["+1 ◆", "g"], "."] },
   "defi-envoi": { id: "defi-envoi", help: "score", text: ["Ton score part avec le défi : la même grille, à toi d'être battu·e. Le résultat arrivera sur l'accueil."] },
   "defi-resultat": { id: "defi-resultat", help: "score", text: ["Ton défi a été relevé : ", ["git pull", "k"], " pour voir qui gagne."] },
@@ -99,13 +95,17 @@ export const EXTRA_TIPS = {
 
 /** « Revoir » dans git help : toutes les bulles rejouables, dans l'ordre où elles arrivent. */
 export const SEEN_TIPS: [label: string, tip: Tip][] = [
-  ...["commit", "croiser", "combo", "erreur", "debugs ◆", "merge final", "cascade", "checks", "grades"].map((l, i): [string, Tip] => [l, INIT_TIPS[i]]),
-  ["menu", MENU_TIP],
-  ["debug gagné", GAME_TIPS.token],
+  ["commit", INIT_TIPS.commit],
+  ["merge final", INIT_TIPS.merge],
+  ["debugs ◆", INIT_TIPS.jetons],
+  ["première grille", HOME_TIPS["premiere-grille"]],
+  ["combo", GAME_TIPS.combo],
+  ["profil", HOME_TIPS.profil],
+  ["cascade", GAME_TIPS.cascade],
+  ["notions", HOME_TIPS["onglet-notions"]],
+  ["linter", GAME_TIPS.linter],
   ["niveau 2", GAME_TIPS.niveau2],
   ["niveau 3", GAME_TIPS.niveau3],
-  ["notion", EXTRA_TIPS.notion],
-  ["linter", EXTRA_TIPS.linter],
   ["quiz des notions", EXTRA_TIPS.defis],
   ["défi", EXTRA_TIPS["defi-envoi"]],
   ["résultat du défi", EXTRA_TIPS["defi-resultat"]],
