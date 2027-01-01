@@ -12,6 +12,8 @@
 .cb-boss { flex: none; display: grid; place-items: center; margin-right: 4px; }
 
 /* L'avatar, posé sur la ligne au grade tenu */
+.cb-me { flex: none; position: relative; display: flex; }
+.cb-me .dr-badge { left: 24px; top: -10px; z-index: 1; }
 .cb-line .ab-av { width: 46px; height: 46px; }
 .cb-line .ab-av .avatar { width: 32px; height: 32px; box-shadow: 0 0 0 2px #0d1117, 0 0 0 4px var(--g), 0 0 14px var(--g); }
 .cb-line .ab-av > .lk.has { margin: 0; }

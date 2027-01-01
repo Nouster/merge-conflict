@@ -117,7 +117,9 @@ export function careerBar(mute: HTMLElement): HTMLElement {
 }
 
 /** La ligne elle-même. `hold` : l'examen vient de s'ouvrir, son hexagone n'est pas encore un bouton. */
-function line(s: LineState & { done: number; total: number }, avatar: HTMLElement, hold: boolean): HTMLElement {
+function line(s: LineState & { done: number; total: number }, button: HTMLElement, hold: boolean): HTMLElement {
+  // La pastille des défis reçus se pose sur l'avatar (un bouton ne peut pas en contenir un autre)
+  const avatar = h("span", { class: "cb-me" }, button);
   const nextColor = GRADES[s.next ?? LAST].color;
   const diamond = (k: number) => {
     const kind = k <= s.index ? "done" : k === s.next ? "next" : "fut";

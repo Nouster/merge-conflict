@@ -103,7 +103,7 @@ export function showDuelResults(graph: HomeGraph) {
       paint(true);
     };
     const el = h("span", { class: "dr-badge" }, h("button", { type: "button", "aria-label": `${n} résultat${n > 1 ? "s" : ""} de défi à ouvrir`, onclick: open }, h("span", {}, String(n))));
-    document.querySelector(".appnav .ab-cap")?.append(el);
+    document.querySelector(".appnav .cb-me")?.append(el);
     return el;
   }
 
