@@ -6,7 +6,7 @@ import { everyGrid, guessMystery, loadGrid, open, ordered, solveWord } from "./h
 // #550 Examens de promotion : les mêmes parcours sur ordinateur et sur téléphone
 const errors = (page: Page) => page.locator(".hc-err");
 const refused = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* refusé$/);
-const succeeded = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* réussi$/, { timeout: 30_000 }); // une grille validée d'un coup enchaîne ses 20 animations avant la carte
+const succeeded = (page: Page) => expect(exam.passed(page)).toBeVisible({ timeout: 30_000 }); // une grille validée d'un coup enchaîne ses 20 animations avant la séquence
 const left = async (page: Page) => {
   const [m, s] = (await page.locator(".hf-clock").innerText()).split(":").map(Number);
   return m * 60 + s;
@@ -16,7 +16,7 @@ const ids = (n: number) => everyGrid().slice(0, n).map((g) => g.id);
 const cellsOf = (w: ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
 
 export function examJourneys() {
-  test("réussir : ★ sur l'accueil, consigne, grille, carte de réussite, promotion ; le grade est gagné", async ({ page }) => {
+  test("réussir : ★ sur l'accueil, consigne, grille, le boss explose ; le grade est gagné", async ({ page }) => {
     await seedExam(page, { exam: 1 });
     await page.goto("./#/");
     await expect(page.locator(".ab-rank")).toHaveText(/^Stagiaire/); // le seuil ne donne pas le grade
@@ -43,16 +43,11 @@ export function examJourneys() {
     expect(g.words).toHaveLength(16);
     await solveAll(page, g);
     await succeeded(page);
-    await expect(exam.card(page)).toContainText("16/16 mots");
-    await expect(exam.card(page)).toContainText("aucune erreur");
     // le grade est acquis avant même d'avoir fermé la carte
     expect(await stored(page, "grade-seen:v2")).toBe(1);
     expect((await stored(page, "grid-saves:v1"))?.["exam:1"]).toBeUndefined();
     expect(await stored(page, "points-history:v1")).toBeNull();
-    const tag = exam.card(page).getByRole("button", { name: "Devenir Alternant·e" });
-    await expect(tag).not.toHaveAttribute("aria-disabled", "true");
-    await tag.click();
-    const go = page.getByRole("alertdialog").getByRole("button", { name: "Continuer" });
+    const go = exam.passed(page).getByRole("button", { name: "Continuer" });
     await expect(go).toContainText("continuer");
     await expect(go).not.toHaveAttribute("aria-disabled", "true");
     await go.click();

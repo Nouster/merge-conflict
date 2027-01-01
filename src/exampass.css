@@ -1,0 +1,47 @@
+
+/* Examen réussi (exampass.ts) : la ligne de carrière, le boss qui explose, le nouveau grade. */
+.ex { position: fixed; inset: 0; z-index: 90; overflow: hidden; background: #0d1117; color: var(--text); font-family: var(--mono); outline: none; animation: ex-in .16s ease-out; }
+@keyframes ex-in { from { opacity: 0; } }
+.ex-shake { position: absolute; inset: 0; }
+.ex-shake.hit { animation: ex-hit .45s linear; }
+@keyframes ex-hit { 0% { transform: translate(calc(var(--k) * -8px), calc(var(--k) * 3px)); } 20% { transform: translate(calc(var(--k) * 7px), calc(var(--k) * -3px)); } 40% { transform: translate(calc(var(--k) * -6px), calc(var(--k) * 4px)); } 60% { transform: translate(calc(var(--k) * 4px), calc(var(--k) * -2px)); } 80% { transform: translate(calc(var(--k) * -2px), 0); } }
+.ex .ex-stage { position: absolute; inset: 0; width: min(100%, 420px); margin: auto; overflow: visible; }
+.ex.named:not(.rest) .ex-stage { -webkit-mask: linear-gradient(#000 46%, transparent 49.5%); mask: linear-gradient(#000 46%, transparent 49.5%); }
+.ex-wash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 38%, transparent), transparent 65%); transition: opacity .25s; }
+.ex.held .ex-wash { opacity: 1; }
+.ex.rest .ex-wash { opacity: .35; transition-duration: .7s; }
+.ex .ex-lit { transition: none; }
+.ex .ex-me { transition: border-color .2s, box-shadow .2s; }
+.ex .xp-name { transition: color .3s; }
+.ex.held:not(.rest) .xp-name { opacity: 0; }
+.ex:not(.rest) .xp-name { opacity: 0; }
+.ex .xp-boss.ex-gone { visibility: hidden; }
+.ex .xp-boss.ex-white { --edge: #fff; --fill: #fff; --ico: #fff; filter: drop-shadow(0 0 20px #fff); }
+.ex-ok { position: absolute; left: 44px; width: 17px; height: 17px; border-radius: 50%; background: #3fb950; color: #010409; font: 900 11px/17px var(--mono); text-align: center; transform: scale(0); z-index: 2; }
+.ex-ok.on { transform: none; transition: transform .3s cubic-bezier(.2, 1.9, .4, 1); }
+.ex-fx, .ex-fx > * { position: absolute; pointer-events: none; }
+.ex-fx { inset: 0; }
+.ex-ring { width: 120px; height: 120px; margin: -60px; border: 6px solid var(--c); border-radius: 50%; animation: ex-ring .8s cubic-bezier(.1, .7, .3, 1) both; }
+@keyframes ex-ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(calc(var(--z) * 4)); opacity: 0; border-width: 1px; } }
+.ex-flash { inset: 0; background: radial-gradient(circle at var(--x) var(--y), #ffffffb0, transparent 55%); animation: ex-flash .4s ease-out both; }
+@keyframes ex-flash { to { opacity: 0; } }
+.ex-bit { font-style: normal; font-weight: 800; white-space: nowrap; }
+.ex-shard { display: grid; place-items: center; background: #f0b429; color: #3b2f0b; }
+.ex-shard svg { width: 48%; height: 48%; fill: currentColor; }
+.ex-big { position: absolute; left: 0; right: 0; top: 53.5%; text-align: center; white-space: nowrap; color: var(--c); font-weight: 900; font-size: min(72px, calc((100vw - 32px) / var(--n) / .62)); line-height: 1.2; text-shadow: 0 0 34px color-mix(in srgb, var(--c) 70%, transparent); opacity: 0; }
+.ex-big.on { opacity: 1; animation: ex-slam .42s cubic-bezier(.2, 1.3, .4, 1); }
+.ex-big.off { opacity: 0; transition: opacity .25s; animation: none; }
+@keyframes ex-slam { from { transform: scale(2.6); opacity: 0; } }
+.ex-act { position: absolute; z-index: 3; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(calc(100% - 32px), 388px); display: flex; flex-direction: column; gap: 10px; }
+.ex-act > * { width: 100%; box-sizing: border-box; }
+.ex.acts .ex-act { animation: ex-up .35s cubic-bezier(.2, 1.2, .4, 1); }
+@keyframes ex-up { from { transform: translate(-50%, 40px); opacity: 0; } }
+.ex.end .xp-skip { display: none; }
+.ex.acts .ex-stage { -webkit-mask: linear-gradient(#000 calc(100% - 190px), transparent calc(100% - 140px)); mask: linear-gradient(#000 calc(100% - 190px), transparent calc(100% - 140px)); }
+.ex-label { position: absolute; left: 0; right: 0; top: calc(53.5% - 26px); display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 1rem/24px var(--mono); opacity: 0; }
+.ex-label i { width: 18px; height: 18px; border-radius: 50%; background: #3fb950; color: #010409; font: 900 11px/18px var(--mono); text-align: center; }
+.ex-label.on { opacity: 1; transition: opacity .2s .2s; }
+.ex-label.off { opacity: 0; transition: opacity .25s; }
+@media (prefers-reduced-motion: reduce) { .ex, .ex * { animation: none !important; transition: none !important; } }
+.ex-act.arm { pointer-events: none; }
+.reduce-motion .ex, .reduce-motion .ex * { animation: none !important; transition: none !important; }
