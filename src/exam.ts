@@ -337,6 +337,7 @@ export class ExamRun {
 
   private winCard() {
     if (this.closed) return;
+    sound.stopExam(0.85); // réussi : la musique s'efface avant la carte
     this.stopGame();
     const i = this.i, to = GRADES[i];
     sound.sfx("win");
