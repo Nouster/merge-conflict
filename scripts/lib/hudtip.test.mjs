@@ -1,8 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { comboLevel, comboTip, tokensTip, errorsTip, scoreTip } from "../../src/hudtipcore.ts";
+import { comboLevel, comboTip, tokensTip, errorsTip, ruleTip, scoreTip } from "../../src/hudtipcore.ts";
 
 test("score", () => assert.equal(scoreTip(10).text, "Tes points."));
+
+test("#813 examen : le nom de la règle et sa consigne", () => {
+  const t = ruleTip("Code review", "Trouve les 16 mots.");
+  assert.equal(t.title, "Code review");
+  assert.equal(t.text, "Trouve les 16 mots.");
+  assert.match(t.label, /Code review/);
+});
 
 test("combo : palier courant, passés", () => {
   assert.equal(comboLevel(1), 0);

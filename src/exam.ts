@@ -119,6 +119,7 @@ export class ExamRun {
       branch: examBranch(i),
       clock: this.clock,
       ring: this.ring,
+      rule: { icon: this.rule.icon, name: this.rule.name, say: this.rule.say(this.total) },
       errorLimit: this.rule.errors,
       abort: () => this.lose("abandonné"),
       check: kind === "all" ? "all" : kind === "blind" || kind === "bug" ? "word" : "letter",
@@ -137,7 +138,6 @@ export class ExamRun {
     if (this.rule.kind === "arch") root.classList.add("exam-arch");
     if (this.rule.code) root.classList.add("exam-code");
     root.style.setProperty("--ex", GRADES[this.i].color);
-    root.querySelector(".hud")!.prepend(h("span", { class: "stat hc exam-chip" }, h("span", { "aria-hidden": "true", html: octicon(this.rule.icon) }), this.rule.name));
     root.querySelector(".hc-err")!.append(h("span", { class: "exam-max" }, `/${this.rule.errors}`));
     this.app.append(this.live);
     const { save } = this;
