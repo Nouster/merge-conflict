@@ -6,7 +6,11 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade
 - feat: Promotion exams now have their own music, "Chœur de minuit": a humming choir that grows as you find words, with or without the clock
+- fix: on a phone or tablet held sideways, the grid now sits on the left and the clue and keyboard on the right, instead of the grid shrinking to a thin strip
+- fix: The "server" clues in Web and Testing now describe what a server does, as a machine or a program that answers requests, instead of only a program
+- fix: Finding a word no longer freezes the game for a moment once you have discovered many notions
 - fix: The Daily page now moves to the new day when the game stays open past midnight
 - fix: On tablets and phones held sideways, the keyboard arrow no longer covers "merge final"
 - fix: The hint about English answers now waits for your first real grid instead of hiding behind the tutorial

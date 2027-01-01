@@ -2,18 +2,19 @@
 // Les règles et la fabrication des grilles sont dans examcore.ts ; le bouton ★, l'attente et la consigne dans examcard.ts.
 import CODE from "../content/examens.json";
 import { sound } from "./audio";
-import { button } from "./button";
 import { ALL_GRIDS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { stepToPlay } from "./graph";
 import { homeTile } from "./hometile";
 import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, retryNeed, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
-import { badge, checkLine, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
+import { badge, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
 import { fillLayer, layerOf, urgency } from "./examtrackcore";
 import { openFiche } from "./fiche";
+import { showExamPass } from "./exampass";
+import { PASS_WAIT } from "./exampasscore";
 import { vibrate } from "./fx";
 import { Game } from "./game";
-import { GRADES, gradeState, passExam, showPromotion } from "./grades";
+import { GRADES, gradeState, passExam } from "./grades";
 import { fmtMmss, hash32, rng, shuffle } from "./gridgen";
 import { isNotionFound } from "./notions";
 import { octicon } from "./octicons";
@@ -22,14 +23,11 @@ import { progressKey, type GameSave } from "./savecore";
 import { clearGridSave, currentRefusals, examSaveId, getHead, loadGridSave, loadProgress, saveGridState, saveRefusals } from "./storage";
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
-import { showWonWorld } from "./wonscreen";
-import { wonAt } from "./setupkit";
 import { afterExam, keepAfter } from "./examafter";
 import { switchButton } from "./examnext";
 
-/** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
+/** Temps de voir la dernière erreur avant la carte de refus (ms). */
 const LOSE_WAIT = 1100;
-const WIN_WAIT = 900;
 const COUNT_STEP = 650;
 /** Dernières secondes : le chrono passe au rouge et bat. */
 const HOT = 10;
@@ -321,7 +319,7 @@ export class ExamRun {
   private solved() {
     if (this.settled) return;
     this.settle(true);
-    window.setTimeout(() => this.winCard(), Math.max(WIN_WAIT, this.game.cascadeWait()));
+    window.setTimeout(() => this.passScreen(), Math.max(PASS_WAIT, this.game.cascadeWait()));
   }
 
   private lose(why: string) {
@@ -335,45 +333,10 @@ export class ExamRun {
     document.querySelector(".abort-msg")?.remove();
   }
 
-  private winCard() {
+  private passScreen() {
     if (this.closed) return;
-    sound.stopExam(0.85); // réussi : la musique s'efface avant la carte
     this.stopGame();
-    const i = this.i, to = GRADES[i];
-    sound.sfx("win");
-    const go = button({
-      model: "primary",
-      text: `git tag v${i + 1}.0.0`,
-      sub: to.name,
-      label: `Devenir ${to.name}`,
-      guard: true,
-      onPress: () => {
-        el.remove();
-        // #690 Une grille attend : sans univers à montrer, la promotion y ramène (sinon c'est l'écran de l'univers)
-        const next = wonAt(i) ? null : afterExam();
-        if (!next) return showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
-        showPromotion(GRADES[i - 1], to, "", {
-          modal: true,
-          actions: (close) => {
-            const go = switchButton(next, true);
-            go.addEventListener("click", close);
-            return [go, homeTile({ onPress: () => { close(); location.hash = "#/"; } })];
-          },
-        });
-      },
-    });
-    const el = examDialog("merged", `Examen ${to.name} réussi`, go.el, [
-      h("div", { class: "hf-prh" }, badge("merged", "git-merge", "Merged"), h("strong", { class: "hf-prt" }, `Examen ${to.name}`)),
-      h("p", { class: "hf-prb" }, h("span", { style: `color: ${to.color}` }, examBranch(i)), " → main"),
-      h(
-        "div",
-        { class: "hf-checks" },
-        checkLine("c0", "check", `${this.total}/${this.total} mots`),
-        checkLine("c1", "check", this.errors ? plural(this.errors, "erreur") : "aucune erreur"),
-        checkLine("c2", "check", this.rule.name),
-      ),
-      go.el,
-    ]);
+    showExamPass(this.i);
   }
 
   private loseCard(why: string) {

@@ -89,12 +89,11 @@ export function announceJourneys() {
     await expect(page.locator(".exam-spark")).toHaveCount(0);
   });
 
-  test("réussi : la promotion ramène à la grille suivante", async ({ page }) => {
+  test("réussi : l'écran de réussite ramène à la grille suivante", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await seed(page, 1);
     await solveAll(page, await take(page, 1));
-    await press(exam.card(page).getByRole("button", { name: `Devenir ${GRADES[1]}` }));
-    const promo = page.getByRole("alertdialog");
+    const promo = exam.passed(page);
     await expect(promo.getByRole("button", { name: "Retour aux branches" })).toBeVisible();
     await press(promo.getByRole("button", { name: NEXT_NAME }));
     await expect(page).toHaveURL(new RegExp(`#/poo/1/2$`));
@@ -118,8 +117,7 @@ export function announceJourneys() {
       await page.setViewportSize({ width: 360, height: 640 });
       await seed(page, 3);
       await solveAll(page, await take(page, 3));
-      await press(exam.card(page).getByRole("button", { name: `Devenir ${GRADES[3]}` }));
-      await press(page.getByRole("alertdialog").getByRole("button", { name: "Continuer" }));
+      await press(exam.passed(page).getByRole("button", { name: /^Ouvrir l'univers / }));
       const won = page.getByRole("dialog", { name: /^Univers débloqué/ });
       await expect(won.getByRole("button", { name: NEXT_NAME })).toBeVisible();
       await press(won.getByRole("button", { name: "Ouvrir le Setup" }));

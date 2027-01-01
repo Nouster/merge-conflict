@@ -1380,11 +1380,18 @@ export class Game {
     return getComputedStyle(this.root).overflowY === "auto" ? this.root : window;
   }
 
+  /** Bas de la zone de jeu : le haut du clavier fixé en bas. Couché (#38), le panneau est à côté et ne cache rien. */
+  private floor(): number {
+    const st = getComputedStyle(this.typing);
+    if (st.position !== "fixed" || st.display === "none") return window.innerHeight;
+    return matchMedia("(pointer: coarse) and (orientation: landscape)").matches ? window.innerHeight : this.typing.getBoundingClientRect().top;
+  }
+
   /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */
   private centerGrid() {
     const r = this.fx.el.parentElement!.getBoundingClientRect();
     const top = this.root.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 0;
-    const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const bottom = this.floor();
     const margin = Math.max(8, (bottom - top - r.height) / 2);
     this.scroller().scrollBy({ top: r.top - top - margin, behavior: "instant" });
   }
@@ -1396,7 +1403,7 @@ export class Game {
     if (!el) return;
     const r = el.getBoundingClientRect();
     const top = (this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + 8;
-    const bottom = this.typing.getBoundingClientRect().top - 8;
+    const bottom = this.floor() - 8;
     if (r.top < top) this.scroller().scrollBy({ top: r.top - top, behavior: "instant" });
     else if (r.bottom > bottom) this.scroller().scrollBy({ top: r.bottom - bottom, behavior: "instant" });
   }
@@ -2004,7 +2011,7 @@ export class Game {
 
   private playZone() {
     const top = this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
-    return { top, bottom: getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight };
+    return { top, bottom: this.floor() };
   }
 
   /**
@@ -3201,8 +3208,7 @@ export class Game {
       this.pendingReveal = el;
       return;
     }
-    const st = getComputedStyle(this.typing);
-    const kb = st.position === "fixed" && st.display !== "none" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const kb = this.floor();
     const bottom = el.getBoundingClientRect().bottom;
     const limit = Math.min(kb, window.innerHeight) - 12;
     const top = el.getBoundingClientRect().top;

@@ -58,6 +58,8 @@ export const exam = {
   star: (page: Page, i: number) => page.getByRole("button", { name: `Passer l'examen ${GRADES[i]}` }),
   resume: (page: Page) => page.getByRole("button", { name: /^★?\s*Reprendre l'examen/ }),
   card: (page: Page) => page.locator(".exam-ov [role=dialog]"),
+  /** L'écran de réussite : la ligne de carrière où le boss explose. */
+  passed: (page: Page) => page.getByRole("dialog", { name: /^Examen réussi, tu passes / }),
 };
 
 /** La grille fabriquée, lue dans la partie en pause. */

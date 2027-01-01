@@ -194,3 +194,21 @@ test("#272 en jeu : chaque notion fait avancer la version de la puce, le chiffre
   await expect(gt.locator(".dg.up")).toHaveCount(0, { timeout: 3000 });
   await expect(page.locator(".ab-bub")).toHaveCount(0); // pas de promotion : seule la version bouge
 });
+
+test("les notions débloquées ne sont pas reparsées pour chaque fiche (blocage à haut grade)", async ({ page }) => {
+  const raw = JSON.stringify({ poo: ["CLASSE"] });
+  await page.addInitScript((seeded) => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:notions:v1", seeded);
+    const parse = JSON.parse;
+    const w = window as unknown as { notionParses: number };
+    w.notionParses = 0;
+    JSON.parse = (text, reviver) => {
+      if (text === seeded) w.notionParses++;
+      return parse(text, reviver);
+    };
+  }, raw);
+  await page.goto("/");
+  await expect(page.locator(".themes")).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { notionParses: number }).notionParses)).toBeLessThanOrEqual(2);
+});

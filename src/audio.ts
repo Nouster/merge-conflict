@@ -2,6 +2,7 @@
 // - #221 Une piste électro par branche (et une pour l'accueil) dont le tempo et les instruments suivent le combo.
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
 // #203 Activé par défaut ; le bouton 🔊 / 🔇 coupe tout sans toucher aux réglages Ambiance / Effets.
+import { gradeStep } from "./exampasscore";
 import type { Cue } from "./depsounds.js";
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
@@ -28,7 +29,7 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #551 un point arrive au score (univers gagnés), un univers est gagné (arg = son rang)
   | "point" | "universe"
   // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
-  | "boom" | "octopus" | "cthulhu"
+  | "boom" | "grade" | "octopus" | "cthulhu"
   // #214 +1 ◆ gagnée avec 5 fiches testées
   | "token"
   // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
@@ -531,6 +532,13 @@ class Sound {
         [48, 60, 64, 67, 72, 76].forEach((m) => this.note(b, this.mf(m), t, 1.9, "triangle", 0.09, 4500));
         [79, 84, 88, 91, 96, 100, 103].forEach((m, k) => this.bell(this.mf(m), t + 0.1 + k * 0.08, 0.13, 1.3));
         break;
+      case "grade": { // examen réussi : le nouveau grade (arg = son indice, un demi-ton plus haut tous les 2 grades)
+        const up = gradeStep(arg);
+        this.note(b, this.mf(41 + up), t, 0.9, "sine", 0.45, 2000, 0.006);
+        [65, 69, 72, 79].forEach((m, k) => this.note(b, this.mf(m + up), t + k * 0.05, 1.4, "triangle", 0.09, 4000));
+        [84, 89, 93].forEach((m, k) => this.bell(this.mf(m + up), t + 0.22 + k * 0.08, 0.11, 1.1));
+        break;
+      }
       case "pt": // #449 note douce : une icône ou une lettre (arg = hauteur MIDI)
         this.bell(this.mf(arg), t, 0.075, 0.4);
         break;
@@ -865,6 +873,8 @@ class Sound {
 
   private wantExam: ExamState | null = null;
   private examTrack: ExamTrack | null = null;
+  /** La dernière piste arrêtée : un fondu en cours peut encore être écourté. */
+  private examOut: ExamTrack | null = null;
 
   /** La musique d'examen joue (même coupée par le bouton 🔊). */
   get examPlaying() {
@@ -912,8 +922,10 @@ class Sound {
   }
 
   private endExamTrack(sec: number) {
-    if (!this.examTrack) return;
-    this.examTrack.stop(Math.max(0.03, sec));
+    const track = this.examTrack ?? this.examOut;
+    if (!track) return;
+    track.stop(Math.max(0.03, sec));
+    this.examOut = track;
     this.examTrack = null;
     if (this.log.music.mode !== "exam") return;
     this.log.music.playing = false;
