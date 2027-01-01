@@ -1,5 +1,6 @@
 // #206 « Ne pas confondre » : une bulle hint: après un mot faux qui appartient à une paire classique,
 // puis une carte git diff entre les deux notions (aussi dans la fiche de la notion).
+import { closeOnBack } from "./backclose";
 import data from "../content/confusions.json";
 import { escapeHtml, h } from "./dom";
 import { reducedMotion } from "./fx";
@@ -112,6 +113,8 @@ export function openCompare(o: { expected: string; other: string; fiche?: () => 
     o.onDone();
   };
   const handle = { close };
+  // Après l'ajout à la page (le code qui suit) : le geste retour vaut « compris »
+  queueMicrotask(() => overlay.isConnected && closeOnBack(overlay, done));
   closeBtn.addEventListener("click", done);
   ok.addEventListener("click", done);
   fiche?.addEventListener("click", () => {

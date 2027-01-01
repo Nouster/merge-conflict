@@ -9,6 +9,7 @@ import { dress, kit, markChipsSeen, setWonGrade, storedSetup, writeStoredSetup }
 import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
+import { fichesLoaded, loadFiches } from "virtual:fiches";
 import { challengeText, duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
 import { duelButton, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
@@ -110,6 +111,7 @@ function route() {
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
   endCareer(); // #810 ni les notions en vol ou le réveil du boss
   if (!keepsAfter(location.hash)) forgetAfter(); // #690 une grille ouverte ou l'accueil : plus rien n'attend
+  if (!fichesLoaded() && needsFiches(location.hash)) return waitForFiches();
   // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)(?:\/(\d+))?$/);
   const grid = m ? gridAt(m[1], Number(m[2]), m[3] ? Number(m[3]) : 1) : undefined;
@@ -147,6 +149,30 @@ function route() {
   }
   window.scrollTo(0, 0);
 }
+
+/** Les écrans qui lisent le texte des fiches. L'accueil et git init s'affichent sans l'attendre. */
+const needsFiches = (hash: string) => /^#\/([a-z]+\/\d|daily\/|examen|notions|pr\/)/.test(hash);
+
+/** Attend les textes (déjà demandés au démarrage), puis reprend la route. */
+function waitForFiches() {
+  const hash = location.hash;
+  const wait = loadingScreen();
+  const late = window.setTimeout(() => location.hash === hash && app.replaceChildren(wait), 150); // parti ailleurs : on n'écrase rien // en cache : aucun écran intermédiaire
+  void loadFiches().then(
+    () => {
+      window.clearTimeout(late);
+      if (location.hash === hash) route();
+    },
+    () => {
+      window.clearTimeout(late);
+      if (location.hash !== hash) return;
+      app.replaceChildren(wait);
+      wait.querySelector("p")!.textContent = "Chargement impossible. Vérifie ta connexion, puis recharge la page.";
+    },
+  );
+}
+
+const loadingScreen = () => h("main", { class: "duel-msg" }, h("p", { role: "status" }, "Chargement…"));
 
 let duelSeq = 0;
 
@@ -573,6 +599,7 @@ function developBanner() {
 
 let taglineBell = false; // #337 (avant le premier route())
 window.addEventListener("hashchange", route);
+void loadFiches().catch(() => {}); // demandés tout de suite, sans retarder le premier écran
 developBanner();
 // #405 Avant le premier écran : un retour de Google ou GitHub est lu dans l'adresse, puis elle est nettoyée
 const saveReady = startSave(function refresh() {

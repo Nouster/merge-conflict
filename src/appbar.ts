@@ -1,4 +1,5 @@
 // #239 Barre du haut façon app : avatar à l'anneau du grade, menu du profil, bulle de promotion en partie.
+import { closeOnBack } from "./backclose";
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
@@ -125,6 +126,7 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
   const r = btn.getBoundingClientRect();
   menu.style.top = `${Math.round(r.bottom + 6)}px`;
   document.body.append(menu);
+  closeOnBack(menu, () => close());
   const w = menu.offsetWidth, onLeft = r.left + r.width / 2 < innerWidth / 2;
   menu.style.left = `${Math.round(Math.max(8, Math.min(onLeft ? r.left - 8 : r.right - w, innerWidth - w - 8)))}px`;
   if (onLeft) menu.style.transformOrigin = "top left";

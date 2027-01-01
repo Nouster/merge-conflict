@@ -19,6 +19,9 @@ declare module "virtual:fiches" {
   }
   const fiches: Record<string, Record<string, FicheData>>;
   export default fiches;
+  /** Les textes (sections, défis, pas à pas) sont vides tant que `loadFiches` n'a pas abouti. */
+  export const loadFiches: () => Promise<void>;
+  export const fichesLoaded: () => boolean;
 }
 
 declare module "virtual:changelog" {

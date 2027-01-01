@@ -154,11 +154,10 @@ test("Passer git init ne donne pas de grade : la carte vise Stagiaire, à 0/5", 
 
 test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --replay (#459)", async ({ page }) => {
   await noIntro(page);
-  await seedOnce(page, { [KEY]: { init: "done", tips: ["merge"] } });
+  // Sans bulle d'accueil : « première grille » arrive après 1,2 s et s'ajouterait aux bulles vues
+  await seedOnce(page, { [KEY]: { init: "done", tips: ["merge"], hintsOff: true } });
   await page.goto("./#/");
   await expect(page.locator(".how")).toHaveCount(0); // plus de bloc de règles sur l'accueil
-  // #818 La bulle de l'accueil arrive seule : on l'attend, sinon elle s'ajoute ou non à « Revoir » selon la vitesse de la machine
-  await expect(bubble(page)).toContainText("Ta première grille est ici.");
   // #300 git help s'ouvre depuis le menu de l'avatar
   const help = async () => {
     await page.locator(".appnav .ab-av").click();
@@ -177,8 +176,8 @@ test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --
   await expect(term.locator("#gh-progresser")).toContainText("Stagiaire");
   await expect(term.locator("#gh-progresser")).toContainText("8 autres grades ensuite, jusqu'à Core maintainer.");
   await theme("Revoir").click();
-  await expect(term.locator(".gx-chip")).toHaveText(["merge final", "première grille"]); // seulement les bulles déjà vues
-  await term.locator(".gx-chip").first().click();
+  await expect(term.locator(".gx-chip")).toHaveText(["merge final"]); // seulement les bulles déjà vues
+  await term.locator(".gx-chip").click();
   await expect(term.locator(".gx-bub")).toContainText("hint: Devine le mot doré avant la fin.");
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);

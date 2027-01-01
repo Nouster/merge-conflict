@@ -94,8 +94,24 @@ export function profilChiffres() {
 
   test("un appui, Échap ou le retour referment, sans changer d'écran ; clavier", async ({ page }) => {
     await seedExam(page, { exam: 3, missing: 40 });
+    // Le geste retour d'Android passe par CloseWatcher : on en joue un à la main (comme stores.spec)
+    await page.addInitScript(() => {
+      const open: { onclose: (() => void) | null }[] = [];
+      class Fake {
+        onclose: (() => void) | null = null;
+        constructor() {
+          open.push(this);
+        }
+        destroy() {
+          const i = open.indexOf(this);
+          if (i >= 0) open.splice(i, 1);
+        }
+      }
+      Object.assign(window, { CloseWatcher: Fake, back: () => open.at(-1)?.onclose?.(), watching: () => open.length });
+    });
     await page.goto("./#/");
     await page.goto("./#/notions");
+    await expect(page.getByRole("heading", { name: "Notions", exact: true })).toBeVisible(); // l'écran attend le texte des fiches
     await tapLine(page);
     await expect(panel(page)).toBeFocused();
     await expect(opener(page)).toHaveAttribute("aria-expanded", "true");
@@ -114,11 +130,14 @@ export function profilChiffres() {
 
     await tapLine(page);
     await expect(panel(page)).toBeVisible();
-    await page.goBack();
+    await page.evaluate(() => (window as unknown as { back: () => void }).back());
     await expect(page.locator(".gp-veil")).toHaveCount(0);
     await expect(page).toHaveURL(/#\/notions$/);
-    // le retour suivant revient bien à l'écran d'avant
+    expect(await page.evaluate(() => (window as unknown as { watching: () => number }).watching())).toBe(0);
+    // un changement d'écran referme aussi
+    await tapLine(page);
     await page.goBack();
+    await expect(page.locator(".gp-veil")).toHaveCount(0);
     await expect(page).toHaveURL(/#\/$/);
   });
 

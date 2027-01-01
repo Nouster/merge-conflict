@@ -1,5 +1,6 @@
 // #822 La ligne de carrière se déplie : chaque losange quitte la barre et descend à côté du nom de son grade.
 import { sound } from "./audio";
+import { closeOnBack } from "./backclose";
 import { LAST } from "./careercore";
 import { h } from "./dom";
 import { examWait } from "./examcard";
@@ -9,7 +10,7 @@ import { GRADES, gradeState } from "./grades";
 const FLY = 340, STEP = 14, OUT = 140;
 const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 
-let close: ((back?: boolean) => void) | null = null;
+let close: (() => void) | null = null;
 
 /** La note du grade suivant : le compte de notions, sinon où en est son examen. */
 function nextNote(i: number, s: ReturnType<typeof gradeState>) {
@@ -42,8 +43,8 @@ export function openGrades(strip: HTMLElement) {
   opener()?.setAttribute("aria-expanded", "true");
   panel.focus({ preventScroll: true });
   sound.sfx("tab");
-  // Le retour du système referme le panneau, sans changer d'écran
-  history.pushState({ grades: true }, "");
+  // Le geste retour d'Android referme le panneau, sans changer d'écran (#820)
+  const release = closeOnBack(layer, () => close?.());
 
   // Panneau ouvert, le premier appui ne fait que le refermer (la barre n'est pas voilée)
   const tap = (e: Event) => {
@@ -55,15 +56,13 @@ export function openGrades(strip: HTMLElement) {
     if (e.key === "Tab") e.preventDefault(); // rien d'autre à atteindre dans le panneau
     if (e.key === "Escape") close?.();
   };
-  const popped = () => close?.(false);
-  const left = () => close?.(false);
-  close = (back = true) => {
+  const left = () => close?.();
+  close = () => {
     close = null;
+    release();
     document.removeEventListener("click", tap, true);
     removeEventListener("keydown", key);
-    removeEventListener("popstate", popped);
     removeEventListener("hashchange", left);
-    if (back && (history.state as { grades?: boolean } | null)?.grades) history.back();
     const btn = opener();
     btn?.setAttribute("aria-expanded", "false");
     btn?.focus({ preventScroll: true });
@@ -74,7 +73,6 @@ export function openGrades(strip: HTMLElement) {
   };
   document.addEventListener("click", tap, true);
   addEventListener("keydown", key);
-  addEventListener("popstate", popped);
   addEventListener("hashchange", left);
   if (still) return;
   layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120 });

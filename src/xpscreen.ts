@@ -1,5 +1,6 @@
 // #661 Après une grille : toute la carrière s'allume, la caméra zoome sur le grade tenu, les mots appris
 // s'accrochent à la ligne, puis le tout se replie en carte sur l'écran de fin. Un appui passe.
+import { closeOnBack } from "./backclose";
 import { chevron } from "./chevron";
 import { sound } from "./audio";
 import { button } from "./button";
@@ -170,11 +171,15 @@ export function xpScreen(fresh: string[], done: () => void): { el: HTMLElement; 
   };
   skip.addEventListener("click", finish);
   el.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" || (e.target === el && (e.key === "Enter" || e.key === " "))) finish();
+    if (e.key === "Escape" || (e.target === el && (e.key === "Enter" || e.key === " "))) {
+      e.preventDefault();
+      finish();
+    }
   });
   const later = (ms: number, f: () => void) => timers.push(window.setTimeout(() => el.isConnected && f(), ms));
 
   const play = () => {
+    closeOnBack(el, finish);
     el.focus({ preventScroll: true }); // pas d'anneau sur le voile : ↵ et Échap passent quand même
     said.textContent = `Plus ${fresh.length} notion${fresh.length > 1 ? "s" : ""}, ${countText(x, x.after)}`;
     const view = stage.clientHeight;
@@ -249,10 +254,14 @@ function unfold(x: Xp, host: HTMLElement, opener: HTMLElement) {
     opener.focus({ preventScroll: true });
   };
   el.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") shut();
+    if (e.key === "Escape") {
+      e.preventDefault();
+      shut();
+    }
   });
   sound.sfx("tab");
   host.append(el);
+  closeOnBack(el, shut);
   stage.scrollTop = Math.max(0, c.y[c.cur] - 70);
   close.focus({ preventScroll: true });
 }

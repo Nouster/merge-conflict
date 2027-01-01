@@ -12,9 +12,15 @@ export const CARD_FROM = 3;
 /** Elle se montre 3 fois au plus : après trois « Plus tard », le menu de l'avatar suffit. */
 export const CARD_MAX = 3;
 
-/** La carte : 3 grilles finies, pas connecté ; après « Plus tard », elle attend le grade suivant. */
-export const showCard = (grids: number, signedIn: boolean, grade: number, m: CardMemory) =>
-  !signedIn && grids >= CARD_FROM && m.later < CARD_MAX && (m.later === 0 || grade > m.grade);
+/** La carte : 3 grilles finies, pas connecté ; après « Plus tard », elle attend le grade suivant.
+ * `volatile` : le navigateur efface la progression d'un site délaissé (Safari iPhone), la carte arrive dès la 1re grille. */
+export const showCard = (grids: number, signedIn: boolean, grade: number, m: CardMemory, volatile = false) =>
+  !signedIn && grids >= (volatile ? 1 : CARD_FROM) && m.later < CARD_MAX && (m.later === 0 || grade > m.grade);
+
+/** Safari iPhone ou iPad hors écran d'accueil : WebKit efface les données après 7 jours d'usage sans visite.
+ * Un iPad récent se présente comme un Mac, mais il est tactile. */
+export const volatileStorage = (ua: string, touchPoints: number, standalone: boolean) =>
+  !standalone && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1));
 
 export const later = (m: CardMemory, grade: number): CardMemory => ({ later: m.later + 1, grade });
 
