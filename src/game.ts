@@ -350,7 +350,7 @@ export class Game {
     this.baseline = progressKey(this.snapshot());
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
-    if (!this.exam) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 l'examen a sa propre musique
+    if (!this.exam) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 la musique des examens part après le décompte (exam.ts)
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
     if (!this.exam && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens() - this.pendingBonus);
@@ -858,6 +858,12 @@ export class Game {
     this.exam?.onWord(false, this.current.word);
   }
   private lastGrid = "";
+
+  /** #800 Part de la grille remplie, juste ou non (musique d'« Un seul commit »). */
+  filling(): [filled: number, cells: number] {
+    const cells = [...this.cells.values()];
+    return [cells.filter((c) => c.value).length, cells.length];
+  }
 
   /** Mots pas trouvés, pour le post-mortem. */
   missedWords() {

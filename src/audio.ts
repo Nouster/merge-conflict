@@ -7,7 +7,7 @@ import type { Cue } from "./depsounds.js";
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
-import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
+import { ExamTrack, fetchChoir, loadChoir, type ExamState } from "./examtrack";
 import { BURST, CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, targetTempo, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
 import { active } from "./setupkit";
 import { WON, wonById, type Slot } from "./setupcore";
@@ -64,7 +64,7 @@ class Sound {
   /** Journal des derniers sons demandés (utilisé par les tests de bout en bout). */
   readonly log: {
     events: SoundEvent[];
-    music: { playing: boolean; level: number; crashes: number; mode: "track" | "incident" | null; track: TrackId | null; bpm: number; cutoff: number; mood: Mood };
+    music: { playing: boolean; level: number; crashes: number; mode: "track" | "exam" | null; track: TrackId | null; bpm: number; cutoff: number; mood: Mood };
     muted: boolean;
     unlocked: boolean;
     /** #247 Sting d'ouverture joué : instants (s, relatifs au tap) des clochettes et du départ de la piste. */
@@ -79,8 +79,6 @@ class Sound {
 
   private ctx: AudioContext | null = null;
   private master!: GainNode;
-  private musicBus!: GainNode;
-  private musicTone!: BiquadFilterNode;
   private sfxBus!: GainNode;
   /** #482 La piste de l'accueil passe par ces réglages (graves, volume, réverbération), neutres hors de Notions. */
   private roomLow!: BiquadFilterNode;
@@ -122,7 +120,11 @@ class Sound {
       /* navigation privée */
     }
     if (this.log.unlocked && (this.settings.ambiance || this.settings.effets)) this.audio();
-    if (before.ambiance && !this.settings.ambiance) this.stopMusic();
+    if (before.ambiance && !this.settings.ambiance) {
+      this.stopMusic();
+      this.endExamTrack(0);
+    }
+    if (!before.ambiance && this.settings.ambiance) this.tryExam();
     if (!before.ambiance && this.settings.ambiance && this.wantMusic) this.startMusic(this.wantMusic);
     if (before.muted !== this.settings.muted) this.applyMute();
     this.log.muted = this.settings.muted;
@@ -150,8 +152,8 @@ class Sound {
     if (!this.settings.ambiance && !this.settings.effets) return;
     this.audio();
     if (first && this.wantMusic) this.startMusic(this.wantMusic);
-    // #204 Examen repris après un rechargement : la musique d'incident attendait ce geste
-    if (first && this.incBeat && !this.incTimer) this.startIncident(this.incRem, this.incBeat);
+    // #800 Examen repris après un rechargement : sa musique attendait ce geste
+    if (first) this.tryExam();
   }
 
   /** La piste de l'écran (accueil ou branche) : elle doit jouer dès que le son est autorisé. */
@@ -174,7 +176,7 @@ class Sound {
     this.held = false;
     const id = this.wantMusic ?? "home";
     this.wantMusic = id;
-    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.cur?.id === id) return void this.startMusic(id);
+    if (!this.settings.ambiance || !this.log.unlocked || this.wantExam || this.cur?.id === id) return void this.startMusic(id);
     const c = this.audio();
     if (!c) return;
     // Une seule origine de temps pour les clochettes et la piste : relire currentTime après startMusic
@@ -216,13 +218,6 @@ class Sound {
         this.master.gain.value = this.settings.muted ? 0 : MASTER;
         this.master.connect(comp);
         comp.connect(c.destination);
-        this.musicBus = c.createGain();
-        this.musicBus.gain.value = 0.4; // la musique reste sous les effets
-        this.musicTone = c.createBiquadFilter();
-        this.musicTone.type = "lowpass";
-        this.musicTone.frequency.value = 2200;
-        this.musicBus.connect(this.musicTone);
-        this.musicTone.connect(this.master);
         this.sfxBus = c.createGain();
         this.sfxBus.gain.value = 0.9;
         this.sfxBus.connect(this.master);
@@ -673,7 +668,7 @@ class Sound {
   /** Joue la piste `id`, en fondu enchaîné avec celle d'avant (jamais de coupure nette). */
   startMusic(id: TrackId = "git", opts: { at?: number; fadeIn?: number; t0?: number } = {}) {
     this.wantMusic = id;
-    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.held) return;
+    if (!this.settings.ambiance || !this.log.unlocked || this.wantExam || this.held) return;
     if (this.cur?.id === id) return;
     const c = this.audio();
     if (!c) return;
@@ -766,8 +761,8 @@ class Sound {
   private fadeOut(sec: number) {
     const old = this.cur;
     this.cur = null;
-    this.log.music.playing = false;
-    this.log.music.mode = this.incTimer ? "incident" : null;
+    this.log.music.playing = !!this.examTrack;
+    this.log.music.mode = this.examTrack ? "exam" : null;
     this.log.music.track = null;
     if (!old || !this.ctx) return;
     const t = this.ctx.currentTime;
@@ -798,8 +793,8 @@ class Sound {
     if (this.cur) this.kill(this.cur);
     this.fading.forEach((tr) => this.kill(tr));
     this.cur = null;
-    this.log.music.playing = false;
-    this.log.music.mode = this.incTimer ? "incident" : null;
+    this.log.music.playing = !!this.examTrack;
+    this.log.music.mode = this.examTrack ? "exam" : null;
     this.log.music.track = null;
   }
 
@@ -813,7 +808,7 @@ class Sound {
     if (next > this.level && this.ctx) this.burstUntil = this.ctx.currentTime + BURST;
     else if (next < this.level) this.burstUntil = 0;
     this.level = next;
-    this.log.music.level = this.level;
+    if (!this.examTrack) this.log.music.level = this.level;
   }
 
   /** Combo cassé : la musique « décroche » (son étouffé, glissando grave) puis repart à ×1. */
@@ -874,109 +869,67 @@ class Sound {
     o.stop(t + 0.35);
   }
 
-  // ── #204 Musique sous chrono (examens)
+  // ── #800 Musique des examens
 
-  private incTimer = 0;
-  private incNext = 0;
-  private incStep = 0;
-  private incRem: () => number = () => 60;
-  private incBeat: ((beat: number, ms: number) => void) | null = null;
-  private beatTimers: number[] = [];
+  private wantExam: ExamState | null = null;
+  private examTrack: ExamTrack | null = null;
+  /** La dernière piste arrêtée : un fondu en cours peut encore être écourté. */
+  private examOut: ExamTrack | null = null;
 
-  /** La musique d'incident joue (même coupée par le bouton 🔊). */
-  get incidentPlaying() {
-    return this.incTimer !== 0;
+  /** La musique d'examen joue (même coupée par le bouton 🔊). */
+  get examPlaying() {
+    return this.examTrack !== null;
   }
 
-  /**
-   * Remplace le lo-fi pendant un examen chronométré. `rem` donne le temps restant (lu à chaque croche) ;
-   * `onBeat` est appelé sur chaque temps, calé sur le son.
-   */
-  startIncident(rem: () => number, onBeat: (beat: number, ms: number) => void) {
-    this.stopIncident();
-    this.stopMusic();
+  /** L'examen s'ouvre : le chœur est demandé d'avance, sans rien bloquer. */
+  preloadExam() {
+    if (this.settings.ambiance) void fetchChoir().catch(() => {});
+  }
+
+  /** L'examen commence : la musique d'avant s'efface, puis la signature et la piste (dès que le chœur est prêt). */
+  startExam(read: ExamState) {
+    this.stopExam(0);
     this.wantMusic = null;
-    this.incRem = rem;
-    this.incBeat = onBeat;
-    if (!this.settings.ambiance || !this.log.unlocked) return;
+    this.fadeOut(0.5);
+    this.wantExam = read;
+    this.tryExam();
+  }
+
+  private tryExam() {
+    const read = this.wantExam;
+    if (!read || this.examTrack || !this.settings.ambiance || !this.log.unlocked) return;
     const c = this.audio();
     if (!c) return;
-    const now = c.currentTime;
-    this.musicTone.frequency.cancelScheduledValues(now);
-    this.musicTone.frequency.setValueAtTime(incidentCutoff(rem()), now);
-    this.musicBus.gain.cancelScheduledValues(now);
-    this.musicBus.gain.setValueAtTime(0.5, now);
-    this.incNext = now + 0.08;
-    this.incStep = 0;
-    this.incTimer = window.setInterval(() => this.scheduleIncident(), 25);
-    this.log.music.playing = true;
-    this.log.music.mode = "incident";
+    loadChoir(c).then(
+      (choir) => {
+        if (this.wantExam !== read || this.examTrack || !this.settings.ambiance) return;
+        this.examTrack = new ExamTrack(c, this.master, this.synth, choir, read, () => Object.assign(this.log.music, this.examTrack?.now));
+        Object.assign(this.log.music, { playing: true, mode: "exam", track: null }, this.examTrack.now);
+      },
+      () => {}, // chœur introuvable : l'examen se joue sans musique
+    );
   }
 
-  /** Coupure nette : plus rien sur le bus musique. */
-  stopIncident() {
-    window.clearInterval(this.incTimer);
-    this.incTimer = 0;
-    this.beatTimers.forEach((id) => window.clearTimeout(id));
-    this.beatTimers = [];
-    this.incBeat = null;
-    if (this.ctx && this.log.music.mode === "incident") {
-      const t = this.ctx.currentTime;
-      this.musicBus.gain.cancelScheduledValues(t);
-      this.musicBus.gain.setValueAtTime(0, t);
-      this.musicBus.gain.setValueAtTime(0.4, t + 0.35); // bus d'incident prêt pour la prochaine fois, après la fin des notes en cours
-      this.musicTone.frequency.setValueAtTime(2200, t);
-      this.log.music.playing = false;
-      this.log.music.mode = null;
-    }
+  /** Mot faux pendant l'examen. */
+  examDip() {
+    this.examTrack?.dip();
   }
 
-  private scheduleIncident() {
-    const c = this.ctx;
-    if (!c) return;
-    const rem = this.incRem();
-    this.musicTone.frequency.setTargetAtTime(incidentCutoff(rem), c.currentTime, 0.3);
-    // Le temps restant à l'instant t (le chrono avance d'une seconde par seconde)
-    const remAt = (t: number) => rem - (t - c.currentTime);
-    const p = plan(this.incNext, this.incStep, c.currentTime + 0.12, remAt);
-    for (const st of p.steps) {
-      this.incidentNotes(st.t, st.s, st.rem);
-      if (st.s % 2 === 0 && this.incBeat) {
-        const beatMs = 60000 / incidentBpm(st.rem);
-        const cb = this.incBeat, beat = st.s / 2;
-        const id = window.setTimeout(() => {
-          this.beatTimers = this.beatTimers.filter((x) => x !== id);
-          cb(beat, beatMs);
-        }, Math.max(0, (st.t - c.currentTime) * 1000));
-        this.beatTimers.push(id);
-      }
-    }
-    this.incNext = p.next;
-    this.incStep = p.step;
-    this.log.music.bpm = Math.round(incidentBpm(rem));
-    this.log.music.cutoff = incidentCutoff(rem);
+  /** Fin de l'examen : la musique s'efface en `sec` secondes. */
+  stopExam(sec: number) {
+    this.wantExam = null;
+    this.endExamTrack(sec);
   }
 
-  private incidentNotes(t: number, s: number, rem: number) {
-    const b = this.musicBus, sd = eighth(rem);
-    const bass = [28, 28, 28, 31, 28, 28, 26, 28][s % 8];
-    for (const v of incidentStep(s, rem)) {
-      if (v === "bass") this.note(b, this.mf(bass), t, sd * 0.9, "sawtooth", rem <= 10 ? 0.07 : 0.1, 6000, 0.004);
-      if (v === "octave") this.note(b, this.mf(bass + 24), t, sd * 0.5, "square", 0.025, 6000);
-      if (v === "click") this.hit(b, t + Math.random() * sd * 0.5, 0.012, 0.09, "highpass", 3500);
-      if (v === "ping") {
-        this.note(b, 1320, t, 0.3, "sine", 0.03, 5000, 0.005);
-        this.note(b, 1320, t + 0.18, 0.25, "sine", 0.01, 5000);
-      }
-      if (v === "alarm") {
-        this.note(b, 880, t, 0.55, "triangle", 0.035, 1500, 0.12);
-        this.note(b, 660, t + 0.6, 0.55, "triangle", 0.035, 1500, 0.12);
-      }
-      if (v === "heart") {
-        this.note(b, 62, t, 0.14, "sine", 0.35);
-        this.note(b, 55, t + 0.16, 0.12, "sine", 0.25);
-      }
-    }
+  private endExamTrack(sec: number) {
+    const track = this.examTrack ?? this.examOut;
+    if (!track) return;
+    track.stop(Math.max(0.03, sec));
+    this.examOut = track;
+    this.examTrack = null;
+    if (this.log.music.mode !== "exam") return;
+    this.log.music.playing = false;
+    this.log.music.mode = null;
   }
 }
 

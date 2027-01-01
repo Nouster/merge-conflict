@@ -8,6 +8,7 @@ import { stepToPlay } from "./graph";
 import { homeTile } from "./hometile";
 import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, retryNeed, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
 import { badge, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
+import { fillLayer, layerOf, urgency } from "./examtrackcore";
 import { openFiche } from "./fiche";
 import { showExamPass } from "./exampass";
 import { PASS_WAIT } from "./exampasscore";
@@ -17,6 +18,7 @@ import { GRADES, gradeState, passExam } from "./grades";
 import { fmtMmss, hash32, rng, shuffle } from "./gridgen";
 import { isNotionFound } from "./notions";
 import { octicon } from "./octicons";
+import { CROSSFADE } from "./musiccore";
 import { progressKey, type GameSave } from "./savecore";
 import { clearGridSave, currentRefusals, examSaveId, getHead, loadGridSave, loadProgress, saveGridState, saveRefusals } from "./storage";
 import { testGrade } from "./testmode";
@@ -149,6 +151,7 @@ export class ExamRun {
     this.persist(); // la grille de cette tentative est fixée dès l'ouverture
     window.addEventListener("pagehide", this.persist);
     document.addEventListener("visibilitychange", this.onVisibility);
+    sound.preloadExam();
     this.countdown();
   }
 
@@ -160,7 +163,7 @@ export class ExamRun {
     document.removeEventListener("visibilitychange", this.onVisibility);
     window.clearInterval(this.timer);
     window.clearInterval(this.countTimer);
-    sound.stopIncident();
+    sound.stopExam(CROSSFADE);
     this.game.destroy();
     this.live.remove();
     document.querySelector(".exam-cd")?.remove();
@@ -234,10 +237,10 @@ export class ExamRun {
       el.remove();
       this.game.freeze(false);
       this.running = true;
+      sound.startExam(this.music);
       if (!this.rule.perWord) return;
       this.resumeClock();
       this.timer = window.setInterval(() => this.tick(), 200);
-      sound.startIncident(this.rem, () => {});
       this.tick();
     }, COUNT_STEP);
   }
@@ -248,13 +251,20 @@ export class ExamRun {
     const rem = this.rem();
     const sec = Math.ceil(rem);
     const hot = this.hotAt();
-    if (sec !== this.lastSec && sec > 0 && sec <= hot && !sound.incidentPlaying) sound.sfx("beat");
+    if (sec !== this.lastSec && sec > 0 && sec <= hot && !sound.examPlaying) sound.sfx("beat");
     if (this.rule.kind !== "flow" && this.lastSec > hot && sec <= hot) this.live.textContent = `Plus que ${hot} secondes.`;
     this.lastSec = sec;
     if (rem <= 0) this.lose("temps écoulé");
   }
 
   private hotAt = () => (this.rule.kind === "flow" ? Math.floor(this.rule.perWord / 3) : HOT);
+
+  /** #800 Ce que la musique suit : l'avancée (jamais le combo) et le chrono. */
+  private music = () => ({
+    layer: this.rule.kind === "all" ? fillLayer(...this.game.filling()) : layerOf(this.found, this.total),
+    // « Flux tendu » serait toujours urgent : le pouls n'arrive qu'avec le chrono rouge
+    h: !this.rule.perWord ? 0 : this.rule.kind === "flow" ? urgency(this.rem(), this.hotAt(), 0) : urgency(this.rem()),
+  });
 
   private paint() {
     const full = startTime(this.rule, this.total);
@@ -279,6 +289,7 @@ export class ExamRun {
       }
     } else {
       this.errors++;
+      sound.examDip();
       vibrate(60);
       if (this.errors >= this.rule.errors) {
         // le refus est enregistré tout de suite ; la carte attend que l'erreur ait été vue
@@ -298,6 +309,7 @@ export class ExamRun {
     window.clearInterval(this.timer);
     if (passed) passExam(this.i);
     else {
+      sound.stopExam(0); // refus : arrêt net, puis le son de l'échec
       saveRefusals(refuse(currentRefusals(), this.i, this.attempt));
       clearGridSave(examSaveId(this.i));
     }
@@ -318,7 +330,6 @@ export class ExamRun {
 
   private stopGame() {
     this.game.stop();
-    sound.stopIncident();
     document.querySelector(".abort-msg")?.remove();
   }
 

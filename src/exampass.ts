@@ -165,6 +165,7 @@ export function showExamPass(i: number) {
   const finish = () => {
     if (over) return;
     over = true;
+    sound.stopExam(0); // #800
     timers.forEach(clearTimeout);
     if (phase < 2 && !still) sound.sfx("grade", 0, i);
     el.classList.add("end");
@@ -218,6 +219,8 @@ export function showExamPass(i: number) {
   const began = performance.now();
 
   light(y[i - 1]);
+  // #800 La musique de l'examen s'efface pendant la charge ; elle s'est tue à l'explosion
+  sound.stopExam(CHARGE / 1000);
   if (still) return finish();
 
   // ═════════ La ligne charge, le boss explose, l'avatar passe
@@ -237,6 +240,7 @@ export function showExamPass(i: number) {
 
   function explode() {
     phase = 1;
+    sound.stopExam(0); // un appui a pu écourter la charge
     look(close(mid, size, HIT_Y));
     light(edge);
     const cy = H * HIT_Y;
