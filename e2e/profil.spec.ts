@@ -22,9 +22,9 @@ test.beforeEach(async ({ page }) => skipIntro(page));
 
 test("nouveau joueur : ghost, identicon et rappel « Author identity unknown »", async ({ page }) => {
   await page.goto("./#/");
-  const chip = page.locator(".ab-me .ab-name");
-  await expect(chip).toHaveText("ghost");
-  await expect(page.locator(".ab-me .identicon")).toBeVisible();
+  const chip = page.locator(".appnav .ab-av");
+  await expect(chip).toHaveAccessibleName(/^Profil de ghost,/);
+  await expect(page.locator(".ab-av .identicon")).toBeVisible();
   await expect(page.locator(".identity")).toContainText("Author identity unknown");
   await page.locator(".identity").getByRole("link", { name: "git config user.name" }).click();
   await expect(page).toHaveURL(/#\/profil$/);
@@ -43,10 +43,10 @@ test("pseudo : 20 caractères au plus, gardé, affiché dans le header, le rappe
   await expect(input).toHaveValue("Nouster le dev");
   expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), KEY))!).name).toBe("Nouster le dev");
   await page.goto("./#/");
-  await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster le dev");
+  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/^Profil de Nouster le dev,/);
   await expect(page.locator(".identity")).toHaveCount(0);
   await page.reload();
-  await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster le dev");
+  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/^Profil de Nouster le dev,/);
 });
 
 test("avatar : image recadrée en carré 128 px, gardée, puis retirée", async ({ page }) => {
@@ -62,7 +62,7 @@ test("avatar : image recadrée en carré 128 px, gardée, puis retirée", async 
   await page.reload();
   await expect(page.locator(".pf-avatar img")).toBeVisible();
   await page.goto("./#/");
-  await expect(page.locator(".ab-me img")).toBeVisible();
+  await expect(page.locator(".ab-av img")).toBeVisible();
   await page.goto("./#/profil");
   await page.getByRole("button", { name: "Retirer" }).click();
   await expect(page.locator(".pf-avatar .identicon")).toBeVisible();

@@ -28,8 +28,8 @@ const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
 test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 notions", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
-  const pill = page.locator(".ab-me");
-  await expect(pill.locator(".ab-rank")).toHaveText("Sans grade · v0.0.0");
+  const pill = page.locator(".appnav .ab-av");
+  await expect(pill).toHaveAccessibleName(/, Sans grade v0\.0\.0,/);
   await pill.click();
   await expect(page.locator(".ab-menu")).toContainText("Sans grade · v0.0.0 · 0/5 notions");
   await page.keyboard.press("Escape");
@@ -60,19 +60,18 @@ test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'ava
   await page.waitForTimeout(400);
   await expect(page.locator(".ab-bub")).toHaveCount(0);
   await page.goto("./#/");
-  await expect(page.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.1");
+  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Stagiaire v1\.0\.1,/);
 });
 
 test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche sur l'accueil et la page Notions", async ({ page }) => {
   await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
-  await expect(page.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
+  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Stagiaire v1\.0\.5,/);
   await open(page, g1);
   await page.waitForTimeout(300);
   await expect(page.locator(".promo")).toHaveCount(0);
   await page.goto("./#/notions");
   const av = page.locator(".appnav .ab-av");
-  await expect(av.locator(".ab-gt")).toHaveText("v1.0.5");
   await expect(av).toHaveAttribute("aria-label", /Stagiaire v1\.0\.5/);
   await av.click();
   await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
@@ -178,7 +177,7 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
   await page.goto("./#/");
-  await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\.\d+\.\d+$/); // le nombre de notions de git niveau 1 fixe le reste de la version
+  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Développeur·se v4\.\d+\.\d+,/); // le nombre de notions de git niveau 1 fixe le reste de la version
 });
 
 test("#272 en jeu : chaque notion fait avancer la version de la puce, le chiffre qui change monte en vert", async ({ page }) => {

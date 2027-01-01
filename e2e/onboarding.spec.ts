@@ -130,7 +130,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(promo.getByRole("button", { name: "Continuer" })).toBeFocused();
   await promo.getByRole("button", { name: "Continuer" }).click();
   await expect(promo).toHaveCount(0);
-  await expect(page.locator(".ab-me.glow .ab-rank")).toContainText("Stagiaire");
+  await expect(page.locator(".appnav .ab-av.glow")).toHaveAccessibleName(/, Stagiaire v/);
   const next = page.locator(".gg-exam");
   await expect(next).toHaveText("Examen Alternant·e6/60");
   await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
@@ -156,7 +156,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await page.waitForTimeout(800);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(page.locator(".promo")).toHaveCount(0);
-  await expect(page.locator(".ab-rank")).toContainText("Stagiaire");
+  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Stagiaire v/);
   await expect(bubble(page)).toHaveCount(0);
   // #590 la bulle de l'avatar attend le retour d'une première grille finie, une seule fois
   await page.evaluate(() => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "git-1": { best: 900, stars: 2, plays: 1 } })));
@@ -217,7 +217,7 @@ test("Passer git init ne donne pas de grade : la carte vise Stagiaire, à 0/5", 
   await expect(page).toHaveURL(/#\/$/);
   const first = page.locator(".gg-exam");
   await expect(first).toHaveText("Grade Stagiaire0/5");
-  await expect(page.locator(".ab-rank")).not.toContainText("Stagiaire");
+  await expect(page.locator(".appnav .ab-av")).not.toHaveAccessibleName(/, Stagiaire v/);
   await expect(page.locator(".promo")).toHaveCount(0);
 });
 
@@ -228,7 +228,7 @@ test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --
   await expect(page.locator(".how")).toHaveCount(0); // plus de bloc de règles sur l'accueil
   // #300 git help s'ouvre depuis le menu de l'avatar
   const help = async () => {
-    await page.locator(".appnav .ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await page.getByRole("menuitem", { name: "git help" }).click();
   };
   await help();
@@ -261,7 +261,7 @@ test("git help : animations réduites, l'escalier est plein tout de suite (#459)
   await page.emulateMedia({ reducedMotion: "reduce" });
   await seedOnce(page, { [KEY]: { init: "done" } });
   await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click();
+  await page.locator(".appnav .ab-av").click();
   await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(page.locator(".gx-s").nth(4)).toHaveCSS("animation-name", "none");
   await expect(page.locator(".gx-s").nth(4)).toHaveCSS("background-color", "rgb(255, 138, 61)");

@@ -98,9 +98,8 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   expect((await bar.locator(".mutebtn").boundingBox())!.x).toBeGreaterThan(600);
   await expect(page.locator(".helpbtn")).toHaveCount(0); // #300
   await expect(bar.locator(".mutebtn")).toBeVisible();
-  const me = bar.locator(".ab-me");
-  await expect(me.locator(".ab-name")).toHaveText("ghost");
-  await expect(me.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
+  const me = bar.locator(".cb-line .ab-av"); // #810 l'avatar est posé sur la ligne de carrière
+  await expect(me).toHaveAccessibleName(/^Profil de ghost, Stagiaire v1\.0\.5,/);
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
@@ -172,7 +171,7 @@ test("Menu : « Classement » ouvre le classement face-à-face", async ({ page }
   await fakeSupabase(page, { runs: { duel: { opponents: [] } } });
   await seed(page, { poo: motsOf("poo", 1).slice(0, 6) });
   await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click();
+  await page.locator(".appnav .ab-av").click();
   await page.getByRole("menuitem", { name: /Classement/ }).click();
   const lb = page.locator("dialog.lb");
   await expect(lb.getByRole("heading", { name: "Classement" })).toBeVisible();

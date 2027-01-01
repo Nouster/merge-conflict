@@ -31,6 +31,8 @@ export function bossJourneys() {
     await expect(boss(page)).toHaveAccessibleName(`Tenter l'examen ${GRADES[1]}, Code review`);
     await expect(boss(page)).toContainText(`Examen ${GRADES[1]}`);
     await expect(page.locator(".gg-card .exam-boss, .gg-exam")).toHaveCount(0);
+    // #810 La carte se pose après le réveil du boss : mesurer une fois posée
+    await boss(page).evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)));
     const at = await page.evaluate(() => {
       const b = document.querySelector(".exam-boss")!.getBoundingClientRect();
       const card = document.querySelector(".exam-slot")!.previousElementSibling!.getBoundingClientRect();

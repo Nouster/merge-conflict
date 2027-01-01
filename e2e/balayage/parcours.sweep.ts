@@ -61,7 +61,7 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   await safeAreas(page, info);
   await page.goto("./#/");
   // #300 git help s'ouvre depuis le menu de l'avatar
-  await page.locator(".appnav .ab-me").click();
+  await page.locator(".appnav .ab-av").click();
   await page.getByRole("menuitem", { name: "git help" }).click();
   const term = page.getByRole("dialog", { name: "git help" });
   await expect(term).toBeVisible();

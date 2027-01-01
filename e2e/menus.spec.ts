@@ -20,7 +20,7 @@ const seed = (page: Page, store: Record<string, unknown>) =>
   }, store);
 
 const menuItem = async (page: Page, name: string | RegExp) => {
-  await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
+  await page.locator(".appnav .ab-av").first().click();
   await page.getByRole("menuitem", { name }).click();
 };
 
@@ -65,7 +65,7 @@ test("#694 plus de stickers : absents du menu, sans point sur l'avatar, et l'anc
   await seed(page, { "merge-conflict:progress:v1": done(levelIds("poo", 1)), "merge-conflict:badges-seen:v1": [] });
   await page.goto("./#/stickers");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  const me = page.locator(".appnav .ab-me");
+  const me = page.locator(".appnav .ab-av");
   await expect(me).not.toHaveAttribute("aria-label", /sticker/);
   await me.click();
   await expect(page.getByRole("menuitem", { name: "Mon profil" })).toBeVisible();
@@ -76,7 +76,7 @@ test("Stats : une seule carte ; le menu et la carte comptent toutes les grilles"
   const n = everyGrid().length;
   await seed(page, { "merge-conflict:progress:v1": done(["poo-1", "poo-1-2"]) }); // deux grilles du même niveau
   await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click();
+  await page.locator(".appnav .ab-av").click();
   await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText(`2/${n}`);
   await page.getByRole("menuitem", { name: /Stats/ }).click();
   await expect(page.locator("main .pf-card")).toHaveCount(1);

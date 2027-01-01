@@ -20,7 +20,7 @@ export function examJourneys() {
   test("réussir : ★ sur l'accueil, consigne, grille, le boss explose ; le grade est gagné", async ({ page }) => {
     await seedExam(page, { exam: 1 });
     await page.goto("./#/");
-    await expect(page.locator(".ab-rank")).toHaveText(/^Stagiaire/); // le seuil ne donne pas le grade
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Stagiaire/); // le seuil ne donne pas le grade
     await exam.star(page, 1).click();
     const brief = exam.card(page);
     await expect(brief).toHaveAccessibleName("Examen Alternant·e");
@@ -53,7 +53,7 @@ export function examJourneys() {
     await expect(go).not.toHaveAttribute("aria-disabled", "true");
     await go.click();
     await expect(page.locator(".home")).toBeVisible();
-    await expect(page.locator(".ab-rank")).toHaveText(/^Alternant·e · v2\./);
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Alternant·e v2\./);
     await expect(exam.star(page, 2)).toHaveCount(0); // 50 notions : l'examen suivant n'est pas ouvert
   });
 
@@ -196,11 +196,11 @@ export function examJourneys() {
     await seedExam(page, { exam: 4, missing: 1, before: true });
     await page.addInitScript(() => sessionStorage.getItem("old") || (sessionStorage.setItem("old", "1"), localStorage.setItem("merge-conflict:grade-seen:v2", "1")));
     await page.goto("./#/");
-    await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\./);
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Développeur·se v4\./);
     await expect(page.locator(".exam-boss, .exam-pill:is(button)")).toHaveCount(0);
     expect(await stored(page, "grade-seen:v2")).toBe(3);
     await page.reload();
-    await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\./);
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Développeur·se v4\./);
   });
 
   // ── une règle par examen

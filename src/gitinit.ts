@@ -213,7 +213,7 @@ const MENU_HINT_MS = 6000;
 export function menuHint(finishedGrids: number): boolean {
   const s = loadOnboarding();
   if (!finishedGrids || s.init !== "done" || s.hintsOff || s.tips.includes(MENU_TIP.id)) return false;
-  const av = document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av");
+  const av = document.querySelector<HTMLElement>(".appnav .ab-av");
   // Une fenêtre ouverte passe devant : la bulle attendra le retour suivant
   if (!av || document.querySelector('[aria-modal="true"]')) return false;
   markTip(MENU_TIP.id);

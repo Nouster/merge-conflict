@@ -8,7 +8,7 @@ test("git help au téléphone : un thème à la fois, cibles de 44 px, Échap re
     localStorage.setItem("merge-conflict:onboarding:v1", JSON.stringify({ init: "done", met: ["checks"] }));
   });
   await page.goto("./#/");
-  await page.locator(".ab-me:visible, .ab-av:visible").first().click();
+  await page.locator(".ab-av:visible").first().click();
   await page.getByRole("menuitem", { name: /git help/ }).click();
   const term = page.getByRole("dialog", { name: "git help" });
   await expect(term.locator(".gh-intro")).toBeHidden();

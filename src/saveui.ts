@@ -231,7 +231,7 @@ export function saveDialog(title: string, onClose: () => void, ...body: (HTMLEle
   dialog.addEventListener("close", () => {
     dialog.remove();
     onClose();
-    if (!document.querySelector("dialog[open]")) (opener?.isConnected && opener !== document.body ? opener : document.querySelector<HTMLElement>(".ab-me, .ab-av"))?.focus({ preventScroll: true });
+    if (!document.querySelector("dialog[open]")) (opener?.isConnected && opener !== document.body ? opener : document.querySelector<HTMLElement>(".ab-av"))?.focus({ preventScroll: true });
   });
   document.body.append(dialog);
   dialog.showModal();

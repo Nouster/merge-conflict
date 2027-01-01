@@ -29,7 +29,7 @@ test("accueil : petits checks sur la carte et règles", async ({ page }) => {
   }
   await expect(page.locator('.gg-dot[data-key="git:1:4"] .checks')).toHaveCount(0); // pas encore joué
   // règles (#174 dans git help)
-  await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
+  await page.locator(".appnav .ab-av").click(); // #300 git help est dans le menu de l'avatar
   await page.getByRole("menuitem", { name: "git help" }).click();
   await page.getByRole("button", { name: /^Progresser/ }).click();
   await expect(page.locator("#gh-progresser")).toContainText("Checks : grille finie, 2 erreurs au plus (3 sur une grille de plus de 20 mots), merge trouvé avant le dernier mot.");

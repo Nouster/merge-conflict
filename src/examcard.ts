@@ -32,7 +32,7 @@ export function countForExam(gridId: string) {
 export const waitBar = (i: number, fresh = false) => waitTrack(retryNeed(i), doneSince(i), fresh);
 
 /** #808 Doré = examen, couleur du grade = grade, blanc = jouer. Son et vibration du modèle « Événement ». */
-function examTake(i: number) {
+export function examTake(i: number) {
   const p = examPause(i), verb = p ? "Reprendre" : "Tenter";
   const label = `${verb} l'examen ${GRADES[i].name}, ${EXAMS[i]!.name}${p ? `, ${p.found} mot${p.found > 1 ? "s" : ""} sur ${p.grid.words.length}` : ""}`;
   const onclick = () => {

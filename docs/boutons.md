@@ -22,6 +22,7 @@ Validé le 01/01/2027 (#808). Règle de couleur : **doré = examen, couleur du g
 
 - **Carte du boss** (accueil, `examBoss` de `src/examcard.ts`) : exception approuvée au modèle « Événement ». Sous la carte de HEAD, même largeur ; toute la carte est le bouton. Elle est plus haute que le principal (68 px au minimum), avec une bordure dorée de 2 px et un fond doré léger. Hexagone du boss qui bat, nom de l'épreuve en or, nom du grade dans sa couleur.
 - **Pastille** « Tenter ▸ » (« Reprendre ▸ » en pause) : grise (`#3d444d`), 48 px, ronde et sans texte sur la carte jusqu'à 480 px de large. Seule, là où l'hexagone est déjà à l'écran (profil, fin de grille) : `examPill`.
+- **Bouton « Examen » de la barre** (#810, `src/careerbar.ts`) : l'hexagone du boss au bout de la ligne de carrière, avec le mot « Examen » dans une pastille dorée. 44 px de haut, il bat avec un halo (fixe en mouvement réduit). Son et vibration du modèle « Événement », même nom accessible et même consigne que la carte du boss. Absent après un refus, tant que l'examen attend.
 - Son (`branch`), vibration (30 ms) et appui bleu : ceux du modèle « Événement ».
 
 ## Principal terminal
