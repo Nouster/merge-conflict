@@ -136,7 +136,10 @@ function route() {
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
     app.replaceChildren(screenBar("Patch notes", muteButton(), lastTab), patchNotesPage());
   }
-  else home();
+  else {
+    if (location.hash.startsWith("#/") && location.hash !== "#/") history.replaceState(null, "", "#/"); // adresse inconnue : celle de l'accueil
+    home();
+  }
   window.scrollTo(0, 0);
 }
 
@@ -577,6 +580,21 @@ const saveReady = startSave(function refresh() {
 });
 route();
 void saveReady.then(flushQueuedRuns);
+
+// Un autre onglet a avancé la grille ouverte : si rien n'a été joué ici depuis, on la relit plutôt que de l'écraser
+window.addEventListener("storage", (e) => {
+  if (e.key?.endsWith("grid-saves:v1") && game?.stale()) route();
+});
+
+// Le jour a changé pendant que l'app restait ouverte : les onglets (page Daily, pastille) se recalculent
+let shownDay = today();
+function checkDay() {
+  if (document.hidden || today() === shownDay || !TABS.includes(location.hash || "#/")) return;
+  shownDay = today();
+  route();
+}
+document.addEventListener("visibilitychange", checkDay);
+window.setInterval(checkDay, 30_000);
 if (shouldPlayIntro()) playIntro();
 
 // #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique

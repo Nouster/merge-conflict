@@ -215,7 +215,7 @@ export function daily() {
     await expect(badge.locator(`.tl[data-k="${techno}"] img`)).toBeVisible();
     await selectWord(page, gridOf(techno), gridOf(techno).words[0]);
     await joker(page, "Mot");
-    await expect.poll(() => badge.evaluate((e) => Number(e.style.getPropertyValue("--p")))).toBeGreaterThan(0);
+    await expect.poll(() => badge.evaluate((e) => Number(e.style.getPropertyValue("--emb-p")))).toBeGreaterThan(0);
     const box = (await badge.boundingBox())!;
     const top = (await page.locator(".cell").first().boundingBox())!;
     expect(box.y + box.height).toBeLessThanOrEqual(top.y);

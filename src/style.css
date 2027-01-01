@@ -32,7 +32,7 @@ button { font: inherit; color: inherit; }
 }
 .btn:hover:not(:disabled) { border-color: var(--muted); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn.primary { background: #238636; border-color: #2ea043; font-weight: 600; }
+.btn.primary { background: #1f7a31; border-color: #2ea043; font-weight: 600; }
 .btn.primary:hover:not(:disabled) { background: #2ea043; }
 .icon { background: none; border: 0; font-size: 1.6rem; line-height: 1; padding: 0 0.4rem; cursor: pointer; color: var(--muted); }
 .icon:hover { color: var(--text); }
@@ -305,7 +305,7 @@ h2.forkTitle::before { content: none; }
 .key:active { background: var(--line); }
 .key.erase { max-width: 4.6rem; flex: 1.9; background: #bd561d; color: #fff; font-size: 1.35rem; margin-right: 0.35rem; }
 .key.erase:active { background: #9b4215; }
-.key.enter { max-width: 5.5rem; flex: 2.2; margin-left: 0.35rem; background: #238636; font-family: var(--sans); font-size: 0.85rem; }
+.key.enter { max-width: 5.5rem; flex: 2.2; margin-left: 0.35rem; background: #1f7a31; font-family: var(--sans); font-size: 0.85rem; }
 .key.enter.ready, .btn.ready { box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.45); }
 .btn.validate.ready { animation: ready 1s ease-in-out infinite alternate; }
 @keyframes ready { to { box-shadow: 0 0 0 6px rgba(46, 160, 67, 0.15); } }
@@ -1074,7 +1074,7 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .gg-branch:hover { background: var(--bg2); }
 .gg-branch:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
 .gg-branch:active { background: rgba(88, 166, 255, .2); }
-.gg-bhead b { font: 500 .88rem var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gg-bhead b { font: 500 .88rem/1.2 var(--mono); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } /* un nom long passe sur deux lignes */
 .gg-bhead.cur b { color: var(--text); font-weight: 700; font-size: .92rem; }
 .gg-count { font: 600 .85rem var(--mono); color: var(--c); }
 .gg-branch { padding-right: 46px; }
@@ -2422,6 +2422,7 @@ html.reduce-motion :is(.sv-ok, .sv-dash, .sv-toast, .sv-cloud, .sv-sheet) { anim
 }
 @media (pointer: coarse) {
   .typing .merge-chip { margin-left: 2rem; margin-right: -1.6rem; } /* aligné sous « Debug ◆ », sans le recouvrir */
+  .typing .merge-chip:has(+ .kb-fold) { margin-right: 0; } /* le chevron du clavier garde sa place */
 }
 .merge-cine .typing { pointer-events: none; }
 @keyframes cardin { from { opacity: 0; transform: translateY(30px); } }
@@ -2549,6 +2550,8 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
 .st-go { position: relative; flex: none; padding: 9px 12px; text-decoration: none; }
 .st-go::after { content: ""; position: absolute; inset: -8px -4px; }
 .st-go:hover { background: #fff; }
+.st-go.again { background: var(--bg3); color: var(--text); } /* comme « Rejouer » à l'accueil */
+.st-go.again:hover { background: var(--bg3); filter: brightness(1.15); }
 .st-go:focus-visible { outline-offset: 2px; }
 /* Historique */
 .st-row .st-duel { display: flex; align-items: flex-start; gap: 6px; margin-top: 1px; }
@@ -2861,9 +2864,9 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
 .reduce-motion .kept-msg { animation: none; }
 
 /* Daily : l'écusson serti dans le bord haut du panneau */
-@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --emb-p { syntax: "<number>"; inherits: true; initial-value: 0; } /* pas « --p » : le Setup et les ◆ l'utilisent */
 .grid-wrap.tinted.emblemed { margin-top: 30px; padding-top: 50px; }
-.emb { --p: 0; position: absolute; z-index: 2; left: 50%; top: 0; width: 68px; height: 68px; margin: -34px; border-radius: 50%; pointer-events: none; background: conic-gradient(var(--br) calc(var(--p) * 360deg), color-mix(in srgb, var(--br) 28%, #0d1117) 0); box-shadow: 0 0 0 5px var(--bg), 0 6px 18px rgba(1, 4, 9, .6); transition: --p .7s cubic-bezier(.2, .8, .2, 1); }
+.emb { --emb-p: 0; position: absolute; z-index: 2; left: 50%; top: 0; width: 68px; height: 68px; margin: -34px; border-radius: 50%; pointer-events: none; background: conic-gradient(var(--br) calc(var(--emb-p) * 360deg), color-mix(in srgb, var(--br) 28%, #0d1117) 0); box-shadow: 0 0 0 5px var(--bg), 0 6px 18px rgba(1, 4, 9, .6); transition: --emb-p .7s cubic-bezier(.2, .8, .2, 1); }
 .emb .tl { position: absolute; inset: 4px; width: auto; height: auto; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #1c232d, #0a0e14 75%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -6px 12px rgba(1, 4, 9, .6); }
 .emb .tl img { width: 62%; height: 62%; }
 .emb .tl:is([data-k="css"], [data-k="js"]) img { width: 50%; height: 50%; }
