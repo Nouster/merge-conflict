@@ -1,4 +1,5 @@
 // #174 git help, #459 quatre thèmes pliables : fenêtre de terminal ouverte depuis le menu de l'avatar (#300).
+import { closeOnBack } from "./backclose";
 import { chevron } from "./chevron";
 import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
@@ -197,11 +198,13 @@ export function openHelp(opener?: HTMLElement) {
   });
   overlay.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      e.preventDefault();
       e.stopPropagation();
       close();
     }
   });
   document.body.append(overlay);
+  closeOnBack(overlay, close);
   cards[0].set(true);
   closeBtn.focus();
   return overlay;

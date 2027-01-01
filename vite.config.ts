@@ -19,12 +19,13 @@ import { serviceWorker } from "./scripts/lib/sw.mjs";
  */
 function fiches(): Plugin {
   const id = "virtual:fiches";
+  const textId = "virtual:fiches-texte";
   const base = join(__dirname, "content", "fiches");
   return {
     name: "merge-conflict-fiches",
-    resolveId: (s) => (s === id ? "\0" + id : null),
+    resolveId: (s) => (s === id || s === textId ? "\0" + s : null),
     load(s) {
-      if (s !== "\0" + id) return null;
+      if (s !== "\0" + id && s !== "\0" + textId) return null;
       const out: Record<string, Record<string, unknown>> = {};
       // Fiches des seules branches ouvertes : rien d'une branche à venir n'arrive dans le navigateur.
       // Le site de test (/develop/) ouvre aussi les branches en préparation (« preview »).
@@ -55,7 +56,20 @@ function fiches(): Plugin {
           };
         }
       }
-      return `export default ${JSON.stringify(out)};`;
+      // Les textes (les deux tiers du jeu) arrivent dans un fichier à part, après le premier écran
+      const pick = (keys: string[]) =>
+        Object.fromEntries(Object.entries(out).map(([t, f]) => [t, Object.fromEntries(Object.entries(f).map(([m, d]) => [m, Object.fromEntries(Object.entries(d as object).filter(([k]) => keys.includes(k)))]))]));
+      const TEXT = ["sections", "defis", "pasAPas"];
+      if (s === "\0" + textId) return `export default ${JSON.stringify(pick(TEXT))};`;
+      return `const fiches = ${JSON.stringify(pick(["mot", "titre", "niveau", "voirAussi", "docs"]))};
+for (const t in fiches) for (const m in fiches[t]) Object.assign(fiches[t][m], { sections: [], defis: [], pasAPas: null });
+export default fiches;
+let loading = null, loaded = false;
+export const fichesLoaded = () => loaded;
+export const loadFiches = () => (loading ??= import("${textId}").then(({ default: text }) => {
+  for (const t in text) for (const m in text[t]) Object.assign(fiches[t][m], text[t][m]);
+  loaded = true;
+}, (e) => { loading = null; throw e; }));`;
     },
   };
 }

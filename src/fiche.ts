@@ -1,5 +1,6 @@
 // Fiche détaillée d'une notion, affichée par-dessus le jeu. Jamais accessible si le mot n'est pas débloqué.
-import fiches from "virtual:fiches";
+import { closeOnBack } from "./backclose";
+import fiches, { fichesLoaded, loadFiches } from "virtual:fiches";
 import { h } from "./dom";
 import { isNotionUnlocked, markNotionRead } from "./notions";
 import { diffBlock, pairsOf } from "./confusion";
@@ -30,6 +31,12 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; e
   const data = fiches[theme]?.[mot];
   // #206 « Voir la fiche » depuis la carte Ne pas confondre : la carte vient déjà de montrer le mot
   if (!data || (!opts.force && !isNotionUnlocked(theme, mot))) return false;
+  if (!fichesLoaded()) {
+    // Texte encore en route : la fiche s'ouvre dès qu'il arrive, si le joueur est resté là
+    const from = location.hash;
+    void loadFiches().then(() => location.hash === from && openFiche(theme, mot, opts), () => {});
+    return true;
+  }
 
   const body = h("article", { class: "fiche-body" });
   // #255 « $ git checkout mot » : pile des fiches ouvertes depuis la carte, « ‹ git checkout - » revient
@@ -152,6 +159,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; e
   (document.querySelector("dialog[open]") ?? document.body).append(overlay);
   document.documentElement.classList.add("fiche-on");
   current = { overlay, opener, close };
+  closeOnBack(overlay, close);
   leaveBtn.focus({ preventScroll: true });
   play(mot);
   return true;

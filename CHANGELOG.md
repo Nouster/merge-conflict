@@ -6,6 +6,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: On Android, the back gesture now closes the open window or the final merge input first, instead of leaving the grid
+- fix: A challenge link or a data deletion no longer stays stuck when the server does not answer
+- fix: The first visit shows a loading screen right away, and the game appears much sooner on slow networks
+- fix: On iPhone, the game now offers to save your progress after your first grid, because Safari can erase it after 7 days without a visit
 - feat: Your career line now sits in the top bar of the Branches, Daily, Notions and Setup pages, with your avatar on the grade you hold; the notions you win fly into it, and when a promotion exam opens its boss bursts out of the line and becomes an "Examen" button
 - feat: The privacy page now explains the anonymous daily totals that help improve grids and fix crashes, and nothing is counted if your browser asks not to be tracked
 - feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade

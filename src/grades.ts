@@ -1,4 +1,5 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
+import { closeOnBack } from "./backclose";
 import { testGrade, setTestGrade } from "./testmode";
 import { gradeHeld, openExamFor, pruneRefusals } from "./examcore";
 import { currentRefusals, examSaveId, examsKnown, clearGridSave, saveRefusals } from "./storage";
@@ -309,6 +310,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     };
     document.addEventListener("keydown", onKey, true);
     document.body.append(scrim, card);
+    closeOnBack(card, close);
     go.focus({ preventScroll: true });
     return;
   }
