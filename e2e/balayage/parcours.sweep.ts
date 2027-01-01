@@ -36,7 +36,8 @@ test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) =>
   await typeText(page, info, "BRANCH");
   await submit(page, info);
   await expect(bubble).toContainText("5/9");
-  await bubble.getByRole("button", { name: "Révéler une lettre" }).click();
+  await page.getByRole("button", { name: "Debug ◆ : les aides" }).click();
+  await page.locator(".dbg-item", { hasText: "Lettre" }).click();
   await expect(bubble).toHaveCount(0, { timeout: 3000 });
   await typeText(page, info, "EAD");
   await submit(page, info);

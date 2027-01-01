@@ -83,7 +83,7 @@ export function playInit(app: HTMLElement): Game {
     "Passer",
   );
   const avoid = () => [game.anchor("word"), game.anchor("keyboard")];
-  type Extra = { tip?: Tip; ok?: string; onOk?: () => void; avoid?: () => (HTMLElement | HTMLElement[] | null)[] };
+  type Extra = { tip?: Tip; ok?: string | null; onOk?: () => void; avoid?: () => (HTMLElement | HTMLElement[] | null)[] };
   const show = (id: string, target: () => HTMLElement | HTMLElement[] | null, extra: Extra = {}) => {
     const i = at(id);
     if (i <= step) return;
@@ -132,15 +132,11 @@ export function playInit(app: HTMLElement): Game {
         }
         if (solved === 2) calm(() => show("combo", () => game.anchor("gauge"), { onOk: () => show("conflit", () => game.anchor("cluebar")) }));
         if (solved === 3)
-          show("jetons", () => game.anchor("tool"), {
-            ok: "Révéler une lettre",
-            onOk: () => game.revealLetter(),
-          });
+          show("jetons", () => game.anchor("tool"), { ok: null }); // le bouton Debug brille : c'est lui qu'on touche
         // #732 La pull request s'ouvre d'elle-même à la dernière case : « merge final » se découvre avant le dernier mot
         if (solved === INIT_GRID.words.length - 1) calm(() => show("merge", () => game.cellEl(gold[0], gold[1]), { onOk: cascadeTip }));
       }
       if (e.type === "debug" && current("jetons")) closeBubble(); // le panneau s'ouvre là où est la bulle
-      if (e.type === "reveal" && current("jetons")) window.setTimeout(() => current("jetons") && closeBubble(), 1200);
       if (e.type === "mystery") closeBubble();
     },
   });

@@ -86,7 +86,10 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await commit(page, "BRANCH");
   await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 debug ◆ par lettre. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus).");
   await expect(bubble(page)).toContainText("5/9");
-  await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
+  await expect(bubble(page).getByRole("button")).toHaveCount(0);
+  await page.getByRole("button", { name: "Debug ◆ : les aides" }).click();
+  await expect(bubble(page)).toHaveCount(0);
+  await page.locator(".dbg-item", { hasText: "Lettre" }).click();
   await expect(page.locator(".cell.revealed")).toHaveCount(1);
   await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
   await commit(page, "EAD"); // HEAD, sa première lettre révélée

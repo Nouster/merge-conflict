@@ -27,7 +27,8 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await tip.locator(".tp-ok").tap();
   await commit("BRANCH");
   await expect(tip).toContainText("5/9");
-  await tip.getByRole("button", { name: "Révéler une lettre" }).tap();
+  await page.getByRole("button", { name: "Debug ◆ : les aides" }).tap();
+  await page.locator(".dbg-item", { hasText: "Lettre" }).tap();
   await expect(tip).toHaveCount(0, { timeout: 3000 });
   await commit("EAD");
   await expect(tip).toContainText("6/9");
