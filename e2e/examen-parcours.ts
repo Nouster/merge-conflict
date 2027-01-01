@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { ExamGrid, ExamWord } from "../src/examcore";
+import { EXAMS } from "../src/examcore";
 import { GRADES, NEED, commit, exam, examGrid, holdAbort, noSideScroll, playable, seedExam, solveAll, startExam, stored, write, wrong } from "./examen-helpers";
 import { everyGrid, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
@@ -383,4 +384,31 @@ export function examJourneys() {
     await expect(page.getByRole("region", { name: `Examen ${GRADES[9]}` })).toBeVisible();
     await noSideScroll(page);
   });
+
+  // #813 La règle de chaque examen se relit pendant la partie
+  for (const [i, rule] of EXAMS.entries()) {
+    if (!rule) continue;
+    test(`la pastille « ${rule.name} » explique la règle au toucher`, async ({ page }) => {
+      if (page.viewportSize()!.width < 640) await page.setViewportSize({ width: 360, height: 740 });
+      await seedExam(page, { exam: i });
+      const g = await startExam(page, i);
+      const chip = page.getByRole("button", { name: `Règle de l'examen : ${rule.name}` });
+      const tip = page.locator(".hud-tip");
+      await chip.click();
+      await expect(tip).toBeVisible();
+      await expect(tip).toContainText(rule.name);
+      await expect(tip).toContainText(rule.say(g.words.length));
+      const box = (await tip.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+      await noSideScroll(page);
+      await chip.click();
+      await expect(chip).toHaveAttribute("aria-expanded", "false");
+      // ailleurs ferme aussi
+      await chip.click();
+      await expect(tip).toBeVisible();
+      await page.locator(".hf-ref").click();
+      await expect(tip).toBeHidden();
+    });
+  }
 }
