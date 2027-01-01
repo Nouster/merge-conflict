@@ -11,8 +11,8 @@ test("accueil : les noms de branche ne sont pas coupés", async ({ page }) => {
   expect(cut).toEqual([]);
 });
 
-for (const [width, height] of [[768, 1024], [844, 390], [1180, 820]])
-  test(`tablette ou téléphone couché ${width} × ${height} : le chevron ne recouvre pas « merge final »`, async ({ page }) => {
+for (const [width, height] of [[768, 1024]]) // couché, le chevron disparaît (voir couche-mobile.spec)
+  test(`tablette debout ${width} × ${height} : le chevron ne recouvre pas « merge final »`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await open(page, loadGrid("git", 1));
     const chip = (await page.locator(".merge-chip").boundingBox())!;
