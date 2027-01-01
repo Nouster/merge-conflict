@@ -75,7 +75,7 @@ for (const [width, height] of [[667, 330], [844, 390]]) {
 }
 
 for (const [width, height] of [[667, 330], [844, 390]])
-  test(`${width} × ${height} couché : les 9 bulles de git init restent du côté de la grille`, async ({ page }) => {
+  test(`${width} × ${height} couché : les bulles de git init restent du côté de la grille`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.addInitScript(() => {
       sessionStorage.setItem("merge-conflict:intro-seen", "1");
@@ -83,28 +83,21 @@ for (const [width, height] of [[667, 330], [844, 390]])
     });
     await page.goto("./#/init");
     const tip = page.locator(".tip-bubble");
-    const seen = new Set<string>();
-    const check = async (n: number) => {
-      await expect(tip).toContainText(`${n}/9`, { timeout: 20_000 });
+    const check = async (text: string) => {
+      await expect(tip).toContainText(text, { timeout: 20_000 });
       await page.waitForTimeout(500);
       await clear(page, ".tip-bubble");
-      // La bulle du debug n'a pas de bouton : c'est la bulle entière qui doit tenir à l'écran
-      const end = (await (n === 5 ? tip : tip.locator(".tp-ok")).boundingBox())!;
-      expect(end.y + end.height, `bulle ${n}`).toBeLessThanOrEqual(height);
-      seen.add(String(n));
+      const box = (await tip.boundingBox())!;
+      expect(box.y + box.height, text).toBeLessThanOrEqual(height);
     };
     const word = async (w: string) => {
       await page.keyboard.type(w);
       await page.keyboard.press("Enter");
     };
-    const next = () => tip.locator(".tp-ok").tap();
-    await check(1); await next(); await word("COMMIT");
-    await check(2); await next(); await word("GIT");
-    await check(3); await next();
-    await check(4); await next(); await word("BRANCH");
-    await expect(tip).toContainText("5/9");
-    await check(5); await word("HEAD");
-    await check(6); await next();
-    await check(7);
-    console.log("vues", [...seen].join(","));
+    await check("Tape le mot");
+    await word("COMMIT");
+    await word("GIT");
+    await check("mot doré");
+    await word("BRANCH");
+    await check("Debug ◆");
   });

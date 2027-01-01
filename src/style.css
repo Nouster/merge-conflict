@@ -1643,7 +1643,6 @@ html.reduce-motion .hf-pr, html.reduce-motion .hf-badge.merged, html.reduce-moti
 .tp-v { color: #3fb950; font-weight: 800; }
 .tp-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .tp-ok { min-height: 44px; background: var(--bg3); border: 1px solid #d2992288; color: #d29922; border-radius: 7px; font: 700 .8rem var(--mono); padding: 0 12px; cursor: pointer; }
-.tp-cnt { margin-left: auto; color: #6e7681; font-size: .7rem; }
 .tp-arr { position: absolute; width: 12px; height: 12px; background: var(--bg); transform: rotate(45deg); }
 .tp-arr.up { top: -7px; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
 .tp-arr.down { bottom: -7px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -1671,6 +1670,14 @@ html.reduce-motion .gh-term, html.reduce-motion .tip-bubble { animation: hf-fade
 html.reduce-motion .tip-bubble .tp-life { display: none; }
 @media (prefers-reduced-motion: reduce) { .tip-bubble .tp-life { display: none; } }
 .tip-bubble { overflow: visible; }
+.tip-bubble.bare { padding: 10px 14px; font-size: .875rem; }
+/* #818 git init : la lettre partagée et les cases dorées pulsent (contour fixe en animations réduites) */
+.cell.it-share { animation: it-share 1.2s ease-in-out infinite; z-index: 3; }
+@keyframes it-share { 50% { transform: scale(1.1); box-shadow: 0 0 0 4px rgba(63, 185, 80, .45); } }
+.cell.it-gold { animation: it-gold 1.6s ease-in-out infinite; z-index: 3; }
+@keyframes it-gold { 50% { box-shadow: 0 0 0 4px rgba(240, 180, 41, .5); } }
+html.reduce-motion .cell:is(.it-share, .it-gold) { animation: none; box-shadow: 0 0 0 3px rgba(240, 180, 41, .5); }
+@media (prefers-reduced-motion: reduce) { .cell:is(.it-share, .it-gold) { animation: none; box-shadow: 0 0 0 3px rgba(240, 180, 41, .5); } }
 .cmp-overlay {
   position: fixed; inset: 0; z-index: 92; background: rgba(1, 4, 9, .72); display: flex; align-items: center; justify-content: center; padding: 16px;
   animation: hf-fade .2s ease-out both;

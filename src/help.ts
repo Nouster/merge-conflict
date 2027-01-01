@@ -70,7 +70,7 @@ function compter() {
     p('Un mot trouvé rapporte 25 points au niveau 1, 50 au niveau 2 et 75 au niveau 3, plus 5 points par lettre. Au niveau 1, COMMIT vaut donc <b class="gh-o">55 points</b>, et jusqu\'à <b class="gh-o">165</b> avec le combo.'),
     line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
     line("+210", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10 points pour un seul, jusqu'à 210 pour six."),
-    line("◆", "gh-o", "Un debug te permet de révéler une lettre. Avec deux debugs, tu révèles un mot entier, mais il ne rapporte aucun point. Une aide ne casse pas le combo. Chaque debug gardé à la fin vaut 100 points."),
+    line("◆", "gh-o", "Un debug te permet de révéler une lettre. Avec deux debugs, tu révèles un mot entier, mais il ne rapporte aucun point. Une aide ne casse pas le combo. Chaque debug gardé à la fin vaut 100 points. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus en main)."),
     line("+3000", "gh-o", "Merge final. Devine le mot caché dans les cases dorées : jusqu'à 3 000 points, au prorata des lettres qui te manquent. Terminer la grille rapporte 1 000 points de plus."),
   ];
 }
