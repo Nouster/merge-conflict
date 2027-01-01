@@ -88,8 +88,9 @@ for (const [width, height] of [[667, 330], [844, 390]])
       await expect(tip).toContainText(`${n}/9`, { timeout: 20_000 });
       await page.waitForTimeout(500);
       await clear(page, ".tip-bubble");
-      const ok = (await tip.locator(".tp-ok").boundingBox())!;
-      expect(ok.y + ok.height, `bulle ${n}`).toBeLessThanOrEqual(height);
+      // La bulle du debug n'a pas de bouton : c'est la bulle entière qui doit tenir à l'écran
+      const end = (await (n === 5 ? tip : tip.locator(".tp-ok")).boundingBox())!;
+      expect(end.y + end.height, `bulle ${n}`).toBeLessThanOrEqual(height);
       seen.add(String(n));
     };
     const word = async (w: string) => {
