@@ -18,7 +18,7 @@ function lastNotions(): Last[] {
   const open = new Set(THEMES.filter((t) => t.available).map((t) => t.id));
   return newestFirst(loadWordHistory())
     .map((k) => ({ theme: k.slice(0, k.indexOf(":")), mot: k.slice(k.indexOf(":") + 1) }))
-    .filter((w) => open.has(w.theme) && ficheData(w.theme, w.mot) && isNotionFound(w.theme, w.mot))
+    .filter((w) => open.has(w.theme) && ficheData(w.theme, w.mot)?.sections.length && isNotionFound(w.theme, w.mot))
     .slice(0, SHOWN);
 }
 

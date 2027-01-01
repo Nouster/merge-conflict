@@ -1,3 +1,4 @@
+import { closeOnBack } from "./backclose";
 import { fmtMult } from "./scorecore";
 import { colorAt } from "./branchcolor";
 import { langBadge } from "./lang";
@@ -238,6 +239,7 @@ export class Game {
   private gauge!: { root: HTMLElement; dots: HTMLElement[]; tier: HTMLElement; msg: HTMLElement };
   // Saisie du merge final avec le clavier du jeu (#457), puis sa carte jouée par-dessus la grille
   private merging = false;
+  private releaseBack?: () => void;
   /** #732 Lettres tapées par case du mot final, case active et dernier mot refusé. */
   private typed: string[] = [];
   private activeGap = 0;
@@ -1591,6 +1593,7 @@ export class Game {
     this.stowKeyboard(false);
     this.paintMerge();
     this.mergeBar.focus({ preventScroll: true });
+    this.releaseBack = closeOnBack(this.typing, () => this.closeMerge());
   }
 
   /** #619 Seulement à la demande du joueur (▾) : les lettres tapées et la case active sont gardées. */
@@ -1605,6 +1608,7 @@ export class Game {
     if (!this.merging) return;
     const hadFocus = this.typing.contains(document.activeElement);
     this.merging = false;
+    this.releaseBack?.();
     this.typing.classList.remove("merging");
     this.keyboard.setAttribute("aria-hidden", "true");
     this.refreshCascade();

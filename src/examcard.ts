@@ -1,4 +1,5 @@
 // #550 Examens de promotion hors partie : la carte du boss et le bouton « Tenter » (#808), l'attente après un refus et la consigne.
+import { closeOnBack } from "./backclose";
 import { sound } from "./audio";
 import { button } from "./button";
 import { h } from "./dom";
@@ -136,6 +137,7 @@ export function examDialog(cls: string, label: string, go: HTMLElement, body: (H
     all[(at + (e.shiftKey ? -1 : 1) + all.length) % all.length]?.focus();
   });
   document.body.append(el);
+  if (leave) closeOnBack(el, leave);
   go.focus({ preventScroll: true });
   return el;
 }
