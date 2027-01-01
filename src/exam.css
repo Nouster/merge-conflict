@@ -136,7 +136,7 @@ button.exam-pill:active, .exam-boss:active .exam-pill { background: #58a6ff; col
 .game.exam.hot .hf-ring circle.fg { stroke: #f85149; }
 .game.exam .grid-wrap { padding: 14px 5px; border: 1px solid color-mix(in srgb, var(--ex) 40%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--ex) 14%, var(--bg)); }
 .game.exam .grid-wrap :is(.board-wrap, .grid) { background: transparent; }
-.exam-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--ex); font-weight: 700; }
+.hud button.hc.exam-chip { gap: 6px; color: var(--ex); font-weight: 700; }
 .exam-chip span { display: inline-flex; }
 .exam-chip svg { width: 15px; height: 15px; }
 .exam-max { color: var(--muted); }
