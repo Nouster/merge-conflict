@@ -1,8 +1,8 @@
-// #692 Dernière ligne de la carte de HEAD : la barre vers le prochain examen, l'attente après un refus, ou le bouton ★.
+// #692 La barre vers le prochain examen, sur la carte de HEAD ; #808 une fois atteint, la carte du boss dessous.
 import { sound } from "./audio";
 import { h } from "./dom";
-import { eventButton, examCard } from "./examcard";
-import { vibrate } from "./fx";
+import { examBoss, examCard } from "./examcard";
+import { reducedMotion, vibrate } from "./fx";
 import { GRADES, gradeState } from "./grades";
 import { currentRefusals } from "./storage";
 
@@ -12,6 +12,8 @@ const NOTES = 5;
 
 export interface ExamLine {
   el: HTMLElement;
+  /** La carte du boss, à poser sous la carte de HEAD ; vide tant que l'examen n'est pas atteint. */
+  boss: HTMLElement;
   /** Montre ou cache la part claire (ce que la grille de HEAD va rapporter). */
   preview(on: boolean): void;
   /** « +31 » part de la grille finie, puis la barre et le compteur montent ensemble. */
@@ -26,9 +28,10 @@ export function examLine(plus: number, was: number | null): ExamLine | null {
   const need = s.progress[i].total;
   const from = Math.min(was ?? s.unlocked, s.unlocked);
   const el = h("div", { class: "gg-exam-slot" });
+  const boss = h("div", { class: "exam-slot" });
   if (s.exam && (from >= need || from === s.unlocked || currentRefusals()[i])) {
-    el.append(examCard()!);
-    return { el, preview: () => undefined, fill: () => undefined };
+    boss.append(examCard()!);
+    return { el, boss, preview: () => undefined, fill: () => undefined };
   }
 
   const pct = (n: number) => `${Math.min(100, (n / need) * 100)}%`;
@@ -52,9 +55,10 @@ export function examLine(plus: number, was: number | null): ExamLine | null {
     vibrate(40);
     window.setTimeout(() => {
       if (!line.isConnected) return;
-      const b = eventButton(i);
-      line.replaceWith(b);
-      b.animate([{ transform: "scale(.92)", opacity: 0 }, { transform: "scale(1.04)", offset: 0.6, opacity: 1 }, { transform: "none" }], { duration: 360, easing: "ease-out" });
+      const b = examBoss(i);
+      if (!reducedMotion()) b.classList.add("land");
+      line.remove();
+      boss.append(b);
     }, 450);
   }
 
@@ -77,6 +81,7 @@ export function examLine(plus: number, was: number | null): ExamLine | null {
 
   return {
     el,
+    boss,
     preview(on) {
       wanted = on;
       paint();

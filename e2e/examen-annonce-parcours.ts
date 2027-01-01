@@ -48,7 +48,7 @@ const press = async (b: Locator) => {
 /** De l'écran de fin jusqu'à la grille de l'examen. */
 async function take(page: Page, i: number) {
   const end = await finish(page);
-  await press(end.getByRole("button", { name: `Passer l'examen ${GRADES[i]}` }));
+  await press(end.getByRole("button", { name: `Tenter l'examen ${GRADES[i]}` }));
   await press(exam.card(page).getByRole("button", { name: `Commencer l'examen ${GRADES[i]}` }));
   await examPlayable(page);
   return examGrid(page, i);
@@ -63,14 +63,14 @@ export function announceJourneys() {
     const score = end.locator(".ci-score");
     const top = async () => Math.round((await score.boundingBox())!.y);
     const before = await top();
-    const go = end.getByRole("button", { name: `Passer l'examen ${GRADES[1]}` });
+    const go = end.getByRole("button", { name: `Tenter l'examen ${GRADES[1]}` });
     await expect(go).not.toHaveAttribute("aria-disabled", "true", { timeout: 15_000 });
-    await expect(go).toContainText("passer l'examen");
+    await expect(go).toContainText("tenter l'examen");
     await expect(go).toContainText(`${GRADES[1]} · Code review`);
     await expect(end.locator(".xp-card")).toHaveClass(/ready/);
     await expect(end.locator(".xp-head")).toContainText("Examen débloqué");
     await expect(end.getByRole("status").filter({ hasText: `Examen débloqué : ${GRADES[1]}` })).toHaveCount(1);
-    await expect(end.locator(".exam-event")).toHaveCount(0);
+    await expect(end.locator("button.exam-pill")).toHaveCount(0);
     expect(await top()).toBe(before);
     expect((await stored(page, "onboarding:v1")).met).toContain("exam:1.0");
     await go.click();

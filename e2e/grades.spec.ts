@@ -40,7 +40,7 @@ test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 noti
 test("#591 sans grade : la ligne propose git init, pas d'examen Stagiaire", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/profil");
-  await expect(page.locator(".exam-event")).toHaveCount(0);
+  await expect(page.locator(".exam-boss, button.exam-pill")).toHaveCount(0);
   await page.getByRole("button", { name: "git init, Faire le tutoriel" }).click();
   await expect(page).toHaveURL(/#\/init$/);
 });
@@ -121,7 +121,7 @@ test("#586 un seul examen déplié à la fois : à venir avec sa jauge, puis seu
   await expect(panel).toHaveText(`Examen à venir${AT[12]} notions`);
   await boss("Core maintainer").click();
   await expect(panel).toHaveCount(0);
-  await expect(page.locator(".exam-event")).toHaveCount(0);
+  await expect(page.locator(".exam-boss, button.exam-pill")).toHaveCount(0);
 });
 
 test("#586 ouverture : la page suit la ligne jusqu'au grade, un geste l'arrête", async ({ page }) => {

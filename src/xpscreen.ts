@@ -7,7 +7,7 @@ import { LAST } from "./careercore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { EXAMS } from "./examcore";
-import { eventButton, examWait } from "./examcard";
+import { examEnd, examWait } from "./examcard";
 import { reducedMotion, vibrate } from "./fx";
 import { GRADES, gradeState } from "./grades";
 import { lookAvatar } from "./look";
@@ -278,7 +278,7 @@ export function xpCard(fresh: string[], host: HTMLElement, reveal = false): { el
       x.next !== null && x.next > 0 ? hexagon(x.next, "next", 40) : null,
     ),
     fresh.length ? h("ul", { class: "xp-chips", "aria-label": `${fresh.length} notions apprises` }, ...cardChips(fresh).map((w) => h("li", {}, w))) : null,
-    exam && !reveal ? eventButton(x.next!) : null,
+    exam && !reveal ? examEnd(x.next!) : null,
   );
   // #690 En or tant que l'examen attend ; l'annonce, elle, passe en or après le score
   if (exam && !reveal) {

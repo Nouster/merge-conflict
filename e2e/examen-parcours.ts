@@ -110,7 +110,8 @@ export function examJourneys() {
     await commit(page, g.words[13], wrong(g.words[13]));
     await expect(errors(page)).toContainText("1/4");
     await page.getByRole("link", { name: /Retour/ }).first().click();
-    await expect(exam.resume(page)).toContainText("Reprendre l'examen Développeur·se · 1/18");
+    await expect(exam.resume(page)).toContainText("En pause · 1/18");
+    await expect(exam.resume(page)).toHaveAccessibleName(/^Reprendre l'examen Développeur·se, .+, 1 mot sur 18$/);
     const paused = (await stored(page, "grid-saves:v1"))["exam:3"];
     expect(paused).toMatchObject({ attempt: 1, found: 1, errors: 1 });
     await page.waitForTimeout(1500); // le temps ne passe pas pendant la pause
@@ -184,7 +185,7 @@ export function examJourneys() {
     await page.addInitScript(() => localStorage.setItem("merge-conflict:grade-seen:v2", "0"));
     await page.goto("./#/");
     await expect(exam.star(page, 1)).toBeVisible();
-    await expect(page.locator(".exam-event")).toHaveCount(1);
+    await expect(page.locator(".exam-boss, .exam-pill:is(button)")).toHaveCount(1);
     await page.goto("./#/profil");
     await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
     await expect(exam.star(page, 1)).toBeVisible();
@@ -195,7 +196,7 @@ export function examJourneys() {
     await page.addInitScript(() => sessionStorage.getItem("old") || (sessionStorage.setItem("old", "1"), localStorage.setItem("merge-conflict:grade-seen:v2", "1")));
     await page.goto("./#/");
     await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\./);
-    await expect(page.locator(".exam-event")).toHaveCount(0);
+    await expect(page.locator(".exam-boss, .exam-pill:is(button)")).toHaveCount(0);
     expect(await stored(page, "grade-seen:v2")).toBe(3);
     await page.reload();
     await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\./);

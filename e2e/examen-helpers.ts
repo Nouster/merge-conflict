@@ -55,8 +55,8 @@ export async function seedExam(page: Page, { exam, refused, missing = 0, before,
 }
 
 export const exam = {
-  star: (page: Page, i: number) => page.getByRole("button", { name: `Passer l'examen ${GRADES[i]}` }),
-  resume: (page: Page) => page.getByRole("button", { name: /^★?\s*Reprendre l'examen/ }),
+  star: (page: Page, i: number) => page.getByRole("button", { name: `Tenter l'examen ${GRADES[i]}` }),
+  resume: (page: Page) => page.getByRole("button", { name: /^Reprendre l'examen/ }),
   card: (page: Page) => page.locator(".exam-ov [role=dialog]"),
   /** L'écran de réussite : la ligne de carrière où le boss explose. */
   passed: (page: Page) => page.getByRole("dialog", { name: /^Examen réussi, tu passes / }),

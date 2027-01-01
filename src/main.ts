@@ -505,9 +505,9 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
     const row = xp.exam ? null : examRow();
     if (row) page.el.querySelector(".end-side")!.prepend(row);
-    // Passer l'examen depuis cet écran (★ de la carte ou de la colonne) : la grille suivante attendra
+    // Examen tenté depuis cet écran (carte XP ou colonne) : la grille suivante attendra
     page.el.addEventListener("click", (e) => {
-      if (next && (e.target as Element).closest(".exam-event")) keepAfter(next);
+      if (next && (e.target as Element).closest(".exam-pill")) keepAfter(next);
     }, true);
     app.replaceChildren(page.el);
     page.el.show();

@@ -37,5 +37,5 @@ test("seuil atteint : le bouton d'examen est à côté du boss", async ({ page }
   });
   await page.addInitScript((list) => localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ git: list })), readdirSync("content/fiches/git").slice(0, 60).map((f) => f.replace(/\.md$/, "").toUpperCase()));
   await page.goto("./#/profil");
-  await expect(page.locator(".career-step.cur .exam-event")).toHaveText(/Passer l'examen Alternant·e/);
+  await expect(page.locator(".career-step.cur button.exam-pill")).toHaveAccessibleName(/^Tenter l'examen Alternant·e/);
 });

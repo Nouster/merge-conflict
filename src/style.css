@@ -1139,7 +1139,7 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 
 /* L'examen sur la carte : la part claire est ce que la grille de HEAD va rapporter */
 .gg-exam-slot { flex-basis: 100%; min-width: 0; }
-.gg-exam-slot .exam-event { max-width: none; }
+.gg-exam-slot:empty { display: none; }
 .gg-exam { display: flex; align-items: center; gap: 10px; padding: 8px 4px 2px 0; border-top: 1px solid var(--line); font: 600 .82rem var(--mono); color: #a8b1bb; white-space: nowrap; }
 .gg-bar { position: relative; flex: 1; min-width: 0; height: 8px; border-radius: 4px; background: #30363d; overflow: hidden; }
 .gg-bar i { left: 0; top: 0; bottom: 0; background: var(--gold); }
@@ -1414,7 +1414,6 @@ button.cl-row { cursor: pointer; }
 .cl-gauge { height: 8px; margin: .5rem 0 .3rem; border-radius: 4px; background: var(--bg3); overflow: hidden; }
 .cl-gauge i { display: block; height: 100%; background: var(--c); }
 .cl-exam { padding: 0 10px 12px 58px; }
-.cl-exam .exam-event { max-width: 320px; }
 .cl-wait { margin: 0 0 .5rem; font-size: .8rem; color: var(--muted); }
 .cl-party { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
 .cl-party::before { content: ""; position: absolute; inset: 0; background: var(--c); opacity: 0; animation: cl-flash .6s ease-out; }

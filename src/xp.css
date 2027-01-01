@@ -66,7 +66,7 @@
 .xp-bar em { position: absolute; top: -4px; box-sizing: border-box; width: 12px; height: 12px; margin-left: -6px; border: 3px solid var(--c); border-radius: 50%; background: var(--bg); }
 .xp-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
 .xp-chips li { padding: 0 5px; line-height: 1.6; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: .6875rem; }
-.xp-card .exam-event { margin-top: 8px; max-width: none; }
+.xp-card .exam-end { margin-top: 12px; }
 .end-main > .xp-card { order: -1; }
 /* La carte prend sa place sans faire défiler l'écran d'un téléphone */
 @media (max-width: 899px) { .end-main.has-xp { gap: .5rem; padding-top: .5rem; padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); } }
