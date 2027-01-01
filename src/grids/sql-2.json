@@ -171,7 +171,7 @@
       "answer": "UNION",
       "clue": "Empile les résultats de deux requêtes et retire les doublons.",
       "alt": [
-        "`SELECT a FROM t ___ SELECT a FROM u`"
+        "`SELECT ville FROM client ___ SELECT ville FROM magasin` : toutes les villes."
       ],
       "fact": "Les deux requêtes doivent avoir le même nombre de colonnes."
     },
@@ -195,7 +195,7 @@
       "answer": "STDDEV",
       "clue": "Agrégat qui mesure la dispersion autour de la moyenne : l'écart type.",
       "alt": [
-        "`SELECT ___(salaire) FROM employe;`"
+        "`SELECT ___(salaire) FROM employe;` : 0 si tous gagnent pareil."
       ],
       "fact": "Une moyenne identique peut cacher des écarts très différents."
     },
@@ -209,7 +209,7 @@
       "alt": [
         "PostgreSQL copie `___1` par défaut pour créer chaque nouvelle base."
       ],
-      "fact": "PostgreSQL crée toute nouvelle base en copiant une base modèle."
+      "fact": "`template0` reste vierge : il sert à créer une base avec un autre encodage."
     },
     {
       "number": 24,
@@ -415,7 +415,7 @@
       "answer": "MINUS",
       "clue": "Nom Oracle de l'opérateur qui retire les lignes d'un second résultat.",
       "alt": [
-        "Oracle : `SELECT a FROM t ___ SELECT a FROM u`"
+        "Oracle : `SELECT id FROM client ___ SELECT client_id FROM commande` : sans achat."
       ],
       "fact": "PostgreSQL et le standard appellent ce même opérateur EXCEPT."
     },

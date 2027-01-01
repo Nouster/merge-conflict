@@ -68,7 +68,7 @@
       "answer": "ROUND",
       "clue": "`SELECT ___(2.5);  -- 3 (numeric)`",
       "alt": [
-        "`SELECT ___(prix * 1.2, 2);`"
+        "`SELECT ___(19.996, 2);  -- 20.00`"
       ],
       "fact": "Sur les flottants, PostgreSQL peut arrondir un demi vers le pair."
     },
@@ -104,7 +104,7 @@
       "answer": "MASTER",
       "clue": "`CHANGE ___ TO ____HOST='db1';\n-- ancienne syntaxe MySQL`",
       "alt": [
-        "`git branch -m ___ main`"
+        "`SHOW ___ STATUS;\n-- remplacé par\n-- SHOW BINARY LOG STATUS`"
       ],
       "fact": "MySQL dit désormais source à la place de ce terme."
     },

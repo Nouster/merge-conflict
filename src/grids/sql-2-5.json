@@ -140,7 +140,7 @@
       "answer": "GREATEST",
       "clue": "Renvoie la plus grande de plusieurs valeurs d'une même ligne.",
       "alt": [
-        "`SELECT ___(a, b, c);`"
+        "`SELECT ___(3, 9, 5);  -- 9`"
       ],
       "fact": "Dans PostgreSQL elle ignore les NULL, dans MySQL elle renvoie NULL."
     },
@@ -152,7 +152,7 @@
       "answer": "AVG",
       "clue": "Agrégat qui calcule la moyenne.",
       "alt": [
-        "`SELECT ___(note) FROM examen;`"
+        "`SELECT ___(note) FROM examen;` : 12 pour les notes 9 et 15."
       ],
       "fact": "Les NULL sont ignorés : la moyenne porte sur les valeurs connues."
     },
@@ -392,7 +392,7 @@
       "answer": "ANTI",
       "clue": "Jointure qui garde les lignes sans aucune correspondance.",
       "alt": [
-        "`Hash ___ Join`"
+        "`Hash ___ Join` : le plan fréquent d'un `WHERE NOT EXISTS (…)`."
       ],
       "fact": "On l'écrit avec NOT EXISTS ; NOT IN piège dès qu'un NULL apparaît."
     },
