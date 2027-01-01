@@ -65,10 +65,3 @@ test("anciens grades : même nom dans l'échelle à 13, personne ne descend", ()
   assert.equal(c.GRADE_DEFS[c.legacyGrade(5)].name, "Tech lead");
   assert.equal(c.GRADE_DEFS[c.legacyGrade(6)].name, "Architecte");
 });
-
-test("ligne de carrière : le grade plus la part vers le suivant", () => {
-  assert.equal(c.linePosition(-1, { done: 2, total: 5 }), 0.4);
-  assert.equal(c.linePosition(2, { done: 55, total: 110 }), 2.5);
-  assert.equal(c.linePosition(2, { done: 110, total: 110 }), 3); // seuil atteint : la ligne touche le losange suivant
-  assert.equal(c.linePosition(c.LAST, null), c.LAST);
-});

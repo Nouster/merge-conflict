@@ -42,13 +42,6 @@ export function ligneCarriere() {
     }
   });
 
-  test("un appui sur la ligne ouvre le profil", async ({ page }) => {
-    await seedExam(page, { exam: 3, missing: 40 });
-    await page.goto("./#/");
-    await line(page).locator(".cb-s.cur").click({ force: true });
-    await expect(page).toHaveURL(/#\/profil$/);
-  });
-
   for (const i of [0, GRADES.length - 1]) {
     test(`le menu de l'avatar reste dans l'écran (${i ? "dernier grade" : "sans grade"})`, async ({ page }) => {
       await page.addInitScript((grade) => {

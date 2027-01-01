@@ -36,7 +36,7 @@ export function onglets() {
       for (const b of await bar(page).getByRole("link").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(48);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
-    for (const [hash, there] of [["#/git/1", ".grid"], ["#/profil", "#pf-career"], ["#/stats", "#pf-stats"], ["#/reglages", "#pf-danger"], ["#/patch-notes", ".appnav .back"], ["#/init", ".game"]]) {
+    for (const [hash, there] of [["#/git/1", ".grid"], ["#/profil", "#pf-user"], ["#/stats", "#pf-stats"], ["#/reglages", "#pf-danger"], ["#/patch-notes", ".appnav .back"], ["#/init", ".game"]]) {
       await page.goto(`./${hash}`);
       await expect(page.locator(there).first()).toBeVisible();
       await expect(bar(page)).toHaveCount(0);

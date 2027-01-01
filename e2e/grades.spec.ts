@@ -1,4 +1,3 @@
-import { AT } from "./examen-helpers";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
@@ -37,12 +36,12 @@ test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 noti
   await expect(pill).toBeFocused();
 });
 
-test("#591 sans grade : la ligne propose git init, pas d'examen Stagiaire", async ({ page }) => {
+test("#822 profil sans grade : « aucun », et plus de bouton git init ni d'examen", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/profil");
+  await expect(page.locator(".kf-grade")).toHaveText("aucun");
   await expect(page.locator(".exam-boss, button.exam-pill")).toHaveCount(0);
-  await page.getByRole("button", { name: "git init, Faire le tutoriel" }).click();
-  await expect(page).toHaveURL(/#\/init$/);
+  await expect(page.getByRole("button", { name: /git init/ })).toHaveCount(0);
 });
 
 test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'avatar), une seule fois", async ({ page }) => {
@@ -77,106 +76,38 @@ test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche 
   await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
 });
 
-test("#586 profil : la ligne montre les 13 grades et s'arrête au grade du joueur", async ({ page }) => {
+test("#586, #822 le panneau montre les 13 grades et marque celui du joueur ; git reset --hard repart sans grade", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // l'intro prendrait l'appui
   await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
-  await page.goto("./#/profil");
-  await expect(page.locator("#pf-career")).toHaveText('$ git tag --list "carriere/*"');
-  const steps = page.locator(".career-step");
-  await expect(page.locator(".career-step:visible")).toHaveCount(13);
-  await expect(steps.nth(12)).toContainText("Core maintainer");
-  const cur = page.locator(".career-step.cur");
-  await expect(cur).toContainText("Stagiaire");
-  await expect(cur).toHaveAttribute("aria-current", "true");
-  await expect(cur.locator(".cl-me")).toBeVisible();
-  await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
-  // les textes et la carte retirés
-  await expect(page.locator(".profile")).not.toContainText(/Prochain tag|Chaque notion|git log --author|v\d+\.\d+\.\d+|\/20/);
+  await page.goto("./#/");
+  const open = () => page.locator(".appnav .cb-s.cur").click({ force: true });
+  await open();
+  await expect(page.locator(".gp-r")).toHaveCount(13);
+  await expect(page.locator(".gp-r.cur")).toHaveText("Stagiaire");
+  await expect(page.locator(".gp-r.next")).toContainText("Alternant·e");
   // git reset --hard (#300 dans Réglages) : on repart sans grade
   await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
-  await page.goto("./#/profil");
-  await expect(page.locator(".career-step")).toHaveCount(14);
-  await expect(page.locator(".career-step.cur")).toContainText("Sans grade");
-  await expect(page.locator(".career-step.next")).toContainText("Stagiaire");
-  await expect(page.locator(".career-step.done")).toHaveCount(0);
-});
-
-test("#586 un seul examen déplié à la fois : à venir avec sa jauge, puis seulement le seuil", async ({ page }) => {
-  await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
-  await page.goto("./#/profil");
-  const panel = page.locator(".cl-panel");
-  const boss = (name: string) => page.getByRole("button", { name: new RegExp(`^Examen ${name} :`) });
-  await expect(panel).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /^Examen Stagiaire/ })).toHaveCount(0);
-  await boss("Alternant·e").click();
-  await expect(panel).toContainText("Examen à venirCode review10 / 60 notions");
-  await expect(boss("Alternant·e")).toHaveAttribute("aria-expanded", "true");
-  await boss("Senior").click();
-  await expect(panel).toHaveCount(1);
-  await expect(panel).toHaveText(`Examen à venir${AT[5]} notions`); // #633 le seuil suit le catalogue
-  await expect(boss("Alternant·e")).toHaveAttribute("aria-expanded", "false");
-  await boss("Core maintainer").click();
-  await expect(panel).toHaveText(`Examen à venir${AT[12]} notions`);
-  await boss("Core maintainer").click();
-  await expect(panel).toHaveCount(0);
-  await expect(page.locator(".exam-boss, button.exam-pill")).toHaveCount(0);
-});
-
-test("#586 ouverture : la page suit la ligne jusqu'au grade, un geste l'arrête", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 600 });
-  await seed(page, { git: motsOf("git", 1), poo: motsOf("poo", 1), sql: motsOf("sql", 1) }, 4);
-  await page.goto("./#/profil");
-  const cur = page.locator(".career-step.cur");
-  await expect(cur).toHaveClass(/here/);
-  await expect(cur).toBeInViewport();
-  await expect(page.locator(".career-step.lit")).toHaveCount(await page.locator(".career-step.done").count());
-  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BODY");
-  // on rouvre le profil (un rechargement laisserait le navigateur restaurer le défilement)
   await page.goto("./#/");
-  await page.goto("./#/profil");
-  await expect(page.locator(".pf-career")).toHaveClass(/running/);
-  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
-  await page.mouse.click(5, 300); // un geste : la ligne est posée, la page ne défile plus
-  await expect(cur).toHaveClass(/here/);
-  const y = await page.evaluate(() => window.scrollY);
-  await page.waitForTimeout(1200);
-  expect(await page.evaluate(() => window.scrollY)).toBe(y);
-});
-
-test("#586 la fête d'arrivée ne joue qu'après une promotion", async ({ page }) => {
-  await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
-  await page.goto("./#/profil");
-  await expect(page.locator(".career-step.cur")).toHaveClass(/here/);
-  await expect(page.locator(".cl-party")).toHaveCount(0);
-  await page.evaluate(() => localStorage.setItem("merge-conflict:seen-values:v1", JSON.stringify({ career: -1 })));
-  await page.reload();
-  await expect(page.locator(".cl-party")).toHaveCount(1);
-  await expect(page.locator(".cl-party")).toHaveCount(0, { timeout: 4000 });
-});
-
-test("#586 mouvement réduit : la page s'ouvre directement au grade, rien ne bouge", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 360, height: 600 });
-  await seed(page, { git: motsOf("git", 1), poo: motsOf("poo", 1), sql: motsOf("sql", 1) }, 4);
-  await page.goto("./#/profil");
-  await expect(page.locator(".career-step.cur")).toHaveClass(/here/);
-  await expect(page.locator(".career-step.cur")).toBeInViewport();
-  await expect(page.locator(".cl-party, .career-step.tip")).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await open();
+  await expect(page.locator(".gp-r.cur, .gp-r.done")).toHaveCount(0);
+  await expect(page.locator(".gp-r.next")).toContainText("Stagiaire");
 });
 
 test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà obtenu", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // l'intro prendrait l'appui
   // Un joueur Développeur·se (ancienne échelle, index 2) avait fini git niveau 1 avant la densification : 4 notions sont nouvelles
   const nouvelles = ["INIT", "SHORT", "RESOLVE", "MENTION"];
   const avant = motsOf("git", 1).filter((m) => !nouvelles.includes(m));
   await seed(page, { git: avant }, 2);
-  await page.goto("./#/profil");
-  // #272 l'ancien grade Développeur·se devient le grade de même nom de l'échelle à 13, sans rétrograder
-  await expect(page.locator(".career-step.done")).toHaveCount(3);
-  await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
-  await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
   await page.goto("./#/");
+  await page.locator(".appnav .cb-s.cur").click({ force: true });
+  // #272 l'ancien grade Développeur·se devient le grade de même nom de l'échelle à 13, sans rétrograder
+  await expect(page.locator(".gp-r.done")).toHaveCount(3);
+  await expect(page.locator(".gp-r.cur")).toContainText("Développeur·se");
+  await expect(page.locator(".gp-r.next")).toContainText("Confirmé·e");
+  await page.keyboard.press("Escape");
   await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Développeur·se v4\.\d+\.\d+,/); // le nombre de notions de git niveau 1 fixe le reste de la version
 });
 

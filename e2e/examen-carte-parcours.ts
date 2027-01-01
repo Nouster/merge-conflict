@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { AT, GRADES, NEED, exam, holdAbort, playable as examPlayable, seedExam, startExam } from "./examen-helpers";
 import { everyGrid, guessMystery, loadGrid, loadGridK, open, playable, solveWord } from "./helpers";
 
-// #808 La carte dorée du boss à l'accueil, et la pastille « Tenter » au profil et en fin de grille
+// #808 La carte dorée du boss à l'accueil, et la pastille « Tenter » en fin de grille
 const boss = (page: Page) => page.locator(".exam-boss");
 
 /** Rien ne dépasse de l'écran, ni d'un bouton d'examen. */
@@ -10,13 +10,10 @@ async function fits(page: Page, where: string) {
   const bad = await page.evaluate(() => {
     const out: string[] = [];
     if (document.documentElement.scrollWidth > innerWidth) out.push("page");
-    for (const el of document.querySelectorAll<HTMLElement>(".exam-boss, .exam-boss .exam-t, .exam-boss .exam-t *, .cl-ready, .cl-ready .cl-bname *, button.exam-pill")) {
+    for (const el of document.querySelectorAll<HTMLElement>(".exam-boss, .exam-boss .exam-t, .exam-boss .exam-t *, button.exam-pill")) {
       const r = el.getBoundingClientRect();
       if (r.width && (r.left < -0.5 || r.right > innerWidth + 0.5 || el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== "inline")) out.push(`${el.className} ${el.textContent}`);
     }
-    const pill = document.querySelector(".cl-ready button.exam-pill")?.getBoundingClientRect();
-    const name = document.querySelector(".cl-ready .cl-bname")?.getBoundingClientRect();
-    if (pill && name && pill.left < name.right - 0.5 && pill.top < name.bottom - 0.5 && pill.bottom > name.top + 0.5) out.push("pastille sur le nom");
     return out;
   });
   expect(bad, where).toEqual([]);
@@ -46,14 +43,13 @@ export function bossJourneys() {
     await expect(exam.card(page)).toContainText("Code review");
   });
 
-  test("examen en pause : la carte reprend, et le profil aussi", async ({ page }) => {
+  test("examen en pause : la carte reprend la partie", async ({ page }) => {
     await seedExam(page, { exam: 1 });
     await startExam(page, 1);
     await page.getByRole("link", { name: /Retour/ }).first().click();
     await expect(boss(page)).toContainText(/En pause · 0\/\d+/);
     await expect(boss(page)).toHaveAccessibleName(/^Reprendre l'examen Alternant·e, Code review, 0 mot sur \d+$/);
-    await page.goto("./#/profil");
-    await page.getByRole("button", { name: /^Reprendre l'examen/ }).click();
+    await boss(page).click();
     await examPlayable(page);
   });
 
@@ -82,7 +78,7 @@ export function bossJourneys() {
     expect(await boss(page).evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   });
 
-  test("les 12 examens tiennent à 360 px, à l'accueil et au profil", async ({ page, context }) => {
+  test("les 12 examens tiennent à 360 px à l'accueil", async ({ page, context }) => {
     for (let i = 1; i < GRADES.length; i++) {
       const p = await context.newPage();
       await p.setViewportSize({ width: 360, height: 740 });
@@ -90,9 +86,6 @@ export function bossJourneys() {
       await p.goto("./#/");
       await expect(boss(p)).toBeVisible();
       await fits(p, `accueil, ${GRADES[i]}`);
-      await p.goto("./#/profil");
-      await expect(p.getByRole("button", { name: `Tenter l'examen ${GRADES[i]}` })).toBeVisible();
-      await fits(p, `profil, ${GRADES[i]}`);
       await p.close();
     }
     await page.close();

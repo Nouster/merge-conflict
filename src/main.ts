@@ -132,8 +132,8 @@ function route() {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran puis la barre et le point de l'avatar
-    // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
-    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : lastTab), main);
+    // #493, #822 Stats ouvert depuis le solde du Setup ou les chiffres du profil : la flèche y ramène
+    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && (from === "#/setup" || from === "#/profil") ? from : lastTab), main);
   }
   else if (location.hash === "#/patch-notes") {
     menuMusic();

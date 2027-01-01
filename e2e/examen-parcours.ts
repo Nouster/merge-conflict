@@ -187,9 +187,8 @@ export function examJourneys() {
     await page.goto("./#/");
     await expect(exam.star(page, 1)).toBeVisible();
     await expect(page.locator(".exam-boss, .exam-pill:is(button)")).toHaveCount(1);
-    await page.goto("./#/profil");
-    await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
-    await expect(exam.star(page, 1)).toBeVisible();
+    await page.locator(".appnav .cb-s.cur").click({ force: true });
+    await expect(page.locator(".gp-r.next")).toContainText("Alternant·e");
   });
 
   test("joueur d'avant les examens : il garde le grade de ses notions et ne repasse rien", async ({ page }) => {
