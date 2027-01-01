@@ -47,7 +47,7 @@ import { playerName } from "./profile";
 import { DebugGauge, burst, floatText, gemIcon, gemRow, paintGems, playDisc, replay } from "./debuggauge";
 import { GOAL, TOKEN_CAP, TOKEN_POINTS, openingTokens, roadToToken, seriesStep, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
-import { comboTip, errorsTip, scoreTip, tokensTip, type ErrorRule, type HudTip } from "./hudtipcore";
+import { comboTip, errorsTip, ruleTip, scoreTip, tokensTip, type ErrorRule, type HudTip } from "./hudtipcore";
 import { maxErrors } from "./endcore";
 import { SAVE_VERSION, parseSave, progressKey, restarted, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint, saveGridState } from "./storage";
@@ -170,6 +170,8 @@ export interface ExamHooks {
   onSolved: () => void;
   /** Retour à l'accueil demandé (flèche). */
   onBack: () => void;
+  /** #813 La règle, en première pastille de la barre du haut : icône, nom et consigne au toucher. */
+  rule: { icon: Parameters<typeof octicon>[0]; name: string; say: string };
   /** L'examen est refusé à cette erreur. */
   errorLimit: number;
   /** « git merge --abort » maintenu : l'examen est refusé. */
@@ -1037,6 +1039,10 @@ export class Game {
     const hud = h(
       "div",
       { class: "hud stats", role: "status", "aria-label": this.exam ? "Règle et erreurs" : "Score, combo, debugs et erreurs" },
+      this.exam
+        ? // hors-modele: compteur de la barre du haut, ouvre une infobulle
+          h("button", { type: "button", class: "stat hc exam-chip", "data-tip": "rule" }, h("span", { "aria-hidden": "true", html: octicon(this.exam.rule.icon) }), this.exam.rule.name)
+        : null,
       h("button", { type: "button", class: "stat hc hc-score", "data-tip": "score" }, h("span", { class: "muted" }, "score "), this.stats.score),
       h(
         "button",
@@ -2696,6 +2702,7 @@ export class Game {
 
   private hudTipData(kind: string): HudTip {
     switch (kind) {
+      case "rule": return ruleTip(this.exam!.rule.name, this.exam!.rule.say);
       case "combo": return comboTip(this.multiplier());
       case "tokens": return tokensTip(this.tokens, this.streak, this.comboTokenGiven);
       case "errors": return errorsTip(this.errors, this.errorRule());

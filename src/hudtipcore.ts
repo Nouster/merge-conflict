@@ -18,6 +18,11 @@ export function scoreTip(score: number): HudTip {
   return { title: "Score", text: "Tes points.", label: `Score : ${score} points` };
 }
 
+/** #813 La règle de l'examen : son nom et la consigne déjà lue avant de commencer. */
+export function ruleTip(name: string, say: string): HudTip {
+  return { title: name, text: say, label: `Règle de l'examen : ${name}` };
+}
+
 export function comboTip(mult: number): HudTip {
   const cur = comboLevel(mult);
   return {
