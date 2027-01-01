@@ -145,7 +145,7 @@
       "row": 7,
       "col": 8,
       "answer": "SPILL",
-      "clue": "`Hash  Batches: 8  Disk: 40MB\n-- le hachage a dû ___ sur disque`",
+      "clue": "`HashAggregate  Batches: 8\n  Disk Usage: 40960kB\n-- le hachage a dû ___ sur disque`",
       "alt": [
         "`# Spark / SQL Server\nWarning: ___ to tempdb`"
       ],
@@ -267,7 +267,7 @@
       "answer": "TOAST",
       "clue": "`-- valeur > 2 kB : compressée ou\n-- déportée, mécanisme ___`",
       "alt": [
-        "`ALTER TABLE t ALTER c\n  SET (____tuple_target = 4080);`"
+        "`ALTER TABLE t\n  SET (____tuple_target = 4080);`"
       ],
       "fact": "PostgreSQL compresse ou déporte ainsi les valeurs trop grandes pour une page."
     },
@@ -411,7 +411,7 @@
       "answer": "RESOLVE",
       "clue": "`ALTER SUBSCRIPTION s SKIP (lsn=…);\n-- ___ the conflict`",
       "alt": [
-        "`curl: (6) Could not ___ host: db`"
+        "`-- SQL Server\nCannot ___ the collation conflict\nbetween …`"
       ],
       "fact": "Une subscription bloquée sur un doublon retient les journaux du primaire."
     },

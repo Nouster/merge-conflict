@@ -6,7 +6,7 @@
   "seed": 7,
   "mystery": {"answer": "FILTERING", "clue": "En anglais, ne garder que les lignes qui répondent à un critère.", "fact": "Plus on écarte tôt les lignes inutiles, moins la base a de travail ensuite."},
   "words": [
-    {"answer": "SUM", "clue": "Fonction qui additionne les valeurs d'une colonne.", "alt": ["`SELECT ___(montant) FROM commande;`"], "fact": "Sur aucune ligne, elle renvoie NULL et non 0."},
+    {"answer": "SUM", "clue": "Fonction qui additionne les valeurs d'une colonne.", "alt": ["`SELECT ___(montant) FROM commande;` : le chiffre d'affaires."], "fact": "Sur aucune ligne, elle renvoie NULL et non 0."},
     {"answer": "SORT", "clue": "Nœud d'un plan d'exécution quand aucun index ne fournit l'ordre demandé.", "alt": ["`EXPLAIN` affiche `___ Key: nom` pour un `ORDER BY nom`."], "fact": "Un index déjà rangé dans le bon sens évite cette étape à la base."},
     {"answer": "TOTAL", "clue": "SQLite : `___(prix)` additionne comme `SUM`, mais rend 0.0 sans aucune ligne.", "alt": ["Alias courant : `SELECT SUM(montant) AS ___ FROM ligne_commande;`"], "fact": "La clause ROLLUP ajoute une telle ligne récapitulative à un regroupement."},
     {"answer": "RECORD", "clue": "En anglais, un enregistrement : les valeurs d'un même objet dans une table.", "alt": ["PL/pgSQL : `DECLARE ligne ___;`"], "fact": "En SQL on dit plutôt ligne, mais les développeurs emploient les deux mots."},
@@ -14,7 +14,7 @@
     {"answer": "PRIMARY", "clue": "Premier mot de la contrainte qui désigne l'identifiant de la table.", "alt": ["`id INT ___ KEY`"], "fact": "La clé ainsi déclarée est unique, non nulle et indexée automatiquement."},
     {"answer": "REFERENCE", "clue": "Lien par lequel une colonne pointe vers la clé d'une autre table.", "alt": ["`client_id INT ___S client(id)`"], "fact": "La base refuse alors une valeur qui ne pointe vers aucune ligne existante."},
     {"answer": "INTEGER", "clue": "Type SQL des nombres entiers écrit en toutes lettres, pour une quantité.", "alt": ["Déclaration d'une colonne : `age ___ CHECK (age >= 0)`."], "fact": "Sur 4 octets, il plafonne à un peu plus de 2 milliards."},
-    {"answer": "TRUE", "clue": "Seule valeur pour laquelle un `WHERE` garde la ligne.", "alt": ["`actif BOOLEAN DEFAULT ___` : le compte est actif dès sa création."], "fact": "Seules les lignes dont la condition vaut ainsi sont gardées par WHERE."},
+    {"answer": "TRUE", "clue": "Seule valeur pour laquelle un `WHERE` garde la ligne.", "alt": ["`actif BOOLEAN DEFAULT ___` : le compte est actif dès sa création."], "fact": "`NULL = NULL` ne donne pas ce résultat, mais inconnu : il faut écrire `IS NULL`."},
     {"answer": "AND", "clue": "Opérateur d'un `WHERE` qui exige les deux conditions ; il passe avant `OR`.", "alt": ["`prix BETWEEN 1 ___ 9` : relier les deux bornes de l'intervalle."], "fact": "Il est prioritaire sur OR : des parenthèses évitent les surprises."},
     {"answer": "LIKE", "clue": "Opérateur qui compare un texte à un modèle.", "alt": ["`WHERE email ___ '%@mail.fr'`"], "fact": "En PostgreSQL, il distingue majuscules et minuscules, contrairement à ILIKE."},
     {"answer": "PREDICATE", "clue": "En anglais, une expression qui répond vrai, faux ou inconnu.", "alt": ["`x IS NULL` est un ___ SQL."], "fact": "SQL a trois réponses possibles, pas deux, à cause des valeurs NULL."},

@@ -74,7 +74,7 @@
       "alt": [
         "En binaire, `0.1 + 0.2` n'y donne pas exactement `0.3`."
       ],
-      "fact": "Pour de l'argent, mieux vaut un type décimal exact : les arrondis s'accumulent sinon."
+      "fact": "PostgreSQL y accepte aussi `NaN` et `Infinity`, que les entiers refusent."
     },
     {
       "number": 6,
@@ -362,7 +362,7 @@
       "alt": [
         "`R` de RDBMS."
       ],
-      "fact": "Ce modèle a été décrit par Edgar F. Codd en 1970."
+      "fact": "Les bases NoSQL s'en écartent : documents, paires clé-valeur ou graphes."
     },
     {
       "number": 20,
@@ -398,7 +398,7 @@
       "alt": [
         "MongoDB : le ___ concern fixe combien de nœuds confirment une modification."
       ],
-      "fact": "La base note d'abord le changement dans un journal avant de toucher les fichiers."
+      "fact": "Après une panne, PostgreSQL rejoue ce journal pour retrouver un état cohérent."
     },
     {
       "number": 25,

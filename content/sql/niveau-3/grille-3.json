@@ -54,7 +54,7 @@
       "answer": "HINT",
       "clue": "`SELECT /*+ INDEX(c idx) */ * FROM c\n-- un ___ à l'optimiseur`",
       "alt": [
-        "`ERROR: column \"Nom\" does not exist\n___: Perhaps you meant \"nom\".`"
+        "`ERROR: column c.cid does not exist\n___: Perhaps you meant to reference\nthe column \"o.cid\".`"
       ],
       "fact": "Sans extension, PostgreSQL ignore ces directives, contrairement à Oracle."
     },
@@ -222,7 +222,7 @@
       "answer": "LEADER",
       "clue": "`patronictl list\n+ pg1  ___  running`",
       "alt": [
-        "`# Raft\nelection: new ___ = node2`"
+        "`patronictl switchover\n  --___ pg1 --candidate pg2`"
       ],
       "fact": "Un seul nœud accepte les écritures à la fois."
     },
@@ -254,7 +254,7 @@
       "answer": "FIND",
       "clue": "`db.client.___({ville: \"Lyon\"})`",
       "alt": [
-        "`# shell\n___ . -name \"*.sql\"`"
+        "`// 5 dernières commandes\ndb.cmd.___().sort({d: -1}).limit(5)`"
       ],
       "fact": "MongoDB interroge les documents avec des filtres écrits en JSON."
     },
