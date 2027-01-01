@@ -3,7 +3,7 @@ import { sound } from "./audio";
 import { LAST, linePosition } from "./careercore";
 import { h } from "./dom";
 import { button } from "./button";
-import { eventButton, examWait, waitBar } from "./examcard";
+import { examPill, examWait, waitBar } from "./examcard";
 import { EXAMS } from "./examcore";
 import { reducedMotion, vibrate } from "./fx";
 import { lastWords } from "./lastwords";
@@ -71,7 +71,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     }
     if (again) return;
     const p = panel(i);
-    btn.after(p);
+    (btn.closest(".cl-ready") ?? btn).after(p);
     btn.setAttribute("aria-expanded", "true");
     btn.setAttribute("aria-controls", p.id);
     open = { btn, panel: p };
@@ -94,7 +94,8 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     btn.addEventListener("click", () => toggle(btn, i));
     if (!isNext || s.exam !== i) return [btn];
     const left = examWait(i);
-    return [btn, h("div", { class: "cl-exam" }, ...(left ? [h("p", { class: "cl-wait" }, `Examen dans ${left} grille${left > 1 ? "s" : ""}`), waitBar(i)] : [eventButton(i)]))];
+    if (!left) return [h("div", { class: "cl-ready" }, btn, examPill(i))];
+    return [btn, h("div", { class: "cl-exam" }, h("p", { class: "cl-wait" }, `Examen dans ${left} grille${left > 1 ? "s" : ""}`), waitBar(i))];
   }
 
   const nameEls: HTMLElement[] = [];

@@ -16,6 +16,14 @@ Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/20
 
 Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuvable), rentrer à l'accueil passe toujours par la même tuile, et non par un bouton Discret : logo fork de l'onglet Branches (26 x 22 px) et « Retour aux branches », modèle Secondaire sur fond `--bg2`, rayon 10 px (`homeTile` de `src/hometile.ts`). `git switch <branche>` sert seulement à avancer vers une grille ou un examen.
 
+## Examens : carte du boss et pastille « Tenter »
+
+Validé le 01/01/2027 (#808). Règle de couleur : **doré = examen, couleur du grade = grade, blanc = jouer**. « Passer » veut dire passer son tour (intro, tutoriel, course de duel, XP, promotion) ; pour un examen, on écrit « **Tenter** ».
+
+- **Carte du boss** (accueil, `examBoss` de `src/examcard.ts`) : exception approuvée au modèle « Événement ». Sous la carte de HEAD, même largeur ; toute la carte est le bouton. Elle est plus haute que le principal (68 px au minimum), avec une bordure dorée de 2 px et un fond doré léger. Hexagone du boss qui bat, nom de l'épreuve en or, nom du grade dans sa couleur.
+- **Pastille** « Tenter ▸ » (« Reprendre ▸ » en pause) : grise (`#3d444d`), 48 px, ronde et sans texte sur la carte jusqu'à 480 px de large. Seule, là où l'hexagone est déjà à l'écran (profil, fin de grille) : `examPill`.
+- Son (`branch`), vibration (30 ms) et appui bleu : ceux du modèle « Événement ».
+
 ## Principal terminal
 
 - Un seul par écran. Pas de bouton vert plein.
@@ -28,7 +36,7 @@ Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuva
 
 ## Règles communes
 
-- Aucun bouton plus haut ni plus large que le principal. Un seul « Événement » à la fois.
+- Aucun bouton plus haut ni plus large que le principal (sauf la carte du boss, ci-dessous). Un seul « Événement » à la fois.
 - Ordre : principal, événement, secondaire, discret.
 - Largeur de 360 px au maximum sur ordinateur.
 - Zone tactile de 48 px au minimum, 8 px au minimum entre deux boutons.

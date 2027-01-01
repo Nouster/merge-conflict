@@ -182,8 +182,9 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       if (!cur || !headGrid) return;
       const c = card(exam);
       c.el.classList.add("flat");
+      exam?.boss.classList.add("flat");
       c.show(headGrid, true);
-      rows.push(h("li", { class: "gg-lv cur", style }, line("gg-trunk"), c.el));
+      rows.push(h("li", { class: "gg-lv cur", style }, line("gg-trunk"), c.el, exam?.boss ?? null));
       return;
     }
     levels.forEach((lv, i) => {
@@ -211,6 +212,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       h("p", { class: "gg-cap" }, `Niveau ${lv.level}`, note),
       rail,
       c.el,
+      cur && exam ? exam.boss : null,
     );
     const isHead = (k: number) => cur && head!.grid === k + 1;
     const close = () => {
@@ -230,6 +232,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       }
       select(k);
       c.el.style.setProperty("--k", String(k));
+      if (cur) exam?.boss.style.setProperty("--k", String(k));
       c.el.hidden = false;
       c.show(lv.grids[k], isHead(k));
     };

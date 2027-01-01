@@ -18,19 +18,80 @@
 @media (hover: hover) and (pointer: fine) { .k-pc { display: inline; } .k-tel { display: none; } }
 .promo.modal .cmd-p { margin-top: .9rem; }
 
-/* Modèle « Événement » : la couleur du grade sur l'étoile seulement */
-.exam-event { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; box-sizing: border-box; margin: 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); color: var(--text); font: 600 1rem/1.25 var(--sans); text-align: center; cursor: pointer; }
-.exam-event:active { transform: scale(.98); filter: brightness(1.35); }
-.exam-star { flex: none; color: var(--c); font-size: 1.1em; }
-.exam-event.pop { animation: exam-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
-.exam-event.pop .exam-star { animation: exam-star .7s cubic-bezier(.3, 1.6, .5, 1) .45s both; }
+/* #808 Examens : doré = examen, couleur du grade = grade, blanc = jouer. La carte du boss est une exception au modèle « Événement ». */
+.exam-pill { flex: none; display: grid; grid-auto-flow: column; gap: 5px; place-items: center; min-height: 48px; box-sizing: border-box; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: #3d444d; color: var(--text); font: 700 .9rem var(--sans); white-space: nowrap; }
+button.exam-pill { cursor: pointer; }
+button.exam-pill:active, .exam-boss:active .exam-pill { background: #58a6ff; color: #010409; }
+.exam-t { flex: 1; min-width: 0; display: grid; gap: 3px; text-align: left; }
+.exam-t b { font: 800 1.05rem/1.2 var(--sans); color: var(--gold); }
+.exam-t small { font: 600 .875rem/1.3 var(--sans); color: #c3cad2; }
+.exam-t em { font-style: normal; font-weight: 700; }
+
+/* Accueil : sous la carte de HEAD, même largeur et même alignement */
+.exam-slot { width: min(100cqw - 8px, 440px); --ml: clamp(0px, (100cqw - 8px) * (.1 + .2 * var(--k, 0)) - 220px, max(0px, 100cqw - 448px)); margin: 12px 0 0 var(--ml); }
+.exam-slot.flat { margin-left: 0; }
+.exam-slot:empty { display: none; }
+.gg-card.wait + .exam-slot { opacity: 0; }
+.exam-boss, .exam-wait { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 68px; margin: 0; padding: 8px 10px 8px 12px; border-radius: 12px; color: var(--text); }
+.exam-boss { border: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 11%, var(--bg2)); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.exam-boss:active { background: #58a6ff; border-color: #58a6ff; }
+.exam-boss:active .exam-t :is(b, small, em) { color: #010409 !important; }
+.exam-boss:focus-visible { outline-offset: 2px; }
+.exam-hex { flex: none; display: grid; }
+.exam-boss .exam-hex { animation: exam-beat 2.4s ease-in-out infinite; }
+@keyframes exam-beat { 0%, 30%, 100% { transform: none; filter: none; } 10% { transform: scale(1.12); filter: drop-shadow(0 0 10px var(--gold)); } 20% { transform: scale(1.03); } }
+@media (hover: hover) {
+  .exam-boss:hover:not(:active) { background: color-mix(in srgb, var(--gold) 17%, var(--bg2)); }
+  button.exam-pill:hover:not(:active) { filter: brightness(1.2); }
+}
+@media (max-width: 480px) {
+  .exam-boss { gap: 9px; padding-left: 9px; }
+  .exam-boss .xp-boss { --s: 44px !important; }
+  .exam-boss .exam-pill { width: 48px; padding: 0; }
+  .exam-boss .exam-verb { display: none; }
+  .exam-boss .exam-t b { font-size: 1rem; }
+}
+@media (max-width: 380px) {
+  .exam-boss { gap: 7px; padding-inline: 7px; }
+  .exam-boss .xp-boss { --s: 40px !important; }
+}
+
+/* Arrivée : la carte monte, l'hexagone tombe et la secoue */
+.exam-boss.land { animation: exam-rise .3s ease-out both, exam-slam .3s ease-out .62s; }
+.exam-boss.land .exam-hex { animation: exam-drop .4s cubic-bezier(.5, 0, .9, .5) .24s both, exam-beat 2.4s ease-in-out 1.1s infinite; }
+.exam-boss.land :is(.exam-t, .exam-pill) { animation: exam-fade .25s ease-out .66s both; }
+@keyframes exam-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes exam-drop { from { opacity: 0; transform: translateY(-46px) scale(2.1) rotate(-25deg); } 40% { opacity: 1; } }
+@keyframes exam-slam { 0% { transform: none; box-shadow: 0 0 0 0 var(--gold); } 30% { transform: translateY(5px); box-shadow: 0 0 34px 2px var(--gold); } 65% { transform: translateY(-2px); } 100% { transform: none; box-shadow: 0 0 0 0 transparent; } }
+@keyframes exam-fade { from { opacity: 0; transform: translateX(-8px); } }
+
+/* Après un refus : la même carte, éteinte, puis rallumée */
+.exam-wait { border: 1px solid var(--line); background: var(--bg2); padding-block: 10px; }
+.exam-wait .xp-boss { filter: grayscale(1); }
+.exam-wait .exam-t { gap: 2px; }
+.exam-wait .exam-t b { color: #a8b1bb; }
+.exam-wait .exam-hold { min-height: 0; }
+.exam-wait .exam-left { margin: 0 0 6px; font-size: .875rem; }
+.exam-boss.relit .exam-hex { animation: exam-relit .7s cubic-bezier(.2, 1.4, .4, 1) both, exam-beat 2.4s ease-in-out 1.2s infinite; }
+@keyframes exam-relit { from { transform: scale(.7); filter: grayscale(1) brightness(.6); } 45% { transform: scale(1.5) rotate(8deg); filter: brightness(1.7) drop-shadow(0 0 18px var(--gold)); } }
+
+/* Fin de grille et profil : le bouton seul */
+.exam-end { display: flex; align-items: center; gap: 12px; }
+.exam-row.exam-end { flex-wrap: nowrap; align-items: center; }
+.exam-row.pop { animation: exam-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
 @keyframes exam-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
-@keyframes exam-star { from { transform: scale(2.4) rotate(-140deg); } }
+.cl-ready { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.cl-ready .cl-boss { flex: 1; width: auto; min-width: 0; }
+.cl-ready .exam-pill { position: relative; z-index: 1; margin-right: 10px; }
+@media (max-width: 380px) {
+  .cl-ready .cl-boss { flex-basis: 100%; }
+  .cl-ready .exam-pill { margin: 0 0 12px 58px; }
+}
 
 /* Modèle « Discret » */
 .exam-ghost { min-height: 48px; margin-top: 14px; border: 0; background: none; color: #9da7b1; font: 600 1rem var(--sans); cursor: pointer; }
 @media (min-width: 700px) {
-  .exam-event, .hf-pr .cmd-p { max-width: 360px; }
+  .hf-pr .cmd-p { max-width: 360px; }
   .hf-pr :is(.cmd-p, .exam-ghost) { margin-inline: auto; }
 }
 
@@ -112,5 +173,5 @@
 .wx-small .wx-n { width: 20px; height: 20px; }
 .wx-small .wx-n svg { width: 11px; height: 11px; }
 @media (prefers-reduced-motion: reduce) { .wx-n::after { animation: none !important; } }
-.reduce-motion .exam-ov *, .reduce-motion :is(.cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring), .reduce-motion .wx-n::after { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .exam-ov *, .cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring { animation: none !important; } }
+.reduce-motion .exam-ov *, .reduce-motion :is(.cmd-ty, .exam-row.pop, .exam-hex, .exam-boss, .exam-boss *, .game.exam .hf-ring), .reduce-motion .wx-n::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .exam-ov *, .cmd-ty, .exam-row.pop, .exam-hex, .exam-boss, .exam-boss *, .game.exam .hf-ring { animation: none !important; } }
