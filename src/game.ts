@@ -4,6 +4,7 @@ import { langBadge } from "./lang";
 import { showLangHint } from "./langhint";
 import { chevron } from "./chevron";
 import { testFlag } from "./testmode";
+import type { GridMetrics } from "./metrics";
 import { abortButton } from "./abortbutton";
 import { pipeline } from "./pipeline";
 import { Cascade } from "./cascade";
@@ -149,6 +150,8 @@ export interface GameOptions {
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
+  /** #805 Première partie d'une grille de branche : ce qui se compte (anonyme). */
+  metrics?: GridMetrics;
   /** « git merge --abort » relance la grille sur place : rouvre la même grille à neuf. Absent : il ramène à l'accueil. */
   restart?: () => void;
   /** #748 Grille du jour (nom et couleur de sa techno) : mêmes règles et même barre qu'une grille normale, mais retour à la page Daily. */
@@ -686,6 +689,7 @@ export class Game {
     window.clearTimeout(this.restartTimer);
     this.abortHold?.destroy();
     this.persist();
+    this.opts.metrics?.leave();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("visibilitychange", this.persist);
     window.removeEventListener("blur", this.persist);
@@ -1818,6 +1822,7 @@ export class Game {
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon.${penalty ? ` −${penalty}.` : ""}`);
     }
     this.exam?.onWord(false, w.index);
+    this.opts.metrics?.error(w.index);
     // #206 L'autre mot de la paire tapé : la bulle tout de suite ; sinon au 2e commit faux
     if (w.confusion && (attempt === w.confusion.with || (w.wordErrors ?? 0) >= 2)) this.confusionHint(w);
   }
@@ -1848,6 +1853,7 @@ export class Game {
       // #550 « Copie à corriger » : le mot était déjà écrit, il ne prouve rien de plus
       if (!this.exam?.prefill) recordWord(w.theme, w.answer, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "token" : "solo", w.wordErrors ?? 0);
     }
+    this.opts.metrics?.solved(w.index, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "help" : "solo", this.words.length, this.words.filter((x) => !x.solved).map((x) => x.index));
     checkPromotion(); // #170 monter en grade, tout de suite après le mot
     let pts = 0;
     // #671 Une aide ne casse plus le combo : la série continue, seuls les points du mot baissent
