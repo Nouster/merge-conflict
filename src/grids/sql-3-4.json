@@ -120,7 +120,7 @@
       "answer": "MEDIAN",
       "clue": "`SELECT percentile_cont(0.5) …\n-- soit la ___`",
       "alt": [
-        "`-- Oracle\nSELECT ___(salaire) FROM emp;`"
+        "`-- Oracle\nSELECT ___(x) FROM t;\n-- 1, 2, 90 => 2`"
       ],
       "fact": "PostgreSQL n'a pas cette fonction : il passe par un percentile."
     },
@@ -312,7 +312,7 @@
       "answer": "QUEUE",
       "clue": "`SELECT … FOR UPDATE SKIP LOCKED\n-- une file (job ___)`",
       "alt": [
-        "`wait: 12 clients in ___`"
+        "`-- Oracle AQ\nDBMS_AQ.EN___(…);`"
       ],
       "fact": "Une table peut servir de file de travail sans outil externe."
     },

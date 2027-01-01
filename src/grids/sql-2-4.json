@@ -108,7 +108,7 @@
       "answer": "SEMI",
       "clue": "Jointure qui garde une ligne si une correspondance existe, sans la dupliquer.",
       "alt": [
-        "`Hash ___ Join`"
+        "`Hash ___ Join` : le plan fréquent d'un `WHERE EXISTS (…)`."
       ],
       "fact": "EXISTS et IN sont souvent exécutés de cette façon."
     },
@@ -194,7 +194,7 @@
       "alt": [
         "En PostgreSQL, `'42'::int` est le raccourci de cette conversion."
       ],
-      "fact": "PostgreSQL offre aussi la notation courte avec deux deux-points."
+      "fact": "Dans SQL Server, `TRY_CAST` rend NULL au lieu d'une erreur si la valeur est illisible."
     },
     {
       "number": 24,
@@ -252,7 +252,7 @@
       "answer": "MAX",
       "clue": "Agrégat qui donne la plus grande valeur.",
       "alt": [
-        "`SELECT ___(prix) FROM produit;`"
+        "`SELECT ___(prix) FROM produit;` : le tarif le plus élevé."
       ],
       "fact": "Il ignore les NULL, et un index peut le servir très vite."
     },
@@ -312,7 +312,7 @@
       "answer": "TIMELINE",
       "clue": "Numéro de branche d'histoire du serveur, changé après une restauration.",
       "alt": [
-        "`recovery_target_____ = 'latest'`"
+        "`recovery_target____ = 'latest'`"
       ],
       "fact": "Il évite de confondre les journaux d'avant et d'après la reprise."
     },
@@ -422,7 +422,7 @@
       "alt": [
         "Stocké près du hachage, il déjoue les tables précalculées sur `users`."
       ],
-      "fact": "Grâce à elle, deux mots de passe identiques donnent des empreintes différentes."
+      "fact": "Grâce à lui, deux mots de passe identiques donnent des empreintes différentes."
     }
   ]
 }

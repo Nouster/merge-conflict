@@ -113,7 +113,7 @@
       "alt": [
         "`psql -p 5433` : `-p` choisit ce numéro pour joindre le serveur."
       ],
-      "fact": "PostgreSQL écoute par défaut sur 5432 et MySQL sur 3306."
+      "fact": "SQLite n'en a pas : sans serveur, le programme lit directement le fichier."
     },
     {
       "number": 12,
@@ -161,7 +161,7 @@
       "alt": [
         "`CREATE ROLE ada ___ PASSWORD 'x';`"
       ],
-      "fact": "Dans PostgreSQL, un rôle sans ce droit ne peut pas ouvrir de session."
+      "fact": "`CREATE USER` donne ce droit d'office, alors que `CREATE ROLE` ne le donne pas."
     },
     {
       "number": 19,
@@ -317,7 +317,7 @@
       "alt": [
         "MongoDB : l'étape `$___` tire des documents au hasard."
       ],
-      "fact": "PostgreSQL sait tirer un échantillon au hasard avec la clause TABLESAMPLE."
+      "fact": "`TABLESAMPLE SYSTEM` tire des pages entières : plus rapide, mais moins aléatoire."
     },
     {
       "number": 11,
@@ -353,7 +353,7 @@
       "alt": [
         "`____min_duration_statement` : repérer les requêtes trop lentes."
       ],
-      "fact": "On peut demander à PostgreSQL d'y noter les requêtes les plus lentes."
+      "fact": "Y noter toutes les requêtes ralentit un serveur chargé : on fixe plutôt un seuil de durée."
     },
     {
       "number": 18,
