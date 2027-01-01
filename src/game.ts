@@ -51,7 +51,7 @@ import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, ruleTip, scoreTip, tokensTip, type ErrorRule, type HudTip } from "./hudtipcore";
 import { maxErrors } from "./endcore";
 import { SAVE_VERSION, parseSave, progressKey, restarted, worthSaving, type GameSave } from "./savecore";
-import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint, saveGridState } from "./storage";
+import { clearGridSave, debugHintSeen, loadGridSave, markDebugHint, saveGridState } from "./storage";
 import { checksOf } from "./checkcore";
 import { octicon } from "./octicons";
 
@@ -127,9 +127,9 @@ export type GameEvent =
   | { type: "solved"; index: number; revealed: boolean }
   | { type: "conflict" }
   | { type: "tier"; mult: number }
-  | { type: "token" }
   | { type: "reveal" }
   | { type: "debug" }
+  | { type: "merge" }
   | { type: "allSolved" }
   | { type: "mystery" };
 
@@ -149,6 +149,8 @@ export interface GameOptions {
   aids?: boolean;
   /** #512 Tutoriel : partie guidée, la sélection passe seule au mot suivant après un commit. */
   autoNext?: boolean;
+  /** #818 git init : un mot dont la 1re lettre est déjà en place se tape en entier ou sans elle. */
+  fromStart?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
   /** #805 Première partie d'une grille de branche : ce qui se compte (anonyme). */
@@ -358,21 +360,20 @@ export class Game {
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
     if (!this.exam && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens() - this.pendingBonus);
-    if (!saved) this.levelThreeHint();
   }
 
-  /** #671 Première grille de niveau 3 d'une branche, une seule fois : où gagner des debugs. Attend que rien d'autre ne parle. */
+  /** #671 #818 Niveau 3, réserve à 0 : où gagner des debugs, une fois par branche. Attend que rien d'autre ne parle. */
   private levelThreeHint() {
-    const { theme, level, id } = this.grid;
-    if (level !== 3 || (this.grid.grid ?? 1) !== 1 || this.exam || this.opts.duel || this.opts.tokens !== undefined) return;
-    if (debugHintSeen(theme) || loadProgress()[id]) return;
+    const { theme, level } = this.grid;
+    if (level !== 3 || this.exam || this.opts.duel || this.opts.tokens !== undefined || debugHintSeen(theme)) return;
     const go = () => {
-      if (!this.root.isConnected || this.finished || this.words.some((w) => w.solved)) return;
+      if (!this.root.isConnected || this.finished || this.tokens || debugHintSeen(theme)) return;
       if (this.tokNote?.isConnected || this.hudTip || isBubbleOpen() || document.querySelector('[aria-modal="true"]')) return void window.setTimeout(go, 300);
       markDebugHint(theme);
       this.debugBubble(["À court de debugs ", gemIcon(), " ? Lance le pipeline ", playDisc(), " dans Notions"], 4000);
     };
-    window.setTimeout(go, 400);
+    // l'aide payée agit d'abord (le linter a sa propre bulle)
+    window.setTimeout(go, 2500);
   }
 
   /** #671 Une bulle accrochée à la jauge ; l'infobulle ouverte par le joueur garde la place. */
@@ -655,6 +656,11 @@ export class Game {
   /** #487 Temps avant la fin de la cascade en cours (ms). */
   cascadeWait() {
     return Math.max(this.cascade?.wait() ?? 0, this.depUntil - performance.now());
+  }
+
+  /** #818 Mots trouvés sur cette grille, reprise comprise. */
+  solvedCount() {
+    return this.words.filter((w) => w.solved).length;
   }
 
   /** #487 Mots déjà trouvés que le mot en cours relie. */
@@ -1264,7 +1270,8 @@ export class Game {
     const w = this.words[i];
     this.sensePair = null;
     this.current.word = i;
-    this.current.cell = cellKey ?? w.cells.find((c) => !this.isLocked(c) && !this.cells.get(c)!.value) ?? w.cells.find((c) => !this.isLocked(c)) ?? w.cells[0];
+    const fromStart = this.opts.fromStart && !w.solved && this.isLocked(w.cells[0]) && w.cells.every((c) => this.isLocked(c) || !this.cells.get(c)!.value);
+    this.current.cell = cellKey ?? (fromStart ? w.cells[0] : undefined) ?? w.cells.find((c) => !this.isLocked(c) && !this.cells.get(c)!.value) ?? w.cells.find((c) => !this.isLocked(c)) ?? w.cells[0];
     this.paintSelection();
   }
 
@@ -1575,6 +1582,7 @@ export class Game {
     this.settleHelp();
     if (this.merging || this.finished || this.frozen || this.mysteryFound || this.cardPending || this.exam) return;
     this.merging = true;
+    this.emit({ type: "merge" });
     this.mergeErr.textContent = "";
     this.activeGap = nextGap(this.givenLetters(), this.typed, 0, !!this.refusedGuess);
     this.debug.close();
@@ -2182,9 +2190,9 @@ export class Game {
         this.paintDebugs();
         sound.sfx("token");
         vibrate([20, 40, 30]);
+        // #818 « +1 debug » parle à la place de la bulle ouverte
+        if (!this.confusionBubble?.el.isConnected) closeBubble();
         this.debugBubble(["+1 debug ", gemIcon()], EARN_BUBBLE_MS, this.tokens - 1);
-        // l'infobulle de la première fois attend que la bulle ait été lue
-        window.setTimeout(() => this.root.isConnected && this.emit({ type: "token" }), EARN_BUBBLE_MS);
       });
     }, reducedMotion() ? 0 : delay);
   }
@@ -2194,7 +2202,7 @@ export class Game {
     const near = () => this.road() === GOAL - 2;
     if (this.opts.tokens !== undefined || !near()) return;
     window.setTimeout(() => {
-      if (this.root.isConnected && !this.finished && near()) this.debugBubble(["Encore 2 mots pour un ", h("span", { class: "sr-only" }, "debug"), gemIcon()], NEAR_BUBBLE_MS);
+      if (this.root.isConnected && !this.finished && near() && !isBubbleOpen() && !document.querySelector(".lang-hint")) this.debugBubble(["Encore 2 mots pour un ", h("span", { class: "sr-only" }, "debug"), gemIcon()], NEAR_BUBBLE_MS);
     }, delay);
   }
 
@@ -2313,6 +2321,7 @@ export class Game {
     this.pendingHelp = pending;
     this.refreshStats();
     this.gems.spend(cost, had, to, () => this.pendingHelp === pending && this.settleHelp());
+    if (!this.tokens) this.levelThreeHint();
   }
 
   /** L'aide en vol agit tout de suite : le joueur continue de jouer sans attendre l'animation, et la grille n'a pas changé entre-temps. */

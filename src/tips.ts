@@ -2,22 +2,16 @@
 // Une seule à la fois ; elles ne cachent jamais le mot en cours ni le clavier.
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
-import type { Game, GameEvent } from "./game";
-import { gradeState } from "./grades";
-import { EXTRA_TIPS, GAME_TIPS, loadOnboarding, markMet, markTip, type Part, type Tip } from "./onboarding";
+import { EXTRA_TIPS, loadOnboarding, markMet, markTip, type Part, type Tip } from "./onboarding";
 
 type Target = HTMLElement | HTMLElement[] | null;
-/** git init a déjà débloqué 6 notions : la suivante est la première d'une vraie partie. */
-const FIRST_UNLOCKS = 7;
 
 export interface BubbleOpts {
   tip: Tip;
   target: () => Target;
   /** Éléments à ne pas recouvrir (le mot en cours, le clavier). */
   avoid?: () => Target[];
-  /** « 3/8 » */
-  count?: string;
-  /** `null` : pas de bouton, la bulle se ferme avec l'action qu'elle demande. */
+  /** #818 `null` : pas de bouton, bulle à la largeur de son texte, fermée par le geste qu'elle demande. */
   ok?: string | null;
   /** #206 Libellé court du bouton sur téléphone, et son nom accessible. */
   okNarrow?: string;
@@ -25,12 +19,7 @@ export interface BubbleOpts {
   onOk?: () => void;
   /** #206 La bulle se ferme seule après ce délai (fine barre de progression). */
   lifeMs?: number;
-  /** La bulle se place au-dessus de sa cible, remontée vers le haut de l'écran : ce qui suit reste visible. */
-  above?: boolean;
 }
-
-/** Hauteur à l'écran d'une cible `above` : la place de l'en-tête et de la bulle au-dessus d'elle. */
-const ABOVE_TOP = 240;
 
 let current: { close: () => void } | null = null;
 
@@ -79,10 +68,10 @@ export function showBubble(o: BubbleOpts) {
   const arrow = h("span", { class: "tp-arr", "aria-hidden": "true" });
   const el = h(
     "div",
-    { class: "tip-bubble", role: "status", "aria-live": "polite", "data-tip": o.tip.id },
+    { class: o.ok === null ? "tip-bubble bare" : "tip-bubble", role: "status", "aria-live": "polite", "data-tip": o.tip.id },
     arrow,
     h("p", { class: "tp-txt" }, h("b", { class: "tp-h" }, "hint:"), " ", ...partsHtml(o.tip.text)),
-    h("div", { class: "tp-row" }, ok, o.count ? h("span", { class: "tp-cnt" }, o.count) : null),
+    ok ? h("div", { class: "tp-row" }, ok) : null,
     life,
   );
   const ring = h("div", { class: "tip-ring", "aria-hidden": "true" });
@@ -94,8 +83,7 @@ export function showBubble(o: BubbleOpts) {
   const first = o.target();
   const f = Array.isArray(first) ? first[0] : first;
   const r0 = rectOf(first);
-  if (o.above && r0) window.scrollBy({ top: r0.top - ABOVE_TOP, behavior: "auto" });
-  else if (f && r0 && (r0.top < 60 || r0.bottom > window.innerHeight - 60)) f.scrollIntoView({ block: "center", behavior: "auto" });
+  if (f && r0 && (r0.top < 60 || r0.bottom > window.innerHeight - 60)) f.scrollIntoView({ block: "center", behavior: "auto" });
 
   const place = () => {
     if (!alive) return;
@@ -114,8 +102,13 @@ export function showBubble(o: BubbleOpts) {
     // #47 Téléphone couché : la bulle reste du côté de la grille, la définition reste lisible
     const panel = matchMedia("(pointer: coarse) and (orientation: landscape) and (max-height: 520px)").matches ? document.querySelector<HTMLElement>(".typing")?.getBoundingClientRect() : undefined;
     const edge = panel?.width ? panel.left : W;
-    const w = Math.min(380, edge - 24);
-    el.style.width = `${w}px`;
+    let w = Math.min(380, edge - 24);
+    if (o.ok === null) {
+      // #818 À la largeur du texte (une ligne sur téléphone)
+      el.style.width = "max-content";
+      el.style.maxWidth = `${w}px`;
+      w = Math.ceil(el.offsetWidth);
+    } else el.style.width = `${w}px`;
     const bh = el.offsetHeight;
     const word = edge < W ? rectOf([...document.querySelectorAll<HTMLElement>(".cell.in-word")]) : null;
     const avoid = [...(o.avoid?.() ?? []).map(rectOf), word].filter((x): x is DOMRect => !!x);
@@ -137,7 +130,6 @@ export function showBubble(o: BubbleOpts) {
     if (edge < W) for (const x of [12, edge - w - 12]) for (const y of [H - bh - 8, 54]) cands.push({ x, y, dir: y > r.bottom ? "up" : "down" });
     const active = edge < W ? rectOf(document.querySelector<HTMLElement>(".cell.selected")) : null;
     // À score égal, le premier candidat l'emporte
-    if (o.above) cands.sort((a, b) => Number(b.dir === "down") - Number(a.dir === "down"));
     const score = (c: (typeof cands)[number]) => {
       const box = new DOMRect(c.x, c.y, w, bh);
       let s = avoid.reduce((n, a) => n + overlap(box, a), 0) * 4 + overlap(box, r) * 8 + (active ? overlap(box, active) * 100 : 0);
@@ -190,33 +182,4 @@ export function tipOnce(id: keyof typeof EXTRA_TIPS, target: () => Target, avoid
   if (s.hintsOff || s.tips.includes(tip.id) || current) return;
   markTip(tip.id);
   showBubble({ tip, target, avoid, lifeMs });
-}
-
-/**
- * Bulles des vraies parties : chacune une seule fois, la première fois que sa mécanique arrive
- * (premier conflit, premier palier de combo, premier debug gagné, premier niveau 2 ou 3).
- */
-export function gameTips(game: () => Game | null) {
-  const show = (id: keyof typeof GAME_TIPS, target: () => Target) => {
-    const s = loadOnboarding();
-    const tip = GAME_TIPS[id];
-    markMet(tip.help); // l'entrée de git help devient « nouvelle » tant qu'elle n'est pas lue
-    if (s.hintsOff || s.tips.includes(tip.id)) return;
-    markTip(tip.id);
-    const g = game();
-    showBubble({ tip, target, avoid: () => [g?.anchor("word") ?? null, g?.anchor("keyboard") ?? null] });
-  };
-  return (e: GameEvent) => {
-    const g = game();
-    if (!g) return;
-    const away = () => [g.anchor("word"), g.anchor("keyboard")];
-    // Première notion débloquée en vraie partie (les 5 de git init ne comptent pas)
-    if (e.type === "solved" && !e.revealed && gradeState().unlocked <= FIRST_UNLOCKS) tipOnce("notion", () => g.anchor("cluebar"), away, 8000);
-    if (e.type === "lint") window.setTimeout(() => game() === g && tipOnce("linter", () => g.anchor("tool"), away), reducedMotion() ? 0 : 1800);
-    if (e.type === "start" && e.level === 2) show("niveau2", () => g.anchor("cluebar"));
-    if (e.type === "start" && e.level === 3) show("niveau3", () => g.anchor("cluebar"));
-    if (e.type === "conflict") show("conflit", () => g.anchor("cluebar"));
-    if (e.type === "tier") show("combo", () => g.anchor("gauge"));
-    if (e.type === "token") show("token", () => g.anchor("tokens"));
-  };
 }
