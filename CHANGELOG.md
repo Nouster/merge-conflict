@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: The "server" clues in Web and Testing now describe what a server does, as a machine or a program that answers requests, instead of only a program
 - fix: Finding a word no longer freezes the game for a moment once you have discovered many notions
 - fix: The Daily page now moves to the new day when the game stays open past midnight
 - fix: On tablets and phones held sideways, the keyboard arrow no longer covers "merge final"

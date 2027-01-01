@@ -305,9 +305,9 @@
       "row": 0,
       "col": 11,
       "answer": "SERVER",
-      "clue": "Machine ou logiciel qui attend les requêtes et renvoie des réponses",
+      "clue": "Machine ou programme qui répond aux requêtes HTTP des clients",
       "alt": [
-        "Logiciel qui héberge un site et sert ses ressources aux clients"
+        "Celui qui héberge le site et sert ses pages : la machine, ou le logiciel qui tourne dessus"
       ],
       "fact": "Un même serveur physique peut héberger de nombreux sites grâce à l'hébergement mutualisé."
     },
