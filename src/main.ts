@@ -135,8 +135,8 @@ function route() {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran puis la barre et le point de l'avatar
-    // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
-    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : lastTab), main);
+    // #493, #822 Stats ouvert depuis le solde du Setup ou les chiffres du profil : la flèche y ramène
+    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && (from === "#/setup" || from === "#/profil") ? from : lastTab), main);
   }
   else if (location.hash === "#/patch-notes") {
     menuMusic();
@@ -151,13 +151,13 @@ function route() {
 }
 
 /** Les écrans qui lisent le texte des fiches. L'accueil et git init s'affichent sans l'attendre. */
-const needsFiches = (hash: string) => /^#\/([a-z]+\/\d|daily\/|examen|notions|profil|pr\/)/.test(hash);
+const needsFiches = (hash: string) => /^#\/([a-z]+\/\d|daily\/|examen|notions|pr\/)/.test(hash);
 
 /** Attend les textes (déjà demandés au démarrage), puis reprend la route. */
 function waitForFiches() {
   const hash = location.hash;
   const wait = loadingScreen();
-  const late = window.setTimeout(() => app.replaceChildren(wait), 150); // en cache : aucun écran intermédiaire
+  const late = window.setTimeout(() => location.hash === hash && app.replaceChildren(wait), 150); // parti ailleurs : on n'écrase rien // en cache : aucun écran intermédiaire
   void loadFiches().then(
     () => {
       window.clearTimeout(late);

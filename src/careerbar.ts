@@ -15,6 +15,7 @@ import { loadOnboarding, markMet } from "./onboarding";
 import { saveSlot } from "./saveui";
 import { currentRefusals } from "./storage";
 import { testGrade } from "./testmode";
+import { openGrades } from "./gradespanel";
 import { hexagon } from "./xpscreen";
 
 /** Les notions montrées sur la ligne à la dernière page à onglets. */
@@ -136,15 +137,18 @@ function line(s: LineState & { done: number; total: number }, button: HTMLElemen
     nodes.push(head());
     if (s.boss) nodes.push(bossNode(s.next!, hold && s.boss === "ready" ? "far" : s.boss));
   });
-  const el = h(
-    "div",
-    { class: "cb-line", style: `--n: ${nextColor}; --k: ${s.part}` },
+  // hors-modele: la ligne de carrière, qui déplie les grades ; posée sous l'avatar et le bouton « Examen »
+  const open = h(
+    "button",
+    { class: "cb-open", type: "button", "aria-haspopup": "dialog", "aria-expanded": "false" },
     h("span", { class: "sr-only cb-text" }, lineText(GRADES.map((g) => g.name), s.index, s.next === null ? null : { done: s.done, total: s.total }).replace(/\d+/g, (n) => fr(Number(n)))),
-    ...nodes,
+    h("span", { class: "sr-only" }, ", voir les grades"),
   );
-  // Un appui sur la ligne (hors boutons) ouvre le profil
+  const el = h("div", { class: "cb-line", style: `--n: ${nextColor}; --k: ${s.part}` }, open, ...nodes);
+  // Un appui sur la ligne (hors avatar et examen) déplie les grades
   el.addEventListener("click", (e) => {
-    if (!(e.target as Element).closest("button")) location.hash = "#/profil";
+    const button = (e.target as Element).closest("button");
+    if (!button || button === open) openGrades(el);
   });
   return el;
 }

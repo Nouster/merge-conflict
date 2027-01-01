@@ -43,7 +43,7 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
   }
   // le profil ne porte plus les réglages, ni les stats
   await page.goto("./#/profil");
-  await expect(page.locator("#pf-career")).toBeVisible();
+  await expect(page.locator(".pf-card.kf")).toBeVisible();
   await expect(page.locator("#pf-log")).toHaveCount(0);
   await expect(page.locator("#pf-stats, #pf-son, #pf-core")).toHaveCount(0);
   await expect(page.getByText("Le bouton 🔊 en haut coupe tout")).toHaveCount(0);

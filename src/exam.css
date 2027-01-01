@@ -75,18 +75,11 @@ button.exam-pill:active, .exam-boss:active .exam-pill { background: #58a6ff; col
 .exam-boss.relit .exam-hex { animation: exam-relit .7s cubic-bezier(.2, 1.4, .4, 1) both, exam-beat 2.4s ease-in-out 1.2s infinite; }
 @keyframes exam-relit { from { transform: scale(.7); filter: grayscale(1) brightness(.6); } 45% { transform: scale(1.5) rotate(8deg); filter: brightness(1.7) drop-shadow(0 0 18px var(--gold)); } }
 
-/* Fin de grille et profil : le bouton seul */
+/* Fin de grille : le bouton seul */
 .exam-end { display: flex; align-items: center; gap: 12px; }
 .exam-row.exam-end { flex-wrap: nowrap; align-items: center; }
 .exam-row.pop { animation: exam-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
 @keyframes exam-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
-.cl-ready { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
-.cl-ready .cl-boss { flex: 1; width: auto; min-width: 0; }
-.cl-ready .exam-pill { position: relative; z-index: 1; margin-right: 10px; }
-@media (max-width: 380px) {
-  .cl-ready .cl-boss { flex-basis: 100%; }
-  .cl-ready .exam-pill { margin: 0 0 12px 58px; }
-}
 
 /* Modèle « Discret » */
 .exam-ghost { min-height: 48px; margin-top: 14px; border: 0; background: none; color: #9da7b1; font: 600 1rem var(--sans); cursor: pointer; }

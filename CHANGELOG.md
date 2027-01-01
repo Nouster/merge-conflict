@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- feat: Your profile now shows your grade and four key figures (points, grids finished, grids with 3 checks, notions) that roll up after you play and open Stats; a tap on the career line in the top bar unfolds the 13 grades with their names
 - feat: Learning the game is lighter: the tutorial keeps three short hints, then a few well-spaced ones follow you through your first grids and show where your profile and notion cards are
 - fix: On Android, the back gesture now closes the open window or the final merge input first, instead of leaving the grid
 - fix: A challenge link or a data deletion no longer stays stuck when the server does not answer
@@ -15,7 +16,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: The privacy page now explains the anonymous daily totals that help improve grids and fix crashes, and nothing is counted if your browser asks not to be tracked
 - feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade
 - feat: Promotion exams now have their own music, "Chœur de minuit": a humming choir that grows as you find words, with or without the clock
-- feat: An open promotion exam now has its own gold boss card on the home map, with one "Tenter" button on the map, your profile and the end of a grid
+- feat: An open promotion exam now has its own gold boss card on the home map, with one "Tenter" button on the map and at the end of a grid
 - fix: During a promotion exam, tapping the exam name in the top bar now explains its rule
 - fix: on a phone or tablet held sideways, the grid now sits on the left and the clue and keyboard on the right, instead of the grid shrinking to a thin strip
 - fix: The "server" clues in Web and Testing now describe what a server does, as a machine or a program that answers requests, instead of only a program

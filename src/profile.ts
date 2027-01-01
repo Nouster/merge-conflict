@@ -7,7 +7,6 @@ import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
-import type { Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
@@ -18,7 +17,7 @@ import { testRows } from "./testpanel";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
 import { rankPill, resetGrade } from "./grades";
-import { careerCard } from "./careerline";
+import { gradeLine, keyFigures, resetFigures } from "./keyfigures";
 import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
@@ -29,35 +28,6 @@ import { requestSync, saveRow, signOutRow } from "./saveui";
 import { NAME_MAX, clearLooks, getProfile, setAvatar, setLook, setName, type Profile } from "./profilestore";
 
 export { NAME_MAX, cleanName, getProfile, setAvatar, setName, type Profile } from "./profilestore";
-
-/** Valeurs vues à la dernière visite du profil (grade affiché). */
-const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
-
-function loadSeen(): Seen | null {
-  try {
-    const raw = localStorage.getItem(SEEN_KEY);
-    return raw === null ? null : (JSON.parse(raw) as Seen);
-  } catch {
-    return null;
-  }
-}
-
-function saveSeen(patch: Seen) {
-  try {
-    localStorage.setItem(SEEN_KEY, JSON.stringify({ ...loadSeen(), ...patch }));
-  } catch {
-    /* navigation privée */
-  }
-}
-
-/** git reset --hard : plus rien de vu, rien ne défile à la prochaine visite. */
-function resetSeen() {
-  try {
-    localStorage.removeItem(SEEN_KEY);
-  } catch {
-    /* navigation privée */
-  }
-}
 
 /** Nom par défaut, comme le compte GitHub qui remplace un auteur inconnu. */
 export const DEFAULT_NAME = "ghost";
@@ -254,6 +224,7 @@ export function profilePage(): HTMLElement {
         "div",
         { class: "pf-fields" },
         h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input),
+        gradeLine(),
         h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
         looks.length ? h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "look ="), lookRow) : null,
         err,
@@ -264,12 +235,9 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-one" }, user, gradeCard()),
+    h("div", { class: "pf-one" }, user, keyFigures()),
   );
 }
-
-/** #586 Carrière : le grade vu à la dernière visite décide si l'arrivée est fêtée. */
-const gradeCard = () => careerCard(loadSeen()?.career, (career) => saveSeen({ career }));
 
 /** #300, #491, #494 Écran Stats : une seule carte, git shortlog --stats. */
 export function statsPage(): HTMLElement {
@@ -444,7 +412,7 @@ function resetRow() {
     resetDefis();
     resetNgraph();
     resetTitles();
-    resetSeen();
+    resetFigures();
     clearLooks();
     resetSetup(); // #493 plus de records, donc plus de points : les puces se reverrouillent
     applyUni(); // le décor Git revient tout de suite, sans changer d'écran

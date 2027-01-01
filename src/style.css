@@ -1374,56 +1374,13 @@ body:has(#app .game) .update-bar { display: none; }
 .rank-gauge { height: 5px; border-radius: 3px; background: var(--bg3); overflow: hidden; margin: .35rem 0 .2rem; }
 .rank-gauge span { display: block; height: 100%; border-radius: 3px; }
 
-.career { list-style: none; margin: 0; padding: 0; }
-.pf-career { position: relative; padding: 1rem .7rem .7rem; }
-.pf-career .pf-sec { margin-left: .4rem; }
-/* #586 Une ligne continue : chaque rang porte le trait qui va de son losange au suivant */
-.career-step { --a: 26px; --an: 26px; --f: 0; position: relative; min-height: 52px; font-family: var(--mono); border-radius: 8px; }
-.career-step.cur { --a: 38px; min-height: 76px; }
-.career-step:has(+ .cur) { --an: 38px; }
-.career-step.here { background: rgba(255, 255, 255, .045); }
-.cl-rail { position: absolute; left: 21px; top: var(--a); width: 2px; height: calc(100% - var(--a) + var(--an)); background: #30363d; }
-.career-step:last-child .cl-rail { display: none; }
-.cl-fill { position: absolute; inset: 0 -1px; border-radius: 2px; background: linear-gradient(var(--c), var(--cn)); clip-path: inset(0 0 calc((1 - var(--f)) * 100%) 0); }
-.cl-tip { display: none; position: absolute; left: -6px; top: calc(var(--f) * 100% - 7px); z-index: 1; width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); background: #fff; box-shadow: 0 0 14px 5px var(--c); }
-.career-step.tip .cl-tip { display: block; }
-.cl-d { position: absolute; left: 14px; top: calc(var(--a) - 8px); z-index: 1; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid #484f58; border-radius: 3px; transform: rotate(45deg); background: var(--bg2); box-shadow: 0 0 0 3px var(--bg2); }
-.career-step.next .cl-d { border: 2px dashed var(--c); }
-.career-step.ready .cl-d { animation: cl-wait 1.4s ease-in-out 3; }
-.career-step.lit .cl-d { border: 0; width: 18px; height: 18px; left: 13px; top: calc(var(--a) - 9px); background: var(--c); animation: cl-light .5s ease-out; }
-.career-step.cur .cl-d { display: none; }
-.cl-me { position: absolute; left: 0; top: calc(var(--a) - 22px); z-index: 2; box-sizing: border-box; width: 44px; height: 44px; border: 3px solid var(--c); border-radius: 50%; background: var(--bg); display: none; align-items: center; justify-content: center; }
-.career-step.here .cl-me { display: flex; animation: cl-land .55s cubic-bezier(.2, 1.6, .4, 1) backwards; }
-.cl-row { display: flex; align-items: center; gap: .6rem; box-sizing: border-box; width: 100%; min-height: 52px; margin: 0; padding: 0 10px 0 58px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 500 .94rem/1.25 var(--mono); text-align: left; }
-button.cl-row { cursor: pointer; }
-.cl-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.cl-chev { flex: none; font-size: .8rem; color: var(--muted); }
-.cl-row[aria-expanded="true"] .cl-chev { transform: rotate(90deg); }
-.career-step.done .cl-row, .career-step.lit .cl-row { color: var(--text); font-weight: 700; }
-.career-step.cur .cl-row { min-height: 76px; color: var(--text); font-size: 1.25rem; font-weight: 700; }
-.career-step.cur.here .cl-row { color: var(--c); }
-.career-step.cur:first-child.here .cl-row { color: var(--text); }
-.career-step.cur .cl-name.long { font-size: 1.12rem; }
-.cl-panel { display: flex; align-items: flex-start; gap: .75rem; padding: 0 12px 12px 58px; animation: cl-drop .25s backwards; }
-.cl-exic { flex: none; margin-top: 9px; }
-.cl-exic svg { display: block; width: 18px; height: 18px; }
-.cl-pbody { flex: 1; min-width: 0; max-width: 320px; }
-.cl-kind { font-size: .75rem; line-height: 1.4; color: var(--muted); }
-.cl-what { font-size: .875rem; font-weight: 700; line-height: 1.45; color: var(--text); }
-.cl-gauge { height: 8px; margin: .5rem 0 .3rem; border-radius: 4px; background: var(--bg3); overflow: hidden; }
-.cl-gauge i { display: block; height: 100%; background: var(--c); }
-.cl-exam { padding: 0 10px 12px 58px; }
-.cl-wait { margin: 0 0 .5rem; font-size: .8rem; color: var(--muted); }
+/* Éclats de code des promotions et des montées de grade */
 .cl-party { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
 .cl-party::before { content: ""; position: absolute; inset: 0; background: var(--c); opacity: 0; animation: cl-flash .6s ease-out; }
 .cl-party span { position: absolute; left: 50%; top: 42%; opacity: 0; font: 800 1rem var(--mono); animation: cl-fly 1.3s cubic-bezier(.1, .7, .4, 1); }
 @keyframes cl-light { 0% { transform: rotate(45deg) scale(.4); } 45% { transform: rotate(225deg) scale(1.5); filter: brightness(1.8); } 100% { transform: rotate(225deg); } }
-@keyframes cl-wait { 50% { filter: brightness(1.8); transform: rotate(45deg) scale(1.3); } }
-@keyframes cl-land { from { transform: translateY(-60px) scale(1.7); opacity: 0; } }
-@keyframes cl-drop { from { transform: translateY(-8px); opacity: 0; } }
 @keyframes cl-flash { from { opacity: .45; } }
 @keyframes cl-fly { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.5) rotate(160deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .career-step .cl-d, .career-step .cl-me, .cl-panel { animation: none !important; } }
 
 .promo { position: fixed; left: 50%; top: 18%; z-index: 80; transform: translateX(-50%); min-width: 15rem; max-width: 90vw; padding: 1rem 1.4rem 1.1rem; border-radius: 14px; background: var(--bg2); border: 1px solid var(--nc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--nc) 18%, transparent), 0 20px 50px #000a; text-align: center; font-family: var(--mono); animation: promo-in .5s cubic-bezier(.2, 1.4, .4, 1) both; pointer-events: none; }
 .promo.out { animation: promo-out .35s ease-in both; }

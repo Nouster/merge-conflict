@@ -76,12 +76,3 @@ export const versionText = (v: Version) => `v${v.major}.${v.minor}.${v.patch}`;
 /** Anciens grades (0 Stagiaire … 6 Architecte) → grade de même nom dans l'échelle à 13 : personne ne redescend. */
 const LEGACY_TO_NEW = [0, 2, 3, 4, 5, 7, 9];
 export const legacyGrade = (oldIndex: number) => (oldIndex < 0 ? -1 : LEGACY_TO_NEW[Math.min(oldIndex, LEGACY_TO_NEW.length - 1)]);
-
-/**
- * #586 Position de la ligne de carrière : le grade atteint, plus la part du chemin vers le suivant.
- * Sous Stagiaire (index -1), la part se compte depuis la ligne « Sans grade » (position 0).
- */
-export function linePosition(index: number, next: { done: number; total: number } | null): number {
-  const part = next && next.total > 0 ? Math.max(0, Math.min(1, next.done / next.total)) : 0;
-  return Math.max(0, index) + (index >= LAST ? 0 : part);
-}
