@@ -154,7 +154,8 @@ test("Passer git init ne donne pas de grade : la carte vise Stagiaire, à 0/5", 
 
 test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --replay (#459)", async ({ page }) => {
   await noIntro(page);
-  await seedOnce(page, { [KEY]: { init: "done", tips: ["merge"] } });
+  // Sans bulle d'accueil : « première grille » arrive après 1,2 s et s'ajouterait aux bulles vues
+  await seedOnce(page, { [KEY]: { init: "done", tips: ["merge"], hintsOff: true } });
   await page.goto("./#/");
   await expect(page.locator(".how")).toHaveCount(0); // plus de bloc de règles sur l'accueil
   // #300 git help s'ouvre depuis le menu de l'avatar
