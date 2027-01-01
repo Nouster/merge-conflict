@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- feat: The privacy page now explains the anonymous daily totals that help improve grids and fix crashes, and nothing is counted if your browser asks not to be tracked
 - feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade
 - feat: Promotion exams now have their own music, "Chœur de minuit": a humming choir that grows as you find words, with or without the clock
 - fix: on a phone or tablet held sideways, the grid now sits on the left and the clue and keyboard on the right, instead of the grid shrinking to a thin strip

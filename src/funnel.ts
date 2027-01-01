@@ -11,22 +11,24 @@ const PENDING = IS_DEVELOP ? "merge-conflict:develop:funnel:v1" : "merge-conflic
 /** Le tutoriel vient d'être fini sur cette page (perdu au rechargement). */
 let sameVisit = false;
 
-const optedOut = () => {
+export const optedOut = () => {
   const n = navigator as Navigator & { globalPrivacyControl?: boolean };
   return n.globalPrivacyControl === true || n.doNotTrack === "1";
 };
 
 /** Un envoi sans suite : hors ligne ou serveur en panne, le point est perdu. */
-function count(step: "init_done" | "grid_same_visit" | "grid_later") {
+export function send(fn: string, body: object) {
   // Comme online.ts : aucune requête vers le vrai serveur depuis un navigateur piloté par les tests
   if (navigator.webdriver && !(window as { __MC_ONLINE__?: boolean }).__MC_ONLINE__) return;
-  void fetch(`${url}/rest/v1/rpc/count_step`, {
+  void fetch(`${url}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: { apikey: key, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_step: step }),
+    body: JSON.stringify(body),
     keepalive: true,
   }).catch(() => undefined);
 }
+
+const count = (step: "init_done" | "grid_same_visit" | "grid_later") => send("count_step", { p_step: step });
 
 /** À appeler quand git init est fini, avant de l'enregistrer : nouveaux joueurs seulement, jamais un --replay. */
 export function countInitDone() {

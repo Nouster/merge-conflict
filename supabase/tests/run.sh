@@ -17,6 +17,7 @@ psql -f tests/duels.test.sql
 psql -f tests/saves.test.sql
 psql -f tests/transfer.test.sql
 psql -f tests/funnel.test.sql
+psql -f tests/metrics.test.sql
 # grids.sql (généré depuis src/grids, #351) : valide et rejouable ; vidé ensuite pour ne pas gêner les tests ci-dessus
 psql -f grids.sql
 psql -f grids.sql

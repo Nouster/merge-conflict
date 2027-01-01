@@ -46,6 +46,7 @@ import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips } from "./tips";
 import { needsInit, loadOnboarding, markMet } from "./onboarding";
 import { countFirstGrid } from "./funnel";
+import { finishGrid, launchGrid, startMetrics } from "./metrics";
 import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
 import { countForExam, examRow, examWait } from "./examcard";
@@ -64,6 +65,7 @@ import { requestSync, saveCard, startSave } from "./saveui";
 const app = document.getElementById("app")!;
 applyPrefs();
 // #633 Barème v5 : les points et les achats du Setup d'un ancien barème repartent de zéro, avant toute synchro
+startMetrics(); // #805 mesures anonymes
 if (resetPointsOnce()) writeStoredSetup({ owned: {}, plugged: storedSetup().plugged });
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
@@ -394,8 +396,9 @@ function play(grid: Grid, ghost?: Ghost) {
   setHead(grid.id, grid.theme);
   markGridStart(grid.id, grid.theme); // #272 version de départ, pour « release vA → vB » à la fin
   countFirstGrid(); // #593
+  const metrics = launchGrid(grid.id, !!ghost); // #805
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
-  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true, restart: route }) });
+  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, metrics, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true, restart: route }) });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   // #493 Setup : cases, curseur et touches de la partie
@@ -437,6 +440,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r, ghost?.owner);
   countForExam(grid.id); // #550 après un examen refusé
+  finishGrid(grid.id, grid.level, !!duelCode); // #805
   void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
