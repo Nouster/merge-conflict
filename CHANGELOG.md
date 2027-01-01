@@ -7,6 +7,13 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Daily
 
 - feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade
+- fix: The Daily page now moves to the new day when the game stays open past midnight
+- fix: On tablets and phones held sideways, the keyboard arrow no longer covers "merge final"
+- fix: The hint about English answers now waits for your first real grid instead of hiding behind the tutorial
+- fix: A grid open in two tabs no longer loses the words found in one of them
+- fix: A refused final merge only announces the points it really takes
+- fix: On phones, long branch names now show in full on the home screen
+- fix: "Rejouer" looks the same in Stats as on the home screen, green and gold texts are easier to read, and unknown addresses lead back home
 - feat: The home screen now shows what is new in a card you can unfold, with a short demo of the main novelties
 - fix: On phones, the selected cell no longer slips under the keyboard when the clue takes one more line
 - feat: When a new version is ready, the game now says so in French with how much is new, then confirms the update with a link to the patch notes
