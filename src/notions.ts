@@ -7,10 +7,17 @@ const KEY = IS_DEVELOP ? "merge-conflict:develop:notions:v1" : "merge-conflict:n
 
 type Unlocked = Record<string, string[]>; // thème → mots débloqués
 
+// Le JSON n'est reparsé que s'il a changé : gradeState() interroge chaque fiche (environ 0,7 s à haut grade sinon).
+let parsed: { raw: string; all: Unlocked } | null = null;
+
 function read(): Unlocked {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "{}") as unknown;
-    return v && typeof v === "object" && !Array.isArray(v) ? (v as Unlocked) : {};
+    const raw = localStorage.getItem(KEY) ?? "{}";
+    if (parsed?.raw !== raw) {
+      const v = JSON.parse(raw) as unknown;
+      parsed = { raw, all: v && typeof v === "object" && !Array.isArray(v) ? (v as Unlocked) : {} };
+    }
+    return { ...parsed.all }; // copie : les appelants remplacent des thèmes
   } catch {
     return {};
   }
