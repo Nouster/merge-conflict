@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeSupabase, type FakeServer } from "./online-helpers";
 import { hops, watchHops } from "./paliers-parcours";
-import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, typeWord, langSeen } from "./helpers";
 
 // #174 Prise en main : tutoriel git init, bulles « hint: » en partie et git help
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -32,8 +32,8 @@ test("premier lancement : git init s'ouvre, Passer revient à l'accueil pour de 
   await page.goto("./#/");
   await expect(page).toHaveURL(/#\/init$/);
   await expect(page.locator(".topbar")).toContainText("main · git init");
-  await expect(bubble(page)).toContainText("hint: Tape le mot au clavier, puis commit pour le valider. Rien n'est vérifié avant.");
-  await expect(bubble(page)).toContainText("1/9");
+  await expect(bubble(page)).toHaveText("hint: Tape le mot, puis commit.");
+  await expect(bubble(page).getByRole("button")).toHaveCount(0);
   await expect(page.locator(".tip-ring")).toBeVisible();
   await page.getByRole("button", { name: "Passer" }).click();
   await expect(page).toHaveURL(/#\/$/);
@@ -54,163 +54,91 @@ test("un joueur qui a déjà de la progression n'est pas forcé à faire git ini
   await expect(page).toHaveURL(/#\/$/);
 });
 
-test("git init commencé par BRANCH : la bulle de croisement ne dévoile aucune réponse", async ({ page }) => {
-  await noIntro(page);
-  await page.goto("./#/init");
-  await expect(bubble(page)).toContainText("1/9");
-  await ok(page);
-  await page.locator(".clue-list li", { hasText: "Ligne de développement" }).click();
-  await commit(page, "BRANCH");
-  await expect(bubble(page)).toContainText("Les mots se croisent : le R de BRANCH est déjà en place dans 3↓.");
-  for (const answer of ["COMMIT", "GIT", "MERGE"]) await expect(bubble(page)).not.toContainText(answer);
-});
+const pick = (page: Page, clue: string) => page.locator(".clue-list li", { hasText: clue }).click();
+const hint = (page: Page, id: string) => page.locator(`.tip-bubble[data-tip="${id}"]`);
+const finished = (page: Page, n: number) =>
+  page.evaluate((count) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(Object.fromEntries(["git-1", "git-1b"].slice(0, count).map((id) => [id, { best: 900, stars: 2, plays: 1 }])))), n);
 
-test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
+test("git init : 3 bulles courtes qui partent avec le geste, puis la première grille sur l'accueil", async ({ page }) => {
   const server = await fakeSupabase(page);
   await noIntro(page);
-  await watchHops(page);
   await page.goto("./#/init");
-  await expect(bubble(page)).toContainText("1/9");
-  await ok(page);
+  await expect(bubble(page)).toHaveText("hint: Tape le mot, puis commit.");
+  await page.waitForTimeout(6500); // pas de minuterie dans git init
+  await expect(bubble(page)).toBeVisible();
   await commit(page, "COMMIT");
-  await expect(bubble(page)).toContainText("Les mots se croisent : le T de COMMIT est déjà en place dans 2↓.");
-  await expect(bubble(page)).toContainText("2/9");
-  await ok(page);
+  // 2e mot : aucune bulle, la lettre partagée pulse
+  await expect(page.locator(".cell.it-share")).toHaveCount(1);
+  await expect(bubble(page)).toHaveCount(0);
   await commit(page, "GIT");
-  await expect(bubble(page)).toContainText("fast-forward ×1,5");
-  await expect(bubble(page)).toContainText("3/9");
-  await ok(page);
-  await expect(bubble(page)).toContainText("Niveau 1 : les lettres fausses passent en rouge.");
-  await expect(bubble(page)).toContainText("4/9");
-  await ok(page);
+  await expect(bubble(page)).toHaveText("hint: Devine le mot doré avant la fin.");
+  await expect(page.locator(".cell.it-gold")).toHaveCount(4);
+  await page.getByRole("button", { name: /^merge final/ }).click();
+  await expect(bubble(page)).toHaveCount(0);
+  await expect(page.locator(".cell.it-gold")).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await commit(page, "BRANCH");
-  await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 debug ◆ par lettre. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus).");
-  await expect(bubble(page)).toContainText("5/9");
-  await expect(bubble(page).getByRole("button")).toHaveCount(0);
+  await expect(bubble(page)).toHaveText("hint: Bloqué ? Touche Debug ◆.");
   await page.getByRole("button", { name: "Debug ◆ : les aides" }).click();
   await expect(bubble(page)).toHaveCount(0);
-  await page.locator(".dbg-item", { hasText: "Lettre" }).click();
-  await expect(page.locator(".cell.revealed")).toHaveCount(1);
-  await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
-  await commit(page, "EAD"); // HEAD, sa première lettre révélée
-  // #732 avant le dernier mot : « merge final », tant qu'il reste quelque chose à deviner
-  await expect(bubble(page)).toContainText("Devine le mot caché dans les cases dorées avec « merge final » : jusqu'à 3 000 points. Plus il te manque de lettres, plus tu gagnes.");
-  await expect(bubble(page)).toContainText("6/9");
-  await ok(page);
-  // #487 puis la bulle désigne la pastille
-  await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +180"); // #671 × combo : HEAD, aidé d'une lettre, garde le ×3
-  await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée explose. Plus tu en relies, plus ça rapporte.");
-  await expect(bubble(page)).toContainText("7/9");
-  await expect(bubble(page)).not.toContainText("MERGE");
-  await commit(page, "EG");
-  await page.waitForTimeout(1500);
-  expect(await hops(page)).toEqual([]); // #742 la cascade du tutoriel ne change pas
-  await expect(bubble(page)).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await commit(page, "HEAD");
+  await page.waitForTimeout(800);
+  await expect(bubble(page)).toHaveCount(0); // 5e mot : la cascade fait le final
+  await commit(page, "MERGE"); // #818 le mot entier, M déjà en place
   await expect(page.locator(".cx-stamp")).toContainText("octopus merge");
-  await guessMystery(page, "INIT"); // la pull request s'est ouverte seule
+  await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
   await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card.locator(".mck.on")).toHaveCount(3);
-  await expect(card).toContainText("grille-finie");
-  await expect(card).toContainText("max-2-erreurs");
-  await expect(card).toContainText("merge-anticipe");
   await expect.poll(() => counted(server)).toEqual(["init_done"]); // #593
-  await expect(bubble(page)).toContainText("8/9");
+  await expect(bubble(page)).toHaveCount(0);
   await card.getByRole("button", { name: "Retour aux branches" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gg-init")).toContainText("git init ✓");
   // #213 la promotion passe d'abord, et attend « Continuer »
   const promo = page.getByRole("alertdialog");
-  await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
   await expect(promo).toContainText("BREAKING tu passes Stagiaire");
-  await expect(promo).toContainText("feat nouveau titre sur ton profil");
-  await expect(promo).toContainText("next Prochain : Alternant·e à 60 notions");
-  await expect(promo).toContainText("$ git tag carriere/v1.0.0");
   await expect(promo).toContainText("6 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE, HEAD et INIT.");
+  await page.waitForTimeout(2000);
   await expect(bubble(page)).toHaveCount(0);
-  await page.waitForTimeout(4000);
-  await expect(promo).toBeVisible();
-  await expect(promo.getByRole("button", { name: "Continuer" })).toBeFocused();
   await promo.getByRole("button", { name: "Continuer" }).click();
-  await expect(promo).toHaveCount(0);
-  await expect(page.locator(".appnav .ab-av.glow")).toHaveAccessibleName(/, Stagiaire v/);
-  const next = page.locator(".gg-exam");
-  await expect(next).toHaveText("Examen Alternant·e6/60");
-  await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
-  // La dernière bulle suit la promotion, au-dessus du commit initial : les branches restent visibles
-  await expect(bubble(page)).toContainText("Voici tes branches. Commence par Git ou choisis la tienne : chaque notion débloquée te fait monter en grade.");
-  await expect(bubble(page)).toContainText("9/9");
-  const tipBox = (await bubble(page).boundingBox())!;
-  const initBox = (await page.locator(".gg-init").boundingBox())!;
-  expect(tipBox.y + tipBox.height).toBeLessThanOrEqual(initBox.y);
-  // La dernière bulle se ferme sans lancer de grille : le joueur reste devant les branches
-  await bubble(page).getByRole("button", { name: "Compris" }).click();
-  await expect(bubble(page)).toHaveCount(0);
-  await expect(page).toHaveURL(/#\/$/);
-  // le tutoriel n'est jamais rejoué de lui-même, et ses bulles ne reviennent pas en partie
+  await expect(bubble(page)).toHaveText("hint: Ta première grille est ici.");
+  await expect(bubble(page)).toHaveCount(0, { timeout: 10_000 });
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");
-  expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit"]));
-  // #213 les 6 notions sont de vraies fiches Git, et la promotion ne revient pas
+  expect(s.tips.sort()).toEqual(["commit", "jetons", "merge", "premiere-grille"]);
   const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
   expect(notions.git.sort()).toEqual(["BRANCH", "COMMIT", "GIT", "HEAD", "INIT", "MERGE"]);
+});
+
+test("git init sans merge final anticipé : le dernier mot se tape aussi avec les seules lettres manquantes", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/init");
+  for (const word of ["COMMIT", "GIT", "BRANCH", "HEAD", "ERGE"]) await commit(page, word);
+  await expect(page.locator(".clue-list li.done")).toHaveCount(5);
+  await expect(page.locator(".cell.wrong")).toHaveCount(0);
+});
+
+test("accueil : le profil après 1 grille, l'onglet Notions après 2, une bulle par visite", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done", tips: ["menu"] } });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await page.waitForTimeout(800);
-  await expect(page.getByRole("alertdialog")).toHaveCount(0);
-  await expect(page.locator(".promo")).toHaveCount(0);
-  await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Stagiaire v/);
-  await expect(bubble(page)).toHaveCount(0);
-  // #590 la bulle de l'avatar attend le retour d'une première grille finie, une seule fois
-  await page.evaluate(() => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "git-1": { best: 900, stars: 2, plays: 1 } })));
+  await finished(page, 2);
   await page.reload();
-  await expect(bubble(page)).toHaveText(/hint: git help, ton profil et tes réglages sont dans ce menu\./);
+  await expect(bubble(page)).toHaveText("hint: Ton profil est ici, touche-le.");
+  await page.waitForTimeout(1500);
+  await expect(hint(page, "onglet-notions")).toHaveCount(0);
+  await page.locator(".appnav .ab-av").click(); // le geste ferme la bulle
+  await expect(bubble(page)).toHaveCount(0);
   await page.reload();
-  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(bubble(page)).toHaveText("hint: Tes fiches sont dans Notions.");
+  await page.locator('.tabbar a[href="#/notions"]').click();
   await expect(bubble(page)).toHaveCount(0);
-});
-
-test("#487 GIT en dernier : la cascade annonce une seule liaison, après l'avoir laissée jouer", async ({ page }) => {
-  await noIntro(page);
-  await page.goto("./#/init");
-  await ok(page);
-  await commit(page, "COMMIT");
-  await ok(page);
-  const pick = (clue: string) => page.locator(".clue-list li", { hasText: clue }).click();
-  await pick("Ligne de développement");
-  await commit(page, "BRANCH");
-  // la bulle combo attend la fin de la cascade : absente tant que la case partagée n'a pas explosé
-  await pick("Pointeur vers");
-  await commit(page, "HEAD");
-  await pick("Réunir deux branches");
-  await commit(page, "EG");
-  await ok(page); // #732 la bulle « merge final » passe avant
-  await expect(bubble(page)).toContainText("Ce mot relie 1 mot déjà trouvé : commite, et la case partagée explose.");
-  await expect(bubble(page)).toContainText("7/9");
-});
-
-test("#487 la bulle combo attend la fin de la première cascade", async ({ page }) => {
-  await noIntro(page);
-  await page.goto("./#/init");
-  await ok(page);
-  await commit(page, "COMMIT");
-  await ok(page);
-  await commit(page, "GIT");
-  await page.waitForTimeout(500);
+  await page.goto("./#/");
+  await page.waitForTimeout(2500);
   await expect(bubble(page)).toHaveCount(0);
-  await expect(bubble(page)).toContainText("fast-forward ×1,5");
-});
-
-test("#487 animations réduites : la bulle cascade parle de bonus, sans explosion", async ({ page }) => {
-  await noIntro(page);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("./#/init");
-  await ok(page);
-  for (const word of ["COMMIT", "GIT", "BRANCH", "HEAD"]) await commit(page, word);
-  await ok(page); // #732 la bulle « merge final » passe avant
-  await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée donne un bonus.");
-  await commit(page, "EG");
-  await expect(page.locator(".cx-stamp.still")).toContainText("octopus merge");
 });
 
 test("Passer git init ne donne pas de grade : la carte vise Stagiaire, à 0/5", async ({ page }) => {
@@ -249,14 +177,14 @@ test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --
   await theme("Revoir").click();
   await expect(term.locator(".gx-chip")).toHaveText(["merge final"]); // seulement les bulles déjà vues
   await term.locator(".gx-chip").click();
-  await expect(term.locator(".gx-bub")).toContainText("hint: Devine le mot caché dans les cases dorées");
+  await expect(term.locator(".gx-bub")).toContainText("hint: Devine le mot doré avant la fin.");
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);
   await help();
   await theme("Revoir").click();
   await page.getByRole("button", { name: "$ git init --replay" }).click();
   await expect(page).toHaveURL(/#\/init$/);
-  await expect(bubble(page)).toContainText("1/9");
+  await expect(bubble(page)).toContainText("Tape le mot");
 });
 
 test("git help : animations réduites, l'escalier est plein tout de suite (#459)", async ({ page }) => {
@@ -273,10 +201,10 @@ test("git help : animations réduites, l'escalier est plein tout de suite (#459)
 test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque l'entrée de git help comme nouvelle", async ({ page }) => {
   await noIntro(page);
   await seedOnce(page, { [KEY]: { init: "done" } });
+  await langSeen(page);
   const g2 = loadGrid("poo", 2);
   await open(page, g2);
-  await expect(bubble(page)).toContainText("Niveau 2 : définitions détournées.");
-  await ok(page);
+  await expect(bubble(page)).toHaveText("hint: Niveau 2 : définitions piégées.");
   // #300 le point de nouveauté passe sur l'avatar et sur l'entrée git help du menu
   await expect(page.locator(".topbar .ab-av .ab-dot")).toBeVisible();
   await expect(page.locator(".topbar .ab-av")).toHaveAttribute("aria-label", /nouveauté dans git help/);
@@ -294,21 +222,30 @@ test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque
   await expect(bubble(page)).toHaveCount(0);
 });
 
-test("en vraie partie : le premier conflit au niveau 1 montre sa bulle, une seule fois", async ({ page }) => {
+test("en vraie partie : un mot faux n'ouvre plus de bulle", async ({ page }) => {
   await noIntro(page);
   await seedOnce(page, { [KEY]: { init: "skipped" } });
   const g1 = loadGrid("poo", 1);
-  const [w0, w1] = ordered(g1);
+  const [w0] = ordered(g1);
   await open(page, g1);
   await typeWord(page, g1, w0, "Z".repeat(w0.answer.length));
   await page.keyboard.press("Enter");
-  await expect(bubble(page)).toContainText("Niveau 1 : les lettres fausses passent en rouge.");
-  await ok(page);
-  await typeWord(page, g1, w1, "Z".repeat(w1.answer.length));
-  await page.keyboard.press("Enter");
   await page.waitForTimeout(600);
   await expect(bubble(page)).toHaveCount(0);
-  await solveWord(page, g1, w0);
+});
+
+test("#818 niveau 3 et linter : leur bulle, une seule fois", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done" } });
+  const g3 = loadGrid("poo", 3);
+  await langSeen(page);
+  await open(page, g3);
+  await expect(bubble(page)).toHaveText("hint: Niveau 3 : définitions en code.");
+  await expect(bubble(page)).toHaveCount(0, { timeout: 8000 });
+  await page.keyboard.type("Z");
+  await page.getByRole("button", { name: "Debug ◆ : les aides" }).click();
+  await page.locator(".dbg-item", { hasText: "Linter" }).click();
+  await expect(bubble(page)).toHaveText("hint: Le linter ne casse pas le combo.");
 });
 
 test("Réglages : Bulles d'aide en partie coupées, plus aucune bulle (#300)", async ({ page }) => {
@@ -324,19 +261,6 @@ test("Réglages : Bulles d'aide en partie coupées, plus aucune bulle (#300)", a
   await open(page, loadGrid("poo", 2));
   await page.waitForTimeout(600);
   await expect(bubble(page)).toHaveCount(0);
-});
-
-test("#459 première notion débloquée : sa bulle, une seule fois", async ({ page }) => {
-  await noIntro(page);
-  await seedOnce(page, { [KEY]: { init: "skipped" } });
-  const g1 = loadGrid("poo", 1);
-  const [w0, w1] = ordered(g1);
-  await open(page, g1);
-  await solveWord(page, g1, w0);
-  await expect(bubble(page)).toContainText("Première notion débloquée !");
-  await ok(page);
-  await solveWord(page, g1, w1);
-  await expect(page.locator('.tip-bubble[data-tip="notion"]')).toHaveCount(0);
 });
 
 test("compteur anonyme (#593) : la première grille compte une fois, au bon moment", async ({ page }) => {
