@@ -284,7 +284,7 @@ export function settingsPage(): HTMLElement {
 /** Réglages : ce qui concerne le jeu lui-même (nouveautés, confidentialité). */
 function aboutCard() {
   const row = (href: string, label: string, right = "") => h("a", { class: "pf-link", href }, h("span", {}, label), h("small", {}, right, " ›"));
-  return card("apropos", "[à propos]", row("#/patch-notes", "Patch notes", latestVersion() ?? ""), row("./confidentialite.html", "Confidentialité"));
+  return card("apropos", "[à propos]", row("#/patch-notes", "Patch notes", latestVersion() ?? ""), row("./confidentialite.html", "Confidentialité"), h("p", { class: "muted small pf-credit" }, "Chœur des examens : FluidR3 SoundFont, © Frank Wen, licence MIT."));
 }
 
 /** Interrupteur accessible (role="switch"). */

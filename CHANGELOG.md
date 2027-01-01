@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- feat: Promotion exams now have their own music, "Chœur de minuit": a humming choir that grows as you find words, with or without the clock
 - fix: The Daily page now moves to the new day when the game stays open past midnight
 - fix: On tablets and phones held sideways, the keyboard arrow no longer covers "merge final"
 - fix: The hint about English answers now waits for your first real grid instead of hiding behind the tutorial
