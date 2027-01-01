@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- fix: Finding a word no longer freezes the game for a moment once you have discovered many notions
 - feat: The home screen now shows what is new in a card you can unfold, with a short demo of the main novelties
 - fix: On phones, the selected cell no longer slips under the keyboard when the clue takes one more line
 - feat: When a new version is ready, the game now says so in French with how much is new, then confirms the update with a link to the patch notes
