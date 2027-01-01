@@ -33,9 +33,12 @@ export function examMusicJourneys() {
     await silent(page);
   });
 
-  test("examen chronométré : la musique joue ; quitter et couper l'ambiance l'arrêtent", async ({ page }) => {
+  test("examen chronométré : la musique joue ; le bouton 🔊 la coupe, quitter l'arrête", async ({ page }) => {
     await open(page, 3);
     await playing(page);
+    await page.getByRole("button", { name: "Couper le son" }).click();
+    expect(await page.evaluate(() => (window as unknown as { __mcSound: { muted: boolean } }).__mcSound.muted)).toBe(true);
+    await page.getByRole("button", { name: "Remettre le son" }).click();
     await page.goto("./#/");
     await silent(page);
     await page.goto("./#/examen");
