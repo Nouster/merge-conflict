@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Daily
 
+- feat: Your career line now sits in the top bar of the Branches, Daily, Notions and Setup pages, with your avatar on the grade you hold; the notions you win fly into it, and when a promotion exam opens its boss bursts out of the line and becomes an "Examen" button
 - feat: The privacy page now explains the anonymous daily totals that help improve grids and fix crashes, and nothing is counted if your browser asks not to be tracked
 - feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade
 - feat: Promotion exams now have their own music, "Chœur de minuit": a humming choir that grows as you find words, with or without the clock

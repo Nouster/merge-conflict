@@ -36,7 +36,8 @@ import "./xp.css";
 import { ensureGradeSeen, gradeState, markGridStart, takeGridNotions, takeVersionBump } from "./grades";
 import { clearGridSave, currentRefusals, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, loadGridSave, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage } from "./profile";
-import { closeProfileMenu, homeBar, screenBar } from "./appbar";
+import { closeProfileMenu, screenBar } from "./appbar";
+import { careerBar, endCareer } from "./careerbar";
 import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
@@ -106,6 +107,7 @@ function route() {
   dropTrackToast();
   leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
+  endCareer(); // #810 ni les notions en vol ou le réveil du boss
   if (!keepsAfter(location.hash)) forgetAfter(); // #690 une grille ouverte ou l'accueil : plus rien n'attend
   // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)(?:\/(\d+))?$/);
@@ -122,7 +124,7 @@ function route() {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
     const page = setupPage(); // d'abord la page : ce qui est à portée devient connu, l'onglet perd son point
-    app.replaceChildren(screenBar("Setup", muteButton(), null), tabBar("#/setup"), page);
+    app.replaceChildren(careerBar(muteButton()), tabBar("#/setup"), page);
   }
   else if (SCREENS[location.hash]) {
     // #300 Profil, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
@@ -303,7 +305,7 @@ function home() {
   // #693 Des notions gagnées depuis la dernière visite : l'icône saute une fois
   const tabs = tabBar("#/", { hop: notionsWas !== null && gradeState().unlocked > notionsWas, again: () => map.arrive() });
   app.replaceChildren(
-    homeBar(muteButton()), // #239 #300 barre façon app : son et profil
+    careerBar(muteButton()), // #239 #810 barre façon app : la carrière, l'avatar et le son
     tabs,
     h(
       "main",
@@ -355,7 +357,7 @@ function daily() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Daily · Merge Conflict`;
   menuMusic();
   markDailySeen();
-  app.replaceChildren(screenBar("Daily", muteButton(), null), tabBar("#/daily"), dailyPage());
+  app.replaceChildren(careerBar(muteButton()), tabBar("#/daily"), dailyPage());
 }
 
 /** #748 La grille du jour d'une des 3 technos proposées : elle compte pour le jour où elle a été ouverte. */
@@ -388,7 +390,7 @@ function playDaily(techno: string) {
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
   menuMusic();
-  app.replaceChildren(screenBar("Notions", muteButton(), null), tabBar("#/notions"), notionsPage());
+  app.replaceChildren(careerBar(muteButton()), tabBar("#/notions"), notionsPage());
 }
 
 function play(grid: Grid, ghost?: Ghost) {

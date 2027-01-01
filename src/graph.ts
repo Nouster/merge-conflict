@@ -143,7 +143,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       card.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
     });
   }
-  if (anim && won.length) later(start + 620, () => exam?.fill(el.querySelector("[data-won] .gg-o")));
+  if (anim && won.length) later(start + 620, () => exam?.fill());
 
   /** Une carte : la grille choisie, ce qu'il reste à y gagner, le bouton. */
   function card(exam: ExamLine | null) {

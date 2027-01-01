@@ -89,7 +89,7 @@ export function saveJourneys(phone: boolean) {
       await page.reload();
       await expect(barButton(page)).toHaveCount(0);
       expect(save.rev).toBe(1);
-      await page.locator(".ab-me").click();
+      await page.locator(".appnav .ab-av").click();
       await expect(page.getByRole("menuitem").first()).toHaveText(/✓ Progression sauvegardée\s*up to date/);
     });
 
@@ -121,7 +121,7 @@ export function saveJourneys(phone: boolean) {
     await expect(page.locator(".sv-toast")).toHaveCount(0); // rien sur l'écran de fin
     await end.getByRole("link", { name: "Retour aux branches" }).click();
     await expect(page.locator(".sv-toast")).toHaveText("Hors ligne · envoi au retour du réseau");
-    await page.locator(".ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/↑ 1 grille à envoyer/);
     await page.keyboard.press("Escape");
     save.down = false;
@@ -145,7 +145,7 @@ export function saveJourneys(phone: boolean) {
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
     expect(save.data).toMatchObject({ schema: 9, history });
-    await page.locator(".ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
   });
 
@@ -198,7 +198,7 @@ export function saveJourneys(phone: boolean) {
     await seed(page, 3, { linked: true });
     await page.goto("./");
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("merge-conflict:sync:v1") ?? "{}").outdated === true);
-    await page.locator(".ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/Mets le jeu à jour pour sauvegarder/);
     expect(save).toMatchObject({ rev: 4, data: { schema: 99 } });
   });

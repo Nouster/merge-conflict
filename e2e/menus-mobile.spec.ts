@@ -8,7 +8,7 @@ test("menu de l'avatar : 6 entrées de 48 px dans l'écran, chaque écran sans d
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   await expect(page.locator(".helpbtn")).toHaveCount(0);
-  await page.locator(".appnav .ab-me").tap();
+  await page.locator(".appnav .ab-av").tap();
   const menu = page.getByRole("menu");
   await expect(menu.getByRole("menuitem")).toHaveCount(6);
   await page.waitForTimeout(300);
@@ -17,7 +17,7 @@ test("menu de l'avatar : 6 entrées de 48 px dans l'écran, chaque écran sans d
   for (const it of await menu.getByRole("menuitem").all()) expect((await it.boundingBox())!.height).toBeGreaterThanOrEqual(48);
   await page.keyboard.press("Escape");
   for (const [name, title] of [["Mon profil", "Profil"], [/^Stats/, "Stats"], ["Réglages", "Réglages"]] as const) {
-    await page.locator(".appnav .ab-av, .appnav .ab-me").first().tap();
+    await page.locator(".appnav .ab-av").first().tap();
     await page.getByRole("menuitem", { name }).tap();
     await expect(page.locator(".appnav .nav-t")).toHaveText(title);
     await noOverflow(page);

@@ -61,7 +61,7 @@ export function setupTests() {
   test("chaque emplacement s'ouvre depuis la carte mère, Git est branché partout", async ({ page }) => {
     await seed(page, { "progress:v1": records(1000) });
     await page.goto("./#/setup");
-    await expect(page.locator(".nav-t")).toHaveText("Setup");
+    await expect(page.locator(".appnav .cb-line")).toBeVisible();
     await expect(page.locator(".su-wallet")).toContainText("points à dépenser ›");
     for (const [name, chipName] of [["Grille", "Light"], ["Clavier", "Membrane"], ["Combo", "Flamme"], ["Curseur", "Bloc"], ["Push", "Commits"], ["Merge", "Branches"], ["Cascade", "Étincelles"], ["Décor", "Circuit"]]) {
       await part(page, name).click();
@@ -359,7 +359,7 @@ export function setupTests() {
   test("menu de l'avatar à 6 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
     await seed(page, {});
     await page.goto("./#/");
-    await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
+    await page.locator(".appnav .ab-av").first().click();
     await expect(page.getByRole("menuitem")).toHaveCount(6);
     await expect(page.getByRole("menuitem", { name: /Notions|Patch notes|Setup/ })).toHaveCount(0);
     await page.getByRole("menuitem", { name: "Réglages" }).click();

@@ -79,7 +79,7 @@ export function wonWorldJourneys() {
     await expect(page.getByRole("radio", { name: "Réseau" })).toBeFocused();
     await expect(worn(".ab-av")).toHaveAttribute("data-look", "reseau"); // sans changer d'écran
     await page.goto("./#/");
-    await expect(page.locator(".ab-me .lk canvas")).toBeVisible();
+    await expect(page.locator(".ab-av .lk canvas")).toBeVisible();
     await page.goto("./#/profil");
     await page.getByRole("radio", { name: "Aucun" }).click();
     await page.getByRole("button", { name: "Retirer" }).click();

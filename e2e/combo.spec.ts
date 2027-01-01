@@ -151,7 +151,7 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
 test("la règle est expliquée dans git help", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
+  await page.locator(".appnav .ab-av").click(); // #300 git help est dans le menu de l'avatar
   await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(page.locator("#gh-jouer")).toContainText("des mots justes d'affilée valent plus");
   await expect(page.locator(".gx-s")).toHaveText(["×1", "×1,5", "×2", "×2,5", "×3"]);

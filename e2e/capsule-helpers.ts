@@ -12,14 +12,15 @@ export const screens: [string, (page: Page) => Promise<unknown>, string][] = [
 
 export const skipIntro = (page: Page) => page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
 
-/** Une capsule de 48 px, à 12 px du bord droit, avec le son, un trait et le profil. */
+/** Une capsule de 48 px, à 12 px du bord droit, avec le son, un trait et le profil ; sur la ligne de carrière (#810), le son seul. */
 export async function checkCapsule(page: Page, barSel: string) {
   const bar = page.locator(barSel);
   const cap = bar.locator(".ab-cap");
   await expect(cap).toHaveCount(1);
   await expect(cap.locator(":scope > .mutebtn")).toHaveCount(1);
-  await expect(cap.locator(":scope > .ab-sep")).toHaveCount(1);
-  await expect(cap.locator(":scope > .ab-av, :scope > .ab-me")).toHaveCount(1);
+  const line = barSel === ".appnav";
+  await expect(cap.locator(":scope > .ab-sep")).toHaveCount(line ? 0 : 1);
+  await expect((line ? bar.locator(".cb-line") : cap).locator(":scope > .ab-av")).toHaveCount(1);
   await expect(bar.locator(".mutebtn")).toHaveCount(1);
   const c = (await cap.boundingBox())!;
   const b = (await bar.boundingBox())!;
@@ -28,7 +29,7 @@ export async function checkCapsule(page: Page, barSel: string) {
   const m = (await cap.locator(".mutebtn").boundingBox())!;
   expect(Math.round(m.width)).toBe(44);
   expect(Math.round(m.height)).toBe(44);
-  const p = (await cap.locator(".ab-av, .ab-me").boundingBox())!;
+  const p = (await bar.locator(".ab-av").boundingBox())!;
   expect(p.height).toBeGreaterThanOrEqual(44);
   expect(await cap.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).not.toBe("0px");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

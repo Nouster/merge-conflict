@@ -214,7 +214,7 @@ export function secondDevice(phone: boolean) {
     await fakeSupabase(page, { save: { rev: 0 }, runs: { duel: { opponents } } });
     await seed(page, 3, { linked: true });
     await page.goto("./");
-    await page.locator(".ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await page.getByRole("menuitem", { name: "Classement" }).click();
     const kira = page.getByRole("button", { name: "kira#4242, compte vérifié, 3 victoires, 2 défaites" });
     await expect(kira).toContainText("✓ Verified");

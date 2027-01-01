@@ -198,7 +198,7 @@ button.su-cpu { padding: 0; cursor: pointer; color: #e6edf3; font: inherit; flex
 @media (min-width: 700px) { [data-uni="os98"] .side { padding: 12px 14px; } }
 :is([data-uni="prod"], [data-uni="zero"], [data-uni="kernel"]) .appnav { background: var(--bg2); } :is([data-cells="prod"], [data-cells="zero"], [data-cells="kernel"]) .cell.fx-skip { animation: none; }
 [data-uni="os98"] .appnav { background: #c0c0c0; box-shadow: var(--up); border: 0; }
-[data-uni="os98"] .appnav :is(a, button):not(.nav-b) { background-color: #c0c0c0; color: #000; border-color: #808080; } [data-uni="os98"] .appnav .ab-rank { color: #00591c; border-color: #00591c; background: #fff; }
+[data-uni="os98"] .appnav :is(a, button):not(.nav-b) { background-color: #c0c0c0; color: #000; border-color: #808080; }
 /* l'accueil et les fenêtres : gris ; le graphe git et les conseils gardent leur console noire */
 [data-uni="os98"] :is(main.home:not(.setup), dialog.end, dialog.lb, .fiche-panel, .ab-menu) { --bg: #c0c0c0; background: #c0c0c0; color: #000; box-shadow: var(--up); border: 0; }
 [data-uni="os98"] main.home:not(.setup) { margin-block: 14px; }
