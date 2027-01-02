@@ -203,6 +203,9 @@ test("#521 site de test, session expirée : rouvrir le jeu montre la connexion a
   access.close();
 });
 
+const latest = readFileSync("CHANGELOG.md", "utf8").match(/^## (.+?) · .+\n+- /m)?.[1];
+const hasNewsCard = (JSON.parse(readFileSync("content/nouveautes.json", "utf8")) as { version: string }[]).some((e) => e.version === latest);
+
 /** « Déploie » une version qui apporte ces lignes de patch note. */
 const deployNotes = (kind: "feat" | "fix", n: number) => {
   const added = Array.from({ length: n }, (_, i) => `{"kind":"${kind}","text":"Test line ${i}"},`).join("");
@@ -237,9 +240,12 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
     expect(box.x).toBeGreaterThan(text.x + text.width); // sur la même ligne que le texte
     expect(Math.abs(box.y + box.height / 2 - (text.y + text.height / 2))).toBeLessThan(24);
     await link.click();
-    // #788 Sur l'accueil, la carte des nouveautés se déplie au lieu d'ouvrir les patch notes
-    await expect(page.locator(".wn-head")).toHaveAttribute("aria-expanded", "true");
-    await expect(page).not.toHaveURL(/#\/patch-notes$/);
+    // #788 Sur l'accueil, la carte des nouveautés se déplie au lieu d'ouvrir les patch notes ;
+    // sans lignes en français pour la dernière version (section « Upcoming »), pas de carte : le lien y mène
+    if (hasNewsCard) {
+      await expect(page.locator(".wn-head")).toHaveAttribute("aria-expanded", "true");
+      await expect(page).not.toHaveURL(/#\/patch-notes$/);
+    } else await expect(page).toHaveURL(/#\/patch-notes$/);
     await expect(bar).toHaveCount(0);
     await page.reload();
     await expect(page.locator("#app > *").first()).toBeVisible();
