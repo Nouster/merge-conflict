@@ -4,7 +4,7 @@ import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 
-// #118 Bandeau « Your branch is behind 'origin/main' » quand une nouvelle version est déployée.
+// #118 #784 Bandeau « Mise à jour du jeu » quand une nouvelle version est déployée.
 // Le site est servi depuis une copie de dist/ qu'on modifie pendant le test, pour « déployer » une version.
 test.use({ serviceWorkers: "allow" });
 
@@ -59,7 +59,9 @@ test("nouvelle version : bandeau hors partie, git pull recharge sur la nouvelle 
   appendFileSync(join(dir, "sw.js"), "\n// v2\n");
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
   const bar = page.locator(".update-bar");
-  await expect(bar).toContainText("Your branch is behind 'origin/main' by 1 commit.");
+  await expect(bar).toContainText("Mise à jour du jeu");
+  await expect(bar.locator(".upd-bits i")).toHaveCount(5);
+  await expect(bar.locator(".upd-plus")).toHaveCount(0); // aucune ligne en plus : pas de nombre
 
   // #414 Jamais pendant une partie, quelle que soit la grille : le bandeau couvrirait le clavier
   for (const game of ["#/poo/1", "#/poo/1/2", "#/init"]) {
@@ -73,7 +75,9 @@ test("nouvelle version : bandeau hors partie, git pull recharge sur la nouvelle 
   await bar.getByRole("button", { name: "git pull" }).click();
   await page.waitForEvent("load");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".update-bar")).toHaveCount(0);
+  await expect(bar).toContainText("Jeu à jour");
+  await expect(bar.getByRole("link")).toHaveCount(0); // rien à compter : pas de lien
+  await expect(bar).toHaveCount(0, { timeout: 10_000 });
   const waiting = await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())!.waiting));
   expect(waiting).toBe(false);
 });
@@ -101,7 +105,7 @@ test("#392 page de la version d'avant encore dans le cache HTTP : git pull ouvre
   await expect(page.locator(`script[src*="${next}"]`)).toHaveCount(1);
 });
 
-test("git pull déjà fait dans un autre onglet : celui resté ouvert recharge au lieu de rester sur « Updating »", async ({ page, context }) => {
+test("git pull déjà fait dans un autre onglet : celui resté ouvert recharge aussi", async ({ page, context }) => {
   await seedHome(page);
   await page.goto(base);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
@@ -125,7 +129,7 @@ test("git pull déjà fait dans un autre onglet : celui resté ouvert recharge a
   await page.locator(".update-bar").getByRole("button", { name: "git pull" }).click();
   await reloaded;
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".update-bar")).toHaveCount(0);
+  await expect(page.locator(".update-bar")).toContainText("Jeu à jour");
 });
 
 /** « Déploie » une version dont le script principal n'est pas encore là : l'hébergeur renvoie la page du jeu à sa place (200). */
@@ -197,4 +201,63 @@ test("#521 site de test, session expirée : rouvrir le jeu montre la connexion a
   await page.reload();
   await expect(page.getByRole("heading", { name: "Connexion" })).toBeVisible();
   access.close();
+});
+
+/** « Déploie » une version qui apporte ces lignes de patch note. */
+const deployNotes = (kind: "feat" | "fix", n: number) => {
+  const added = Array.from({ length: n }, (_, i) => `{"kind":"${kind}","text":"Test line ${i}"},`).join("");
+  const sw = readFileSync(join(dir, "sw.js"), "utf8");
+  writeFileSync(join(dir, "sw.js"), sw.replace("const NOTES = [", `const NOTES = [${added}`));
+};
+
+for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["téléphone 360 px", { width: 360, height: 740 }]] as const) {
+  test(`#784 ${name} : le nombre de nouveautés, puis « Jeu à jour » une seule fois, avec le lien vers les patch notes`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await seedHome(page);
+    await page.goto(base);
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+    deployNotes("feat", 7);
+    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
+    const bar = page.locator(".update-bar");
+    await expect(bar.locator(".upd-plus")).toHaveText("+7 nouveautés");
+    const oneLine = (selector: string) => bar.locator(selector).evaluate((el) => el.getBoundingClientRect().height);
+    expect(await oneLine("strong")).toBeLessThan(30);
+    expect(await oneLine(".upd-plus")).toBeLessThan(30);
+    const button = bar.getByRole("button", { name: "git pull" });
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+
+    const reloaded = page.waitForEvent("load");
+    await button.click();
+    await reloaded;
+    await expect(bar).toContainText("Jeu à jour");
+    await expect(bar.locator(".upd-plus")).toHaveText("+7 nouveautés");
+    const link = bar.getByRole("link", { name: "Voir →" });
+    const [text, box] = [(await bar.locator("strong").boundingBox())!, (await link.boundingBox())!];
+    expect(box.height).toBeGreaterThanOrEqual(48);
+    expect(box.x).toBeGreaterThan(text.x + text.width); // sur la même ligne que le texte
+    expect(Math.abs(box.y + box.height / 2 - (text.y + text.height / 2))).toBeLessThan(24);
+    await link.click();
+    // #788 Sur l'accueil, la carte des nouveautés se déplie au lieu d'ouvrir les patch notes
+    await expect(page.locator(".wn-head")).toHaveAttribute("aria-expanded", "true");
+    await expect(page).not.toHaveURL(/#\/patch-notes$/);
+    await expect(bar).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator("#app > *").first()).toBeVisible();
+    await expect(bar).toHaveCount(0);
+  });
+}
+
+test("#784 que des corrections, mouvement réduit : le nombre de corrections, puis la mise à jour", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seedHome(page);
+  await page.goto(base);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  deployNotes("fix", 4);
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
+  const bar = page.locator(".update-bar");
+  await expect(bar.locator(".upd-plus")).toHaveText("4 corrections");
+  const reloaded = page.waitForEvent("load");
+  await bar.getByRole("button", { name: "git pull" }).click();
+  await reloaded;
+  await expect(bar).toContainText("Jeu à jour4 corrections");
 });

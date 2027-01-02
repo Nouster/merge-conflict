@@ -2,32 +2,32 @@
 // Les règles et la fabrication des grilles sont dans examcore.ts ; le bouton ★, l'attente et la consigne dans examcard.ts.
 import CODE from "../content/examens.json";
 import { sound } from "./audio";
-import { button } from "./button";
 import { ALL_GRIDS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { stepToPlay } from "./graph";
 import { homeTile } from "./hometile";
-import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
-import { RETRY_NEED, badge, checkLine, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
+import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, retryNeed, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
+import { badge, examBranch, examDialog, examPause, examWait, waitBar } from "./examcard";
+import { fillLayer, layerOf, urgency } from "./examtrackcore";
 import { openFiche } from "./fiche";
+import { showExamPass } from "./exampass";
+import { PASS_WAIT } from "./exampasscore";
 import { vibrate } from "./fx";
 import { Game } from "./game";
-import { GRADES, gradeState, passExam, showPromotion } from "./grades";
-import { fmtMmss, hash32, rng, shuffle } from "./hotfixcore";
+import { GRADES, gradeState, passExam } from "./grades";
+import { fmtMmss, hash32, rng, shuffle } from "./gridgen";
 import { isNotionFound } from "./notions";
 import { octicon } from "./octicons";
+import { CROSSFADE } from "./musiccore";
 import { progressKey, type GameSave } from "./savecore";
 import { clearGridSave, currentRefusals, examSaveId, getHead, loadGridSave, loadProgress, saveGridState, saveRefusals } from "./storage";
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
-import { showWonWorld } from "./wonscreen";
-import { wonAt } from "./setupkit";
 import { afterExam, keepAfter } from "./examafter";
 import { switchButton } from "./examnext";
 
-/** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
+/** Temps de voir la dernière erreur avant la carte de refus (ms). */
 const LOSE_WAIT = 1100;
-const WIN_WAIT = 900;
 const COUNT_STEP = 650;
 /** Dernières secondes : le chrono passe au rouge et bat. */
 const HOT = 10;
@@ -117,16 +117,15 @@ export class ExamRun {
     };
     this.game = new Game(shown, () => {}, {
       branch: examBranch(i),
-      tokens: 0,
       clock: this.clock,
       ring: this.ring,
-      exam: {
-        abort: () => this.lose("abandonné"),
-        check: kind === "all" ? "all" : kind === "blind" || kind === "bug" ? "word" : "letter",
-        // toujours le même ordre pour une grille : une reprise ne rebat pas les définitions
-        order: kind === "arch" ? shuffle(words.map((_, k) => k), rng(hash32(words.map((w) => w.answer).join()))) : undefined,
-        prefill: kind === "bug" ? words.map((w) => w.bad ?? "") : undefined,
-      },
+      rule: { icon: this.rule.icon, name: this.rule.name, say: this.rule.say(this.total) },
+      errorLimit: this.rule.errors,
+      abort: () => this.lose("abandonné"),
+      check: kind === "all" ? "all" : kind === "blind" || kind === "bug" ? "word" : "letter",
+      // toujours le même ordre pour une grille : une reprise ne rebat pas les définitions
+      order: kind === "arch" ? shuffle(words.map((_, k) => k), rng(hash32(words.map((w) => w.answer).join()))) : undefined,
+      prefill: kind === "bug" ? words.map((w) => w.bad ?? "") : undefined,
       onWord: (ok) => this.onWord(ok),
       onSolved: () => this.solved(),
       onBack: () => (location.hash = "#/"),
@@ -136,11 +135,9 @@ export class ExamRun {
   mount() {
     this.game.mount(this.app);
     const root = this.game.root;
-    root.classList.add("exam");
     if (this.rule.kind === "arch") root.classList.add("exam-arch");
     if (this.rule.code) root.classList.add("exam-code");
     root.style.setProperty("--ex", GRADES[this.i].color);
-    root.querySelector(".hud")!.prepend(h("span", { class: "stat hc exam-chip" }, h("span", { "aria-hidden": "true", html: octicon(this.rule.icon) }), this.rule.name));
     root.querySelector(".hc-err")!.append(h("span", { class: "exam-max" }, `/${this.rule.errors}`));
     this.app.append(this.live);
     const { save } = this;
@@ -154,6 +151,7 @@ export class ExamRun {
     this.persist(); // la grille de cette tentative est fixée dès l'ouverture
     window.addEventListener("pagehide", this.persist);
     document.addEventListener("visibilitychange", this.onVisibility);
+    sound.preloadExam();
     this.countdown();
   }
 
@@ -165,7 +163,7 @@ export class ExamRun {
     document.removeEventListener("visibilitychange", this.onVisibility);
     window.clearInterval(this.timer);
     window.clearInterval(this.countTimer);
-    sound.stopIncident();
+    sound.stopExam(CROSSFADE);
     this.game.destroy();
     this.live.remove();
     document.querySelector(".exam-cd")?.remove();
@@ -219,7 +217,7 @@ export class ExamRun {
     if (this.running && !this.settled && !document.hidden && this.rule.perWord) this.end = Date.now() + this.left * 1000;
   }
 
-  /** 3, 2, 1, puis la branche : le même décompte que le Hotfix. */
+  /** 3, 2, 1, puis la branche : le décompte avant le chrono. */
   private countdown() {
     this.game.freeze(true);
     const n = h("span", { class: "hf-cdn" });
@@ -239,10 +237,10 @@ export class ExamRun {
       el.remove();
       this.game.freeze(false);
       this.running = true;
+      sound.startExam(this.music);
       if (!this.rule.perWord) return;
       this.resumeClock();
       this.timer = window.setInterval(() => this.tick(), 200);
-      sound.startIncident(this.rem, () => {});
       this.tick();
     }, COUNT_STEP);
   }
@@ -253,13 +251,20 @@ export class ExamRun {
     const rem = this.rem();
     const sec = Math.ceil(rem);
     const hot = this.hotAt();
-    if (sec !== this.lastSec && sec > 0 && sec <= hot && !sound.incidentPlaying) sound.sfx("beat");
+    if (sec !== this.lastSec && sec > 0 && sec <= hot && !sound.examPlaying) sound.sfx("beat");
     if (this.rule.kind !== "flow" && this.lastSec > hot && sec <= hot) this.live.textContent = `Plus que ${hot} secondes.`;
     this.lastSec = sec;
     if (rem <= 0) this.lose("temps écoulé");
   }
 
   private hotAt = () => (this.rule.kind === "flow" ? Math.floor(this.rule.perWord / 3) : HOT);
+
+  /** #800 Ce que la musique suit : l'avancée (jamais le combo) et le chrono. */
+  private music = () => ({
+    layer: this.rule.kind === "all" ? fillLayer(...this.game.filling()) : layerOf(this.found, this.total),
+    // « Flux tendu » serait toujours urgent : le pouls n'arrive qu'avec le chrono rouge
+    h: !this.rule.perWord ? 0 : this.rule.kind === "flow" ? urgency(this.rem(), this.hotAt(), 0) : urgency(this.rem()),
+  });
 
   private paint() {
     const full = startTime(this.rule, this.total);
@@ -284,6 +289,7 @@ export class ExamRun {
       }
     } else {
       this.errors++;
+      sound.examDip();
       vibrate(60);
       if (this.errors >= this.rule.errors) {
         // le refus est enregistré tout de suite ; la carte attend que l'erreur ait été vue
@@ -303,6 +309,7 @@ export class ExamRun {
     window.clearInterval(this.timer);
     if (passed) passExam(this.i);
     else {
+      sound.stopExam(0); // refus : arrêt net, puis le son de l'échec
       saveRefusals(refuse(currentRefusals(), this.i, this.attempt));
       clearGridSave(examSaveId(this.i));
     }
@@ -312,7 +319,7 @@ export class ExamRun {
   private solved() {
     if (this.settled) return;
     this.settle(true);
-    window.setTimeout(() => this.winCard(), Math.max(WIN_WAIT, this.game.cascadeWait()));
+    window.setTimeout(() => this.passScreen(), Math.max(PASS_WAIT, this.game.cascadeWait()));
   }
 
   private lose(why: string) {
@@ -323,48 +330,13 @@ export class ExamRun {
 
   private stopGame() {
     this.game.stop();
-    sound.stopIncident();
     document.querySelector(".abort-msg")?.remove();
   }
 
-  private winCard() {
+  private passScreen() {
     if (this.closed) return;
     this.stopGame();
-    const i = this.i, to = GRADES[i];
-    sound.sfx("win");
-    const go = button({
-      model: "primary",
-      text: `git tag v${i + 1}.0.0`,
-      sub: to.name,
-      label: `Devenir ${to.name}`,
-      guard: true,
-      onPress: () => {
-        el.remove();
-        // #690 Une grille attend : sans univers à montrer, la promotion y ramène (sinon c'est l'écran de l'univers)
-        const next = wonAt(i) ? null : afterExam();
-        if (!next) return showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
-        showPromotion(GRADES[i - 1], to, "", {
-          modal: true,
-          actions: (close) => {
-            const go = switchButton(next, true);
-            go.addEventListener("click", close);
-            return [go, homeTile({ onPress: () => { close(); location.hash = "#/"; } })];
-          },
-        });
-      },
-    });
-    const el = examDialog("merged", `Examen ${to.name} réussi`, go.el, [
-      h("div", { class: "hf-prh" }, badge("merged", "git-merge", "Merged"), h("strong", { class: "hf-prt" }, `Examen ${to.name}`)),
-      h("p", { class: "hf-prb" }, h("span", { style: `color: ${to.color}` }, examBranch(i)), " → main"),
-      h(
-        "div",
-        { class: "hf-checks" },
-        checkLine("c0", "check", `${this.total}/${this.total} mots`),
-        checkLine("c1", "check", this.errors ? plural(this.errors, "erreur") : "aucune erreur"),
-        checkLine("c2", "check", this.rule.name),
-      ),
-      go.el,
-    ]);
+    showExamPass(this.i);
   }
 
   private loseCard(why: string) {
@@ -381,7 +353,7 @@ export class ExamRun {
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",
-        { class: "hf-pmr exam-w", type: "button", "aria-label": `git show ${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, hotfix: true }) },
+        { class: "hf-pmr exam-w", type: "button", "aria-label": `git show ${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, exam: true }) },
         h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, "aria-hidden": "true" }),
         h("span", { class: "hf-pmc" }, h("span", { class: "exam-wt" }, h("b", {}, w.answer), h("span", { class: "gitshow" }, "git show")), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
       );
@@ -389,7 +361,7 @@ export class ExamRun {
       h("div", { class: "hf-prh" }, badge("reverted", "x", "Changes requested"), h("strong", { class: "hf-prt" }, `Examen ${g.name}`)),
       h("p", { class: "hf-prb hf-ko" }, h("span", { "aria-hidden": "true", html: octicon("x") }), `${why} · ${this.found}/${this.total} mots`),
       missed.length ? h("div", { class: "hf-pm" }, h("h3", {}, "## À revoir"), ...missed.map(row)) : null,
-      h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${RETRY_NEED} grilles`), waitBar(this.i)),
+      h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${retryNeed(this.i)} grilles`), waitBar(this.i)),
       go,
       home,
     ]);

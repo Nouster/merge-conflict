@@ -65,6 +65,17 @@ export class HttpError extends Error {
   }
 }
 
+/** Un serveur muet ne bloque jamais un écran : l'appel est abandonné, comme une coupure réseau. */
+const TIMEOUT_MS = 10_000;
+/** Une grosse sauvegarde met plus longtemps à partir sur un réseau lent. */
+const UPLOAD_TIMEOUT_MS = 30_000;
+
+const deadline = (ms: number) => {
+  const c = new AbortController();
+  window.setTimeout(() => c.abort(), ms);
+  return c.signal;
+};
+
 /** `body` null : une lecture (GET). */
 async function call<T>(path: string, body: unknown, token?: string): Promise<T> {
   if (blockedInTests()) throw new Error("online disabled in automated tests");
@@ -73,6 +84,7 @@ async function call<T>(path: string, body: unknown, token?: string): Promise<T> 
     method: body === null ? "GET" : "POST",
     headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     ...(body === null ? {} : { body: payload }),
+    signal: deadline((payload?.length ?? 0) < 30_000 ? TIMEOUT_MS : UPLOAD_TIMEOUT_MS),
     // #405 Page quittée : la requête finit sans elle (le navigateur refuse keepalive au-delà de 64 Ko)
     keepalive: document.visibilityState === "hidden" && (payload?.length ?? 0) < 30_000,
   });
@@ -393,9 +405,13 @@ export async function createDuel(clientId: string): Promise<{ code: string; link
 
 /** Ouvre un lien de duel : le run figé de l'ami·e, ou la raison pour laquelle il ne s'ouvre pas. */
 export async function fetchDuel(code: string): Promise<DuelLookup> {
-  try {
+  // Le compte puis le duel : plusieurs appels à la suite, un seul délai pour l'écran qui attend
+  const load = async () => {
     await ensureAccount(true);
     return parseDuel(await rpc<unknown>("get_duel", { p_code: code }));
+  };
+  try {
+    return await Promise.race([load(), new Promise<DuelLookup>((r) => window.setTimeout(() => r({ status: "offline" }), TIMEOUT_MS))]);
   } catch {
     return { status: "offline" };
   }

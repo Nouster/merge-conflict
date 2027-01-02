@@ -1,0 +1,99 @@
+/* #810 La ligne de carrière dans la barre des onglets */
+.appnav.cb-bar { gap: 0; }
+.cb-line { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: center; cursor: pointer; padding-right: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cb-d { flex: none; display: block; box-sizing: border-box; width: 10px; height: 10px; transform: rotate(45deg); border: 2px solid #6e7681; background: #0d1117; }
+.cb-d.done { background: var(--c); border-color: var(--c); }
+.cb-d.next { border-color: var(--c); }
+.cb-s { flex: 1 1 20px; max-width: 40px; min-width: 2px; height: 3px; background: #30363d; }
+.cb-s.done { background: linear-gradient(90deg, var(--c), var(--n)); }
+.cb-s.cur { position: relative; flex: 5 1 80px; max-width: none; min-width: 24px; height: 5px; }
+.cb-s.cur em { position: absolute; inset: 0 auto 0 0; width: calc(var(--k) * 100%); background: linear-gradient(90deg, var(--c), var(--n)); overflow: hidden; }
+.cb-s b { position: absolute; left: calc(var(--k) * 100%); top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px var(--n); }
+.cb-boss { flex: none; display: grid; place-items: center; margin-right: 4px; }
+
+/* L'avatar, posé sur la ligne au grade tenu */
+.cb-me { flex: none; position: relative; display: flex; }
+.cb-me .dr-badge { left: 24px; top: -10px; z-index: 1; }
+.cb-line .ab-av { width: 46px; height: 46px; }
+.cb-line .ab-av .avatar { width: 32px; height: 32px; box-shadow: 0 0 0 2px #0d1117, 0 0 0 4px var(--g), 0 0 14px var(--g); }
+.cb-line .ab-av > .lk.has { margin: 0; }
+.cb-line .ab-av > .lk.has > .avatar { width: 28px; height: 28px; }
+.cb-line .ab-av:focus-visible { outline: 2px solid var(--info); outline-offset: -1px; }
+.cb-line .ab-av:focus-visible .avatar { box-shadow: 0 0 0 2px #0d1117, 0 0 0 4px var(--g); }
+.cb-bar .ab-cap { flex: none; width: 48px; padding: 0; justify-content: center; }
+
+/* Examen prêt : le boss est un bouton doré, il bat */
+.cb-exam { position: relative; z-index: 0; display: flex; align-items: center; gap: 8px; height: 44px; margin: 0 4px 0 -4px; padding: 0 12px 0 4px; border: 0; background: none; cursor: pointer; animation: cb-beat 1.8s ease-in-out infinite; }
+.cb-exam:focus-visible { outline: 2px solid var(--info); border-radius: 999px; }
+.cb-exam::after { content: ""; position: absolute; z-index: -1; inset: 6px 0 6px 14px; border-radius: 999px; background: var(--gold); }
+.cb-exam::before { content: ""; position: absolute; left: -2px; top: 2px; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--gold); animation: cb-halo 1.8s ease-out infinite; }
+.cb-exam > span:last-child { color: #010409; font: 800 .82rem var(--sans); }
+.cb-ready .cb-s b { display: none; }
+.cb-ready .cb-s.cur em::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, #fff); animation: cb-run 1.8s ease-in infinite; }
+/* #797 Une animation continue sous un flou coûte cher au téléphone : la barre devient opaque */
+.appnav.cb-ready { backdrop-filter: none; background: #0d1117; }
+[data-uni="os98"] .appnav.cb-ready { background: #c0c0c0; }
+[data-uni="os98"] .appnav .cb-exam { background: none; color: #010409; }
+@keyframes cb-run { from { transform: translateX(-100%); } 70%, to { transform: translateX(260%); } }
+@keyframes cb-beat { 0%, 30%, 100% { transform: none; } 10% { transform: scale(1.14); } 20% { transform: scale(1.04); } }
+@keyframes cb-halo { 0% { transform: scale(.7); opacity: 1; } 60%, 100% { transform: scale(1.7); opacity: 0; } }
+
+@media (max-width: 899.98px) {
+  .appnav.cb-bar { padding: 0 12px 0 4px; padding-top: env(safe-area-inset-top); }
+  .cb-line { padding-right: 4px; }
+  .cb-d { width: 8px; height: 8px; border-width: 1.5px; }
+  .cb-s { flex: 1 1 3px; }
+  .cb-s.cur { flex: 12 1 24px; }
+  .cb-boss { margin-right: 1px; }
+  .cb-exam { gap: 4px; margin-left: -4px; padding-right: 7px; }
+  /* Le retour de la sauvegarde passe sous la barre : la ligne garde sa place */
+  .cb-bar .sv-slot:has(.sv-ok, .sv-wait) { position: absolute; top: 100%; right: 8px; margin: 6px 0 0; }
+}
+
+/* Les notions gagnées */
+.cb-fly { position: fixed; z-index: 90; pointer-events: none; }
+.cb-plus { font: 900 2.6rem var(--mono); text-shadow: 0 2px 14px #010409; }
+.cb-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+/* Le réveil du boss */
+.cb-wake { position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden; }
+.cb-veil { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 26%, #010409d9), #010409e0 60%); animation: cb-fade .3s both; }
+.cb-wake.out .cb-veil { opacity: 0; transition: opacity .35s; animation: none; }
+@keyframes cb-fade { from { opacity: 0; } }
+.cb-big { position: absolute; width: 132px; height: 132px; margin: -66px; display: grid; place-items: center; filter: drop-shadow(0 0 30px var(--c)); }
+.cb-wt { position: absolute; left: 0; right: 0; display: grid; gap: 4px; justify-items: center; text-align: center; text-shadow: 0 2px 12px #010409; }
+.cb-wt small { font: 700 1.1rem var(--mono); color: #e6edf3; }
+.cb-wt b { font: 900 clamp(1.7rem, 8vw, 2.6rem)/1.1 var(--mono); color: var(--c); }
+.cb-ring { position: absolute; width: 150px; height: 150px; margin: -75px; border-radius: 50%; border: 4px solid var(--c); animation: cb-wave .7s ease-out both; }
+@keyframes cb-wave { from { transform: scale(.6); opacity: 1; } to { transform: scale(4.2); opacity: 0; } }
+.cb-bit { position: absolute; font-family: var(--mono); font-weight: 800; }
+.cb-wake.still { display: grid; place-content: center; justify-items: center; gap: 20px; background: #010409d9; }
+.cb-wake.still .cb-wt { position: static; }
+
+.reduce-motion :is(.cb-exam, .cb-exam::before, .cb-s.cur em::after) { animation: none !important; }
+.reduce-motion :is(.cb-exam::before, .cb-s.cur em::after) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-exam, .cb-exam::before, .cb-s.cur em::after { animation: none !important; }
+  .cb-exam::before, .cb-s.cur em::after { display: none; }
+}
+
+/* #822 La ligne dépliée : les 13 grades et leurs noms */
+.cb-line { position: relative; }
+.cb-open { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.cb-open:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; border-radius: 8px; }
+.cb-exam, .cb-me { z-index: 1; }
+.gp-veil { position: fixed; inset: 0; z-index: 70; background: rgba(1, 4, 9, .62); cursor: pointer; }
+.gp { position: absolute; top: 8px; width: min(340px, calc(100vw - 16px)); box-sizing: border-box; max-height: calc(100% - 16px); overflow: visible; padding: 8px 14px 8px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); box-shadow: 0 18px 44px #010409cc; font-family: var(--mono); outline: none; }
+.gp ol { list-style: none; margin: 0; padding: 0; }
+.gp-r { position: relative; display: flex; align-items: center; gap: 8px; min-height: min(36px, calc((100dvh - 190px) / 13.6)); padding: 0 8px 0 44px; border-radius: 8px; color: var(--muted); font-size: .9rem; }
+.gp-r:not(:last-child)::before { content: ""; position: absolute; left: 20px; top: 50%; width: 2px; height: 100%; background: #30363d; }
+.gp-r.done::before { background: linear-gradient(var(--c), var(--n)) !important; }
+.gp-d { position: absolute; z-index: 1; left: 15px; top: calc(50% - 6px); width: 12px; height: 12px; box-sizing: border-box; border: 2px solid #6e7681; background: var(--bg2); transform: rotate(45deg); }
+.gp-r:is(.done, .cur) .gp-d { border-color: var(--c); background: var(--c); }
+.gp-r.next .gp-d { border-color: var(--c); }
+.gp-r.done { color: var(--text); }
+.gp-r.cur { min-height: 46px; background: rgba(255, 255, 255, .055); color: var(--c); font-size: 1.15rem; font-weight: 800; }
+.gp-r.cur .gp-d { left: 12px; top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 3px; box-shadow: 0 0 14px var(--c); }
+.gp-r.next { color: var(--text); font-weight: 700; }
+.gp-r small { margin-left: auto; white-space: nowrap; color: var(--muted); font-size: .78rem; font-weight: 400; }
+.gp-r small.ready { color: var(--gold); font-weight: 700; }

@@ -164,7 +164,7 @@ test("serveur injoignable : message et « Réessayer »", async ({ page }) => {
   await page.route("https://*.supabase.co/**", (r) => r.fulfill({ status: 503, body: "" }));
   await page.goto("./#/pr/K7Q2M");
   await expect(page.locator(".duel-msg p[role=status]")).toContainText("serveur");
-  await expect(page.getByRole("button", { name: "Réessayer" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /réessayer/ })).toBeVisible();
 });
 
 // #350 Écran de fin : diff, verdict, bilans, Revanche, Partager, onglet Duels
@@ -226,4 +226,30 @@ test("mouvement réduit : diff et verdict apparaissent d'un coup", async ({ page
   await expect(end.locator(".verdict")).toHaveClass(/sh/);
   await expect(end.locator(".dl.tot")).toHaveClass(/sh/);
   await expect(end.locator(".dl:not(.tot)").first()).toHaveClass(/sh/);
+});
+
+test("abandonner un duel laisse intacte la partie en pause sur la même grille", async ({ page }) => {
+  const key = "merge-conflict:grid-saves:v1";
+  await page.addInitScript((k) => localStorage.setItem(k, JSON.stringify({ "poo-1": { gardée: true } })), key);
+  await playDuel(page);
+  await expect(page.locator(".ghost-band")).toBeVisible();
+  await page.locator(".hud .abort").click({ delay: 1500 });
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toContain("gardée");
+});
+
+test("ouverture d'un duel : un message à la fois, le fantôme puis les ◆ puis la piste", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 2, hinted: true, failNoted: false })));
+  await playDuel(page);
+  const msg = page.locator(".ghost-msg"), toast = page.locator(".track-toast");
+  await expect(msg).toContainText("Face au fantôme");
+  await expect(toast).toHaveCount(0);
+  await expect(page.locator(".tok-note")).toHaveCount(0);
+  await page.clock.runFor(3_500);
+  await expect(msg).toContainText("des notions");
+  await expect(toast).toHaveCount(0);
+  await page.clock.runFor(3_500);
+  await expect(msg).toHaveText("");
+  await expect(toast).toContainText("Nouvelle piste");
 });

@@ -448,13 +448,5 @@
       ],
       "fact": "`vagrant suspend` enregistre la mémoire vive sur le disque pour reprendre où l'on s'était arrêté."
     }
-  ],
-  "lock": {
-    "word": 13,
-    "keys": [
-      28,
-      29,
-      30
-    ]
-  }
+  ]
 }

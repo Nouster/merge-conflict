@@ -115,7 +115,7 @@ jobs:
           retention-days: 14
 
   sweep:
-    # #200 Balayage QA : toutes les grilles et les parcours (Hotfix, git init, git help) sur 5 tailles d'écran,
+    # #200 Balayage QA : toutes les grilles et les parcours (git init, git help, examens) sur 5 tailles d'écran,
     # en 6 morceaux parallèles ; les captures d'écran sont gardées en artefact.
     name: Balayage QA (${{ matrix.shard }}/6)
     if: github.event_name == 'pull_request' || (github.event_name != 'push' && github.ref == 'refs/heads/develop')

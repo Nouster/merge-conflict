@@ -1,0 +1,862 @@
+{
+  "techno": "java",
+  "words": [
+    {
+      "answer": "JDK",
+      "clue": "Kit complet du développeur : compilateur, outils et machine virtuelle.",
+      "fact": "Il en existe plusieurs distributions gratuites, construites presque toutes à partir du même code.",
+      "easy": true
+    },
+    {
+      "answer": "JIT",
+      "clue": "Compilateur qui traduit le bytecode en code machine pendant l'exécution.",
+      "fact": "Il se concentre sur les méthodes les plus appelées : un programme accélère après quelques instants."
+    },
+    {
+      "answer": "JAVAC",
+      "clue": "Commande qui transforme un `.java` en `.class`.",
+      "fact": "Depuis Java 11, on peut lancer un fichier source seul sans passer par elle.",
+      "easy": true
+    },
+    {
+      "answer": "JAVAP",
+      "clue": "Commande qui affiche le bytecode d'un fichier `.class`.",
+      "fact": "Elle montre ce que le compilateur a ajouté dans ton dos, comme un constructeur vide."
+    },
+    {
+      "answer": "SUN",
+      "clue": "Entreprise d'origine du langage, au nom d'astre.",
+      "fact": "Oracle l'a rachetée en 2010. Son nom vient de Stanford University Network.",
+      "easy": true
+    },
+    {
+      "answer": "OAK",
+      "clue": "Premier nom du langage, celui d'un arbre.",
+      "fact": "Un chêne poussait devant le bureau de son créateur. Le nom était déjà déposé, il a fallu en changer."
+    },
+    {
+      "answer": "DUKE",
+      "clue": "Mascotte du langage, au nez rouge.",
+      "fact": "Son dessin est open source depuis 2006 : chacun peut l'adapter."
+    },
+    {
+      "answer": "COFFEE",
+      "clue": "Boisson fumante que rappelle le logo du langage.",
+      "fact": "Un `.class` commence par les octets `CAFEBABE` en hexadécimal.",
+      "easy": true
+    },
+    {
+      "answer": "AZUL",
+      "clue": "Éditeur de Zulu, distribution gratuite d'OpenJDK.",
+      "fact": "Son nom veut dire « bleu » en espagnol."
+    },
+    {
+      "answer": "LOOM",
+      "clue": "`Project ___` : a apporté les threads virtuels.",
+      "fact": "Le nom désigne un métier à tisser, logique pour un projet qui manie des fils."
+    },
+    {
+      "answer": "PANAMA",
+      "clue": "`Project ___` : relie Java au code natif, comme un canal.",
+      "fact": "Il offre une alternative à JNI, qui demandait d'écrire du C pour appeler une bibliothèque C."
+    },
+    {
+      "answer": "AMBER",
+      "clue": "`Project ___` : a apporté `var`, les records et les blocs de texte.",
+      "fact": "Ce projet regroupe les petites améliorations qui rendent le code plus court."
+    },
+    {
+      "answer": "JIGSAW",
+      "clue": "`Project ___` : a découpé le JDK en modules, comme un puzzle.",
+      "fact": "Prévu pour Java 7, il n'est arrivé qu'avec Java 9, en 2017."
+    },
+    {
+      "answer": "BOXING",
+      "clue": "Conversion d'un `int` en `Integer`.",
+      "fact": "Faite dans une boucle, elle crée des milliers d'objets inutiles."
+    },
+    {
+      "answer": "CASTING",
+      "clue": "Conversion explicite d'un type : `(int) 3.7`.",
+      "fact": "Vers un entier, elle coupe les décimales au lieu d'arrondir."
+    },
+    {
+      "answer": "CHARAT",
+      "clue": "Méthode qui lit un caractère d'un texte à une position.",
+      "fact": "Un emoji occupe deux positions : elle peut n'en renvoyer que la moitié.",
+      "easy": true
+    },
+    {
+      "answer": "PRINTF",
+      "clue": "Méthode d'affichage avec un modèle : `\"%d ans\"`.",
+      "fact": "`%n` y donne le retour à la ligne du système, contrairement à `\\n`.",
+      "easy": true
+    },
+    {
+      "answer": "TOLIST",
+      "clue": "Méthode qui termine un stream par une collection ordonnée.",
+      "fact": "Celle ajoutée en Java 16 renvoie un résultat non modifiable."
+    },
+    {
+      "answer": "BOXED",
+      "clue": "Méthode qui passe d'un `IntStream` à un `Stream<Integer>`.",
+      "fact": "Il la faut avant de ranger des nombres dans une collection, qui n'accepte que des objets."
+    },
+    {
+      "answer": "JLINK",
+      "clue": "Outil qui fabrique une JVM réduite aux modules utiles.",
+      "fact": "L'image obtenue s'exécute sur une machine où Java n'est pas installé."
+    },
+    {
+      "answer": "JMAP",
+      "clue": "Outil qui extrait le contenu du tas dans un fichier.",
+      "fact": "Le fichier peut contenir des mots de passe en clair : ne l'envoie pas n'importe où."
+    },
+    {
+      "answer": "JCMD",
+      "clue": "Outil en ligne de commande qui interroge une JVM en marche.",
+      "fact": "Lancé sans argument, il liste les JVM actives de la machine."
+    },
+    {
+      "answer": "EDEN",
+      "clue": "Zone du tas où naissent les objets.",
+      "fact": "La plupart y meurent très vite : la nettoyer souvent coûte peu."
+    },
+    {
+      "answer": "YOUNG",
+      "clue": "`___ generation` : partie du tas réservée aux objets récents.",
+      "fact": "Un objet qui survit à plusieurs nettoyages déménage dans la zone des anciens.",
+      "easy": true
+    },
+    {
+      "answer": "ZGC",
+      "clue": "Ramasse-miettes aux pauses inférieures à la milliseconde.",
+      "fact": "Il travaille presque entièrement pendant que ton programme tourne."
+    },
+    {
+      "answer": "NIO",
+      "clue": "Paquet d'entrées-sorties moderne, avec `Path` et `Files`.",
+      "fact": "Son nom veut dire « New I/O ». Il date de 2002, mais `Path` et `Files` sont arrivés avec Java 7, en 2011."
+    },
+    {
+      "answer": "SWING",
+      "clue": "Bibliothèque de fenêtres graphiques, au nom de danse.",
+      "fact": "Elle dessine elle-même ses boutons, pour qu'ils soient identiques sur tous les systèmes.",
+      "easy": true
+    },
+    {
+      "answer": "AWT",
+      "clue": "Première bibliothèque graphique du langage, qui utilise les boutons du système.",
+      "fact": "Sa première version aurait été écrite en quelques semaines seulement."
+    },
+    {
+      "answer": "JAVAFX",
+      "clue": "Bibliothèque graphique moderne, sortie du JDK depuis la version 11.",
+      "fact": "Ses écrans se décrivent en FXML et se décorent avec une variante de CSS."
+    },
+    {
+      "answer": "APPLET",
+      "clue": "Petit programme qui tournait autrefois dans une page web.",
+      "fact": "Les navigateurs ont retiré les plugins nécessaires vers 2015, surtout pour la sécurité."
+    },
+    {
+      "answer": "SCALA",
+      "clue": "Langage de la JVM au nom d'escalier, qui mêle objet et fonctionnel.",
+      "fact": "Son créateur, Martin Odersky, a aussi travaillé sur les génériques de Java.",
+      "easy": true
+    },
+    {
+      "answer": "GROOVY",
+      "clue": "Langage dynamique de la JVM, utilisé par les scripts Gradle.",
+      "fact": "Presque tout code Java simple est aussi du code valide dans ce langage."
+    },
+    {
+      "answer": "KOTLIN",
+      "clue": "Langage de JetBrains, conseillé par Google pour le mobile.",
+      "fact": "Il porte le nom d'une île près de Saint-Pétersbourg. Java aussi est une île.",
+      "easy": true
+    },
+    {
+      "answer": "GUAVA",
+      "clue": "Bibliothèque utilitaire de Google, au nom de fruit.",
+      "fact": "Plusieurs de ses idées, comme `Optional`, sont ensuite arrivées dans le JDK."
+    },
+    {
+      "answer": "LOMBOK",
+      "clue": "Bibliothèque qui génère getters et constructeurs par annotations.",
+      "fact": "Son nom est celui d'une île indonésienne, voisine de Bali.",
+      "easy": true
+    },
+    {
+      "answer": "JSP",
+      "clue": "Ancienne page HTML mêlée de code Java, compilée en servlet.",
+      "fact": "Y écrire la logique métier était si tentant que beaucoup de projets en sont devenus illisibles."
+    },
+    {
+      "answer": "SLF",
+      "clue": "`___4J` : façade de journalisation la plus répandue.",
+      "fact": "Son message à trous `{}` évite de construire le texte si le niveau est désactivé."
+    },
+    {
+      "answer": "ANT",
+      "clue": "Ancien outil de build en XML, au nom d'insecte.",
+      "fact": "Il a été écrit pour construire Tomcat, puis il est devenu un projet à part."
+    },
+    {
+      "answer": "LTS",
+      "clue": "Sigle d'une version maintenue longtemps, comme 17 ou 21.",
+      "fact": "Une telle version sort désormais tous les deux ans, les autres tous les six mois."
+    },
+    {
+      "answer": "JEP",
+      "clue": "Document numéroté qui propose une évolution du JDK.",
+      "fact": "Une nouveauté peut y passer plusieurs versions en « preview » avant d'être définitive."
+    },
+    {
+      "answer": "JSHELL",
+      "clue": "Console interactive livrée depuis Java 9.",
+      "fact": "Plus besoin d'écrire une classe entière pour essayer une ligne.",
+      "easy": true
+    },
+    {
+      "answer": "XMX",
+      "clue": "Option `-___` : taille maximale du tas.",
+      "fact": "Dans un conteneur, la JVM prend par défaut environ un quart de la mémoire."
+    },
+    {
+      "answer": "OOM",
+      "clue": "Sigle de l'erreur levée quand la mémoire est épuisée.",
+      "fact": "Une option de la JVM enregistre alors le tas dans un fichier, pour enquêter après coup."
+    },
+    {
+      "answer": "INVOKE",
+      "clue": "Méthode qui appelle une autre méthode par réflexion : `m.___(obj)`.",
+      "fact": "Si la méthode appelée échoue, son exception arrive emballée dans une autre.",
+      "easy": true
+    },
+    {
+      "answer": "WRITER",
+      "clue": "Classe abstraite qui envoie des caractères : `Buffered___`.",
+      "fact": "Oublier de la fermer peut laisser la fin du texte en mémoire, jamais écrite.",
+      "easy": true
+    },
+    {
+      "answer": "ZONEID",
+      "clue": "Classe d'un fuseau horaire, comme `Europe/Paris`.",
+      "fact": "Préfère un nom de ville à un décalage fixe : lui seul connaît l'heure d'été."
+    },
+    {
+      "answer": "PSVM",
+      "clue": "Raccourci d'IDE qui écrit la méthode de lancement du programme.",
+      "fact": "Ses quatre lettres sont les initiales de la signature la plus tapée du langage."
+    },
+    {
+      "answer": "TIERED",
+      "clue": "`___ compilation` : la JVM combine un compilateur rapide et un autre plus poussé.",
+      "fact": "Le premier, C1, fait démarrer vite. Le second, C2, optimise les méthodes les plus chaudes."
+    },
+    {
+      "answer": "EAR",
+      "clue": "Archive d'une application d'entreprise, au nom d'oreille.",
+      "fact": "Elle peut contenir plusieurs WAR et plusieurs JAR."
+    },
+    {
+      "answer": "UNBOX",
+      "clue": "Extraire l'`int` contenu dans un `Integer`.",
+      "fact": "Si l'objet est absent, l'opération lève une `NullPointerException` sur une ligne qui semble innocente."
+    },
+    {
+      "answer": "GOSLING",
+      "clue": "Nom de famille du père du langage.",
+      "fact": "Prénommé James, ce Canadien avait auparavant écrit une version d'Emacs."
+    },
+    {
+      "answer": "JAVADOC",
+      "clue": "Pages de référence générées à partir des commentaires `/** */`.",
+      "fact": "Celle du JDK lui-même est produite avec cet outil.",
+      "easy": true
+    },
+    {
+      "answer": "OPENJDK",
+      "clue": "Projet open source qui sert de base à presque toutes les distributions.",
+      "fact": "Le code a été ouvert à partir de 2006. Depuis Java 7, c'est l'implémentation de référence.",
+      "easy": true
+    },
+    {
+      "answer": "GRAALVM",
+      "clue": "Outil qui compile un programme en exécutable natif.",
+      "fact": "L'exécutable démarre en quelques millisecondes, mais la compilation est bien plus longue."
+    },
+    {
+      "answer": "TEMURIN",
+      "clue": "Distribution gratuite du JDK par Eclipse Adoptium.",
+      "fact": "Son nom contient les mêmes lettres que « runtime » : c'est une anagramme."
+    },
+    {
+      "answer": "TEXTBLOCK",
+      "clue": "Chaîne sur plusieurs lignes, entre `\"\"\"`.",
+      "fact": "La position des guillemets fermants décide de l'indentation gardée."
+    },
+    {
+      "answer": "SUBSTRING",
+      "clue": "Méthode qui extrait un morceau de texte entre deux indices.",
+      "fact": "L'indice de fin est exclu : la longueur obtenue est donc fin moins début.",
+      "easy": true
+    },
+    {
+      "answer": "ISBLANK",
+      "clue": "Méthode qui répond vrai si un texte est vide ou ne contient que des espaces.",
+      "fact": "Sa voisine `isEmpty` répond faux pour un texte fait d'une seule espace."
+    },
+    {
+      "answer": "VALUEOF",
+      "clue": "Méthode qui convertit vers l'objet : `Integer.___(\"5\")`.",
+      "fact": "Elle réutilise les objets de -128 à 127 : `==` y semble marcher, puis échoue à 128."
+    },
+    {
+      "answer": "ARRAYLIST",
+      "clue": "Collection ordonnée à taille variable, choix par défaut dans la plupart des cas.",
+      "fact": "Quand elle est pleine, elle se recopie dans un espace environ une fois et demie plus grand.",
+      "easy": true
+    },
+    {
+      "answer": "LINKEDLIST",
+      "clue": "Collection dont chaque élément connaît ses deux voisins.",
+      "fact": "Son propre auteur, Joshua Bloch, a dit en public ne jamais s'en servir."
+    },
+    {
+      "answer": "ENTRYSET",
+      "clue": "Méthode d'une `Map` pour parcourir clés et valeurs ensemble.",
+      "fact": "Elle évite une recherche par clé à chaque tour de boucle.",
+      "easy": true
+    },
+    {
+      "answer": "FINDFIRST",
+      "clue": "Fin d'un stream qui renvoie le premier élément, s'il existe.",
+      "fact": "Elle renvoie un `Optional` et arrête le travail dès qu'elle a trouvé."
+    },
+    {
+      "answer": "RUNNABLE",
+      "clue": "Interface d'une tâche sans résultat, que l'on confie à un thread.",
+      "fact": "Appeler `run()` soi-même ne crée aucun thread : c'est `start()` qui le fait.",
+      "easy": true
+    },
+    {
+      "answer": "NOTIFYALL",
+      "clue": "Méthode qui réveille tous les threads en attente sur un objet.",
+      "fact": "Sa version courte n'en réveille qu'un, au hasard : le mauvais, parfois."
+    },
+    {
+      "answer": "INSTANCEOF",
+      "clue": "Opérateur qui teste le type d'un objet.",
+      "fact": "Depuis Java 16, il peut déclarer la variable convertie dans la même expression.",
+      "easy": true
+    },
+    {
+      "answer": "IMPLEMENTS",
+      "clue": "Mot-clé d'une classe qui remplit le contrat d'une interface.",
+      "fact": "Une classe peut en citer plusieurs, alors qu'elle n'a qu'une seule classe mère.",
+      "easy": true
+    },
+    {
+      "answer": "VARARGS",
+      "clue": "Paramètre `String...` qui accepte un nombre libre de valeurs.",
+      "fact": "Il doit être le dernier, et la méthode le reçoit comme un tableau."
+    },
+    {
+      "answer": "TENURED",
+      "clue": "Zone du tas des objets à longue vie, au nom de professeur titulaire.",
+      "fact": "La nettoyer coûte plus cher : c'est elle qui causait les longues pauses."
+    },
+    {
+      "answer": "LOCALDATE",
+      "clue": "Classe d'un jour sans heure ni fuseau, comme un anniversaire.",
+      "fact": "Ses mois vont de 1 à 12. Dans l'ancienne API, janvier valait 0.",
+      "easy": true
+    },
+    {
+      "answer": "INSTANT",
+      "clue": "Classe d'un point précis du temps, en UTC.",
+      "fact": "C'est le bon type à enregistrer. L'heure locale ne sert qu'à l'affichage.",
+      "easy": true
+    },
+    {
+      "answer": "ANDROID",
+      "clue": "Système mobile de Google dont les applis s'écrivaient en Java.",
+      "fact": "Il n'utilise pas la JVM : son moteur ART lit son propre format de bytecode.",
+      "easy": true
+    },
+    {
+      "answer": "JAKARTA",
+      "clue": "Nouveau nom de Java EE, celui d'une capitale.",
+      "fact": "Oracle a gardé la marque Java : les paquets `javax` ont dû changer de nom."
+    },
+    {
+      "answer": "QUARKUS",
+      "clue": "Framework de Red Hat pensé pour les conteneurs, au nom de particule.",
+      "fact": "Il fait à la compilation une grande partie du travail que d'autres font au démarrage."
+    },
+    {
+      "answer": "ECLIPSE",
+      "clue": "IDE historique, au nom de phénomène céleste.",
+      "fact": "IBM l'a offert à la communauté en 2001.",
+      "easy": true
+    },
+    {
+      "answer": "INTELLIJ",
+      "clue": "IDE de JetBrains, base d'Android Studio.",
+      "fact": "Sa première version, en 2001, proposait déjà des refactorings automatiques.",
+      "easy": true
+    },
+    {
+      "answer": "INCREMENT",
+      "clue": "Opération de `i++`.",
+      "fact": "Elle n'est pas indivisible : deux threads peuvent la faire en même temps et perdre un tour.",
+      "easy": true
+    },
+    {
+      "answer": "DEPRECATED",
+      "clue": "Annotation d'un élément à ne plus utiliser.",
+      "fact": "Elle peut préciser `forRemoval = true` : la disparition est alors vraiment prévue."
+    },
+    {
+      "answer": "VIRTUAL",
+      "clue": "`___ thread` : thread léger, géré par la JVM et non par le système.",
+      "fact": "On peut en créer un million. Inutile donc de les mettre en réserve pour les réutiliser."
+    },
+    {
+      "answer": "CALENDAR",
+      "clue": "Ancienne classe de dates, remplacée par `java.time`.",
+      "fact": "Elle se modifie après création, ce qui a causé d'innombrables bugs.",
+      "easy": true
+    }
+  ],
+  "finals": [
+    {
+      "answer": "REFLECTION",
+      "clue": "API qui inspecte classes et méthodes pendant l'exécution.",
+      "fact": "Les frameworks s'en servent pour lire tes annotations. Elle peut même atteindre un champ privé."
+    },
+    {
+      "answer": "CLASSPATH",
+      "clue": "Liste des dossiers et archives où la JVM cherche le bytecode à charger.",
+      "fact": "Deux versions d'une même bibliothèque peuvent s'y cacher : la première trouvée gagne."
+    },
+    {
+      "answer": "COMPARATOR",
+      "clue": "Interface qui définit un ordre de tri à part de l'objet.",
+      "fact": "`thenComparing` permet de départager les ex æquo sans écrire un seul `if`."
+    },
+    {
+      "answer": "METASPACE",
+      "clue": "Zone mémoire où la JVM range la description des classes.",
+      "fact": "Depuis Java 8, elle remplace la PermGen, dont la taille fixe causait des plantages célèbres."
+    }
+  ],
+  "grids": [
+    {
+      "final": "COMPARATOR",
+      "layout": [
+        {
+          "answer": "TOLIST",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "GUAVA",
+          "row": 7,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "INTELLIJ",
+          "row": 0,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "CALENDAR",
+          "row": 1,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "DEPRECATED",
+          "row": 1,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "EAR",
+          "row": 4,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "LTS",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "QUARKUS",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "TEMURIN",
+          "row": 5,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "NIO",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "LOCALDATE",
+          "row": 2,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "ZONEID",
+          "row": 10,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "GROOVY",
+          "row": 7,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "JLINK",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "INVOKE",
+          "row": 7,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "ENTRYSET",
+          "row": 12,
+          "col": 2,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "REFLECTION",
+      "layout": [
+        {
+          "answer": "PANAMA",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "JAVAFX",
+          "row": 3,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "VARARGS",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "AMBER",
+          "row": 1,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "JAVAP",
+          "row": 0,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "JSP",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "BOXING",
+          "row": 1,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "SWING",
+          "row": 5,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "JIGSAW",
+          "row": 2,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "JEP",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "ARRAYLIST",
+          "row": 0,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "AWT",
+          "row": 8,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "AZUL",
+          "row": 8,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "NOTIFYALL",
+          "row": 11,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "INSTANT",
+          "row": 5,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "JAVAC",
+          "row": 9,
+          "col": 1,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "METASPACE",
+      "layout": [
+        {
+          "answer": "LINKEDLIST",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "VIRTUAL",
+          "row": 2,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "JDK",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "JAKARTA",
+          "row": 3,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "ANT",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "VALUEOF",
+          "row": 2,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "ECLIPSE",
+          "row": 4,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "LOMBOK",
+          "row": 2,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "DUKE",
+          "row": 1,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "SLF",
+          "row": 8,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "PSVM",
+          "row": 4,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "OOM",
+          "row": 7,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "OAK",
+          "row": 7,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "KOTLIN",
+          "row": 6,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "GOSLING",
+          "row": 10,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "ZGC",
+          "row": 9,
+          "col": 10,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "CLASSPATH",
+      "layout": [
+        {
+          "answer": "APPLET",
+          "row": 6,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "TENURED",
+          "row": 6,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "SCALA",
+          "row": 2,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "JMAP",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "INSTANCEOF",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "COFFEE",
+          "row": 0,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "UNBOX",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "EDEN",
+          "row": 4,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "SUBSTRING",
+          "row": 10,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "OPENJDK",
+          "row": 12,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "SUN",
+          "row": 10,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "JSHELL",
+          "row": 4,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "LOOM",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "JIT",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "YOUNG",
+          "row": 7,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "JAVADOC",
+          "row": 0,
+          "col": 3,
+          "dir": "across"
+        }
+      ]
+    }
+  ]
+}

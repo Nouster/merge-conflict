@@ -16,6 +16,20 @@ Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/20
 
 Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuvable), rentrer à l'accueil passe toujours par la même tuile, et non par un bouton Discret : logo fork de l'onglet Branches (26 x 22 px) et « Retour aux branches », modèle Secondaire sur fond `--bg2`, rayon 10 px (`homeTile` de `src/hometile.ts`). `git switch <branche>` sert seulement à avancer vers une grille ou un examen.
 
+## Examens : carte du boss et pastille « Tenter »
+
+Validé le 01/01/2027 (#808). Règle de couleur : **doré = examen, couleur du grade = grade, blanc = jouer**. « Passer » veut dire passer son tour (intro, tutoriel, course de duel, XP, promotion) ; pour un examen, on écrit « **Tenter** ».
+
+- **Carte du boss** (accueil, `examBoss` de `src/examcard.ts`) : exception approuvée au modèle « Événement ». Sous la carte de HEAD, même largeur ; toute la carte est le bouton. Elle est plus haute que le principal (68 px au minimum), avec une bordure dorée de 2 px et un fond doré léger. Hexagone du boss qui bat, nom de l'épreuve en or, nom du grade dans sa couleur.
+- **Pastille** « Tenter ▸ » (« Reprendre ▸ » en pause) : grise (`#3d444d`), 48 px, ronde et sans texte sur la carte jusqu'à 480 px de large. Seule, là où l'hexagone est déjà à l'écran (fin de grille) : `examPill`.
+- **Bouton « Examen » de la barre** (#810, `src/careerbar.ts`) : l'hexagone du boss au bout de la ligne de carrière, avec le mot « Examen » dans une pastille dorée. 44 px de haut, il bat avec un halo (fixe en mouvement réduit). Son et vibration du modèle « Événement », même nom accessible et même consigne que la carte du boss. Absent après un refus, tant que l'examen attend.
+- Son (`branch`), vibration (30 ms) et appui bleu : ceux du modèle « Événement ».
+
+## Profil et barre : carte des chiffres et ligne de carrière
+
+- **Carte des chiffres** (profil, `keyFigures` de `src/keyfigures.ts`, #822) : toute la carte est un lien vers Stats, avec un chevron. Appui : la carte se tasse légèrement.
+- **Ligne de carrière** (`src/careerbar.ts`) : un appui hors de l'avatar et du bouton « Examen » déplie les 13 grades (son `tab`). Panneau ouvert, le premier appui le referme.
+
 ## Principal terminal
 
 - Un seul par écran. Pas de bouton vert plein.
@@ -25,11 +39,10 @@ Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuva
 - Repère à droite : `↵` sur ordinateur, `›` sur téléphone.
 - Intro : `$ jouer` garde sa petite taille (96 × 44 px) dans la carte de la pull request, exception validée le 28/12/2026.
 - En pleine grille : version compacte sur une ligne (`$ commit`), 48 px.
-- Hotfix : même bouton en rouge (urgence), son `go` (les deux bips), vibration 40 ms.
 
 ## Règles communes
 
-- Aucun bouton plus haut ni plus large que le principal. Un seul « Événement » à la fois.
+- Aucun bouton plus haut ni plus large que le principal (sauf la carte du boss, ci-dessous). Un seul « Événement » à la fois.
 - Ordre : principal, événement, secondaire, discret.
 - Largeur de 360 px au maximum sur ordinateur.
 - Zone tactile de 48 px au minimum, 8 px au minimum entre deux boutons.
@@ -65,7 +78,6 @@ Validé le 26/12/2026 (piste C, « sélection de terminal »), planches `Boutons
 | Élément (famille de son) | À l'appui |
 |---|---|
 | Principal `$` (Lancer) | fond `#3fb950` ; texte, `$`, 2e ligne et repère `#010409` |
-| Principal hotfix (Événement) | idem, fond `#f85149` |
 | Événement | fond `#58a6ff`, texte et icône `#010409` |
 | Secondaire, autres réglages (Régler) | fond `#e6edf3`, texte `#0d1117` |
 | Risqué, ouverture et confirmation | fond `#ff7b72`, texte `#010409` |

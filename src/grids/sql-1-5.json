@@ -166,7 +166,7 @@
       "alt": [
         "`___ FIRST 10 ROWS ONLY` : la forme standard pour borner un résultat."
       ],
-      "fact": "La forme standard pour limiter les lignes n'est pas `LIMIT`, pourtant très répandu."
+      "fact": "Un curseur lit un gros résultat par paquets, sans tout charger en mémoire."
     },
     {
       "number": 22,
@@ -310,7 +310,7 @@
       "alt": [
         "Une virgule juste avant `FROM` : PostgreSQL répond « ___ error »."
       ],
-      "fact": "Une virgule en trop avant FROM suffit à la violer."
+      "fact": "`psql` affiche un `^` sous l'endroit où PostgreSQL a cessé de comprendre."
     },
     {
       "number": 9,
@@ -370,7 +370,7 @@
       "alt": [
         "`bio ___`"
       ],
-      "fact": "Dans PostgreSQL, il n'est pas plus lent que VARCHAR."
+      "fact": "MySQL en a quatre tailles, de `TINYTEXT` à `LONGTEXT`."
     },
     {
       "number": 18,
@@ -432,13 +432,5 @@
       ],
       "fact": "En français, on écrit SGBD."
     }
-  ],
-  "lock": {
-    "word": 12,
-    "keys": [
-      27,
-      28,
-      31
-    ]
-  }
+  ]
 }

@@ -432,13 +432,5 @@
       ],
       "fact": "Le nom vient d'un sketch des Monty Python, où une conserve de viande envahit tout le menu."
     }
-  ],
-  "lock": {
-    "word": 16,
-    "keys": [
-      31,
-      28,
-      29
-    ]
-  }
+  ]
 }

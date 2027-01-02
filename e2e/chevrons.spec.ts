@@ -43,7 +43,7 @@ for (const reduced of [false, true]) {
     await page.goto("./#/patch-notes");
     await check(page.locator(".pn-card > summary").first());
     await page.goto("./#/");
-    await page.locator(".ab-me:visible, .ab-av:visible").first().click();
+    await page.locator(".ab-av:visible").first().click();
     await page.getByRole("menuitem", { name: /git help/ }).click();
     await check(page.getByRole("dialog", { name: "git help" }).getByRole("button", { name: /^Progresser/ }));
     await page.goto("./#/notions");

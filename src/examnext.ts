@@ -49,8 +49,8 @@ const RUN_AT = 550, HIT_AT = 1000, SPARK_AT = 1350, FLY = 520, TYPE_MS = 26;
 /** L'annonce de l'examen du grade `i` : la commande de l'écran de fin attend le score, puis devient l'examen. */
 export function examReveal(i: number, next: NextStep | null): EndReveal {
   const g = GRADES[i];
-  const cmd = examPause(i) ? "reprendre" : "passer";
-  const go = commandButton(`${cmd === "passer" ? "Passer" : "Reprendre"} l'examen ${g.name}`, h("span", {}, `${g.name} · ${EXAMS[i]!.name}`));
+  const cmd = examPause(i) ? "reprendre" : "tenter";
+  const go = commandButton(`${cmd === "tenter" ? "Tenter" : "Reprendre"} l'examen ${g.name}, ${EXAMS[i]!.name}`, h("span", {}, `${g.name} · ${EXAMS[i]!.name}`));
   go.el.classList.add("exam-next", "wait");
   go.el.setAttribute("aria-disabled", "true");
   go.el.addEventListener("click", () => {
@@ -87,7 +87,7 @@ export function examReveal(i: number, next: NextStep | null): EndReveal {
   const write = (still: boolean) => {
     go.el.classList.remove("wait");
     said.textContent = `Examen débloqué : ${g.name}`;
-    const ms = go.type(still, cmd === "passer" ? "passer " : "reprendre ", "l'examen", TYPE_MS);
+    const ms = go.type(still, `${cmd} `, "l'examen", TYPE_MS);
     for (let t = 60; t < ms; t += 95) sound.sfx("type", t);
     if (still) enable();
     else timers.push(window.setTimeout(enable, ms + 200));

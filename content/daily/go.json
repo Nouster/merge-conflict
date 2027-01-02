@@ -1,0 +1,870 @@
+{
+  "techno": "go",
+  "words": [
+    {
+      "answer": "GOPHER",
+      "clue": "Mascotte du langage, un petit rongeur bleu.",
+      "fact": "Renée French l'a dessiné. Un ancêtre avait servi pour une radio du New Jersey.",
+      "easy": true
+    },
+    {
+      "answer": "FUNC",
+      "clue": "Mot-clé qui déclare une fonction.",
+      "fact": "Une fonction peut renvoyer plusieurs valeurs, d'où l'habitude de renvoyer l'erreur en dernier.",
+      "easy": true
+    },
+    {
+      "answer": "CHAN",
+      "clue": "Mot-clé du type canal : `___ int`.",
+      "fact": "Lire un canal fermé ne bloque pas : on reçoit tout de suite la valeur zéro.",
+      "easy": true
+    },
+    {
+      "answer": "PANIC",
+      "clue": "Arrêt brutal du programme, que `recover` peut intercepter.",
+      "fact": "Il est réservé aux cas sans issue : une erreur ordinaire se renvoie.",
+      "easy": true
+    },
+    {
+      "answer": "STRUCT",
+      "clue": "Type qui regroupe des champs.",
+      "fact": "L'ordre des champs change parfois sa taille en mémoire, à cause de l'alignement.",
+      "easy": true
+    },
+    {
+      "answer": "MAKE",
+      "clue": "Fonction qui prépare un slice, une map ou un canal.",
+      "fact": "Sa voisine `new` crée une variable et renvoie son adresse, pas la valeur elle-même.",
+      "easy": true
+    },
+    {
+      "answer": "NIL",
+      "clue": "Valeur d'un pointeur qui ne pointe sur rien.",
+      "fact": "Une interface contenant un pointeur vide n'est pas égale à cette valeur : un piège célèbre.",
+      "easy": true
+    },
+    {
+      "answer": "RUNE",
+      "clue": "Type d'un caractère Unicode, alias de `int32`.",
+      "fact": "Parcourir un texte avec `range` donne ces caractères, alors que l'indexer donne des octets."
+    },
+    {
+      "answer": "IOTA",
+      "clue": "Compteur automatique dans un bloc de constantes.",
+      "fact": "Il repart de 0 à chaque bloc. Son nom vient d'une lettre grecque, via le langage APL."
+    },
+    {
+      "answer": "GOFMT",
+      "clue": "Outil qui met tout le code au même format.",
+      "fact": "Un proverbe du langage dit que son style ne plaît à personne, mais que l'outil plaît à tous.",
+      "easy": true
+    },
+    {
+      "answer": "GOPATH",
+      "clue": "Variable du dossier de travail du développeur.",
+      "fact": "Avant les modules, tout ton code devait obligatoirement s'y trouver.",
+      "easy": true
+    },
+    {
+      "answer": "GOROOT",
+      "clue": "Variable du dossier où le langage est installé.",
+      "fact": "Il est rarement utile de la définir soi-même : la commande `go` la devine."
+    },
+    {
+      "answer": "GOMOD",
+      "clue": "Fichier qui liste les dépendances du projet, écrit sans le point.",
+      "fact": "L'outil choisit la plus ancienne version qui convient, pas la plus récente.",
+      "easy": true
+    },
+    {
+      "answer": "GOSUM",
+      "clue": "Fichier des empreintes de dépendances, écrit sans le point.",
+      "fact": "Il se commite : il garantit que tout le monde télécharge exactement le même code."
+    },
+    {
+      "answer": "TIDY",
+      "clue": "`go mod ___` : ajoute les dépendances manquantes et retire les inutiles.",
+      "fact": "Le lancer avant un commit évite un échec en CI.",
+      "easy": true
+    },
+    {
+      "answer": "PIKE",
+      "clue": "Nom de famille de Rob, l'un des trois créateurs, au sens de brochet.",
+      "fact": "Il a aussi conçu l'encodage UTF-8 avec un collègue, sur un set de table de restaurant."
+    },
+    {
+      "answer": "ATOI",
+      "clue": "Fonction qui convertit un texte en entier.",
+      "fact": "Son nom vient du C : « ASCII to integer ». Elle renvoie aussi une erreur, à vérifier.",
+      "easy": true
+    },
+    {
+      "answer": "ITOA",
+      "clue": "Fonction qui convertit un entier en texte.",
+      "fact": "Écrire `string(65)` ne fait pas la même chose : le résultat est « A »."
+    },
+    {
+      "answer": "EOF",
+      "clue": "Erreur attendue à la fin d'une lecture.",
+      "fact": "Ce n'est pas un échec : il faut la traiter à part des vraies erreurs.",
+      "easy": true
+    },
+    {
+      "answer": "BUFIO",
+      "clue": "Paquet qui lit et écrit avec un tampon.",
+      "fact": "Oublier `Flush` à la fin perd les derniers octets écrits."
+    },
+    {
+      "answer": "FUZZ",
+      "clue": "Préfixe des tests nourris d'entrées aléatoires.",
+      "fact": "Une entrée qui casse le code est enregistrée et rejouée aux tests suivants."
+    },
+    {
+      "answer": "PPROF",
+      "clue": "Outil de profilage du processeur et de la mémoire.",
+      "fact": "Son paquet HTTP ouvre des adresses de diagnostic : ne les expose pas au public."
+    },
+    {
+      "answer": "MUX",
+      "clue": "Abréviation du routeur HTTP : `Serve___`.",
+      "fact": "Depuis Go 1.22, il comprend la méthode et les paramètres d'URL sans bibliothèque."
+    },
+    {
+      "answer": "CHI",
+      "clue": "Routeur HTTP léger, au nom de lettre grecque.",
+      "fact": "Il reste compatible avec les handlers de la bibliothèque standard."
+    },
+    {
+      "answer": "COBRA",
+      "clue": "Bibliothèque de lignes de commande, au nom de serpent.",
+      "fact": "L'outil `kubectl` est construit avec elle.",
+      "easy": true
+    },
+    {
+      "answer": "VIPER",
+      "clue": "Bibliothèque de configuration, au nom de serpent venimeux.",
+      "fact": "Elle fusionne fichier, variables d'environnement et options. Son auteur a aussi créé Cobra."
+    },
+    {
+      "answer": "GORM",
+      "clue": "ORM le plus connu du langage.",
+      "fact": "Il ignore les champs à zéro quand la mise à jour reçoit un objet, ce qui piège les débutants.",
+      "easy": true
+    },
+    {
+      "answer": "HUGO",
+      "clue": "Générateur de sites statiques très rapide, au nom d'écrivain.",
+      "fact": "Il construit souvent une page en moins d'une milliseconde.",
+      "easy": true
+    },
+    {
+      "answer": "CADDY",
+      "clue": "Serveur web qui obtient ses certificats tout seul.",
+      "fact": "Il a rendu le HTTPS automatique par défaut dès 2015.",
+      "easy": true
+    },
+    {
+      "answer": "CGO",
+      "clue": "Outil qui permet d'appeler du code C.",
+      "fact": "Un proverbe du langage prévient : ce n'est plus vraiment du Go."
+    },
+    {
+      "answer": "GOOS",
+      "clue": "Variable du système visé à la compilation, comme `linux`.",
+      "fact": "Compiler pour Windows depuis un Mac ne demande que deux variables."
+    },
+    {
+      "answer": "GOARCH",
+      "clue": "Variable du processeur visé à la compilation, comme `arm64`.",
+      "fact": "Un nom de fichier terminé par `_arm64.go` suffit à le réserver à ce processeur."
+    },
+    {
+      "answer": "PGO",
+      "clue": "Sigle de l'optimisation guidée par un profil d'exécution.",
+      "fact": "Il suffit de poser un fichier `default.pgo` à côté du programme principal."
+    },
+    {
+      "answer": "DELVE",
+      "clue": "Débogueur du langage, au nom qui veut dire creuser.",
+      "fact": "Il comprend les goroutines, ce que GDB fait mal.",
+      "easy": true
+    },
+    {
+      "answer": "GOPLS",
+      "clue": "Serveur de langage officiel, utilisé par les éditeurs.",
+      "fact": "Il se prononce « go please »."
+    },
+    {
+      "answer": "WIRE",
+      "clue": "Outil d'injection de dépendances de Google, au nom de fil.",
+      "fact": "Il écrit du code ordinaire à la compilation, sans réflexion."
+    },
+    {
+      "answer": "UINT",
+      "clue": "Type d'un entier sans signe.",
+      "fact": "Soustraire 1 à zéro donne un nombre géant, sans aucune erreur.",
+      "easy": true
+    },
+    {
+      "answer": "SLOG",
+      "clue": "Paquet standard de journaux structurés depuis Go 1.21.",
+      "fact": "Il peut écrire en JSON sans aucune bibliothèque extérieure."
+    },
+    {
+      "answer": "GOB",
+      "clue": "Format binaire d'échange entre deux programmes du langage.",
+      "fact": "Il décrit lui-même ses types : pas besoin de schéma à part."
+    },
+    {
+      "answer": "DIAL",
+      "clue": "`net.___()` : ouvre une connexion, comme on compose un numéro.",
+      "fact": "Sans délai limite, une machine muette peut faire attendre longtemps."
+    },
+    {
+      "answer": "CONN",
+      "clue": "Interface `net.___` : un lien réseau ouvert, en abrégé.",
+      "fact": "Ses délais sont des heures précises, pas des durées : il faut les repousser à chaque lecture."
+    },
+    {
+      "answer": "RING",
+      "clue": "Paquet de liste circulaire, au nom d'anneau.",
+      "fact": "Il n'a ni début ni fin : n'importe quel élément peut servir de départ."
+    },
+    {
+      "answer": "BITS",
+      "clue": "Paquet `math/___`, qui compte les 1 d'un entier.",
+      "fact": "Le compilateur remplace souvent ses fonctions par une seule instruction du processeur."
+    },
+    {
+      "answer": "BIG",
+      "clue": "Paquet `math/___` des nombres sans limite de taille.",
+      "fact": "Ses méthodes écrivent le résultat dans l'objet appelant, pour éviter de réserver de la mémoire.",
+      "easy": true
+    },
+    {
+      "answer": "RAT",
+      "clue": "Type `big.___` d'une fraction exacte, au nom de rongeur.",
+      "fact": "Un tiers y reste vraiment un tiers, sans arrondi."
+    },
+    {
+      "answer": "TICKER",
+      "clue": "Horloge de `time` qui envoie un signal à intervalle régulier.",
+      "fact": "Si le receveur est lent, elle saute des signaux au lieu de les empiler.",
+      "easy": true
+    },
+    {
+      "answer": "TIMER",
+      "clue": "Objet de `time` qui envoie un seul signal après un délai.",
+      "fact": "`time.After` en crée un en une ligne, pratique dans un `select`.",
+      "easy": true
+    },
+    {
+      "answer": "ERRORF",
+      "clue": "`fmt.___` : fabrique une erreur à partir d'un modèle.",
+      "fact": "Avec le verbe `%w`, elle garde l'erreur d'origine, que `errors.Is` peut retrouver."
+    },
+    {
+      "answer": "UNIX",
+      "clue": "Système né chez Bell Labs, et méthode qui donne les secondes depuis 1970.",
+      "fact": "Ce compteur ne tiendra plus dans un `int32` en janvier 2038.",
+      "easy": true
+    },
+    {
+      "answer": "XML",
+      "clue": "Format à balises lu par `encoding/___`.",
+      "fact": "Les étiquettes de champs y précisent si une donnée est un attribut ou un élément.",
+      "easy": true
+    },
+    {
+      "answer": "LINKER",
+      "clue": "Outil qui assemble l'exécutable final.",
+      "fact": "Son option `-X` inscrit un numéro de version dans le programme."
+    },
+    {
+      "answer": "SUMDB",
+      "clue": "Base publique des empreintes de modules, gérée par Google.",
+      "fact": "Elle fonctionne comme un journal où rien ne peut être effacé en cachette."
+    },
+    {
+      "answer": "NILMAP",
+      "clue": "Dictionnaire jamais initialisé, en deux mots collés.",
+      "fact": "Le lire fonctionne, mais y écrire arrête le programme."
+    },
+    {
+      "answer": "NAMED",
+      "clue": "`___ return` : résultat déclaré dans la signature.",
+      "fact": "Un `defer` peut alors modifier la valeur renvoyée au dernier moment.",
+      "easy": true
+    },
+    {
+      "answer": "NAKED",
+      "clue": "`___ return` : `return` seul, au sens de « nu ».",
+      "fact": "Il est acceptable dans une fonction très courte, déroutant dans une longue."
+    },
+    {
+      "answer": "UTF",
+      "clue": "`___-8` : encodage du code source et des textes.",
+      "fact": "Il a été inventé par deux des créateurs du langage, en 1992.",
+      "easy": true
+    },
+    {
+      "answer": "PLAYGROUND",
+      "clue": "Site officiel pour essayer du code en ligne, au nom d'aire de jeux.",
+      "fact": "L'horloge y démarre toujours le 10 novembre 2009, date d'annonce du langage.",
+      "easy": true
+    },
+    {
+      "answer": "THOMPSON",
+      "clue": "Nom de famille de Ken, cocréateur du langage et d'Unix.",
+      "fact": "Il a reçu le prix Turing en 1983 avec Dennis Ritchie.",
+      "easy": true
+    },
+    {
+      "answer": "GRIESEMER",
+      "clue": "Nom de famille de Robert, l'un des trois créateurs.",
+      "fact": "Il avait travaillé sur la machine virtuelle HotSpot et sur le moteur V8."
+    },
+    {
+      "answer": "EXPORTED",
+      "clue": "Se dit d'un nom qui commence par une majuscule.",
+      "fact": "Aucun mot-clé `public` : la première lettre décide de tout.",
+      "easy": true
+    },
+    {
+      "answer": "INTERNAL",
+      "clue": "Dossier dont les paquets sont interdits aux autres projets.",
+      "fact": "La règle est appliquée par l'outil de build, pas par une simple convention.",
+      "easy": true
+    },
+    {
+      "answer": "SPRINTF",
+      "clue": "`fmt.___` : renvoie un texte mis en forme sans l'afficher.",
+      "fact": "Le verbe `%v` affiche n'importe quelle valeur, `%+v` ajoute le nom des champs."
+    },
+    {
+      "answer": "RWMUTEX",
+      "clue": "Verrou qui laisse passer plusieurs lecteurs ou un seul écrivain.",
+      "fact": "Il n'est pas toujours plus rapide qu'un verrou simple : il faut mesurer."
+    },
+    {
+      "answer": "DEADLINE",
+      "clue": "Heure limite d'un contexte : `With___`.",
+      "fact": "`WithTimeout` fait la même chose à partir d'une durée.",
+      "easy": true
+    },
+    {
+      "answer": "ERRGROUP",
+      "clue": "Paquet qui lance plusieurs tâches et garde la première erreur.",
+      "fact": "Il peut aussi annuler toutes les autres dès le premier échec."
+    },
+    {
+      "answer": "MARSHAL",
+      "clue": "Convertir une valeur en JSON : `json.___`.",
+      "fact": "Un champ en minuscule est ignoré sans avertissement.",
+      "easy": true
+    },
+    {
+      "answer": "OMITEMPTY",
+      "clue": "Étiquette JSON qui saute un champ valant `0`, `\"\"`, `false` ou `nil`.",
+      "fact": "Un vrai 0 disparaît aussi du résultat. Une date `time.Time` à zéro, elle, reste : `omitzero` corrige cela."
+    },
+    {
+      "answer": "STRCONV",
+      "clue": "Paquet qui passe d'un texte à un nombre et inversement, avec `ParseInt`.",
+      "fact": "Il est nettement plus rapide que le paquet `fmt` pour ce travail."
+    },
+    {
+      "answer": "TESTING",
+      "clue": "Paquet standard qui fournit les types `T` et `B`.",
+      "fact": "Aucune bibliothèque n'est nécessaire : ni assertions, ni annotations, juste des `if`.",
+      "easy": true
+    },
+    {
+      "answer": "SUBTEST",
+      "clue": "Cas nommé lancé par `t.Run`.",
+      "fact": "On peut en exécuter un seul en ajoutant son nom après une barre oblique."
+    },
+    {
+      "answer": "KUBERNETES",
+      "clue": "Orchestrateur de conteneurs écrit dans ce langage.",
+      "fact": "Ses premiers prototypes étaient en Java, avant le passage à Go.",
+      "easy": true
+    },
+    {
+      "answer": "COCKROACH",
+      "clue": "`___DB` : base distribuée au nom de cafard.",
+      "fact": "Le nom promet qu'elle survivra à tout, comme l'insecte."
+    },
+    {
+      "answer": "ASSEMBLY",
+      "clue": "Langage des fichiers `.s`, proche du processeur.",
+      "fact": "Go possède sa propre variante, héritée du système Plan 9."
+    },
+    {
+      "answer": "PREEMPT",
+      "clue": "Interrompre une tâche trop longue pour laisser tourner les autres.",
+      "fact": "Avant Go 1.14, une simple boucle vide pouvait bloquer tout le programme."
+    },
+    {
+      "answer": "RETRACT",
+      "clue": "Directive qui signale une version publiée par erreur.",
+      "fact": "Une version publiée ne s'efface pas : on ne peut que la déconseiller."
+    },
+    {
+      "answer": "CAPITAL",
+      "clue": "Première lettre d'un nom visible hors du paquet.",
+      "fact": "Les noms écrits en chinois n'ont pas de majuscule : on y ajoute souvent un X devant.",
+      "easy": true
+    },
+    {
+      "answer": "DECODER",
+      "clue": "Objet qui lit du JSON directement depuis un flux.",
+      "fact": "Il ignore les champs inconnus, sauf si on lui demande d'être strict.",
+      "easy": true
+    },
+    {
+      "answer": "WALKDIR",
+      "clue": "Fonction qui parcourt une arborescence de dossiers.",
+      "fact": "Elle a remplacé une version plus lente, qui interrogeait le disque pour chaque fichier."
+    },
+    {
+      "answer": "LOWERCASE",
+      "clue": "Style des noms de paquets : tout en minuscules.",
+      "fact": "Ni tiret bas ni majuscule au milieu : `httputil`, et non `httpUtil`.",
+      "easy": true
+    },
+    {
+      "answer": "VARIADIC",
+      "clue": "Se dit d'une fonction au nombre d'arguments libre, avec `...`.",
+      "fact": "Passer un slice suivi de `...` transmet le tableau lui-même, sans le copier."
+    }
+  ],
+  "finals": [
+    {
+      "answer": "GOROUTINE",
+      "clue": "Fonction lancée avec le mot-clé `go`, sans attendre sa fin.",
+      "fact": "Elle démarre avec quelques kilo-octets de pile : un programme peut en lancer des centaines de milliers."
+    },
+    {
+      "answer": "WAITGROUP",
+      "clue": "Compteur de `sync` qui attend la fin de plusieurs tâches.",
+      "fact": "Le copier par erreur dans une fonction bloque le programme : on le passe par pointeur."
+    },
+    {
+      "answer": "TOOLCHAIN",
+      "clue": "Ensemble compilateur et outils, dont `go.mod` peut fixer la version.",
+      "fact": "Depuis Go 1.21, la commande `go` télécharge toute seule la version demandée par le projet."
+    },
+    {
+      "answer": "UNBUFFERED",
+      "clue": "Se dit d'un canal sans réserve : l'envoi attend la réception.",
+      "fact": "Il sert donc aussi à synchroniser deux tâches, pas seulement à passer une valeur."
+    }
+  ],
+  "grids": [
+    {
+      "final": "GOROUTINE",
+      "layout": [
+        {
+          "answer": "PIKE",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "XML",
+          "row": 9,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "LINKER",
+          "row": 11,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "PREEMPT",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "RUNE",
+          "row": 8,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "COBRA",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "GOSUM",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "NAMED",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "NILMAP",
+          "row": 3,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "IOTA",
+          "row": 0,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "ITOA",
+          "row": 8,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "PPROF",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "THOMPSON",
+          "row": 4,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "STRCONV",
+          "row": 6,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "SPRINTF",
+          "row": 2,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "TIMER",
+          "row": 4,
+          "col": 6,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "WAITGROUP",
+      "layout": [
+        {
+          "answer": "PGO",
+          "row": 3,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SLOG",
+          "row": 8,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "VARIADIC",
+          "row": 0,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "PANIC",
+          "row": 3,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "CONN",
+          "row": 0,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "RWMUTEX",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "MUX",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "UNIX",
+          "row": 6,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "EXPORTED",
+          "row": 5,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "RAT",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "BITS",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "RETRACT",
+          "row": 5,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "GOARCH",
+          "row": 10,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "CADDY",
+          "row": 3,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "TIDY",
+          "row": 7,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "VIPER",
+          "row": 0,
+          "col": 0,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "TOOLCHAIN",
+      "layout": [
+        {
+          "answer": "OMITEMPTY",
+          "row": 5,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "DECODER",
+          "row": 6,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "TICKER",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "EOF",
+          "row": 5,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "GORM",
+          "row": 2,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "DIAL",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "MARSHAL",
+          "row": 5,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "ERRGROUP",
+          "row": 2,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "GOOS",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "ERRORF",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "HUGO",
+          "row": 2,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "STRUCT",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "TESTING",
+          "row": 0,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "SUBTEST",
+          "row": 9,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "CHI",
+          "row": 7,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "UINT",
+          "row": 6,
+          "col": 10,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "UNBUFFERED",
+      "layout": [
+        {
+          "answer": "KUBERNETES",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "BUFIO",
+          "row": 6,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "GOB",
+          "row": 10,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "BIG",
+          "row": 10,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "GOMOD",
+          "row": 12,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "WIRE",
+          "row": 3,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "GOFMT",
+          "row": 0,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "RING",
+          "row": 6,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "COCKROACH",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "WALKDIR",
+          "row": 3,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "GOPLS",
+          "row": 0,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "FUNC",
+          "row": 8,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "ATOI",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "GRIESEMER",
+          "row": 2,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "MAKE",
+          "row": 9,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "NAKED",
+          "row": 8,
+          "col": 7,
+          "dir": "down"
+        }
+      ]
+    }
+  ]
+}

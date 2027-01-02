@@ -8,7 +8,7 @@ const REACH = [0, 3.5, 7, Infinity];
 
 const keys = (w: Word) => [...w.answer].map((_, i) => (w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`));
 const all = [...new Set(g.words.flatMap(keys))];
-/** L'ordre joué : chaque mot croise un mot déjà trouvé, pour qu'une cascade se joue à chaque pas (le mot verrouillé à la fin). */
+/** L'ordre joué : chaque mot croise un mot déjà trouvé, pour qu'une cascade se joue à chaque pas. */
 const words = (() => {
   const rest = playable(g), order = [rest.shift()!];
   while (rest.length) {

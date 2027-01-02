@@ -10,9 +10,18 @@
     <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>Merge Conflict</title>
+    <style>
+      /* Écran d'attente du premier chargement : en ligne dans la page, il s'affiche avant le code du jeu */
+      #boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; }
+      #boot b { font-size: 1.6rem; } #boot b span { color: #3fb950; }
+      #boot p { margin: 0; color: #8b949e; font: 0.875rem ui-monospace, Menlo, monospace; animation: boot 1.2s ease-in-out infinite alternate; }
+      @keyframes boot { from { opacity: 0.4; } }
+      @media (prefers-reduced-motion: reduce) { #boot p { animation: none; } }
+      html { background: #0d1117; }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div id="boot" role="status"><b>Merge <span>Conflict</span></b><p>Chargement…</p></div></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

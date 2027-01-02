@@ -12,7 +12,6 @@ import { ficheExists } from "./fiche";
 import { reducedMotion, vibrate } from "./fx";
 import type { NextStep } from "./endscreen";
 import { gainOf, nextToPlay, type HeadPos, type MapBranch } from "./headcore";
-import type { GraphIncident } from "./hotfix";
 import { levelInfo, type LevelInfo } from "./levelcore";
 import { examLine, type ExamLine } from "./mapexam";
 import { isNotionFound } from "./notions";
@@ -84,9 +83,6 @@ export interface MapOptions {
   /** #374 Branches pliées : elles ne gardent que leur en-tête (et la carte de HEAD). */
   folded: ReadonlySet<string>;
   onFold: (theme: string) => void;
-  /** #173 Incidents hotfix, sous le niveau d'où ils partent. */
-  incidents: GraphIncident[];
-  onIncident: (n: number, el: HTMLElement) => void;
   /** #174 Tutoriel git init terminé. */
   initDone: boolean;
   /** #384 Dernier résultat de défi ouvert, par grille. */
@@ -147,7 +143,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       card.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
     });
   }
-  if (anim && won.length) later(start + 620, () => exam?.fill(el.querySelector("[data-won] .gg-o")));
+  if (anim && won.length) later(start + 620, () => exam?.fill());
 
   /** Une carte : la grille choisie, ce qu'il reste à y gagner, le bouton. */
   function card(exam: ExamLine | null) {
@@ -186,15 +182,13 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       if (!cur || !headGrid) return;
       const c = card(exam);
       c.el.classList.add("flat");
+      exam?.boss.classList.add("flat");
       c.show(headGrid, true);
-      rows.push(h("li", { class: "gg-lv cur", style }, line("gg-trunk"), c.el));
+      rows.push(h("li", { class: "gg-lv cur", style }, line("gg-trunk"), c.el, exam?.boss ?? null));
       return;
     }
     levels.forEach((lv, i) => {
-      const incidents = o.incidents.filter((x) => x.theme === t.id && x.level === lv.level);
-      const ends = i === levels.length - 1 && !complete;
-      rows.push(level(t, lv, levels[i - 1], ends && !incidents.length));
-      incidents.forEach((inc, k) => rows.push(hotfixRow(inc, style, ends && k === incidents.length - 1)));
+      rows.push(level(t, lv, levels[i - 1], i === levels.length - 1 && !complete));
     });
     if (complete) rows.push(h("li", { class: "gg-merge", style: `--c: ${t.color2 ?? t.color}` }, line("gg-trunk"), line("gg-back"), line("gg-knot"), merged("✓ mergée dans main")));
   }
@@ -218,6 +212,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       h("p", { class: "gg-cap" }, `Niveau ${lv.level}`, note),
       rail,
       c.el,
+      cur && exam ? exam.boss : null,
     );
     const isHead = (k: number) => cur && head!.grid === k + 1;
     const close = () => {
@@ -237,6 +232,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       }
       select(k);
       c.el.style.setProperty("--k", String(k));
+      if (cur) exam?.boss.style.setProperty("--k", String(k));
       c.el.hidden = false;
       c.show(lv.grids[k], isHead(k));
     };
@@ -349,31 +345,6 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       });
     }
     if (cur && moves) landing = { dot: dots[head!.grid - 1], card: cardEl };
-  }
-
-  function hotfixRow(inc: GraphIncident, style: string, ends: boolean): HTMLElement {
-    const fresh = inc.fresh ? " gg-hf-fresh" : "";
-    const name = `hotfix/incident-${inc.n}`;
-    const node = h("i", { class: `gg-node gg-n-hf-${inc.status === "pending" ? "pend" : inc.status}`, "aria-hidden": "true" }, inc.status === "lost" ? h("b", { class: "gg-hf-x" }, "×") : null);
-    const chip = (cls: string, text: string) => h("span", { class: `gg-pill ${cls}` }, text);
-    const texts = {
-      pending: () => [chip("gg-hf-chip", name), h("span", { class: "gg-rec" }, `niveau ${inc.level} · ${inc.clock}`)],
-      won: () => [h("span", { class: "gg-msg" }, "fix(prod): ", h("span", { class: "wide-only" }, "incident "), `#${inc.n}`), chip(`gg-hf-tag${fresh}`, `${inc.tag} · SLA ${inc.sla}`)],
-      lost: () => [h("s", { class: "gg-msg muted gg-hf-name" }, name), chip("gg-hf-chip", "reverted")],
-      missed: () => [h("span", { class: "gg-msg muted gg-hf-name" }, name), chip("gg-hf-missed", "incident manqué")],
-    };
-    const txt = h("span", { class: `gg-txt${inc.status === "lost" ? fresh : ""}` }, ...texts[inc.status]());
-    const lines = [line("gg-trunk"), line(`gg-lane${ends ? " upto" : ""}`), line("gg-hf-fork"), inc.status === "won" ? line(`gg-hf-back${fresh}`) : null];
-    const cls = `gg-hf gg-hf-${inc.status}`;
-    if (inc.status !== "pending" || !inc.playable) return h("li", { class: cls, style, "data-incident": String(inc.n) }, ...lines, h("div", { class: "gg-hfrow" }, node, txt));
-    const b = h(
-      "button", // hors-modele: branche hotfix à ouvrir
-      { class: "gg-hfrow gg-hotfix", type: "button", "data-incident": String(inc.n), "aria-label": `Incident #${inc.n} : la prod est tombée ! Niveau ${inc.level}, ${inc.clock} chrono` },
-      node,
-      txt,
-    );
-    b.addEventListener("click", () => o.onIncident(inc.n, b));
-    return h("li", { class: cls, style }, ...lines, b);
   }
 
   const centre = (target: Element | null, smooth: boolean) => {

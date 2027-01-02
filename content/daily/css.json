@@ -1,0 +1,869 @@
+{
+  "techno": "css",
+  "words": [
+    {
+      "answer": "GAP",
+      "clue": "Espace entre les éléments d'une grille ou d'un conteneur flex.",
+      "fact": "Il n'ajoute rien au bord extérieur, contrairement aux marges posées sur chaque élément.",
+      "easy": true
+    },
+    {
+      "answer": "MARGIN",
+      "clue": "Espace extérieur d'un élément, au-delà de sa bordure.",
+      "fact": "Deux espaces verticaux voisins peuvent fusionner : seul le plus grand compte.",
+      "easy": true
+    },
+    {
+      "answer": "BORDER",
+      "clue": "Trait qui entoure un élément, entre `padding` et l'espace extérieur.",
+      "fact": "Avec une boîte de taille nulle et des côtés transparents, on s'en servait pour dessiner des triangles.",
+      "easy": true
+    },
+    {
+      "answer": "RADIUS",
+      "clue": "`border-___` : arrondit les coins d'une boîte.",
+      "fact": "Avec 50 %, un carré devient un cercle.",
+      "easy": true
+    },
+    {
+      "answer": "COLOR",
+      "clue": "Propriété de la teinte du texte.",
+      "fact": "Une bordure sans teinte précisée reprend celle du texte : c'est `currentColor`.",
+      "easy": true
+    },
+    {
+      "answer": "CLEAR",
+      "clue": "Propriété qui place un élément sous les blocs flottants.",
+      "fact": "Avant flexbox, une astuce avec cette propriété fermait presque chaque bloc de mise en page.",
+      "easy": true
+    },
+    {
+      "answer": "FOCUS",
+      "clue": "Pseudo-classe de l'élément actif au clavier.",
+      "fact": "Supprimer son contour sans le remplacer rend le site inutilisable au clavier.",
+      "easy": true
+    },
+    {
+      "answer": "PSEUDO",
+      "clue": "`___-element` : partie d'un élément visée par `::`, comme `::before`.",
+      "fact": "Les deux-points doublés datent de CSS3. L'ancienne écriture `:before`, avec un seul signe, reste acceptée."
+    },
+    {
+      "answer": "CALC",
+      "clue": "Fonction qui mélange des unités : `___(100% - 20px)`.",
+      "fact": "Les signes `+` et `-` doivent être entourés d'espaces, sinon la règle est ignorée.",
+      "easy": true
+    },
+    {
+      "answer": "CLAMP",
+      "clue": "Fonction à trois valeurs : minimum, idéal, maximum.",
+      "fact": "Elle donne une taille de texte fluide sans aucune media query."
+    },
+    {
+      "answer": "LESS",
+      "clue": "Préprocesseur CSS dont les variables commencent par `@`.",
+      "fact": "Bootstrap l'a utilisé jusqu'à sa version 3, avant de passer à Sass."
+    },
+    {
+      "answer": "BEM",
+      "clue": "Convention de nommage : `bloc__element--variante`.",
+      "fact": "Elle vient de Yandex. Ses noms à une seule classe évitent les guerres de spécificité."
+    },
+    {
+      "answer": "EASE",
+      "clue": "Courbe de vitesse par défaut : accélère vite, puis ralentit en douceur.",
+      "fact": "Un mouvement à vitesse constante paraît mécanique : rien ne démarre d'un coup dans la réalité.",
+      "easy": true
+    },
+    {
+      "answer": "BEZIER",
+      "clue": "`cubic-___()` : courbe de vitesse réglée par quatre nombres.",
+      "fact": "Pierre a popularisé ces courbes chez Renault pour dessiner des carrosseries."
+    },
+    {
+      "answer": "UNSET",
+      "clue": "Valeur : hérite si la propriété s'hérite, sinon reprend sa valeur initiale.",
+      "fact": "`all` avec cette valeur efface d'un coup presque tous les styles d'un élément."
+    },
+    {
+      "answer": "ALIGN",
+      "clue": "`___-items` : place les éléments sur l'axe secondaire.",
+      "fact": "Si `flex-direction` passe à `column`, cet axe devient horizontal : la propriété semble changer de rôle.",
+      "easy": true
+    },
+    {
+      "answer": "CENTER",
+      "clue": "Valeur qui place le contenu au milieu.",
+      "fact": "Centrer verticalement a longtemps été le casse-tête le plus célèbre de CSS.",
+      "easy": true
+    },
+    {
+      "answer": "GROW",
+      "clue": "`flex-___` : part de l'espace libre prise par un élément.",
+      "fact": "La valeur ne donne pas une taille, mais une part de l'espace restant."
+    },
+    {
+      "answer": "BASIS",
+      "clue": "`flex-___` : taille de départ d'un élément, avant partage de l'espace.",
+      "fact": "Si elle n'est pas `auto`, elle passe avant `width` dans une ligne flex."
+    },
+    {
+      "answer": "MINMAX",
+      "clue": "Fonction de grille qui borne une piste : `___(200px, 1fr)`.",
+      "fact": "Avec 0 comme borne basse, une colonne peut devenir plus petite que son contenu."
+    },
+    {
+      "answer": "FONT",
+      "clue": "`___-family` : choisit la police de caractères.",
+      "fact": "Termine toujours la liste par une famille générique, au cas où aucune police ne se charge.",
+      "easy": true
+    },
+    {
+      "answer": "SERIF",
+      "clue": "Famille de polices à empattements, comme Times.",
+      "fact": "Son contraire porte le préfixe `sans-`, repris du français.",
+      "easy": true
+    },
+    {
+      "answer": "BOLD",
+      "clue": "Valeur de `font-weight` pour un texte gras, égale à 700.",
+      "fact": "Si la police n'a pas cette graisse, le navigateur l'imite en épaississant les lettres.",
+      "easy": true
+    },
+    {
+      "answer": "ITALIC",
+      "clue": "Valeur de `font-style` pour un texte penché.",
+      "fact": "Une vraie version penchée est redessinée. `oblique` se contente d'incliner les lettres.",
+      "easy": true
+    },
+    {
+      "answer": "SNAP",
+      "clue": "`scroll-___-type` : le défilement s'arrête pile sur un élément.",
+      "fact": "Un carrousel peut ainsi fonctionner sans une ligne de JavaScript."
+    },
+    {
+      "answer": "CLIP",
+      "clue": "`___-path` : découpe un élément selon une forme.",
+      "fact": "La partie découpée ne reçoit plus les clics."
+    },
+    {
+      "answer": "BLUR",
+      "clue": "Fonction de `filter` qui rend l'image floue.",
+      "fact": "Un grand rayon coûte cher à dessiner, surtout sur téléphone.",
+      "easy": true
+    },
+    {
+      "answer": "RADIAL",
+      "clue": "Dégradé qui part d'un point vers l'extérieur.",
+      "fact": "Sa forme par défaut est une ellipse, qui suit les proportions de la boîte."
+    },
+    {
+      "answer": "CONIC",
+      "clue": "Dégradé qui tourne autour d'un point, comme un camembert.",
+      "fact": "Il suffit à dessiner un graphique circulaire sans image ni script."
+    },
+    {
+      "answer": "HSL",
+      "clue": "Couleur décrite par sa teinte, sa saturation et sa luminosité.",
+      "fact": "À luminosité égale, un jaune y paraît bien plus clair qu'un bleu : l'œil n'est pas d'accord avec le calcul."
+    },
+    {
+      "answer": "RGB",
+      "clue": "Couleur décrite par ses parts de rouge, de vert et de bleu.",
+      "fact": "Ces trois lumières correspondent à peu près aux trois types de cônes de l'œil.",
+      "easy": true
+    },
+    {
+      "answer": "OKLCH",
+      "clue": "Fonction de couleur récente : clarté perçue par l'œil, chroma, puis teinte.",
+      "fact": "Elle peut décrire des couleurs que `#rrggbb` ne sait pas écrire, visibles sur les écrans récents."
+    },
+    {
+      "answer": "HEX",
+      "clue": "Notation d'une couleur en base 16, comme `#ff0000`.",
+      "fact": "Elle accepte 3, 4, 6 ou 8 chiffres. Les versions à 4 et 8 ajoutent la transparence.",
+      "easy": true
+    },
+    {
+      "answer": "ACCENT",
+      "clue": "`___-color` : teinte des cases à cocher et des boutons radio.",
+      "fact": "Le navigateur choisit lui-même une coche claire ou foncée pour rester lisible."
+    },
+    {
+      "answer": "HAS",
+      "clue": "Pseudo-classe qui cible un parent selon son contenu.",
+      "fact": "Les développeurs l'ont demandée pendant des années : on craignait qu'elle soit trop lente."
+    },
+    {
+      "answer": "BLEND",
+      "clue": "`mix-___-mode` : mélange les couleurs avec l'arrière-plan.",
+      "fact": "Les valeurs, comme `multiply` ou `screen`, viennent des logiciels de retouche photo."
+    },
+    {
+      "answer": "SPRITE",
+      "clue": "Image unique qui réunit plusieurs icônes, pour éviter des requêtes.",
+      "fact": "Le mot vient des jeux vidéo. HTTP/2 a rendu la technique beaucoup moins utile."
+    },
+    {
+      "answer": "COVER",
+      "clue": "`object-fit` : remplit la boîte, quitte à rogner l'image.",
+      "fact": "Sa voisine `contain` montre toute l'image, quitte à laisser des bandes vides."
+    },
+    {
+      "answer": "INSET",
+      "clue": "Raccourci des quatre décalages d'un élément positionné.",
+      "fact": "Mis à 0 sur un élément `absolute`, il l'étire sur tout son parent."
+    },
+    {
+      "answer": "BOTTOM",
+      "clue": "Propriété du décalage par rapport au bas.",
+      "fact": "Elle n'a aucun effet sur un élément `static`, la position par défaut.",
+      "easy": true
+    },
+    {
+      "answer": "DASHED",
+      "clue": "Style de bordure en tirets.",
+      "fact": "La longueur des tirets n'est pas fixée par le standard : elle varie selon le navigateur.",
+      "easy": true
+    },
+    {
+      "answer": "DOTTED",
+      "clue": "Style de bordure en points ronds.",
+      "fact": "À 1 px d'épaisseur, les points deviennent de simples pixels carrés.",
+      "easy": true
+    },
+    {
+      "answer": "GROOVE",
+      "clue": "Style de bordure qui semble creusée dans la page.",
+      "fact": "Son contraire, `ridge`, semble en relief. Les deux font très années 1990."
+    },
+    {
+      "answer": "VMIN",
+      "clue": "Unité : 1 % du plus petit côté de la fenêtre.",
+      "fact": "Elle est pratique pour un plateau de jeu carré qui doit tenir dans les deux orientations."
+    },
+    {
+      "answer": "DVH",
+      "clue": "Unité de hauteur qui suit la barre d'adresse mobile quand elle se replie.",
+      "fact": "Elle corrige un vieux défaut : `100vh` dépassait souvent de l'écran sur téléphone."
+    },
+    {
+      "answer": "WOFF",
+      "clue": "Format de police compressé fait pour le web.",
+      "fact": "Sa version 2 utilise la compression Brotli et suffit pour tous les navigateurs actuels."
+    },
+    {
+      "answer": "DARK",
+      "clue": "`prefers-color-scheme: ___` : le visiteur préfère un thème sombre.",
+      "fact": "Sur un écran OLED, un pixel noir est éteint : ce thème y économise de la batterie.",
+      "easy": true
+    },
+    {
+      "answer": "MOTION",
+      "clue": "`prefers-reduced-___` : le visiteur veut moins d'animations.",
+      "fact": "Les grands déplacements à l'écran peuvent donner des vertiges à certaines personnes."
+    },
+    {
+      "answer": "THUMB",
+      "clue": "Partie mobile d'un ascenseur ou d'un curseur, à faire glisser.",
+      "fact": "`scrollbar-color` prend deux couleurs : celle de cette partie, puis celle du rail."
+    },
+    {
+      "answer": "EVEN",
+      "clue": "`:nth-child(___)` : une ligne sur deux, à partir de la deuxième.",
+      "fact": "C'est l'équivalent de `2n`. Il sert surtout à rayer les tableaux."
+    },
+    {
+      "answer": "HUE",
+      "clue": "`___-rotate()` : décale les couleurs sur le cercle chromatique.",
+      "fact": "Un tour complet de 360 degrés ramène aux couleurs de départ."
+    },
+    {
+      "answer": "SEPIA",
+      "clue": "Filtre qui donne un air de vieille photo brune.",
+      "fact": "Le nom vient de l'encre de seiche, utilisée par les dessinateurs."
+    },
+    {
+      "answer": "INVERT",
+      "clue": "Filtre qui donne un négatif : le noir devient blanc.",
+      "fact": "L'appliquer à toute la page fait un thème sombre du pauvre, mais les photos deviennent étranges."
+    },
+    {
+      "answer": "PLACE",
+      "clue": "`___-items` : raccourci pour aligner sur les deux axes à la fois.",
+      "fact": "Avec `display: grid` et `center`, il suffit à centrer un élément dans les deux sens."
+    },
+    {
+      "answer": "DENSE",
+      "clue": "`grid-auto-flow` : la grille bouche les trous avec les éléments suivants.",
+      "fact": "L'ordre visuel peut alors s'éloigner de celui du code, ce qui perd les utilisateurs du clavier."
+    },
+    {
+      "answer": "WAVY",
+      "clue": "Style de `text-decoration` qui souligne en vagues.",
+      "fact": "C'est le trait des correcteurs d'orthographe."
+    },
+    {
+      "answer": "TEAL",
+      "clue": "Couleur nommée bleu-vert, égale à `#008080`.",
+      "fact": "Le nom vient de la sarcelle, un petit canard dont la tête porte une bande de cette couleur.",
+      "easy": true
+    },
+    {
+      "answer": "TOMATO",
+      "clue": "Couleur nommée rouge orangé, comme le légume-fruit.",
+      "fact": "CSS connaît près de 150 noms de couleurs, hérités en grande partie du système graphique X11.",
+      "easy": true
+    },
+    {
+      "answer": "SIZING",
+      "clue": "`box-___` : choisit si la largeur inclut la bordure.",
+      "fact": "Avec `border-box`, une boîte de 200 px mesure vraiment 200 px, bordure comprise."
+    },
+    {
+      "answer": "KEYFRAMES",
+      "clue": "Règle `@` qui décrit les étapes d'un mouvement, de `from` à `to`.",
+      "fact": "Le nom vient du dessin animé : un artiste dessinait les poses clés, d'autres les images entre elles.",
+      "easy": true
+    },
+    {
+      "answer": "TRANSFORM",
+      "clue": "Propriété qui déplace, tourne ou agrandit sans gêner les voisins.",
+      "fact": "L'ordre des fonctions compte : tourner puis déplacer ne donne pas le même résultat que l'inverse.",
+      "easy": true
+    },
+    {
+      "answer": "TRANSLATE",
+      "clue": "Fonction qui décale un élément en X et en Y.",
+      "fact": "Son pourcentage se rapporte à l'élément lui-même, pas à son parent."
+    },
+    {
+      "answer": "OPACITY",
+      "clue": "Transparence d'un élément, de 0 à 1.",
+      "fact": "À 0, l'élément est invisible mais reçoit encore les clics.",
+      "easy": true
+    },
+    {
+      "answer": "ABSOLUTE",
+      "clue": "Position hors du flux, calée sur le premier ancêtre positionné.",
+      "fact": "Si aucun ancêtre n'est positionné, l'élément se cale sur un bloc de la taille de la fenêtre, placé en haut de la page.",
+      "easy": true
+    },
+    {
+      "answer": "IMPORTANT",
+      "clue": "Mot précédé de `!` qui fait passer une déclaration avant les autres.",
+      "fact": "Dans les couches `@layer`, il inverse l'ordre de priorité.",
+      "easy": true
+    },
+    {
+      "answer": "SUBGRID",
+      "clue": "Valeur : l'enfant reprend les pistes de la grille parente.",
+      "fact": "Elle aligne enfin les titres et les boutons d'une rangée de cartes."
+    },
+    {
+      "answer": "JUSTIFY",
+      "clue": "`___-content` : répartit les éléments sur l'axe principal.",
+      "fact": "`space-between` colle le premier et le dernier aux bords, puis répartit le reste.",
+      "easy": true
+    },
+    {
+      "answer": "STRETCH",
+      "clue": "Valeur qui étire un élément sur toute la place disponible.",
+      "fact": "C'est la valeur par défaut en flexbox : voilà pourquoi des colonnes voisines ont la même hauteur."
+    },
+    {
+      "answer": "KERNING",
+      "clue": "Réglage de l'espace entre deux lettres précises, comme A et V.",
+      "fact": "Sans lui, « AV » paraît plus espacé que « HH », même à distance égale."
+    },
+    {
+      "answer": "ELLIPSIS",
+      "clue": "Valeur de `text-overflow` qui termine un texte coupé par « … ».",
+      "fact": "Elle n'agit que si le texte ne passe pas à la ligne et que le débordement est caché."
+    },
+    {
+      "answer": "OVERFLOW",
+      "clue": "Propriété qui décide du sort d'un contenu trop grand : caché, défilant…",
+      "fact": "Avec `hidden`, elle peut empêcher un élément `sticky` de fonctionner.",
+      "easy": true
+    },
+    {
+      "answer": "OUTLINE",
+      "clue": "Contour tracé hors de la bordure, sans prendre de place.",
+      "fact": "Comme il ne décale rien, il convient très bien à l'indicateur de focus.",
+      "easy": true
+    },
+    {
+      "answer": "SIBLING",
+      "clue": "Élément qui a le même parent, visé avec `+` ou `~`.",
+      "fact": "Ces deux signes ne regardent que vers la suite du document, jamais en arrière."
+    },
+    {
+      "answer": "TAILWIND",
+      "clue": "Framework de classes utilitaires, comme `mt-4` ou `flex`.",
+      "fact": "Son outil ne garde que les classes trouvées dans ton code : le fichier final reste petit."
+    },
+    {
+      "answer": "LANDSCAPE",
+      "clue": "`orientation: ___` : l'écran est plus large que haut.",
+      "fact": "Sur téléphone, ouvrir le clavier peut faire basculer la page dans cette orientation.",
+      "easy": true
+    },
+    {
+      "answer": "INFINITE",
+      "clue": "Valeur de répétition d'un mouvement qui ne s'arrête jamais.",
+      "fact": "Une boucle sans fin fatigue vite : les règles d'accessibilité demandent de pouvoir l'arrêter.",
+      "easy": true
+    },
+    {
+      "answer": "COLLAPSE",
+      "clue": "`border-___` : fusionne les bordures d'un tableau.",
+      "fact": "Dans ce mode, les coins arrondis du tableau ne fonctionnent plus."
+    },
+    {
+      "answer": "UPPERCASE",
+      "clue": "Valeur de `text-transform` qui affiche tout en majuscules.",
+      "fact": "Seul l'affichage change : le texte d'origine garde ses minuscules dans le HTML.",
+      "easy": true
+    },
+    {
+      "answer": "UNDERLINE",
+      "clue": "Valeur de `text-decoration` des liens par défaut.",
+      "fact": "`text-underline-offset` permet d'écarter le trait des lettres.",
+      "easy": true
+    },
+    {
+      "answer": "MASONRY",
+      "clue": "Mise en page en briques de hauteurs variées, popularisée par Pinterest.",
+      "fact": "Longtemps, il a fallu du JavaScript pour l'obtenir correctement."
+    }
+  ],
+  "finals": [
+    {
+      "answer": "ANIMATION",
+      "clue": "Propriété qui fait jouer des étapes nommées, en boucle si on le souhaite.",
+      "fact": "Animer `transform` et `opacity` reste fluide : le navigateur n'a pas à recalculer la mise en page."
+    },
+    {
+      "answer": "GRADIENT",
+      "clue": "Dégradé de couleurs dessiné par le navigateur, sans fichier image.",
+      "fact": "Pour CSS, c'est une image : il se donne à `background-image`, pas à la couleur de fond."
+    },
+    {
+      "answer": "RESPONSIVE",
+      "clue": "Se dit d'une page qui s'adapte à toutes les tailles d'écran.",
+      "fact": "Ethan Marcotte a lancé l'expression en 2010, dans un article du magazine A List Apart."
+    },
+    {
+      "answer": "TRANSITION",
+      "clue": "Passage progressif d'une valeur à une autre, par exemple au survol.",
+      "fact": "Longtemps, `display` ne pouvait pas en profiter : il passait d'un coup d'une valeur à l'autre."
+    }
+  ],
+  "grids": [
+    {
+      "final": "ANIMATION",
+      "layout": [
+        {
+          "answer": "CENTER",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "UNSET",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "TEAL",
+          "row": 4,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "CALC",
+          "row": 3,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "OKLCH",
+          "row": 6,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "SNAP",
+          "row": 8,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "MINMAX",
+          "row": 10,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "MOTION",
+          "row": 5,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "DARK",
+          "row": 5,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ELLIPSIS",
+          "row": 8,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "OUTLINE",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "KERNING",
+          "row": 1,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "BORDER",
+          "row": 2,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "HAS",
+          "row": 6,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "BEM",
+          "row": 7,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "RGB",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "GRADIENT",
+      "layout": [
+        {
+          "answer": "SERIF",
+          "row": 8,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "DENSE",
+          "row": 3,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "COLOR",
+          "row": 5,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "MASONRY",
+          "row": 5,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "EASE",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "RADIAL",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "BLUR",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "DASHED",
+          "row": 7,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "WOFF",
+          "row": 12,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "DOTTED",
+          "row": 7,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "OVERFLOW",
+          "row": 5,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "SUBGRID",
+          "row": 1,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "TRANSLATE",
+          "row": 1,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "ITALIC",
+          "row": 0,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "BLEND",
+          "row": 3,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "INSET",
+          "row": 9,
+          "col": 5,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "RESPONSIVE",
+      "layout": [
+        {
+          "answer": "GAP",
+          "row": 4,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "SIBLING",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "IMPORTANT",
+          "row": 4,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "CONIC",
+          "row": 7,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "RADIUS",
+          "row": 10,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "OPACITY",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "GROOVE",
+          "row": 8,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "LESS",
+          "row": 7,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "THUMB",
+          "row": 0,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "SPRITE",
+          "row": 9,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "BOTTOM",
+          "row": 0,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "BASIS",
+          "row": 0,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "MARGIN",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PLACE",
+          "row": 6,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "BEZIER",
+          "row": 5,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "ACCENT",
+          "row": 2,
+          "col": 4,
+          "dir": "across"
+        }
+      ]
+    },
+    {
+      "final": "TRANSITION",
+      "layout": [
+        {
+          "answer": "COLLAPSE",
+          "row": 12,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "INFINITE",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "SIZING",
+          "row": 5,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "VMIN",
+          "row": 2,
+          "col": 9,
+          "dir": "down"
+        },
+        {
+          "answer": "CLIP",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "FOCUS",
+          "row": 1,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "STRETCH",
+          "row": 3,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "TAILWIND",
+          "row": 3,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "DVH",
+          "row": 10,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "CLAMP",
+          "row": 8,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "HSL",
+          "row": 10,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "CLEAR",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "WAVY",
+          "row": 2,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "ALIGN",
+          "row": 10,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "UPPERCASE",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "HUE",
+          "row": 0,
+          "col": 2,
+          "dir": "across"
+        }
+      ]
+    }
+  ]
+}

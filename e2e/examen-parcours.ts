@@ -1,12 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { ExamGrid, ExamWord } from "../src/examcore";
+import { EXAMS } from "../src/examcore";
 import { GRADES, NEED, commit, exam, examGrid, holdAbort, noSideScroll, playable, seedExam, solveAll, startExam, stored, write, wrong } from "./examen-helpers";
 import { everyGrid, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // #550 Examens de promotion : les mêmes parcours sur ordinateur et sur téléphone
 const errors = (page: Page) => page.locator(".hc-err");
 const refused = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* refusé$/);
-const succeeded = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* réussi$/, { timeout: 30_000 }); // une grille validée d'un coup enchaîne ses 20 animations avant la carte
+const succeeded = (page: Page) => expect(exam.passed(page)).toBeVisible({ timeout: 30_000 }); // une grille validée d'un coup enchaîne ses 20 animations avant la séquence
 const left = async (page: Page) => {
   const [m, s] = (await page.locator(".hf-clock").innerText()).split(":").map(Number);
   return m * 60 + s;
@@ -16,10 +17,10 @@ const ids = (n: number) => everyGrid().slice(0, n).map((g) => g.id);
 const cellsOf = (w: ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
 
 export function examJourneys() {
-  test("réussir : ★ sur l'accueil, consigne, grille, carte de réussite, promotion ; le grade est gagné", async ({ page }) => {
+  test("réussir : ★ sur l'accueil, consigne, grille, le boss explose ; le grade est gagné", async ({ page }) => {
     await seedExam(page, { exam: 1 });
     await page.goto("./#/");
-    await expect(page.locator(".ab-rank")).toHaveText(/^Stagiaire/); // le seuil ne donne pas le grade
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Stagiaire/); // le seuil ne donne pas le grade
     await exam.star(page, 1).click();
     const brief = exam.card(page);
     await expect(brief).toHaveAccessibleName("Examen Alternant·e");
@@ -43,21 +44,16 @@ export function examJourneys() {
     expect(g.words).toHaveLength(16);
     await solveAll(page, g);
     await succeeded(page);
-    await expect(exam.card(page)).toContainText("16/16 mots");
-    await expect(exam.card(page)).toContainText("aucune erreur");
     // le grade est acquis avant même d'avoir fermé la carte
     expect(await stored(page, "grade-seen:v2")).toBe(1);
     expect((await stored(page, "grid-saves:v1"))?.["exam:1"]).toBeUndefined();
     expect(await stored(page, "points-history:v1")).toBeNull();
-    const tag = exam.card(page).getByRole("button", { name: "Devenir Alternant·e" });
-    await expect(tag).not.toHaveAttribute("aria-disabled", "true");
-    await tag.click();
-    const go = page.getByRole("alertdialog").getByRole("button", { name: "Continuer" });
+    const go = exam.passed(page).getByRole("button", { name: "Continuer" });
     await expect(go).toContainText("continuer");
     await expect(go).not.toHaveAttribute("aria-disabled", "true");
     await go.click();
     await expect(page.locator(".home")).toBeVisible();
-    await expect(page.locator(".ab-rank")).toHaveText(/^Alternant·e · v2\./);
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Alternant·e v2\./);
     await expect(exam.star(page, 2)).toHaveCount(0); // 50 notions : l'examen suivant n'est pas ouvert
   });
 
@@ -115,7 +111,8 @@ export function examJourneys() {
     await commit(page, g.words[13], wrong(g.words[13]));
     await expect(errors(page)).toContainText("1/4");
     await page.getByRole("link", { name: /Retour/ }).first().click();
-    await expect(exam.resume(page)).toContainText("Reprendre l'examen Développeur·se · 1/18");
+    await expect(exam.resume(page)).toContainText("En pause · 1/18");
+    await expect(exam.resume(page)).toHaveAccessibleName(/^Reprendre l'examen Développeur·se, .+, 1 mot sur 18$/);
     const paused = (await stored(page, "grid-saves:v1"))["exam:3"];
     expect(paused).toMatchObject({ attempt: 1, found: 1, errors: 1 });
     await page.waitForTimeout(1500); // le temps ne passe pas pendant la pause
@@ -169,26 +166,40 @@ export function examJourneys() {
     await expect(exam.card(page)).toContainText("Code review");
   });
 
+  test("#781 l'attente est de 3 grilles à partir du 5ᵉ examen", async ({ page }) => {
+    await seedExam(page, { exam: 5, refused: { attempt: 1, done: ids(1) } });
+    await page.goto("./#/");
+    const wait = page.getByRole("region", { name: "Examen Senior" });
+    await expect(wait).toContainText("Encore 2 grilles");
+    await expect(wait.locator(".wx-n")).toHaveCount(3);
+    await noSideScroll(page);
+  });
+
+  test("#781 déjà en attente avec l'ancienne règle : les grilles finies comptent, l'examen rouvre", async ({ page }) => {
+    await seedExam(page, { exam: 4, refused: { attempt: 1, done: ids(5) } });
+    await page.goto("./#/");
+    await expect(exam.star(page, 4)).toBeVisible({ timeout: 20_000 });
+  });
+
   test("un seul examen à la fois : plusieurs seuils passés n'ouvrent que le grade suivant", async ({ page }) => {
     await seedExam(page, { exam: 4 });
     await page.addInitScript(() => localStorage.setItem("merge-conflict:grade-seen:v2", "0"));
     await page.goto("./#/");
     await expect(exam.star(page, 1)).toBeVisible();
-    await expect(page.locator(".exam-event")).toHaveCount(1);
-    await page.goto("./#/profil");
-    await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
-    await expect(exam.star(page, 1)).toBeVisible();
+    await expect(page.locator(".exam-boss, .exam-pill:is(button)")).toHaveCount(1);
+    await page.locator(".appnav .cb-s.cur").click({ force: true });
+    await expect(page.locator(".gp-r.next")).toContainText("Alternant·e");
   });
 
   test("joueur d'avant les examens : il garde le grade de ses notions et ne repasse rien", async ({ page }) => {
     await seedExam(page, { exam: 4, missing: 1, before: true });
     await page.addInitScript(() => sessionStorage.getItem("old") || (sessionStorage.setItem("old", "1"), localStorage.setItem("merge-conflict:grade-seen:v2", "1")));
     await page.goto("./#/");
-    await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\./);
-    await expect(page.locator(".exam-event")).toHaveCount(0);
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Développeur·se v4\./);
+    await expect(page.locator(".exam-boss, .exam-pill:is(button)")).toHaveCount(0);
     expect(await stored(page, "grade-seen:v2")).toBe(3);
     await page.reload();
-    await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\./);
+    await expect(page.locator(".appnav .ab-av")).toHaveAccessibleName(/, Développeur·se v4\./);
   });
 
   // ── une règle par examen
@@ -300,6 +311,10 @@ export function examJourneys() {
     await page.getByRole("button", { name: "Définition précédente" }).click();
     await page.getByRole("button", { name: "Définition précédente" }).click();
     await expect(bar).toHaveText("AF"); // 32 définitions : après Z, AA, AB…
+    // le trou d'une définition reste un trait : ses tirets donneraient la longueur du mot
+    const trou = page.locator(".cluebar .trou");
+    for (let k = 0; k < 31 && !(await trou.count()); k++) await page.getByRole("button", { name: "Définition suivante" }).click();
+    await expect(page.locator(".cluebar .trou i")).toHaveCount(0);
     await commit(page, g.words[3]);
     await expect(page.locator(".hf-count")).toHaveText("1/32");
   });
@@ -336,10 +351,10 @@ export function examJourneys() {
 
   test("animations réduites : l'attente et les cartes sont là sans mouvement", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await seedExam(page, { exam: 1, refused: { attempt: 1, done: ids(3) } });
+    await seedExam(page, { exam: 1, refused: { attempt: 1, done: ids(1) } });
     await page.goto("./#/");
     const wait = page.getByRole("region", { name: "Examen Alternant·e" });
-    await expect(wait).toContainText(`${NEED - 3} grilles`);
+    await expect(wait).toContainText("Encore 1 grille");
     const moving = () => page.evaluate(() => document.getAnimations().filter((a) => (a.effect as KeyframeEffect).target?.closest(".exam-card, .exam-ov") && a.playState === "running" && Number(a.effect!.getComputedTiming().duration) > 50).length);
     expect(await moving()).toBe(0);
     await page.evaluate((done) => localStorage.setItem("merge-conflict:exams:v1", JSON.stringify({ 1: { attempt: 1, done } })), ids(NEED));
@@ -368,4 +383,31 @@ export function examJourneys() {
     await expect(page.getByRole("region", { name: `Examen ${GRADES[9]}` })).toBeVisible();
     await noSideScroll(page);
   });
+
+  // #813 La règle de chaque examen se relit pendant la partie
+  for (const [i, rule] of EXAMS.entries()) {
+    if (!rule) continue;
+    test(`la pastille « ${rule.name} » explique la règle au toucher`, async ({ page }) => {
+      if (page.viewportSize()!.width < 640) await page.setViewportSize({ width: 360, height: 740 });
+      await seedExam(page, { exam: i });
+      const g = await startExam(page, i);
+      const chip = page.getByRole("button", { name: `Règle de l'examen : ${rule.name}` });
+      const tip = page.locator(".hud-tip");
+      await chip.click();
+      await expect(tip).toBeVisible();
+      await expect(tip).toContainText(rule.name);
+      await expect(tip).toContainText(rule.say(g.words.length));
+      const box = (await tip.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+      await noSideScroll(page);
+      await chip.click();
+      await expect(chip).toHaveAttribute("aria-expanded", "false");
+      // ailleurs ferme aussi
+      await chip.click();
+      await expect(tip).toBeVisible();
+      await page.locator(".hf-ref").click();
+      await expect(tip).toBeHidden();
+    });
+  }
 }

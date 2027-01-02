@@ -276,7 +276,7 @@
       "answer": "MUTEX",
       "clue": "`wait_event_type: LWLock\n-- un seul thread à la fois,\n-- proche d'un ___`",
       "alt": [
-        "`pthread____t lock;\npthread____lock(&lock);`"
+        "`-- MySQL\nSHOW ENGINE INNODB ___;`"
       ],
       "fact": "Il protège une structure en mémoire pendant un très court instant."
     },

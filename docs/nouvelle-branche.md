@@ -22,7 +22,7 @@ Momo joue aux grilles : **ne jamais lui montrer un mot, un indice ni un merge fi
 - [ ] **Sujet** : public, ce que la branche couvre, ce qu'elle laisse aux autres branches (frontière écrite), langages des exemples, grands thèmes de chaque niveau.
 - [ ] **Périmètre** : ajouter la branche à `content/PERIMETRES.md` (dedans, dehors) et le faire valider.
 - [ ] **Identité**, sur une maquette faite à partir du vrai jeu (ordinateur et téléphone) :
-  - `id` : **lettres minuscules seulement**, sans accent, chiffre ni tiret (l'adresse `#/<id>/1` ne reconnaît rien d'autre). `home`, `init` et `hotfix` sont pris. Il ne change plus une fois la branche ouverte : sauvegardes, classements et futures traductions s'en servent ;
+  - `id` : **lettres minuscules seulement**, sans accent, chiffre ni tiret (l'adresse `#/<id>/1` ne reconnaît rien d'autre). `home` et `init` sont pris. Il ne change plus une fois la branche ouverte : sauvegardes, classements et futures traductions s'en servent ;
   - nom complet et nom court (8 caractères au plus, comme les plus longs aujourd'hui) ;
   - **couleur** : `color`, un code `#rrggbb`, différent des autres branches, contraste d'au moins 4,5:1 sur le fond `#0d1117` ; une **seconde couleur** `color2` est possible (mêmes règles, la paire différente des autres branches) : la branche se dégrade alors de `color` (départ) à `color2` (arrivée) sur l'accueil, la grille, la fin de grille, les Notions et les Stats (#720), et le texte garde `color` ;
   - **logo** 24×24 d'une seule couleur, **forme du circuit** (`curves`, `tables` ou `chips`), **musique**.
@@ -93,7 +93,7 @@ npm run grids:plan -- <id> --level 1 --notions <réserve> --uses 1
 { "answer": "STARTER", "clue": "…", "alt": ["…"], "fact": "…" }
 ```
 
-- [ ] `alt` : une variante Hotfix par mot, sous un autre angle et jamais plus difficile. Les examens s'en servent aussi.
+- [ ] `alt` : une variante par mot, sous un autre angle et jamais plus difficile. Les examens s'en servent.
 - [ ] Un mot revu a une définition **et** une variante différentes des précédentes. Les grilles se jouent dans n'importe quel ordre : chaque définition se comprend seule.
 - [ ] **Indices à trou** : la réponse, mise à la place de `___`, donne une phrase ou un code correct. Jamais de `___` dans un `fact`.
 - [ ] **Niveau 3 en code seul** : définition et variante sont un extrait de code, de configuration, de log ou de terminal, 1 à 4 lignes de 38 caractères, avec `___`, sans phrase. Ajouter `<id>: [3]` à `CODE_ONLY` dans `scripts/lib/content.mjs` pour que la validation le vérifie.
@@ -101,7 +101,7 @@ npm run grids:plan -- <id> --level 1 --notions <réserve> --uses 1
 
 Pour changer un mot ensuite : modifier `words`, puis `npm run grids:place -- <grille>` ([`grilles-croisees.md`](grilles-croisees.md), partie 3).
 
-**Ce qui se règle seul**, sans rien écrire dans le contenu : le mot verrouillé des grilles 3, 4 et 5 du niveau 1 ([`mot-verrouille.md`](mot-verrouille.md)), les deux mots gardés pour les cases spéciales dans les grilles 3 à 5 de chaque niveau, les mots à trous du départ (10, 8 ou 5 selon le niveau), les cases dorées (choisies par `seed`), les cherry-picks.
+**Ce qui se règle seul**, sans rien écrire dans le contenu : les deux mots gardés pour les cases spéciales dans les grilles 3 à 5 de chaque niveau, les mots à trous du départ (10, 8 ou 5 selon le niveau), les cases dorées (choisies par `seed`), les cherry-picks.
 
 ## 5. Écrire les fiches et les extraits d'examen
 
@@ -141,7 +141,7 @@ Tests à compléter :
 - [ ] `scripts/lib/circuit.test.mjs` : la forme de la branche.
 - [ ] `e2e/nouvelles-branches-develop.spec.ts` : la branche dans `NEW`. Ce test joue la grille 1 du niveau 1 et attend le message `♪ Nouvelle piste : feature/<id>`.
 
-Rien d'autre n'est propre à une branche : git graph de l'accueil, Notions, seuils des grades, examens, Stats, Hotfix, duels et classements se calculent seuls. Les univers du Setup ne dépendent pas des branches.
+Rien d'autre n'est propre à une branche : git graph de l'accueil, Notions, seuils des grades, examens, Stats, duels et classements se calculent seuls. Les univers du Setup ne dépendent pas des branches.
 
 **Traductions** : rien à faire. Le jeu est en français seulement ; une autre langue aura ses propres grilles aux mêmes emplacements (#526).
 
@@ -154,6 +154,7 @@ Dans cet ordre :
 ```bash
 npm run grids                                # commiter src/grids
 npm run grids:sql                            # commiter supabase/grids.sql et la migration *_grids.sql
+npm run maxscores                            # commiter src/maxscores.json et scripts/data/max-score-orders.json
 FICHES_STRICT=1 npm run validate
 npm run check:branch -- <id>                 # ce que la validation ne voit pas ; corriger les ✗, relire les ⚠
 npm run java-libs                            # une fois, si la branche a des exemples Java

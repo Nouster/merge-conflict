@@ -1,0 +1,192 @@
+{
+  "id": "daily-php-3",
+  "techno": "php",
+  "grid": 3,
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "NULLSAFE",
+    "clue": "Opérateur `?->` : s'arrête sans erreur si l'objet est absent.",
+    "fact": "Toute la suite de la chaîne est sautée : les appels suivants ne sont même pas évalués.",
+    "cells": [
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        5,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "MAGIC",
+      "clue": "`___ method` : `__get` ou `__call`, appelée toute seule par le langage.",
+      "fact": "Elles rendent service aux frameworks, mais compliquent la vie de l'éditeur de code."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "DRUPAL",
+      "clue": "CMS au logo de goutte, apprécié des grandes institutions.",
+      "fact": "Son nom vient du néerlandais « druppel », qui veut dire goutte."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "FIG",
+      "clue": "Groupe qui rédige les standards communs aux frameworks, au nom de fruit.",
+      "fact": "Son nom complet est « Framework Interoperability Group »."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "MAGENTO",
+      "clue": "Plateforme de boutique en ligne, au nom proche d'une couleur.",
+      "fact": "Adobe l'a rachetée en 2018 pour plus d'un milliard et demi de dollars."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "SPL",
+      "clue": "Bibliothèque standard de structures et d'itérateurs.",
+      "fact": "Elle contient aussi la fonction qui enregistre un chargeur de classes."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "PEST",
+      "clue": "Outil de test à la syntaxe légère, au nom de nuisible.",
+      "fact": "Il fonctionne au-dessus de PHPUnit : les anciens tests continuent de tourner."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "DIE",
+      "clue": "Arrête le script après un message, au nom dramatique.",
+      "fact": "C'est exactement la même chose que `exit`."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "INTVAL",
+      "clue": "Fonction qui convertit un texte en entier.",
+      "fact": "Elle renvoie 0 pour un texte sans chiffre, sans la moindre erreur."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "MAIL",
+      "clue": "Fonction intégrée qui envoie un courriel.",
+      "fact": "Ses messages finissent souvent dans les indésirables : un service dédié est plus sûr."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "CGI",
+      "clue": "Vieille norme : le serveur web lance un programme par requête.",
+      "fact": "Elle date de 1993. Lancer un processus à chaque visite coûtait très cher."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "RASMUS",
+      "clue": "Prénom du créateur du langage.",
+      "fact": "Il voulait seulement suivre les visites sur son CV en ligne, en 1994."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "PREG",
+      "clue": "Préfixe des fonctions d'expressions régulières, placé avant `_match`.",
+      "fact": "Il signifie « Perl Regular Expressions »."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "FCLOSE",
+      "clue": "Ferme un fichier ouvert.",
+      "fact": "Le langage le fait aussi tout seul à la fin du script."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "GUZZLE",
+      "clue": "Client de requêtes web, au nom qui veut dire engloutir.",
+      "fact": "Il peut lancer plusieurs requêtes en même temps et attendre toutes les réponses."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "INTDIV",
+      "clue": "Fonction de division entière.",
+      "fact": "Diviser par zéro avec elle lève une erreur dédiée, `DivisionByZeroError`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "TWIG",
+      "clue": "Moteur de templates de Symfony, au nom de brindille.",
+      "fact": "Il échappe le HTML par défaut : une bonne partie des failles XSS disparaît d'office."
+    }
+  ]
+}

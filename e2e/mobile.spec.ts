@@ -198,8 +198,8 @@ test("#95 téléphone : marqueurs complets lisibles, dans le plateau", async ({ 
 test("#99 téléphone : pastille de profil et page de profil sans débordement", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await expect(page.locator(".ab-me")).toBeVisible();
-  await page.locator(".ab-me").tap();
+  await expect(page.locator(".appnav .ab-av")).toBeVisible();
+  await page.locator(".appnav .ab-av").tap();
   await page.getByRole("menuitem", { name: "Mon profil" }).tap();
   await expect(page.getByLabel("name =")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
@@ -221,7 +221,7 @@ test("#605 téléphone : « git log » remplace la jauge et ouvre le panneau des
   await expect(btn).toHaveText("$ git log2");
   // l'anneau de la flamme suit la série : 2 mots sur 5
   await expect(page.locator(".hud .stat.combo")).toHaveAttribute("style", /--fill: ?0\.4/);
-  await expect(page.locator(".hud-msg .cg-msg.show")).toHaveText("combo ×1.5");
+  await expect(page.locator(".hud-msg .cg-msg.show")).toHaveText("combo ×1,5");
   await btn.tap();
   await expect(sheet).toContainText(w2.fact);
   await sheet.locator(".gitshow").first().tap();
@@ -407,4 +407,16 @@ test("au doigt, ni règles ni listes de définitions sous la grille", async ({ p
   await expect(page.locator(".side .rules")).toHaveCount(0);
   for (const list of await page.locator(".clue-list").all()) await expect(list).toBeHidden();
   await expect(page.locator(".log-wrap")).toBeHidden(); // #605 il s'ouvre par le bouton « git log »
+});
+
+// #786 Le clavier qui grandit (définition plus longue) ne recouvre pas la case active
+test("la case active remonte quand le clavier grandit", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const lowest = ordered(g).reduce((a, b) => (b.row > a.row ? b : a));
+  await selectWord(page, g, lowest);
+  await page.locator(".typing .cluebar").evaluate((el) => (el.style.minHeight = "300px"));
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector(".cell.selected")!.getBoundingClientRect().bottom - document.querySelector(".typing")!.getBoundingClientRect().top))
+    .toBeLessThanOrEqual(0);
 });

@@ -432,13 +432,5 @@
       ],
       "fact": "Chaque gist est lui-même un petit dépôt Git, qu'on peut cloner."
     }
-  ],
-  "lock": {
-    "word": 1,
-    "keys": [
-      18,
-      19,
-      16
-    ]
-  }
+  ]
 }

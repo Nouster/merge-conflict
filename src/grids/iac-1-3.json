@@ -436,12 +436,5 @@
       ],
       "fact": "Le module retrouve sa ligne grâce à `name` : le renommer en ajoute une seconde."
     }
-  ],
-  "lock": {
-    "word": 16,
-    "keys": [
-      1,
-      2
-    ]
-  }
+  ]
 }

@@ -1,0 +1,196 @@
+{
+  "id": "daily-php-2",
+  "techno": "php",
+  "grid": 2,
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "SPACESHIP",
+    "clue": "Surnom de l'opérateur `<=>`, qui renvoie -1, 0 ou 1.",
+    "fact": "Le nom vient de Perl. Sa forme rappelait un vaisseau d'un vieux jeu Star Trek en mode texte.",
+    "cells": [
+      [
+        9,
+        1
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        7,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "PEAR",
+      "clue": "Ancien dépôt de bibliothèques, au nom de fruit.",
+      "fact": "Composer l'a remplacé : il installe par projet, et non pour toute la machine."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "HACK",
+      "clue": "Langage dérivé de PHP, créé par Facebook.",
+      "fact": "Il a ajouté des types stricts à un code énorme, sans tout réécrire d'un coup."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "NOWDOC",
+      "clue": "Texte sur plusieurs lignes ouvert par `<<<'FIN'`, sans variables remplacées.",
+      "fact": "Il se comporte comme les guillemets simples : rien n'est interprété."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "PDO",
+      "clue": "Extension d'accès à plusieurs bases de données avec une même API.",
+      "fact": "Depuis PHP 8, elle lève une exception par défaut. Avant, une requête fausse échouait en silence."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "ELOQUENT",
+      "clue": "ORM de Laravel, au nom de beau parleur.",
+      "fact": "Chaque table a sa classe. Lire une relation dans une boucle peut lancer une requête par ligne."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "PECL",
+      "clue": "Dépôt des extensions du langage écrites en C.",
+      "fact": "Il se prononce « pickle ». Son successeur s'appelle PIE."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "VAPOR",
+      "clue": "Hébergement Laravel sans serveur sur AWS.",
+      "fact": "Il fait tourner l'application dans des fonctions AWS Lambda."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "DOLLAR",
+      "clue": "Signe qui commence chaque nom de variable.",
+      "fact": "Doublé, il crée une variable dont le nom est dans une autre variable. À éviter."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "ZEND",
+      "clue": "Moteur qui exécute le langage, nommé d'après Zeev et Andi.",
+      "fact": "Ses deux auteurs, étudiants en Israël, ont réécrit le cœur du langage pour PHP 3."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "MAMP",
+      "clue": "Pack de développement local né sur Mac.",
+      "fact": "Une version pour Windows existe depuis, malgré sa première lettre."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "RECTOR",
+      "clue": "Outil qui modernise le code automatiquement.",
+      "fact": "Il peut faire passer un vieux projet d'une version du langage à la suivante en une commande."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "KSORT",
+      "clue": "Trie un tableau par ses clés.",
+      "fact": "Comme les autres tris du langage, elle modifie le tableau reçu au lieu d'en renvoyer un nouveau."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "WORDPRESS",
+      "clue": "CMS qui fait tourner plus de 40 % des sites web.",
+      "fact": "Il est né en 2003 à partir d'un moteur de blog abandonné, b2/cafelog."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "EXPLODE",
+      "clue": "Fonction qui coupe un texte en tableau selon un séparateur.",
+      "fact": "Un texte vide donne un tableau d'un élément vide, pas un tableau vide."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "ECHO",
+      "clue": "Instruction qui affiche du texte.",
+      "fact": "Ce n'est pas une fonction : les parenthèses sont inutiles, et elle accepte plusieurs valeurs."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "SAIL",
+      "clue": "Environnement Docker de Laravel, au nom de voile.",
+      "fact": "Ce n'est qu'un petit script devant Docker Compose."
+    }
+  ]
+}

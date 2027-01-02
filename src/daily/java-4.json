@@ -1,0 +1,196 @@
+{
+  "id": "daily-java-4",
+  "techno": "java",
+  "grid": 4,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "CLASSPATH",
+    "clue": "Liste des dossiers et archives où la JVM cherche le bytecode à charger.",
+    "fact": "Deux versions d'une même bibliothèque peuvent s'y cacher : la première trouvée gagne.",
+    "cells": [
+      [
+        3,
+        2
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "JAVADOC",
+      "clue": "Pages de référence générées à partir des commentaires `/** */`.",
+      "fact": "Celle du JDK lui-même est produite avec cet outil."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "INSTANCEOF",
+      "clue": "Opérateur qui teste le type d'un objet.",
+      "fact": "Depuis Java 16, il peut déclarer la variable convertie dans la même expression."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "JMAP",
+      "clue": "Outil qui extrait le contenu du tas dans un fichier.",
+      "fact": "Le fichier peut contenir des mots de passe en clair : ne l'envoie pas n'importe où."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 7,
+      "answer": "EDEN",
+      "clue": "Zone du tas où naissent les objets.",
+      "fact": "La plupart y meurent très vite : la nettoyer souvent coûte peu."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "APPLET",
+      "clue": "Petit programme qui tournait autrefois dans une page web.",
+      "fact": "Les navigateurs ont retiré les plugins nécessaires vers 2015, surtout pour la sécurité."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "LOOM",
+      "clue": "`Project ___` : a apporté les threads virtuels.",
+      "fact": "Le nom désigne un métier à tisser, logique pour un projet qui manie des fils."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "UNBOX",
+      "clue": "Extraire l'`int` contenu dans un `Integer`.",
+      "fact": "Si l'objet est absent, l'opération lève une `NullPointerException` sur une ligne qui semble innocente."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "SUBSTRING",
+      "clue": "Méthode qui extrait un morceau de texte entre deux indices.",
+      "fact": "L'indice de fin est exclu : la longueur obtenue est donc fin moins début."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "OPENJDK",
+      "clue": "Projet open source qui sert de base à presque toutes les distributions.",
+      "fact": "Le code a été ouvert à partir de 2006. Depuis Java 7, c'est l'implémentation de référence."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "JIT",
+      "clue": "Compilateur qui traduit le bytecode en code machine pendant l'exécution.",
+      "fact": "Il se concentre sur les méthodes les plus appelées : un programme accélère après quelques instants."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "COFFEE",
+      "clue": "Boisson fumante que rappelle le logo du langage.",
+      "fact": "Un `.class` commence par les octets `CAFEBABE` en hexadécimal."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "SCALA",
+      "clue": "Langage de la JVM au nom d'escalier, qui mêle objet et fonctionnel.",
+      "fact": "Son créateur, Martin Odersky, a aussi travaillé sur les génériques de Java."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "JSHELL",
+      "clue": "Console interactive livrée depuis Java 9.",
+      "fact": "Plus besoin d'écrire une classe entière pour essayer une ligne."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "TENURED",
+      "clue": "Zone du tas des objets à longue vie, au nom de professeur titulaire.",
+      "fact": "La nettoyer coûte plus cher : c'est elle qui causait les longues pauses."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "YOUNG",
+      "clue": "`___ generation` : partie du tas réservée aux objets récents.",
+      "fact": "Un objet qui survit à plusieurs nettoyages déménage dans la zone des anciens."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 5,
+      "answer": "SUN",
+      "clue": "Entreprise d'origine du langage, au nom d'astre.",
+      "fact": "Oracle l'a rachetée en 2010. Son nom vient de Stanford University Network."
+    }
+  ]
+}

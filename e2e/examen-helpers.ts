@@ -7,8 +7,8 @@ export const GRADES = ["Stagiaire", "Alternant·e", "Junior", "Développeur·se"
 /** #633 Les seuils suivent la taille du catalogue : une notion par mot des branches ouvertes, plus GIT (tutoriel). */
 const CATALOGUE = new Set(everyGrid().flatMap((g) => [...g.words, g.mystery].map((w) => `${g.theme}/${w.answer}`))).size + 1;
 export const AT = thresholds(CATALOGUE);
-/** 5 % des grilles du jeu. */
-export const NEED = Math.ceil(everyGrid().length * 0.05);
+/** #781 Grilles à terminer après un refus, pour les 4 premiers examens. */
+export const NEED = 2;
 
 /** Les `n` premières notions du jeu, branche par branche. */
 function notions(n: number): Record<string, string[]> {
@@ -47,7 +47,6 @@ export async function seedExam(page: Page, { exam, refused, missing = 0, before,
       set("notions:v1", unlocked);
       set("notions-read:v1", unlocked);
       set("grade-seen:v2", String(grade));
-      set("hotfix:v1", "{}");
       if (exams) set("exams:v1", exams);
       if (revealed) set("word-history:v1", Object.fromEntries(Object.entries(unlocked).flatMap(([t, words]) => words.map((w) => [`${t}:${w}`, { last: null, how: "revealed", seen: 1, errors: 0 }]))));
     },
@@ -56,9 +55,11 @@ export async function seedExam(page: Page, { exam, refused, missing = 0, before,
 }
 
 export const exam = {
-  star: (page: Page, i: number) => page.getByRole("button", { name: `Passer l'examen ${GRADES[i]}` }),
-  resume: (page: Page) => page.getByRole("button", { name: /^★?\s*Reprendre l'examen/ }),
+  star: (page: Page, i: number) => page.getByRole("button", { name: `Tenter l'examen ${GRADES[i]}` }).and(page.locator("button:not(.cb-exam)")),
+  resume: (page: Page) => page.getByRole("button", { name: /^Reprendre l'examen/ }).and(page.locator("button:not(.cb-exam)")),
   card: (page: Page) => page.locator(".exam-ov [role=dialog]"),
+  /** L'écran de réussite : la ligne de carrière où le boss explose. */
+  passed: (page: Page) => page.getByRole("dialog", { name: /^Examen réussi, tu passes / }),
 };
 
 /** La grille fabriquée, lue dans la partie en pause. */

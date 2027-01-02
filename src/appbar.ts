@@ -1,4 +1,5 @@
 // #239 Barre du haut façon app : avatar à l'anneau du grade, menu du profil, bulle de promotion en partie.
+import { closeOnBack } from "./backclose";
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
@@ -121,11 +122,14 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
       list[i].run();
     }),
   );
-  // Sous le bouton, aligné à droite de l'écran
+  // Sous le bouton, du côté de l'écran où il est, sans jamais en sortir (#810 : l'avatar se déplace sur la ligne)
   const r = btn.getBoundingClientRect();
   menu.style.top = `${Math.round(r.bottom + 6)}px`;
-  menu.style.right = `${Math.max(8, Math.round(innerWidth - r.right))}px`;
   document.body.append(menu);
+  closeOnBack(menu, () => close());
+  const w = menu.offsetWidth, onLeft = r.left + r.width / 2 < innerWidth / 2;
+  menu.style.left = `${Math.round(Math.max(8, Math.min(onLeft ? r.left - 8 : r.right - w, innerWidth - w - 8)))}px`;
+  if (onLeft) menu.style.transformOrigin = "top left";
   btn.setAttribute("aria-expanded", "true");
   btn.classList.add("on");
   document.addEventListener("pointerdown", outside, true);
@@ -177,15 +181,14 @@ export function avatarVersion(bar: Element, version: string, instant = false) {
 const barAvatar = (size: number) => lookAvatar(size, undefined, 28);
 /** Le look ou la photo vient de changer (profil, Setup) : la barre suit sans changer d'écran. */
 export function refreshBarLooks() {
-  for (const [bar, size] of [[".ab-av", 34], [".ab-me", 32]] as const)
-    document.querySelectorAll(`${bar} > .lk`).forEach((el) => el.replaceWith(barAvatar(size)));
+  document.querySelectorAll(".ab-av > .lk").forEach((el) => el.replaceWith(barAvatar(34)));
 }
 
-/** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge de la version (v2.0.0). */
-export function avatarButton(items: () => MenuItem[]): HTMLElement {
+/** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge de la version (v2.0.0), sauf sur la ligne de carrière. */
+export function avatarButton(items: () => MenuItem[], version = true): HTMLElement {
   const g = gradeInfo();
-  const tag = h("span", { class: "ab-gt" });
-  setVersion(tag, "", g.tag);
+  const tag = version ? h("span", { class: "ab-gt" }) : null;
+  if (tag) setVersion(tag, "", g.tag);
   const btn = h(
     "button",
     { class: "ab-av", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
@@ -197,34 +200,15 @@ export function avatarButton(items: () => MenuItem[]): HTMLElement {
   return btn;
 }
 
-/** Accueil : la pastille complète (avatar, pseudo sur ordinateur, grade « Alternant·e · v2.0.0 »). */
-export function profileButton(items: () => MenuItem[]): HTMLElement {
-  const g = gradeInfo();
-  const rank = h("span", { class: "ab-rank" });
-  setVersion(rank, `${g.name} · `, g.tag);
-  const btn = h(
-    "button",
-    { class: "ab-me", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
-    barAvatar(32),
-    h("span", { class: "ab-name" }, name()),
-    rank,
-  );
-  newsDot(btn);
-  wire(btn, items);
-  return btn;
-}
-
 /** Repeint les avatars de la barre (nouveau grade) et fait briller leur anneau deux fois. */
 function repaint(glow: boolean) {
   const g = gradeInfo();
-  for (const b of document.querySelectorAll<HTMLElement>(".ab-av, .ab-me")) {
+  for (const b of document.querySelectorAll<HTMLElement>(".ab-av")) {
     b.style.setProperty("--g", g.color);
     b.setAttribute("aria-label", avatarLabel());
     b.querySelector<HTMLElement>(".ab-dot")?.toggleAttribute("hidden", news().length === 0);
     const t = b.querySelector(".ab-gt");
     if (t) setVersion(t, "", g.tag);
-    const rk = b.querySelector(".ab-rank");
-    if (rk) setVersion(rk, `${g.name} · `, g.tag);
     if (glow) {
       b.classList.remove("glow");
       void b.offsetWidth;
@@ -236,17 +220,19 @@ function repaint(glow: boolean) {
 
 /**
  * Promotion pendant une partie : l'anneau brille deux fois et une bulle sous l'avatar montre
- * « ⬆ Promu Alternant·e · v2.0.0 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran.
+ * « ⬆ Promu Alternant·e · v2.0.0 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran,
+ * sauf avec `orBar` : la bulle s'accroche alors à la barre de jeu (téléphone, sans avatar).
  */
-export function promoBubble(gradeName: string, gradeTag: string, color: string, lead = "⬆ Promu "): boolean {
+export function promoBubble(gradeName: string, gradeTag: string, color: string, lead = "⬆ Promu ", orBar = false): boolean {
   const btn = [...document.querySelectorAll<HTMLElement>(".game .ab-av")].find((b) => b.isConnected && b.getClientRects().length);
-  if (!btn) return false;
+  const anchor = btn ?? (orBar ? document.querySelector<HTMLElement>(".game .topbar") : null);
+  if (!anchor) return false;
   repaint(true);
   document.querySelector(".ab-bub")?.remove();
-  const r = btn.getBoundingClientRect();
+  const r = anchor.getBoundingClientRect();
   const bub = h(
     "div",
-    { class: "ab-bub", role: "status", style: `--g: ${color}; top: ${Math.round(r.bottom + 8)}px; right: ${Math.max(8, Math.round(innerWidth - r.right))}px` },
+    { class: "ab-bub", role: "status", style: `--g: ${color}; top: ${Math.round(r.bottom + 8)}px; right: ${btn ? Math.max(8, Math.round(innerWidth - r.right)) : 8}px` },
     lead,
     h("b", {}, `${gradeName} · ${gradeTag}`),
   );
@@ -256,7 +242,7 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string, 
 }
 
 /** #300 Entrée git help du menu : ouvre la fenêtre git help (avec git init --replay), point doré si nouveau. */
-export const helpItem = (): MenuItem => ({ icon: "question", label: "git help", dot: hasNew(), run: () => openHelp(document.querySelector<HTMLElement>(".ab-av, .ab-me") ?? undefined) });
+export const helpItem = (): MenuItem => ({ icon: "question", label: "git help", dot: hasNew(), run: () => openHelp(document.querySelector<HTMLElement>(".ab-av") ?? undefined) });
 
 /** #405 Première ligne du menu : proposer la sauvegarde, dire qu'elle est faite, ou ce qui attend. */
 function saveItem(): MenuItem {
@@ -285,21 +271,9 @@ export function homeMenu(): MenuItem[] {
 /** Repeint les avatars après une promotion (anneau, badge, libellé), avec ou sans lueur. */
 export const refreshAvatars = (glow = false) => repaint(glow);
 
-/** Barre de l'accueil : son et pastille du profil, alignés à droite (#300 git help passe dans le menu). */
-export function homeBar(mute: HTMLElement, pill?: HTMLElement): HTMLElement {
-  return h(
-    "header",
-    { class: "appnav" },
-    h("span", { class: "sp" }),
-    pill ?? null,
-    saveSlot(),
-    capsule(mute, profileButton(homeMenu)),
-  );
-}
-
-/** #304 Capsule de la barre du haut : son | profil. Deux boutons séparés ; la capsule n'est qu'un décor. */
-export function capsule(mute: HTMLElement | null, profile: HTMLElement): HTMLElement {
-  return h("div", { class: "ab-cap" }, mute, mute ? h("span", { class: "ab-sep", "aria-hidden": "true" }) : null, profile);
+/** #304 Capsule de la barre du haut : son | profil. Deux boutons séparés ; la capsule n'est qu'un décor. Sur la ligne de carrière, le son seul. */
+export function capsule(mute: HTMLElement | null, profile: HTMLElement | null = null): HTMLElement {
+  return h("div", { class: "ab-cap" }, mute, mute && profile ? h("span", { class: "ab-sep", "aria-hidden": "true" }) : null, profile);
 }
 
 /** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. `back` null : la barre d'onglets fait le chemin (#693). */

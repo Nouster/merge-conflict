@@ -35,7 +35,7 @@
     {"answer": "HOTUPDATE", "clue": "`-- nouvelle version dans la même page,\n-- index intacts (nom collé) : ___`", "alt": ["`n_tup_hot_upd\n-- compteur de chaque ___`"], "fact": "Il évite d'écrire dans les index quand aucune colonne indexée ne change."},
     {"answer": "LOOP", "clue": "`Nested ___  (actual rows=5)`", "alt": ["`FOR r IN SELECT * FROM t ___\n  …\nEND ___;`"], "fact": "Un traitement ligne à ligne est souvent bien plus lent qu'une requête ensembliste."},
     {"answer": "DSN", "clue": "`$___ = 'pgsql:host=db;dbname=shop';`", "alt": ["`new PDO($___, $user, $pwd);`"], "fact": "Elle réunit en une ligne tout ce qu'il faut pour se connecter."},
-    {"answer": "MUTEX", "clue": "`wait_event_type: LWLock\n-- un seul thread à la fois,\n-- proche d'un ___`", "alt": ["`pthread____t lock;\npthread____lock(&lock);`"], "fact": "Il protège une structure en mémoire pendant un très court instant."},
+    {"answer": "MUTEX", "clue": "`wait_event_type: LWLock\n-- un seul thread à la fois,\n-- proche d'un ___`", "alt": ["`-- MySQL\nSHOW ENGINE INNODB ___;`"], "fact": "Il protège une structure en mémoire pendant un très court instant."},
     {"answer": "AGE", "clue": "`SELECT ___(timestamp '2026-03-01',\n  timestamp '2026-01-01');\n-- 2 mons`", "alt": ["`SELECT ___(date_naissance)\nFROM client;`"], "fact": "Avec un seul argument, PostgreSQL compte à partir de la date du jour à minuit."},
     {"answer": "XMIN", "clue": "`SELECT ___, xmax, * FROM compte;`", "alt": ["`UPDATE doc SET titre = 'b'\nWHERE id = 1 AND ___ = '742';`"], "fact": "Cette colonne cachée change à chaque nouvelle version : utile pour un verrou optimiste."}
   ],

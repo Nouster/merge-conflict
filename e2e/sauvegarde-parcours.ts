@@ -89,7 +89,7 @@ export function saveJourneys(phone: boolean) {
       await page.reload();
       await expect(barButton(page)).toHaveCount(0);
       expect(save.rev).toBe(1);
-      await page.locator(".ab-me").click();
+      await page.locator(".appnav .ab-av").click();
       await expect(page.getByRole("menuitem").first()).toHaveText(/✓ Progression sauvegardée\s*up to date/);
     });
 
@@ -121,7 +121,7 @@ export function saveJourneys(phone: boolean) {
     await expect(page.locator(".sv-toast")).toHaveCount(0); // rien sur l'écran de fin
     await end.getByRole("link", { name: "Retour aux branches" }).click();
     await expect(page.locator(".sv-toast")).toHaveText("Hors ligne · envoi au retour du réseau");
-    await page.locator(".ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/↑ 1 grille à envoyer/);
     await page.keyboard.press("Escape");
     save.down = false;
@@ -144,8 +144,8 @@ export function saveJourneys(phone: boolean) {
     // #491 l'historique de l'autre appareil s'ajoute à celui d'ici, sans doublon
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
-    expect(save.data).toMatchObject({ schema: 8, history });
-    await page.locator(".ab-me").click();
+    expect(save.data).toMatchObject({ schema: 9, history });
+    await page.locator(".appnav .ab-av").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
   });
 
@@ -167,7 +167,7 @@ export function saveJourneys(phone: boolean) {
     await page.reload();
     await expect(gauge).toHaveAttribute("aria-label", "3 sur 5 bonnes réponses avant le prochain debug, 1 en réserve");
     expect(await page.evaluate(() => localStorage.getItem("merge-conflict:defis:v1"))).toBeNull();
-    await expect.poll(() => save.data as Data).toMatchObject({ schema: 8, counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } });
+    await expect.poll(() => save.data as Data).toMatchObject({ schema: 9, counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } });
     await page.goto("./#/reglages");
     await page.getByRole("button", { name: "git reset --hard" }).click();
     await page.getByRole("button", { name: "Confirmer : tout effacer sur tous tes appareils" }).click();
@@ -198,7 +198,7 @@ export function saveJourneys(phone: boolean) {
     await seed(page, 3, { linked: true });
     await page.goto("./");
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("merge-conflict:sync:v1") ?? "{}").outdated === true);
-    await page.locator(".ab-me").click();
+    await page.locator(".appnav .ab-av").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/Mets le jeu à jour pour sauvegarder/);
     expect(save).toMatchObject({ rev: 4, data: { schema: 99 } });
   });

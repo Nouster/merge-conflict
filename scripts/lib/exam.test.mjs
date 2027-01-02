@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { LAST, thresholds } from "../../src/careercore.ts";
 import { EXAMS, buildExam, codeSpans, countGrid, gradeHeld, nextAttempt, openExamFor, parseExamSave, parseRefusals, refuse, retryLeft, retryNeed, startTime } from "../../src/examcore.ts";
-import { checkCrossword } from "../../src/hotfixcore.ts";
-import { crossings } from "../../src/lockcore.ts";
+import { checkCrossword } from "../../src/gridgen.ts";
+import { crossings } from "../../src/crossings.ts";
 import { canonical, capPaused, emptySave, mergeSaves, parseSaveDoc } from "../../src/synccore.ts";
 
 // #550 Examens de promotion
@@ -36,17 +36,17 @@ test("les notions ouvrent l'examen suivant, un seul à la fois, et ne donnent qu
   assert.equal(openExamFor(LAST, LAST), 0);
 });
 
-test("nouvel essai : 5 % des grilles du jeu, arrondi au supérieur, une grille compte une fois", () => {
-  assert.equal(retryNeed(150), 8);
-  assert.equal(retryNeed(160), 8);
-  assert.equal(retryNeed(165), 9);
+test("nouvel essai : 2 grilles pour les examens 1 à 4, 3 ensuite, une grille compte une fois", () => {
+  assert.deepEqual(EXAMS.map((_, i) => retryNeed(i)).slice(1), [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]);
   let r = refuse({}, 2, 1);
   assert.equal(nextAttempt(r, 2), 2);
-  assert.equal(retryLeft(r, 2, 8), 8);
-  assert.equal(retryLeft(r, 3, 8), 0, "un autre examen n'attend pas");
-  for (const g of ["git-1", "git-1", "poo-1"]) r = countGrid(r, 2, g);
-  assert.equal(retryLeft(r, 2, 8), 6);
-  assert.equal(retryLeft(r, 2, 9), 7, "une nouvelle branche fait suivre le nombre");
+  assert.equal(retryLeft(r, 2), 2);
+  assert.equal(retryLeft(refuse({}, 5, 1), 5), 3);
+  assert.equal(retryLeft(r, 3), 0, "un autre examen n'attend pas");
+  for (const g of ["git-1", "git-1"]) r = countGrid(r, 2, g);
+  assert.equal(retryLeft(r, 2), 1);
+  for (const g of ["poo-1", "sql-1"]) r = countGrid(r, 2, g);
+  assert.equal(retryLeft(r, 2), 0, "un refus d'avant #781 peut avoir plus de grilles que l'attente");
   assert.equal(refuse(r, 2, 1), r, "refuser la même tentative ne remet pas l'attente à zéro");
   assert.deepEqual(refuse(r, 2, 2)[2], { attempt: 2, done: [] });
   assert.deepEqual(parseRefusals({ 2: { attempt: 1, done: ["a", "a", 3] }, 99: { attempt: 1 }, 3: { attempt: 0 }, 4: null }), { 2: { attempt: 1, done: ["a"] } });

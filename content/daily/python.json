@@ -1,0 +1,869 @@
+{
+  "techno": "python",
+  "words": [
+    {
+      "answer": "DEF",
+      "clue": "Mot-clé qui commence une fonction.",
+      "fact": "Les valeurs par défaut sont évaluées une seule fois, à la définition : une liste vide y devient un piège.",
+      "easy": true
+    },
+    {
+      "answer": "ELIF",
+      "clue": "Mot-clé d'une condition testée si la précédente est fausse.",
+      "fact": "La contraction évite d'indenter chaque nouveau cas un peu plus loin que le précédent.",
+      "easy": true
+    },
+    {
+      "answer": "DUNDER",
+      "clue": "Surnom des méthodes entourées de doubles tirets bas, comme `__len__`.",
+      "fact": "Le mot contracte « double underscore ». Ces noms sont réservés au langage : n'en invente pas."
+    },
+    {
+      "answer": "REPR",
+      "clue": "Fonction qui donne un texte destiné au développeur : `___(x)`.",
+      "fact": "Idéalement, ce texte est du code qui recrée l'objet."
+    },
+    {
+      "answer": "STR",
+      "clue": "Type du texte.",
+      "fact": "Il ne se modifie pas : chaque changement crée un nouvel objet. `join` évite d'en créer mille.",
+      "easy": true
+    },
+    {
+      "answer": "LEN",
+      "clue": "Fonction qui donne le nombre d'éléments : `___([1, 2])` vaut 2.",
+      "fact": "Pour une liste, la réponse est immédiate : la taille est déjà enregistrée dans l'objet.",
+      "easy": true
+    },
+    {
+      "answer": "DICT",
+      "clue": "Type qui associe des clés à des valeurs : `{\"a\": 1}`.",
+      "fact": "Depuis Python 3.7, il garde officiellement l'ordre d'ajout des clés.",
+      "easy": true
+    },
+    {
+      "answer": "MRO",
+      "clue": "Sigle de l'ordre de recherche d'une méthode dans l'héritage multiple.",
+      "fact": "Cet ordre suit l'algorithme C3, emprunté au langage Dylan."
+    },
+    {
+      "answer": "DUCK",
+      "clue": "`___ typing` : si l'objet cancane comme il faut, son type importe peu.",
+      "fact": "L'expression vient d'un dicton sur l'animal : s'il marche et cancane comme lui, c'en est un.",
+      "easy": true
+    },
+    {
+      "answer": "MYPY",
+      "clue": "Vérificateur de types statique, le premier à s'être imposé.",
+      "fact": "Jukka Lehtosalo l'a commencé pendant sa thèse, puis l'a développé chez Dropbox avec Guido van Rossum."
+    },
+    {
+      "answer": "PEP",
+      "clue": "Document numéroté qui propose une évolution du langage.",
+      "fact": "Le numéro 8 fixe le style du code. Le numéro 20 contient dix-neuf principes, dont le vingtième manque.",
+      "easy": true
+    },
+    {
+      "answer": "ZEN",
+      "clue": "`import this` affiche celui du langage : « Beautiful is better than ugly ».",
+      "fact": "Le code source du module `this` est lui-même chiffré par un simple décalage de lettres.",
+      "easy": true
+    },
+    {
+      "answer": "VENV",
+      "clue": "Module standard qui crée un environnement isolé pour un projet.",
+      "fact": "Il ne se déplace pas : ses scripts contiennent le chemin absolu du dossier.",
+      "easy": true
+    },
+    {
+      "answer": "CONDA",
+      "clue": "Gestionnaire de paquets apprécié des scientifiques.",
+      "fact": "Il installe aussi des bibliothèques écrites dans d'autres langages, pas seulement du Python.",
+      "easy": true
+    },
+    {
+      "answer": "POETRY",
+      "clue": "Outil de gestion de dépendances, au nom littéraire.",
+      "fact": "Il garde les versions exactes dans un fichier de verrouillage à son nom.",
+      "easy": true
+    },
+    {
+      "answer": "WHEEL",
+      "clue": "Format de paquet déjà construit, extension `.whl`.",
+      "fact": "C'est une archive ZIP. Son nom évoque une meule, car PyPI est surnommé « Cheese Shop »."
+    },
+    {
+      "answer": "EGG",
+      "clue": "Ancien format de paquet, au nom d'œuf.",
+      "fact": "PyPI n'accepte plus son envoi depuis 2023."
+    },
+    {
+      "answer": "PYPI",
+      "clue": "Dépôt public où `pip` va chercher les paquets.",
+      "fact": "Son surnom, « The Cheese Shop », vient d'un sketch où une fromagerie n'a aucun fromage.",
+      "easy": true
+    },
+    {
+      "answer": "ARGV",
+      "clue": "`sys.___` : liste des arguments du script.",
+      "fact": "Son premier élément est le nom du script, pas le premier argument."
+    },
+    {
+      "answer": "SYS",
+      "clue": "Module de l'interpréteur : version, chemin des modules, sortie.",
+      "fact": "Changer son `path` à la main règle un import aujourd'hui et crée un mystère demain."
+    },
+    {
+      "answer": "SHUTIL",
+      "clue": "Module standard qui copie ou supprime des dossiers entiers.",
+      "fact": "Son `rmtree` efface tout sans passer par la corbeille."
+    },
+    {
+      "answer": "GIL",
+      "clue": "Verrou global qui laisse un seul thread exécuter du code à la fois.",
+      "fact": "Depuis la version 3.13, une variante du langage peut fonctionner sans lui.",
+      "easy": true
+    },
+    {
+      "answer": "WALRUS",
+      "clue": "Surnom de l'opérateur `:=`, à cause de ses défenses.",
+      "fact": "La dispute autour de son ajout a poussé Guido van Rossum à quitter la tête du langage en 2018."
+    },
+    {
+      "answer": "TAB",
+      "clue": "Caractère d'indentation à ne pas mélanger avec des espaces.",
+      "fact": "Python 3 refuse un mélange ambigu avec une erreur dédiée. Python 2 le laissait passer.",
+      "easy": true
+    },
+    {
+      "answer": "SORTED",
+      "clue": "Fonction qui renvoie une nouvelle liste rangée.",
+      "fact": "Elle utilise Timsort, inventé pour Python en 2002 puis repris par Java pour les objets.",
+      "easy": true
+    },
+    {
+      "answer": "ORD",
+      "clue": "Fonction qui donne le code d'un caractère : `___(\"A\")` vaut 65.",
+      "fact": "Son inverse est `chr`. Le nom raccourcit « ordinal »."
+    },
+    {
+      "answer": "STRIP",
+      "clue": "Méthode qui retire les espaces aux deux bouts d'un texte.",
+      "fact": "Son argument est un ensemble de caractères, pas un mot : `\"xyx\"` et `\"xy\"` ont le même effet.",
+      "easy": true
+    },
+    {
+      "answer": "BISECT",
+      "clue": "Module de recherche dichotomique dans une liste triée.",
+      "fact": "Trouver la place est rapide, mais insérer oblige quand même à décaler les éléments suivants."
+    },
+    {
+      "answer": "CHOICE",
+      "clue": "`random.___()` : tire un élément au hasard.",
+      "fact": "Pour un mot de passe, prends la version du module `secrets`.",
+      "easy": true
+    },
+    {
+      "answer": "PYTEST",
+      "clue": "Outil qui vérifie ton code avec de simples `assert`, sans classe obligatoire.",
+      "fact": "Il réécrit les `assert` avant l'exécution pour afficher les valeurs en cas d'échec.",
+      "easy": true
+    },
+    {
+      "answer": "TOX",
+      "clue": "Lance les tests sur plusieurs versions du langage, configuré par un fichier `.ini`.",
+      "fact": "Il crée un environnement isolé par version : fini le « ça marche chez moi »."
+    },
+    {
+      "answer": "NOSE",
+      "clue": "Ancien lanceur de tests, au nom de nez.",
+      "fact": "Il n'est plus maintenu depuis des années. Son successeur porte le même nom suivi d'un 2."
+    },
+    {
+      "answer": "BLACK",
+      "clue": "Formateur de code sans compromis, au nom de couleur.",
+      "fact": "Son nom vient d'une phrase de Henry Ford : toutes les couleurs, tant que c'est celle-là.",
+      "easy": true
+    },
+    {
+      "answer": "RUFF",
+      "clue": "Linter et formateur très rapide, écrit en Rust.",
+      "fact": "Il remplace à lui seul plusieurs outils, avec des centaines de règles intégrées.",
+      "easy": true
+    },
+    {
+      "answer": "PDB",
+      "clue": "Débogueur en console de la bibliothèque standard.",
+      "fact": "Depuis la version 3.7, `breakpoint()` l'ouvre sans rien importer."
+    },
+    {
+      "answer": "DJANGO",
+      "clue": "Framework web complet, avec administration et ORM.",
+      "fact": "Il porte le prénom du guitariste de jazz Reinhardt. Il est né dans un journal du Kansas.",
+      "easy": true
+    },
+    {
+      "answer": "FLASK",
+      "clue": "Microframework web, au nom de fiole.",
+      "fact": "Il est né d'un poisson d'avril : un faux framework tenant dans un seul fichier.",
+      "easy": true
+    },
+    {
+      "answer": "CELERY",
+      "clue": "File de tâches en arrière-plan, au nom de légume.",
+      "fact": "Elle a besoin d'un intermédiaire pour ses messages, souvent Redis ou RabbitMQ."
+    },
+    {
+      "answer": "WSGI",
+      "clue": "Interface standard entre un serveur web et une application synchrone.",
+      "fact": "Une application peut se résumer à une fonction à deux paramètres."
+    },
+    {
+      "answer": "ASGI",
+      "clue": "Interface serveur asynchrone, qui gère aussi les WebSockets.",
+      "fact": "Elle a donné naissance à des serveurs comme Uvicorn, et FastAPI l'a rendue populaire."
+    },
+    {
+      "answer": "NUMPY",
+      "clue": "Bibliothèque de calcul sur des tableaux à plusieurs dimensions.",
+      "fact": "Ses boucles tournent en C : une opération sur tout le tableau est bien plus rapide qu'un `for`.",
+      "easy": true
+    },
+    {
+      "answer": "SCIPY",
+      "clue": "Bibliothèque scientifique : intégrales, optimisation, signal.",
+      "fact": "Ses vieilles routines Fortran ont été réécrites en C, un chantier terminé en 2026."
+    },
+    {
+      "answer": "PYPY",
+      "clue": "Interpréteur rapide, écrit dans un sous-ensemble du langage.",
+      "fact": "Son logo est un serpent qui se mord la queue : le langage qui s'exécute lui-même."
+    },
+    {
+      "answer": "CYTHON",
+      "clue": "Outil qui compile du code annoté de types en extension C.",
+      "fact": "À ne pas confondre avec l'interpréteur officiel, dont le nom compte une lettre de plus."
+    },
+    {
+      "answer": "JYTHON",
+      "clue": "Version du langage qui tourne sur la machine virtuelle Java.",
+      "fact": "Elle est restée bloquée à la version 2.7 du langage."
+    },
+    {
+      "answer": "GUIDO",
+      "clue": "Prénom du créateur du langage.",
+      "fact": "Il a commencé pendant les vacances de Noël 1989, pour s'occuper.",
+      "easy": true
+    },
+    {
+      "answer": "MONTY",
+      "clue": "Premier mot du nom de la troupe comique qui a inspiré celui du langage.",
+      "fact": "La documentation officielle encourage les références à ses sketchs dans les exemples.",
+      "easy": true
+    },
+    {
+      "answer": "BDFL",
+      "clue": "Sigle humoristique du titre de « dictateur bienveillant à vie ».",
+      "fact": "À vie, ou presque : le titulaire a démissionné en juillet 2018."
+    },
+    {
+      "answer": "PYGAME",
+      "clue": "Bibliothèque pour créer des jeux en 2D.",
+      "fact": "Elle s'appuie sur SDL, utilisée aussi par de nombreux jeux commerciaux.",
+      "easy": true
+    },
+    {
+      "answer": "TURTLE",
+      "clue": "Module de dessin où un animal lent trace des lignes.",
+      "fact": "L'idée vient du langage Logo, créé dans les années 1960 pour les enfants.",
+      "easy": true
+    },
+    {
+      "answer": "SCRAPY",
+      "clue": "Framework pour aspirer le contenu de sites web.",
+      "fact": "Un projet neuf respecte par défaut les consignes du fichier `robots.txt`."
+    },
+    {
+      "answer": "SOUP",
+      "clue": "`Beautiful___` : bibliothèque qui lit du HTML mal écrit.",
+      "fact": "Son nom vient d'une chanson d'Alice au pays des merveilles."
+    },
+    {
+      "answer": "TYPER",
+      "clue": "Outil de ligne de commande basé sur les annotations de fonctions.",
+      "fact": "Son auteur est aussi celui de FastAPI : c'est la même idée, appliquée au terminal."
+    },
+    {
+      "answer": "SEP",
+      "clue": "Paramètre de `print` placé entre les valeurs affichées.",
+      "fact": "Il vaut une espace par défaut. Son voisin `end` règle la fin de la ligne.",
+      "easy": true
+    },
+    {
+      "answer": "TWINE",
+      "clue": "Outil qui publie un paquet, au nom de ficelle.",
+      "fact": "Sa commande `check` vérifie que la description s'affichera bien avant l'envoi."
+    },
+    {
+      "answer": "SDIST",
+      "clue": "Paquet contenant le code source, à construire à l'installation.",
+      "fact": "Il sert de secours quand aucun paquet déjà construit ne convient à ta machine."
+    },
+    {
+      "answer": "LEGB",
+      "clue": "Sigle de l'ordre de recherche d'un nom, du local aux fonctions intégrées.",
+      "fact": "Nommer une variable `list` cache la fonction intégrée : la recherche s'arrête avant elle."
+    },
+    {
+      "answer": "EAFP",
+      "clue": "Sigle du style « essaie d'abord, demande pardon ensuite ».",
+      "fact": "L'idée est souvent attribuée à Grace Hopper, pionnière de la programmation."
+    },
+    {
+      "answer": "LBYL",
+      "clue": "Sigle du style « vérifie avant d'agir », avec des `if`.",
+      "fact": "Entre la vérification et l'action, un fichier peut disparaître : ce style a ses failles."
+    },
+    {
+      "answer": "AST",
+      "clue": "Arbre qui représente la structure du code, et module du même nom.",
+      "fact": "Sa fonction `literal_eval` lit une donnée sans exécuter de code, contrairement à `eval`."
+    },
+    {
+      "answer": "SPHINX",
+      "clue": "Générateur de documentation, au nom de créature à énigmes.",
+      "fact": "Il a été créé pour la documentation officielle du langage."
+    },
+    {
+      "answer": "DASK",
+      "clue": "Bibliothèque qui répartit de gros calculs sur plusieurs cœurs.",
+      "fact": "Elle prépare un plan de calcul et n'exécute rien avant l'appel à `compute()`."
+    },
+    {
+      "answer": "TYPING",
+      "clue": "Module des annotations avancées, comme `Protocol` ou `Literal`.",
+      "fact": "L'interpréteur ne vérifie pas ces annotations : c'est le travail d'un outil séparé.",
+      "easy": true
+    },
+    {
+      "answer": "TIMEIT",
+      "clue": "Module qui mesure la durée d'un petit bout de code.",
+      "fact": "Il coupe le ramasse-miettes pendant la mesure, pour que le résultat varie moins."
+    },
+    {
+      "answer": "PILLOW",
+      "clue": "Bibliothèque d'images, au nom d'oreiller.",
+      "fact": "Elle a repris PIL, abandonnée, et garde son nom d'import : `import PIL`."
+    },
+    {
+      "answer": "BOTO",
+      "clue": "SDK d'AWS, au nom de dauphin d'Amazonie.",
+      "fact": "Un animal qui nage dans l'Amazone : le clin d'œil est assumé."
+    },
+    {
+      "answer": "ENUMERATE",
+      "clue": "Fonction qui donne l'indice et la valeur dans une boucle.",
+      "fact": "Son argument `start=1` évite d'écrire `i + 1` partout.",
+      "easy": true
+    },
+    {
+      "answer": "PATHLIB",
+      "clue": "Module qui manipule les chemins de fichiers comme des objets.",
+      "fact": "Il détourne l'opérateur `/` pour assembler des morceaux de chemin.",
+      "easy": true
+    },
+    {
+      "answer": "ASYNCIO",
+      "clue": "Module standard de la boucle d'événements, lancée par `run()`.",
+      "fact": "Un simple `time.sleep` y bloque toutes les tâches : il faut la version à attendre.",
+      "easy": true
+    },
+    {
+      "answer": "FSTRING",
+      "clue": "Texte précédé d'un `f`, avec des variables entre accolades.",
+      "fact": "Écrire `{x=}` affiche à la fois le nom et la valeur : parfait pour déboguer.",
+      "easy": true
+    },
+    {
+      "answer": "SNAKECASE",
+      "clue": "Style de nom en minuscules avec des tirets bas : `ma_variable`.",
+      "fact": "Les classes suivent un autre style, avec une majuscule à chaque mot."
+    },
+    {
+      "answer": "DOCSTRING",
+      "clue": "Texte placé en première ligne d'une fonction pour l'expliquer.",
+      "fact": "Contrairement à un commentaire, il reste lisible à l'exécution, avec `help()`."
+    },
+    {
+      "answer": "NAMEDTUPLE",
+      "clue": "Séquence immuable dont les champs se lisent aussi avec un point, comme `p.x`.",
+      "fact": "Il reste un vrai tuple : on peut encore le lire par position."
+    },
+    {
+      "answer": "TRACEBACK",
+      "clue": "Liste des appels affichée quand une erreur arrête le programme.",
+      "fact": "Elle se lit par la fin : la dernière ligne donne l'erreur, celles du dessus le chemin."
+    },
+    {
+      "answer": "FASTAPI",
+      "clue": "Framework d'API basé sur les annotations de types.",
+      "fact": "Il génère tout seul une page de documentation interactive.",
+      "easy": true
+    },
+    {
+      "answer": "JUPYTER",
+      "clue": "Carnet interactif qui mêle code, texte et graphiques.",
+      "fact": "Son nom réunit trois langages : Julia, Python et R.",
+      "easy": true
+    },
+    {
+      "answer": "CPYTHON",
+      "clue": "Interpréteur officiel du langage, écrit en C.",
+      "fact": "Quand on installe Python depuis le site officiel, c'est lui qu'on obtient."
+    },
+    {
+      "answer": "TKINTER",
+      "clue": "Module standard d'interfaces graphiques.",
+      "fact": "L'éditeur IDLE, livré avec le langage, est construit avec lui."
+    },
+    {
+      "answer": "KEYERROR",
+      "clue": "Exception levée pour une clé absente d'un dictionnaire.",
+      "fact": "`get` l'évite en renvoyant `None` ou une valeur de secours.",
+      "easy": true
+    },
+    {
+      "answer": "SUBPROCESS",
+      "clue": "Module qui lance un autre programme depuis un script.",
+      "fact": "Lui passer une liste d'arguments, sans `shell=True`, évite une injection de commandes."
+    }
+  ],
+  "finals": [
+    {
+      "answer": "PYTHONIC",
+      "clue": "Se dit d'un code qui suit l'esprit et les usages du langage.",
+      "fact": "`for x in liste` l'est. Parcourir les indices un par un l'est rarement."
+    },
+    {
+      "answer": "METACLASS",
+      "clue": "Modèle qui fabrique d'autres modèles d'objets, comme `type`.",
+      "fact": "Par défaut, c'est `type`. Tim Peters disait : si tu te demandes si tu en as besoin, tu n'en as pas besoin."
+    },
+    {
+      "answer": "DATACLASS",
+      "clue": "Décorateur qui écrit `__init__` et `__repr__` à partir des champs typés.",
+      "fact": "Il refuse une liste comme valeur par défaut, car elle serait partagée entre tous les objets."
+    },
+    {
+      "answer": "COROUTINE",
+      "clue": "Fonction `async def`, capable de se suspendre avec `await`.",
+      "fact": "L'appeler ne lance rien : elle renvoie un objet qu'il faut attendre."
+    }
+  ],
+  "grids": [
+    {
+      "final": "METACLASS",
+      "layout": [
+        {
+          "answer": "RUFF",
+          "row": 6,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "TYPER",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "SDIST",
+          "row": 7,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "TYPING",
+          "row": 2,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "EGG",
+          "row": 0,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "TRACEBACK",
+          "row": 2,
+          "col": 1,
+          "dir": "down"
+        },
+        {
+          "answer": "CELERY",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "TIMEIT",
+          "row": 0,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "WSGI",
+          "row": 7,
+          "col": 7,
+          "dir": "across"
+        },
+        {
+          "answer": "FSTRING",
+          "row": 9,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "NUMPY",
+          "row": 2,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SYS",
+          "row": 9,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "SORTED",
+          "row": 11,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "DOCSTRING",
+          "row": 1,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "PYTEST",
+          "row": 5,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "TURTLE",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "PYTHONIC",
+      "layout": [
+        {
+          "answer": "CPYTHON",
+          "row": 9,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "TAB",
+          "row": 9,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "DJANGO",
+          "row": 6,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "DICT",
+          "row": 6,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "CYTHON",
+          "row": 6,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "ASGI",
+          "row": 3,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "DASK",
+          "row": 4,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "ASYNCIO",
+          "row": 5,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "STR",
+          "row": 6,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "SCRAPY",
+          "row": 4,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "CONDA",
+          "row": 1,
+          "col": 5,
+          "dir": "down"
+        },
+        {
+          "answer": "DUCK",
+          "row": 1,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "AST",
+          "row": 8,
+          "col": 6,
+          "dir": "across"
+        },
+        {
+          "answer": "BOTO",
+          "row": 11,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "LEN",
+          "row": 3,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "BDFL",
+          "row": 0,
+          "col": 3,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "DATACLASS",
+      "layout": [
+        {
+          "answer": "SUBPROCESS",
+          "row": 0,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "SCIPY",
+          "row": 0,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "LBYL",
+          "row": 5,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PEP",
+          "row": 3,
+          "col": 8,
+          "dir": "across"
+        },
+        {
+          "answer": "PILLOW",
+          "row": 0,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "WHEEL",
+          "row": 5,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "PATHLIB",
+          "row": 2,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "TWINE",
+          "row": 2,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "GUIDO",
+          "row": 4,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "PYGAME",
+          "row": 2,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "BISECT",
+          "row": 2,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "POETRY",
+          "row": 7,
+          "col": 3,
+          "dir": "across"
+        },
+        {
+          "answer": "EAFP",
+          "row": 0,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "PYPY",
+          "row": 7,
+          "col": 3,
+          "dir": "down"
+        },
+        {
+          "answer": "SPHINX",
+          "row": 9,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "ELIF",
+          "row": 7,
+          "col": 5,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "final": "COROUTINE",
+      "layout": [
+        {
+          "answer": "MRO",
+          "row": 9,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "KEYERROR",
+          "row": 2,
+          "col": 6,
+          "dir": "down"
+        },
+        {
+          "answer": "PDB",
+          "row": 10,
+          "col": 4,
+          "dir": "down"
+        },
+        {
+          "answer": "DUNDER",
+          "row": 11,
+          "col": 4,
+          "dir": "across"
+        },
+        {
+          "answer": "ORD",
+          "row": 9,
+          "col": 7,
+          "dir": "down"
+        },
+        {
+          "answer": "NOSE",
+          "row": 9,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "TKINTER",
+          "row": 7,
+          "col": 0,
+          "dir": "across"
+        },
+        {
+          "answer": "REPR",
+          "row": 5,
+          "col": 5,
+          "dir": "across"
+        },
+        {
+          "answer": "WALRUS",
+          "row": 2,
+          "col": 8,
+          "dir": "down"
+        },
+        {
+          "answer": "LEGB",
+          "row": 12,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "SOUP",
+          "row": 10,
+          "col": 1,
+          "dir": "across"
+        },
+        {
+          "answer": "MONTY",
+          "row": 4,
+          "col": 0,
+          "dir": "down"
+        },
+        {
+          "answer": "SNAKECASE",
+          "row": 3,
+          "col": 2,
+          "dir": "across"
+        },
+        {
+          "answer": "FASTAPI",
+          "row": 1,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "answer": "NAMEDTUPLE",
+          "row": 0,
+          "col": 10,
+          "dir": "down"
+        },
+        {
+          "answer": "SEP",
+          "row": 7,
+          "col": 8,
+          "dir": "across"
+        }
+      ]
+    }
+  ]
+}

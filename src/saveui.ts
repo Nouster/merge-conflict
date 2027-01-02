@@ -3,7 +3,7 @@
 // Le client en ligne n'est chargé qu'au moment d'une connexion ou d'une synchro (import()).
 import { h } from "./dom";
 import type { Provider, SignInResult } from "./online";
-import { cardDots, gridsText, later, pendingGrids, showCard } from "./savecardcore";
+import { cardDots, gridsText, later, pendingGrids, showCard, volatileStorage } from "./savecardcore";
 import { loadProgress, loadRunQueue } from "./storage";
 import { SYNC_CHANGE, loadSync, readJson, saveSync, sessionExpired, signedIn } from "./syncstate";
 
@@ -76,8 +76,7 @@ function tellOffline() {
 
 /** Récupère et envoie si le joueur est connecté. `fetch` faux : envoi seul, après une grille. */
 export function requestSync(fetch = true): Promise<boolean> {
-  // Un incident en cours est relu par son numéro : la synchro attend la fin
-  if (!signedIn() || location.hash.startsWith("#/hotfix/")) return Promise.resolve(false);
+  if (!signedIn()) return Promise.resolve(false);
   const before = pending();
   return import("./sync")
     .then((m) => m.sync(fetch))
@@ -232,7 +231,7 @@ export function saveDialog(title: string, onClose: () => void, ...body: (HTMLEle
   dialog.addEventListener("close", () => {
     dialog.remove();
     onClose();
-    if (!document.querySelector("dialog[open]")) (opener?.isConnected && opener !== document.body ? opener : document.querySelector<HTMLElement>(".ab-me, .ab-av"))?.focus({ preventScroll: true });
+    if (!document.querySelector("dialog[open]")) (opener?.isConnected && opener !== document.body ? opener : document.querySelector<HTMLElement>(".ab-av"))?.focus({ preventScroll: true });
   });
   document.body.append(dialog);
   dialog.showModal();
@@ -370,10 +369,11 @@ export function saveCard(branch: string, grade: number): HTMLElement {
   const frame = (cmd: string, ...body: (HTMLElement | null)[]) =>
     h("section", { class: "sv-card", "aria-label": LABEL }, h("div", { class: "sv-top" }, h("span", { class: "sv-cmd" }, h("span", {}, "$"), ` ${cmd}`), chip()), h("div", { class: "sv-body" }, ...body));
   // La carte était là avant la connexion : elle montre l'envoi, sinon rien n'apparaît
-  const before = showCard(grids(), false, grade, loadSync().card);
+  const volatile = volatileStorage(navigator.userAgent, navigator.maxTouchPoints, (navigator as { standalone?: boolean }).standalone === true || matchMedia("(display-mode: standalone)").matches);
+  const before = showCard(grids(), false, grade, loadSync().card, volatile);
   let shown = "";
   follow(box, () => {
-    const what = phase === "saved" && before ? "push" : showCard(grids(), signedIn(), grade, loadSync().card) || (phase === "connecting" && before) ? "status" : "";
+    const what = phase === "saved" && before ? "push" : showCard(grids(), signedIn(), grade, loadSync().card, volatile) || (phase === "connecting" && before) ? "status" : "";
     const key = `${what}:${phase === "connecting"}`;
     if (shown.startsWith("push") || key === shown) return; // l'envoi se joue jusqu'au bout
     shown = key;
@@ -394,9 +394,10 @@ export function saveCard(branch: string, grade: number): HTMLElement {
       box.replaceChildren(
         frame(
           "git status",
-          h("p", { class: "sv-lead" }, "Ta branche a ", h("b", { class: "ours" }, `${n} commits`), " d'avance sur ", h("b", { class: "org" }, "origin"), "."),
+          h("p", { class: "sv-lead" }, "Ta branche a ", h("b", { class: "ours" }, `${n} commit${n > 1 ? "s" : ""}`), " d'avance sur ", h("b", { class: "org" }, "origin"), "."),
           miniGraph(n, false),
-          h("p", { class: "muted" }, `Tes ${gridsText(n)} n'existent que sur cet appareil.`),
+          h("p", { class: "muted" }, n > 1 ? `Tes ${gridsText(n)} n'existent que sur cet appareil.` : "Ta grille n'existe que sur cet appareil."),
+          volatile ? h("p", { class: "muted" }, "Sur iPhone, Safari peut l'effacer après 7 jours sans visite.") : null,
           h("div", { class: "sv-acts" }, save, no),
         ),
       );

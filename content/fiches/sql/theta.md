@@ -9,8 +9,8 @@ docs:
 defis:
   - affirmation: "Une theta-jointure utilise toujours une égalité `=`."
     reponse: faux
-    explication: "Elle utilise un opérateur autre que `=`, comme `<`, `>` ou `<>`."
-    phrase: "Une theta-jointure utilise un opérateur autre que `=` (`<`, `>`, `<>`)."
+    explication: "Elle accepte aussi `<`, `>` ou `<>` : l'égalité n'est qu'un cas particulier."
+    phrase: "Une theta-jointure accepte tout opérateur de comparaison : `<`, `>`, `<>` ou `=`."
   - affirmation: "Une theta-jointure est souvent plus coûteuse qu'une jointure sur égalité."
     reponse: vrai
     explication: "Elle ne peut pas utiliser le `Hash Join`, réservé à l'égalité."
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Une **theta-jointure** est une jointure dont la condition utilise un **opérateur autre que l'égalité** (`<`, `>`, `<>`). Elle est souvent plus coûteuse qu'une jointure sur égalité.
+Une **theta-jointure** relie deux tables avec **un opérateur de comparaison au choix** : `<`, `>`, `<>`, ou même `=` (équijointure). Sans égalité, pas de hachage possible. Elle est souvent plus coûteuse qu'une jointure sur égalité.
 
 ## Analogie
 
@@ -42,7 +42,7 @@ FROM produit a JOIN produit b ON a.prix < b.prix;
 
 ## À retenir
 
-- Une theta-jointure utilise un opérateur autre que `=` (`<`, `>`, `<>`).
-- Condition avec `<`, `>` ou `<>`.
-- Souvent plus coûteuse qu'une égalité.
+- Une theta-jointure accepte tout opérateur de comparaison : `<`, `>`, `<>` ou `=`.
+- Avec `=`, elle s'appelle une équijointure.
+- Sans égalité, elle est souvent plus coûteuse.
 - Sans `ON`, c'est un produit cartésien.

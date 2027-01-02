@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { guessMystery } from "./helpers";
 
-// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis la barre de l'examen et la 9/9
+// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis la barre de l'examen et la bulle
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 360, height: 740 } });
 
-test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, dernière bulle", async ({ page }) => {
+test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, première grille", async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: false, asked: true }));
@@ -15,27 +15,10 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
     await page.keyboard.type(w);
     await page.keyboard.press("Enter");
   };
-  await expect(tip).toContainText("1/9");
-  await tip.locator(".tp-ok").tap();
-  await commit("COMMIT");
-  await expect(tip).toContainText("2/9");
-  await tip.locator(".tp-ok").tap();
-  await commit("GIT");
-  await expect(tip).toContainText("3/9");
-  await tip.locator(".tp-ok").tap();
-  await expect(tip).toContainText("4/9");
-  await tip.locator(".tp-ok").tap();
-  await commit("BRANCH");
-  await expect(tip).toContainText("5/9");
-  await tip.getByRole("button", { name: "Révéler une lettre" }).tap();
-  await expect(tip).toHaveCount(0, { timeout: 3000 });
-  await commit("EAD");
-  await expect(tip).toContainText("6/9");
-  await tip.locator(".tp-ok").tap(); // merge final, puis la cascade
-  await expect(tip).toContainText("7/9");
-  await commit("EG");
+  await expect(tip).toContainText("Tape le mot");
+  for (const w of ["COMMIT", "GIT", "BRANCH", "HEAD", "MERGE"]) await commit(w);
   await guessMystery(page, "INIT");
-  await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Retour aux branches" }).tap({ timeout: 20_000 });
 
   const promo = page.getByRole("alertdialog");
   await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
@@ -50,7 +33,7 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await go.tap();
   const next = page.locator(".gg-exam");
   await expect(next).toHaveText("Examen Alternant·e6/60");
-  await expect(tip).toContainText("9/9");
+  await expect(tip).toContainText("Ta première grille est ici.");
   await next.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= 361)).toBe(true);

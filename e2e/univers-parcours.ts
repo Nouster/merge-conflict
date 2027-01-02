@@ -20,15 +20,12 @@ const graded = (page: Page, grade: number) =>
     localStorage.setItem("merge-conflict:exams:v1", "{}");
   }, grade);
 
-/** Réussit l'examen `i`, puis ferme la carte et la promotion. */
+/** Réussit l'examen `i`, puis quitte l'écran de réussite. */
 async function pass(page: Page, i: number) {
   await seedExam(page, { exam: i });
   await solveAll(page, await startExam(page, i));
-  const tag = exam.card(page).getByRole("button", { name: /^Devenir / });
-  await expect(tag).toBeVisible({ timeout: 15_000 });
-  await expect(tag).not.toHaveAttribute("aria-disabled", "true");
-  await tag.click();
-  const go = page.getByRole("alertdialog").getByRole("button", { name: "Continuer" });
+  const go = exam.passed(page).getByRole("button", { name: /^(Continuer|Ouvrir l'univers )/ });
+  await expect(go).toBeVisible({ timeout: 30_000 });
   await expect(go).not.toHaveAttribute("aria-disabled", "true");
   await go.click();
 }
@@ -82,7 +79,7 @@ export function wonWorldJourneys() {
     await expect(page.getByRole("radio", { name: "Réseau" })).toBeFocused();
     await expect(worn(".ab-av")).toHaveAttribute("data-look", "reseau"); // sans changer d'écran
     await page.goto("./#/");
-    await expect(page.locator(".ab-me .lk canvas")).toBeVisible();
+    await expect(page.locator(".ab-av .lk canvas")).toBeVisible();
     await page.goto("./#/profil");
     await page.getByRole("radio", { name: "Aucun" }).click();
     await page.getByRole("button", { name: "Retirer" }).click();

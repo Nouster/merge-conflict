@@ -436,13 +436,5 @@
       ],
       "fact": "Un test qu'on n'a jamais vu échouer ne vérifie peut-être rien."
     }
-  ],
-  "lock": {
-    "word": 19,
-    "keys": [
-      0,
-      3,
-      4
-    ]
-  }
+  ]
 }

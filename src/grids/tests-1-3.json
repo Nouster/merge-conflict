@@ -366,7 +366,7 @@
       "row": 13,
       "col": 1,
       "answer": "SERVER",
-      "clue": "Programme qui attend les requêtes ; Playwright peut le démarrer avant les tests.",
+      "clue": "Machine ou programme qui attend les requêtes ; Playwright peut en lancer un.",
       "alt": [
         "`web___` : clé de `playwright.config` qui lance l'application à tester."
       ],
@@ -420,12 +420,5 @@
       ],
       "fact": "Voir le test échouer d'abord prouve qu'il est capable de détecter l'absence du code."
     }
-  ],
-  "lock": {
-    "word": 13,
-    "keys": [
-      27,
-      29
-    ]
-  }
+  ]
 }

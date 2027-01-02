@@ -70,7 +70,7 @@
       "alt": [
         "Ce que `git send-email` expédie au noyau Linux."
       ],
-      "fact": "`git format-patch` numérote chacun : 1/5, 2/5…"
+      "fact": "`git format-patch` numérote chacun (1/5, 2/5…)."
     },
     {
       "number": 8,

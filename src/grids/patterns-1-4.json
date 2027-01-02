@@ -428,12 +428,5 @@
       ],
       "fact": "Elle remplace souvent une longue suite de `if`."
     }
-  ],
-  "lock": {
-    "word": 28,
-    "keys": [
-      9,
-      12
-    ]
-  }
+  ]
 }

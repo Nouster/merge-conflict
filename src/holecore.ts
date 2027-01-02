@@ -1,6 +1,6 @@
 // #652 Mots à trous : les lettres déjà posées à l'ouverture d'une grille, sans navigateur.
 // Tout se déduit de la grille : les mêmes lettres pour tous les joueurs, rien à enregistrer dans son fichier.
-import { crossings } from "./lockcore.ts";
+import { crossings } from "./crossings.ts";
 import type { Grid } from "./types";
 
 /** Mots à trous aux niveaux 1, 2 et 3, pour une grille de `FULL` mots ; les plus petites en ont en proportion. */
@@ -14,15 +14,15 @@ export const holePattern = (length: number) => (length < 5 ? [0] : length < 7 ? 
 
 export const holeWords = (g: Pick<Grid, "level" | "words">) => Math.round((HOLE_WORDS[Math.min(Math.max(g.level, 1), HOLE_WORDS.length) - 1] * Math.min(g.words.length, FULL)) / FULL);
 
-type HoleGrid = Pick<Grid, "level" | "words" | "lock"> & { mystery: Pick<Grid["mystery"], "cells"> };
+type HoleGrid = Pick<Grid, "level" | "words"> & { mystery: Pick<Grid["mystery"], "cells"> };
 
-/** Mots à trous et cases données : jamais une case dorée, ni le mot verrouillé, ni ses mots clés, ni un mot à ne pas confondre (la lettre trahirait lequel). */
+/** Mots à trous et cases données : jamais une case dorée, ni un mot à ne pas confondre (la lettre trahirait lequel). */
 export function pickHoles(g: HoleGrid): { words: number[]; cells: string[] } {
   const cells = g.words.map((w) => [...w.answer].map((_, i) => (w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`)));
   const middle = g.words.map((w) => (w.dir === "across" ? [w.row, w.col + (w.answer.length - 1) / 2] : [w.row + (w.answer.length - 1) / 2, w.col]));
   const cross = crossings(g.words);
   const banned = new Set(g.mystery.cells.map(([r, c]) => `${r},${c}`));
-  const off = new Set([...(g.lock ? [g.lock.word, ...g.lock.keys] : []), ...g.words.flatMap((w, i) => (w.confusion ? [i] : []))]);
+  const off = new Set(g.words.flatMap((w, i) => (w.confusion ? [i] : [])));
   for (const i of off) for (const c of cells[i]) banned.add(c);
 
   const given = new Set<string>();

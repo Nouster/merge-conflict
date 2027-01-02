@@ -1,0 +1,200 @@
+{
+  "id": "daily-php-4",
+  "techno": "php",
+  "grid": 4,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "VISIBILITY",
+    "clue": "Portée d'une propriété : `public`, `protected` ou `private`.",
+    "fact": "Depuis PHP 8.4, une propriété peut être lisible par tous mais modifiable seulement par sa classe.",
+    "cells": [
+      [
+        11,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "SYMFONY",
+      "clue": "Framework web français de SensioLabs, en composants réutilisables.",
+      "fact": "Beaucoup d'autres projets utilisent ses composants, Laravel et Drupal compris."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "SIZEOF",
+      "clue": "Alias de `count`, repris du langage C.",
+      "fact": "En C, il mesure des octets. Ici, il compte des éléments : le nom induit en erreur."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "SWOOLE",
+      "clue": "Extension qui apporte coroutines et serveur intégré.",
+      "fact": "L'application reste en mémoire entre deux visites : une variable globale oubliée y survit aussi."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "WAKEUP",
+      "clue": "Méthode `__` appelée quand un objet est désérialisé.",
+      "fact": "Désérialiser une donnée reçue d'un visiteur est une faille classique."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "PSALM",
+      "clue": "Analyseur statique né chez Vimeo, au nom de chant religieux.",
+      "fact": "Il sait suivre une donnée non fiable jusqu'à l'endroit où elle devient dangereuse."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "PINT",
+      "clue": "Formateur de code de Laravel, au nom de verre de bière.",
+      "fact": "Il s'appuie sur PHP CS Fixer et fonctionne sans configuration."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "ASORT",
+      "clue": "Trie un tableau par valeurs en gardant les clés associées.",
+      "fact": "La première lettre vient de « associative » : sans elle, les clés sont perdues."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "VALET",
+      "clue": "Environnement Laravel léger pour Mac, au nom de serviteur.",
+      "fact": "Il sert chaque dossier de projet sous une adresse en `.test`."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "YII",
+      "clue": "Framework dont le nom évoque le yin et le yang.",
+      "fact": "Ses auteurs le lisent aussi comme « Yes, it is! »."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "FGETS",
+      "clue": "Lit une ligne d'un fichier ouvert.",
+      "fact": "Elle garde le retour à la ligne à la fin, ce qui surprend à la première comparaison."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "FOPEN",
+      "clue": "Ouvre un fichier : `___(\"a.txt\", \"r\")`.",
+      "fact": "Elle accepte aussi une adresse web si la configuration l'autorise."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "PHPSTAN",
+      "clue": "Analyseur statique à niveaux de sévérité, de 0 à 10.",
+      "fact": "On peut commencer au niveau 0 sur un vieux projet, puis monter peu à peu."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "WAMP",
+      "clue": "Pack de développement local réservé à Windows.",
+      "fact": "La première lettre désigne le système. La même idée existe sous d'autres initiales."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "PHPUNIT",
+      "clue": "Outil de test de référence, écrit par Sebastian Bergmann.",
+      "fact": "Il suit le modèle de JUnit, son équivalent dans le monde Java."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "CARBON",
+      "clue": "Bibliothèque de dates, au nom d'atome.",
+      "fact": "Elle sait écrire « il y a 3 heures » dans des dizaines de langues."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "NOVA",
+      "clue": "Panneau d'administration officiel et payant de Laravel, au nom d'étoile.",
+      "fact": "Filament, son concurrent open source, est devenu très populaire."
+    }
+  ]
+}

@@ -124,7 +124,7 @@
       "answer": "FIELD",
       "clue": "En anglais, un champ : une case précise d'un enregistrement.",
       "alt": [
-        "`csv.____size_limit`"
+        "PL/pgSQL : `ERROR: record \"new\" has no ___ \"prix\"`"
       ],
       "fact": "On confond souvent ce mot avec celui de colonne."
     },
@@ -352,7 +352,7 @@
       "answer": "SERIAL",
       "clue": "Type PostgreSQL qui numérote tout seul les nouvelles lignes.",
       "alt": [
-        "`id ___ PRIMARY KEY`"
+        "`id ___ PRIMARY KEY` : PostgreSQL crée la séquence tout seul."
       ],
       "fact": "Il crée une séquence en coulisses ; le standard préfère GENERATED AS IDENTITY."
     },
@@ -428,12 +428,5 @@
       ],
       "fact": "Sans lui, l'ordre des lignes n'est jamais garanti."
     }
-  ],
-  "lock": {
-    "word": 7,
-    "keys": [
-      23,
-      25
-    ]
-  }
+  ]
 }

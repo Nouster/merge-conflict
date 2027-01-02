@@ -436,12 +436,5 @@
       ],
       "fact": "Le texte entre les balises est lui-même un nœud dans le DOM, même s'il n'a pas de balise."
     }
-  ],
-  "lock": {
-    "word": 0,
-    "keys": [
-      15,
-      16
-    ]
-  }
+  ]
 }

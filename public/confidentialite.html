@@ -26,19 +26,30 @@
 <p>Ces données servent à faire fonctionner les classements, les duels et la sauvegarde. Les données des parties servent aussi à ajuster la difficulté des grilles (voir plus bas).</p>
 <ul>
   <li><strong>Compte de jeu</strong>, créé automatiquement quand une fonction en ligne est utilisée : un identifiant aléatoire et un pseudo suivi d'un numéro, tiré de ton nom de profil.</li>
-  <li><strong>Parties</strong> : grille jouée, score, durées (dont le temps par mot), nombre de vérifications, version du jeu et date.</li>
+  <li><strong>Parties</strong> : grille jouée, score, durées (dont le temps par mot), nombre de checks obtenus à la fin, version du jeu et date.</li>
   <li><strong>Duels</strong> : les parties comparées, le résultat et le code du lien.</li>
-  <li><strong>Sauvegarde</strong>, seulement si tu te connectes : progression, notions, grade, avatar, nom de profil, réglages, historique de tes points, avec le pseudo de l'adversaire quand ils viennent d'un duel, et puces de ton Setup. Seul ton compte peut la lire.</li>
+  <li><strong>Sauvegarde</strong>, seulement si tu te connectes : progression, notions, grade, avatar, nom de profil, réglages, historique de tes points, avec le pseudo de l'adversaire quand ils viennent d'un duel, puces de ton Setup et résultats du Daily (grille, points, erreurs et dates). Seul ton compte peut la lire.</li>
 </ul>
 <p>Ton pseudo et tes résultats sont visibles des autres joueurs dans les classements et les duels.</p>
 
 <h2>Ajuster la difficulté des grilles</h2>
-<p>Nous regardons les parties terminées sous forme de chiffres d'ensemble : pour chaque grille, le nombre de joueurs, la durée, le score et les vérifications, et, à partir des dates des parties, combien de joueurs reviennent. Ces chiffres ne désignent personne, aucune donnée supplémentaire n'est collectée et aucun outil extérieur n'est utilisé.</p>
+<p>Nous regardons les parties terminées sous forme de chiffres d'ensemble : pour chaque grille, le nombre de joueurs, la durée, le score et les checks obtenus, et, à partir des dates des parties, combien de joueurs reviennent. Ces chiffres ne désignent personne, aucune donnée supplémentaire n'est collectée et aucun outil extérieur n'est utilisé.</p>
 <p>La base légale est notre intérêt légitime à proposer un jeu bien équilibré (article 6, paragraphe 1, f du RGPD). Tu peux t'opposer à la prise en compte de tes parties dans ces chiffres en écrivant à <a href="mailto:contact@merge-conflict.dev">contact@merge-conflict.dev</a> avec ton pseudo et son numéro.</p>
 
 <h2>Savoir si le tutoriel donne envie de continuer</h2>
 <p>Quand un nouveau joueur termine le tutoriel, puis lance sa première grille, le jeu ajoute 1 à un total du jour. Aucun compte, pseudo ou identifiant n'est joint : ces totaux ne permettent de reconnaître personne. Un repère gardé sur ton appareil évite de compter deux fois.</p>
 <p>La base légale est notre intérêt légitime à améliorer l'accueil des nouveaux joueurs. Rien n'est envoyé si ton navigateur demande à ne pas être suivi (Global Privacy Control ou Do Not Track).</p>
+
+<h2>Améliorer le jeu : des totaux anonymes</h2>
+<p>Pour savoir où l'on s'arrête, quels mots bloquent et ce qui tombe en panne, le jeu ajoute 1 à des totaux du jour :</p>
+<ul>
+  <li><strong>Envie de rejouer</strong> : par niveau, les grilles finies, et celles suivies d'une autre grille dans les 10 minutes.</li>
+  <li><strong>Avancée</strong>, à ta première partie d'une grille : lancée, 25 %, 50 %, 75 %, finie.</li>
+  <li><strong>Mots</strong>, à cette première partie : trouvé seul, avec une aide ou révélé, nombre d'erreurs, et encore vide aux trois quarts de la grille. Un mot n'est désigné que par sa place dans la grille.</li>
+  <li><strong>Pannes</strong> : le nom de l'erreur technique, l'endroit du code, la version du jeu et le type d'appareil (téléphone, tablette ou ordinateur). Jamais le message d'erreur, l'adresse de la page ni ce que tu as tapé.</li>
+</ul>
+<p>Aucun compte, pseudo ou identifiant n'est joint : ces totaux ne permettent de reconnaître personne. Pour ne pas compter deux fois, ton appareil garde quelques repères : ce qui a déjà été compté pour chaque grille, et la dernière grille finie avec son heure.</p>
+<p>La base légale est notre intérêt légitime à corriger les pannes et à améliorer les grilles. Rien n'est gardé ni envoyé pour ces mesures si ton navigateur demande à ne pas être suivi (Global Privacy Control ou Do Not Track).</p>
 
 <h2>Connexion avec Google ou GitHub</h2>
 <p>Elle est facultative. Notre service d'authentification reçoit et conserve alors l'identifiant de ton compte, ton adresse e-mail et les informations de profil transmises par Google ou GitHub (nom, nom d'utilisateur, photo). Elles servent seulement à te reconnaître d'un appareil à l'autre : elles ne sont jamais montrées aux autres joueurs, et le jeu ne t'envoie aucun message publicitaire. Nous ne recevons jamais ton mot de passe et n'accédons ni à tes dépôts GitHub ni à tes données Google.</p>
@@ -48,7 +59,7 @@
 <p>Les données en ligne sont hébergées par <a href="https://supabase.com/privacy">Supabase</a> (Union européenne, région de Stockholm, Suède). Le site est servi par <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>. Comme tout hébergeur, ces services traitent des données techniques (adresse IP, navigateur) pour acheminer les requêtes et protéger le service. Les échanges sont chiffrés (HTTPS). Une copie de sécurité chiffrée des données de jeu, sans les informations de connexion, est conservée 30 jours.</p>
 
 <h2>Durée et suppression</h2>
-<p>Les données en ligne sont conservées tant que tu ne les supprimes pas. Dans le jeu, ouvre <strong>Réglages</strong>, puis <strong>Supprimer mes données en ligne</strong> : le compte, le pseudo, les parties, les duels et la sauvegarde sont effacés, et les copies de sécurité disparaissent au plus tard 30 jours après. Ta progression locale reste ; pour l'effacer aussi, vide les données du site dans ton navigateur.</p>
+<p>Les données en ligne sont conservées tant que tu ne les supprimes pas. Dans le jeu, ouvre <strong>Réglages</strong>, puis <strong>Supprimer mes données en ligne</strong> : le compte, le pseudo, les parties, les duels et la sauvegarde sont effacés, et les copies de sécurité disparaissent au plus tard 30 jours après. Ta progression locale reste ; pour l'effacer, utilise <strong>Réinitialiser la progression</strong> dans les Réglages, ou vide les données du site dans ton navigateur (ce qui efface aussi tes réglages).</p>
 <p>Tu peux aussi demander la suppression, l'accès ou la correction de tes données à l'adresse de contact ci-dessus. Si la réponse ne te convient pas, tu peux saisir la <a href="https://www.cnil.fr/">CNIL</a>.</p>
 
 <h2>Modifications</h2>

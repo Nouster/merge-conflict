@@ -1,16 +1,23 @@
 import { readFileSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+import { signatureOf, type Entry } from "./src/newscore";
 
 const done = JSON.stringify({ init: "done", hintsOff: true, tips: [], met: [], read: [] });
 // #374 Les tests partent avec toutes les branches dépliées (branches.spec teste le pliage)
 const folds = JSON.stringify(
   Object.fromEntries((JSON.parse(readFileSync("src/branches.json", "utf8")) as { id: string }[]).map((b) => [b.id, false])),
 );
+// #788 … et dont le bandeau des nouveautés a été vu : tant qu'il est là, l'accueil reste en haut (patch-notes.spec le teste)
+const newsKey = (() => {
+  const version = readFileSync("CHANGELOG.md", "utf8").match(/^## (.+?) · .+\n+- /m)?.[1];
+  const entry = (JSON.parse(readFileSync("content/nouveautes.json", "utf8")) as Entry[]).find((e) => e.version === version);
+  return entry ? signatureOf(entry) : "";
+})();
 const onboarded = {
   cookies: [],
   origins: [
-    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:xp-screen:v1", value: "off" }, { name: "merge-conflict:folds:v1", value: folds }, { name: "merge-conflict:points-scale:v1", value: "5" }] },
-    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:xp-screen:v1", value: "off" }, { name: "merge-conflict:develop:folds:v1", value: folds }, { name: "merge-conflict:develop:points-scale:v1", value: "5" }] },
+    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:xp-screen:v1", value: "off" }, { name: "merge-conflict:folds:v1", value: folds }, { name: "merge-conflict:points-scale:v1", value: "5" }, { name: "merge-conflict:patchnotes-seen:v1", value: newsKey }] },
+    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:xp-screen:v1", value: "off" }, { name: "merge-conflict:develop:folds:v1", value: folds }, { name: "merge-conflict:develop:points-scale:v1", value: "5" }, { name: "merge-conflict:develop:patchnotes-seen:v1", value: newsKey }] },
   ],
 };
 

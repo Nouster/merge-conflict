@@ -2,7 +2,7 @@
 // Logique pure, sans navigateur (testée par scripts/lib/exam.test.mjs).
 import { LAST } from "./careercore.ts";
 import { composeLayout } from "./examlayout.ts";
-import { numbered, rng, shuffle, type HotfixWord } from "./hotfixcore.ts";
+import { numbered, rng, shuffle, type PlacedWord } from "./gridgen.ts";
 
 /** Ce qui change dans la partie ; "" : commit mot par mot, avec les lettres fausses en rouge. */
 export type ExamKind = "" | "blind" | "all" | "half" | "flow" | "arch" | "bug";
@@ -71,9 +71,8 @@ export const openExamFor = (held: number, earned: number) => (held >= 0 && held 
 
 // ───────────────────────────── nouvel essai
 
-/** Part des grilles du jeu à terminer avant de repasser un examen refusé. */
-export const RETRY_SHARE = 0.05;
-export const retryNeed = (grids: number) => Math.ceil(grids * RETRY_SHARE);
+/** #781 Grilles à terminer avant de repasser l'examen `i` refusé : 2 pour les 4 premiers, 3 ensuite, quelle que soit la taille du jeu. */
+export const retryNeed = (i: number) => (i <= 4 ? 2 : 3);
 
 /** Le dernier refus d'un examen : numéro de la tentative et grilles différentes terminées depuis. */
 export interface Refusal {
@@ -85,7 +84,7 @@ export type Refusals = Record<string, Refusal>;
 
 export const nextAttempt = (all: Refusals, i: number) => (all[i]?.attempt ?? 0) + 1;
 /** Grilles qui manquent encore, 0 si l'examen peut être passé. */
-export const retryLeft = (all: Refusals, i: number, need: number) => (all[i] ? Math.max(0, need - all[i].done.length) : 0);
+export const retryLeft = (all: Refusals, i: number) => (all[i] ? Math.max(0, retryNeed(i) - all[i].done.length) : 0);
 /** Refuse une tentative ; déjà refusée (ou dépassée) ailleurs : rien ne change. */
 export const refuse = (all: Refusals, i: number, attempt: number): Refusals => (attempt > (all[i]?.attempt ?? 0) ? { ...all, [i]: { attempt, done: [] } } : all);
 /** Une grille terminée compte une fois. */
@@ -176,7 +175,7 @@ const CHOICE = 5;
 const STEPS = 800;
 const TRIES = 8;
 
-const cellsOf = (w: HotfixWord | ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
+const cellsOf = (w: PlacedWord | ExamWord) => [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`));
 
 /**
  * Fabrique la grille d'un examen avec des notions déjà découvertes, le plus de branches et de croisements possible.

@@ -3,12 +3,12 @@
 import { loadDefis, saveDefis } from "./defis";
 import { parseDefis } from "./defiscore";
 import { IS_DEVELOP } from "./env";
-import type { HotfixState } from "./hotfixcore";
 import { applyPrefs, getPrefs, setPrefs } from "./settings";
 import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
 import { storedSetup, writeStoredSetup } from "./setupkit";
 import { applyExams, applyPaused, clearGridSaves, collectPaused, loadHistory, loadRefusals, saveHistory, syncPointsSeen } from "./storage";
+import { syncDailySeen } from "./dailystore";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 const get = (name: string) => readJson<unknown>(name, null);
@@ -72,7 +72,6 @@ export function collect(): SaveDoc {
     cards: defis.cards,
     counts: defis.counts,
     cardHints: { hinted: defis.hinted, failNoted: defis.failNoted },
-    hotfix: get("hotfix:v1"),
     seen: {
       tracks: get("tracks:v1"),
       tips: help.tips,
@@ -89,12 +88,13 @@ export function collect(): SaveDoc {
     setup: storedSetup(),
     pending: collectPaused(),
     exams: loadRefusals(),
+    daily: get("daily:v1"),
   });
   if (parsed.status !== "ok") throw new Error("progression illisible");
   return { ...parsed.save, pending: capPaused(parsed.save.pending) };
 }
 
-/** Écrit une sauvegarde fusionnée sur l'appareil. Volume, notifications et branches pliées ne bougent pas. */
+/** Écrit une sauvegarde fusionnée sur l'appareil. Volume et branches pliées ne bougent pas. */
 export function apply(doc: SaveDoc) {
   const before = loadSync();
   if (doc.resets > before.resets) clearGridSaves(); // remise à zéro faite ailleurs : une grille entamée n'a plus de sens
@@ -114,11 +114,12 @@ export function apply(doc: SaveDoc) {
   writeJson("word-history:v1", doc.words);
   writeText("grade-seen:v2", String(doc.grade));
   saveDefis(parseDefis({ cards: doc.cards, counts: doc.counts, me: loadDefis().me, ...doc.cardHints })); // l'appareil garde son identifiant
-  if (doc.hotfix) writeJson("hotfix:v1", doc.hotfix satisfies HotfixState);
   writeJson("tracks:v1", doc.seen.tracks);
   writeJson("titles-seen:v1", doc.seen.titles);
   writeJson("ngraph-merged:v1", doc.seen.merges);
   writeJson("notions-full:v1", doc.seen.full);
+  syncDailySeen(doc.daily);
+  writeJson("daily:v1", doc.daily);
 
   const c = doc.choices;
   const profile = obj(get("profile:v1"));
@@ -148,7 +149,7 @@ export const joining = (local: SaveDoc, account: SaveDoc): SaveDoc => ({
 export function replaceBy(doc: SaveDoc) {
   clearGridSaves();
   // #684 les compteurs partent avec l'identifiant de l'appareil : il en prend un nouveau, ses prochaines réponses comptent toutes
-  for (const name of ["defis:v1", "defis:v2", "profile:v1", "hotfix:v1", "home-seen:v1", "folds:v1"]) removeKey(name);
+  for (const name of ["defis:v1", "defis:v2", "profile:v1", "home-seen:v1", "folds:v1"]) removeKey(name);
   apply(doc);
   forgetSync();
 }

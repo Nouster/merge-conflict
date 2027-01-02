@@ -1,5 +1,6 @@
 // #661 Après une grille : toute la carrière s'allume, la caméra zoome sur le grade tenu, les mots appris
 // s'accrochent à la ligne, puis le tout se replie en carte sur l'écran de fin. Un appui passe.
+import { closeOnBack } from "./backclose";
 import { chevron } from "./chevron";
 import { sound } from "./audio";
 import { button } from "./button";
@@ -7,7 +8,7 @@ import { LAST } from "./careercore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { EXAMS } from "./examcore";
-import { eventButton, examWait } from "./examcard";
+import { examEnd, examWait } from "./examcard";
 import { reducedMotion, vibrate } from "./fx";
 import { GRADES, gradeState } from "./grades";
 import { lookAvatar } from "./look";
@@ -170,11 +171,15 @@ export function xpScreen(fresh: string[], done: () => void): { el: HTMLElement; 
   };
   skip.addEventListener("click", finish);
   el.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" || (e.target === el && (e.key === "Enter" || e.key === " "))) finish();
+    if (e.key === "Escape" || (e.target === el && (e.key === "Enter" || e.key === " "))) {
+      e.preventDefault();
+      finish();
+    }
   });
   const later = (ms: number, f: () => void) => timers.push(window.setTimeout(() => el.isConnected && f(), ms));
 
   const play = () => {
+    closeOnBack(el, finish);
     el.focus({ preventScroll: true }); // pas d'anneau sur le voile : ↵ et Échap passent quand même
     said.textContent = `Plus ${fresh.length} notion${fresh.length > 1 ? "s" : ""}, ${countText(x, x.after)}`;
     const view = stage.clientHeight;
@@ -249,10 +254,14 @@ function unfold(x: Xp, host: HTMLElement, opener: HTMLElement) {
     opener.focus({ preventScroll: true });
   };
   el.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") shut();
+    if (e.key === "Escape") {
+      e.preventDefault();
+      shut();
+    }
   });
   sound.sfx("tab");
   host.append(el);
+  closeOnBack(el, shut);
   stage.scrollTop = Math.max(0, c.y[c.cur] - 70);
   close.focus({ preventScroll: true });
 }
@@ -278,7 +287,7 @@ export function xpCard(fresh: string[], host: HTMLElement, reveal = false): { el
       x.next !== null && x.next > 0 ? hexagon(x.next, "next", 40) : null,
     ),
     fresh.length ? h("ul", { class: "xp-chips", "aria-label": `${fresh.length} notions apprises` }, ...cardChips(fresh).map((w) => h("li", {}, w))) : null,
-    exam && !reveal ? eventButton(x.next!) : null,
+    exam && !reveal ? examEnd(x.next!) : null,
   );
   // #690 En or tant que l'examen attend ; l'annonce, elle, passe en or après le score
   if (exam && !reveal) {

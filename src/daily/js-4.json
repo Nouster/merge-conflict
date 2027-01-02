@@ -1,0 +1,192 @@
+{
+  "id": "daily-js-4",
+  "techno": "js",
+  "grid": 4,
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "COERCION",
+    "clue": "Conversion automatique d'un type vers un autre, comme dans `\"5\" * 2`.",
+    "fact": "`[] + {}` donne le texte `\"[object Object]\"` : la conversion suit des règles, mais elles surprennent.",
+    "cells": [
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        1,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "ELECTRON",
+      "clue": "Outil qui fait des applis de bureau avec des technologies web.",
+      "fact": "VS Code l'utilise. Il a d'abord été créé pour Atom, l'éditeur de GitHub."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ASI",
+      "clue": "Sigle de l'ajout automatique des points-virgules.",
+      "fact": "Un retour à la ligne après `return` suffit à faire renvoyer `undefined`."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "CLOSEST",
+      "clue": "Méthode qui cherche le premier ancêtre correspondant à un sélecteur.",
+      "fact": "Elle teste d'abord l'élément lui-même, avant de remonter."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "POLYFILL",
+      "clue": "Code qui ajoute une fonction absente d'un ancien navigateur.",
+      "fact": "Le nom vient d'une marque anglaise d'enduit, qui bouche les trous dans les murs."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 8,
+      "answer": "VUE",
+      "clue": "Framework créé par Evan You, au nom qui se prononce comme « view ».",
+      "fact": "Son auteur travaillait chez Google sur des projets Angular et voulait en garder le meilleur, en plus léger."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "MOCHA",
+      "clue": "Premier nom de code du langage, et nom d'un outil de test.",
+      "fact": "Le langage a porté ce nom, puis LiveScript, avant de prendre son nom actuel fin 1995."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "TAGGED",
+      "clue": "`___ template` : texte entre accents graves traité par une fonction.",
+      "fact": "styled-components s'en sert pour écrire du CSS dans du JavaScript."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "WEBPACK",
+      "clue": "Bundler historique, configuré par `entry`, `output` et des loaders.",
+      "fact": "Il traite tout comme un module : même une image peut s'importer dans le code."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "TOFIXED",
+      "clue": "Méthode qui affiche un nombre avec un nombre fixe de décimales.",
+      "fact": "Elle renvoie un texte, pas un nombre : l'additionner ensuite réserve une surprise."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "BABEL",
+      "clue": "Transpileur qui rend le code récent lisible par d'anciens navigateurs.",
+      "fact": "Il s'appelait 6to5, car il traduisait ES6 en ES5. Le nom a vite été dépassé."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "EICH",
+      "clue": "Nom de famille du créateur du langage.",
+      "fact": "Il a écrit le premier prototype en dix jours, en mai 1995, chez Netscape."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "TEMPORAL",
+      "clue": "API moderne des dates, conçue pour remplacer `Date`.",
+      "fact": "Ses objets ne se modifient pas, et ses mois commencent enfin à 1."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "BITWISE",
+      "clue": "Se dit des opérateurs qui travaillent bit à bit, comme `&` et `|`.",
+      "fact": "Ils convertissent d'abord le nombre en entier de 32 bits : les grandes valeurs sont abîmées."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "SPLICE",
+      "clue": "Méthode qui retire ou insère des éléments en modifiant le tableau.",
+      "fact": "Sa presque jumelle `slice` ne modifie rien : une seule lettre les sépare."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "FLAT",
+      "clue": "Méthode qui aplatit un tableau de tableaux.",
+      "fact": "Elle devait s'appeler `flatten`, mais ce nom aurait cassé des sites utilisant la vieille bibliothèque MooTools."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "UMD",
+      "clue": "Format de module qui marche dans le navigateur comme dans Node.js.",
+      "fact": "Son en-tête teste l'environnement avant de choisir comment exporter."
+    }
+  ]
+}

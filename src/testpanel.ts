@@ -2,7 +2,6 @@
 import { h } from "./dom";
 import type { Game } from "./game";
 import { GRADES, showPromotion } from "./grades";
-import { testIncident } from "./hotfix";
 import { resetTestExams } from "./storage";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { WON } from "./setupcore";
@@ -10,7 +9,7 @@ import { showWonWorld } from "./wonscreen";
 import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from "./testmode";
 
 const TOGGLES: [TestFlag, string, string][] = [
-  ["unlock-all", "Tout débloquer", "Niveaux, fiches, Hotfix et puces du Setup"],
+  ["unlock-all", "Tout débloquer", "Niveaux, fiches et puces du Setup"],
   ["infinite-points", "Points à volonté", "Pour les achats du Setup, à part de ton vrai Setup"],
   ["infinite-tokens", "Debugs à volonté", "Les aides ne coûtent rien"],
   ["game-tools", "Outils en partie", "Boutons pour résoudre un mot, le merge ou la grille"],
@@ -39,15 +38,11 @@ export function testRows(toggle: (label: string, hint: string, get: () => boolea
     }),
     // Le dernier univers gagné avec le grade choisi, sinon le premier
     button("Rejouer l'univers débloqué", () => showWonWorld(WON.filter((u) => u.grade <= (testGrade() ?? 0)).at(-1)?.grade ?? WON[0].grade, () => {})),
-    button("Lancer un Hotfix", () => {
-      const n = testIncident();
-      if (n !== null) location.hash = `#/hotfix/${n}`;
-    }),
   ];
 }
 
 /** Barre flottante en partie, si « Outils en partie » est allumé. Elle part avec l'écran. */
-export function testGameBar(game: Game, root: HTMLElement, hotfix = false) {
+export function testGameBar(game: Game, root: HTMLElement, exam = false) {
   if (!testFlag("game-tools")) return;
   const button = (label: string, run: () => void) => h("button", { type: "button", class: "btn", onclick: run }, label);
   // Repliée par défaut pour ne pas cacher la grille
@@ -57,7 +52,7 @@ export function testGameBar(game: Game, root: HTMLElement, hotfix = false) {
       { class: "testbar" },
       h("summary", { "aria-label": "Outils de test" }, "test"),
       button("+1 mot", () => game.testSolveWord()),
-      hotfix ? null : button("Merge", () => game.testMerge()),
+      exam ? null : button("Merge", () => game.testMerge()),
       button("Finir", () => game.testFinish()),
     ),
   );

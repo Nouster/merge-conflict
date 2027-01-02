@@ -46,7 +46,7 @@ for (const level of [2, 3])
     expect(await stat(page, "erreurs")).toBe(0);
     expect(await score(page)).toBe(before);
     await expect(gems(page)).toHaveCount(stock - 1);
-    await expect(page.locator(".combo-val, .stat.combo strong").first()).toHaveText("×1.5");
+    await expect(page.locator(".combo-val, .stat.combo strong").first()).toHaveText("×1,5");
   });
 
 test("« lint clean ✓ », puis sans ◆ : les trois aides sont grisées, jamais payées en points", async ({ page }) => {

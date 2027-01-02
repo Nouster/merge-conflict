@@ -25,7 +25,6 @@ async function seed(page: Page, i: number) {
       localStorage.setItem("merge-conflict:notions:v1", words);
       localStorage.setItem("merge-conflict:notions-read:v1", words);
       localStorage.setItem("merge-conflict:grade-seen:v2", grade);
-      localStorage.setItem("merge-conflict:hotfix:v1", "{}");
       localStorage.setItem("merge-conflict:exams:v1", "{}");
     },
     [JSON.stringify(known), String(i - 1)] as const,
@@ -49,7 +48,7 @@ const press = async (b: Locator) => {
 /** De l'écran de fin jusqu'à la grille de l'examen. */
 async function take(page: Page, i: number) {
   const end = await finish(page);
-  await press(end.getByRole("button", { name: `Passer l'examen ${GRADES[i]}` }));
+  await press(end.getByRole("button", { name: `Tenter l'examen ${GRADES[i]}` }));
   await press(exam.card(page).getByRole("button", { name: `Commencer l'examen ${GRADES[i]}` }));
   await examPlayable(page);
   return examGrid(page, i);
@@ -64,14 +63,14 @@ export function announceJourneys() {
     const score = end.locator(".ci-score");
     const top = async () => Math.round((await score.boundingBox())!.y);
     const before = await top();
-    const go = end.getByRole("button", { name: `Passer l'examen ${GRADES[1]}` });
+    const go = end.getByRole("button", { name: `Tenter l'examen ${GRADES[1]}` });
     await expect(go).not.toHaveAttribute("aria-disabled", "true", { timeout: 15_000 });
-    await expect(go).toContainText("passer l'examen");
+    await expect(go).toContainText("tenter l'examen");
     await expect(go).toContainText(`${GRADES[1]} · Code review`);
     await expect(end.locator(".xp-card")).toHaveClass(/ready/);
     await expect(end.locator(".xp-head")).toContainText("Examen débloqué");
     await expect(end.getByRole("status").filter({ hasText: `Examen débloqué : ${GRADES[1]}` })).toHaveCount(1);
-    await expect(end.locator(".exam-event")).toHaveCount(0);
+    await expect(end.locator("button.exam-pill")).toHaveCount(0);
     expect(await top()).toBe(before);
     expect((await stored(page, "onboarding:v1")).met).toContain("exam:1.0");
     await go.click();
@@ -90,12 +89,11 @@ export function announceJourneys() {
     await expect(page.locator(".exam-spark")).toHaveCount(0);
   });
 
-  test("réussi : la promotion ramène à la grille suivante", async ({ page }) => {
+  test("réussi : l'écran de réussite ramène à la grille suivante", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await seed(page, 1);
     await solveAll(page, await take(page, 1));
-    await press(exam.card(page).getByRole("button", { name: `Devenir ${GRADES[1]}` }));
-    const promo = page.getByRole("alertdialog");
+    const promo = exam.passed(page);
     await expect(promo.getByRole("button", { name: "Retour aux branches" })).toBeVisible();
     await press(promo.getByRole("button", { name: NEXT_NAME }));
     await expect(page).toHaveURL(new RegExp(`#/poo/1/2$`));
@@ -119,8 +117,7 @@ export function announceJourneys() {
       await page.setViewportSize({ width: 360, height: 640 });
       await seed(page, 3);
       await solveAll(page, await take(page, 3));
-      await press(exam.card(page).getByRole("button", { name: `Devenir ${GRADES[3]}` }));
-      await press(page.getByRole("alertdialog").getByRole("button", { name: "Continuer" }));
+      await press(exam.passed(page).getByRole("button", { name: /^Ouvrir l'univers / }));
       const won = page.getByRole("dialog", { name: /^Univers débloqué/ });
       await expect(won.getByRole("button", { name: NEXT_NAME })).toBeVisible();
       await press(won.getByRole("button", { name: "Ouvrir le Setup" }));

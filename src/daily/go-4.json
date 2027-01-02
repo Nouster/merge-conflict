@@ -1,0 +1,200 @@
+{
+  "id": "daily-go-4",
+  "techno": "go",
+  "grid": 4,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "UNBUFFERED",
+    "clue": "Se dit d'un canal sans réserve : l'envoi attend la réception.",
+    "fact": "Il sert donc aussi à synchroniser deux tâches, pas seulement à passer une valeur.",
+    "cells": [
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        3,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "COCKROACH",
+      "clue": "`___DB` : base distribuée au nom de cafard.",
+      "fact": "Le nom promet qu'elle survivra à tout, comme l'insecte."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "WALKDIR",
+      "clue": "Fonction qui parcourt une arborescence de dossiers.",
+      "fact": "Elle a remplacé une version plus lente, qui interrogeait le disque pour chaque fichier."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "ATOI",
+      "clue": "Fonction qui convertit un texte en entier.",
+      "fact": "Son nom vient du C : « ASCII to integer ». Elle renvoie aussi une erreur, à vérifier."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "KUBERNETES",
+      "clue": "Orchestrateur de conteneurs écrit dans ce langage.",
+      "fact": "Ses premiers prototypes étaient en Java, avant le passage à Go."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "FUNC",
+      "clue": "Mot-clé qui déclare une fonction.",
+      "fact": "Une fonction peut renvoyer plusieurs valeurs, d'où l'habitude de renvoyer l'erreur en dernier."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "MAKE",
+      "clue": "Fonction qui prépare un slice, une map ou un canal.",
+      "fact": "Sa voisine `new` crée une variable et renvoie son adresse, pas la valeur elle-même."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "GOB",
+      "clue": "Format binaire d'échange entre deux programmes du langage.",
+      "fact": "Il décrit lui-même ses types : pas besoin de schéma à part."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 3,
+      "answer": "GOMOD",
+      "clue": "Fichier qui liste les dépendances du projet, écrit sans le point.",
+      "fact": "L'outil choisit la plus ancienne version qui convient, pas la plus récente."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "GOFMT",
+      "clue": "Outil qui met tout le code au même format.",
+      "fact": "Un proverbe du langage dit que son style ne plaît à personne, mais que l'outil plaît à tous."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "GOPLS",
+      "clue": "Serveur de langage officiel, utilisé par les éditeurs.",
+      "fact": "Il se prononce « go please »."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "GRIESEMER",
+      "clue": "Nom de famille de Robert, l'un des trois créateurs.",
+      "fact": "Il avait travaillé sur la machine virtuelle HotSpot et sur le moteur V8."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "WIRE",
+      "clue": "Outil d'injection de dépendances de Google, au nom de fil.",
+      "fact": "Il écrit du code ordinaire à la compilation, sans réflexion."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "BUFIO",
+      "clue": "Paquet qui lit et écrit avec un tampon.",
+      "fact": "Oublier `Flush` à la fin perd les derniers octets écrits."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "RING",
+      "clue": "Paquet de liste circulaire, au nom d'anneau.",
+      "fact": "Il n'a ni début ni fin : n'importe quel élément peut servir de départ."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "NAKED",
+      "clue": "`___ return` : `return` seul, au sens de « nu ».",
+      "fact": "Il est acceptable dans une fonction très courte, déroutant dans une longue."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "BIG",
+      "clue": "Paquet `math/___` des nombres sans limite de taille.",
+      "fact": "Ses méthodes écrivent le résultat dans l'objet appelant, pour éviter de réserver de la mémoire."
+    }
+  ]
+}

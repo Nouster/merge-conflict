@@ -98,9 +98,9 @@
       "row": 4,
       "col": 2,
       "answer": "CVE",
-      "clue": "Identifiant public d'une faille de sécurité connue.",
+      "clue": "Identifiant public de faille que liste le scan d'une image avant livraison.",
       "alt": [
-        "`___-2021-44228` : Log4Shell."
+        "`trivy image` la signale : `___-2021-44228`, alias Log4Shell."
       ],
       "fact": "Les scanners d'images comparent vos paquets à ces identifiants."
     },
@@ -194,7 +194,7 @@
       "row": 12,
       "col": 0,
       "answer": "PING",
-      "clue": "Test réseau le plus simple : la machine répond-elle ?",
+      "clue": "Test réseau le plus simple entre deux conteneurs : l'autre répond-il ?",
       "alt": [
         "`___ db` depuis un conteneur : le nom se résout-il ?"
       ],
@@ -354,7 +354,7 @@
       "alt": [
         "`livenessProbe` qui envoie un GET et lit le code : une sonde ___."
       ],
-      "fact": "Un code 503 retire l'instance du trafic."
+      "fact": "Des 503 répétés à la `readinessProbe` retirent le pod du trafic, sans le redémarrer."
     },
     {
       "number": 16,

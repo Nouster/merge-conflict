@@ -1,0 +1,37 @@
+/* #822 Profil : le grade dans [user] et la carte des chiffres clés */
+.kf-grade { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; color: var(--c); font-weight: 700; font-size: .95rem; }
+.kf-grade i { width: 10px; height: 10px; margin-left: 3px; transform: rotate(45deg); background: var(--c); border-radius: 2px; }
+.profile a.kf { display: block; color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: border-color .15s; }
+.profile a.kf:hover { border-color: var(--info); text-decoration: none; }
+.kf:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+.kf:active { transform: scale(.985); }
+.kf .pf-sec { display: flex; justify-content: flex-start; align-items: center; margin-bottom: .6rem; }
+.kf-go { display: flex; margin-left: auto; color: var(--muted); }
+.kf-go svg { width: 16px; height: 16px; fill: currentColor; }
+.kf-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+.kf-c { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); }
+.kf-c.big { grid-column: 1 / -1; }
+.kf-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.kf-c b { font: 800 1.5rem/1.1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.kf-c.big b { font-size: 2.9rem; line-height: 1.05; color: var(--gold); }
+.kf-c em { font: 700 .8rem var(--mono); color: var(--ours); }
+.kf-c.big em { font-size: 1rem; }
+.kf-c small { font-size: .78rem; color: var(--muted); }
+.kf-ic { display: flex; height: 18px; margin-bottom: 2px; color: var(--muted); }
+.kf-ic svg { width: 18px; height: 18px; fill: currentColor; }
+.kf-c.hit b { animation: kf-pop .36s cubic-bezier(.2, 1.6, .4, 1); transform-origin: left bottom; }
+.kf-c.hit em { animation: kf-up .36s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+.kf-c.hit .kf-ic { animation: kf-ic .9s ease-out; }
+@keyframes kf-pop { 35% { transform: scale(1.14); } }
+@keyframes kf-up { from { transform: translateY(10px) scale(.5); opacity: 0; } }
+@keyframes kf-ic { 0%, 60% { color: var(--ours); } }
+@media (min-width: 700px) { .kf-g { grid-template-columns: 1.9fr 1fr 1fr 1fr; align-items: end; } .kf-c.big { grid-column: auto; } }
+/* Téléphone : l'avatar à côté du nom et du grade, les chiffres remontent dans le premier écran */
+@media (max-width: 600px) {
+  .pf-user-row:has(.kf-grade) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; }
+  .pf-user-row:has(.kf-grade) .pf-avatar { grid-row: 1 / 3; zoom: .8; }
+  .pf-user-row:has(.kf-grade) .pf-fields { display: contents; }
+  .pf-user-row:has(.kf-grade) .pf-fields > * { grid-column: 1 / -1; }
+  .pf-user-row:has(.kf-grade) .pf-fields > :is(:nth-child(1), :nth-child(2)) { grid-column: 2; flex-wrap: nowrap; }
+  .pf-user-row:has(.kf-grade) .pf-input { flex: 1; width: 0; min-width: 0; }
+}

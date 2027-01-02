@@ -16,7 +16,7 @@ test("une grille correcte ne signale que les grilles qui manquent", () => {
   assert.deepEqual(warnings, ["niveau 2 : pas encore de grille", "niveau 3 : pas encore de grille"]);
 });
 
-test("champs oubliés : variante Hotfix, placement, titre, merge final", () => {
+test("champs oubliés : variante « alt », placement, titre, merge final", () => {
   assert.match(errorsOf(grid({}, [word("PUSH", { alt: undefined })]))[0], /alt/);
   assert.match(errorsOf(grid({ layout: undefined }))[0], /layout/);
   assert.match(errorsOf(grid({ title: "" }))[0], /titre/);

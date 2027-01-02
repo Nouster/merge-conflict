@@ -7,7 +7,6 @@ import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
-import type { Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
@@ -18,46 +17,17 @@ import { testRows } from "./testpanel";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
 import { rankPill, resetGrade } from "./grades";
-import { careerCard } from "./careerline";
+import { gradeLine, keyFigures, resetFigures } from "./keyfigures";
 import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
-import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
+import { resetDaily } from "./dailystore";
 import { countReset, resetsAccount, signedIn } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
 import { NAME_MAX, clearLooks, getProfile, setAvatar, setLook, setName, type Profile } from "./profilestore";
 
 export { NAME_MAX, cleanName, getProfile, setAvatar, setName, type Profile } from "./profilestore";
-
-/** Valeurs vues à la dernière visite du profil (grade affiché). */
-const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
-
-function loadSeen(): Seen | null {
-  try {
-    const raw = localStorage.getItem(SEEN_KEY);
-    return raw === null ? null : (JSON.parse(raw) as Seen);
-  } catch {
-    return null;
-  }
-}
-
-function saveSeen(patch: Seen) {
-  try {
-    localStorage.setItem(SEEN_KEY, JSON.stringify({ ...loadSeen(), ...patch }));
-  } catch {
-    /* navigation privée */
-  }
-}
-
-/** git reset --hard : plus rien de vu, rien ne défile à la prochaine visite. */
-function resetSeen() {
-  try {
-    localStorage.removeItem(SEEN_KEY);
-  } catch {
-    /* navigation privée */
-  }
-}
 
 /** Nom par défaut, comme le compte GitHub qui remplace un auteur inconnu. */
 export const DEFAULT_NAME = "ghost";
@@ -254,6 +224,7 @@ export function profilePage(): HTMLElement {
         "div",
         { class: "pf-fields" },
         h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input),
+        gradeLine(),
         h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
         looks.length ? h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "look ="), lookRow) : null,
         err,
@@ -264,19 +235,16 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-one" }, user, gradeCard()),
+    h("div", { class: "pf-one" }, user, keyFigures()),
   );
 }
-
-/** #586 Carrière : le grade vu à la dernière visite décide si l'arrivée est fêtée. */
-const gradeCard = () => careerCard(loadSeen()?.career, (career) => saveSeen({ career }));
 
 /** #300, #491, #494 Écran Stats : une seule carte, git shortlog --stats. */
 export function statsPage(): HTMLElement {
   return h("main", { class: "home profile st" }, h("div", { class: "pf-one" }, pointsCard()));
 }
 
-/** #300 Écran Réglages : son, confort, aide, notifications, danger. */
+/** #300 Écran Réglages : son, confort, aide, danger. */
 export function settingsPage(): HTMLElement {
   return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards().filter((c) => c !== null)));
 }
@@ -284,7 +252,7 @@ export function settingsPage(): HTMLElement {
 /** Réglages : ce qui concerne le jeu lui-même (nouveautés, confidentialité). */
 function aboutCard() {
   const row = (href: string, label: string, right = "") => h("a", { class: "pf-link", href }, h("span", {}, label), h("small", {}, right, " ›"));
-  return card("apropos", "[à propos]", row("#/patch-notes", "Patch notes", latestVersion() ?? ""), row("./confidentialite.html", "Confidentialité"));
+  return card("apropos", "[à propos]", row("#/patch-notes", "Patch notes", latestVersion() ?? ""), row("./confidentialite.html", "Confidentialité"), h("p", { class: "muted small pf-credit" }, "Chœur des examens : FluidR3 SoundFont, © Frank Wen, licence MIT."));
 }
 
 /** Interrupteur accessible (role="switch"). */
@@ -299,33 +267,16 @@ function toggle(label: string, hint: string, get: () => boolean, set: (on: boole
   return h("div", { class: "pf-set" }, h("div", {}, label, h("small", {}, hint)), sw);
 }
 
-/**
- * #173 Notifications d'incident : coupées par défaut. Les activer demande la permission du système ;
- * refusée, l'interrupteur revient sur « non ».
- */
-function notificationsRow() {
-  const row = toggle("Incidents en prod", "Être prévenu·e quand un hotfix tombe", () => getPrefs().notifications, (on) => {
-    setPrefs({ notifications: on });
-    if (!on) return;
-    void askNotificationPermission().then((ok) => {
-      if (ok) return;
-      setPrefs({ notifications: false });
-      row.querySelector(".pf-switch")?.setAttribute("aria-checked", "false");
-    });
-  }, "Notifications d'incident");
-  return row;
-}
-
 const card = (id: string, title: string, ...rows: (HTMLElement | null)[]) =>
   h("section", { class: `pf-card pf-${id}`, "aria-labelledby": `pf-${id}` }, h("h2", { id: `pf-${id}`, class: "pf-sec" }, title), ...rows);
 
-/** #300 Réglages : [son], [confort], [aide], [notifications], [en ligne], [à propos], [danger]. */
+/** #300 Réglages : [son], [confort], [aide], [en ligne], [à propos], [danger]. */
 function settingsCards() {
   return [
     card(
       "son",
       "[son]",
-      toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
+      toggle("Ambiance", "Musique lo-fi", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
       toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
     ),
     card(
@@ -336,7 +287,6 @@ function settingsCards() {
     ),
     // #300 venu de git help (git config advice.hints)
     card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
-    card("notifications", "[notifications]", notificationsRow()),
     // #544 site de test seulement (absent du build de production)
     IS_DEVELOP ? card("test", "[mode test]", ...testRows(toggle)) : null,
     onlineCard(),
@@ -455,14 +405,14 @@ function resetRow() {
       return;
     }
     resetProgress();
+    resetDaily(); // #748
     resetNotions();
     resetGrade();
-    resetHotfix();
     resetWordHistory();
     resetDefis();
     resetNgraph();
     resetTitles();
-    resetSeen();
+    resetFigures();
     clearLooks();
     resetSetup(); // #493 plus de records, donc plus de points : les puces se reverrouillent
     applyUni(); // le décor Git revient tout de suite, sans changer d'écran
@@ -479,7 +429,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions, grade, semaines Daily et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

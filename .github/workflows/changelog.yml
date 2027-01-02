@@ -4,7 +4,7 @@ name: Patch notes
 # sauf si elle porte le label no-changelog (CI, docs, refactor, tests : rien de visible pour les joueurs).
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
@@ -13,6 +13,7 @@ permissions:
 jobs:
   changelog:
     name: Patch notes line
+    if: github.base_ref == 'develop'
     runs-on: ubuntu-latest
     steps:
       - name: Skipped by the no-changelog label
@@ -29,3 +30,15 @@ jobs:
       - name: A new line under Upcoming
         if: "!contains(github.event.pull_request.labels.*.name, 'no-changelog')"
         run: node scripts/check-changelog.mjs "origin/${{ github.base_ref }}"
+
+  # #788 Une mise en production sans lignes en français n'aurait pas de bandeau des nouveautés
+  nouveautes:
+    name: French lines of the new version
+    if: github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-nouveautes.mjs

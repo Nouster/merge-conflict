@@ -4,9 +4,71 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## v2.7.0 · Daily Grid
+
+- feat: At the end of a grid, your score now shows how many points the grid can give at most
+- feat: Your profile now shows your grade and four key figures (points, grids finished, grids with 3 checks, notions) that roll up after you play and open Stats; a tap on the career line in the top bar unfolds the 13 grades with their names
+- feat: Learning the game is lighter: the tutorial keeps three short hints, then a few well-spaced ones follow you through your first grids and new levels and show where your profile and notion cards are; your first grid is pointed out even if you skip the tutorial
+- fix: On Android, the back gesture now closes the open window or the final merge input first, instead of leaving the grid
+- fix: A challenge link or a data deletion no longer stays stuck when the server does not answer
+- fix: The first visit shows a loading screen right away, and the game appears much sooner on slow networks
+- fix: On iPhone, the game now offers to save your progress after your first grid, because Safari can erase it after 7 days without a visit
+- feat: Your career line now sits in the top bar of the Branches, Daily, Notions and Setup pages, with your avatar on the grade you hold; the notions you win fly into it, and when a promotion exam opens its boss bursts out of the line and becomes an "Examen" button
+- feat: The privacy page now explains the anonymous daily totals that help improve grids and fix crashes, and nothing is counted if your browser asks not to be tracked
+- feat: Passing a promotion exam now ends with the boss exploding on your career line and your avatar moving up to its new grade
+- feat: Promotion exams now have their own music, "Chœur de minuit": a humming choir that grows as you find words, with or without the clock
+- feat: An open promotion exam now has its own gold boss card on the home map, with one "Tenter" button on the map and at the end of a grid
+- fix: During a promotion exam, tapping the exam name in the top bar now explains its rule
+- fix: on a phone or tablet held sideways, the grid now sits on the left and the clue and keyboard on the right, instead of the grid shrinking to a thin strip
+- fix: The "server" clues in Web and Testing now describe what a server does, as a machine or a program that answers requests, instead of only a program
+- fix: Finding a word no longer freezes the game for a moment once you have discovered many notions
+- fix: The Daily page now moves to the new day when the game stays open past midnight
+- fix: On tablets and phones held sideways, the keyboard arrow no longer covers "merge final"
+- fix: The hint about English answers now waits for your first real grid instead of hiding behind the tutorial
+- fix: A grid open in two tabs no longer loses the words found in one of them
+- fix: A refused final merge only announces the points it really takes
+- fix: On phones, long branch names now show in full on the home screen
+- fix: "Rejouer" looks the same in Stats as on the home screen, green and gold texts are easier to read, and unknown addresses lead back home
+- feat: The home screen now shows what is new in a card you can unfold, with a short demo of the main novelties
+- fix: On phones, the selected cell no longer slips under the keyboard when the clue takes one more line
+- feat: When a new version is ready, the game now says so in French with how much is new, then confirms the update with a link to the patch notes
+- fix: More than 120 DevOps and SQL texts are clearer: overly general clues now speak about their own topic, clues that fitted two words are more precise, and a few inaccurate or repeated facts are corrected
+- feat: The blank in a clue now shows one dash per letter and fills as you type, and can no longer be confused with the underscores of the code
+- feat: Locked words are gone from level 1: every word can be played from the start, and they all count in your cascades
+- fix: Leaderboards count draws, use calendar days, and announce how many older duels really load
+- fix: Combo multipliers are written "×1,5" everywhere
+- fix: A shared challenge now names the grid and formats your score
+- fix: The music setting, the privacy page and two "Did you know?" facts are more accurate
+- fix: The git log now shows the points each word really earned, cascade bonus included
+- fix: A first game on a grid is no longer announced as a beaten record
+- fix: The "new track" message now waits its turn, never covers the clue or your counters, and leaves with the grid
+- fix: The back arrow of your profile, Stats, Settings and patch notes returns to the tab you came from
+- fix: Leaderboards now tell the level of each grid
+- fix: A duel link opened offline now says the server cannot be reached, instead of "duel not found"
+- fix: The reset warning in Settings now mentions your grade and Daily weeks
+- fix: On phones, the promotion exam that opens in the middle of a grid is now announced, not just heard
+- fix: In Stats, Daily grid points now show in the history and in the green gain since your last visit
+- fix: The score of a grid never drops below zero
+- fix: "git help" now shows the combo points the game really gives
+- fix: On small phones, long clues now fit entirely without scrolling
+- fix: The duel result table is lined up again on computers
+- fix: Buttons now look the same on the duel, git init and update screens, and "git revert" is labelled as a rematch
+- feat: Holding `git merge --abort` now restarts the grid right where you are, instead of sending you back
+- feat: Leaving a started grid with the back arrow tells you it is kept, and on computers the arrow says where it goes
+- fix: When a duel opens, its messages now appear one at a time instead of covering each other
+- fix: Giving up a duel no longer erases the game you had paused on the same grid
+- fix: The ✗ tooltip now shows the real error limit of your grid or exam, explains the Daily square colour, and opens under its counter on computers
+- fix: On computers, the note about Debugs ◆ from Notions no longer covers the clue
+- fix: Branches now show their proper names in game, such as Sécurité or ML/Data
+- fix: Debugs ◆ from your reserve are no longer lost when you open a grid and leave without playing: they are only spent from your first letter or first help
+- feat: The Hotfix mode is gone: no more incidents on your home graph or incident notifications, so the game now focuses on grids and promotion exams
+- feat: After a failed promotion exam, you can try again much sooner: 2 grids for the first four exams, 3 for the next ones, instead of 8. If you are already waiting, the grids you have finished count
+- feat: A new Daily tab: pick one of three technos, switch freely between them, play a short grid with new words under the usual rules, resume it later if you leave it unfinished, and light up your week, one square a day, with the weekend to catch up. Its points buy Setup chips too. Each grid has its techno's emblem, with a ring that fills as you find words
+- fix: In the git init tutorial, the debug bubble no longer has its own "reveal a letter" button: you tap the glowing Debug button below
+
 ## v2.6.0 · Career Line & Cherry-pick
 
-- feat: a small "FR" badge now tells you when the expected word is French; all other answers are in English
+- feat: A small "FR" badge now tells you when the expected word is French; all other answers are in English
 - feat: Cascades now grow with your grid: at each step of the progress bar, more cells jump, until the whole grid does
 - feat: The final merge is now a fill-the-gaps puzzle: golden letters you found are already placed, you earn up to 3 000 points for guessing the rest and 1 000 for finishing the grid, and leaderboards start over
 - feat: Once the final word is in, you press "Merge pull request" yourself, with the story behind the word and an example to read first
@@ -40,11 +102,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: All 15 Spring Boot grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
-- feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
-- feat: OOP level 2 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
-- feat: OOP level 3 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers in code-only clues
-- feat: SQL level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
-- feat: SQL level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: All 15 OOP grids are rebuilt: 32 words each, many more crossings and cascades, and English answers (in code-only clues at level 3)
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
@@ -76,7 +134,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: The locked word now has its own look and sound in each universe of your Setup
 - feat: On a crossing square, the clue now shows both word numbers: tap one to pick the direction and jump to its first empty letter.
 - fix: The intro button now looks like the rest of the game: "$ jouer" replaces the green button
-- feat: a "Retour aux branches" button takes you home from every end screen, and "git switch" now always leads to your next grid, even on another branch.
+- feat: A "Retour aux branches" button takes you home from every end screen, and "git switch" now always leads to your next grid, even on another branch.
 
 ## v2.5.0 · Promotion Exams & New Worlds
 

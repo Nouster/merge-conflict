@@ -51,7 +51,7 @@ test("site develop : sauvegarde avec Google ou GitHub (#405)", async ({ page }) 
     localStorage.setItem("merge-conflict:develop:progress:v1", JSON.stringify({ "poo-1": { best: 900, stars: 3, plays: 1 } }));
   });
   await page.goto("./");
-  await page.locator(".appnav .ab-me").click();
+  await page.locator(".appnav .ab-av").click();
   await page.getByRole("menuitem", { name: "Sauvegarder ma progression" }).click();
   const sheet = page.getByRole("dialog", { name: "Sauvegarder ma progression" });
   await expect(sheet.getByRole("button", { name: "Continuer avec GitHub" })).toBeVisible();
@@ -76,7 +76,7 @@ test("site develop : le mode test débloque les niveaux et les puces sans rien e
   expect(owned ?? "").not.toContain("-1");
 });
 
-test("site develop : grade imposé, outils en partie et Hotfix à la demande", async ({ page }) => {
+test("site develop : grade imposé, outils en partie", async ({ page }) => {
   await page.goto("./#/reglages");
   await page.getByRole("switch", { name: "Outils en partie" }).click();
   await page.getByRole("switch", { name: "Debugs à volonté" }).click();
@@ -90,11 +90,6 @@ test("site develop : grade imposé, outils en partie et Hotfix à la demande", a
   await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20000 });
   const seen = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:grade-seen:v2"));
   expect(seen).not.toBe("3");
-
-  await page.goto("./#/reglages");
-  await page.getByRole("button", { name: "Lancer un Hotfix" }).click();
-  await expect(page).toHaveURL(/#\/hotfix\/\d+$/);
-  await expect(page.getByLabel("Outils de test")).toBeVisible();
 });
 
 test("site develop : session expirée, proposer de se reconnecter", async ({ page }) => {

@@ -1,10 +1,11 @@
 // #174 git help, #459 quatre thèmes pliables : fenêtre de terminal ouverte depuis le menu de l'avatar (#300).
+import { closeOnBack } from "./backclose";
 import { chevron } from "./chevron";
 import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
+import { SCORE, wordBase } from "./scorecore";
 import { reducedMotion } from "./fx";
 import { gradeState } from "./grades";
-import { HOTFIX_GRADE } from "./hotfixcore";
 import { HELP_CHANGE, SEEN_TIPS, loadOnboarding, markRead } from "./onboarding";
 import { branchName } from "./profile";
 import { partsHtml } from "./tips";
@@ -13,16 +14,15 @@ import { partsHtml } from "./tips";
 const THEME_IDS = {
   jouer: ["saisie", "croisement", "erreur", "niveau2", "niveau3", "combo"],
   compter: ["score", "prix", "jetons", "merge"],
-  progresser: ["checks", "defis", "hotfix"],
+  progresser: ["checks", "defis"],
   revoir: [] as string[],
 };
 type ThemeId = keyof typeof THEME_IDS;
 
-/** Entrée nouvelle : rencontrée en jouant (ou le hotfix tout juste débloqué), pas encore lue. */
+/** Entrée nouvelle : rencontrée en jouant, pas encore lue. */
 function isNew(id: string) {
   const s = loadOnboarding();
-  if (s.read.includes(id) || (id === "hotfix" && gradeState().index < HOTFIX_GRADE)) return false;
-  return s.met.includes(id) || id === "hotfix";
+  return !s.read.includes(id) && s.met.includes(id);
 }
 
 export const hasNew = () => Object.values(THEME_IDS).some((ids) => ids.some(isNew));
@@ -31,8 +31,9 @@ export const hasNew = () => Object.values(THEME_IDS).some((ids) => ids.some(isNe
 const html = (cls: string, s: string) => h("div", { class: cls, html: s });
 const p = (s: string, cls = "gh-t") => h("p", { class: cls, html: s });
 
-const COMBO_ALT =
-  "Combo : 1er mot ×1, 110 points ; 2e ×1,5, 165 ; 3e ×2, 220 ; 4e ×2,5, 275 ; 5e et suivants ×3, 330. Une erreur remet à ×1.";
+/** Les points de la démonstration : un mot de 6 lettres au niveau 1, selon le barème. */
+const COMBO_PTS = SCORE.combo.slice(1).map((m) => Math.round(wordBase(6, 1) * m));
+const COMBO_ALT = `Combo : 1er mot ×1, ${COMBO_PTS[0]} points ; 2e ×1,5, ${COMBO_PTS[1]} ; 3e ×2, ${COMBO_PTS[2]} ; 4e ×2,5, ${COMBO_PTS[3]} ; 5e et suivants ×3, ${COMBO_PTS[4]}. Une erreur remet à ×1.`;
 
 /** La démonstration du combo : elle joue seule, « Revoir » la relance. */
 function combo() {
@@ -41,7 +42,7 @@ function combo() {
       "gx",
       `<div class="gx-st" role="img" aria-label="${COMBO_ALT}">${["×1", "×1,5", "×2", "×2,5", "×3"].map((m) => `<div class="gx-s">${m}</div>`).join("")}</div>
 <div class="gx-l" aria-hidden="true"><span>1er mot</span><span>2e</span><span>3e</span><span>4e</span><span>5e et +</span></div>
-<div class="gx-l gx-pt" aria-hidden="true"><span>+110</span><span>+165</span><span>+220</span><span>+275</span><span>+330</span></div>
+<div class="gx-l gx-pt" aria-hidden="true">${COMBO_PTS.map((n) => `<span>+${n}</span>`).join("")}</div>
 <div class="gx-row"><span>Mot de 6 lettres. Une erreur : retour à ×1.</span><span class="gx-err" aria-hidden="true">✗ erreur</span></div>`,
     );
   let cur = demo();
@@ -70,7 +71,7 @@ function compter() {
     p('Un mot trouvé rapporte 25 points au niveau 1, 50 au niveau 2 et 75 au niveau 3, plus 5 points par lettre. Au niveau 1, COMMIT vaut donc <b class="gh-o">55 points</b>, et jusqu\'à <b class="gh-o">165</b> avec le combo.'),
     line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
     line("+210", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10 points pour un seul, jusqu'à 210 pour six."),
-    line("◆", "gh-o", "Un debug te permet de révéler une lettre. Avec deux debugs, tu révèles un mot entier, mais il ne rapporte aucun point. Une aide ne casse pas le combo. Chaque debug gardé à la fin vaut 100 points."),
+    line("◆", "gh-o", "Un debug te permet de révéler une lettre. Avec deux debugs, tu révèles un mot entier, mais il ne rapporte aucun point. Une aide ne casse pas le combo. Chaque debug gardé à la fin vaut 100 points. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus en main)."),
     line("+3000", "gh-o", "Merge final. Devine le mot caché dans les cases dorées : jusqu'à 3 000 points, au prorata des lettres qui te manquent. Terminer la grille rapporte 1 000 points de plus."),
   ];
 }
@@ -88,7 +89,6 @@ function progresser() {
     ),
     p(`${GRADE_DEFS.length - shown.length} autres grades ensuite, jusqu'à ${GRADE_DEFS[GRADE_DEFS.length - 1].name}.`, "gh-m"),
     p('<b class="gh-b2">Checks</b> : grille finie, 2 erreurs au plus (3 sur une grille de plus de 20 mots), merge trouvé avant le dernier mot.', "gh-m"),
-    p('<b class="gh-r">Hotfix</b> (dès Alternant·e) : 6 mots contre la montre, juste +10 s, erreur −5 s.', "gh-m"),
   ];
 }
 
@@ -198,11 +198,13 @@ export function openHelp(opener?: HTMLElement) {
   });
   overlay.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      e.preventDefault();
       e.stopPropagation();
       close();
     }
   });
   document.body.append(overlay);
+  closeOnBack(overlay, close);
   cards[0].set(true);
   closeBtn.focus();
   return overlay;

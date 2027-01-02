@@ -40,7 +40,7 @@ test("en montant d'un palier, un message court qui disparaît", async ({ page })
   await solveWord(page, g, a);
   await expect(gauge(page).locator(".cg-msg.show")).toHaveCount(0); // ×1 : pas de palier
   await solveWord(page, g, b);
-  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("combo ×1.5");
+  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("combo ×1,5");
   await expect(gauge(page).locator(".cg-msg.show")).toHaveCount(0, { timeout: 5000 });
   await solveWord(page, g, c);
   await expect(gauge(page).locator(".cg-msg.show")).toHaveText("combo ×2");
@@ -91,13 +91,13 @@ test("lettre, linter et mot révélé : la série continue", async ({ page }) =>
   await open(page, g);
   await solveWord(page, g, a);
   await solveWord(page, g, b);
-  await expect(page.locator(".combo-val")).toHaveText("×1.5");
+  await expect(page.locator(".combo-val")).toHaveText("×1,5");
   // une lettre révélée puis le linter, et le mot est validé
   const hole = [...c.answer].findIndex((_, i) => c.dir === "across" ? !busy(c.row, c.col + i) : !busy(c.row + i, c.col));
   await typeWord(page, g, c);
   await joker(page, "Linter");
   await expect(gems(page)).toHaveCount(4);
-  await expect(page.locator(".combo-val")).toHaveText("×1.5");
+  await expect(page.locator(".combo-val")).toHaveText("×1,5");
   await page.locator(`.cell[data-r="${c.row + (c.dir === "down" ? hole : 0)}"][data-c="${c.col + (c.dir === "across" ? hole : 0)}"]`).click();
   await joker(page, "Lettre");
   await expect(gems(page)).toHaveCount(3);
@@ -107,7 +107,7 @@ test("lettre, linter et mot révélé : la série continue", async ({ page }) =>
   const before = await score(page);
   await selectWord(page, g, d);
   await joker(page, "Mot");
-  await expect(page.locator(".combo-val")).toHaveText("×2.5");
+  await expect(page.locator(".combo-val")).toHaveText("×2,5");
   await expect(gems(page)).toHaveCount(1);
   expect(await score(page)).toBe(before); // un mot révélé ne rapporte rien
 });
@@ -124,7 +124,7 @@ test("les points du mot s'envolent avec le multiplicateur, et le score finit sur
   const ptsB = Math.round((50 + 5 * b.answer.length) * 1.5);
   const fly = page.locator(".pfx-tag", { hasText: `+${ptsB}` });
   await expect(fly).toBeVisible();
-  await expect(fly.locator(".fx-mult")).toHaveText("×1.5");
+  await expect(fly.locator(".fx-mult")).toHaveText("×1,5");
   await expect(page.locator(".stat", { hasText: "score" }).locator("strong").first()).toHaveText(String(ptsA + ptsB), { timeout: 4000 });
 });
 
@@ -151,7 +151,7 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
 test("la règle est expliquée dans git help", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
+  await page.locator(".appnav .ab-av").click(); // #300 git help est dans le menu de l'avatar
   await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(page.locator("#gh-jouer")).toContainText("des mots justes d'affilée valent plus");
   await expect(page.locator(".gx-s")).toHaveText(["×1", "×1,5", "×2", "×2,5", "×3"]);

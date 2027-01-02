@@ -80,7 +80,7 @@
       "answer": "IFNULL",
       "clue": "Remplace un NULL, dans MySQL et SQLite, avec deux arguments.",
       "alt": [
-        "`SELECT ___(remise, 0);`"
+        "MySQL : `SELECT ___(remise, 0);` rend 0 quand la remise est absente."
       ],
       "fact": "COALESCE est la version standard de ce remplacement."
     },
@@ -238,7 +238,7 @@
       "alt": [
         "`SELECT ___(COUNT(*) / 20.0) FROM produit;`"
       ],
-      "fact": "Très utile pour calculer le nombre de pages d'un résultat."
+      "fact": "Dans PostgreSQL, `45 / 20` donne 2 : sans le `20.0`, la dernière page serait oubliée."
     },
     {
       "number": 3,
@@ -358,7 +358,7 @@
       "alt": [
         "`SELECT ___(2.9);  -- 2`"
       ],
-      "fact": "Pour un négatif, elle s'éloigne de zéro : -2,1 donne -3."
+      "fact": "`TRUNC` coupe vers zéro : -2,5 donne alors -2, et non -3."
     },
     {
       "number": 20,

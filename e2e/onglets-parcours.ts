@@ -1,3 +1,4 @@
+import { dayKey } from "../src/dailycore";
 import { expect, test, type Page } from "@playwright/test";
 import { seedExam } from "./examen-helpers";
 import { everyGrid } from "./helpers";
@@ -18,21 +19,24 @@ const dot = (page: Page) => page.locator(".tb-dot");
 const win = (page: Page, pts: number) => page.evaluate((p) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p)), rich(pts));
 const fresh = (page: Page) => page.locator(".su-new");
 
+/** #748 Daily déjà ouvert aujourd'hui : son point ne passe pas devant celui du Setup. */
+const today = () => dayKey(new Date());
+
 export function onglets() {
-  test("trois onglets sur leurs trois pages, nulle part ailleurs", async ({ page }) => {
+  test("quatre onglets sur leurs quatre pages, nulle part ailleurs", async ({ page }) => {
     await seed(page);
     await page.goto("./#/");
-    for (const [name, url, inside] of [["Notions", /#\/notions$/, ".np-title"], ["Setup", /#\/setup$/, ".su-mobo"], ["Branches", /#\/$/, ".gitgraph"]] as const) {
+    for (const [name, url, inside] of [["Notions", /#\/notions$/, ".np-title"], ["Setup", /#\/setup$/, ".su-mobo"], ["Daily", /#\/daily$/, ".dl-wall"], ["Branches", /#\/$/, ".gitgraph"]] as const) {
       await tab(page, name).click();
       await expect(page).toHaveURL(url);
       await expect(page.locator(inside).first()).toBeVisible();
-      await expect(bar(page).getByRole("link")).toHaveText(["Branches", "Notions", "Setup"]);
+      await expect(bar(page).getByRole("link")).toHaveText(["Branches", "Daily", "Notions", "Setup"]);
       await expect(bar(page).locator("[aria-current=page]")).toHaveText(name);
       await expect(page.locator(".appnav .back")).toHaveCount(0);
       for (const b of await bar(page).getByRole("link").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(48);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
-    for (const [hash, there] of [["#/git/1", ".grid"], ["#/profil", "#pf-career"], ["#/stats", "#pf-stats"], ["#/reglages", "#pf-danger"], ["#/patch-notes", ".appnav .back"], ["#/init", ".game"]]) {
+    for (const [hash, there] of [["#/git/1", ".grid"], ["#/profil", "#pf-user"], ["#/stats", "#pf-stats"], ["#/reglages", "#pf-danger"], ["#/patch-notes", ".appnav .back"], ["#/init", ".game"]]) {
       await page.goto(`./${hash}`);
       await expect(page.locator(there).first()).toBeVisible();
       await expect(bar(page)).toHaveCount(0);
@@ -61,7 +65,7 @@ export function onglets() {
   });
 
   test("point doré : après un gain qui met une puce à portée, jusqu'à la visite du Setup", async ({ page }) => {
-    await seed(page, { "progress:v1": rich(20000) });
+    await seed(page, { "progress:v1": rich(20000), "daily-seen:v1": today() });
     await page.goto("./#/");
     await expect(bar(page)).toBeVisible();
     await expect(dot(page)).toHaveCount(0); // premier lancement avec la barre : tout est connu
@@ -84,7 +88,7 @@ export function onglets() {
   });
 
   test("dans le Setup, l'emplacement brille, puis la puce quand on l'ouvre ; un achat n'allume rien", async ({ page }) => {
-    await seed(page, { "progress:v1": rich(40000), "setup-seen:v1": [] });
+    await seed(page, { "progress:v1": rich(40000), "setup-seen:v1": [], "daily-seen:v1": today() });
     await page.goto("./#/setup");
     const socket = page.locator(".su-mobo").getByRole("button", { name: /^Curseur :/ });
     await expect(socket).toHaveClass(/su-new/);

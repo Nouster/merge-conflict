@@ -11,7 +11,7 @@ import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { ficheData, fichesOf, openFiche } from "./fiche";
 import { reducedMotion } from "./fx";
-import { hotfixClue } from "./hotfixcore";
+import { altClue } from "./gridgen";
 import { levelsOf as gridLevels } from "./graph";
 import { canPlayLevel } from "./testmode";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
@@ -48,8 +48,8 @@ function definitionsOf(theme: string, mot: string): string[] | undefined {
     definitions.set(theme, (map = new Map()));
     const words = ALL_GRIDS.filter((g) => g.theme === theme).flatMap((g) => [...g.words, g.mystery]) as { answer: string; clue: string; alt?: string[] }[];
     // un mot revient dans plusieurs grilles : la première seconde définition (niveau puis grille), sinon le premier indice
-    for (const w of [...words.filter((w) => hotfixClue(w).orig !== undefined), ...words]) {
-      const { clue, orig } = hotfixClue(w);
+    for (const w of [...words.filter((w) => altClue(w).orig !== undefined), ...words]) {
+      const { clue, orig } = altClue(w);
       if (!map.has(w.answer)) map.set(w.answer, orig === undefined ? [clue] : [clue, orig]);
     }
   }

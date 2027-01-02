@@ -1,0 +1,196 @@
+{
+  "id": "daily-python-4",
+  "techno": "python",
+  "grid": 4,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "COROUTINE",
+    "clue": "Fonction `async def`, capable de se suspendre avec `await`.",
+    "fact": "L'appeler ne lance rien : elle renvoie un objet qu'il faut attendre.",
+    "cells": [
+      [
+        3,
+        7
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "SNAKECASE",
+      "clue": "Style de nom en minuscules avec des tirets bas : `ma_variable`.",
+      "fact": "Les classes suivent un autre style, avec une majuscule à chaque mot."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "REPR",
+      "clue": "Fonction qui donne un texte destiné au développeur : `___(x)`.",
+      "fact": "Idéalement, ce texte est du code qui recrée l'objet."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "TKINTER",
+      "clue": "Module standard d'interfaces graphiques.",
+      "fact": "L'éditeur IDLE, livré avec le langage, est construit avec lui."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "SEP",
+      "clue": "Paramètre de `print` placé entre les valeurs affichées.",
+      "fact": "Il vaut une espace par défaut. Son voisin `end` règle la fin de la ligne."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "MRO",
+      "clue": "Sigle de l'ordre de recherche d'une méthode dans l'héritage multiple.",
+      "fact": "Cet ordre suit l'algorithme C3, emprunté au langage Dylan."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "SOUP",
+      "clue": "`Beautiful___` : bibliothèque qui lit du HTML mal écrit.",
+      "fact": "Son nom vient d'une chanson d'Alice au pays des merveilles."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "DUNDER",
+      "clue": "Surnom des méthodes entourées de doubles tirets bas, comme `__len__`.",
+      "fact": "Le mot contracte « double underscore ». Ces noms sont réservés au langage : n'en invente pas."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "LEGB",
+      "clue": "Sigle de l'ordre de recherche d'un nom, du local aux fonctions intégrées.",
+      "fact": "Nommer une variable `list` cache la fonction intégrée : la recherche s'arrête avant elle."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "NAMEDTUPLE",
+      "clue": "Séquence immuable dont les champs se lisent aussi avec un point, comme `p.x`.",
+      "fact": "Il reste un vrai tuple : on peut encore le lire par position."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "FASTAPI",
+      "clue": "Framework d'API basé sur les annotations de types.",
+      "fact": "Il génère tout seul une page de documentation interactive."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "KEYERROR",
+      "clue": "Exception levée pour une clé absente d'un dictionnaire.",
+      "fact": "`get` l'évite en renvoyant `None` ou une valeur de secours."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "WALRUS",
+      "clue": "Surnom de l'opérateur `:=`, à cause de ses défenses.",
+      "fact": "La dispute autour de son ajout a poussé Guido van Rossum à quitter la tête du langage en 2018."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "MONTY",
+      "clue": "Premier mot du nom de la troupe comique qui a inspiré celui du langage.",
+      "fact": "La documentation officielle encourage les références à ses sketchs dans les exemples."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "NOSE",
+      "clue": "Ancien lanceur de tests, au nom de nez.",
+      "fact": "Il n'est plus maintenu depuis des années. Son successeur porte le même nom suivi d'un 2."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "ORD",
+      "clue": "Fonction qui donne le code d'un caractère : `___(\"A\")` vaut 65.",
+      "fact": "Son inverse est `chr`. Le nom raccourcit « ordinal »."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "PDB",
+      "clue": "Débogueur en console de la bibliothèque standard.",
+      "fact": "Depuis la version 3.7, `breakpoint()` l'ouvre sans rien importer."
+    }
+  ]
+}

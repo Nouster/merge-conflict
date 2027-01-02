@@ -416,12 +416,5 @@
       ],
       "fact": "On peut y marquer une notification comme lue ou l'archiver."
     }
-  ],
-  "lock": {
-    "word": 1,
-    "keys": [
-      15,
-      16
-    ]
-  }
+  ]
 }

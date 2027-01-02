@@ -8,18 +8,12 @@ export interface Word {
   answer: string;
   clue: string;
   fact: string;
-  /** #173 Hotfix : branche d'origine du mot (les mots viennent de plusieurs branches). */
+  /** #550 Examens : branche d'origine du mot (les mots viennent de plusieurs branches). */
   theme?: string;
-  /** #177 Définitions alternatives, montrées en Hotfix à la place de la définition d'origine. */
+  /** #177 Définitions alternatives, montrées en examen à la place de la définition d'origine. */
   alt?: string[];
   /** #206 Notion souvent confondue avec celle-ci, et la bulle hint: à montrer après une erreur. */
   confusion?: { with: string; hint: string };
-}
-
-/** Mot verrouillé (docs/mot-verrouille.md) : indices, dans `words`, du mot et de tous ceux qui le croisent. */
-export interface GridLock {
-  word: number;
-  keys: number[];
 }
 
 export interface Grid {
@@ -35,8 +29,6 @@ export interface Grid {
   height: number;
   mystery: { answer: string; clue: string; fact: string; cells: [number, number][] };
   words: Word[];
-  /** Grilles 3, 4 et 5 du niveau 1 seulement. */
-  lock?: GridLock;
 }
 
 /** Ce que montre un commit faux : les lettres fausses en rouge, ou seulement que le mot est faux. */

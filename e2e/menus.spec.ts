@@ -20,7 +20,7 @@ const seed = (page: Page, store: Record<string, unknown>) =>
   }, store);
 
 const menuItem = async (page: Page, name: string | RegExp) => {
-  await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
+  await page.locator(".appnav .ab-av").first().click();
   await page.getByRole("menuitem", { name }).click();
 };
 
@@ -43,17 +43,17 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
   }
   // le profil ne porte plus les réglages, ni les stats
   await page.goto("./#/profil");
-  await expect(page.locator("#pf-career")).toBeVisible();
+  await expect(page.locator(".pf-card.kf")).toBeVisible();
   await expect(page.locator("#pf-log")).toHaveCount(0);
   await expect(page.locator("#pf-stats, #pf-son, #pf-core")).toHaveCount(0);
   await expect(page.getByText("Le bouton 🔊 en haut coupe tout")).toHaveCount(0);
 });
 
-test("Réglages : sept sections, [danger] la dernière, interrupteurs role=switch gardés après rechargement", async ({ page }) => {
+test("Réglages : six sections, [danger] la dernière, interrupteurs role=switch gardés après rechargement", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/reglages");
-  await expect(page.locator(".pf-sec")).toHaveText(["[son]", "[confort]", "[aide]", "[notifications]", "[données en ligne]", "[à propos]", "[danger]"]);
-  await expect(page.getByRole("switch")).toHaveCount(6);
+  await expect(page.locator(".pf-sec")).toHaveText(["[son]", "[confort]", "[aide]", "[données en ligne]", "[à propos]", "[danger]"]);
+  await expect(page.getByRole("switch")).toHaveCount(5);
   await page.getByRole("switch", { name: "Ambiance" }).click();
   await page.getByRole("switch", { name: "Vibrations" }).click();
   await page.reload();
@@ -65,7 +65,7 @@ test("#694 plus de stickers : absents du menu, sans point sur l'avatar, et l'anc
   await seed(page, { "merge-conflict:progress:v1": done(levelIds("poo", 1)), "merge-conflict:badges-seen:v1": [] });
   await page.goto("./#/stickers");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  const me = page.locator(".appnav .ab-me");
+  const me = page.locator(".appnav .ab-av");
   await expect(me).not.toHaveAttribute("aria-label", /sticker/);
   await me.click();
   await expect(page.getByRole("menuitem", { name: "Mon profil" })).toBeVisible();
@@ -76,7 +76,7 @@ test("Stats : une seule carte ; le menu et la carte comptent toutes les grilles"
   const n = everyGrid().length;
   await seed(page, { "merge-conflict:progress:v1": done(["poo-1", "poo-1-2"]) }); // deux grilles du même niveau
   await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click();
+  await page.locator(".appnav .ab-av").click();
   await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText(`2/${n}`);
   await page.getByRole("menuitem", { name: /Stats/ }).click();
   await expect(page.locator("main .pf-card")).toHaveCount(1);

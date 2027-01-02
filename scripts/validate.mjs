@@ -8,9 +8,9 @@ import { densityErrors, validateGrid } from "./lib/grid.mjs";
 import { crossedErrors } from "./lib/crossed.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
+import { newsErrors } from "./lib/nouveautes.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
 import { blankErrors, branchErrors, codeOnlyErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
-import { lockErrors } from "../src/lockcore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -52,7 +52,7 @@ if (badBlanks.length) failed = true;
 const notDense = [];
 for (const f of files) {
   const grid = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
-  const errors = [...validateGrid(grid), ...lockErrors(grid)]; // mot verrouillé : docs/mot-verrouille.md, partie 3
+  const errors = validateGrid(grid);
 
   const content = contentById.get(grid.id);
   if (!content) errors.push(`fichier de contenu introuvable pour la grille « ${grid.id} »`);
@@ -103,5 +103,11 @@ const changelog = parseChangelog(readFileSync(join(root, "CHANGELOG.md"), "utf8"
 for (const e of changelog.errors) console.error(`✗ CHANGELOG.md : ${e}`);
 if (changelog.errors.length) failed = true;
 else console.log(`✓ CHANGELOG.md : ${changelog.releases.length} versions`);
+
+// #788 Bandeau des nouveautés : ses lignes en français
+const news = newsErrors(JSON.parse(readFileSync(join(root, "content", "nouveautes.json"), "utf8")), readFileSync(join(root, "CHANGELOG.md"), "utf8"));
+for (const e of news) console.error(`✗ content/nouveautes.json : ${e}`);
+if (news.length) failed = true;
+else console.log("✓ content/nouveautes.json");
 
 process.exit(failed ? 1 : 0);

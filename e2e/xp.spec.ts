@@ -49,10 +49,10 @@ test("examen déjà annoncé (#690) : le bouton d'examen est dans la carte en or
   await finish(page);
   await page.getByRole("button", { name: "Passer" }).click({ timeout: 20_000 });
   const end = page.locator("dialog.end");
-  await expect(end.locator(".xp-card .exam-event")).toHaveText(/Passer l'examen Alternant·e/);
+  await expect(end.locator(".xp-card button.exam-pill")).toHaveAccessibleName(/^Tenter l'examen Alternant·e/);
   await expect(end.locator(".xp-card")).toHaveClass(/ready/);
   await expect(end.locator(".end-next")).toContainText("git switch");
-  await expect(end.locator(".exam-event")).toHaveCount(1);
+  await expect(end.locator("button.exam-pill")).toHaveCount(1);
 });
 
 test("animations réduites : pas de séquence, la carte tout de suite", async ({ page }) => {

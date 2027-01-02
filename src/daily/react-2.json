@@ -1,0 +1,200 @@
+{
+  "id": "daily-react-2",
+  "techno": "react",
+  "grid": 2,
+  "width": 11,
+  "height": 13,
+  "mystery": {
+    "answer": "VIRTUALDOM",
+    "clue": "Copie légère de la page en mémoire, comparée avant chaque mise à jour.",
+    "fact": "Le but n'est pas d'aller plus vite que tout : c'est de décrire la page sans gérer chaque changement.",
+    "cells": [
+      [
+        7,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "HEURISTIC",
+      "clue": "Règle approximative mais rapide, comme celles qui comparent deux arbres.",
+      "fact": "Un algorithme exact serait en O(n³). React suppose que deux types différents donnent deux arbres différents."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "ONEWAY",
+      "clue": "`___ data flow` : les données descendent du parent vers l'enfant.",
+      "fact": "Pour remonter une information, le parent donne une fonction que l'enfant appelle."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "USEEFFECT",
+      "clue": "Hook qui synchronise un composant avec un système extérieur.",
+      "fact": "La documentation a une page entière pour expliquer quand on peut s'en passer."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "LAYOUT",
+      "clue": "Dans Next.js, fichier qui entoure les pages et reste affiché.",
+      "fact": "Son état survit au changement de page, puisqu'il n'est pas démonté."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "AVATAR",
+      "clue": "Composant d'interface : petite photo ronde de l'utilisateur.",
+      "fact": "Prévois toujours les initiales en secours : une image distante peut manquer."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "DEPS",
+      "clue": "Abréviation du tableau en deuxième argument d'un effet.",
+      "fact": "Un tableau vide lance l'effet au montage. Aucun tableau le lance après chaque rendu."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "JEST",
+      "clue": "Outil de test créé chez Facebook, au nom de plaisanterie.",
+      "fact": "Ses snapshots gardent le rendu d'un composant dans un fichier et signalent tout changement."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "RADIX",
+      "clue": "Bibliothèque de composants accessibles livrés sans style.",
+      "fact": "shadcn/ui s'est construit par-dessus, en y ajoutant des classes Tailwind."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "USEMEMO",
+      "clue": "Hook qui garde le résultat d'un calcul coûteux.",
+      "fact": "C'est une optimisation, pas une garantie : React peut jeter la valeur et la recalculer."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "STYLED",
+      "clue": "`___-components` : bibliothèque qui écrit le CSS dans des composants.",
+      "fact": "Ses mainteneurs l'ont placée en mode maintenance en 2025."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "OUTLET",
+      "clue": "Composant de React Router qui affiche la route enfant.",
+      "fact": "Il marque la place du contenu variable dans une mise en page partagée."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "CURLY",
+      "clue": "`___ braces` : signes `{}` qui insèrent du JavaScript dans le balisage.",
+      "fact": "Une paire doublée, comme dans `style={{}}`, n'a rien de spécial : c'est un objet dans une expression."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "IMPERATIVE",
+      "clue": "Style où l'on dit comment faire, étape par étape. React fait l'inverse.",
+      "fact": "`flushSync` ou un appel à `focus()` restent des échappées utiles vers ce style."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "TABS",
+      "clue": "Composant d'interface : onglets qui affichent un panneau à la fois.",
+      "fact": "Au clavier, on passe d'un onglet à l'autre avec les flèches, pas avec la touche Tab."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "METRO",
+      "clue": "Bundler de React Native, au nom de transport souterrain.",
+      "fact": "Il choisit le bon fichier selon la plateforme, comme `Button.ios.js` ou `Button.android.js`."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "JSX",
+      "clue": "Syntaxe qui ressemble à du HTML dans du JavaScript.",
+      "fact": "Le navigateur ne la comprend pas : un outil la transforme en appels de fonctions."
+    }
+  ]
+}

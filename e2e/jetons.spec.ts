@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { gems, guessMystery, joker, loadGrid, open, ordered, playable, score, selectWord, solveWord, typeWord, unaided, unaidedAll } from "./helpers";
+import { gems, guessMystery, joker, loadGrid, open, ordered, playable, score, selectWord, solveWord, typeWord, unaided, unaidedAll, langSeen } from "./helpers";
 
 // #277 #671 Debugs ◆ : départ 3 / 2 / 1, un ◆ au 5e mot d'affilée par grille, 5 au plus (#497 le surplus des Notions reste en réserve, la série en trop : +100)
 const count = (page: Page) => gems(page).count();
@@ -19,7 +19,11 @@ test("#497 ◆ des fiches testées : plafond de 5, l'excédent reste en réserve
   expect(await count(page)).toBe(5);
   await expect(page.locator(".tok-note")).toHaveText("+2 ◆ des notions · 2 en réserve");
   expect(await score(page)).toBe(0);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2")!).bonus)).toBe(2);
+  const reserve = () => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2") ?? localStorage.getItem("merge-conflict:defis:v1")!).bonus);
+  expect(await reserve()).toBe(4); // #755 rien n'est débité tant que rien n'est joué
+  await selectWord(page, loadGrid("poo", 1), unaided(loadGrid("poo", 1)));
+  await page.keyboard.type("A");
+  expect(await reserve()).toBe(2);
 });
 
 test("◆ des fiches testées sous le plafond : tous gardés, pas de points", async ({ page }) => {
@@ -32,6 +36,7 @@ test("◆ des fiches testées sous le plafond : tous gardés, pas de points", as
 test("#671 5 mots d'affilée : le losange se remplit, bulle au 3e mot, +1 debug au 5e, puis +100 au 12e", async ({ page }) => {
   test.setTimeout(90_000);
   const g = loadGrid("poo", 1), words = ordered(g);
+  await langSeen(page);
   await open(page, g);
   const next = page.locator(".hc-tok .gems i").nth(3);
   for (const [i, level] of [0.26, 0.42].entries()) {
@@ -102,6 +107,7 @@ test("#671 au plafond, le ◆ de la série devient 100 points", async ({ page })
 
 test("#671 toucher la bulle la referme, sans sélectionner une case", async ({ page }) => {
   const g = loadGrid("poo", 1);
+  await langSeen(page);
   await open(page, g);
   for (const w of ordered(g).slice(0, 3)) await solveWord(page, g, w);
   await expect(bubble(page)).toContainText("Encore 2 mots");
@@ -158,18 +164,21 @@ test("#671 taper pendant le vol : la lettre révélée arrive tout de suite, rie
   await expect(gems(page)).toHaveCount(2);
 });
 
-test("#671 niveau 3 : rappel du pipeline sur la première grille d'une branche, une seule fois", async ({ page }) => {
+test("#671 #818 niveau 3 : le rappel du pipeline quand la réserve tombe à 0, une fois par branche", async ({ page }) => {
   const g = loadGrid("poo", 3);
   await open(page, g);
-  await expect(bubble(page)).toHaveText("À court de debugs ? Lance le pipeline dans Notions");
-  await expect(bubble(page).locator("button, a")).toHaveCount(0);
-  await expect(bubble(page)).toHaveCount(0, { timeout: 6000 });
-  await page.reload();
-  await expect(page.locator(".grid")).toBeVisible();
   await page.waitForTimeout(1000);
   await expect(bubble(page)).toHaveCount(0);
-  await page.goto("./#/git/3"); // une autre branche a le sien
-  await expect(bubble(page)).toContainText("À court de debugs");
+  const drain = async () => {
+    while (await gems(page).count()) {
+      await page.keyboard.type("Z");
+      await joker(page, "Linter");
+      await page.waitForTimeout(700);
+    }
+  };
+  await drain();
+  await expect(bubble(page)).toHaveText("À court de debugs ? Lance le pipeline dans Notions", { timeout: 8000 });
+  await expect(bubble(page).locator("button, a")).toHaveCount(0);
 });
 
 test("#671 fin de grille : les ◆ gardés comptent 100 points chacun, un par un", async ({ page }) => {
@@ -194,7 +203,9 @@ test("#505 réserve annoncée sous les ◆, puis main déjà pleine à la repris
   await expect(note).toHaveText("+2 ◆ des notions · 2 en réserve");
   const pill = (await page.locator(".hc-tok").boundingBox())!;
   const box = (await note.boundingBox())!;
-  expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8); // sous la pastille (entrée en glissant)
+  const clue = (await page.locator(".cluebar").boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(clue.y); // jamais sur la définition
+  expect(box.x).toBeGreaterThanOrEqual(pill.x + pill.width);
   await expect(note).toHaveCount(0, { timeout: 6000 });
   await solveWord(page, g, ordered(g)[0]); // une grille entamée est gardée : la reprise repart avec 5 ◆ en main
   await page.reload();

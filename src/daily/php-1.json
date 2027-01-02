@@ -1,0 +1,192 @@
+{
+  "id": "daily-php-1",
+  "techno": "php",
+  "grid": 1,
+  "width": 10,
+  "height": 13,
+  "mystery": {
+    "answer": "AUTOLOAD",
+    "clue": "Mécanisme qui inclut le fichier d'une classe à sa première utilisation.",
+    "fact": "Avant lui, chaque fichier commençait par une longue liste d'inclusions à tenir à jour.",
+    "cells": [
+      [
+        10,
+        2
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        3,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "TINKER",
+      "clue": "Console interactive de Laravel, au nom de bricoleur.",
+      "fact": "Elle repose sur PsySH et permet d'essayer un modèle sans écrire de page."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "SEEDER",
+      "clue": "Classe Laravel qui remplit la base avec des données d'exemple.",
+      "fact": "Associée aux factories, elle crée des centaines de faux utilisateurs en une commande."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "FORGE",
+      "clue": "Service de Laravel qui configure des serveurs, au nom d'atelier où l'on bat le fer.",
+      "fact": "Il installe Nginx, PHP et les certificats sans ouvrir de terminal."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "FPM",
+      "clue": "Gestionnaire de processus placé derrière Nginx.",
+      "fact": "Il garde des processus prêts à répondre au lieu d'en créer un par visite."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "USORT",
+      "clue": "Trie un tableau avec ta propre fonction de comparaison.",
+      "fact": "Depuis PHP 8, le tri est stable : deux éléments égaux restent dans leur ordre d'origine."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "STRLEN",
+      "clue": "Fonction qui donne la taille d'un texte en octets.",
+      "fact": "Un « é » en UTF-8 compte pour deux : `mb_strlen` compte les vrais caractères."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "ARTISAN",
+      "clue": "Outil en ligne de commande de Laravel : `php ___ migrate`.",
+      "fact": "Il peut aussi générer le squelette d'une classe, avec ses sous-commandes `make`."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "LERDORF",
+      "clue": "Nom de famille du père du langage.",
+      "fact": "Danois né au Groenland, il dit volontiers qu'il n'avait pas prévu de créer un langage."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "HERD",
+      "clue": "Application de bureau qui installe PHP pour Laravel, au nom de troupeau.",
+      "fact": "Un troupeau d'éléphants, bien sûr : la mascotte du langage en est un."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "ISSET",
+      "clue": "Teste si une variable existe et n'est pas `null`.",
+      "fact": "Elle ne lève aucun avertissement, même sur une clé de tableau absente."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "ELVIS",
+      "clue": "Surnom de l'opérateur `?:`, qui rappelle une célèbre banane.",
+      "fact": "Penche la tête à gauche : les deux points sont les yeux, le point d'interrogation la coiffure."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "RSORT",
+      "clue": "Trie un tableau du plus grand au plus petit.",
+      "fact": "Elle renumérote les clés au passage."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "PSR",
+      "clue": "Recommandation numérotée qui aide les frameworks à s'entendre.",
+      "fact": "La numéro 4 relie l'espace de noms d'une classe au chemin de son fichier."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "UNLINK",
+      "clue": "Fonction qui supprime un fichier.",
+      "fact": "Son nom vient d'Unix, où un fichier disparaît quand plus aucun nom n'y mène."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "OCTANE",
+      "clue": "Outil Laravel qui garde l'application en mémoire, au nom de carburant.",
+      "fact": "Il ne redémarre pas le framework à chaque requête, d'où le gain de vitesse."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "LTRIM",
+      "clue": "Fonction qui retire les espaces au début d'un texte.",
+      "fact": "Son deuxième argument est une liste de caractères à retirer, pas un préfixe."
+    }
+  ]
+}

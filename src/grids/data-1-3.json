@@ -440,12 +440,5 @@
       ],
       "fact": "L'astuce du noyau, proposée en 1992 par Boser, Guyon et Vapnik, lui permet de tracer des frontières courbes."
     }
-  ],
-  "lock": {
-    "word": 28,
-    "keys": [
-      10,
-      13
-    ]
-  }
+  ]
 }

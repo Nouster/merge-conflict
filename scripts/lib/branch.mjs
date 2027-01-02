@@ -42,7 +42,7 @@ export function branchIssues(grids) {
 
     for (const w of src.words) {
       const at = `${id} ${w.answer}`;
-      if (!w.alt?.length) errors.push(`${at} : variante Hotfix « alt » manquante`);
+      if (!w.alt?.length) errors.push(`${at} : variante « alt » manquante`);
       if (words(w.clue).includes(w.answer)) errors.push(`${at} : la définition contient la réponse`);
       const used = phrases.get(w.answer) ?? [];
       for (const text of [w.clue, ...(w.alt ?? [])]) {
