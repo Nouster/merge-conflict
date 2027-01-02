@@ -7,6 +7,7 @@ import { h } from "./dom";
 import { checkDots, maxErrors } from "./endcore";
 import { reducedMotion } from "./fx";
 import { homeTile } from "./hometile";
+import maxScores from "./maxscores.json";
 import { muteButton } from "./mute";
 import { ENTER, roundEl } from "./notionspanel";
 import { octicon } from "./octicons";
@@ -50,6 +51,8 @@ export interface EndPage {
   release?: { from: string; to: string } | null;
   /** null : tout est fini, il ne reste que la tuile de retour. */
   next: NextStep | null;
+  /** Partie de duel : le maximum, qui suppose une grille seul, n'est pas montré. */
+  duel?: boolean;
   /** Le diff de fin de duel (ou son attente), entre le score et la grille suivante. */
   duelOut: HTMLElement;
   challenge: HTMLElement | null;
@@ -136,6 +139,9 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   const rows = checks.map((c, i) =>
     h("li", { class: "todo", "data-ok": String(dots[i].ok) }, roundEl("todo"), h("span", { class: "nm" }, c.name), h("span", { class: "dt" }, c.detail), h("span", { class: "sr-only" }, dots[i].ok ? "réussi" : "échoué")),
   );
+  // #826 Le maximum de la grille, s'il est connu et pas dépassé
+  const max = o.duel ? undefined : (maxScores as Record<string, number>)[grid.id];
+  const unit = max && r.score <= max ? `sur ${fmtNumber(max)} points` : "points";
   const score = h("b", { class: "ci-score", "data-target": String(r.score) }, "0");
   const record = o.newBest ? h("em", { class: "end-record" }, h("span", { "aria-hidden": "true", html: octicon("trophy") }), "record") : null;
   const next = o.reveal || !o.next ? null : nextButton(o.next);
@@ -149,7 +155,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     h(
       "div",
       { class: "end-score" },
-      h("div", { class: "pts" }, score, h("span", {}, "points")),
+      h("div", { class: "pts" }, score, h("span", {}, unit)),
       h("div", {}, h("b", {}, String(r.bestStreak)), h("span", {}, "d'affilée")),
       record,
     ),
@@ -201,7 +207,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     sound.sfx("ok", 0, 3);
     record?.classList.add("on");
     if (o.release) avatarVersion(bar, o.release.to);
-    said.textContent = `${checksLabel(passed)}, ${fmtNumber(r.score)} points${o.newBest ? ", record" : ""}`;
+    said.textContent = `${checksLabel(passed)}, ${fmtNumber(r.score)} ${unit}${o.newBest ? ", record" : ""}`;
     if (o.reveal) return o.reveal.land(el, still);
     const ms = next?.type(still) ?? 0;
     for (let t = 60; t < ms; t += 95) sound.sfx("type", t);

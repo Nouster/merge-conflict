@@ -359,6 +359,7 @@ dialog.end .end-card h2 { margin: 8px 0 6px; font: 700 1.3rem/1.3 var(--sans); c
 .end-checks .dt { margin-left: auto; font: .8125rem var(--mono); color: var(--muted); text-align: right; overflow-wrap: anywhere; }
 .end-score { position: relative; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 26px; margin: 12px 0 18px; padding-top: 16px; border-top: 1px solid var(--bg3); }
 .end-score b { display: block; font: 800 2.1rem/1.1 var(--mono); }
+.end-score .pts { margin-left: 0; } /* #826 score à gauche, pas poussé par .pts du git log */
 .end-score .pts b { color: var(--gold); }
 .end-score > div > span { font-size: .8125rem; color: var(--muted); }
 .end-record { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 4px auto; font: normal 700 .8125rem var(--mono); color: var(--gold); opacity: 0; }

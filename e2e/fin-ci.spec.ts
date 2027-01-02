@@ -53,7 +53,7 @@ test("3/3 : barre, carte du run, checks, score, record, commande tapée puis foc
   const score = end.locator(".ci-score");
   await expect.poll(async () => (await score.innerText()).replace(/\s/g, "")).toBe((await score.getAttribute("data-target"))!);
   await expect(end.locator(".end-record")).toHaveClass(/\bon\b/);
-  await expect(end.locator(".end-said")).toHaveText(/^3 checks sur 3, [\d\s]+ points, record$/);
+  await expect(end.locator(".end-said")).toHaveText(/^3 checks sur 3, [\d\s]+ sur [\d\s]+ points, record$/);
   await expect(nextButton(end)).toHaveAccessibleName(`Grille suivante : ${next.title}, 2/5`);
   await expect(nextButton(end)).toContainText(`git switch ${next.branch}`);
   await expect(nextButton(end)).toBeFocused();
