@@ -43,3 +43,20 @@ for (const width of [360, 390]) {
     expect((await page.getByRole("button", { name: "Passer" }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 }
+
+test("#828 téléphone : passer git init montre où est la première grille", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page);
+  await page.goto("./#/");
+  await expect(page).toHaveURL(/#\/init$/);
+  await page.getByRole("button", { name: "Passer" }).click();
+  const tip = page.locator(".tip-bubble");
+  await expect(tip).toHaveText("hint: Ta première grille est ici.");
+  const play = page.locator(".gg-card").getByText(/Jouer/);
+  await expect(play).toBeInViewport({ ratio: 1 });
+  expect(overlap((await tip.boundingBox())!, (await play.boundingBox())!)).toBe(0);
+  expect(overlap((await tip.boundingBox())!, (await page.locator(".tabbar").boundingBox())!)).toBe(0);
+  await play.click();
+  await expect(tip).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/git\/1$/);
+});

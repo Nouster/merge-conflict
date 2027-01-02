@@ -28,7 +28,9 @@ test("une bulle refusée ne change pas le compte", () => {
 
 test("accueil : une bulle par visite, dans l'ordre", () => {
   assert.equal(homeHint(0, [], "done"), "premiere-grille");
-  assert.equal(homeHint(0, [], "skipped"), null);
+  assert.equal(homeHint(0, [], "skipped"), "premiere-grille"); // #828
+  assert.equal(homeHint(0, ["premiere-grille"], "skipped"), null);
+  assert.equal(homeHint(0, [], undefined), null);
   assert.equal(homeHint(0, ["premiere-grille"], "done"), null);
   assert.equal(homeHint(1, [], "done"), "profil");
   assert.equal(homeHint(2, [], "done"), "profil");
