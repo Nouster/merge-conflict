@@ -81,9 +81,19 @@ export const GAME_TIPS = {
 
 /** #818 Accueil : une bulle au plus par visite. */
 export const HOME_TIPS = {
+  barre: { id: "barre", help: "checks", text: ["Tes mots te font ", ["grimper", "g"], " ici."] },
+  // le nombre est celui du moment (guide.ts)
+  "barre-avance": { id: "barre-avance", help: "checks", text: ["Encore ", ["des notions", "g"], " avant l'examen."] },
   "premiere-grille": { id: "premiere-grille", help: "saisie", text: ["Ta première grille est ici."] },
   profil: { id: "profil", help: "saisie", text: ["Ton ", ["profil", "k"], " est ici, touche-le."] },
   "onglet-notions": { id: "onglet-notions", help: "checks", text: ["Tes fiches sont dans ", ["Notions", "k"], "."] },
+} satisfies Record<string, Tip>;
+
+/** Une bulle à la première ouverture de chaque onglet, tant que le joueur ne s'en est pas servi. */
+export const PAGE_TIPS = {
+  daily: { id: "page-daily", help: "saisie", text: ["Une ", ["petite grille", "k"], " par jour."] },
+  notions: { id: "page-notions", help: "checks", text: ["Un mot trouvé, ", ["une fiche", "k"], "."] },
+  setup: { id: "page-setup", help: "score", text: ["Tes ", ["points", "g"], " se dépensent ici."] },
 } satisfies Record<string, Tip>;
 
 /** #459 Infobulles des mécaniques hors grille : une seule fois, jamais deux à la fois. */
@@ -98,11 +108,16 @@ export const SEEN_TIPS: [label: string, tip: Tip][] = [
   ["commit", INIT_TIPS.commit],
   ["merge final", INIT_TIPS.merge],
   ["debugs ◆", INIT_TIPS.jetons],
+  ["ta barre", HOME_TIPS.barre],
+  ["avant l'examen", HOME_TIPS["barre-avance"]],
   ["première grille", HOME_TIPS["premiere-grille"]],
   ["combo", GAME_TIPS.combo],
   ["profil", HOME_TIPS.profil],
   ["cascade", GAME_TIPS.cascade],
   ["notions", HOME_TIPS["onglet-notions"]],
+  ["daily", PAGE_TIPS.daily],
+  ["fiches", PAGE_TIPS.notions],
+  ["setup", PAGE_TIPS.setup],
   ["linter", GAME_TIPS.linter],
   ["niveau 2", GAME_TIPS.niveau2],
   ["niveau 3", GAME_TIPS.niveau3],

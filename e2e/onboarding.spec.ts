@@ -38,7 +38,11 @@ test("premier lancement : git init s'ouvre, Passer revient à l'accueil pour de 
   await page.getByRole("button", { name: "Passer" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gitgraph")).toBeVisible();
-  // #828 la première grille est montrée aussi à qui passe le tutoriel, une seule fois
+  // #832 la barre de carrière d'abord, puis (#828) la première grille, aussi pour qui passe le tutoriel
+  await expect(bubble(page)).toHaveText("hint: Tes mots te font grimper ici.");
+  await expect(page.locator(".appnav .cb-line")).toHaveClass(/climb/);
+  await page.mouse.click(5, 400); // un appui n'importe où ferme la bulle
+  await expect(bubble(page)).toHaveCount(0);
   await expect(bubble(page)).toHaveText("hint: Ta première grille est ici.");
   await expect(page.locator(".gg-card:visible")).toBeInViewport({ ratio: 1 });
   await expect(bubble(page)).toHaveCount(0, { timeout: 8000 });
@@ -62,7 +66,7 @@ test("un joueur qui a déjà de la progression n'est pas forcé à faire git ini
 const pick = (page: Page, clue: string) => page.locator(".clue-list li", { hasText: clue }).click();
 const hint = (page: Page, id: string) => page.locator(`.tip-bubble[data-tip="${id}"]`);
 const finished = (page: Page, n: number) =>
-  page.evaluate((count) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(Object.fromEntries(["git-1", "git-1b"].slice(0, count).map((id) => [id, { best: 900, stars: 2, plays: 1 }])))), n);
+  page.evaluate((count) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(Object.fromEntries(["git-1", "git-1b", "git-2"].slice(0, count).map((id) => [id, { best: 900, stars: 2, plays: 1 }])))), n);
 
 test("git init : 3 bulles courtes qui partent avec le geste, puis la première grille sur l'accueil", async ({ page }) => {
   const server = await fakeSupabase(page);
@@ -108,13 +112,18 @@ test("git init : 3 bulles courtes qui partent avec le geste, puis la première g
   await page.waitForTimeout(2000);
   await expect(bubble(page)).toHaveCount(0);
   await promo.getByRole("button", { name: "Continuer" }).click();
-  await expect(bubble(page)).toHaveText("hint: Ta première grille est ici.");
+  await expect(bubble(page)).toHaveText("hint: Tes mots te font grimper ici.");
+  await expect(bubble(page)).toHaveText("hint: Ta première grille est ici.", { timeout: 10_000 }); // la 1re part seule après 6 s
   await expect(bubble(page)).toHaveCount(0, { timeout: 10_000 });
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");
-  expect(s.tips.sort()).toEqual(["commit", "jetons", "merge", "premiere-grille"]);
+  expect(s.tips.sort()).toEqual(["barre", "commit", "jetons", "merge", "premiere-grille"]);
   const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
   expect(notions.git.sort()).toEqual(["BRANCH", "COMMIT", "GIT", "HEAD", "INIT", "MERGE"]);
+  // #832 au retour de la 1re grille : ce qui manque avant l'examen
+  await finished(page, 1);
+  await page.reload();
+  await expect(bubble(page)).toHaveText(/^hint: Encore \d+ notions avant l'examen\.$/);
 });
 
 test("git init sans merge final anticipé : le dernier mot se tape aussi avec les seules lettres manquantes", async ({ page }) => {
@@ -125,12 +134,17 @@ test("git init sans merge final anticipé : le dernier mot se tape aussi avec le
   await expect(page.locator(".cell.wrong")).toHaveCount(0);
 });
 
-test("accueil : le profil après 1 grille, l'onglet Notions après 2, une bulle par visite", async ({ page }) => {
+test("accueil : le profil après 2 grilles, l'onglet Notions après 3, une bulle par visite", async ({ page }) => {
   await noIntro(page);
   await seedOnce(page, { [KEY]: { init: "done", tips: ["menu"] } });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await finished(page, 2);
+  await finished(page, 1); // sans grade : ni bulle d'examen, ni profil
+  await page.reload();
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await page.waitForTimeout(2000);
+  await expect(bubble(page)).toHaveCount(0);
+  await finished(page, 3);
   await page.reload();
   await expect(bubble(page)).toHaveText("hint: Ton profil est ici, touche-le.");
   await page.waitForTimeout(1500);
@@ -290,4 +304,56 @@ test("compteur anonyme (#593) : rien ne part si le navigateur demande à ne pas 
   await expect(page.locator(".topbar")).toBeVisible();
   await page.waitForTimeout(500);
   expect(counted(server)).toEqual([]);
+});
+
+// #832 Première ouverture de chaque onglet
+const PAGES = [
+  { route: "daily", text: "hint: Une petite grille par jour.", used: ["merge-conflict:daily:v1", { "2026-01-01": { t: "git", g: 1, pts: 100, errors: 0 } }] },
+  { route: "notions", text: "hint: Un mot trouvé, une fiche.", used: [KEY, { init: "done", tips: ["onglet-notions"] }] },
+  { route: "setup", text: "hint: Tes points se dépensent ici.", used: ["merge-conflict:setup:v1", { owned: { "keys-neon": 1 } }] },
+] as const;
+
+for (const p of PAGES) {
+  test(`#832 onglet ${p.route} : sa bulle à la première ouverture, une seule fois`, async ({ page }) => {
+    await noIntro(page);
+    await seedOnce(page, { [KEY]: { init: "done" } });
+    await page.goto(`./#/${p.route}`);
+    await expect(bubble(page)).toHaveText(p.text);
+    const a = (await bubble(page).boundingBox())!, bar = (await page.locator(".tabbar").boundingBox())!;
+    expect(a.y + a.height <= bar.y || a.y >= bar.y + bar.height).toBe(true);
+    await page.mouse.click(5, 300);
+    await expect(bubble(page)).toHaveCount(0);
+    await page.reload();
+    await page.waitForTimeout(1500);
+    await expect(bubble(page)).toHaveCount(0);
+  });
+
+  test(`#832 onglet ${p.route} déjà utilisé : pas de bulle`, async ({ page }) => {
+    await noIntro(page);
+    await seedOnce(page, { [KEY]: { init: "done" }, [p.used[0]]: p.used[1] });
+    await page.goto(`./#/${p.route}`);
+    await expect(page.locator(".tabbar")).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(bubble(page)).toHaveCount(0);
+  });
+}
+
+test("#832 bulles coupées : ni accueil ni onglets", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done", hintsOff: true } });
+  for (const route of ["", "daily", "notions", "setup"]) {
+    await page.goto(`./#/${route}`);
+    await expect(page.locator(".tabbar")).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(bubble(page)).toHaveCount(0);
+  }
+});
+
+test("#832 animations réduites : la bulle de la barre, sans vague", async ({ page }) => {
+  await noIntro(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seedOnce(page, { [KEY]: { init: "done" } });
+  await page.goto("./#/");
+  await expect(bubble(page)).toHaveText("hint: Tes mots te font grimper ici.");
+  await expect(page.locator(".cb-line.climb")).toHaveCount(0);
 });

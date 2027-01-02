@@ -27,16 +27,22 @@ test("une bulle refusée ne change pas le compte", () => {
 });
 
 test("accueil : une bulle par visite, dans l'ordre", () => {
-  assert.equal(homeHint(0, [], "done"), "premiere-grille");
-  assert.equal(homeHint(0, [], "skipped"), "premiere-grille"); // #828
-  assert.equal(homeHint(0, ["premiere-grille"], "skipped"), null);
+  // première visite : la barre, puis la première grille
+  assert.equal(homeHint(0, [], "done"), "barre");
+  assert.equal(homeHint(0, [], "skipped"), "barre"); // #828
+  assert.equal(homeHint(0, ["barre"], "skipped"), "premiere-grille");
+  assert.equal(homeHint(0, ["barre", "premiere-grille"], "done"), null);
+  assert.equal(homeHint(0, ["premiere-grille"], "done"), null); // bulle #828 déjà vue : rien de plus
   assert.equal(homeHint(0, [], undefined), null);
-  assert.equal(homeHint(0, ["premiere-grille"], "done"), null);
-  assert.equal(homeHint(1, [], "done"), "profil");
-  assert.equal(homeHint(2, [], "done"), "profil");
-  assert.equal(homeHint(1, ["profil"], "done"), null);
-  assert.equal(homeHint(2, ["profil"], "done"), "onglet-notions");
-  assert.equal(homeHint(3, ["profil", "onglet-notions"], "done"), null);
+  // ensuite : l'examen, le profil dès 2 grilles, Notions dès 3
+  assert.equal(homeHint(1, [], "done", 4), "barre-avance");
+  assert.equal(homeHint(1, [], "done", 0), null); // examen ouvert ou pas encore de grade
+  assert.equal(homeHint(2, [], "done", 0), "profil"); // la suivante prend sa place
+  assert.equal(homeHint(2, [], "done", 4), "barre-avance");
+  assert.equal(homeHint(2, ["barre-avance"], "done", 4), "profil");
+  assert.equal(homeHint(2, ["profil"], "done"), null);
+  assert.equal(homeHint(3, ["profil"], "done"), "onglet-notions");
+  assert.equal(homeHint(3, ["barre-avance", "profil", "onglet-notions"], "done", 4), null);
 });
 
 test("un joueur actuel, sans git init, voit la bulle du profil", () => {

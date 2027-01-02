@@ -46,7 +46,7 @@ import { octicon } from "./octicons";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import { closeBubble } from "./tips";
-import { gameTips, guideHome } from "./guide";
+import { gameTips, guideHome, guidePage } from "./guide";
 import { needsInit, loadOnboarding, markMet } from "./onboarding";
 import { countFirstGrid } from "./funnel";
 import { finishGrid, launchGrid, startMetrics } from "./metrics";
@@ -128,6 +128,7 @@ function route() {
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
     const page = setupPage(); // d'abord la page : ce qui est à portée devient connu, l'onglet perd son point
     app.replaceChildren(careerBar(muteButton()), tabBar("#/setup"), page);
+    guidePage("setup", Object.keys(storedSetup().owned).length > 0);
   }
   else if (SCREENS[location.hash]) {
     // #300 Profil, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
@@ -381,6 +382,7 @@ function daily() {
   menuMusic();
   markDailySeen();
   app.replaceChildren(careerBar(muteButton()), tabBar("#/daily"), dailyPage());
+  guidePage("daily", Object.keys(loadDays()).length > 0);
 }
 
 /** #748 La grille du jour d'une des 3 technos proposées : elle compte pour le jour où elle a été ouverte. */
@@ -413,6 +415,7 @@ function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
   menuMusic();
   app.replaceChildren(careerBar(muteButton()), tabBar("#/notions"), notionsPage());
+  guidePage("notions", loadOnboarding().tips.includes("onglet-notions"));
 }
 
 function play(grid: Grid, ghost?: Ghost) {
