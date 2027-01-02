@@ -205,7 +205,7 @@ test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque
   await langSeen(page);
   const g2 = loadGrid("poo", 2);
   await open(page, g2);
-  await expect(bubble(page)).toHaveText("hint: Niveau 2 : définitions piégées.");
+  await expect(bubble(page)).toHaveText("hint: Niveau 2 : un mot faux coûte 50 points.");
   // #300 le point de nouveauté passe sur l'avatar et sur l'entrée git help du menu
   await expect(page.locator(".topbar .ab-av .ab-dot")).toBeVisible();
   await expect(page.locator(".topbar .ab-av")).toHaveAttribute("aria-label", /nouveauté dans git help/);

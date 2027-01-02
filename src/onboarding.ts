@@ -75,7 +75,7 @@ export const GAME_TIPS = {
   combo: { id: "combo", help: "combo", text: ["Sans faute, ", ["tes points grimpent", "g"], "."] },
   cascade: { id: "cascade", help: "croisement", text: ["Relier des ", ["mots trouvés", "g"], " rapporte."] },
   linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " ne casse pas le combo."] },
-  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions piégées."] },
+  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : un mot faux coûte 50 points."] },
   niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : définitions en code."] },
 } satisfies Record<string, Tip>;
 
