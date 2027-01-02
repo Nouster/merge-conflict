@@ -2951,3 +2951,7 @@ html.reduce-motion :is(.pr-card, .pr-veil, .merge-chip) { transition: none; anim
   html:has(#app .game) .tip-bubble .tp-row { margin-top: 3px; }
   .game .typing .lang-hint { position: fixed; top: auto; right: auto; left: max(8px, env(safe-area-inset-left)); bottom: 8px; transform: none; max-width: 260px; width: max-content; }
 }
+
+/* Première visite : les grades s'allument du premier au dernier */
+.cb-line.climb .cb-d { animation: cb-climb .6s ease-out calc(var(--i) * 95ms + 250ms) both; }
+@keyframes cb-climb { 40% { opacity: 1; scale: 1.8; border-color: var(--c); background: var(--c); box-shadow: 0 0 14px var(--c); } }

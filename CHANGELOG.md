@@ -4,6 +4,10 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## Upcoming · Welcome Hints
+
+- feat: A new player is now welcomed on the home screen, which shows what the career line is for, where your first grid is and how many notions are left before the exam, and each tab introduces itself the first time you open it
+
 ## v2.7.0 · Daily Grid
 
 - feat: At the end of a grid, your score now shows how many points the grid can give at most

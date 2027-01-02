@@ -19,6 +19,7 @@ export interface BubbleOpts {
   onOk?: () => void;
   /** #206 La bulle se ferme seule après ce délai (fine barre de progression). */
   lifeMs?: number;
+  onClose?: () => void;
 }
 
 let current: { close: () => void } | null = null;
@@ -164,6 +165,7 @@ export function showBubble(o: BubbleOpts) {
     el.remove();
     ring.remove();
     if (current === handle) current = null;
+    o.onClose?.();
   };
   ok?.addEventListener("click", () => {
     close();
