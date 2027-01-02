@@ -38,9 +38,14 @@ test("premier lancement : git init s'ouvre, Passer revient à l'accueil pour de 
   await page.getByRole("button", { name: "Passer" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(bubble(page)).toHaveCount(0);
+  // #828 la première grille est montrée aussi à qui passe le tutoriel, une seule fois
+  await expect(bubble(page)).toHaveText("hint: Ta première grille est ici.");
+  await expect(page.locator(".gg-card:visible")).toBeInViewport({ ratio: 1 });
+  await expect(bubble(page)).toHaveCount(0, { timeout: 8000 });
   await page.reload();
   await expect(page.locator(".gitgraph")).toBeVisible();
+  await page.waitForTimeout(2000);
+  await expect(bubble(page)).toHaveCount(0);
   await expect(page).toHaveURL(/#\/$/);
   expect((await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY)).init).toBe("skipped");
 });

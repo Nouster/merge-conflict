@@ -19,8 +19,8 @@ export const spend = (p: Pace, found: number): Pace => ({ shown: p.shown + 1, la
 
 export type HomeHint = "premiere-grille" | "profil" | "onglet-notions";
 
-/** La bulle de cette visite de l'accueil : une au plus. `grids` : grilles finies ; `seen` : bulles déjà montrées. */
+/** La bulle de cette visite de l'accueil : une au plus. `grids` : grilles finies ; `seen` : bulles déjà montrées ; `init` : git init fini ou passé (#828). */
 export function homeHint(grids: number, seen: string[], init: "done" | "skipped" | undefined): HomeHint | null {
-  const due: HomeHint | null = !grids ? (init === "done" ? "premiere-grille" : null) : !seen.includes("profil") ? "profil" : grids >= 2 ? "onglet-notions" : null;
+  const due: HomeHint | null = !grids ? (init ? "premiere-grille" : null) : !seen.includes("profil") ? "profil" : grids >= 2 ? "onglet-notions" : null;
   return due && !seen.includes(due) ? due : null;
 }
