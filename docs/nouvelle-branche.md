@@ -154,6 +154,7 @@ Dans cet ordre :
 ```bash
 npm run grids                                # commiter src/grids
 npm run grids:sql                            # commiter supabase/grids.sql et la migration *_grids.sql
+npm run maxscores                            # commiter src/maxscores.json et scripts/data/max-score-orders.json
 FICHES_STRICT=1 npm run validate
 npm run check:branch -- <id>                 # ce que la validation ne voit pas ; corriger les ✗, relire les ⚠
 npm run java-libs                            # une fois, si la branche a des exemples Java
