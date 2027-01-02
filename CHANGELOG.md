@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Daily
+## v2.7.0 · Daily Grid
 
 - feat: At the end of a grid, your score now shows how many points the grid can give at most
 - feat: Your profile now shows your grade and four key figures (points, grids finished, grids with 3 checks, notions) that roll up after you play and open Stats; a tap on the career line in the top bar unfolds the 13 grades with their names
