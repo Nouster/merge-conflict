@@ -510,6 +510,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     newBest,
     release: takeVersionBump(),
     next,
+    duel: Boolean(duelCode),
     duelOut,
     challenge,
     leaderboard: sent ? () => import("./leaderboard").then((m) => m.openLeaderboard({ clientId, score: r.score })) : null,
